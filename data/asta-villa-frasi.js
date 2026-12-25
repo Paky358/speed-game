@@ -1229,6 +1229,635 @@ window.SG_ASTA_VILLA = {
     "Il taxi nero sfila tra le guardie con aplomb britannico: {A} ha il segreto sul sedile."
    ]
   },
+  "L'Auto di Formula Uno": {
+   "tag": "r",
+   "cani": {
+    "ok": [
+     "I mastini ringhiano vicino: {A} si cala nell'auto da corsa e in due secondi è all'altro capo del parco.",
+     "Coi cani a un passo, {A} lancia una gomma di scorta della Formula Uno: i tre mastini la portano a cuccia. ¦ Osso nuovo."
+    ],
+    "perde": [
+     "{A} si ferma ai box per seminare i cani: i mastini tolgono le quattro gomme e la Formula Uno resta a terra."
+    ],
+    "ferito": [
+     "{A} infila il casco al contrario per scappare dai cani: ora ha il naso piatto come una sogliola."
+    ],
+    "male": [
+     "{A} scalda il motore della Formula Uno davanti ai cani: il rombo sveglia tutta la villa. Fine della corsa."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Guardie alle spalle: {A} fa il giro della fontana a trecento all'ora e a loro gira la testa. ¦ Seduti tutti.",
+     "{A} taglia in Formula Uno il nastro teso dalle guardie, e loro per abitudine sventolano la bandiera."
+    ],
+    "perde": [
+     "{A} affronta la curva del laghetto troppo veloce: la Formula Uno finisce tra le ninfee e non riparte più."
+    ],
+    "ferito": [
+     "Guardie dietro, la Formula Uno di {A} salta un'aiuola e atterra dura: ginocchia in bocca fino a sera."
+    ],
+    "male": [
+     "{A} chiede un cambio gomme alle guardie: aiutano, poi sbirciano sotto il casco. Gara finita."
+    ]
+   },
+   "finale": [
+    "Valigetta tra le ginocchia, {A} sfreccia fuori un attimo prima che il cancello si chiuda. ¦ Di un pelo.",
+    "Perfidi grida «fermatela!» dalla terrazza, ma la Formula Uno di {A} è già oltre la collina col segreto."
+   ]
+  },
+  "La Spider d'Argento": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "{A} mette in moto la spider, il foulard sventola e i mastini restano a fissarlo incantati.",
+     "{A} apre lo sportello della spider: i mastini saltano sui sedili, abbassano le orecchie al vento e si calmano."
+    ],
+    "perde": [
+     "Il volante di pelle della spider di {A} fa gola ai mastini: lo masticano e non si sterza più."
+    ],
+    "ferito": [
+     "{A} lancia il foulard ai cani dalla spider, ma nello slancio si stira la spalla: braccio a penzoloni."
+    ],
+    "male": [
+     "La spider d'argento brilla sotto la luna davanti ai cani: un guardiano vede il riflesso e scova {A}. Fine."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "{A} abbassa la capote della spider e saluta: le guardie, per abitudine, scattano sull'attenti.",
+     "La spider di {A} curva tra le statue così elegante che le guardie fanno largo e prendono appunti."
+    ],
+    "perde": [
+     "Curva elegante, troppo vicino alla fontana: la spider d'argento finisce a mollo e {A} passa dal finestrino."
+    ],
+    "ferito": [
+     "{A} scappa in spider col foulard al vento, che si impiglia a una siepe: ora ha il collo lungo di un palmo."
+    ],
+    "male": [
+     "Le guardie vogliono una foto con la spider di {A}: scattano, controllano la faccia e tocca andare a casa."
+    ]
+   },
+   "finale": [
+    "{A} infila il viale in spider col segreto: Perfidi applaude l'eleganza. ¦ Poi capisce.",
+    "Il Commendatore grida dalla terrazza, ma la spider di {A} è già una scia d'argento col segreto dentro."
+   ]
+  },
+  "L'Auto col Turbo Segreto": {
+   "tag": "r",
+   "cani": {
+    "ok": [
+     "Sembra un'utilitaria, i mastini la snobbano: {A} preme il turbo e li lascia seduti con la lingua di fuori.",
+     "Cani alle ruote: {A} dà un soffio di turbo al minimo, aria calda dalla marmitta, i mastini si stendono."
+    ],
+    "perde": [
+     "Il turbo parte da solo coi cani intorno: l'auto vola via e {A} resta con lo sportello in mano."
+    ],
+    "ferito": [
+     "Turbo acceso e cani lontani: la spinta incolla {A} al sedile e lascia un sorriso tirato fino a domani."
+    ],
+    "male": [
+     "I mastini abbaiano, {A} preme il pulsante sbagliato: il turbo sfonda la veranda della festa. Fine."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Guardie in fila sul viale: {A} preme il turbo e il vento della partenza fa volare i loro cappelli.",
+     "L'utilitaria di {A} è ferma tra le siepi, le guardie la superano. Poi un soffio di turbo ed è sparita."
+    ],
+    "perde": [
+     "Turbo in retromarcia tra le siepi: l'auto finisce nel laghetto e affonda. {A} scende appena in tempo."
+    ],
+    "ferito": [
+     "{A} accende il turbo col finestrino aperto: l'aria in gola regala un singhiozzo da record."
+    ],
+    "male": [
+     "La fiammata del turbo accende i fuochi d'artificio: tutti vedono {A} al volante. Fine della corsa."
+    ]
+   },
+   "finale": [
+    "Valigetta sul sedile, {A} preme il turbo: una fiammata, e la villa è già lontana. ¦ Era un'utilitaria.",
+    "Perfidi ride di quella macchinina, poi {A} accende il turbo e sparisce nella notte col segreto."
+   ]
+  },
+  "L'Auto che si Rimpicciolisce": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "Coi cani addosso {A} preme il tasto: l'auto diventa un giocattolo e passa sotto la siepe.",
+     "{A} rimpicciolisce l'auto sul prato: i mastini la scambiano per una mollica e passano oltre."
+    ],
+    "perde": [
+     "Il mastino più grosso raccoglie l'auto in miniatura con la bocca: {A} scende appena in tempo, addio auto."
+    ],
+    "ferito": [
+     "{A} rimpicciolisce l'auto coi cani intorno: ne esce con le gambe che per un'ora restano corte corte."
+    ],
+    "male": [
+     "L'auto torna grande proprio dentro la cuccia, con {A} dentro: il tetto vola e le guardie accorrono. Fine."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Le guardie cercano un'auto, {A} l'ha fatta piccola come una scarpa e la guida tra le loro caviglie.",
+     "{A} rimpicciolisce l'auto e passa sotto la siepe: le guardie ci sbattono contro una dopo l'altra."
+    ],
+    "perde": [
+     "L'auto di {A}, piccolissima, cade nel tombino del vialetto e non la recupera più nessuno."
+    ],
+    "ferito": [
+     "{A} preme due volte il tasto per seminare le guardie: l'auto va e viene e ora ha il mal di mare."
+    ],
+    "male": [
+     "L'auto si ingrandisce di colpo in mezzo alla festa e spunta dal gazebo: ecco {A} tra gli invitati. Fuori."
+    ]
+   },
+   "finale": [
+    "Valigetta mini e auto a misura di topo: {A} passa sotto il portone mentre Perfidi controlla in alto.",
+    "Perfidi cerca un'auto grande e si ritrova un giocattolo fra i piedi: è {A} che esce col segreto."
+   ]
+  },
+  "L'Auto che Cambia Colore": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "I mastini cercano un'auto rossa, {A} preme il tasto: diventa verde come il prato e i cani ci dormono accanto.",
+     "Arrivano i mastini: {A} fa l'auto a pois e tutti e tre restano ipnotizzati a contare i pallini."
+    ],
+    "perde": [
+     "{A} trasforma l'auto in marrone bistecca: i mastini ci credono e si mangiano la carrozzeria."
+    ],
+    "ferito": [
+     "{A} cambia colore all'auto per confondere i cani, ma la vernice scola dal tetto: ora ha le guance blu."
+    ],
+    "male": [
+     "L'auto resta giallo fosforescente davanti ai cani: le guardie seguono la luce fino a {A}. Si torna a casa."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Le guardie inseguono un'auto rossa: ora è azzurra e chiedono proprio a {A} se l'ha vista passare.",
+     "Dietro una siepe {A} rende l'auto color statua: le guardie ci appoggiano sopra la torcia e se ne vanno."
+    ],
+    "perde": [
+     "L'auto diventa color acqua del laghetto, così bene che {A} non la ritrova più."
+    ],
+    "ferito": [
+     "Dieci colori insieme per confondere le guardie: l'auto lampeggia e {A} vede a strisce fino a domani."
+    ],
+    "male": [
+     "L'auto si incanta tra rosa e verde come un semaforo: le guardie la fermano e controllano chi guida. È {A}."
+    ]
+   },
+   "finale": [
+    "Col segreto a bordo, {A} fa diventare l'auto nera come la notte e sfila sotto il naso di Perfidi.",
+    "Perfidi ordina di fermare l'auto rossa. {A} passa in un'auto bianca, col segreto, e saluta."
+   ]
+  },
+  "L'Auto con la Calamita Gigante": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "Collari di ferro, calamita accesa: {A} attacca i mastini a una statua, piano. Fermi e buoni.",
+     "Coi cani in corsa, {A} punta la calamita sulla ciotola d'acciaio: la ciotola scappa e i mastini dietro."
+    ],
+    "perde": [
+     "Coi cani dietro, la calamita si incolla al cancello di ferro: l'auto di {A} resta lì."
+    ],
+    "ferito": [
+     "{A} accende la calamita contro i mastini: arriva una pentola in volo e spunta un bel bernoccolo."
+    ],
+    "male": [
+     "La calamita di {A} attira i fischietti, con le guardie attaccate: piombano addosso all'auto. Fine."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Le auto delle guardie inseguono: {A} inverte la calamita e le respinge indietro fino al garage.",
+     "Le guardie corrono con le torce di ferro: {A} accende la calamita e le torce volano via, buio totale."
+    ],
+    "perde": [
+     "La calamita di {A} si attacca alla statua di ferro di Perfidi: l'auto resta abbracciata a lui."
+    ],
+    "ferito": [
+     "{A} punta la calamita verso le guardie, arrivano le posate: un cucchiaio sul naso lascia un gonfiore."
+    ],
+    "male": [
+     "Le guardie hanno le fibbie di ferro: la calamita tira tutte verso {A}, che finisce in mezzo al gruppo. Fine."
+    ]
+   },
+   "finale": [
+    "Valigetta sul sedile, {A} attira il chiavistello del portone con la calamita e passa. Perfidi resta di stucco.",
+    "La calamita di {A} strappa al Commendatore il telecomando del cancello: si apre e il segreto se ne va."
+   ]
+  },
+  "Il Dirigibile": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "I mastini saltano, {A} molla la zavorra e il dirigibile sale piano: i cani abbaiano alle suole. ¦ Ciao ciao.",
+     "{A} cala l'ancora dal dirigibile: i mastini la mordono e giocano al tiro alla fune per un'ora."
+    ],
+    "perde": [
+     "L'ancora del dirigibile si impiglia in una statua di Perfidi: {A} salta giù e il pallone resta a sventolare."
+    ],
+    "ferito": [
+     "{A} si arrampica sul dirigibile coi cani ai calcagni e respira l'elio: ora ha la voce da paperino."
+    ],
+    "male": [
+     "{A} gonfia il dirigibile accanto alla cuccia: cresce, sfonda il tetto e sveglia cani e guardie. Fine."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Le guardie scambiano il dirigibile di {A} per un nuvolone e corrono a ritirare il bucato.",
+     "Silenzioso sopra le siepi, {A} vede il labirinto dall'alto: le guardie ci girano dentro da mezz'ora."
+    ],
+    "perde": [
+     "Le guardie tirano la corda, il dirigibile si sgonfia a pernacchia e atterra nel laghetto. {A} nuota via."
+    ],
+    "ferito": [
+     "{A} si affaccia dal dirigibile a salutare le guardie: passa un ramo e lascia un bel bernoccolo."
+    ],
+    "male": [
+     "Il dirigibile va pianissimo: le guardie lo seguono camminando, prendono la corda e tirano giù {A}. Fine corsa."
+    ]
+   },
+   "finale": [
+    "Dalla navicella con la valigetta, {A} sorvola il muro di cinta: Perfidi può solo guardare il cielo.",
+    "Il Commendatore vede una nuvola con un passeggero: è {A} che porta via il segreto, piano piano, in dirigibile."
+   ]
+  },
+  "L'Idrovolante": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "I mastini abbaiano sulla riva: {A} fa girare l'elica dell'idrovolante e il vento li fa rotolare via.",
+     "Coi cani alle calcagna, {A} decolla dal laghetto in idrovolante e le papere coprono la fuga. ¦ Grazie, papere."
+    ],
+    "perde": [
+     "I mastini saltano sui galleggianti e li bucano: l'idrovolante di {A} si inabissa con dignità."
+    ],
+    "ferito": [
+     "L'elica dell'idrovolante soffia in faccia a {A} durante la fuga: ora lacrima e starnutisce senza sosta."
+    ],
+    "male": [
+     "L'elica dell'idrovolante sveglia cani, papere e invitati: la festa intera guarda {A}. Si va a casa."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Le guardie accorrono al laghetto, {A} parte in idrovolante e il vento porta via i loro cappelli.",
+     "{A} fa starnazzare le papere con l'idrovolante: le guardie corrono dietro a loro e non al pilota."
+    ],
+    "perde": [
+     "{A} decolla troppo basso e l'idrovolante si appoggia sul tetto della serra: non si muove più."
+    ],
+    "ferito": [
+     "{A} decolla in idrovolante e beve un'onda intera: ora ha il singhiozzo con dentro le alghe."
+    ],
+    "male": [
+     "{A} suona la sirena dell'idrovolante per le papere: le guardie vedono chi pilota. Fine del volo e della festa."
+    ]
+   },
+   "finale": [
+    "L'idrovolante di {A} si alza dal laghetto col segreto e passa sopra la terrazza. Perfidi fa ciao.",
+    "{A} decolla col segreto, scavalca il muro e le papere in formazione sembrano la scorta. Perfidi è verde."
+   ]
+  },
+  "Il Tappeto Volante": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "I mastini scattano, {A} schiocca le dita e il tappeto si alza di un metro: abbaiano sotto le frange.",
+     "{A} arrotola i mastini dentro il tappeto: ne escono coccolati e stanchi. ¦ Involtini."
+    ],
+    "perde": [
+     "Un mastino tira la frangia del tappeto di {A}: tira, tira, e si sfila tutto in un gomitolo."
+    ],
+    "ferito": [
+     "{A} scappa dai cani in tappeto, che in curva si arrotola: ora ha la schiena dritta come un salame."
+    ],
+    "male": [
+     "Il tappeto si ricorda di essere un tappeto e si sdraia davanti ai cani con sopra {A}. Arrivano le guardie."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "{A} si nasconde sotto il tappeto volante steso tra le siepi: le guardie ci camminano sopra.",
+     "{A} vola basso col tappeto sopra le fontane: la scia fa la doccia a tutte le guardie."
+    ],
+    "perde": [
+     "Il tappeto di {A} sfiora la fontana, si beve l'acqua e affonda come un materasso."
+    ],
+    "ferito": [
+     "{A} sbanda col tappeto nel roseto per seminare le guardie: tre spine nel sedere e passo da papera."
+    ],
+    "male": [
+     "Il tappeto sbatte su una siepe in un nuvolone di polvere: {A} tossisce così forte che arrivano le guardie."
+    ]
+   },
+   "finale": [
+    "Valigetta legata con la frangia, {A} scivola sopra il muro in tappeto e Perfidi resta col naso in su.",
+    "Il tappeto di {A} passa rasente la terrazza: il Commendatore si china e il segreto vola oltre il muro."
+   ]
+  },
+  "Lo Yacht": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "I mastini arrivano al molo: {A} suona la sirena dello yacht e loro scappano con le orecchie tappate.",
+     "{A} allontana lo yacht di un metro e lancia biscotti sul molo: i mastini restano a sgranocchiare."
+    ],
+    "perde": [
+     "Per sfuggire ai cani {A} salpa senza tirare su l'ancora: viene via il pontile e lo yacht va a fondo."
+    ],
+    "ferito": [
+     "Sul ponte dello yacht, {A} scappa dai cani e scivola: ora cammina di lato come un granchio."
+    ],
+    "male": [
+     "La sirena dello yacht di {A} suona a lungo davanti ai cani: l'intera villa scende al molo. Fine."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Le guardie arrivano sul molo, {A} offre loro un cocktail di frutta sullo yacht: brindano e non inseguono più.",
+     "{A} molla gli ormeggi dello yacht: le guardie restano sul pontile a sventolare i fazzoletti."
+    ],
+    "perde": [
+     "Lo yacht di {A} prende il fondale basso e si siede lì: ormai è un'isola con ombrellone."
+    ],
+    "ferito": [
+     "{A} tira su l'ancora dello yacht in fretta: la schiena dice basta e resta piegata a uncino."
+    ],
+    "male": [
+     "Il capitano dello yacht, chiamato da {A}, è amico delle guardie: saluta, indica e la fuga finisce lì."
+    ]
+   },
+   "finale": [
+    "Valigetta nella cabina, {A} salpa dal molo della villa e il segreto prende il largo. Perfidi sbraita.",
+    "Lo yacht di {A} suona due volte la sirena: è il saluto a Perfidi, che vede sparire il segreto all'orizzonte."
+   ]
+  },
+  "La Moto d'Acqua": {
+   "tag": "r",
+   "cani": {
+    "ok": [
+     "I mastini arrivano, {A} salta sulla moto d'acqua e da un laghetto li bagna: corrono ad asciugarsi al caldo.",
+     "{A} fa girare la moto d'acqua in tondo: l'onda allaga il prato e i tre mastini ci fanno il bagno."
+    ],
+    "perde": [
+     "{A} punta la moto d'acqua sul prato per scappare dai cani: senz'acqua si ferma e il motore fonde."
+    ],
+    "ferito": [
+     "{A} parte di scatto per seminare i cani e beve mezzo laghetto: ora gorgoglia a ogni parola."
+    ],
+    "male": [
+     "{A} suona il clacson della moto d'acqua per scacciare i cani: accorre tutta la villa. Gita finita."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Le guardie corrono lungo il bordo: {A} fa uno spruzzo alto come un palazzo e i loro smoking sono da strizzare.",
+     "{A} salta il ponticello in moto d'acqua e plana nella fontana grande: le guardie restano di là."
+    ],
+    "perde": [
+     "{A} salta con la moto d'acqua fuori dal laghetto e finisce in cima a una statua: ci resta, incastrata."
+    ],
+    "ferito": [
+     "Inseguita, la moto d'acqua prende un'onda storta: a {A} resta un singhiozzo al sapore di laghetto."
+    ],
+    "male": [
+     "{A} gira in tondo sulla moto d'acqua finché finisce la benzina: le guardie ringraziano. Fine della gita."
+    ]
+   },
+   "finale": [
+    "Dal laghetto al canale, {A} schizza via in moto d'acqua con la valigetta: a Perfidi resta uno spruzzo.",
+    "La moto d'acqua di {A} scavalca la diga in fondo al parco e porta il segreto nel fiume. Perfidi è fradicio."
+   ]
+  },
+  "Il Treno Privato": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "Il treno di {A} fischia così forte che i tre mastini tornano a cuccia, offesi.",
+     "Coi cani alle porte, {A} apre il vagone ristorante: servizio al tavolo e i mastini si siedono composti."
+    ],
+    "perde": [
+     "I mastini saltano sul vagone ristorante, mangiano e si sdraiano sui binari: il treno di {A} non parte più."
+    ],
+    "ferito": [
+     "{A} scappa dai cani sul treno e si sporge dal finestrino: ora ha le guance gonfiate dal vento."
+    ],
+    "male": [
+     "Il capostazione fischia la partenza e chiama «{A}, al binario uno!»: le guardie ringraziano. Fine."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Il treno di {A} attraversa il parco a pieno vapore: le guardie aspettano al passaggio a livello. Educatissime.",
+     "{A} sale sul treno e chiude il vagone: le guardie restano in banchina con la paletta in mano."
+    ],
+    "perde": [
+     "Il binario finisce nel laghetto e il treno di {A} ci entra piano, carrozza dopo carrozza."
+    ],
+    "ferito": [
+     "{A} fischia a pieni polmoni per far scappare le guardie: ora la voce esce a ciuf ciuf."
+    ],
+    "male": [
+     "Il treno di {A} fa il giro del parco e torna alla stessa stazione, dove le guardie aspettano. Fine corsa."
+    ]
+   },
+   "finale": [
+    "Valigetta sul tavolino del vagone, {A} fa partire il treno e Perfidi insegue la coda in pantofole. ¦ Tardi.",
+    "Fischio e vapore: il treno privato porta {A} col segreto fuori dal parco. Il Commendatore resta in banchina."
+   ]
+  },
+  "L'Auto con la Vasca Idromassaggio": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "I mastini fiutano: {A} si immerge nella vasca dell'auto e la schiuma copre ogni odore.",
+     "Coi cani alle porte, {A} accende le bolle dell'auto: un mare di schiuma e i tre mastini ci giocano felici."
+    ],
+    "perde": [
+     "I cani saltano nella vasca dell'auto e restano a mollo: {A} rinuncia e li lascia con l'idromassaggio."
+    ],
+    "ferito": [
+     "Coi cani fuori, {A} resta nella vasca troppo a lungo: ora ha le dita raggrinzite come prugne."
+    ],
+    "male": [
+     "{A} si nasconde sott'acqua col boccaglio, che spara bolle: le guardie buttano la rete. Pesca chiusa, si va a casa."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "{A} semina le guardie con l'auto-vasca lasciando dietro una scia di bolle: loro scivolano in fila indiana.",
+     "Dalla vasca, in accappatoio, {A} invita le guardie a un massaggio. Accettano e smettono di correre."
+    ],
+    "perde": [
+     "La vasca si svuota di colpo e l'auto di {A} fa le bolle per l'ultima volta, poi si spegne."
+    ],
+    "ferito": [
+     "{A} fugge in auto dentro la schiuma, non vede il cespuglio e si sbuccia un ginocchio."
+    ],
+    "male": [
+     "L'auto scarica tutta la vasca sul viale: le guardie scivolano in gruppo addosso a {A}. Fine."
+    ]
+   },
+   "finale": [
+    "Valigetta sopra la testa per non bagnarla, {A} se ne va a mollo in auto. Perfidi resta a secco.",
+    "Schiuma fino alla terrazza: quando si dirada, l'auto-vasca di {A} è fuori e il segreto pure."
+   ]
+  },
+  "Il Motorone Cromato": {
+   "tag": "r",
+   "cani": {
+    "ok": [
+     "{A} dà gas al motorone davanti ai cani: il rombo li rovescia sul dorso, a zampe in su.",
+     "Coi cani in agguato, {A} accende il faro del motorone: i mastini restano abbagliati e chiedono scusa."
+    ],
+    "perde": [
+     "I mastini si specchiano nelle cromature di {A}, credono di avere rivali e riducono il motorone a pezzi."
+    ],
+    "ferito": [
+     "Coi cani davanti, il motorone trema forte: {A} scende e le mani continuano a vibrare."
+    ],
+    "male": [
+     "Il rombo del motorone fa tremare i vetri della villa: invitati e guardie si affacciano. Fine per {A}."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Guardie alle calcagna: {A} sgasa, lo scarico gonfia le giacche come vele e le spinge indietro.",
+     "Il motorone di {A} fa tremare il terreno: le guardie barcollano e finiscono nelle aiuole una sull'altra."
+    ],
+    "perde": [
+     "{A} impenna il motorone davanti alle guardie, perde la presa e la moto finisce nel laghetto."
+    ],
+    "ferito": [
+     "Sul motorone in corsa, {A} apre la bocca per urlare e il vento la fissa così: faccia da mascherone."
+    ],
+    "male": [
+     "{A} si ferma a lucidare il motorone e nella cromatura compaiono tre guardie. Fine missione, che lucido però."
+    ]
+   },
+   "finale": [
+    "Valigetta legata alle frange, {A} sfonda la sbarra col motorone e Perfidi si tiene forte il farfallino.",
+    "Il motorone di {A} ruggisce oltre il muro col segreto: il Commendatore non sente più nemmeno i suoi ordini."
+   ]
+  },
+  "La Talpa Meccanica": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "I mastini stanno per saltare: {A} abbassa la talpa nella terra e loro si ritrovano a fissare un buco.",
+     "Coi cani in arrivo, {A} fa scavare alla talpa tre buche con osso finto: i mastini ci passano la notte."
+    ],
+    "perde": [
+     "I cani riempiono di terra la buca della talpa: la macchina resta sepolta e {A} risale a piedi."
+    ],
+    "ferito": [
+     "Sottoterra per sfuggire ai cani, {A} becca una radice: ora ha un bernoccolo a forma di carota."
+    ],
+    "male": [
+     "La talpa sbuca dentro la cuccia dei mastini con {A} sopra: abbaiano in tre, e le guardie sono già lì."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Le guardie inseguono {A} tra le siepi, ma la talpa sprofonda e riemerge dietro di loro. ¦ Buonasera.",
+     "{A} scava in tondo sotto le guardie con la talpa: il prato cede e finiscono tutte nella buca."
+    ],
+    "perde": [
+     "La talpa di {A} sbatte contro le radici della vecchia quercia: trivella spezzata, resta giù."
+    ],
+    "ferito": [
+     "{A} scappa sottoterra e sbuca di faccia in un vaso: ora ha il naso pieno di terriccio."
+    ],
+    "male": [
+     "La talpa scava in cerchio e riemerge ai piedi delle guardie che la seguivano dai mucchietti. Fine per {A}."
+    ]
+   },
+   "finale": [
+    "Con la valigetta accanto, {A} scava sotto il muro di cinta e sbuca in strada. Perfidi fissa un buco nel prato.",
+    "La talpa inclina la statua di Perfidi: mentre lui la raddrizza, {A} esce col segreto da sotto il muro."
+   ]
+  },
+  "L'Auto della Polizia": {
+   "tag": "r",
+   "cani": {
+    "ok": [
+     "I mastini arrivano: {A} accende il lampeggiante e la sirena, e i tre si fermano a lato a zampe unite.",
+     "Coi cani vicini, {A} grida dal megafono «documenti!»: i mastini scappano a cercarli."
+    ],
+    "perde": [
+     "Un morso al lampeggiante e uno strattone: l'auto della polizia di {A} perde il tetto e non riparte."
+    ],
+    "ferito": [
+     "{A} accende la sirena per i cani col finestrino chiuso: ora sente nino nino anche in silenzio."
+    ],
+    "male": [
+     "La sirena di {A} chiama i veri agenti della festa: controllano il distintivo, che è di cartone. Fine."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Le guardie inseguono, {A} accende il lampeggiante: si accostano al vialetto e consegnano le torce.",
+     "Dal megafono dell'auto della polizia {A} ordina «tutti a sinistra!»: le guardie finiscono nel laghetto."
+    ],
+    "perde": [
+     "{A} accende la sirena tra le statue: l'auto della polizia sbanda e si ferma abbracciata a una fontana."
+    ],
+    "ferito": [
+     "{A} si sporge col megafono mentre scappa e finisce in una siepe: graffietti e prurito ovunque."
+    ],
+    "male": [
+     "Una guardia chiede a {A} di fare la multa a un invitato in doppia fila: non sa scrivere il verbale. Fuori."
+    ]
+   },
+   "finale": [
+    "Valigetta sul sedile, {A} accende il lampeggiante e il portone si apre per far passare la legge.",
+    "Sirena spiegata: {A} esce col segreto e il Commendatore, per abitudine, alza le mani in terrazza."
+   ]
+  },
+  "La Funivia Portatile": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "I mastini saltano, {A} tira il cavo e sale in cabina sopra le loro teste. ¦ Che bel panorama.",
+     "{A} cala dalla funivia un biscotto col filo: i mastini lo inseguono avanti e indietro fino a crollare."
+    ],
+    "perde": [
+     "Un mastino strappa il cavo della funivia di {A}: la cabina cade sul prato, ammaccata per bene."
+    ],
+    "ferito": [
+     "La funivia si ferma a metà sopra i cani: un'ora ad aspettare e {A} ha le braccia lunghe fino ai piedi."
+    ],
+    "male": [
+     "{A} fissa il cavo della funivia alla cuccia: parte tutto, cani compresi, e finisce in mezzo alla festa. Fine."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "{A} lancia il cavo sul tetto della serra e vola via in cabina: le guardie guardano su e finiscono in siepe.",
+     "Sopra il laghetto in funivia, {A} saluta: le guardie guardano la cabina ed entrano in acqua fino al collo."
+    ],
+    "perde": [
+     "La funivia si impiglia nel ramo del grande cedro e resta lì a oscillare: {A} scende per il tronco."
+    ],
+    "ferito": [
+     "Le guardie tirano il cavo, la cabina rimbalza e {A} ne esce con la testa che ondeggia come un pendolo."
+    ],
+    "male": [
+     "La funivia si ferma a mezz'aria proprio davanti al balcone delle guardie: {A} non ha dove andare. Si esce."
+    ]
+   },
+   "finale": [
+    "Valigetta sulle ginocchia, {A} entra in cabina e scivola fino al bosco, sopra Perfidi che sbraita.",
+    "Il cavo va dal tetto al paese: {A} e il segreto scendono in funivia mentre la villa resta lassù."
+   ]
+  },
   "Il Taxi Giallo": {
    "tag": "",
    "cani": {
@@ -2487,6 +3116,598 @@ window.SG_ASTA_VILLA = {
     "Nessuno controlla l'auto del portinaio: {A} saluta col badge ed esce con il segreto."
    ]
   },
+  "Il Furgone della Lavanderia": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "I mastini annusano l'aria: {A} si butta tra le lenzuola pulite del furgone e sa solo di lavanda.",
+     "Dal furgone {A} tira giù un lenzuolo, fa il fantasma e i mastini scappano dietro la siepe."
+    ],
+    "perde": [
+     "I cani tirano un lenzuolo e viene via il portellone: il furgone resta aperto e rotto, {A} scappa a piedi."
+    ],
+    "ferito": [
+     "{A} si nasconde dai cani nel cesto dei calzini: un'annusata di troppo e parte una raffica di starnuti."
+    ],
+    "male": [
+     "La cesta scelta da {A} è quella da stirare: arriva la stiratrice della villa, apre e chiama le guardie."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Guardie in corsa: {A} apre il portellone del furgone e le lenzuola le impacchettano una a una.",
+     "{A} si infila nel furgone, stende le lenzuola tra due siepi e le guardie si perdono nel bucato."
+    ],
+    "perde": [
+     "Curva al laghetto: le ceste ribaltano il furgone, che galleggia tra le bolle. {A} raggiunge la riva."
+    ],
+    "ferito": [
+     "{A} frena di colpo: piovono mollette e una resta attaccata al naso per tutta la sera."
+    ],
+    "male": [
+     "La guardia chiede il suo smoking dal furgone: {A} consegna un pigiama. Controllano e scoprono tutto."
+    ]
+   },
+   "finale": [
+    "Valigetta nel cesto dei calzini, {A} esce col furgone tra due guardie che si tappano il naso.",
+    "Le guardie fanno largo al bucato: il furgone di {A} esce col segreto sotto venti lenzuola."
+   ]
+  },
+  "Il Bibliobus": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "I mastini arrivano abbaiando: {A} mette il cartello «silenzio» sul bibliobus e loro si zittiscono.",
+     "Coi cani dietro, {A} legge ad alta voce una favola dal bibliobus: i tre si sdraiano ad ascoltare."
+    ],
+    "perde": [
+     "I mastini salgono sul bibliobus di {A} e leggono coi denti pure i cavi: il motore non parte più."
+    ],
+    "ferito": [
+     "Dal bibliobus cade un'enciclopedia mentre {A} scappa dai cani: ora ha un bernoccolo con la lettera M."
+    ],
+    "male": [
+     "I libri del bibliobus di {A} crollano insieme con un botto tremendo: i cani abbaiano, le guardie arrivano."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Le guardie raggiungono il bibliobus: {A} fa «sssh», loro abbassano la voce e se ne vanno in punta di piedi.",
+     "{A} apre lo sportello del bibliobus e lascia cadere libri sul vialetto: le guardie li raccolgono e leggono."
+    ],
+    "perde": [
+     "Il bibliobus di {A} prende una curva larga e gli scaffali lo ribaltano nelle aiuole."
+    ],
+    "ferito": [
+     "{A} si infila tra gli scaffali per sfuggire alle guardie: ne esce con la schiena a forma di dizionario."
+    ],
+    "male": [
+     "La guardia chiede un libro sui giardini e {A} dà un ricettario di lumache: tessera ritirata, e pure la festa."
+    ]
+   },
+   "finale": [
+    "Valigetta tra le enciclopedie, {A} esce col bibliobus e nessuno osa fare rumore. Neanche Perfidi.",
+    "«Silenzio, si legge!»: le guardie aprono in punta di piedi e il bibliobus di {A} porta via il segreto."
+   ]
+  },
+  "Il Furgone del Veterinario": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "I mastini leggono «Veterinario» sul furgone di {A} e fanno finta di essere cespugli, immobili. ¦ Niente punture.",
+     "{A} apre il furgone e tira fuori un premio: i tre mastini si mettono in fila a zampa alzata."
+    ],
+    "perde": [
+     "I mastini, offesi dalla scritta, sgonfiano a morsi il furgone di {A}: quattro gomme a terra."
+    ],
+    "ferito": [
+     "{A} si chiude nel furgone coi cani fuori e si siede sul cono del cane: ora cammina a gambe larghe."
+    ],
+    "male": [
+     "{A} apre lo sportello sbagliato del furgone: esce un pappagallo che urla «Intruso!». Fine della serata."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Le guardie fermano il furgone, {A} chiede se hanno fatto il vaccino: scappano tutte tra le siepi.",
+     "{A} grida dal furgone «mastino in pericolo!»: le guardie corrono a cercarlo dall'altra parte."
+    ],
+    "perde": [
+     "Il furgone di {A} si infila tra due statue di Perfidi e ci resta: non lo smuove più nessuno."
+    ],
+    "ferito": [
+     "{A} scappa in furgone, frena e le gabbiette si aprono: pelo di coniglio ovunque e starnuti a raffica."
+    ],
+    "male": [
+     "Una guardia porta il criceto al furgone: {A} lo visita col termometro da cucina. Truffa scoperta, fuori."
+    ]
+   },
+   "finale": [
+    "Valigetta nella gabbietta del coniglio, {A} esce col furgone e le guardie fanno largo.",
+    "Perfidi legge «Veterinario», pensa al gatto e alza la sbarra lui stesso: {A} esce col segreto."
+   ]
+  },
+  "Il Tram": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "{A} scampanella forte dal tram: i tre mastini, mai saliti su un mezzo pubblico, scappano.",
+     "Coi cani alle porte, {A} chiude le portiere del tram e suona la campanella: i tre si siedono alla fermata."
+    ],
+    "perde": [
+     "Il tram senza rotaie di {A} affonda nel prato coi mastini addosso e resta lì come una capanna."
+    ],
+    "ferito": [
+     "{A} resta tra le porte del tram mentre scappa dai cani: ora ha il giro vita di una clessidra."
+    ],
+    "male": [
+     "{A} timbra il biglietto con un colpo secco: i cani abbaiano e la guardia arriva a controllare. Fine."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Il tram di {A} attraversa il prato scampanellando: le guardie pensano a un capolinea e aspettano in fila.",
+     "Le guardie salgono sul tram senza biglietto: {A} le fa scendere con la multa mentre il tram riparte."
+    ],
+    "perde": [
+     "Il tram di {A} urta la statua di Perfidi, che cade sul tetto: il tram non si muove più."
+    ],
+    "ferito": [
+     "{A} frena il tram di botto davanti alle guardie: vola in avanti e timbra il naso nella macchinetta."
+    ],
+    "male": [
+     "Il tram parte nella direzione sbagliata e scarica {A} davanti al corpo di guardia. Capolinea."
+    ]
+   },
+   "finale": [
+    "Valigetta sul sedile, {A} guida il tram fino al portone: le guardie si spostano, è l'ultima corsa.",
+    "Din din! Il tram di {A} passa sotto la terrazza col segreto e Perfidi cerca il biglietto in tasca."
+   ]
+  },
+  "Il Furgone dei Panini": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "I mastini fiutano {A}: dal furgone parte il profumo di cipolla e i cani si siedono in coda, da clienti.",
+     "{A} lancia tre würstel dal furgone, uno per cane: i mastini non hanno più altri pensieri."
+    ],
+    "perde": [
+     "I cani salgono sul furgone di {A}, spazzolano le provviste e russano sul volante: non si sposta più."
+    ],
+    "ferito": [
+     "{A} si accuccia sotto la piastra per scappare dai cani: il fumo di cipolla fa lacrimare fino a domani."
+    ],
+    "male": [
+     "{A} distrae i mastini con un panino al peperoncino: abbaiano tanto che arrivano le guardie. Fine."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Le guardie inseguono il furgone, {A} mette sulla piastra le salsicce e tutti fanno la fila. ¦ Con scontrino.",
+     "{A} apre il tendone tra le siepi: le guardie ordinano cinque panini e aspettano. Il furgone è già via."
+    ],
+    "perde": [
+     "La piastra del furgone di {A} fa scattare l'antincendio: tutto allagato e motore andato."
+    ],
+    "ferito": [
+     "Guardie in vista, {A} gira la frittata troppo in alto: nel riprenderla al volo si storce il polso."
+    ],
+    "male": [
+     "Il capo delle guardie chiede un panino senza cipolla: {A} ne mette doppia. Lui piange e caccia il furgone."
+    ]
+   },
+   "finale": [
+    "Valigetta sotto i panini, {A} esce col furgone: le guardie alzano la sbarra per un tramezzino.",
+    "Il fumo della griglia copre il cancello: quando passa, {A} è fuori col segreto tra le salsicce."
+   ]
+  },
+  "Il Camioncino dello Zucchero Filato": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "I mastini puntano il camioncino: {A} lancia tre nuvole rosa e loro restano impigliati, felici.",
+     "Coi cani vicini, {A} avvia la macchina dello zucchero: una nebbia rosa copre ogni cosa e profuma di fiera."
+    ],
+    "perde": [
+     "I mastini leccano il camioncino di {A} fino a mangiarsi le gomme: non si muove più."
+    ],
+    "ferito": [
+     "{A} scappa dai cani dentro la nuvola rosa e ne respira mezza: tosse dolce per tutta la sera."
+    ],
+    "male": [
+     "La nuvola rosa del camioncino si alza fino alla festa: le guardie seguono la scia e trovano {A}."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Guardie in arrivo: {A} spara zucchero filato e restano incollate l'una all'altra in un grosso bouquet.",
+     "{A} regala alle guardie un bastoncino rosa ciascuna: mentre leccano, il camioncino sparisce tra le siepi."
+    ],
+    "perde": [
+     "La macchina dello zucchero si inceppa e riempie la cabina: il camioncino di {A} è un batuffolo."
+    ],
+    "ferito": [
+     "Zucchero ovunque: {A} si lecca via una barba rosa intera e si ritrova col mal di pancia."
+    ],
+    "male": [
+     "{A} incolla una nuvola rosa alla giacca del capo guardia: lui si offende e indica il cancello."
+    ]
+   },
+   "finale": [
+    "Valigetta in una nuvola rosa, {A} arriva al portone: le guardie spalancano pur di non appiccicarsi.",
+    "Perfidi lecca la scia rosa del camioncino di {A} e si accorge tardi che il segreto è partito."
+   ]
+  },
+  "La Canoa": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "I mastini arrivano alla riva, {A} spinge la canoa nel laghetto e loro restano a guardare coi piedi asciutti.",
+     "{A} rovescia la canoa e ci si nasconde sotto: i mastini ci salgono e uno ci fa un pisolino."
+    ],
+    "perde": [
+     "I mastini afferrano la canoa di {A} e se la portano via come un bastone gigante."
+    ],
+    "ferito": [
+     "Scappando dai cani, {A} rema solo da un lato: per tutta la sera cammina girando a sinistra."
+    ],
+    "male": [
+     "{A} rema sul viale con la canoa per fuggire: lo stridio sulla ghiaia chiama le guardie. Fine."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Le guardie inseguono {A} lungo il canale: una pagaiata forte e sono bagnate fino alla cravatta.",
+     "{A} scivola in canoa sotto il ponticello, le guardie guardano sopra il ponte e non sotto. ¦ Classico."
+    ],
+    "perde": [
+     "La canoa trova il fondo fangoso del laghetto e resta incollata: {A} la saluta e scappa a piedi."
+    ],
+    "ferito": [
+     "{A} passa sotto i salici con la canoa per seminare le guardie: ora starnutisce foglie."
+    ],
+    "male": [
+     "La canoa gira su se stessa nel laghetto e torna sempre davanti alle guardie: al terzo giro pescano {A}."
+    ]
+   },
+   "finale": [
+    "Valigetta a prua, {A} rema in canoa fino allo scarico del laghetto e sbuca nel fiume, fuori dalla villa.",
+    "Perfidi aspetta {A} al portone, ma il segreto sta già scendendo il torrente in canoa, a colpi di pagaia."
+   ]
+  },
+  "La Barca a Vela": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "I mastini arrivano: un colpo di vento gonfia la vela e la barca di {A} parte, lasciandoli sulla riva.",
+     "Coi cani sul pontile, {A} stende la vela come una tenda: i mastini ci entrano e fanno il riposino."
+    ],
+    "perde": [
+     "I mastini strappano la vela per giocare: la barca di {A} resta in mezzo al laghetto a far girare il timone."
+    ],
+    "ferito": [
+     "Il palo della vela gira di colpo mentre {A} scappa dai cani: ora ha il collo che guarda sempre a destra."
+    ],
+    "male": [
+     "Manca il vento, la barca è ferma: i cani abbaiano finché le guardie non vengono a prendere {A}."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "{A} cambia rotta di colpo: il palo della vela spazza il pontile e le guardie finiscono in acqua in fila.",
+     "La vela si gonfia e la barca di {A} attraversa il laghetto: le guardie corrono intorno e arrivano tardi."
+    ],
+    "perde": [
+     "La barca a vela di {A} si arena tra le ninfee e il vento se ne va insieme alla speranza."
+    ],
+    "ferito": [
+     "{A} tira troppo la fune della vela per scappare: ora ha le braccia lunghe come remi."
+    ],
+    "male": [
+     "Le guardie soffiano forte nella vela al contrario: la barca torna indietro e {A} approda tra le loro scarpe."
+    ]
+   },
+   "finale": [
+    "Vela gonfia e segreto sotto coperta: {A} scivola fuori dal parco sul fiume. Perfidi soffia invano.",
+    "Il Commendatore vede una vela bianca sparire nel fiume: {A} si porta via il segreto, piano e sicuro."
+   ]
+  },
+  "La Moto del Postino": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "I mastini odiano il postino: {A} lancia in aria le cartoline e loro saltano a morderle. ¦ Vecchie abitudini.",
+     "{A} lancia una lettera in ogni cassetta del viale: i tre mastini vanno a prenderle una per una."
+    ],
+    "perde": [
+     "I mastini, fedeli alla tradizione, fanno a pezzi borsa e sella: la moto di {A} non va più."
+    ],
+    "ferito": [
+     "Coi cani dietro, {A} frena e finisce di testa nel sacco delle cartoline: torcicollo da postino."
+    ],
+    "male": [
+     "{A} suona il campanello della moto del postino davanti ai cani: abbaiano in coro e la guardia arriva. Fuori."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "{A} consegna alle guardie una raccomandata urgente: si fermano a firmare e la moto del postino è già lontana.",
+     "{A} semina cartoline nelle siepi: le guardie si fermano a leggere «Saluti da Rimini», commosse."
+    ],
+    "perde": [
+     "Il vento gonfia le borse della moto di {A}, che decolla e atterra nel laghetto."
+    ],
+    "ferito": [
+     "La moto del postino si ferma a ogni cassetta per abitudine: {A} batte il mento e ora parla a denti stretti."
+    ],
+    "male": [
+     "La «raccomandata» di {A} è un volantino di materassi: la guardia lo legge e indica il cancello."
+    ]
+   },
+   "finale": [
+    "Valigetta nella borsa della posta, {A} saluta Perfidi dalla moto e recapita il segreto alla sua agenzia.",
+    "Il postino ha sempre fretta, le guardie lo sanno e aprono: {A} passa col segreto tra le bollette."
+   ]
+  },
+  "La Bici Elettrica": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "I mastini inseguono in salita: la bici elettrica spinge e {A} sale fischiettando. ¦ Loro no.",
+     "Coi cani alle ruote, {A} mette la massima spinta: la bici schizza e i tre restano a corto di fiato."
+    ],
+    "perde": [
+     "La bici di {A} resta senza batteria sul più bello: i cani se la portano via come un giocattolo."
+    ],
+    "ferito": [
+     "{A} mette il turbo sulla bici elettrica: scappa dai cani ma resta con le ginocchia a molla."
+    ],
+    "male": [
+     "La bici elettrica fa bip bip per la batteria scarica: i cani abbaiano e le guardie trovano {A}."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Guardie in salita dietro, {A} pedala appena e la bici fa il resto: loro arrivano in cima senza fiato.",
+     "La bici elettrica di {A} non fa rumore: passa accanto alle guardie mentre sbadigliano."
+    ],
+    "perde": [
+     "La batteria si scalda e fuma: la bici di {A} va a rinfrescarsi nella fontana e non torna più."
+    ],
+    "ferito": [
+     "La bici di {A} parte da ferma come un razzo: ora ha il sorriso aperto dal vento e gli occhi a fessura."
+    ],
+    "male": [
+     "La batteria finisce a metà del vialetto: {A} spinge a mano e le guardie offrono un passaggio... fuori."
+    ]
+   },
+   "finale": [
+    "Col segreto nel portapacchi, {A} fila su per la collina in bici elettrica. Perfidi ansima.",
+    "Zitta zitta, la bici di {A} infila il portone col segreto: il Commendatore se ne accorge a colazione."
+   ]
+  },
+  "Il Muletto": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "{A} infila le forche del muletto sotto i mastini e li alza sul bancale: guardano giù, buonissimi.",
+     "{A} fa un muro di cassette col muletto: i mastini lo annusano da fuori, perplessi."
+    ],
+    "perde": [
+     "I mastini si siedono tutti sulle forche del muletto di {A}: si ribalta in avanti e resta lì."
+    ],
+    "ferito": [
+     "{A} fugge dai cani in retromarcia, bip bip bip: ora fa bip anche quando cammina."
+    ],
+    "male": [
+     "Il bip bip della retromarcia chiama cani e guardie insieme: trovare {A} diventa facile. Fine."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Le guardie bloccano il vialetto: il muletto di {A} le solleva su un bancale e le posa in cima alla siepe.",
+     "{A} mette la statua di Perfidi in mezzo al vialetto: le guardie si fermano a salutarla. Via libera."
+    ],
+    "perde": [
+     "Il muletto di {A} prende un sasso, pianta le forche nel prato e resta lì come un monumento."
+    ],
+    "ferito": [
+     "{A} alza il muletto troppo in alto per scappare dalle guardie e batte la testa sul ramo: vede le stelline."
+    ],
+    "male": [
+     "Col muletto, {A} solleva per sbaglio il gazebo della festa: sotto ci sono tutti gli invitati. Si esce."
+    ]
+   },
+   "finale": [
+    "Valigetta sulle forche, {A} solleva la sbarra col muletto ed esce pianissimo, a testa alta.",
+    "Il muletto di {A} alza Perfidi sul bancale fin sul tetto e se ne va col segreto, bip bip, dal portone."
+   ]
+  },
+  "Il Rullo Compressore": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "I mastini arrivano: {A} avanza col rullo così piano e così grosso che loro preferiscono cambiare parco.",
+     "Coi cani addosso, {A} passa col rullo su un sacco di biscotti: diventa un tappeto di briciole. Festa canina."
+    ],
+    "perde": [
+     "I mastini si sdraiano davanti al rullo e {A} si ferma per non disturbarli: il motore si spegne per noia."
+    ],
+    "ferito": [
+     "Sul rullo vibrante, {A} scappa dai cani lentissimo: ora trema anche la voce."
+    ],
+    "male": [
+     "Il rullo fa fracasso e va piano: le guardie arrivano col caffè in mano e riaccompagnano {A} a casa."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Il rullo di {A} avanza e le guardie indietreggiano piano piano fino a finire nel laghetto.",
+     "{A} passa col rullo sugli gnomi di gesso: le guardie si fermano in lutto a raccogliere i cappellini."
+    ],
+    "perde": [
+     "Il rullo di {A} sprofonda nel prato morbido: ormai è una rotonda per le formiche."
+    ],
+    "ferito": [
+     "Il rullo va così piano che {A} si appisola e sbatte il mento sul volante."
+    ],
+    "male": [
+     "Il rullo di {A} appiattisce la statua preferita di Perfidi: il Commendatore accompagna fuori chi guida."
+    ]
+   },
+   "finale": [
+    "Valigetta in cabina, {A} avanza col rullo verso il portone: lo stende come un tappeto ed esce.",
+    "Il rullo di {A} porta via il segreto a un metro al minuto e Perfidi non ha il coraggio di fermarlo."
+   ]
+  },
+  "La Betoniera": {
+   "tag": "r",
+   "cani": {
+    "ok": [
+     "I mastini arrivano, {A} entra nella betoniera vuota e gira piano: il profumo sparisce e i cani si perdono.",
+     "{A} rovescia un po' di cemento sul prato: i mastini si incantano a guardare le proprie impronte."
+    ],
+    "perde": [
+     "I mastini fanno correre il tamburo della betoniera di {A} come una ruota: il motore fonde."
+    ],
+    "ferito": [
+     "{A} si nasconde nel tamburo per scampare ai cani: un giro di troppo e ora vede tutto che ruota."
+    ],
+    "male": [
+     "La betoniera gira rumorosa come un tamburo di guerra: i cani ululano e le guardie accompagnano {A} fuori."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "La betoniera di {A} rovescia cemento sul vialetto: le guardie restano in posa. ¦ Statue nuove.",
+     "Il tamburo della betoniera di {A} gira e schizza le guardie di grigio: tutte tornano a cambiarsi lo smoking."
+    ],
+    "perde": [
+     "La betoniera di {A} sprofonda nel prato molle: più gira, più affonda, fino al volante."
+    ],
+    "ferito": [
+     "Le guardie vicine, {A} si sporge dalla betoniera e finisce col naso nel cemento: ora ha il naso duro."
+    ],
+    "male": [
+     "Il cemento si asciuga mentre {A} parla con le guardie: scarpe piantate, serata finita."
+    ]
+   },
+   "finale": [
+    "Valigetta nel tamburo, al sicuro, {A} lascia dietro un tappeto di cemento fresco e le guardie restano lì.",
+    "La betoniera di {A} sfonda il portone pianissimo: il segreto gira nel tamburo e Perfidi si dispera."
+   ]
+  },
+  "L'Auto degli Sposi": {
+   "tag": "r",
+   "cani": {
+    "ok": [
+     "Le lattine dell'auto degli sposi tintinnano: {A} le stacca e le lancia, i mastini corrono in fondo al viale.",
+     "Coi cani dietro, {A} lancia il riso dall'auto degli sposi: i mastini lo leccano chicco per chicco."
+    ],
+    "perde": [
+     "I mastini si aggrappano alle lattine e tirano: l'auto degli sposi di {A} si smonta nastro per nastro."
+    ],
+    "ferito": [
+     "Scappando dai cani, {A} si avvolge nei nastri dell'auto: un fiocco troppo stretto in vita e arriva il singhiozzo."
+    ],
+    "male": [
+     "Le lattine dell'auto fanno un fracasso di nozze: gli invitati escono col riso e riconoscono {A}. Fuori."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Guardie dietro: {A} strombazza dall'auto degli sposi e tutte si fermano a fare le congratulazioni.",
+     "{A} lancia il bouquet dall'auto: le guardie si azzuffano per prenderlo e nessuna insegue più."
+    ],
+    "perde": [
+     "L'auto degli sposi di {A} finisce nella fontana con un tuffo di nastri e non ne esce più."
+    ],
+    "ferito": [
+     "{A} si sporge dall'auto degli sposi per salutare le guardie e il riso entra in un orecchio."
+    ],
+    "male": [
+     "Una guardia chiede dov'è la dolce metà: {A} non sa rispondere, controllo dei documenti e via a casa."
+    ]
+   },
+   "finale": [
+    "Valigetta sul sedile posteriore, {A} esce coi clacson e le guardie alzano la sbarra gridando «auguri!».",
+    "Lattine che suonano, nastri che volano: {A} parte col segreto e Perfidi, commosso, sventola il fazzoletto."
+   ]
+  },
+  "Il Pick-up": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "I mastini si avvicinano: {A} butta dal cassone tre balle di fieno e i cani ci si rotolano dentro.",
+     "{A} accende la musica country del pick-up e i tre mastini si mettono a ululare in coro."
+    ],
+    "perde": [
+     "I cani saltano nel cassone del pick-up e si accampano: {A} glielo lascia e scappa a piedi."
+    ],
+    "ferito": [
+     "{A} si nasconde nel fieno del cassone coi cani intorno: ora ha paglia nel colletto e prurito ovunque."
+    ],
+    "male": [
+     "{A} lancia il cappello da cowboy per distrarre i cani: i mastini lo riportano alle guardie. Fine della festa."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "{A} abbassa la sponda del pick-up: le balle rotolano sul prato e le guardie finiscono a gambe all'aria.",
+     "Il pick-up di {A} attraversa la fontana: le guardie restano fradice e il cassone fa da piscina."
+    ],
+    "perde": [
+     "Il pick-up di {A} urta una statua di Perfidi: il cassone si stacca e il motore si spegne."
+    ],
+    "ferito": [
+     "Sul pick-up in fuga, {A} si sporge per cantare e prende un moscerino in gola: voce da rana."
+    ],
+    "male": [
+     "La musica country del pick-up è a tutto volume: le guardie la seguono e trovano {A} che canta. Fuori."
+    ]
+   },
+   "finale": [
+    "Valigetta sotto il fieno, {A} sfonda la staccionata col pick-up e sparisce nei campi col segreto.",
+    "Il pick-up di {A} attraversa il frutteto con la musica a palla: Perfidi balla, e il segreto se ne va."
+   ]
+  },
+  "La Slitta coi Cani": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "I mastini si parano davanti: {A} libera i cani da slitta, che li invitano a giocare a rincorrersi.",
+     "Coi mastini addosso, {A} grida «mush!» e la slitta sfreccia sull'erba: i tre restano col muso per aria."
+    ],
+    "perde": [
+     "I cani da slitta fanno amicizia coi mastini e si sdraiano con loro: la slitta di {A} non parte più."
+    ],
+    "ferito": [
+     "{A} sbanda con la slitta per scappare dai mastini: ora ha l'erba in bocca e le ginocchia verdi."
+    ],
+    "male": [
+     "I mastini e i cani da slitta ululano in coro: le guardie corrono a sentire e trovano {A}."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "La slitta di {A} scivola sul prato tra gli irrigatori: le guardie pattinano e perdono il passo.",
+     "Guardie in arrivo: i cani da slitta fanno lo sgambetto a tutte e {A} passa tra le siepi."
+    ],
+    "perde": [
+     "D'estate la slitta di {A} si arena sul vialetto di ghiaia: i cani se ne vanno all'ombra."
+    ],
+    "ferito": [
+     "I cani della slitta vedono un gatto e partono a razzo: {A} resta con le braccia allungate."
+    ],
+    "male": [
+     "La slitta di {A} piomba nella cucina della festa: i cani prendono la salsiccia, le guardie chi guida."
+    ]
+   },
+   "finale": [
+    "Valigetta nel sacco, {A} grida «via!», i cani tirano e la slitta passa il portone. Perfidi resta a piedi.",
+    "La slitta di {A} corre sul prato col segreto e sei cani che abbaiano: il Commendatore si fa da parte."
+   ]
+  },
   "Il Triciclo": {
    "tag": "",
    "cani": {
@@ -3708,6 +4929,635 @@ window.SG_ASTA_VILLA = {
     "Lacci stretti e via: {A} fila fuori col segreto, le guardie con la lingua di fuori."
    ]
   },
+  "La Bici con le Rotelle": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "I mastini ringhiano: {A} suona il campanellino della bici con le rotelle e loro scodinzolano inteneriti.",
+     "{A} mette i biscotti nel cestino della bici: i mastini la spingono su per la salita, felici."
+    ],
+    "perde": [
+     "Un mastino stacca una rotella: la bici di {A} cade in un cespuglio e ci resta."
+    ],
+    "ferito": [
+     "{A} pedala come una furia contro i cani sulla bici con le rotelle: ora ha le gambe a ciambella."
+    ],
+    "male": [
+     "I nastri sul manubrio sventolano, le guardie ridono e poi riconoscono {A}. Fine della festa."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Le guardie inseguono {A} sulla bici con le rotelle, poi si commuovono e fanno il tifo dai lati. ¦ Forza!",
+     "{A} non cade mai grazie alle rotelle: attraversa il ponte di corda e le guardie finiscono nel laghetto."
+    ],
+    "perde": [
+     "Le rotelle si incastrano nel tombino: la bici resta piantata e {A} si allontana a piedi tra le siepi."
+    ],
+    "ferito": [
+     "{A} scappa a rotta di collo sulla bici e i nastri rosa fanno il solletico: starnuti a raffica."
+    ],
+    "male": [
+     "La bici con le rotelle va così piano che la guardia la raggiunge camminando e riporta {A} a casa."
+    ]
+   },
+   "finale": [
+    "Valigetta nel cestino, {A} pedala verso casa: le guardie applaudono la prima uscita senza aiuto.",
+    "Perfidi vede i nastri rosa sul manubrio e sorride: saluta con la mano mentre {A} porta via il segreto."
+   ]
+  },
+  "La Cyclette": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "I mastini arrivano: {A} pedala sulla cyclette come una furia e loro si fermano a fare il tifo, seduti.",
+     "{A} attacca un biscotto al pedale della cyclette: i mastini girano la testa a tempo, ipnotizzati."
+    ],
+    "perde": [
+     "La cyclette di {A} diventa la giostra dei mastini, che girano i pedali a turno e non la restituiscono."
+    ],
+    "ferito": [
+     "{A} pedala sulla cyclette per scappare dai cani: non va avanti e ora ha le cosce che tremano."
+    ],
+    "male": [
+     "La cyclette resta ferma e cigola fortissimo: le guardie seguono il cigolio e trovano {A}. Fine corsa."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "{A} molla la cyclette in cima alla discesa e ci salta su: le guardie si scansano. ¦ Finalmente va.",
+     "{A} si mette sulla cyclette in tuta e finge il corso di fitness: le guardie salutano e passano oltre."
+    ],
+    "perde": [
+     "Il pedale della cyclette si stacca e finisce nel laghetto: senza pedale, {A} deve abbandonarla."
+    ],
+    "ferito": [
+     "{A} scende il prato a razzo sulla cyclette: ora le ginocchia continuano a pedalare da sole."
+    ],
+    "male": [
+     "«Quanti chilometri oggi?» {A} risponde «Con che?»: il corso era finto e le guardie indicano l’uscita."
+    ]
+   },
+   "finale": [
+    "Valigetta nel cestello, {A} pedala giù per la discesa: la cyclette finalmente si muove, e fino a casa.",
+    "La cyclette prende la strada in pendenza come una slitta: {A} porta via il segreto e saluta il Commendatore."
+   ]
+  },
+  "I Trampoli": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "I mastini saltano, ma {A} è già sui trampoli: le loro zampe arrivano solo alle caviglie di legno.",
+     "{A} lega un biscotto a un trampolo: i mastini ci girano attorno finché crollano dal sonno."
+    ],
+    "perde": [
+     "I mastini si mettono a rosicchiare i trampoli come grissini: {A} scende per tempo e restano segatura."
+    ],
+    "ferito": [
+     "Sui trampoli coi cani dietro, {A} traballa per un quarto d'ora: ora ondeggia anche da terra."
+    ],
+    "male": [
+     "{A} inciampa coi trampoli in una cuccia e atterra sul tavolo del Commendatore: la festa si volta. Fuori."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Le guardie frugano dietro le siepi: {A} le scavalca con un passo di trampolo e va dall'altra parte.",
+     "{A} attraversa il laghetto sui trampoli senza bagnarsi: le guardie vanno dietro e finiscono in acqua."
+    ],
+    "perde": [
+     "Un trampolo di {A} finisce in una buca di talpa e si spezza: l'altro da solo non serve a niente."
+    ],
+    "ferito": [
+     "Sui trampoli in fuga, {A} passa sotto un ramo basso: ora ha un'ammaccatura a forma di mela."
+    ],
+    "male": [
+     "Sui trampoli {A} si vede da mezzo parco: le guardie puntano le torce in alto. Fine del gioco."
+    ]
+   },
+   "finale": [
+    "Valigetta in mano, {A} scavalca il muro di cinta con due passi di trampolo. Perfidi guarda in su, muto.",
+    "Il portone è chiuso: {A} lo scavalca sui trampoli col segreto, e il Commendatore deve alzare gli occhi."
+   ]
+  },
+  "Il Carrello Portavaligie": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "{A} fa salire i mastini sul carrello dorato come valigie e li spinge dritto al loro albergo.",
+     "Coi cani alle calcagna, {A} si appende alla sbarra del carrello e si tiene in alto, fuori dalle zampe."
+    ],
+    "perde": [
+     "I mastini si rincorrono intorno al carrello dorato di {A}, lo ribaltano e ne restano le rotelle."
+    ],
+    "ferito": [
+     "Scappando dai cani sul carrello, {A} urta la sbarra di naso: ora è gonfio come una prugna."
+    ],
+    "male": [
+     "Il carrello stride sul marmo: il portiere arriva e cerca {A} tra le prenotazioni. Non c'è. Fuori."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "{A} spinge il carrello e ci salta sopra in discesa: le guardie corrono dietro e si arrendono a metà.",
+     "{A} carica una guardia sul carrello dorato come un bagaglio e la spedisce giù per il prato. ¦ Che servizio."
+    ],
+    "perde": [
+     "Il carrello di {A} scappa giù per il prato e si tuffa nella fontana, dorato e inutile."
+    ],
+    "ferito": [
+     "{A} scappa sul carrello e si aggancia il colletto alla sbarra: ora ha il collo di una giraffa."
+    ],
+    "male": [
+     "Una guardia chiede a {A} di portare le sue valigie: cadono, si aprono, dentro non c'è nulla. Fuori."
+    ]
+   },
+   "finale": [
+    "Valigetta tra le altre valigie, {A} spinge il carrello fino al taxi e il portiere apre il portone.",
+    "Il Commendatore, da buon padrone di casa, lascia passare il carrello di {A}: dentro c'è il suo segreto."
+   ]
+  },
+  "Il Letto con le Rotelle": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "I mastini annusano il letto con le rotelle di {A}: sembra la loro cuccia, ci salgono sopra e russano.",
+     "{A} si tira la coperta sulla testa: i mastini passano oltre e il letto scivola piano in discesa."
+    ],
+    "perde": [
+     "I mastini si impadroniscono del letto, cuscini compresi: {A} scende e li lascia dormire in pace."
+    ],
+    "ferito": [
+     "Nel letto, {A} si nasconde dai cani sotto le coperte: esce con un torcicollo da cuscino sbagliato."
+    ],
+    "male": [
+     "Il cuscino lanciato da {A} scoppia: le guardie seguono le piume fino al letto. Si va a casa."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Il letto di {A} parte in discesa: le guardie saltano via e nessuno osa svegliare chi dorme.",
+     "Guardie in cerca: {A} si sdraia nel letto tra le siepi e loro fanno «sssh» e passano in punta di piedi."
+    ],
+    "perde": [
+     "Il letto di {A} non frena: finisce nel laghetto e il materasso si gonfia d'acqua."
+    ],
+    "ferito": [
+     "In fuga a letto, {A} finisce contro la fontana e si ritrova un ginocchio a palla."
+    ],
+    "male": [
+     "{A} si addormenta durante la fuga nel letto: le guardie lo portano fuori con tutto il materasso. ¦ Sogni d'oro."
+    ]
+   },
+   "finale": [
+    "Valigetta sotto il cuscino, {A} fila giù in discesa fino alla strada. Perfidi resta in vestaglia.",
+    "Per non svegliare il letto che russa le guardie alzano la sbarra: {A} sfila fuori col segreto."
+   ]
+  },
+  "Lo Scatolone in Discesa": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "I mastini arrivano: {A} si infila sotto lo scatolone e i tre annusano la scritta «fragile». Rispettosi.",
+     "Coi cani sulla collinetta, {A} salta nello scatolone e scivola giù: i mastini rotolano dietro."
+    ],
+    "perde": [
+     "I mastini riducono lo scatolone in coriandoli: {A} resta a guardare i pezzi volare."
+    ],
+    "ferito": [
+     "Giù per la discesa nello scatolone, {A} scappa dai cani e frena di faccia: naso da pugile."
+    ],
+    "male": [
+     "Lo scatolone di {A} starnutisce: i cani abbaiano e le guardie sollevano il coperchio. Fine."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Le guardie vedono scendere lo scatolone di {A}: pensano a un pacco e lo lasciano passare.",
+     "{A} scivola giù nello scatolone e falcia le guardie agli stivali: volano a gambe all'aria."
+    ],
+    "perde": [
+     "Lo scatolone di {A} si bagna nell'erba e si disfa in una pappa marrone."
+    ],
+    "ferito": [
+     "Lo scatolone di {A} si schianta contro la fontana: la schiena resta piegata come un cartone."
+    ],
+    "male": [
+     "La guardia delle consegne vuole firmare il pacco: dentro c'è {A}. Pacco rispedito al mittente."
+    ]
+   },
+   "finale": [
+    "Valigetta sotto il braccio, {A} si fa spedire giù in discesa fino alla strada, con bollino «fragile».",
+    "Perfidi vede uno scatolone scivolare fuori dal parco: dentro ci sono il suo segreto e {A}, che fa ciao."
+   ]
+  },
+  "L'Auto di Cartapesta": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "Cani in arrivo: {A} si mette addosso l'auto di cartapesta come un guscio. Sembra una tartaruga.",
+     "{A} lascia l'auto di cartapesta come sagoma: i tre abbaiano a quella e nessuno guarda la siepe."
+    ],
+    "perde": [
+     "I mastini si litigano l'auto di {A}: strappo, strappo, e restano solo giornali bagnati."
+    ],
+    "ferito": [
+     "{A} si nasconde dai cani sotto la carta: l'odore di colla fresca scatena starnuti a ripetizione."
+    ],
+    "male": [
+     "I cani fiutano la colla di farina e sfondano l'auto di carta: ed ecco {A} col volante in mano. Fine."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Da lontano sembra vera: le guardie rincorrono l'auto di cartapesta vuota e {A} va dall'altra parte.",
+     "{A} solleva l'auto di cartapesta in braccio, passa sul ponticello e le guardie cercano ancora le ruote."
+    ],
+    "perde": [
+     "Comincia a piovere: l'auto di cartapesta di {A} si affloscia in un mucchio di poltiglia."
+    ],
+    "ferito": [
+     "Un irrigatore centra l'auto di carta: {A} ne esce a mollo e con un raffreddore fulminante."
+    ],
+    "male": [
+     "Una guardia si appoggia al cofano di cartapesta e sprofonda dentro: trova {A} col volante in mano. Fine."
+    ]
+   },
+   "finale": [
+    "Valigetta nel bagagliaio di carta, {A} porta l'auto a braccia oltre il muro: Perfidi resta di sasso.",
+    "L'auto di carta rotola verso il portone e le guardie la circondano: {A} esce di lato col segreto."
+   ]
+  },
+  "La Carrozzina delle Bambole": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "{A} si infila nella carrozzina delle bambole, ginocchia al mento: i mastini non capiscono e vanno via.",
+     "Coi cani alle porte, {A} culla la bambola nella carrozzina e canta: i tre mastini si addormentano."
+    ],
+    "perde": [
+     "I mastini rapiscono la bambola e la carrozzina insieme: {A} le vede sparire dietro la siepe."
+    ],
+    "ferito": [
+     "{A} si incastra nella carrozzina per scappare dai cani: ora cammina a passettini come un bebè."
+    ],
+    "male": [
+     "La bambola nella carrozzina urla «mamma!»: la tata trova {A} e chiama le guardie. Passeggiata finita."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "{A} spinge la carrozzina in mezzo alle guardie: si chinano a fare «ghiri ghiri» alla bambola. E passa.",
+     "La carrozzina delle bambole di {A} scende per il prato: le guardie la inseguono per salvare il bebè."
+    ],
+    "perde": [
+     "La carrozzina di {A} perde una ruota sul ponticello e finisce nel laghetto con tanti saluti."
+    ],
+    "ferito": [
+     "{A} fugge in carrozzina giù per il prato, una pigna finisce nel colletto e punge fino a domani."
+    ],
+    "male": [
+     "Una guardia si offre di cambiare il pannolino al bebè della carrozzina: sotto la cuffietta c'è {A}."
+    ]
+   },
+   "finale": [
+    "{A} spinge la carrozzina col segreto sotto la copertina: le guardie aprono piano per non svegliare.",
+    "Il Commendatore fa «bu bu» alla bambola nella carrozzina di {A}: sotto il cuscino c'è il suo segreto."
+   ]
+  },
+  "Il Carrello dei Dolci": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "Tre bignè lanciati dal carrello dei dolci di {A} e ai mastini non interessa più nient'altro.",
+     "{A} si infila sotto la tovaglia del carrello: i mastini leccano la panna e non cercano altro."
+    ],
+    "perde": [
+     "I cani spazzolano il carrello dei dolci di {A} fino alle ruote, poi si portano via pure quelle."
+    ],
+    "ferito": [
+     "Dai cani, {A} si ripara dietro la torta, ne ingoia mezza per non farsi vedere: mal di pancia glassato."
+    ],
+    "male": [
+     "I bignè rotolano, i mastini corrono, il carrello si rovescia: tutti gli occhi su {A}. Si esce, dolce compreso."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Guardie dietro: {A} rovescia i bignè sul vialetto e loro slittano come sulle biglie, una dopo l'altra.",
+     "{A} offre una fetta al capo delle guardie: lui chiude gli occhi per gustarla e il carrello sparisce."
+    ],
+    "perde": [
+     "Il carrello di {A} scappa giù per la discesa e finisce nel laghetto: restano a galla le ciliegine."
+    ],
+    "ferito": [
+     "In fuga, {A} spinge il carrello e inciampa: atterra di naso sulle meringhe, che erano durissime."
+    ],
+    "male": [
+     "Il carrello cigola come un gatto malato: le guardie vengono a vedere e trovano {A}, bocca piena. Fine."
+    ]
+   },
+   "finale": [
+    "Valigetta sotto la torta a tre piani, {A} spinge il carrello fuori tra gli inchini delle guardie.",
+    "«Il dolce è per il signor sindaco!», annuncia {A} col carrello. Perfidi apre il portone e il segreto se ne va."
+   ]
+  },
+  "Il Salvagente a Forma di Fenicottero": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "I mastini ringhiano sulla riva: {A} spinge il fenicottero in acqua e galleggia al sicuro nel laghetto.",
+     "Coi cani vicini, un fenicottero vero vede quello gonfiabile di {A} e li scaccia a beccate. Gelosia."
+    ],
+    "perde": [
+     "I mastini azzannano il collo del salvagente: psss, e il fenicottero di {A} diventa un tappetino."
+    ],
+    "ferito": [
+     "Scappando dai cani, {A} si ritrova il collo del fenicottero annodato in vita: respiro a singhiozzo."
+    ],
+    "male": [
+     "Il fenicottero si sgonfia con una pernacchia infinita: le guardie vengono a vedere e trovano {A}."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Le guardie corrono intorno al laghetto, {A} resta al centro sul fenicottero a fare il bagno. Loro girano.",
+     "Il fenicottero di {A} scivola sull'erba come una slitta: le guardie ci provano e cadono."
+    ],
+    "perde": [
+     "Il collo del fenicottero si sgonfia in mezzo al laghetto: {A} raggiunge la riva a nuoto senza di lui."
+    ],
+    "ferito": [
+     "{A} si aggrappa al becco del fenicottero durante la fuga: il becco scatta e pizzica il naso."
+    ],
+    "male": [
+     "Un fenicottero vero si innamora di quello di gomma e fa un fracasso: le torce puntano su {A}."
+    ]
+   },
+   "finale": [
+    "Valigetta sul fenicottero, {A} si lascia portare dalla corrente fino al fiume. Perfidi resta sul pontile.",
+    "Il salvagente rosa di {A} passa sotto la terrazza col segreto: il Commendatore vede un fenicottero e saluta."
+   ]
+  },
+  "Il Bue Tranquillo": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "I mastini abbaiano al bue: lui sbuffa piano, una volta, e {A} dietro di lui è al sicuro.",
+     "{A} si siede in groppa al bue: un passo al minuto, e i mastini annoiati si addormentano."
+    ],
+    "perde": [
+     "I cani si sdraiano all'ombra del bue: il bue fa lo stesso e non si rialza più. {A} prosegue a piedi."
+    ],
+    "ferito": [
+     "Sul bue coi cani dietro, {A} aspetta un'ora nella stessa posizione: ora ha le gambe addormentate."
+    ],
+    "male": [
+     "Coi cani alle costole il bue si ferma a ruminare: le guardie arrivano con calma e riportano {A} a casa."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Il vialetto è stretto: le guardie non riescono a superare il bue di {A} e tornano indietro. Nessuno lo sposta.",
+     "{A} scende e fa sdraiare il bue davanti al cancelletto: le guardie, dietro, aspettano educatamente."
+    ],
+    "perde": [
+     "Il bue di {A} vede un prato di trifoglio e si ferma a mangiare: non riparte per nessun motivo."
+    ],
+    "ferito": [
+     "In groppa al bue, {A} si gira a guardare le guardie: arriva una codata e ora ha un occhio che lacrima."
+    ],
+    "male": [
+     "Il bue si ferma davanti alle guardie, si volta verso {A} e muggisce forte: guardano tutti. Fine."
+    ]
+   },
+   "finale": [
+    "Valigetta legata al collo del bue, {A} esce pianissimo: nessuno osa sbarrare la strada.",
+    "Perfidi si piazza davanti al bue a braccia aperte: il bue lo sposta piano e porta {A} col segreto in paese."
+   ]
+  },
+  "La Capra": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "La capra di {A} dà una cornata a un secchio, che vola per aria: i mastini battono in ritirata.",
+     "Coi cani addosso, {A} lascia che la capra mangi il collare del capobranco: lui scappa e gli altri dietro."
+    ],
+    "perde": [
+     "Nel prato dei cani la capra di {A} si mette a brucare con loro: ormai è del branco."
+    ],
+    "ferito": [
+     "{A} scappa in groppa alla capra, che salta la siepe: ora ha il fondoschiena pieno di spine."
+    ],
+    "male": [
+     "La capra bela a squarciagola davanti ai cani: le guardie accorrono e trovano {A} a fianco. Fine."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "La capra di {A} mangia i cappelli delle guardie uno dopo l'altro: si fermano per recuperarli.",
+     "Guardie in fila sul vialetto: la capra di {A} prende la rincorsa e le spinge nel laghetto a testate."
+    ],
+    "perde": [
+     "Sul tetto del gazebo sale la capra di {A} e non scende più. ¦ Ottimo panorama."
+    ],
+    "ferito": [
+     "A furia di assaggiare, la capra di {A} mordicchia un ginocchio: ora si cammina zoppicando."
+    ],
+    "male": [
+     "La capra divora la siepe che nasconde {A}: rimangono la capra, le guardie e nessun riparo. Fine."
+    ]
+   },
+   "finale": [
+    "La capra apre un varco a testate nella siepe e {A} esce col segreto. Perfidi piange la siepe.",
+    "La capra di {A} mangia il nastro della sbarra, che resta alzata: il segreto se ne va belando."
+   ]
+  },
+  "Il Motorino che Fa i Trenta": {
+   "tag": "r",
+   "cani": {
+    "ok": [
+     "I mastini sentono il rombo mostruoso del motorino di {A} e si nascondono, ignari che fa i trenta.",
+     "{A} fa un giretto lentissimo: i mastini trottano accanto, sembra la passeggiata serale."
+    ],
+    "perde": [
+     "I mastini mordono la marmitta: il motorino di {A} tossisce, fa l'ultimo botto e non riparte."
+    ],
+    "ferito": [
+     "{A} scappa dai cani col casco enorme: non vede il ramo e ora ha un bernoccolo sotto il casco."
+    ],
+    "male": [
+     "Il motorino urla come un aereo ma va a trenta: le guardie lo raggiungono a piedi e fermano {A}. Fine."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Il rumore è da moto da corsa: le guardie si tuffano nelle siepi per non farsi investire. {A} va a trenta.",
+     "{A} accende il motorino e le guardie corrono verso il rombo, dall'altra parte: l'eco le inganna."
+    ],
+    "perde": [
+     "In salita il motorino di {A} si arrende, scivola indietro e finisce nel laghetto con le bollicine."
+    ],
+    "ferito": [
+     "A trenta l'ora, in piena fuga, {A} incontra un'ape: ora ha il labbro a canotto."
+    ],
+    "male": [
+     "Il casco troppo grande scende sugli occhi e {A} gira in tondo col motorino fino ai piedi delle guardie. Fine."
+    ]
+   },
+   "finale": [
+    "Valigetta sul sellino, {A} se ne va a trenta all'ora: il rumore è tale che nessuno osa avvicinarsi.",
+    "Il motorino di {A} ruggisce verso il paese col segreto: Perfidi manda le guardie a cercare un jet."
+   ]
+  },
+  "La Scopa della Strega": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "{A} arriva con la scopa tra le gambe: i mastini, che delle scope hanno paura, scappano a cuccia.",
+     "Coi cani alle spalle, {A} dà un colpo di scopa per terra: un balzo vero, di un metro, e i tre restano sotto."
+    ],
+    "perde": [
+     "Un mastino scambia la scopa di {A} per un bastone da lancio e la porta in salotto a Perfidi."
+    ],
+    "ferito": [
+     "{A} scappa dai cani a cavallo della scopa per tutto il parco: ora cammina a gambe larghe."
+    ],
+    "male": [
+     "{A} grida «vola!» alla scopa davanti ai cani: non vola, ma l'urlo sveglia la villa intera. Fine."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "{A} corre con la scopa tra le gambe verso le guardie: nel dubbio, scappano loro. ¦ Con la magia non si sa.",
+     "La scopa della strega si alza per un attimo: {A} scavalca la siepe e le guardie restano a bocca aperta."
+    ],
+    "perde": [
+     "La scopa di {A} si spezza in due davanti al laghetto: resta un manico e una spazzola."
+    ],
+    "ferito": [
+     "La scopa di {A} si impunta: capriola nel prato e torcicollo da strega."
+    ],
+    "male": [
+     "La scopa di {A} spazza il vialetto e alza un polverone: la governante viene a vedere chi pulisce. Fine."
+    ]
+   },
+   "finale": [
+    "Valigetta in spalla, {A} punta la scopa come un'asta, salta e scavalca il muro. ¦ Quasi un volo.",
+    "Con la scopa tra le gambe {A} esce dal portone col segreto: nessuna guardia osa fermare una strega."
+   ]
+  },
+  "L'Aquilone Gigante": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "I mastini saltano, ma una folata solleva l'aquilone e {A} penzola a un palmo dai denti.",
+     "{A} fa volare l'aquilone basso: i mastini corrono dietro all'ombra fino in fondo al parco."
+    ],
+    "perde": [
+     "Il vento si porta l'aquilone gigante sopra il mare: {A} si stacca in tempo e lo saluta mentre va."
+    ],
+    "ferito": [
+     "{A} si tiene all'aquilone coi denti per scappare dai cani: ora sorride solo da una parte."
+    ],
+    "male": [
+     "L'aquilone si impiglia sull'antenna: la guardia tira il filo e dall'altro capo c'è {A}. Fine."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Le guardie corrono tra le siepi: {A} si aggrappa all'aquilone e scavalca il labirinto col vento forte.",
+     "{A} lega l'aquilone al gazebo: il vento tira forte e il tendone crolla sulle guardie."
+    ],
+    "perde": [
+     "L'aquilone di {A} si infila tra i rami del platano: nessuno lo tirerà più giù."
+    ],
+    "ferito": [
+     "Il vento sbatte {A} contro la siepe mentre semina le guardie: prurito da foglie fino a domani."
+    ],
+    "male": [
+     "Il vento cala di colpo: {A} atterra con l'aquilone sul tavolo di Perfidi, che indica l'uscita. ¦ Che entrata."
+    ]
+   },
+   "finale": [
+    "Valigetta in spalla, {A} prende il vento e scavalca il muro con l'aquilone. Perfidi salta invano.",
+    "Il Commendatore guarda il rombo colorato allontanarsi: sotto c'è {A} con la valigetta."
+   ]
+  },
+  "La Palla da Ginnastica": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "Boing: {A} rimbalza sopra i mastini con la palla, e a restare sotto sono loro.",
+     "Coi cani dietro, {A} lancia la palla da ginnastica giù per il prato: i tre la rincorrono fino al paese."
+    ],
+    "perde": [
+     "Un dente di mastino buca la palla di {A}: psss, e si affloscia sul prato."
+    ],
+    "ferito": [
+     "{A} rimbalza troppo forte per scappare dai cani: ora fa boing ogni volta che si siede."
+    ],
+    "male": [
+     "Un boing, due, tre: la palla porta {A} proprio sul tavolo della festa. Il Commendatore fa cenno alle guardie."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Guardie in agguato: {A} rimbalza sulla palla sopra la siepe e loro si scontrano tra le foglie.",
+     "La palla di {A} rotola giù per il prato come un bowling: le guardie cadono in fila. ¦ Strike."
+    ],
+    "perde": [
+     "La palla di {A} rimbalza in cima alla statua di Perfidi e ci resta, sul naso."
+    ],
+    "ferito": [
+     "{A} rimbalza contro un albero scappando dalle guardie: ora ha un bernoccolo a forma di palla."
+    ],
+    "male": [
+     "La palla rimbalza nella serra con un fracasso di vasi: le guardie accompagnano {A} fuori."
+    ]
+   },
+   "finale": [
+    "Valigetta stretta al petto, {A} rimbalza sulla palla oltre il muro di cinta. Perfidi resta a saltellare.",
+    "Boing! {A} sorvola il portone col segreto sulla palla e il Commendatore, per prenderla, casca nella fontana."
+   ]
+  },
+  "La Monoposto della Sagra": {
+   "tag": "",
+   "cani": {
+    "ok": [
+     "I mastini arrivano: {A} si siede nella cassa di legno, spinge coi piedi e la discesa la porta via lontano.",
+     "{A} gira il volante finto e fa «brum brum»: i mastini si siedono a guardare il gran premio."
+    ],
+    "perde": [
+     "I mastini rosicchiano la cassa di {A}: resta solo il volante finto, che da solo non va."
+    ],
+    "ferito": [
+     "{A} scappa dai cani nella cassa di legno e una scheggia punge il sedere: ora guida in piedi."
+    ],
+    "male": [
+     "La discesa finisce davanti alla cuccia: la monoposto si sfascia e i mastini portano {A} alle guardie. Fine."
+    ]
+   },
+   "giardino": {
+    "ok": [
+     "Guardie dietro: {A} tira la corda dello sterzo e la monoposto di legno sfreccia tra le statue, in discesa.",
+     "{A} si accuccia tra le cassette di mele con la monoposto: le guardie comprano due mele e se ne vanno."
+    ],
+    "perde": [
+     "La monoposto di {A} salta un gradino e si apre in quattro assi: ottima legna per il camino."
+    ],
+    "ferito": [
+     "Senza freni, la monoposto porta {A} nelle ortiche: ora si gratta dappertutto."
+    ],
+    "male": [
+     "La discesa finisce e in salita la cassa non va: {A} spinge e le guardie aiutano, fino al portone. ¦ Gentili."
+    ]
+   },
+   "finale": [
+    "Valigetta tra le gambe, {A} si lancia in discesa con la monoposto di legno e taglia il traguardo in paese.",
+    "Senza motore, la cassa non fa rumore: {A} scivola sotto il naso di Perfidi col segreto fino in paese."
+   ]
+  },
   "L'Orologio col Laser": {
    "tag": "",
    "laser": {
@@ -4794,6 +6644,567 @@ window.SG_ASTA_VILLA = {
     ],
     "male": [
      "Il sasso di {A} apre gli occhietti davanti al custode del caveau: urlo, allarme e tutti fuori."
+    ]
+   }
+  },
+  "Il Pulsante Rosso che Spegne Tutto": {
+   "tag": "r",
+   "laser": {
+    "ok": [
+     "Raggi laser fino al soffitto: {A} preme il pulsante rosso, salta la corrente e i raggi spariscono. ¦ Pure il frigo.",
+     "Il pulsante di {A} spegne laser e luci: la guardia, che ha paura del buio, chiude gli occhi. Strada libera."
+    ],
+    "perde": [
+     "Nel corridoio dei laser ormai buio, il pulsante rosso di {A} rotola sotto un armadio enorme: addio."
+    ],
+    "ferito": [
+     "Spenti laser e lampadine col pulsante rosso, {A} centra al buio la statua di Perfidi: naso a peperone."
+    ],
+    "male": [
+     "Il pulsante spegne i laser e anche la musica: Perfidi, col ballo a metà, caccia {A} dalla villa."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "La serratura del caveau va a corrente: {A} preme il pulsante rosso e la porta si apre.",
+     "Buio in tutta la villa: la guardia apre il caveau per prendere le candele e {A} entra dietro di lei."
+    ],
+    "perde": [
+     "{A} schiaccia venti volte il pulsante rosso davanti al caveau: si inceppa, fuma e non spegne più niente."
+    ],
+    "ferito": [
+     "Il pulsante rosso spegne pure il riscaldamento: davanti al caveau {A} batte i denti senza fermarsi."
+    ],
+    "male": [
+     "{A} preme il pulsante rosso per il caveau e spegne il freezer: il gelato di Perfidi cola. Subito fuori!"
+    ]
+   }
+  },
+  "Il Satellite Personale": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "Dallo spazio il satellite vede ogni raggio e guida {A} passo passo: due saltini e il corridoio è fatto.",
+     "Il satellite di {A} scova il tasto dei laser dietro il ritratto di Perfidi: un clic e spariscono."
+    ],
+    "perde": [
+     "Tra i laser il satellite di {A} perde il segnale e risale nello spazio a cercarlo. Non tornerà."
+    ],
+    "ferito": [
+     "Il satellite segnala «a destra», ma a destra c'è un vaso: {A} ora ha il mignolo grosso come un fico."
+    ],
+    "male": [
+     "Tra i laser il satellite di {A} grida: «Siete arrivati!». Arrivano anche le guardie, e si va a casa."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "Il satellite di {A} zooma dal cielo sul taccuino della guardia: combinazione del caveau, porta aperta.",
+     "Dal tetto il satellite guarda la tastiera del caveau e suggerisce a {A} i numeri più consumati. Clac!"
+    ],
+    "perde": [
+     "Il satellite di {A} scende per guardare il caveau da vicino e si infila nel camino: fumo e addio."
+    ],
+    "ferito": [
+     "Per far passare il segnale al caveau, {A} tiene un braccio al cielo tutta la notte: ora non scende."
+    ],
+    "male": [
+     "Il satellite di {A} scatta una foto col flash sul caveau: lampo su tutta la villa e rientro a casa."
+    ]
+   }
+  },
+  "Gli Orecchini Microspia": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "Dagli orecchini microspia {A} sente la guardia ripassare: «Il tasto è dietro il vaso». Trovato, spento.",
+     "Negli orecchini {A} sente la guardia borbottare: «I laser fanno pausa ogni tre secondi». Basta contare."
+    ],
+    "perde": [
+     "Un orecchino di {A} cade tra i laser e un raggio lo affetta: nell'altro resta solo un lungo fruscio."
+    ],
+    "ferito": [
+     "Sotto i laser gli orecchini sparano il volume al massimo: {A} ora risponde «eh?» a tutto."
+    ],
+    "male": [
+     "Negli orecchini parte un pettegolezzo così succoso che {A} si volta di scatto e tocca un laser: serata chiusa."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "La guardia ripete il codice del caveau per non scordarlo: gli orecchini di {A} sentono ogni numero. Aperto.",
+     "Negli orecchini di {A} due guardie spettegolano: la chiave del caveau è sotto lo zerbino. Che gentili."
+    ],
+    "perde": [
+     "{A} appoggia un orecchino alla porta del caveau per sentire meglio: scivola in una fessura e ciao."
+    ],
+    "ferito": [
+     "{A} schiaccia l'orecchio al caveau con l'orecchino in mezzo: ora il lobo sembra una polpetta."
+    ],
+    "male": [
+     "L'orecchino di {A} si mette a fischiare davanti al caveau: le guardie corrono e la serata finisce in strada."
+    ]
+   }
+  },
+  "L'Anello Grimaldello": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "{A} gira la pietra dell'anello, spunta la chiavetta e il quadro dei laser si apre. Raggi spenti.",
+     "La guardia dei laser vuole ammirare l'anello di {A} senza luci rosse: spegne tutto per vederlo brillare."
+    ],
+    "perde": [
+     "L'anello di {A} si infila nella fessura del quadro dei laser e ci resta, incastonato per bene."
+    ],
+    "ferito": [
+     "La punta dell'anello scatta sotto i laser: {A} si pizzica il pollice e ora lo tiene sempre all'insù."
+    ],
+    "male": [
+     "L'anello di {A} scintilla come un faro sotto i laser: il riflesso fa scattare l'allarme. Arrivederci."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "Il caveau ha una serratura minuscola: {A} gira la pietra, spunta la chiave e la porta si apre.",
+     "La chiave del caveau è sotto vetro: col diamante dell'anello {A} ci incide un tondo, la prende e apre."
+    ],
+    "perde": [
+     "La chiave dell'anello di {A} si spezza nella serratura del caveau: resta solo la pietra."
+    ],
+    "ferito": [
+     "L'anello di {A} resta agganciato alla maniglia del caveau: tira, tira, e il dito è lungo il doppio."
+    ],
+    "male": [
+     "La guardia del caveau prende l'anello di {A} per una proposta: chiama parenti e fotografi. Fine missione."
+    ]
+   }
+  },
+  "Il Guanto che Copia le Chiavi": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "Il quadro dei laser è chiuso a chiave: {A} sfiora col guanto il mazzo della guardia, copia e spegne.",
+     "{A} stringe la mano alla guardia dei laser mentre lei tiene la chiave: il guanto la copia. Raggi spenti."
+    ],
+    "perde": [
+     "Il guanto di {A} si impiglia nel mazzo della guardia tra i laser: lei se ne va con chiavi e guanto."
+    ],
+    "ferito": [
+     "La chiave dei laser appena fatta dal guanto è bollente: {A} ora soffia sulle dita a ogni passo."
+    ],
+    "male": [
+     "Il guanto copia la chiave della sirena, non dei laser: {A} la gira e sveglia anche i cani. Notte finita."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "Dalla cintura della guardia penzola la chiave del caveau: {A} la sfiora col guanto e apre con la gemella.",
+     "La chiave del caveau sta sotto una campana di vetro col buchino: {A} la sfiora col guanto e ha la gemella."
+    ],
+    "perde": [
+     "Il guanto di {A} copia chiavi su chiavi davanti al caveau finché scoppia: restano dieci ditali di stoffa."
+    ],
+    "ferito": [
+     "Il guanto copia tutto il mazzo del caveau: il peso in tasca regala a {A} un bel mal di schiena."
+    ],
+    "male": [
+     "Il guanto ha copiato la chiave del bagno: {A} trova Perfidi in vasca, che urla. Missione affogata."
+    ]
+   }
+  },
+  "Il Raggio Congelante": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "{A} congela le lampadine dei laser: diventano ghiaccioli e i raggi si spengono.",
+     "Il raggio di {A} ghiaccia il pavimento e si scivola di pancia sotto tutti i laser. ¦ Olimpiadi."
+    ],
+    "perde": [
+     "Il raggio di {A} congela se stesso tra i laser: resta una scatoletta in un cubetto di ghiaccio."
+    ],
+    "ferito": [
+     "{A} scivola sul ghiaccio del suo raggio tra i laser e ora cammina con le gambe a X."
+    ],
+    "male": [
+     "Il raggio di {A} gela un tubo sopra i laser: il tubo scoppia, suona tutto e si torna a casa in slitta."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "{A} ghiaccia la serratura del caveau finché diventa fragile: un colpetto e si sbriciola.",
+     "Il raggio di {A} congela il caveau: la porta si restringe per il freddo e si apre uno spiraglio."
+    ],
+    "perde": [
+     "Il raggio di {A} si scarica sulla porta del caveau con un triste «pffft»."
+    ],
+    "ferito": [
+     "La porta del caveau gela e la mano di {A} ci resta appiccicata: ora ha il palmo rosso fragola."
+    ],
+    "male": [
+     "Il lampadario del caveau, gelato da {A}, piove a cubetti: che fracasso! Si pattina fino al cancello."
+    ]
+   }
+  },
+  "La Pillola che Rimpicciolisce": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "I laser partono a un palmo da terra: {A} manda giù la pillola, taglia matita, e ci passa sotto.",
+     "Con la pillola {A} si riduce a un tappo, monta su una formica e passa sotto i laser. ¦ Sei zampe."
+    ],
+    "perde": [
+     "Le pillole di {A} rotolano in una grata tra i laser: da stasera le formiche sono ancora più piccole."
+    ],
+    "ferito": [
+     "L'effetto della pillola finisce oltre i laser: {A} torna grande, tranne un orecchio rimasto mignon."
+    ],
+    "male": [
+     "L'effetto finisce in mezzo ai laser: {A} ricresce di colpo e tocca sei raggi insieme. Fuori, a misura intera."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "Il caveau ha una serratura da castello: {A}, grande come una matita, ci entra e gira i perni.",
+     "{A} prende la pillola, passa sotto la porta del caveau e salta sul tasto «apri» come su un tappeto elastico."
+    ],
+    "perde": [
+     "La scatolina delle pillole di {A} finisce nella serratura del caveau: nessuno ci arriverà mai."
+    ],
+    "ferito": [
+     "La pillola smette mentre {A} esce dalla serratura del caveau: il naso resta a forma di chiave."
+    ],
+    "male": [
+     "Dentro la serratura l'effetto della pillola finisce: {A} resta a metà porta e le guardie spingono in strada."
+    ]
+   }
+  },
+  "La Talpa Robot": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "La talpa di {A} scava sotto il corridoio dei laser: si passa nel tunnel e i raggi restano lassù.",
+     "Accanto ai laser sbuca la talpa di {A} e rosicchia il cavo: raggi spenti. ¦ Buon appetito."
+    ],
+    "perde": [
+     "La talpa di {A} scava sotto i laser e non si ferma più: la si sente ancora, ma verso la Cina."
+    ],
+    "ferito": [
+     "Tra i laser la talpa sbuca sotto i piedi di {A}: capitombolo e terra in bocca tutta la sera."
+    ],
+    "male": [
+     "La talpa di {A} sbuca in mezzo ai laser dalla parte sbagliata: allarme, e la serata finisce lì."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "Sotto la porta del caveau scava la talpa di {A}: spunta dentro e da lì tira il chiavistello.",
+     "La chiave del caveau è caduta in una grata: la talpa di {A} scava, la ripesca e la porta si apre."
+    ],
+    "perde": [
+     "Sotto il caveau c'è un tartufo gigante: la talpa di {A} ci si trasferisce."
+    ],
+    "ferito": [
+     "La talpa di {A} apre il tunnel verso il caveau e tira dietro terra: orecchie piene fino a domani."
+    ],
+    "male": [
+     "La talpa di {A} sbaglia strada e sbuca sotto il divano di Perfidi, che fa uscire tutti e due."
+    ]
+   }
+  },
+  "Il Gatto Robot": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "Il gatto robot di {A} passa sotto i laser a coda bassa e in fondo schiaccia il tasto con la zampina.",
+     "Il gatto vero studia quello robot di {A} e lo imita: premono insieme il tasto e addio laser. ¦ Colleghi."
+    ],
+    "perde": [
+     "Il gatto robot di {A} si scarica a metà dei laser: resta lì, scambiato per un soprammobile."
+    ],
+    "ferito": [
+     "Tra i laser il gatto robot fa le fusa sulle caviglie di {A}: scosse continue e capelli dritti."
+    ],
+    "male": [
+     "La coda del gatto robot di {A} sventola tra i laser: sirena, e tornano a casa insieme."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "Il gatto robot di {A} batte la coda sui numeri del caveau, prova tutte le combinazioni e trova quella.",
+     "La guardia del caveau adora i gatti: quello di {A} fa le fusa e lei apre per fargli vedere i lingotti."
+    ],
+    "perde": [
+     "Davanti al caveau il gatto vero sfida quello robot di {A}: una zampata e restano solo rotelle."
+    ],
+    "ferito": [
+     "La coda del gatto robot solletica {A} sotto il mento davanti al caveau: risate fino a restare senza voce."
+    ],
+    "male": [
+     "Davanti al caveau il gatto robot di {A} miagola a volume da stadio: arriva mezza villa. Si rincasa."
+    ]
+   }
+  },
+  "La Bomba di Coriandoli": {
+   "tag": "r",
+   "laser": {
+    "ok": [
+     "{A} fa scoppiare i coriandoli nel corridoio: brillano sui laser, e adesso si vede dove passare.",
+     "Coriandoli ovunque: la guardia dei laser crede sia festa, spegne i raggi e balla con {A}."
+    ],
+    "perde": [
+     "La bomba di coriandoli di {A} fa cilecca tra i laser: un solo coriandolo, poi il nulla."
+    ],
+    "ferito": [
+     "I coriandoli finiscono negli occhi di {A} tra i laser: ora vede un arcobaleno che non passa."
+    ],
+    "male": [
+     "La bomba di {A} esplode tra i laser come a Capodanno: sirena, trombette e via dalla villa."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "{A} soffia i coriandoli sulla tastiera del caveau: si attaccano ai tasti unti e svelano il codice.",
+     "Coriandoli di {A}! La guardia crede a un compleanno e apre il caveau per prendere la torta."
+    ],
+    "perde": [
+     "I coriandoli di {A} finiscono tutti nella serratura del caveau: bomba vuota."
+    ],
+    "ferito": [
+     "La bomba di coriandoli scoppia sul caveau: {A} ne mangia uno e ora gracida come una rana."
+    ],
+    "male": [
+     "La bomba di {A} scoppia al caveau con un botto da stadio: accorre la villa e si torna in carriola."
+    ]
+   }
+  },
+  "La Polverina della Nanna": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "Polverina della nanna sul naso della guardia: conta tre pecore e col gomito spegne i laser. Grazie, {A}!",
+     "Con un soffio di polvere {A} fa sbadigliare la guardia, che spegne i laser per andare a nanna."
+    ],
+    "perde": [
+     "{A} apre il sacchetto di polvere tra i laser e una corrente d'aria se la porta tutta in salotto."
+    ],
+    "ferito": [
+     "La polvere torna addosso a {A} tra i laser: passa sbadigliando, con le palpebre di piombo."
+    ],
+    "male": [
+     "La polvere rimbalza e {A} si appisola sopra un laser: sirena, sveglia brusca e rientro a casa."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "Una spolverata e la guardia del caveau russa col mazzo in mano: {A} sfila la chiave e apre.",
+     "La polvere di {A} fa sognare la guardia del caveau, che nel sonno borbotta la combinazione. Clac!"
+    ],
+    "perde": [
+     "Il sacchetto di {A} si rovescia ai piedi del caveau: polvere nel tappeto, resta solo lo spago."
+    ],
+    "ferito": [
+     "Un granello di polverina sul naso di {A} davanti al caveau: sbadiglio così largo che la bocca resta aperta."
+    ],
+    "male": [
+     "Un colpo di vento, polverina sul naso: {A} ronfa contro il caveau e si sveglia sul marciapiede col cuscino."
+    ]
+   }
+  },
+  "La Cravatta Corda": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "{A} sfila la cravatta, la lancia al lampadario e passa sopra i laser come una liana.",
+     "La leva dei laser è lontana: {A} lancia la cravatta a lazo e la tira giù."
+    ],
+    "perde": [
+     "La cravatta di {A} penzola su un laser e il raggio la taglia: resta il nodo, perfetto."
+    ],
+    "ferito": [
+     "La cravatta di {A} stringe troppo mentre si dondola sopra i laser: voce da topolino."
+    ],
+    "male": [
+     "La cravatta di {A} si impiglia nel campanello accanto ai laser: din don, e serata finita."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "{A} si cala con la cravatta dal lucernario e atterra dietro la porta del caveau.",
+     "Alla maniglia del caveau {A} fa il nodo con la cravatta: uno strattone e la porta si apre."
+    ],
+    "perde": [
+     "La cravatta di {A} tira la maniglia del caveau fino a sfilacciarsi: rimangono due nastrini."
+    ],
+    "ferito": [
+     "{A} scende dalla cravatta davanti al caveau troppo in fretta: palmi rossi come peperoni."
+    ],
+    "male": [
+     "Nodo sbagliato: la cravatta di {A} finisce sulla sirena del caveau, parte un concerto e finisce la serata."
+    ]
+   }
+  },
+  "La Valigetta che Diventa Scala": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "{A} apre la valigetta e la stende sopra i laser: dieci gradini fanno da ponte. Si passa a gattoni.",
+     "Il tasto dei laser è lassù: {A} apre la valigetta-scala, sale e li spegne. ¦ Come un imbianchino."
+    ],
+    "perde": [
+     "La scala della valigetta di {A} sfiora un laser: dieci gradini diventano dieci stecchini bruciati."
+    ],
+    "ferito": [
+     "Sopra i laser la valigetta si richiude sulle dita di {A}: la mano sembra un guanto da forno."
+    ],
+    "male": [
+     "Clac, clac, clac: tra i laser si spalanca la valigetta di {A}, un gradino su ogni raggio. Fine serata."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "Sopra il caveau c'è una finestrella: {A} apre la valigetta, sale dieci gradini e apre da dentro.",
+     "La chiave del caveau penzola dal lampadario: {A} apre la scala-valigetta, la prende e spalanca."
+    ],
+    "perde": [
+     "La scala si incastra tra muro e porta del caveau: {A} tira forte e viene via soltanto il manico."
+    ],
+    "ferito": [
+     "{A} conta male i gradini della valigetta davanti al caveau e atterra sul sedere: ora cammina tutto storto."
+    ],
+    "male": [
+     "La scala urta la sirena sopra il caveau e {A} finisce in braccio alle guardie, poi sul marciapiede."
+    ]
+   }
+  },
+  "Le Ali Pieghevoli": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "{A} si butta dal lampadario con le ali e plana sopra i laser fino in fondo al corridoio.",
+     "Il tasto dei laser è in cima al muro, dove nessuno arriva: {A} apre le ali, ci vola e spegne."
+    ],
+    "perde": [
+     "Un laser affetta la punta delle ali di {A}: adesso planano solo in cerchio, inutili."
+    ],
+    "ferito": [
+     "Le ali di {A} si richiudono sopra i laser e tocca atterrare di schiena: camminata da papera."
+    ],
+    "male": [
+     "Le ali di {A} urtano i laser da entrambi i lati: allarme stereofonico e rientro a casa."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "La chiave del caveau è sul cornicione: {A} apre le ali, vola su e la prende.",
+     "Sul tetto del caveau c'è un oblò: {A} ci plana con le ali, lo apre e scende dentro."
+    ],
+    "perde": [
+     "Le ali di {A} non passano dalla porta del caveau e restano incastrate nello stipite."
+    ],
+    "ferito": [
+     "{A} vola intorno al caveau troppe volte per trovare l'ingresso: gira la testa come una giostra."
+    ],
+    "male": [
+     "Le ali di {A} sbattono sul gong sopra il caveau: cena suonata, ospiti in arrivo, fine missione."
+    ]
+   }
+  },
+  "L'Ombrello Specchio": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "{A} apre l'ombrello specchio: i laser rimbalzano indietro e friggono le loro stesse lampadine.",
+     "{A} usa l'ombrello specchio per sbirciare dietro l'angolo: la guardia dei laser dorme, il tasto è libero."
+    ],
+    "perde": [
+     "Un soffio d'aria tra i laser e l'ombrello specchio di {A} si rovescia: resta una raggiera storta."
+    ],
+    "ferito": [
+     "Un laser rimbalza sull'ombrello specchio e abbaglia {A}: adesso vede solo pallini verdi."
+    ],
+    "male": [
+     "L'ombrello di {A} rimanda i laser sugli occhiali della guardia, che urla e chiama rinforzi. A casa."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "Il caveau si apre con un lampo di luce: {A} ci manda quello del lampadario con l'ombrello specchio. Tac!",
+     "Il caveau si apre solo davanti a Perfidi: l'ombrello di {A} riflette la sua statua e la porta scatta."
+    ],
+    "perde": [
+     "{A} fa leva sul caveau con l'ombrello specchio: crac, restano il manico e mille specchietti."
+    ],
+    "ferito": [
+     "Il faretto del caveau rimbalza sull'ombrello specchio: {A} ora ha il naso rosso da sole d'agosto."
+    ],
+    "male": [
+     "Ombrello aperto davanti al caveau: Perfidi, superstizioso, urla e caccia via {A} dalla villa."
+    ]
+   }
+  },
+  "La Sfera che Prevede il Codice": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "La sfera di {A} mostra la guardia che spegne i laser alle 2 in punto: basta aspettare e passare.",
+     "Nella sfera {A} vede quale raggio è finto, quello disegnato col pennarello, e ci passa dentro."
+    ],
+    "perde": [
+     "La sfera di {A} rotola tra i laser, ne incontra uno e va in mille schegge. Questo non l'aveva visto."
+    ],
+    "ferito": [
+     "{A} guarda così tanto nella sfera sotto i laser che ora ha gli occhi incrociati."
+    ],
+    "male": [
+     "Nella sfera compare «ti scoprono» e {A} urla per lo spavento: le guardie confermano la previsione."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "Nella nebbia della sfera {A} vede quattro numeri: li compone e il caveau si apre.",
+     "La sfera di {A} mostra la guardia che lascia il caveau aperto per una fetta di torta. E succede."
+    ],
+    "perde": [
+     "La sfera di {A} mostra il suo futuro: un volo giù dalle scale del caveau. E infatti eccola in cocci."
+    ],
+    "ferito": [
+     "{A} si china sulla sfera nel buio davanti al caveau e ci picchia il naso: ora brilla pure quello."
+    ],
+    "male": [
+     "La sfera di {A} si accende come un faro sul codice del caveau: accorre la villa, si rincasa."
+    ]
+   }
+  },
+  "Il Teletrasporto Tascabile": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "Puf: col teletrasporto {A} salta di là dai laser senza toccarne uno. I calzini arrivano dopo.",
+     "{A} preme il teletrasporto e compare oltre i laser, dritto su una montagna di cuscini. ¦ Atterraggio VIP."
+    ],
+    "perde": [
+     "Il teletrasporto di {A} parte senza passeggeri: puf tra i laser e chissà in che paese si trova."
+    ],
+    "ferito": [
+     "Puf oltre i laser, ma il teletrasporto scambia i piedi alle scarpe: {A} ora ha i crampi a tutti e due."
+    ],
+    "male": [
+     "Il teletrasporto sbaglia stanza: {A} piomba sui panini del capo guardie, che indica il portone."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "La porta del caveau è chiusa: puf, {A} si teletrasporta dall'altra parte e la apre da dentro.",
+     "{A} teletrasporta via la serratura del caveau: porta senza serratura, porta aperta."
+    ],
+    "perde": [
+     "Il teletrasporto si incanta sulla porta del caveau: puf, se ne va senza {A} e non torna."
+    ],
+    "ferito": [
+     "{A} si teletrasporta dentro il caveau, ma lo stomaco parte in ritardo: singhiozzo appena arriva."
+    ],
+    "male": [
+     "Puf! Invece del caveau il teletrasporto deposita {A} sul marciapiede fuori, senza nemmeno le scarpe."
     ]
    }
   },
@@ -5919,6 +8330,534 @@ window.SG_ASTA_VILLA = {
     ]
    }
   },
+  "La Fiamma Ossidrica": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "{A} passa la fiamma ossidrica sul cavo che alimenta i laser: il cavo si scioglie e i raggi spariscono.",
+     "La guardia dei laser ha fame: {A} le tosta un panino con la fiamma e lei spegne i raggi per gustarlo."
+    ],
+    "perde": [
+     "La fiamma ossidrica di {A} finisce il gas tra i laser: ultimo sbuffo, poi solo un tubo muto."
+    ],
+    "ferito": [
+     "Una scintilla vola tra i laser: {A} resta senza sopracciglia e con la faccia di chi è sempre stupito."
+    ],
+    "male": [
+     "La fiamma di {A} fa partire l'antincendio sopra i laser: doccia generale e rientro a casa a nuoto."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "{A} taglia la porta del caveau con la fiamma ossidrica: un tondo perfetto, e si passa.",
+     "Con la fiamma {A} scioglie i chiavistelli del caveau come burro in padella: la porta si apre."
+    ],
+    "perde": [
+     "La porta del caveau è troppo spessa: la fiamma di {A} si arrende, sputacchia e non si riaccende."
+    ],
+    "ferito": [
+     "La fiamma sfrigola sul caveau: {A} si scotta la punta del naso, che ora brilla come una lucina."
+    ],
+    "male": [
+     "La fiamma sul caveau fa tanto fumo che Perfidi teme per le sue statue e caccia {A} dalla villa."
+    ]
+   }
+  },
+  "Il Martelletto": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "Toc toc: col martelletto {A} trova il punto vuoto nel muro, dietro c'è il tasto dei laser.",
+     "Il martelletto di {A} rompe il vetrino del tasto «spegni raggi»: un colpetto e i laser si spengono."
+    ],
+    "perde": [
+     "Il martelletto di {A} picchia troppo vicino a un laser: il manico va di qua, la testa di là."
+    ],
+    "ferito": [
+     "Cercando il tasto dei laser il martelletto trova il pollice di {A}: ora è grosso il doppio."
+    ],
+    "male": [
+     "Toc toc sul muro dei laser: {A} bussa così a lungo che dall'altra parte apre la guardia. Buonanotte."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "Il caveau ha i cardini di fuori: {A} batte i perni col martelletto, saltano via e si entra.",
+     "La chiave del caveau è in un salvadanaio di coccio: toc, {A} lo rompe col martelletto e apre."
+    ],
+    "perde": [
+     "Il martelletto di {A} incontra la porta del caveau e si stacca la testa: resta un bastoncino."
+    ],
+    "ferito": [
+     "Il martelletto rimbalza dal caveau sul ginocchio di {A}: la gamba ora scalcia da sola."
+    ],
+    "male": [
+     "Il martelletto di {A} rintocca sul caveau come una campana: la villa intera accorre, ed è finita."
+    ]
+   }
+  },
+  "Il Cacciavite": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "{A} svita le quattro viti del quadro dei laser col cacciavite, stacca un filo e i raggi spariscono.",
+     "{A} svita la grata del condotto col cacciavite e gattona dall'altra parte: laser evitati. ¦ Che polvere."
+    ],
+    "perde": [
+     "Il cacciavite di {A} cade nella grata tra i laser: si sente «tin», «tin», poi più niente."
+    ],
+    "ferito": [
+     "Il quadro dei laser manda una scossetta nel cacciavite: a {A} formicola il braccio fino a domani."
+    ],
+    "male": [
+     "{A} svita la vite sbagliata: il pannello dei laser fa un botto, arrivano le guardie e la serata finisce."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "Il tasto d'emergenza del caveau è sotto un coperchio avvitato: {A} lo svita, preme e la porta si apre.",
+     "Il caveau ha le cerniere avvitate: {A} le smonta col cacciavite e la porta viene via intera. ¦ Pesa."
+    ],
+    "perde": [
+     "{A} fa leva sul caveau col cacciavite: la punta resta nella porta e in mano c'è solo il manico."
+    ],
+    "ferito": [
+     "A forza di svitare sul caveau, il polso di {A} continua a girare anche senza cacciavite."
+    ],
+    "male": [
+     "{A} svita una targa accanto al caveau: reggeva pure il gong della villa. DONG, e si torna a casa."
+    ]
+   }
+  },
+  "La Ventosa da Vetraio": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "Il tasto dei laser è dietro un vetro: {A} ci appiccica la ventosa, lo sfila e spegne.",
+     "{A} si arrampica sul soffitto a colpi di ventosa e passa sopra i laser. ¦ Plop, plop."
+    ],
+    "perde": [
+     "La ventosa di {A} si incolla al muro accanto ai laser e non si stacca più."
+    ],
+    "ferito": [
+     "La ventosa di {A} si attacca alla fronte mentre si scavalcano i laser: resta un bel cerchio viola."
+    ],
+    "male": [
+     "La ventosa di {A} si stacca con un PLOP sonoro tra i laser: l'eco sveglia la villa. Fuori."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "{A} attacca la ventosa al vetro accanto al caveau, lo toglie e gira la maniglia da dentro.",
+     "La ventosa di {A} si appiccica allo sportellino del caveau: uno strappo e la porta si apre."
+    ],
+    "perde": [
+     "La ventosa di {A} si incolla al caveau con tanto amore che per staccarla servirebbe un trattore."
+    ],
+    "ferito": [
+     "{A} tira la ventosa sul caveau finché parte all'indietro: ora zoppica come un pirata."
+    ],
+    "male": [
+     "PLOP! La ventosa di {A} si stacca dal caveau e finisce sul naso della guardia: missione chiusa."
+    ]
+   }
+  },
+  "La Scala Pieghevole": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "{A} apre la scala a cavalletto sopra i raggi bassi: su da un lato, giù dall'altro. Laser scavalcati.",
+     "La scala di {A} cigola così forte sopra i laser che la guardia li spegne per andare a oliarla."
+    ],
+    "perde": [
+     "La scala di {A} si richiude su un laser e il raggio la taglia in due scalette da bambola."
+    ],
+    "ferito": [
+     "Sopra i laser manca un gradino alla scala: {A} resta a cavalcioni e ora cammina come un cowboy."
+    ],
+    "male": [
+     "Il cigolio della scala di {A} sopra i laser sveglia la villa: guardie in pigiama e saluti sul portone."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "Il caveau si apre con un tasto messo altissimo: {A} sale sulla scala pieghevole e lo preme.",
+     "Sopra il caveau c'è un finestrino: {A} ci arriva con la scala, si infila e apre da dentro."
+    ],
+    "perde": [
+     "La porta del caveau sbatte sulla scala di {A} e la riduce a una fisarmonica."
+    ],
+    "ferito": [
+     "La scala si chiude davanti al caveau su un dito di {A}: da ora il dito punta sempre in su."
+    ],
+    "male": [
+     "Dalla scala {A} si aggrappa alla sirena del caveau per non cadere: urla la sirena, tutti a casa."
+    ]
+   }
+  },
+  "Il Rilevatore di Bugie": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "La guardia giura «il tasto dei laser non è sotto il tappeto»: BIP! {A} guarda sotto e spegne.",
+     "«Quel raggio è acceso», dice la guardia: BIP! Era un filo rosso dipinto e {A} ci passa in mezzo."
+    ],
+    "perde": [
+     "Il rilevatore di {A} sente Perfidi vantarsi tra i laser, bippa a raffica e si fonde."
+    ],
+    "ferito": [
+     "Il rilevatore di {A} bippa nell'orecchio tra i laser: ora sente un fischio a ogni parola."
+    ],
+    "male": [
+     "La guardia dei laser chiede «sei un intruso?», {A} dice no: BIIIIP. Fuori dalla villa."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "La guardia del caveau dice «il codice non è 7777»: BIP! {A} lo compone e la porta si apre.",
+     "{A} chiede alla guardia del caveau «è chiuso?». Lei dice sì, il rilevatore bippa: era aperto."
+    ],
+    "perde": [
+     "La guardia del caveau racconta le sue vacanze: il rilevatore di {A} bippa finché fuma e si spegne."
+    ],
+    "ferito": [
+     "A furia di bip davanti al caveau, {A} risponde «bip» anche quando deve dire sì."
+    ],
+    "male": [
+     "«Il caveau è vuoto», dice la guardia: il rilevatore di {A} fa BIIIP a volume massimo. Si rincasa."
+    ]
+   }
+  },
+  "La Stampante Tascabile": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "{A} stampa un cartello «Laser in manutenzione»: la guardia lo legge, annuisce e spegne tutto.",
+     "La stampante di {A} sforna «Ordine di Perfidi: spegnere i laser». La guardia scatta sull'attenti."
+    ],
+    "perde": [
+     "La stampante di {A} sputa un foglio in un laser: il raggio risale la carta e la affetta, stampante e tutto."
+    ],
+    "ferito": [
+     "La stampante si inceppa tra i laser: {A} ci infila un dito e ora lascia impronte blu ovunque."
+    ],
+    "male": [
+     "La stampante di {A} parte a raffica tra i laser: una valanga di fogli, l'allarme e il rientro a casa."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "La guardia del caveau apre solo a chi ha il lasciapassare: {A} ne stampa uno col timbro. Entra pure.",
+     "{A} stampa il pollice di Perfidi a grandezza vera: il lettore del caveau ci casca e si apre."
+    ],
+    "perde": [
+     "{A} infila la stampante nella serratura del caveau: entra benissimo, ma non viene più via."
+    ],
+    "ferito": [
+     "La stampante sputa inchiostro davanti al caveau: {A} ora ha due baffoni neri che non vanno via."
+    ],
+    "male": [
+     "Sul lasciapassare c'è scritto «Perfido» con la o: offeso, il Commendatore fa uscire {A} dalla villa."
+    ]
+   }
+  },
+  "La Videocamera": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "{A} filma la guardia che passa tra i laser, rivede il trucco al rallentatore e fa gli stessi passi.",
+     "Guardando nella videocamera {A} vede i raggi in verde, come un videogioco, e li schiva."
+    ],
+    "perde": [
+     "La videocamera di {A} finisce troppo vicino a un laser: l'obiettivo si scioglie come un formaggino."
+    ],
+    "ferito": [
+     "{A} cammina guardando nel mirino tra i laser e centra il busto di Perfidi: occhio nero."
+    ],
+    "male": [
+     "La spia rossa della videocamera di {A} lampeggia tra i laser: arrivano i rinforzi e si va a casa."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "La videocamera di {A} era rimasta accesa: si rivede Perfidi che digita il codice del caveau. Aperto.",
+     "{A} inquadra il guardiano del caveau per un primo piano: lui si mette in posa e apre per fare scena."
+    ],
+    "perde": [
+     "La porta del caveau si chiude sulla videocamera di {A}: il film finisce lì."
+    ],
+    "ferito": [
+     "{A} filma la porta del caveau per ore: ora le braccia restano tese in avanti, come quelle di uno zombi."
+    ],
+    "male": [
+     "La videocamera si collega al maxischermo della festa: in diretta {A} che forza il caveau. Buonanotte."
+    ]
+   }
+  },
+  "La Sveglia": {
+   "tag": "r",
+   "laser": {
+    "ok": [
+     "{A} mette la sveglia in fondo al corridoio: la guardia spegne i laser per andare a zittirla.",
+     "La sveglia di {A} trilla le sette: la guardia dei laser crede sia finito il turno, spegne e va a casa."
+    ],
+    "perde": [
+     "La guardia dei laser trova la sveglia di {A} e, per farla tacere, la butta nel laghetto."
+    ],
+    "ferito": [
+     "La sveglia squilla in tasca sotto i laser: {A} fa un salto e picchia il mento sul pavimento."
+    ],
+    "male": [
+     "Drin in tasca in mezzo ai laser: {A} zittisce la sveglia col gomito, tocca un raggio e saluta la villa."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "La sveglia di {A} trilla dietro l'angolo: la guardia corre e lascia la chiave nella porta del caveau.",
+     "La sveglia suona e la guardia crede sia l'ora del controllo: apre il caveau, con {A} dietro in punta di piedi."
+    ],
+    "perde": [
+     "{A} lascia la sveglia davanti al caveau come esca: una guardia la adotta per non far tardi domattina."
+    ],
+    "ferito": [
+     "La sveglia suona mentre {A} appoggia l'orecchio al caveau: in testa resta un campanile."
+    ],
+    "male": [
+     "Sul più bello la sveglia di {A} attacca a trillare: accorre mezza villa e si finisce fuori in ciabatte."
+    ]
+   }
+  },
+  "Il Carrellino da Meccanico": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "{A} si sdraia sul carrellino, spinge con un piede e sfreccia sotto tutti i laser.",
+     "Sul carrellino {A} scivola fino al quadro dei laser e da lì sotto stacca la spina."
+    ],
+    "perde": [
+     "Il carrellino di {A} parte senza passeggero tra i laser e finisce giù dalle scale in pezzi."
+    ],
+    "ferito": [
+     "La rotella del carrellino salta sotto i laser: {A} striscia sul naso, che ora è rosso fuoco."
+    ],
+    "male": [
+     "Il carrellino di {A} cigola a tempo di samba sotto i laser: la guardia si gira e la festa finisce."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "La porta del caveau è in fondo a una discesa: {A} ci si lancia sul carrellino e la spalanca di slancio.",
+     "{A} si sdraia sul carrellino e passa sotto la saracinesca del caveau, che era rimasta a metà."
+    ],
+    "perde": [
+     "Il carrellino di {A} sbatte contro il caveau e le quattro ruote vanno per quattro strade."
+    ],
+    "ferito": [
+     "Il carrellino di {A} parte in retromarcia dal caveau: ora cammina guardando all'indietro."
+    ],
+    "male": [
+     "Il carrellino di {A} scappa giù per le scale del caveau con un fracasso di pentole: guardie e saluti."
+    ]
+   }
+  },
+  "Il Pennello da Archeologo": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "{A} spolvera col pennello il quadro dei laser: sotto un dito di polvere spunta il tasto «Spegni».",
+     "Col pennello {A} solletica il mento della guardia: lei ride, urta la leva e spegne i laser."
+    ],
+    "perde": [
+     "Il pennello di {A} sfiora un laser e le setole vanno in cenere: resta un bastoncino."
+    ],
+    "ferito": [
+     "{A} tiene il pennello tra i denti per passare i laser e si ritrova la bocca piena di setole."
+    ],
+    "male": [
+     "Il pennello solletica il naso di {A} tra i laser: uno starnuto da record, allarme e saluti."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "{A} spolvera la tastiera del caveau: compaiono quattro impronte, quattro numeri e una porta aperta.",
+     "{A} spolvera la targa sul caveau: c'è il compleanno di Perfidi, che è pure la combinazione. ¦ Ovvio."
+    ],
+    "perde": [
+     "{A} infila il pennello nella serratura del caveau: le setole restano dentro, il manico esce pelato."
+    ],
+    "ferito": [
+     "Dal pennello si alza la polvere del caveau: {A} ha la faccia da mugnaio e tossisce a ripetizione."
+    ],
+    "male": [
+     "{A} spolvera un bottone rosso accanto al caveau per leggerlo bene: lo schiaccia. Sirene, e tutti fuori."
+    ]
+   }
+  },
+  "L'Estintore": {
+   "tag": "r",
+   "laser": {
+    "ok": [
+     "{A} spruzza una nuvola bianca nel corridoio: i laser si vedono tutti e si scavalcano comodi.",
+     "Con l'estintore {A} appanna le lenti dei laser: i raggi non arrivano più da nessuna parte."
+    ],
+    "perde": [
+     "L'estintore di {A} tra i laser finisce in un soffio: resta una bombola che sospira."
+    ],
+    "ferito": [
+     "Il getto spinge {A} contro il muro dei laser: schiena dritta come una scopa per ore."
+    ],
+    "male": [
+     "L'estintore parte a razzo tra i laser e trascina {A} nel salone, in mezzo alla festa. Fine."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "La nuvola di {A} sembra fumo: il guardiano grida «al fuoco!» e apre il caveau per salvare i ricordi.",
+     "{A} gela col getto dell'estintore il lettore del caveau: va in confusione e sblocca la porta."
+    ],
+    "perde": [
+     "{A} sbatte l'estintore contro il caveau: si ammacca e fa solo un «psss» da pentola."
+    ],
+    "ferito": [
+     "La nuvola torna indietro dal caveau e {A} ne respira metà: tosse bianca a sbuffi per ore."
+    ],
+    "male": [
+     "Il getto di {A} riempie il caveau di schiuma fino al soffitto: guardie coi secchi e rientro a casa."
+    ]
+   }
+  },
+  "Il Ventilatore": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "Il ventilatore di {A} fa volare le carte da gioco della guardia: per riprenderle spegne i laser.",
+     "I laser li controlla una guardia accaldata: {A} le accende il ventilatore e lei, beata, spegne i raggi."
+    ],
+    "perde": [
+     "Il filo del ventilatore di {A} finisce tra i laser: tagliato netto, le pale non gireranno mai più."
+    ],
+    "ferito": [
+     "Il ventilatore soffia in faccia a {A} tra i laser: occhi secchi e palpebre che sbattono senza sosta."
+    ],
+    "male": [
+     "La tenda gonfiata dal ventilatore di {A} tocca un laser: sirena, e la serata finisce in strada."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "Il ventilatore di {A} fa volare il fascicolo della guardia: cade la tessera del caveau. Aperto.",
+     "La guardia del caveau insegue il suo berretto soffiato via dal ventilatore: {A} apre con calma."
+    ],
+    "perde": [
+     "{A} infila il ventilatore tra le sbarre del caveau: le pale si piegano come petali di margherita."
+    ],
+    "ferito": [
+     "Il ventilatore al massimo davanti al caveau: {A} si becca un raffreddore e parla col naso."
+    ],
+    "male": [
+     "Il ventilatore fa sbattere il portello del caveau come un gong: corrono le guardie e {A} va a casa."
+    ]
+   }
+  },
+  "La Fionda": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "Il tasto dei laser è in fondo al corridoio: {A} carica la fionda con una nocciolina. Centro!",
+     "{A} tira con la fionda nella lampadina che alimenta i laser: plink, e i raggi spariscono."
+    ],
+    "perde": [
+     "L'elastico della fionda di {A} si rompe tra i laser: resta in mano un legnetto a forma di Y."
+    ],
+    "ferito": [
+     "La fionda di {A} molla in anticipo tra i laser: l'elastico si stampa sul naso."
+    ],
+    "male": [
+     "La pietrina di {A} rimbalza tra i laser e colpisce il gong: arriva la villa, finisce la serata."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "Il guardiano del caveau tiene il mazzo alla cintura: {A} lo sgancia con la fionda e apre.",
+     "{A} tira con la fionda un sassolino sul tasto «apri», oltre la grata del caveau. Aperto."
+    ],
+    "perde": [
+     "La fionda di {A} si impiglia nella maniglia del caveau e, tirando, si spacca in due."
+    ],
+    "ferito": [
+     "La fionda rimbalza sul caveau: il colpo di ritorno lascia sulla fronte di {A} un bernoccolo."
+    ],
+    "male": [
+     "La fionda di {A} centra il ritratto di Perfidi sopra il caveau: lui strilla e la scorta fa strada fuori."
+    ]
+   }
+  },
+  "Lo Spruzzatore d'Acqua": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "{A} spruzza l'acqua nel quadro dei laser: un friggio, una nuvoletta e i raggi si spengono.",
+     "Uno spruzzo d'acqua da lontano centra il tasto dei laser: si spengono e {A} passa fischiettando."
+    ],
+    "perde": [
+     "Un laser taglia in due lo spruzzatore di {A}: l'acqua finisce tutta sul pavimento. Addio."
+    ],
+    "ferito": [
+     "Lo spruzzatore di {A} perde giù per la schiena tra i laser: brividi e starnuti per tutta la notte."
+    ],
+    "male": [
+     "{A} spruzza la sirena sopra i laser: va in tilt, strilla a squarciagola e si torna a casa."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "La serratura del caveau è elettrica: {A} la annaffia con lo spruzzatore, fa corto e si apre.",
+     "La guardia del caveau ha un bonsai secco: {A} lo annaffia con un getto e lei, commossa, apre."
+    ],
+    "perde": [
+     "{A} spruzza nella serratura gelata del caveau: si ghiaccia tutto e lo spruzzatore resta appeso."
+    ],
+    "ferito": [
+     "Lo spruzzo rimbalza dal caveau in faccia a {A}: ciglia incollate, ora vede tutto a righe."
+    ],
+    "male": [
+     "Uno schizzo d'acqua di {A} bagna il ritratto accanto al caveau: Perfidi, offeso, manda a casa i colpevoli."
+    ]
+   }
+  },
+  "Il Pinzone da Barbecue": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "La spina dei laser è dietro il divano: {A} la afferra col pinzone e tira. ¦ Senza sporcarsi.",
+     "La chiave dei laser dondola dal chiodo: {A} la pesca col pinzone senza toccare un raggio."
+    ],
+    "perde": [
+     "Il pinzone di {A} si scalda su un laser fino a diventare molle come una salsiccia."
+    ],
+    "ferito": [
+     "Il pinzone si chiude sul naso di {A} in mezzo ai laser: ora parla col naso tappato."
+    ],
+    "male": [
+     "Il pinzone di {A} profuma di salsiccia: i mastini corrono tra i laser, sirena e addio."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "La chiave del caveau è su un gancio lontano: {A} la afferra col pinzone da barbecue. Clac.",
+     "Il guardiano sente profumo di salsiccia dal pinzone di {A}: lascia il caveau aperto e cerca la griglia."
+    ],
+    "perde": [
+     "La porta del caveau si chiude sul pinzone di {A} e lo riduce a una molletta."
+    ],
+    "ferito": [
+     "Il pinzone di {A} scatta davanti al caveau sulle proprie dita: due salsicciotti rossi."
+    ],
+    "male": [
+     "{A} prova il pinzone davanti al caveau, clac clac come al barbecue: le guardie sentono. Fuori."
+    ]
+   }
+  },
   "Il Cucchiaino": {
    "tag": "",
    "laser": {
@@ -7008,6 +9947,567 @@ window.SG_ASTA_VILLA = {
     ]
    }
   },
+  "La Forchetta Storta": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "La chiave dei laser sta nel taschino della guardia: {A} la pesca con la forchetta storta e spegne.",
+     "Grazie alla curva giusta, la forchetta di {A} gira dietro la grata e preme il tasto dei laser."
+    ],
+    "perde": [
+     "La forchetta di {A} tocca un laser e diventa un ricciolo: ormai non ci si prende più nemmeno un pisello."
+    ],
+    "ferito": [
+     "La forchetta scintilla contro un laser: {A} ora ha i capelli dritti come le sue punte."
+    ],
+    "male": [
+     "La forchetta di {A} scappa di mano e tintinna tra i laser: din, don, sirena. Si rincasa."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "La serratura del caveau è vecchiotta: {A} alza un perno alla volta con la forchetta. Clac.",
+     "La forchetta di {A} è storta proprio come la chiave del caveau: entra, gira e la porta si apre."
+    ],
+    "perde": [
+     "La forchetta entra nel caveau fino al manico e ci resta: {A} tira, suda e rimane a mani vuote."
+    ],
+    "ferito": [
+     "A furia di rigirare la forchetta nel caveau, il polso di {A} è diventato uno spaghetto."
+    ],
+    "male": [
+     "La forchetta di {A} stride sul caveau come un gesso: arrivano guardie coi tappi, e arrivederci."
+    ]
+   }
+  },
+  "La Banana": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "{A} posa la buccia di banana: la guardia scivola, atterra sull'interruttore e spegne i laser.",
+     "La guardia dei laser ha fame: {A} le porge la banana e lei spegne per sbucciarla con calma."
+    ],
+    "perde": [
+     "Davanti ai laser il pappagallo di Perfidi ruba la banana di {A} e la finisce in due beccate."
+    ],
+    "ferito": [
+     "{A} scivola sulla propria buccia tra i laser: ora cammina come sui trampoli."
+    ],
+    "male": [
+     "La buccia di banana di {A} manda la guardia in volo contro i raggi: sirena, e a casa."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "La guardia scivola sulla buccia davanti al caveau e le chiavi volano in mano a {A}. Aperto.",
+     "{A} spalma un po' di banana sul lettore d'impronte del caveau: va in tilt e la porta si apre."
+    ],
+    "perde": [
+     "La banana di {A} è così matura che il guardiano del caveau se la mangia: resta solo la buccia molle."
+    ],
+    "ferito": [
+     "{A} scivola sulla banana caduta di tasca davanti al caveau: ora ha il sedere che fa male."
+    ],
+    "male": [
+     "La guardia scivola sulla buccia di {A} e si aggrappa all'allarme del caveau: sirena, serata finita."
+    ]
+   }
+  },
+  "La Cannuccia": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "Il tasto dei laser è lontano: {A} soffia una pallina di carta dalla cannuccia e lo centra in pieno.",
+     "La guardia dei laser ha sete: {A} le offre la cannuccia e lei spegne i raggi per andare a bere."
+    ],
+    "perde": [
+     "{A} soffia troppo forte: la cannuccia parte insieme alla pallina e il laser la riduce in coriandoli."
+    ],
+    "ferito": [
+     "A forza di soffiare nella cannuccia verso i laser, {A} ora ha le guance a palloncino."
+    ],
+    "male": [
+     "La pallina della cannuccia preme «allarme» accanto ai laser e {A} torna a casa a piedi."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "Il tasto «apri» del caveau è dietro una grata: {A} ci soffia una pallina con la cannuccia. Tac!",
+     "Il caveau non scatta per colpa della polvere: {A} soffia nella serratura con la cannuccia e clac."
+    ],
+    "perde": [
+     "La cannuccia di {A} entra nella serratura del caveau e si piega a fisarmonica. Da buttare."
+    ],
+    "ferito": [
+     "{A} risucchia invece di soffiare nel caveau: in gola un batuffolo di polvere e la voce roca."
+    ],
+    "male": [
+     "La cannuccia fa «slurp» con un rumore da record davanti al caveau: le guardie portano {A} fino a casa."
+    ]
+   }
+  },
+  "Il Sacchetto di Patatine": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "{A} gira il sacchetto d'argento e rimanda il laser sul sensore: si spegne tutto. ¦ Che gusto.",
+     "La guardia dei laser sente crac crac: {A} le offre le patatine e lei spegne per mangiare in pace."
+    ],
+    "perde": [
+     "Un laser taglia il sacchetto di {A}: le patatine finiscono a pioggia sul pavimento."
+    ],
+    "ferito": [
+     "Una patatina di {A} va di traverso tra i laser: tosse muta e occhi a palla."
+    ],
+    "male": [
+     "CRAC! Nel silenzio dei laser {A} apre le patatine: suono da terremoto e saluti."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "Il guardiano esce dal caveau per le patatine di {A}, poi va a cercare la maionese e lascia aperto.",
+     "Il guardiano mette le patatine di {A} al sicuro nel caveau e lascia la porta spalancata."
+    ],
+    "perde": [
+     "{A} infila il sacchetto nella fessura del caveau per fare spessore: resta dentro, croccante."
+    ],
+    "ferito": [
+     "Il sacchetto scoppia davanti al caveau: {A} ora ha il sale negli occhi e li strizza."
+    ],
+    "male": [
+     "{A} mastica davanti al caveau: «crac». La guardia dal sonno leggero si sveglia e chiude la serata."
+    ]
+   }
+  },
+  "L'Elastico": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "{A} lancia l'elastico a cerchio sulla leva dei laser in fondo, tira e i raggi si spengono.",
+     "L'elastico di {A} fa volare il berretto della guardia: per riprenderlo lei spegne i laser."
+    ],
+    "perde": [
+     "L'elastico di {A} si spezza sopra i laser con un «tic» e restano due filini inutili."
+    ],
+    "ferito": [
+     "L'elastico torna indietro tra i laser e schiocca sul dito di {A}: ora sembra una prugna."
+    ],
+    "male": [
+     "L'elastico di {A} rimbalza sui laser e scatta la sirena: le guardie fanno strada fino al marciapiede."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "La maniglia del caveau è oltre le sbarre: {A} la acchiappa con l'elastico e tira.",
+     "Dalle sbarre del caveau si vede il tasto «apri»: {A} lo centra con l'elastico. Colpo secco, aperto."
+    ],
+    "perde": [
+     "{A} tira l'elastico sulla maniglia del caveau: si allunga, si allunga e vola dalla finestra."
+    ],
+    "ferito": [
+     "L'elastico ritorna dal caveau sul labbro di {A}: ora parla come dal dentista."
+    ],
+    "male": [
+     "Stac! L'elastico di {A} si spezza, un pezzo preme il campanello del caveau e addio villa."
+    ]
+   }
+  },
+  "Il Nastro da Regalo": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "{A} tende il nastro davanti ai laser: la guardia crede a un'inaugurazione, spegne e cerca le forbici.",
+     "{A} annoda il nastro alla leva dei laser e tira dal fondo del corridoio: tutto spento."
+    ],
+    "perde": [
+     "Il nastro di {A} sfiora un laser e si arriccia tutto in un ricciolo carbonizzato."
+    ],
+    "ferito": [
+     "{A} si impiglia nel nastro tra i laser e saltella come un salame legato: crampo al polpaccio."
+    ],
+    "male": [
+     "Il nastro luccicante di {A} riflette i laser in ogni angolo: sirena, e si torna a casa."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "{A} mette un fiocco sul caveau: la guardia crede sia un regalo per Perfidi e lo apre.",
+     "{A} fa scivolare il nastro sotto la porta del caveau, aggancia il chiavistello e tira: aperto."
+    ],
+    "perde": [
+     "Il nastro di {A} resta chiuso nella porta del caveau: da fuori spunta solo un ricciolo."
+    ],
+    "ferito": [
+     "{A} annoda il nastro troppo stretto al dito davanti al caveau: un dito blu elettrico."
+    ],
+    "male": [
+     "Il fiocco sul caveau attira Perfidi: «Un regalo per me?». E trova {A}. Serata chiusa."
+    ]
+   }
+  },
+  "La Spugna dei Piatti": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "{A} tappa con la spugna la sirena dei laser e tocca i raggi: si sente solo un «mmmh» sottovoce.",
+     "La spugna zuppa di {A} gocciola nel quadro dei laser: friiit, corto circuito, raggi spenti."
+    ],
+    "perde": [
+     "Un laser taglia la spugna di {A} in quattro spugnette così piccole da pulire un ditale."
+    ],
+    "ferito": [
+     "{A} scivola sulla scia della spugna tra i laser e adesso cammina come un pinguino."
+    ],
+    "male": [
+     "La spugna di {A} gocciola sul sensore dei laser: sirena, guardie, uno straccio per asciugare, e fuori."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "La spugna di {A} tappa il cicalino del caveau: si provano tutti i numeri nel silenzio finché scatta.",
+     "Il catenaccio del caveau è arrugginito: {A} lo insapona con la spugna e scorre che è un piacere."
+    ],
+    "perde": [
+     "La porta del caveau si chiude sulla spugna di {A}: esce una spremuta e resta un foglietto secco."
+    ],
+    "ferito": [
+     "{A} si strizza per sbaglio la spugna sulla testa mentre studia il caveau: parte il raffreddore."
+    ],
+    "male": [
+     "La spugna di {A} lascia una scia di gocce fino al caveau: le guardie la seguono e la serata finisce lì."
+    ]
+   }
+  },
+  "Il Bottone": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "{A} fa rotolare il bottone sotto i raggi: centra il tasto dall'altra parte e spegne.",
+     "{A} incolla il bottone sopra il sensore dei laser: cieco come una talpa, non suona niente."
+    ],
+    "perde": [
+     "Il bottone di {A} rotola sotto i laser, sotto un tappeto, sotto un armadio: mai più visto."
+    ],
+    "ferito": [
+     "Per cercare il bottone tra i laser {A} striscia fino a domani: ginocchia a polpetta."
+    ],
+    "male": [
+     "Il bottone di {A} scivola dritto sul tasto «allarme» accanto ai laser: tutti fuori."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "{A} lancia il bottone in fondo alla sala: il guardiano va a vedere e lascia la chiave nella serratura.",
+     "Alla tastiera del caveau manca il tasto 7: {A} ci ficca il bottone, preme e la porta si apre."
+    ],
+    "perde": [
+     "Il bottone di {A} entra nella serratura del caveau e non ne esce più."
+    ],
+    "ferito": [
+     "Il bottone schizza dal caveau sull'occhio di {A}: ora fa l'occhiolino a tutti."
+    ],
+    "male": [
+     "Il bottone di {A} fa plof nel bicchiere di Perfidi accanto al caveau: lui guarda su. Serata chiusa."
+    ]
+   }
+  },
+  "Il Pettine": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "{A} infila il pettine nella fessura del quadro dei laser e solleva il gancetto: sportello aperto, spento.",
+     "{A} suona il pettine come un'armonica: la guardia dei laser spegne tutto per ballare comoda."
+    ],
+    "perde": [
+     "Il pettine di {A} passa in un laser e ne esce senza denti: ora è un righello sbilenco."
+    ],
+    "ferito": [
+     "Strisciando sotto i laser {A} si siede sul pettine: ora cammina sulle punte e non si siede più."
+    ],
+    "male": [
+     "Il ciuffo pettinato di {A} sfiora un laser: suona tutto. Le guardie fanno i complimenti, poi aprono la porta."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "La serratura del caveau vuole una chiave a dentini: {A} ci infila il pettine, gira piano e clac.",
+     "{A} presta il pettine alla guardia spettinata: lei corre allo specchio e il caveau resta aperto."
+    ],
+    "perde": [
+     "Il caveau ha una serratura vorace: il pettine di {A} entra intero e ne esce senza un solo dente."
+    ],
+    "ferito": [
+     "Il pettine di {A} si impiglia davanti al caveau: uno strattone e il cuoio capelluto brucia."
+    ],
+    "male": [
+     "Davanti al caveau il pettine di {A} stecca una nota acutissima: le guardie chiudono la serata."
+    ]
+   }
+  },
+  "L'Acchiappamosche": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "Il tasto dei laser è lontano: {A} lo colpisce con l'acchiappamosche. Spento. ¦ Anche la mosca.",
+     "«Ferma, una mosca!»: {A} alza l'acchiappamosche e la guardia si scansa urtando la leva dei laser."
+    ],
+    "perde": [
+     "L'acchiappamosche di {A} si impiglia in un laser e resta con la paletta fumante."
+    ],
+    "ferito": [
+     "{A} insegue una mosca sotto i laser e si stampa la paletta sul naso: ora è a quadretti."
+    ],
+    "male": [
+     "SPLAT! L'acchiappamosche di {A} colpisce il tasto dell'allarme accanto ai laser. Si torna a casa."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "La mosca si posa sul tasto «apri» del caveau: {A} la colpisce con l'acchiappamosche e la porta si apre.",
+     "La chiave del caveau è sulla mensola: {A} la tira giù con l'acchiappamosche e gira."
+    ],
+    "perde": [
+     "L'acchiappamosche di {A} incontra il caveau e perde la paletta: resta un manico triste."
+    ],
+    "ferito": [
+     "La mosca si vendica davanti al caveau: {A} ora ha un labbro gonfio come un canotto."
+    ],
+    "male": [
+     "{A} rincorre la mosca intorno al caveau con l'acchiappamosche: ciac, ciac, ecco le guardie."
+    ]
+   }
+  },
+  "Il Calzascarpe": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "Il quadro dei laser ha lo sportello duro: {A} ci infila il calzascarpe, fa leva e spegne.",
+     "{A} presta il calzascarpe alla guardia con le scarpe strette: lei, riconoscente, spegne i laser."
+    ],
+    "perde": [
+     "Il calzascarpe di {A} scivola sul pavimento lucido tra i laser e sparisce sotto una porta."
+    ],
+    "ferito": [
+     "Sotto i laser {A} si china a calzarsi meglio e si rialza con la schiena a forma di gancio."
+    ],
+    "male": [
+     "Il calzascarpe di {A} cade sui laser facendo «dlin»: le guardie arrivano in fila. Missione finita in calzini."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "{A} infila il calzascarpe nella fessura del caveau e fa leva: la porta cede con un «crac».",
+     "La porta del caveau si sta richiudendo dietro la guardia: {A} la blocca col calzascarpe ed entra."
+    ],
+    "perde": [
+     "{A} fa leva sul caveau con troppo entusiasmo: il calzascarpe si piega a ferro di cavallo."
+    ],
+    "ferito": [
+     "Il calzascarpe schizza dalla fessura del caveau sul piede di {A}: parte il balletto su una gamba sola."
+    ],
+    "male": [
+     "Il calzascarpe di {A} striscia sul caveau con un gemito lunghissimo: guardie, e ciao villa."
+    ]
+   }
+  },
+  "La Gomma da Cancellare": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "{A} cancella il «non» dal cartello «Non spegnere i laser»: la guardia obbedisce e spegne.",
+     "{A} strofina la gomma sulla lente di un laser: niente più raggio e si passa dritti."
+    ],
+    "perde": [
+     "La gomma di {A} si consuma contro un laser: resta un granellino rosa."
+    ],
+    "ferito": [
+     "{A} passa la gomma sul laser troppo vicino: un sopracciglio cancellato."
+    ],
+    "male": [
+     "La gomma di {A} stride sulla lente di un laser come un palloncino: la guardia si gira. Serata finita."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "{A} cancella «chiuso» dal cartello sul caveau: la guardia legge il vuoto e apre per controllare.",
+     "{A} cancella le rughe dal ritratto di Perfidi: lui si piace tanto che apre il caveau per appenderlo."
+    ],
+    "perde": [
+     "{A} prova a cancellare la serratura del caveau: la serratura resta, la gomma sparisce."
+    ],
+    "ferito": [
+     "{A} strofina così forte sul caveau che ora ha il gomito indolenzito e non lo piega più."
+    ],
+    "male": [
+     "La gomma cancella il nome di Perfidi sul caveau: lui, offeso, caccia {A} dalla villa."
+    ]
+   }
+  },
+  "Lo Scontrino": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "La guardia dei laser controlla le spese: {A} le dà uno scontrino di un metro e lei spegne per leggerlo.",
+     "{A} arrotola lo scontrino lungo un metro, ne fa un bastone e preme il tasto dei laser oltre la grata."
+    ],
+    "perde": [
+     "{A} sventola lo scontrino tra i laser: il raggio lo riduce in coriandoli, spesa compresa."
+    ],
+    "ferito": [
+     "Lo scontrino si appiccica alla suola di {A} tra i laser: a forza di scalciarlo arriva un crampo."
+    ],
+    "male": [
+     "Lo scontrino lunghissimo di {A} si srotola fin sui laser: suonano, le guardie corrono e la serata finisce."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "{A} fa scivolare lo scontrino tra porta e serratura del caveau: la linguetta cede. Clac.",
+     "Sullo scontrino di {A} c'è «torta consegnata»: la guardia corre in cucina e lascia il caveau aperto."
+    ],
+    "perde": [
+     "Lo scontrino entra nella serratura del caveau e ci resta: {A} tira e viene via un angolino."
+    ],
+    "ferito": [
+     "Davanti al caveau lo scontrino frusta il naso di {A} uscendo di scatto: ora è rosso come un peperone."
+    ],
+    "male": [
+     "Sullo scontrino di {A} c'è scritto «passamontagna»: la guardia del caveau fa due conti. Fuori."
+    ]
+   }
+  },
+  "Il Cartello «Torno Subito»": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "La guardia dei laser legge «Torno subito» sul cartello di {A}, spegne e va a prendersi un caffè.",
+     "{A} usa il bastone del cartello «Torno subito» per abbassare la leva dei laser in fondo: spenti."
+    ],
+    "perde": [
+     "{A} mette il cartello tra i laser: il raggio lo taglia in «Torno» e «Subito». Non torna nessuno."
+    ],
+    "ferito": [
+     "Il cartello cade sul piede di {A} mentre si scavalcano i laser: ora zoppica educatamente."
+    ],
+    "male": [
+     "La guardia legge «Torno subito» e aspetta dietro i laser: {A} arriva, saluta e la missione finisce."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "Sul caveau {A} lascia «Torno subito»: la guardia si siede ad aspettare, si appisola e molla la chiave.",
+     "Dietro il cartello {A} scrive «Aprire per le pulizie»: il guardiano legge e spalanca il caveau."
+    ],
+    "perde": [
+     "Il cartello di {A} finisce nella porta del caveau che si richiude: resta solo un «Torno»."
+    ],
+    "ferito": [
+     "{A} infila il cartello nella fessura del caveau e lui torna indietro di scatto: un dito gonfio come un salsicciotto."
+    ],
+    "male": [
+     "Il cartello di {A} sul caveau attira una fila di curiosi, poi le guardie: serata finita."
+    ]
+   }
+  },
+  "Il Campanello della Bici": {
+   "tag": "r",
+   "laser": {
+    "ok": [
+     "La guardia dei laser sente il drin di {A}, si scansa per la bici e urta la leva. Raggi spenti.",
+     "{A} fa drin col campanello: la guardia crede sia il postino e spegne i laser per la consegna."
+    ],
+    "perde": [
+     "Il campanello di {A} rotola tra i laser facendo drin fino in fondo e finisce in un tombino."
+    ],
+    "ferito": [
+     "Sotto i laser {A} si incastra il pollice nel campanello: ora fa drin a ogni saluto."
+    ],
+    "male": [
+     "Drin tra i laser: i mastini credono sia la pappa, corrono abbaiando e le guardie scoprono {A}. Ciao festa."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "Dentro il caveau un custode conta i lingotti: al drin di {A} crede sia la merenda e apre.",
+     "Drin! La guardia del caveau balza di lato e lascia la chiave nella toppa: {A} gira e apre."
+    ],
+    "perde": [
+     "Il campanello di {A} cade nella grata del caveau: da lì sotto ogni tanto arriva un drin triste."
+    ],
+    "ferito": [
+     "{A} suona contro la porta del caveau e il metallo rimbomba: ora la testa fa drin per conto suo."
+    ],
+    "male": [
+     "Il campanello di {A} trilla davanti al caveau: le guardie cercano la bici e trovano chi suona. Giro finito."
+    ]
+   }
+  },
+  "La Moneta": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "{A} gira le viti del quadro dei laser con la moneta: si apre, si spegne. ¦ Spesa minima.",
+     "{A} lancia la moneta nella fontanella in fondo: la guardia spegne i laser per andare a ripescarla."
+    ],
+    "perde": [
+     "La moneta di {A} rimbalza tra i laser e finisce nel salvadanaio di Perfidi."
+    ],
+    "ferito": [
+     "La moneta di {A} si scalda su un laser: raccoglierla è un guaio, e ora le dita fumano."
+    ],
+    "male": [
+     "La moneta di {A} fa «tin» sul sensore dei laser: sirena. Le guardie la tengono come mancia e salutano."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "Il caveau ha una fessura per gettoni, come un carrello: {A} ci mette la moneta e si apre.",
+     "«Testa apri, croce apro io»: la guardia del caveau perde a testa o croce con {A} e apre."
+    ],
+    "perde": [
+     "{A} lancia la moneta per indovinare il codice del caveau: cade in una grata e addio."
+    ],
+    "ferito": [
+     "La moneta vola sul naso di {A} davanti al caveau: un timbro rotondo per tutta la notte."
+    ],
+    "male": [
+     "La moneta di {A} ruzzola giù dalle scale del caveau, tin tin tin: le guardie seguono il suono. Fine."
+    ]
+   }
+  },
+  "La Palla da Spiaggia": {
+   "tag": "",
+   "laser": {
+    "ok": [
+     "{A} fa vedere la palla da spiaggia: la guardia spegne i laser per giocare due scambi nel corridoio.",
+     "{A} lancia la palla alta sopra i laser: ricade dritta sul tasto in fondo e li spegne. ¦ Canestro."
+    ],
+    "perde": [
+     "Un laser punge la palla da spiaggia di {A}: pfffff, un giro pazzo nel corridoio e resta la buccia."
+    ],
+    "ferito": [
+     "La palla rimbalza sul soffitto dei laser e torna in faccia a {A}: naso rosso a pallina."
+    ],
+    "male": [
+     "La palla di {A} rimbalza tra i laser: a ogni rimbalzo una sirena, poi i saluti sul portone."
+    ]
+   },
+   "caveau": {
+    "ok": [
+     "La guardia del caveau non resiste alla palla di {A}: tre palleggi, corre a giocare e lascia aperto.",
+     "Dallo spioncino del caveau {A} infila la palla sgonfia, la gonfia e la palla spinge la leva. Aperto."
+    ],
+    "perde": [
+     "La porta del caveau si richiude sulla palla da spiaggia di {A}: un «puf» e resta la plastica."
+    ],
+    "ferito": [
+     "{A} gonfia la palla davanti al caveau con un fiato da mantice: la testa gira come una trottola."
+    ],
+    "male": [
+     "La palla rimbalza dal caveau sul gong della cena: arrivano tutti e {A} va a casa con la palla in braccio."
+    ]
+   }
+  },
   "L'Ospite d'Onore": {
    "tag": "",
    "festa": {
@@ -7995,6 +11495,516 @@ window.SG_ASTA_VILLA = {
     ],
     "male": [
      "{A} ordina al gatto di dare la zampa: la dà in faccia a Perfidi, e il domatore finisce in strada."
+    ]
+   }
+  },
+  "La Regina in Vacanza": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "{A} saluta con la manina da regina e il portiere fa un inchino così profondo che si passa. ¦ È ancora lì.",
+     "«Nome?» {A} indica i due corgi: «Loro garantiscono per me.» Il portiere non osa contraddire un cane reale. ¦ Uno fa pure il cenno di sì."
+    ],
+    "perde": [
+     "Nel flash della foto si vede che la corona di {A} è di cartone: fine del regno, si torna in borghese."
+    ],
+    "ferito": [
+     "Il portiere fa il baciamano e stringe così forte che {A} entra in villa con la mano che dorme."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "«I documenti?» «Sono sulle monete», sospira {A}. Le guardie guardano un soldino e si inchinano.",
+     "«Che fa qui?» «Cerco il mio corgi.» Le guardie frugano sotto i divani e lasciano campo libero a {A}."
+    ],
+    "perde": [
+     "Al telegiornale la vera regina inaugura un ponte, in diretta. {A} posa la corona dietro un vaso."
+    ],
+    "ferito": [
+     "«Ci insegni l'inchino!» chiedono le guardie: {A} si piega troppo e resta a metà, come una sedia."
+    ],
+    "male": [
+     "Alle cinque servono il tè: {A} intinge il biscotto e risucchia come un lavandino. Espulsione reale. ¦ Il biscotto è disperso."
+    ]
+   }
+  },
+  "Il Presidente di un'Isola Lontana": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "{A} arriva con sei collane di fiori e l'inno nel telefono: il portiere si mette la mano sul cuore e apre.",
+     "«Il suo Paese?» {A} indica un puntino sul mappamondo dell'ingresso. Sotto c'è una mosca, ma si entra. ¦ Capitale: la mosca."
+    ],
+    "perde": [
+     "Il telefono di {A} fa partire il jingle di un supermercato al posto dell'inno. Presidenza finita. ¦ Tre per due sulle zucchine."
+    ],
+    "ferito": [
+     "Il portiere mette a {A} una corona di fiori pungenti: ora cammina col mento all'insù."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "«Documenti!» {A} mostra un francobollo con la sua faccia. Le guardie lo ammirano e si inchinano.",
+     "«Dov'è quest'isola?» {A} disegna la rotta su un tovagliolo e loro litigano sul nord."
+    ],
+    "perde": [
+     "Il capo delle guardie ha fatto le vacanze lì: l'isola è uno scoglio con un gabbiano. {A} si leva le collane. ¦ Il gabbiano non conferma."
+    ],
+    "ferito": [
+     "{A} canta l'inno intero in piedi davanti alle guardie e resta con la voce a fischio."
+    ],
+    "male": [
+     "{A} pianta la bandiera dell'isola nella torta di Perfidi: il Commendatore rispedisce tutto oltremare."
+    ]
+   }
+  },
+  "Il Padrone dello Yacht Accanto": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "«Passavo di qui, siamo vicini di molo!» {A} si sistema il cappellino e il portiere fa largo.",
+     "Il portiere cerca il nome sulla lista. {A} parla di ancore per dieci minuti: pur di smettere, apre. ¦ Stava per chiedere le ferie."
+    ],
+    "perde": [
+     "«Che barca ha?» {A} ci pensa e risponde «un pedalò». Il portiere ride e il cappellino torna in tasca."
+    ],
+    "ferito": [
+     "Per sembrare di mare, {A} dondola come sul ponte e sbatte il ginocchio sullo stipite dell'ingresso."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Le guardie fanno domande e {A} le invita tutte in crociera sabato. Corrono a fare la valigia.",
+     "«Ha l'invito?» «È sullo yacht, andiamo a prenderlo?» Nessuna guardia ha voglia: {A} prosegue."
+    ],
+    "perde": [
+     "Il vero padrone dello yacht entra con lo stesso cappellino. {A} lo lancia in un cespuglio e fila via. ¦ Due cappellini sono troppi."
+    ],
+    "ferito": [
+     "Le guardie vogliono vedere un nodo marinaro. {A} ci infila due dita e restano legate fino all'alba."
+    ],
+    "male": [
+     "{A} suona la sirena da barca in mezzo al salone: il Commendatore, assordato, rimanda tutto al molo."
+    ]
+   }
+  },
+  "La Nonna del Cattivo": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "Con lo scialle, {A} dà un pizzicotto al portiere: «Come sei magro!» E lui, commosso, fa passare.",
+     "«Nonna?!» Il portiere vede {A} con la torta di mele e si mette in fila per una fetta: porta libera."
+    ],
+    "perde": [
+     "La vera nonna fischia a ogni parola: il portiere aspetta un fischio da {A}, che non arriva. Addio scialle."
+    ],
+    "ferito": [
+     "Per fare la nonna, {A} sale i gradini a schiena curva e in cima non si raddrizza più."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Le guardie vogliono i documenti, {A} tira fuori i biscotti: a bocca piena non fanno più domande.",
+     "«Lei dove va?» «A vedere se il mio nipotino ha mangiato!» La squadra si scansa, commossa. {A} avanti."
+    ],
+    "perde": [
+     "Un lampadario si porta via la parrucca grigia di {A}: senza capelli bianchi la nonna non convince più."
+    ],
+    "ferito": [
+     "{A} imbocca una guardia con la minestra e lei, golosa, morde pure il dito: ora pulsa."
+    ],
+    "male": [
+     "{A} infila a Perfidi tre maglie di lana in agosto: lui, bollito, rimanda la nonna a casa."
+    ]
+   }
+  },
+  "Il Compagno di Scuola del Cattivo": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "{A} mostra al portiere la foto di classe: il bimbo con le orecchie a sventola è Perfidi. Si entra subito.",
+     "«Lo chiamavamo Polpetta!» urla {A}. Il Commendatore fa entrare di corsa chiunque sappia quel nome. ¦ Lui arrossisce fino alle orecchie."
+    ],
+    "perde": [
+     "«Il nome del prof di latino?» {A} risponde «Prof». Il portiere strappa la foto di classe."
+    ],
+    "ferito": [
+     "Il saluto segreto della classe prevede un salto col tacco. {A} lo fa per il portiere e zoppica."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "«Lei chi è?» {A} racconta la gita in cui Perfidi pianse sul pullman. Le guardie, commosse, fanno passare.",
+     "«Documenti!» {A} mostra un diario firmato «Perfidi, seconda B»: le guardie scattano sull'attenti."
+    ],
+    "perde": [
+     "Perfidi guarda {A}: «Io ho studiato a casa, col precettore.» La storia del compagno crolla qui."
+    ],
+    "ferito": [
+     "Per ricordare i vecchi tempi le guardie vogliono giocare a campana: {A} atterra storto sul ginocchio."
+    ],
+    "male": [
+     "{A} scrive «Polpetta» sulla statua del Commendatore, come a scuola. Nota sul diario e fuori dalla villa."
+    ]
+   }
+  },
+  "Il Regista del Film sul Cattivo": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "«Azione!» urla {A}. Il portiere crede di essere in scena e apre la porta con un sorriso da attore. ¦ Buona la prima.",
+     "{A} inquadra il portiere con le dita: «Ha un profilo da protagonista!» Lui si volta di profilo e si entra."
+    ],
+    "perde": [
+     "{A} dice di girare un film su Perfidi e il portiere chiede la cinepresa: c'è solo un binocolo finto."
+    ],
+    "ferito": [
+     "{A} urla «taglia!» troppo forte davanti all'ingresso e si ritrova con un filo di voce."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Le guardie fanno domande? {A} le trasforma in comparse: «Lei guardi il muro.» E loro lo guardano a lungo.",
+     "«Che ci fa nel corridoio?» «Cerco la location.» Le guardie corrono a spostare i mobili per {A}."
+    ],
+    "perde": [
+     "La guardia legge il copione di {A}: solo scarabocchi e la lista della spesa. Ciak finito."
+    ],
+    "ferito": [
+     "Per spiegare la scena, {A} si butta a terra in slow motion e prende una botta al gomito."
+    ],
+    "male": [
+     "{A} fa recitare a Perfidi la parte del perdente. Lui, offeso, manda tutta la troupe a casa. ¦ Doveva pure piangere."
+    ]
+   }
+  },
+  "L'Ipnotizzatore": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "Il portiere guarda il pendolo di {A} che dondola e finisce per aprire la porta dicendo «coccodè».",
+     "«Invito?» {A} muove l'orologio: «Lo ha già visto.» Il portiere annuisce e spunta il nome da solo."
+    ],
+    "perde": [
+     "Il pendolo di {A} si sfila dal filo e rotola sotto una poltrona. Senza pendolo, niente magia."
+    ],
+    "ferito": [
+     "{A} fissa il pendolo per convincere il portiere e si ritrova con gli occhi a spirale tutta la sera."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Tre guardie vogliono i documenti: {A} dondola il pendolo e tutte si mettono a cercare i propri.",
+     "«Venga con noi.» {A} conta fino a tre e le guardie si credono in ferie: salutano e partono per il mare."
+    ],
+    "perde": [
+     "La guardia ha gli occhiali appannati: il pendolo di {A} non si vede e lei sequestra «questo ciondolo»."
+    ],
+    "ferito": [
+     "Il pendolo di {A} torna indietro dritto sul naso: la guardia ride e lascia passare. Il naso resta a patata."
+    ],
+    "male": [
+     "«Ballate!» ordina {A}, e balla pure Perfidi. Appena si sveglia, mette alla porta l'artista."
+    ]
+   }
+  },
+  "Il Critico d'Arte": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "{A} fissa lo zerbino per un minuto: «Capolavoro.» Il portiere, fiero del suo zerbino, spalanca.",
+     "Il portiere chiede l'invito. «Lei è un'opera vivente», sussurra {A}. Lui arrossisce e si fa da parte."
+    ],
+    "perde": [
+     "{A} dice «brutta» guardando la statua di Perfidi proprio davanti al portiere. Addio titolo di esperto."
+    ],
+    "ferito": [
+     "{A} si avvicina troppo a un quadro per giudicarlo e rimbalza col naso sulla cornice."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "«Lei chi è?» {A} indica un estintore e sussurra «Genio». Le guardie restano a fissarlo, commosse.",
+     "«Documenti!» «Non si disturba chi contempla.» Le guardie fanno silenzio e {A} scivola avanti."
+    ],
+    "perde": [
+     "La guardia mostra il suo disegno al contrario e {A} lo chiama capolavoro: la recita finisce lì."
+    ],
+    "ferito": [
+     "Per non muovere un muscolo davanti alle guardie, {A} resta col sopracciglio alzato tutta la notte."
+    ],
+    "male": [
+     "{A} stronca il ritratto di Perfidi: «Troppo mento.» Il Commendatore, offeso, chiude mostra e serata."
+    ]
+   }
+  },
+  "Il Campione del Mondo di Scacchi": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "Al «l'invito?», {A} si gratta il mento e pensa così a lungo che il portiere apre per educazione.",
+     "«Scacco!» dice {A} puntando il portiere. Lui si sposta di lato, come da regolamento, e la porta è libera."
+    ],
+    "perde": [
+     "Il portiere tira fuori una scacchiera: {A} dice che il cavallo va sempre dritto. Titolo revocato."
+    ],
+    "ferito": [
+     "Durante la coda {A} pensa col mento sulla mano così a lungo che il polso si addormenta."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Le guardie vogliono parlare, ma {A} fa «sssh, sto calcolando». Nessuna osa interrompere un genio. ¦ Aspettano ancora.",
+     "«Cosa cerca quaggiù?» «La mossa trenta», risponde {A}. Le guardie se ne vanno in punta di piedi."
+    ],
+    "perde": [
+     "Il nipote del capo, sei anni, sfida {A} e vince in tre mosse. La fama di campione si spegne lì. ¦ Poi chiede un gelato."
+    ],
+    "ferito": [
+     "Per far vedere che pensa, {A} strizza gli occhi davanti alla guardia e per un'ora non li riapre."
+    ],
+    "male": [
+     "Nel fare la sua mossa {A} rovescia la statuetta d'oro di Perfidi. «Scacco matto», dice lui, e apre il portone."
+    ]
+   }
+  },
+  "Il Pilota di Formula Uno": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "In tuta e casco sotto il braccio, {A} chiede al portiere «Un cambio gomme?» E lui, felice, apre i box. ¦ Quattro gomme, subito.",
+     "Il portiere vuole l'invito: {A} stappa l'aranciata, gli allaga la lista e nessuno sa più chi manca."
+    ],
+    "perde": [
+     "«Che rumore fa la sua macchina?» {A} fa «cicì cicì». Il portiere sa che così non fa nessun motore."
+    ],
+    "ferito": [
+     "Il casco di {A} si chiude a scatto sul labbro davanti al portiere: ora parla come un canotto."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Le guardie bloccano {A}, che firma la divisa di una di loro con l'autografo del podio: scatta la fila.",
+     "«Dove corre?» «Al giro veloce!» Le guardie si spostano ai lati con bandierine immaginarie. {A} passa."
+    ],
+    "perde": [
+     "La guardia chiede di parcheggiare la sua utilitaria e {A} la incastra nella fontana. Fine carriera. ¦ La fontana era in pole."
+    ],
+    "ferito": [
+     "{A} mima le curve per convincere le guardie, sbanda contro un vaso e si storce la caviglia."
+    ],
+    "male": [
+     "{A} spruzza l'aranciata anche su Perfidi per festeggiare. Lui, appiccicoso, chiude gara e festa."
+    ]
+   }
+  },
+  "L'Esploratore Famoso": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "«Arrivo dal Sahara!» {A} si svuota uno stivale pieno di sabbia sullo zerbino: il portiere corre a spazzare.",
+     "«Vengo dal Polo!» {A} si stacca un ghiacciolo dalla barba finta e il portiere porta subito un tè. ¦ Era un cubetto del bar."
+    ],
+    "perde": [
+     "«Mi indichi il nord.» {A} punta il dito verso il lampadario: un esploratore così non esiste. ¦ Nord: piano di sopra."
+    ],
+    "ferito": [
+     "Il casco di {A} è di due taglie in meno: per entrare lo calca bene e parte un gran mal di testa."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "«Da dove arriva?» «Mi sono perso da martedì», dice {A}. Le guardie, pietose, disegnano la strada.",
+     "«Ferma lì!» {A} sussurra: «C'è un ragno rarissimo.» Le guardie se la filano in punta di piedi."
+    ],
+    "perde": [
+     "Una guardia chiede che verso fa la tigre. {A} fa «miao» con grande sicurezza e addio spedizione."
+    ],
+    "ferito": [
+     "Per mostrare come si attraversa la giungla, {A} striscia sul tappeto e si fa le ginocchia rosse."
+    ],
+    "male": [
+     "{A} segna il percorso con la marmellata: Perfidi la trova sul tappeto e chiude lì la spedizione."
+    ]
+   }
+  },
+  "Il Giudice del Premio «Villa dell'Anno»": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "{A} mostra un blocco e una matita: «Parto dall'ingresso.» Il portiere lucida la maniglia e apre.",
+     "Il portiere sente «premio Villa dell'Anno» e stende il tappeto rosso davanti a {A}."
+    ],
+    "perde": [
+     "{A} dà tre su dieci al portone. Il portiere, ferito, fa controllare: quel premio non esiste. ¦ Secondo lui valeva otto."
+    ],
+    "ferito": [
+     "{A} passa il dito sulla soglia a caccia di polvere e ci si conficca una scheggia."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "{A} scrive sul blocco «guardie scortesi: meno due». Scattano tutte a porgere sedie.",
+     "«Cosa ci fa in salone?» «Valuto i cuscini.» Le guardie li sprimacciano tutti e nessuna guarda {A}."
+    ],
+    "perde": [
+     "Dal blocco di {A} cadono i voti: c'è disegnata solo una faccina. La giuria si scioglie."
+    ],
+    "ferito": [
+     "Per giudicare il lampadario, {A} guarda in su così a lungo che il collo non torna giù."
+    ],
+    "male": [
+     "{A} dà il premio alla villa del vicino. Perfidi diventa viola e accompagna la giuria al portone."
+    ]
+   }
+  },
+  "L'Antiquario": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "{A} annusa il portone: «Del Settecento!» Il portiere, fiero, lo spalanca per farlo vedere meglio. ¦ Era di compensato.",
+     "«Invito?» {A} valuta il campanello un milione: il portiere molla la lista e corre ad assicurarlo."
+    ],
+    "perde": [
+     "{A} esalta un vaso «antichissimo» e il portiere legge sotto «lavabile in lavastoviglie»."
+    ],
+    "ferito": [
+     "Per controllare il tarlo, {A} appoggia l'orecchio al portone proprio mentre lo aprono. Orecchio a palla."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Le guardie fermano {A}, che stima il bottone di una divisa: rarissimo. Se lo guardano per un'ora.",
+     "«Che ci fa vicino al quadro?» «Lo salvo dalla polvere», dice {A}. Le guardie reggono la scala."
+    ],
+    "perde": [
+     "{A} si siede per dimostrare la solidità di una sedia del Settecento. Crac: fine della carriera. ¦ Anche i tarli ridono."
+    ],
+    "ferito": [
+     "{A} soffia sulla polvere di un libro antico davanti alla guardia e starnutisce fino a domattina."
+    ],
+    "male": [
+     "{A} dichiara falsa la statua preferita di Perfidi. Lui, ferito nell'anima, indica subito il portone."
+    ]
+   }
+  },
+  "L'Esperto di Diamanti": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "{A} mette la lente sull'occhio del portiere: «Occhi da diamante!» Lui, lusingato, spalanca la porta.",
+     "Il portiere mostra l'anello di fidanzamento per un parere: {A} dice «splendido» e passa tra le lacrime."
+    ],
+    "perde": [
+     "{A} valuta un cubetto di ghiaccio centomila euro e il cubetto si scioglie davanti al portiere. ¦ L'affare è diventato acqua."
+    ],
+    "ferito": [
+     "A forza di strizzare l'occhio nella lente, {A} entra con un cerchio rosso intorno come un panda."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Le guardie fanno domande, {A} tira fuori la lente: tutte porgono i loro anelli in fila indiana.",
+     "«Cosa cerca?» «Il brillante perduto.» Le guardie si mettono carponi a frugare e {A} ha il corridoio."
+    ],
+    "perde": [
+     "La guardia porge un tappo di bottiglia e {A} lo stima come un diamante rosa: addio lente."
+    ],
+    "ferito": [
+     "{A} si appoggia la lente fredda sull'occhio davanti alle guardie e ora vede tutto ingrandito: inciampa."
+    ],
+    "male": [
+     "{A} dichiara di vetro il diamante preferito di Perfidi. Lui, ferito, mette fuori perito e lente."
+    ]
+   }
+  },
+  "L'Avvocato del Cattivo": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "Il portiere chiede il nome: {A} risponde «Il mio cliente non vuole attese» e la porta si apre.",
+     "{A} tira fuori un codice enorme: «Vuole una causa per averci fatto aspettare?» Il portiere si scansa."
+    ],
+    "perde": [
+     "«Mi legga l'articolo due», chiede il portiere: {A} legge il menu della pizzeria. Addio toga."
+    ],
+    "ferito": [
+     "Per fare scena, {A} sbatte la mano sul registro del portiere: entra, ma la mano si gonfia come un guanto."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "«Dove va?» «Non rispondo, e nemmeno voi.» Le guardie, confuse, restano mute mentre {A} passa. ¦ Silenzio contagioso.",
+     "Le guardie frugano le tasche di {A}, che chiede un mandato in triplice copia. Ci rinunciano tutte."
+    ],
+    "perde": [
+     "Arriva il vero avvocato di Perfidi con sei faldoni. {A} molla la toga e si infila dietro una tenda."
+    ],
+    "ferito": [
+     "A forza di urlare «obiezione!» alle guardie, {A} resta senza voce e ora obietta solo a gesti."
+    ],
+    "male": [
+     "{A} fa firmare a Perfidi un foglio a caso: era lo sfratto di tutti gli invitati. Si esce in fila."
+    ]
+   }
+  },
+  "Il Direttore del Casinò": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "{A} infila una fiche nel taschino del portiere: «La casa vince sempre.» Lui crede di aver vinto e apre.",
+     "Il portiere chiede il nome, {A} lancia una moneta: «Se è croce, entro.» È croce. Lui non discute."
+    ],
+    "perde": [
+     "Il portiere chiede quanti assi abbia un mazzo: {A} ne conta sette. Il casinò chiude per sempre."
+    ],
+    "ferito": [
+     "{A} mescola le carte per fare scena e si pizzica un dito: entra con l'indice duro come un grissino."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Le guardie fermano {A}, che le invita a una partita di tombola: il corridoio si svuota in un lampo.",
+     "«Documenti!» {A} fa sparire tre fiches dietro l'orecchio della guardia. Applausi e nessun controllo. ¦ La guardia vuole il bis."
+    ],
+    "perde": [
+     "La guardia cerca sulla mappa il casinò di {A}: è il bar sotto casa. Addio direzione."
+    ],
+    "ferito": [
+     "Per convincere le guardie, {A} fa saltare una moneta col pollice e la prende in un occhio."
+    ],
+    "male": [
+     "{A} vince a Perfidi la statua d'oro a carta più alta: il Commendatore chiude il tavolo e caccia il banco."
+    ]
+   }
+  },
+  "L'Istruttore delle Guardie": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "Il portiere alza la mano per l'invito e {A} grida «Attenti!»: lui scatta dritto come un palo e lascia passare.",
+     "«Esame a sorpresa!» {A} fa fare venti flessioni al portiere, poi scavalca le sue gambe ed entra. ¦ Il voto: sei meno."
+    ],
+    "perde": [
+     "{A} ordina al portiere di mettersi in riga, ma lui nota le pantofole: nessun istruttore le porta."
+    ],
+    "ferito": [
+     "Per dare l'esempio al portiere, {A} fa la spaccata. La festa comincia, le gambe si richiudono domani."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Le guardie vogliono un documento: {A} le mette in fila e le fa marciare fino in cortile.",
+     "«Lei chi è?» «Chi vi dà il voto!» Le guardie si lucidano le scarpe a testa bassa e {A} passa."
+    ],
+    "perde": [
+     "Una guardia chiede a {A} come si fa la verticale. Il tonfo convince tutti: non è un istruttore."
+    ],
+    "ferito": [
+     "{A} corre in tondo per allenare la squadra e si fa venire un fiatone da mantice."
+    ],
+    "male": [
+     "«Tutti a terra!» urla {A} mentre passa Perfidi col dolce. Lui inciampa e ordina di cacciare chi ha urlato."
     ]
    }
   },
@@ -9018,6 +13028,486 @@ window.SG_ASTA_VILLA = {
     ]
    }
   },
+  "Il Gelataio": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "Un cono al pistacchio in ciascuna mano del portiere: occupato a leccare, non può fermare {A}.",
+     "«Porto il gelato!» Il portiere spalanca il portone prima che il carretto di {A} cominci a colare."
+    ],
+    "perde": [
+     "Il portiere ordina fragola e {A} serve purè freddo. Un gelataio non lo farebbe mai: niente grembiule."
+    ],
+    "ferito": [
+     "Il carretto di {A} è senza ghiaccio: per salvare il gelato tocca abbracciarlo. Brividi sulla pancia."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Le guardie fermano {A}, che offre tre gusti a testa: mentre scelgono, il carretto se ne va.",
+     "«Cosa c'è nel carretto?» {A} alza il coperchio: stracciatella. La squadra si mette in coda, zitta."
+    ],
+    "perde": [
+     "Il cono della guardia cola sulla divisa. Lei pretende il diploma da gelataio: {A} non ce l'ha."
+    ],
+    "ferito": [
+     "{A} assaggia il suo limone davanti alle guardie per farsi credere e gli si arriccia la faccia."
+    ],
+    "male": [
+     "La pallina di {A} vola in testa a Perfidi e fa da cappello. Carretto e tutto il resto rotolano fuori. ¦ Gusto fragola, per la cronaca."
+    ]
+   }
+  },
+  "Il Parrucchiere": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "Il portiere ha un ciuffo ribelle: {A} lo acconcia al volo e lui, felice, apre ammirandosi nel vetro.",
+     "«Invito?» {A} schiocca le forbici: «Sono per il ciuffo di Perfidi.» Il portiere corre a far strada."
+    ],
+    "perde": [
+     "{A} pettina il portiere con la parte liscia della spazzola: lui capisce che è la prima volta."
+    ],
+    "ferito": [
+     "La lacca di {A} torna indietro col vento: dritta negli occhi, che strizzano tutta la sera."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Le guardie vogliono i documenti, {A} offre una spuntatina: tutte in fila con l'asciugamano al collo.",
+     "«Cosa fa qui?» «Ritocco la parrucca del Commendatore.» Silenzio reverenziale: nessuno tocca {A}."
+    ],
+    "perde": [
+     "Una guardia vuole una piega e {A} punta il phon senza attaccarlo: niente aria, niente parrucchiere."
+    ],
+    "ferito": [
+     "{A} spunta i baffi a una guardia, i peli volano e finiscono nel naso: prurito tutta la sera."
+    ],
+    "male": [
+     "{A} rade un solco nel sopracciglio di Perfidi. Il Commendatore si specchia e caccia rasoio e compagnia. ¦ Ora sembra sempre stupito."
+    ]
+   }
+  },
+  "La Cartomante": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "Il portiere chiede l'invito, {A} gli legge la mano: «Vedo una pausa adesso.» Lui ci va subito. ¦ La pausa dura un'ora.",
+     "{A} sbircia la palla di vetro: «Se mi lascia fuori, piove sul suo matrimonio.» Il portone si apre."
+    ],
+    "perde": [
+     "{A} annuncia che il portiere è single, proprio mentre arriva la moglie col panino. Carte bruciate."
+    ],
+    "ferito": [
+     "La palla di vetro scivola sul piede di {A} davanti all'ingresso. Ora la predizione è: zoppicare."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Le guardie vogliono un documento. {A} gira una carta: «Aumento!» Corrono a chiederlo, tutte.",
+     "«Che ci fa qui?» «Ho visto un ladro al piano di sopra.» Le guardie salgono di corsa, via libera a {A}."
+    ],
+    "perde": [
+     "Una guardia mescola le carte di {A} e scopre che è un mazzo da briscola. La veggente non convince."
+    ],
+    "ferito": [
+     "{A} fissa la palla di vetro finché la guardia se ne va: ora vede tutto doppio, anche i gradini."
+    ],
+    "male": [
+     "{A} rivela a Perfidi che il gatto preferisce il cuoco. Il Commendatore non regge e indica il portone."
+    ]
+   }
+  },
+  "L'Accordatore di Pianoforti": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "{A} suona il campanello a ripetizione: «È stonato!» Il portiere, rintronato, apre pur di farlo smettere. ¦ Drin drin drin.",
+     "«Sono qui per il piano.» Il portiere non ha il coraggio di chiedere altro: {A} sventola il diapason."
+    ],
+    "perde": [
+     "Il portiere porge un flauto e chiede di accordarlo: {A} ci soffia dal lato sbagliato. Stonatura fatale. ¦ I flauti hanno un verso solo."
+    ],
+    "ferito": [
+     "Il diapason di {A} vibra contro il dente davanti all'ingresso: ora ha la mascella che ronza."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "{A} suona sempre lo stesso tasto, plin plin: dopo un'ora le guardie scappano tappandosi le orecchie.",
+     "«Chi è?» «Sento una corda che piange nella stanza accanto.» Le guardie accompagnano {A} a consolarla."
+    ],
+    "perde": [
+     "La guardia canta una scala e chiede che cosa sia: {A} risponde «da muratore». Addio orecchio."
+    ],
+    "ferito": [
+     "Il coperchio del piano cade sulle dita di {A} davanti alle guardie: dita a salsicciotto."
+    ],
+    "male": [
+     "{A} fa saltare una corda nel brano preferito di Perfidi: lui, muto, indica la porta."
+    ]
+   }
+  },
+  "Il Ritrattista": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "«Fermo, che la dipingo!» Il portiere si mette in posa e non si muove più: {A} gli passa accanto. ¦ È ancora in posa.",
+     "{A} schizza il portiere come un eroe greco: lui, commosso, apre e appende il quadro in guardiola."
+    ],
+    "perde": [
+     "Il portiere guarda il suo ritratto: una patata col cappello. La carriera artistica di {A} finisce qui."
+    ],
+    "ferito": [
+     "Per prendere la misura col pennello, {A} strizza un occhio troppo a lungo: ora fa l'occhiolino a tutti."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Alla richiesta dei documenti {A} offre un ritratto di gruppo: le guardie restano immobili per un'ora.",
+     "«Cosa fa qui?» «Dipingo il Commendatore.» Le guardie reggono i colori e scortano {A} di stanza in stanza."
+    ],
+    "perde": [
+     "Le guardie chiedono un cavallo disegnato e {A} fa un tavolo. Il talento è bocciato."
+    ],
+    "ferito": [
+     "La guardia intinge un dito nella tavolozza e tocca il naso di {A}: starnuti color blu."
+    ],
+    "male": [
+     "{A} ritrae Perfidi con la pancetta: onesto, troppo. Il Commendatore restituisce artista e quadro. ¦ L'arte vera fa male."
+    ]
+   }
+  },
+  "Il Tecnico dell'Aria Condizionata": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "Il portiere suda nella giacca: {A} mostra la chiave inglese e promette fresco. Porta spalancata.",
+     "Con la cassetta degli attrezzi, {A} dice «fa troppo freddo dentro». Il portiere, tremando, apre subito."
+    ],
+    "perde": [
+     "Il portiere chiede di che marca sia il motore: {A} risponde «una marca fresca». Il mestiere evapora."
+    ],
+    "ferito": [
+     "{A} apre il motore davanti al portiere e parte un getto ghiacciato in faccia: ora il naso è un ghiacciolo."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "«Chi è lei?» {A} gira il termostato a zero: corrono tutte a cercare un maglione.",
+     "«Che fa nel corridoio?» «Aggiusto il caldo.» Sudate marce, le guardie pregano {A} di sbrigarsi."
+    ],
+    "perde": [
+     "Il condizionatore di {A} soffia fumo di borotalco. Una guardia ride: non è un tecnico."
+    ],
+    "ferito": [
+     "Per sembrare del mestiere, {A} si infila in un condotto dell'aria: ne esce coi gomiti sbucciati."
+    ],
+    "male": [
+     "{A} mette il freddo al massimo e le statue di Perfidi si coprono di brina. Lui, gelido, apre la porta. ¦ Gelo in sala, gelo nel padrone."
+    ]
+   }
+  },
+  "Il Falegname": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "{A} mette in mano al portiere l'altro capo di un'asse lunghissima e i due entrano insieme in salone.",
+     "«Questo portone struscia!» {A} tira fuori la pialla e il portiere, grato, fa passare subito. ¦ Non strusciava. Ora sì."
+    ],
+    "perde": [
+     "Il portiere mostra un tavolo: «Noce o ciliegio?» {A} dice «cartone» e il falegname non regge più."
+    ],
+    "ferito": [
+     "{A} entra col tavolo sulle spalle per sembrare vero e ne esce con la schiena a forma di L."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Alla richiesta dei documenti, {A} scuote la segatura sulle divise: le guardie escono a spazzolarsi.",
+     "«Che ci fa qui?» {A} fa traballare la sedia del capo: «Riparo questa.» Nessuna domanda in più."
+    ],
+    "perde": [
+     "Una guardia chiede di piantare un chiodo e {A} si martella la cravatta al muro. Addio bottega."
+    ],
+    "ferito": [
+     "Per sembrare del mestiere {A} pianta un chiodo davanti alle guardie: il pollice diventa un pomodoro."
+    ],
+    "male": [
+     "{A} sega la gamba sbagliata e il trono di Perfidi si inclina. Il padrone scivola giù, il falegname fuori."
+    ]
+   }
+  },
+  "Il Disinfestatore": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "«Ho visto uno scarafaggio così», dice {A} allargando le braccia. Il portiere si fa da parte.",
+     "«C'è un invito?» «C'è un ragno», risponde {A}. Il portiere scappa dentro a urlare e lascia tutto aperto. ¦ Funziona sempre."
+    ],
+    "perde": [
+     "Il portiere guarda nello spruzzino di {A}: c'è limonata. Nessun insetto ha paura, nemmeno lui."
+    ],
+    "ferito": [
+     "{A} spruzza controvento davanti all'ingresso e si ritrova con gli occhi che lacrimano."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Le guardie chiedono i documenti: {A} guarda la spalla di una e fa «non si muova». Fuggono tutte. ¦ Cosa fosse, non si saprà mai.",
+     "«Chi l'ha chiamata?» «Il topo», risponde {A} serissimo. Le guardie salgono sulle sedie e lasciano passare."
+    ],
+    "perde": [
+     "Il gatto del cattivo rotola sulla trappola di {A} e ci si fa una pennichella. Professionalità in polvere."
+    ],
+    "ferito": [
+     "{A} finisce con la mano nella propria trappola per topi mentre risponde alle guardie. Ahi."
+    ],
+    "male": [
+     "{A} copre di schiuma Perfidi che entra in salotto: disinfestazione annullata e porta sbattuta alle spalle."
+    ]
+   }
+  },
+  "Il Lavavetri": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "All'ingresso c'è la coda: {A} appoggia la scala al balcone, saluta il portiere col secchio e sale.",
+     "«Invito?» «Le pulisco gli occhiali!» Il portiere vede tutto nitido, ringrazia e apre la porta a {A}."
+    ],
+    "perde": [
+     "{A} pulisce la vetrata della portineria con la marmellata: il portiere capisce che non è del mestiere."
+    ],
+    "ferito": [
+     "La spugna di {A} strizza saponata in faccia: entra, ma con gli occhi che bruciano tutta la sera."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Le guardie fermano {A}, che spruzza la vetrata e passa uno straccio a ognuna: ora lavorano loro.",
+     "«Cosa cerca?» «Quella macchia!» Tutte le guardie guardano su e {A} se la svigna col secchio."
+    ],
+    "perde": [
+     "La guardia chiede di lavare il lampadario: {A} ci tira il secchio. Un lavavetri così non esiste."
+    ],
+    "ferito": [
+     "{A} alita sul vetro accanto alle guardie, scivola e ci finisce di faccia: il naso resta schiacciato."
+    ],
+    "male": [
+     "Il vetro pulito da {A} è così pulito che Perfidi ci sbatte contro. Fuori, a pulire altrove."
+    ]
+   }
+  },
+  "Il Bagnino": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "Il portiere corre a prendere un invitato: {A} fischia «Non si corre!» e lui si inchioda, porta libera. ¦ Le regole sono regole.",
+     "Con canottiera rossa e fischietto, {A} entra gridando «Sorveglio la piscina!» Nessuno fa domande."
+    ],
+    "perde": [
+     "Il portiere lancia un salvagente e {A} lo mette al collo come una sciarpa: nessun bagnino lo farebbe."
+    ],
+    "ferito": [
+     "{A} si scotta il naso davanti all'ingresso aspettando: entra color aragosta."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Le guardie chiedono i documenti, {A} soffia il fischietto: «Fuori dall'acqua!» Ubbidiscono senza capire. ¦ Il fischietto comanda.",
+     "«Cosa sorveglia?» «La piscina vuota», dice {A}. Le guardie vanno subito a controllare il fondo."
+    ],
+    "perde": [
+     "Una guardia chiede il nuoto a rana: {A} fa la mosca con le braccia. Addio brevetto."
+    ],
+    "ferito": [
+     "Per convincere le guardie, {A} mima un tuffo sul bordo e atterra di sedere sul marmo."
+    ],
+    "male": [
+     "{A} fischia in faccia a Perfidi perché corre vicino alle statue. Il Commendatore fischia il congedo."
+    ]
+   }
+  },
+  "Il Corriere col Pacco Enorme": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "Il pacco di {A} non passa dalla porta: spalancano il portone grande e nessuno chiede l'invito. ¦ Dentro? Chi lo sa.",
+     "«Serve una firma qui.» Il portiere cerca la penna nelle tasche e {A} entra spingendo il pacco."
+    ],
+    "perde": [
+     "Il pacco di {A} si apre davanti al portiere: dentro ci sono solo palloncini. Consegna annullata."
+    ],
+    "ferito": [
+     "{A} solleva il pacco senza piegare le gambe, per fare in fretta, e la schiena scrocchia."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Le guardie chiedono cosa ci sia nel pacco. «Fragile!» Lo sorreggono in sei e {A} li guida.",
+     "«Documenti!» {A} fa firmare tre moduli alle guardie, che si perdono tra le caselle e lasciano andare."
+    ],
+    "perde": [
+     "La guardia vuole il codice di spedizione. {A} recita la data di nascita: il corriere non esiste."
+    ],
+    "ferito": [
+     "{A} si nasconde dalle domande dietro il pacco e cammina a ritroso: botta al tallone contro un vaso."
+    ],
+    "male": [
+     "Il pacco di {A} rotola giù dallo scalone e spazza via la torta. Il Commendatore rispedisce tutto. ¦ Consegna a domicilio."
+    ]
+   }
+  },
+  "L'Addestratore di Cani": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "«Seduto!» ordina {A} al mastino di guardia. Si siede pure il portiere, e la porta resta aperta. ¦ Buon portiere, buono.",
+     "{A} mostra il biscottino al portiere: «Bravo!» Lui scodinzola quasi e apre senza guardare la lista."
+    ],
+    "perde": [
+     "Il mastino di casa non ascolta e ruba il guinzaglio di {A}. Senza autorità, niente addestratore."
+    ],
+    "ferito": [
+     "Il cane, felice, salta addosso a {A} sulla soglia: una leccata nell'orecchio e il solletico non passa."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Le guardie vogliono un documento: {A} dice «A cuccia!» e loro si accovacciano sul tappeto, confuse. ¦ Aspettano il biscottino.",
+     "«Chi è lei?» «Fermo!» La guardia si blocca col piede in aria e {A} le passa sotto."
+    ],
+    "perde": [
+     "Una guardia vuole vedere i mastini dare la zampa: {A} ordina, riceve solo un ringhio. Esame bocciato."
+    ],
+    "ferito": [
+     "Per mostrare il comando «rotola», {A} rotola davanti alle guardie e si riempie la bocca di peli."
+    ],
+    "male": [
+     "{A} dice «riporta!» e i cani portano a Perfidi il suo parrucchino. La lezione finisce in strada."
+    ]
+   }
+  },
+  "L'Apicoltore": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "{A} si presenta in tuta e retina, col barattolo che ronza: il portiere lascia la porta e scappa.",
+     "«Ha l'invito?» {A} sussurra: «Ssh, è scappata la regina delle api.» Il portiere si spiaccica al muro."
+    ],
+    "perde": [
+     "Il portiere sente il ronzio e controlla: è il telefono di {A} che vibra. Le api non esistono."
+    ],
+    "ferito": [
+     "La retina di {A} si impiglia nella maniglia mentre entra: uno strattone e arriva il torcicollo."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Le guardie si avvicinano, {A} fa «bzzz» sottovoce e tutte si ritirano dietro il divano. ¦ Bzzz funziona sempre.",
+     "«Documenti!» «Volentieri, ho le api in tasca», dice {A}. Nessuna guardia vuole più toccare niente."
+    ],
+    "perde": [
+     "Una guardia offre un cucchiaino di miele e chiede di che fiore è. {A} dice «di supermercato»."
+    ],
+    "ferito": [
+     "Sotto la tuta fa un caldo da forno: {A} risponde alle guardie con la faccia color pomodoro."
+    ],
+    "male": [
+     "Dal barattolo «di api» di {A} esce una mosca: Perfidi la rincorre tra le statue e le rompe. Fuori!"
+    ]
+   }
+  },
+  "La Massaggiatrice": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "Il portiere ha la schiena bloccata: {A} gliela sistema con un colpetto e lui apre, riconoscente. ¦ La schiena ringrazia.",
+     "«Un massaggio gratis per chi fa entrare il lettino.» Il portiere fa strada a {A} con un inchino."
+    ],
+    "perde": [
+     "{A} massaggia il portiere sul ginocchio e lui ride per il solletico: non è il mestiere giusto."
+    ],
+    "ferito": [
+     "{A} porta il lettino pieghevole fino all'ingresso e questo si chiude sul piede. Passo da pinguino."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Le guardie con la schiena a pezzi si stendono in fila: {A} le lascia russare e scivola avanti.",
+     "«Documenti!» {A} preme un punto sul collo della guardia: «Aaah...» e il controllo si scioglie."
+    ],
+    "perde": [
+     "Una guardia chiede dov'è il nervo sciatico: {A} indica l'orecchio. Addio diploma."
+    ],
+    "ferito": [
+     "{A} impasta le spalle di un guardione di ferro e si ritrova i pollici piegati a punto interrogativo."
+    ],
+    "male": [
+     "{A} massaggia Perfidi con olio d'oliva e lui scivola giù dalla poltrona. Fuori, con la bottiglia. ¦ Extravergine e scivoloso."
+    ]
+   }
+  },
+  "L'Arbitro": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "Il portiere sbarra il passo: {A} fischia, mostra il cartellino giallo e lui si sposta a capo chino.",
+     "«Invito?» «Fuorigioco!» grida {A}. Il portiere protesta col guardalinee che non c'è, e la porta è libera. ¦ Anche senza pallone."
+    ],
+    "perde": [
+     "«Mi spiega il fuorigioco?» chiede il portiere: {A} parla di sci. Il fischietto torna in tasca."
+    ],
+    "ferito": [
+     "{A} fischia in faccia al portiere con troppo fiato: entra, ma con le guance gonfie come un pallone."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Le guardie interrogano {A}, che consulta il monitor immaginario: «Azione regolare, vado.» Vanno anche loro.",
+     "«Lei dove va?» {A} tira fuori il cartellino rosso: la guardia, offesa, esce dal salone con la testa bassa."
+    ],
+    "perde": [
+     "La guardia chiede un autografo al grande arbitro e {A} firma col nome di un calciatore. Fine."
+    ],
+    "ferito": [
+     "Per impressionare le guardie, {A} corre avanti e indietro come in campo e prende un crampo al polpaccio."
+    ],
+    "male": [
+     "{A} ammonisce Perfidi per simulazione di bontà. Il Commendatore, offeso, fischia la fine della serata. ¦ Cartellino giallo, anzi rosso."
+    ]
+   }
+  },
+  "L'Agente Immobiliare": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "{A} arriva con due clienti e dice al portiere: «Visita prenotata!» Lui non osa far perdere una vendita. ¦ I clienti comprano davvero.",
+     "«Vista lago!» grida {A} indicando la fontana. Il portiere, mai vista da lì, corre a guardare e lascia aperto."
+    ],
+    "perde": [
+     "Il portiere chiede quanto costa la villa: {A} dice «dodici euro». Il mercato crolla e pure l'alibi."
+    ],
+    "ferito": [
+     "{A} mostra la porta d'ingresso ai clienti e se la chiude sul dito. Dito a melanzana."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "«Documenti!» «E voi quanto pagate d'affitto?» chiede {A}: scappano a fare due conti.",
+     "«Cosa fa al primo piano?» «Misuro il bagno.» Le guardie reggono il metro mentre {A} va avanti."
+    ],
+    "perde": [
+     "Una guardia chiede la planimetria: {A} mostra il disegno di una casetta col sole. Trucco scoperto."
+    ],
+    "ferito": [
+     "Per misurare il salone col metro a molla, {A} si fa scattare il nastro sul naso."
+    ],
+    "male": [
+     "{A} mette il cartello «Vendesi» sulla villa di Perfidi. Il padrone lo strappa e sbatte fuori l'agenzia."
+    ]
+   }
+  },
   "Il Palo della Luce": {
    "tag": "",
    "festa": {
@@ -10005,6 +14495,516 @@ window.SG_ASTA_VILLA = {
     ],
     "male": [
      "Il lampadario di {A} starnutisce sopra la testa di Perfidi: smontato e rispedito fuori con tutto il ripieno."
+    ]
+   }
+  },
+  "Il Divano": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "Due facchini portano un divano a fiori: dentro c'è {A}, e il portiere corre a tenere la porta. ¦ Attenti, è delicato.",
+     "Il portiere prova il cuscino del divano di {A}, lo trova comodissimo e lo vuole subito in salone."
+    ],
+    "perde": [
+     "Il portiere si butta sul divano per la pausa e sente «ahi»: {A} salta fuori e il travestimento è perso."
+    ],
+    "ferito": [
+     "I facchini lasciano cadere il divano sul gradino: {A} entra, ma con il sedere dolorante."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Due guardie si siedono sul divano di {A} e parlano del caveau: chi sta sotto i cuscini prende nota.",
+     "Le guardie frugano tra i cuscini, trovano una moneta e litigano fino in corridoio. {A} resta in pace."
+    ],
+    "perde": [
+     "Il cane più grosso si sistema sul divano e si mette a scavare. {A} scappa lasciando le fodere."
+    ],
+    "ferito": [
+     "Sei guardie insieme sul divano a guardare la partita: {A} resta con una gamba che dorme."
+    ],
+    "male": [
+     "Il divano di {A} russa durante il discorso di Perfidi. Il Commendatore lo fa mettere in strada. ¦ Mai mobile così sincero."
+    ]
+   }
+  },
+  "La Fontana": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "Una fontana in coda? Il portiere pensa a un regalo per Perfidi e aiuta {A} a portarla dentro.",
+     "{A} spruzza il portiere dalla bocca di gesso: «Si è rotta!» Lui corre dentro a chiedere aiuto. ¦ L'idraulico non è di turno."
+    ],
+    "perde": [
+     "L'acqua finisce a metà fila e {A} fa «ppfff» a vuoto: il portiere vede che è una pompetta."
+    ],
+    "ferito": [
+     "{A} tiene la bocca aperta per spruzzare e una moneta ci finisce dentro: ora parla col tintinnio."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Le guardie buttano monetine per un desiderio: mentre tengono gli occhi chiusi, {A} si muove.",
+     "Una guardia si china a bere alla fontana, {A} spruzza e lei va ad asciugarsi brontolando. ¦ Fontana vendicativa."
+    ],
+    "perde": [
+     "Le guardie chiudono l'acqua, ma la fontana zampilla ancora: è {A} che sputacchia. Trucco finito."
+    ],
+    "ferito": [
+     "{A} resta a bocca aperta a spruzzare per un'ora: la mandibola ora è indolenzita."
+    ],
+    "male": [
+     "La fontana di {A} spruzza il discorso di Perfidi. Il Commendatore fa portare fuori il monumento."
+    ]
+   }
+  },
+  "Il Frigorifero": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "Un frigorifero arriva su rotelle: il portiere pensa al ghiaccio della festa e spinge {A} in cucina.",
+     "Il portiere apre lo sportello e {A} porge una bibita gelata. Commosso, richiude e fa passare."
+    ],
+    "perde": [
+     "Il portiere apre il frigo per uno spuntino: tra lo scaffale e il burro c'è {A}. Addio frigorifero."
+    ],
+    "ferito": [
+     "{A} aspetta in coda dentro il frigo per mezz'ora: entra con i denti che battono a tempo."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Le guardie aprono il frigo per una bibita: {A} porge l'aranciata con la mano. Ringraziano e chiudono.",
+     "«Sento respirare», dice una guardia. Dal frigo {A} fa «vrrr»: è solo il motore, se ne vanno."
+    ],
+    "perde": [
+     "Un cuoco vuole infilare un tacchino nel frigo di {A}: tocca saltare fuori e il travestimento è perso."
+    ],
+    "ferito": [
+     "Le guardie sbattono lo sportello tre volte per provarlo: {A} ne esce col naso rosso come una ciliegia."
+    ],
+    "male": [
+     "{A} trema dal freddo, il frigo cammina e pesta il piede di Perfidi. Frigo sul marciapiede, ripieno compreso."
+    ]
+   }
+  },
+  "Il Nano da Giardino": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "Il portiere vede un nano troppo alto con la canna da pesca e sposta {A} dentro per abbellire l'ingresso.",
+     "{A} col cappello rosso resta immobile sul viale: il portiere pensa a un regalo e porta il nano in salone."
+    ],
+    "perde": [
+     "«I nani non crescono!» Il portiere misura un metro e settanta e il cappello rosso di {A} vola via."
+    ],
+    "ferito": [
+     "Il portiere trascina il nano dentro per i piedi: {A} conta i gradini col fondoschiena. Erano nove."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Le guardie chiacchierano accanto al nano: la canna da pesca di {A} sfila le chiavi a una di loro.",
+     "Una guardia si appoggia al nano, si sfoga sul capo e se ne va contenta: {A} non ha mosso un baffo."
+    ],
+    "perde": [
+     "Una guardia vuole il nano per il suo giardino e lo carica in auto: {A} sbuca fuori, addio cappello."
+    ],
+    "ferito": [
+     "Per restare immobile come un nano, {A} sta a ginocchia piegate un'ora: ora cigolano."
+    ],
+    "male": [
+     "La canna da pesca di {A} aggancia la tovaglia di Perfidi e trascina giù la cena. Il nano va a casa."
+    ]
+   }
+  },
+  "Il Cartonato di un Attore": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "Il portiere vede il cartonato di un divo, si mette in posa per il selfie e {A} lo fa entrare di corsa.",
+     "«Il divo passa avanti!» urla la coda, e {A} entra reggendo il suo cartonato davanti a sé."
+    ],
+    "perde": [
+     "Una folata piega il cartonato a metà davanti al portiere: dietro c'è {A}, e il divo è da buttare."
+    ],
+    "ferito": [
+     "{A} regge il cartonato col braccio teso durante la fila: ora non riesce più ad abbassarlo."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Le guardie fotografano il divo di cartone a turno, sorridono e non guardano chi c'è dietro: {A}. ¦ Divo piatto.",
+     "Una guardia fa la sua domanda al divo di cartone e aspetta la risposta. Intanto {A} se la svigna."
+    ],
+    "perde": [
+     "Una guardia abbraccia il cartonato così forte che lo strappa in due. {A} resta a mani vuote."
+    ],
+    "ferito": [
+     "Per sembrare cartone, {A} trattiene il sorriso di Hollywood per ore e ora ha un crampo alla guancia."
+    ],
+    "male": [
+     "La testa del cartonato vola nel piatto di Perfidi e dietro spunta quella di {A}: titoli di coda, in strada."
+    ]
+   }
+  },
+  "La Cassetta delle Lettere": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "Il portiere cerca dove mettere la cartolina, la infila in bocca a {A} e poi porta la cassetta dentro.",
+     "{A} apre lo sportello e restituisce al portiere una lettera d'amore. Commosso, fa passare la posta."
+    ],
+    "perde": [
+     "Il portiere infila la mano nella buca di {A} e tocca un naso. «Non è latta!» Cassetta addio."
+    ],
+    "ferito": [
+     "Sotto la lamiera al sole {A} si cuoce mentre il portiere fa le parole crociate: faccia color mortadella."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Una guardia imbuca un invito che non sa dove mettere: ora {A} ha l'invito e lo sventola con orgoglio.",
+     "Le guardie spettegolano davanti alla cassetta di {A}: «Perfidi ha paura dei piccioni.» Appunti!"
+    ],
+    "perde": [
+     "Arriva il postino vero, apre la cassetta e trova un piede. {A} scappa lasciando la lamiera."
+    ],
+    "ferito": [
+     "Le guardie imbucano anche i gusci delle noci: {A} li riceve tutti sul naso."
+    ],
+    "male": [
+     "{A} ha il solletico e sputa trenta cartoline sul discorso di Perfidi. La posta torna al mittente."
+    ]
+   }
+  },
+  "L'Orso di Peluche Gigante": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "Il portiere non sa dire di no a un orso gigante che apre le braccia: {A} lo abbraccia ed entra.",
+     "Un bambino della festa trascina il grande orso di {A} per la zampa fino al salone, senza invito."
+    ],
+    "perde": [
+     "Il portiere tira il cartellino del peluche: scende la cerniera e il tessuto si sfila di dosso a {A}."
+    ],
+    "ferito": [
+     "Dentro l'orso fa un caldo tropicale: {A} entra con la faccia rossa e i capelli a ciuffo di mocio."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "La guardia più grossa abbraccia l'orso di {A} e si commuove. «Mi ricorda il mio!» Lo lascia andare. ¦ Aveva sette anni l'ultima volta.",
+     "«Di chi è quest'orso?» Silenzio. Le guardie lo adagiano in poltrona e {A} si fa un riposino."
+    ],
+    "perde": [
+     "Sei bambini litigano per l'orso di {A} e si portano via braccia e orecchie. Il costume è finito. ¦ Resta solo il naso."
+    ],
+    "ferito": [
+     "L'orso di {A} si incastra nella porta: le guardie lo spingono dentro e le costole cigolano."
+    ],
+    "male": [
+     "La zampa dell'orso di {A} spazza via le candeline: Perfidi porta l'orso alla porta a braccetto."
+    ]
+   }
+  },
+  "Il Dinosauro Gonfiabile": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "«L'invito?» Con le braccine il dinosauro di {A} non arriva alla tasca. «Lasci stare, entri.»",
+     "Il dinosauro di {A} è troppo largo: il portiere spalanca il portone pur di non farlo scoppiare. ¦ Un portone per due braccine."
+    ],
+    "perde": [
+     "Uno spillone del portiere buca il dinosauro, che si affloscia in un sibilo. Resta solo {A} in calzini."
+    ],
+    "ferito": [
+     "La pompa del dinosauro gonfia solo la testa: {A} la regge fino alla porta, e ora il collo cigola."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "La coda del dinosauro di {A} rovescia il vassoio: le guardie puliscono chine e il dinosauro sfila via.",
+     "«Documenti!» {A} fa «Roooar» a braccine corte. Le guardie ridono così tanto che non chiedono altro. ¦ Il ruggito fa il solletico."
+    ],
+    "perde": [
+     "Il dinosauro si siede su un cactus del salone e {A} resta in mezzo a un mucchio di gomma."
+    ],
+    "ferito": [
+     "Dentro la gomma il caldo è da sauna: {A} risponde alle guardie con la testa che gira come una giostra."
+    ],
+    "male": [
+     "La coda del dinosauro di {A} spazza via il busto di Perfidi. Il Commendatore sgonfia tutto e saluta."
+    ]
+   }
+  },
+  "Il Cane Troppo Grande": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "«Invito?» Il cagnone di {A} porge la zampa: il portiere, incantato, la stringe e apre.",
+     "«Niente cani!» Poi il portiere guarda la taglia: discutere con quella bestia? Passa pure, {A}. ¦ Il portiere sceglie la pace."
+    ],
+    "perde": [
+     "Il costume da cane di {A} ha la cerniera aperta sulle calze: il portiere vede i piedi e lo confisca."
+    ],
+    "ferito": [
+     "{A} scodinzola troppo forte davanti al portiere e si stira i muscoli della schiena."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "I mastini annusano il costume, prendono {A} per il capobranco e fanno da scorta.",
+     "Una guardia dice «dai la zampa!»: {A} obbedisce e lei, fiera del suo addestramento, lascia passare."
+    ],
+    "perde": [
+     "Le guardie lanciano un bastone e {A} non si muove. Un cane vero correrebbe: la coda è finta."
+    ],
+    "ferito": [
+     "Un guardiano gentile offre un croccantino: {A} lo sgranocchia davanti a tutti e parte il singhiozzo."
+    ],
+    "male": [
+     "{A} si gratta l'orecchio col piede, perde l'equilibrio e travolge Perfidi. Il cagnone finisce in strada."
+    ]
+   }
+  },
+  "Il Pirata": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "{A}, con benda e pappagallo di plastica, chiede «È qui la festa in maschera?». Il portiere non osa negare.",
+     "Il portiere vuole l'invito, {A} srotola una mappa con la X oltre la porta: «Scaviamo dentro!» Si apre."
+    ],
+    "perde": [
+     "La benda di {A} scivola sull'occhio buono: sbatte nel portiere e si scopre che è un costume da fiera."
+    ],
+    "ferito": [
+     "{A} entra con l'uncino di plastica stretto al polso: la mano diventa viola e formicola."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Le guardie chiedono chi sia: {A} fa parlare il pappagallo di plastica e loro discutono col pennuto.",
+     "«Cosa cerca qui?» «Il tesoro!» Le guardie vogliono una fetta e indicano a {A} il piano giusto."
+    ],
+    "perde": [
+     "«Ci mostri come si rema.» {A} non sa remare nemmeno a secco. Il pirata affonda."
+    ],
+    "ferito": [
+     "Per sembrare in mare aperto, {A} ondeggia tutto il tempo e ora ha il mal di terra."
+    ],
+    "male": [
+     "{A} colpisce con la sciabola di gomma la statua di Perfidi e le stacca il naso: passerella e fuori."
+    ]
+   }
+  },
+  "Quello che Saluta Tutti": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "«Carissimo!» {A} bacia il portiere su due guance: lui finge di ricordare e apre senza guardare la lista.",
+     "«Come sta il gatto?» chiede {A}. Il portiere non ha gatti, si sente in colpa e fa passare."
+    ],
+    "perde": [
+     "{A} saluta il portiere col nome di un altro, e il portiere porta la targhetta. Addio amicizia."
+    ],
+    "ferito": [
+     "{A} stringe la mano a tutta la coda dell'ingresso: entra con le dita che paiono salsicce."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "{A} saluta ogni guardia con un nome inventato: tutte rispondono per educazione e il passaggio è libero.",
+     "«Chi è?» «Ma come, quella volta al mare!» La guardia si arrende e finge di ricordare {A}."
+    ],
+    "perde": [
+     "«Non ci conosciamo!» urla la guardia in pieno salone: la fama di grande simpatia di {A} crolla."
+    ],
+    "ferito": [
+     "Un capo guardia ricambia l'abbraccio di {A} con entusiasmo: qualche costola protesta. ¦ Il guaio di essere amici."
+    ],
+    "male": [
+     "«Carissimo!» La pacca di {A} fa volare il parrucchino di Perfidi: saluti, e subito fuori dal cancello. ¦ Era un parrucchino nuovo."
+    ]
+   }
+  },
+  "Il Tipo che Cerca il Gatto": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "«Micio micio!» {A} entra a quattro zampe e cerca sotto i tappeti. Il portiere si mette a cercare anche lui. ¦ In due si cerca meglio.",
+     "{A} agita una scatoletta: «Il gatto è scappato dentro!» Il portiere spalanca per paura del padrone."
+    ],
+    "perde": [
+     "Il gatto è lì da un'ora, sulla spalla del portiere. La ricerca di {A} finisce in imbarazzo."
+    ],
+    "ferito": [
+     "{A} gattona sul vialetto fino all'ingresso e si riempie le ginocchia di ghiaia."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Le guardie vogliono i documenti, ma {A} dice «Micio è nella cassaforte?» Corrono a controllare.",
+     "Ogni stanza chiusa si apre per {A} che chiama «micio»: nessuna guardia vuole il gatto nei guai."
+    ],
+    "perde": [
+     "Il gatto passa davanti alle guardie e {A} chiama «Fido»: un padrone vero sa il nome."
+    ],
+    "ferito": [
+     "{A} cerca il micio sotto il divano davanti alle guardie e ne esce con gli occhi pieni di polvere."
+    ],
+    "male": [
+     "{A} scambia la stola di pelo di Perfidi per il gatto e la chiude in gabbietta. Fuori, gabbietta compresa."
+    ]
+   }
+  },
+  "Il Cercatore di Funghi": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "{A} si presenta con cestino e stivali: «Il bosco finisce qui?» Il portiere, gentile, indica la porta.",
+     "Un porcino sotto il naso al posto dell'invito: {A} fa sognare il risotto. Porta spalancata."
+    ],
+    "perde": [
+     "Il portiere annusa i funghi di {A}: sono di plastica, col prezzo sotto. Addio passeggiata."
+    ],
+    "ferito": [
+     "Entrando nella villa dal giardino, {A} attraversa un'ortica: gratta fino a domani."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Le guardie vedono il cestino di {A} e raccontano dov'è che loro trovano i porcini. Si scordano il controllo.",
+     "«Che ci fa qui?» {A} indica il tappeto verde: «Ci crescono le spugnole.» Lo frugano in ginocchio."
+    ],
+    "perde": [
+     "Una guardia esperta di funghi chiede che specie sia: {A} dice «a forma di ombrello». Scoperto il trucco."
+    ],
+    "ferito": [
+     "{A} si china sul tappeto a cercare finché le guardie passano: la schiena resta piegata a uncino."
+    ],
+    "male": [
+     "{A} offre alle guardie un fungo dal nome sospetto: allarme generale e cestino in strada, con chi lo porta."
+    ]
+   }
+  },
+  "La Cugina della Sposa": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "«Sono la cugina della sposa!» {A} lancia il riso in faccia al portiere, che cerca la sposa e apre.",
+     "Il portiere non sa di nessun matrimonio e, per non ferire {A}, finge di sì e fa passare."
+    ],
+    "perde": [
+     "Perfidi: «Qui non si sposa nessuno da vent'anni.» La veletta di {A} non serve più a niente."
+    ],
+    "ferito": [
+     "La veletta di {A} si incastra nella porta: uno strappo, e metà ciglia restano sulla maniglia."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "«Documenti!» {A} piange di gioia per la sposa: le guardie offrono fazzoletti e fanno largo.",
+     "«Dove va?» «A portare il bouquet!» Le guardie fanno ala e {A} lancia un po' di riso di saluto."
+    ],
+    "perde": [
+     "Una guardia vuole vedere lo sposo: non c'è. {A} butta velo e riso e si mescola alla folla."
+    ],
+    "ferito": [
+     "Il riso in tasca di {A} finisce nella scarpa: ora cammina con trenta chicchi sotto il piede. ¦ Camminata da matrimonio."
+    ],
+    "male": [
+     "{A} lancia il riso su Perfidi urlando «Auguri!». Lui, che odia i matrimoni, indica subito la porta."
+    ]
+   }
+  },
+  "Il Babbo Natale Fuori Stagione": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "È luglio e {A} arriva con la barba: il portiere chiede un trenino, Babbo Natale lo promette, porta aperta.",
+     "«Oh oh oh!» Il portiere vede il suo nome tra i cattivi nel libro di {A} e decide di non fare storie."
+    ],
+    "perde": [
+     "La barba di {A} si scolla per il sudore davanti al portiere. Il Natale finisce a luglio."
+    ],
+    "ferito": [
+     "Col vestito di lana a quaranta gradi, {A} entra con un'irritazione da maglione ovunque."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Le guardie chiedono i documenti, {A} chiede le letterine: ne scrivono tutte, chine sul tavolo, mute.",
+     "Una guardia vuole la renna. «È in ferie.» Sospira, abbraccia il sacco di {A} e lascia andare. ¦ Le renne hanno diritto alle ferie."
+    ],
+    "perde": [
+     "La guardia tira la barba di {A} per scherzo e le resta in mano: pianto generale, Natale bocciato."
+    ],
+    "ferito": [
+     "{A} si infila nel camino per sfuggire alle domande e ne esce tossendo fuliggine a nuvolette."
+    ],
+    "male": [
+     "Il sacco di {A} si apre: calze bucate, e una vola nella zuppa di Perfidi. Babbo Natale torna a casa."
+    ]
+   }
+  },
+  "Il Suonatore di Triangolo": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "Due ore di attesa, poi {A} fa «ting» all'orecchio del portiere: lui pensa al suo campanello e apre.",
+     "«Ha l'invito?» «Il mio assolo è fra un minuto», dice {A}. Il portiere non osa fermare l'orchestra."
+    ],
+    "perde": [
+     "{A} manca il triangolo e il ting non arriva: il portiere capisce che non è musica. ¦ Solo aria."
+    ],
+    "ferito": [
+     "La bacchetta di {A} rimbalza sul triangolo e finisce sulla fronte. Bernoccolo con suono."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Le guardie fanno domande, {A} conta le pause: «Ssh, sessantaquattro...» Le guardie tacciono e aspettano.",
+     "Il ting di {A} suona come l'ora di cena: tutte le guardie corrono in cucina. ¦ Mai una cena così puntuale."
+    ],
+    "perde": [
+     "Una guardia chiede di suonare un'altra nota: {A} ne ha una sola. La carriera tintinna e finisce."
+    ],
+    "ferito": [
+     "{A} tiene il triangolo col braccio alzato ad aspettare il suo turno: il braccio si addormenta."
+    ],
+    "male": [
+     "Il ting di {A} rovina la pausa drammatica di Perfidi. Il padrone caccia il triangolo e chi lo suona."
+    ]
+   }
+  },
+  "Il Venditore di Ombrelli": {
+   "tag": "",
+   "festa": {
+    "ok": [
+     "C'è il sole, ma {A} apre un ombrello e lo regge sopra il portiere che suda: lui ringrazia e lo fa passare. ¦ Ombra gratis, per oggi.",
+     "Due gocce proprio ora: il portiere, senza cappello, compra un ombrello e apre il portone a {A}."
+    ],
+    "perde": [
+     "L'ombrello di {A} si rivolta al contrario davanti al portiere: nessuno compra da un venditore così."
+    ],
+    "ferito": [
+     "Un ombrello di {A} si chiude di scatto sul dito: entra con l'indice grosso come un fico."
+    ]
+   },
+   "guardie": {
+    "ok": [
+     "Le guardie bloccano {A} mentre scatta l'irrigazione: tre ombrelli aperti, tre guardie asciutte e felici.",
+     "«Cosa vende?» {A} apre un ombrellone da spiaggia in salone: tutti sotto a prendere il fresco."
+    ],
+    "perde": [
+     "Si alza il vento dal condizionatore e gli ombrelli di {A} volano tutti dalla finestra. Bottega vuota."
+    ],
+    "ferito": [
+     "{A} apre un ombrello in faccia alla guardia per non rispondere, e la stecca torna sul sopracciglio."
+    ],
+    "male": [
+     "La punta dell'ombrello di {A} buca il palloncino gigante di Perfidi. Gli affari continuano in strada."
     ]
    }
   },
@@ -11094,6 +16094,567 @@ window.SG_ASTA_VILLA = {
     ],
     "male": [
      "L'esperto prova l'allarme davanti a {A} «per vedere se va»: va benissimo, accorrono tutti."
+    ]
+   }
+  },
+  "La Sorella Gemella del Cattivo": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "Cantina chiusa a chiave: la gemella imita la voce di Perfidi, la guardia apre e porta a {A} cioccolata.",
+     "«Sono io, apri!», dice la gemella con la voce di Perfidi: la guardia scatta e scalda i piedi a {A}."
+    ],
+    "scappa": [
+     "La gemella fa uscire {A} dalla cantina, poi prende la limousine del fratello e parte in crociera al posto suo."
+    ],
+    "ferito": [
+     "La gemella apre la cantina e, come faceva col fratello, tira a {A} un orecchio: ora pende da un lato."
+    ],
+    "male": [
+     "La gemella apre la cantina e, per abitudine, chiama il fratello a vedere: Perfidi saluta {A} e chiama il taxi."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "La gemella sa dove il fratello nascondeva il diario da bambino: il segreto è lì, e {A} ci arriva.",
+     "Cento stanze? Con la voce di Perfidi la gemella chiede a una guardia dov'è la valigetta, e {A} ascolta."
+    ],
+    "scappa": [
+     "La gemella dice a {A} la stanza del segreto, poi va a farsi fare una statua più alta di quelle del fratello."
+    ],
+    "ferito": [
+     "La gemella elenca a {A} le stanze con un pizzicotto a ogni porta, fino a quella giusta: braccio viola."
+    ],
+    "male": [
+     "La gemella imita Perfidi per indicare la stanza a {A}, ma arriva quello vero e congeda tutti e due."
+    ]
+   }
+  },
+  "Il Fratello Buono del Cattivo": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "Il fratello buono apre la cantina con le chiavi di famiglia e porta a {A} la merenda della nonna.",
+     "«Scusa per mio fratello», dice il buono aprendo la cantina, e avvolge {A} in una coperta col monogramma."
+    ],
+    "scappa": [
+     "Il fratello libera {A} dalla cantina, trova finalmente il coraggio e parte a fare il pastore in montagna."
+    ],
+    "ferito": [
+     "Il fratello buono libera {A} e insiste con la torta glassata: tre fette e un singhiozzo glassato."
+    ],
+    "male": [
+     "Il fratello buono apre la cantina e per educazione presenta {A} a Perfidi, che chiama subito un taxi."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "Il fratello sa dove Perfidi nascondeva i regali di Natale: {A} trova il segreto nello stesso armadio.",
+     "Scusandosi in anticipo, il fratello buono accompagna {A} alla stanza che in famiglia è proibita."
+    ],
+    "scappa": [
+     "Il fratello indica a {A} la stanza, dice «Ora basta segreti» e prende il primo treno per il mare."
+    ],
+    "ferito": [
+     "Prima della stanza del segreto, il fratello offre a {A} una merenda gigante: pancia a mongolfiera."
+    ],
+    "male": [
+     "Il fratello non sa mentire: dice alla guardia che {A} cerca il segreto, e la guardia apre il portone d'uscita."
+    ]
+   }
+  },
+  "Il Custode delle Chiavi": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "Duecento chiavi e una per la cantina: il custode la chiama «Carletta», apre e offre a {A} una coperta.",
+     "{A} batte i denti tra le bottiglie: il custode apre al primo colpo e porta la chiave della sauna."
+    ],
+    "scappa": [
+     "Il custode libera {A} dalla cantina, poi si accorge che gli manca una chiave e va a cercarla in eterno."
+    ],
+    "ferito": [
+     "Il custode apre la cantina facendo roteare il mazzo di chiavi: {A} se lo prende sul ginocchio."
+    ],
+    "male": [
+     "Cercando la chiave, il custode fa suonare tutto il mazzo: le guardie accompagnano {A} a casa."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "Il custode sa quale chiave non presta mai: apre una sola stanza, e {A} capisce che il segreto è lì.",
+     "Una chiave del custode è lucida per quanto è usata: apre la biblioteca e {A} trova il nascondiglio."
+    ],
+    "scappa": [
+     "Il custode indica a {A} la stanza, consegna le duecento chiavi al gatto e va in pensione leggerissimo."
+    ],
+    "ferito": [
+     "Il custode passa a {A} il mazzo per trovare la stanza del segreto: pesa come un cane, polso molle."
+    ],
+    "male": [
+     "Il custode chiama «Lucrezia, tesoro!» una chiave: una guardia corre a vedere chi è e accompagna fuori {A}."
+    ]
+   }
+  },
+  "Il Domatore dei Mastini": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "Un fischio del domatore e i mastini grattano la porta della cantina fino ad aprirla: {A} esce e li coccola.",
+     "Il domatore apre la cantina e manda i mastini a sdraiarsi su {A}: tre coperte calde coi baffi."
+    ],
+    "scappa": [
+     "Il domatore apre la cantina a {A}, poi porta i mastini al concorso di bellezza e non torna."
+    ],
+    "ferito": [
+     "I mastini del domatore spalancano la porta della cantina e leccano {A}: capelli ritti di bava."
+    ],
+    "male": [
+     "Il domatore fischia per aprire la cantina e i mastini abbaiano in coro: le guardie mandano via {A}."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "Il domatore fa annusare ai mastini l'odore di valigetta: scavano sotto una porta e {A} capisce quale.",
+     "C'è uno studio vietato perfino ai mastini: il domatore lo confida a {A}, il segreto è lì."
+    ],
+    "scappa": [
+     "Il domatore dà a {A} la stanza e se ne va con i tre cani a fare il circo di paese."
+    ],
+    "ferito": [
+     "Il domatore manda {A} alla stanza del segreto al guinzaglio dei mastini: braccia lunghe fino a terra."
+    ],
+    "male": [
+     "I mastini si siedono davanti alla stanza del segreto e abbaiano: le guardie mandano {A} a casa."
+    ]
+   }
+  },
+  "L'Ingegnere dei Laser": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "La cantina è chiusa da un raggio laser: l'ingegnere lo spegne e {A} torna su al caldo.",
+     "L'ingegnere dei laser apre la porta della cantina e, per scaldare {A}, punta il raggio su un tè."
+    ],
+    "scappa": [
+     "L'ingegnere apre la cantina a {A}, poi vede un laser nuovo in una pubblicità e corre a comprarlo."
+    ],
+    "ferito": [
+     "Per aprire la cantina l'ingegnere spiega a {A} ogni filo per due ore: occhi incrociati."
+    ],
+    "male": [
+     "L'ingegnere apre la cantina ma attacca per sbaglio la sirena: le guardie riaccompagnano {A} a casa."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "L'ingegnere ha messo più raggi davanti a una sola porta: {A} capisce che il segreto è dietro.",
+     "Il quadro dei laser consuma di più in soffitta: l'ingegnere lo legge e {A} sa dov'è il segreto."
+    ],
+    "scappa": [
+     "L'ingegnere dice a {A} la stanza e parte per un convegno sui raggi: tre settimane, solo l'introduzione."
+    ],
+    "ferito": [
+     "L'ingegnere indica la stanza col puntatore laser proprio nell'occhio di {A}: ora fa l'occhiolino a tutti."
+    ],
+    "male": [
+     "«Coi miei laser {A} non passerà mai!», si vanta l’ingegnere con Perfidi, che chiama subito le guardie."
+    ]
+   }
+  },
+  "La Scienziata del Laboratorio": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "La scienziata spruzza nella serratura della cantina una schiuma che la apre: {A} esce e prende un tè.",
+     "La scienziata gonfia un palloncino nel buco della serratura, che salta: {A} schizza fuori."
+    ],
+    "scappa": [
+     "La scienziata libera {A}, poi un'invenzione a metà prende il volo e lei la insegue felice oltre i tetti."
+    ],
+    "ferito": [
+     "La scienziata apre la cantina con un gas viola: {A} esce parlando con la voce da papera."
+    ],
+    "male": [
+     "La scienziata apre la cantina con un botto: accorre tutta la villa e per {A} la missione va in fumo."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "La scienziata ha un sensore per il metallo rosso: suona solo davanti a una stanza, e {A} la vede.",
+     "Un vapore della scienziata mostra le impronte di Perfidi: portano a una porta, e {A} le segue."
+    ],
+    "scappa": [
+     "La scienziata dice a {A} la stanza e va a brevettare la sua invenzione dall'altra parte del mondo."
+    ],
+    "ferito": [
+     "La scienziata dà a {A} occhiali che vedono il segreto: la stanza c'è, ma gli occhi restano incrociati."
+    ],
+    "male": [
+     "La scienziata segna la porta giusta con un fumo arancione: Perfidi segue la nuvola fino a {A}. A casa."
+    ]
+   }
+  },
+  "La Cartografa": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "La cartografa scopre sulla pianta un montacarichi dimenticato: {A} ci sale ed esce dalla cantina in cucina.",
+     "Cantina chiusa: la cartografa segue la sua mappa, apre una botola e {A} sbuca tra i cuscini del salotto."
+    ],
+    "scappa": [
+     "La cartografa apre la cantina a {A} e scopre una grotta mai disegnata: ci si infila con la matita."
+    ],
+    "ferito": [
+     "La cartografa porta fuori {A} dalla cantina per un cunicolo segnato sulla pianta: ginocchia sbucciate."
+    ],
+    "male": [
+     "La pianta ha un errore: la cartografa fa sbucare {A} dalla cantina in pieno valzer, e Perfidi offre il taxi."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "La cartografa nota una stanza senza porte sulla sua pianta: {A} batte il muro e trova il segreto lì.",
+     "Sulla mappa della cartografa c'è un puntino rosso misterioso: {A} va a vedere ed è la stanza giusta."
+    ],
+    "scappa": [
+     "La cartografa segna la stanza a {A} con una croce, poi parte a disegnare tutte le spiagge del mondo."
+    ],
+    "ferito": [
+     "La cartografa srotola la pianta per mostrare la stanza, e il rotolo scatta sul naso di {A}."
+    ],
+    "male": [
+     "La cartografa legge la mappa al contrario e manda {A} dritto nella stanza delle guardie: festa finita."
+    ]
+   }
+  },
+  "Il Direttore dell'Agenzia": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "Il direttore in persona apre la cantina, ordina «al caldo, agente!» e offre a {A} la sua sciarpa.",
+     "Il direttore si cala in cantina travestito da idraulico, apre e rifocilla {A} con un brodo caldo."
+    ],
+    "scappa": [
+     "Il direttore libera {A}, poi annuncia la sua pensione e parte per l'isola dei parrucchini."
+    ],
+    "ferito": [
+     "Il direttore sussurra come uscire: {A}, per sentire, allunga il collo e lo tiene così tutta la sera."
+    ],
+    "male": [
+     "La barba finta del direttore resta incastrata nella porta della cantina: urla, e le guardie cacciano {A}."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "Il direttore passa a {A} un biglietto in codice: letto allo specchio, dice che il segreto è nello studio.",
+     "Il direttore tira fuori il dossier della villa: {A} legge che la valigetta dorme in biblioteca."
+    ],
+    "scappa": [
+     "Il direttore dice a {A} dove sta il segreto, poi se ne torna a casa felice, in ciabatte."
+    ],
+    "ferito": [
+     "Il direttore insegna a {A} il segnale per la porta giusta, l'occhiolino: ora non smette più."
+    ],
+    "male": [
+     "Il direttore dà l'ordine a {A} nel megafono lasciato acceso: le guardie fanno strada verso il cancello."
+    ]
+   }
+  },
+  "L'Infiltrata nella Banda": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "L'infiltrata, impiegata del mese, chiede il turno in cantina: apre e offre a {A} il pranzo aziendale.",
+     "Con il badge da dipendente l'infiltrata apre la cantina e presta a {A} le pantofole dello spogliatoio."
+    ],
+    "scappa": [
+     "L'infiltrata libera {A}, poi le danno un ufficio con la pianta grande: passa dalla parte dei cattivi."
+    ],
+    "ferito": [
+     "L'infiltrata apre la cantina e, da vera impiegata, timbra forte il naso di {A}: gonfio come un pomodoro."
+    ],
+    "male": [
+     "L'infiltrata timbra per abitudine l'uscita di {A} dalla cantina: suona la sirena e arrivano le guardie."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "Nello studio di Perfidi non può entrare nemmeno chi ci lavora: l'infiltrata avvisa {A} che il segreto è lì.",
+     "L'infiltrata sa che le pulizie saltano sempre una stanza, per ordine del capo: {A} va lì a cercare."
+    ],
+    "scappa": [
+     "L'infiltrata passa la stanza a {A} e va a ritirare il premio «impiegata dell'anno»: non torna."
+    ],
+    "ferito": [
+     "L'infiltrata sussurra la stanza così piano che {A} si sporge, perde l'equilibrio e picchia la testa."
+    ],
+    "male": [
+     "L'infiltrata scrive la stanza nella chat di tutta la banda: Perfidi legge e va a salutare {A} sulla porta."
+    ]
+   }
+  },
+  "L'Investigatore Privato": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "L'investigatore segue le briciole fino alla cantina, apre la porta e presta a {A} il suo impermeabile.",
+     "Con la lente, l'investigatore scova la chiave di riserva: apre la cantina e dà a {A} un caffè del thermos."
+    ],
+    "scappa": [
+     "L'investigatore libera {A}, poi vede un caso di calzini scomparsi e ci si tuffa per sempre."
+    ],
+    "ferito": [
+     "L'investigatore apre la cantina e punta la torcia in faccia a {A} per un'ora: ora strizza gli occhi."
+    ],
+    "male": [
+     "L'investigatore annuncia in salone «Caso risolto: {A} era in cantina!»: Perfidi ringrazia e saluta."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "L'investigatore nota che una sola maniglia non ha un filo di polvere: {A} segna la stanza.",
+     "Sul taccuino l'investigatore annota le uscite di Perfidi: sempre lo stesso studio. E {A} lo legge."
+    ],
+    "scappa": [
+     "L'investigatore dà a {A} la stanza, chiude il taccuino e va a pescare: caso risolto."
+    ],
+    "ferito": [
+     "L'investigatore fa camminare {A} a quattro zampe seguendo le briciole fino alla stanza: ginocchia indolenzite."
+    ],
+    "male": [
+     "L'investigatore interroga Perfidi sulla stanza segreta davanti a {A}: il padrone chiama due guardie."
+    ]
+   }
+  },
+  "Il Grande Ladro in Pensione": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "Il ladro in pensione apre la cantina con una forcina, commosso come ai bei tempi: {A} esce fischiettando.",
+     "Per nostalgia il ladro scassina la porta della cantina e regala a {A} la sua copertina portafortuna."
+    ],
+    "scappa": [
+     "Il ladro apre a {A}, riprova il brivido e torna in attività: parte per scassinare un distributore."
+    ],
+    "ferito": [
+     "Il ladro apre la cantina e, per abitudine, sfila le scarpe a {A}: piedi gelati per tutta la notte."
+    ],
+    "male": [
+     "Il ladro apre la cantina, poi restituisce l'orologio alla guardia indicando {A} come complice: fuori."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "Il vecchio ladro fiuta le casseforti: indica a {A} il quadro storto in galleria, il segreto è dietro.",
+     "Il ladro guarda dove le guardie buttano l'occhio: sempre la porta verde. E dice a {A}: «È lì»."
+    ],
+    "scappa": [
+     "Il ladro svela a {A} dove sta il segreto, poi restituisce tutti gli orologi e va a fare il nonno."
+    ],
+    "ferito": [
+     "Il ladro insegna a {A} a camminare in punta di piedi fino alla stanza: un crampo al polpaccio."
+    ],
+    "male": [
+     "Il ladro sfoggia con Perfidi il vecchio mestiere e gli mostra con chi è venuto, {A}: due taxi e a casa."
+    ]
+   }
+  },
+  "Il Re delle Evasioni": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "Il re delle evasioni si libera da tre lucchetti, apre la cantina e fa a {A} un massaggio da sovrano.",
+     "Il re delle evasioni, chiuso con {A} in cantina, apre la porta con un capello e fa un inchino."
+    ],
+    "scappa": [
+     "Il re libera {A} dalla cantina e, per tenersi in allenamento, si chiude in un baule che parte col camion."
+    ],
+    "ferito": [
+     "Il re fa uscire {A} dalla cantina dentro un baule: ora cammina a fisarmonica."
+    ],
+    "male": [
+     "Il re apre la cantina e fa un inchino così largo da urtare il gong: le guardie invitano {A} a uscire."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "Il re delle evasioni riconosce al volo la porta più chiusa di tutte: {A} capisce che il segreto è lì.",
+     "Il re sa che nessuno mette tre lucchetti a uno sgabuzzino vuoto: {A} capisce qual è la porta."
+    ],
+    "scappa": [
+     "Il re mostra a {A} la stanza, poi si ammanetta da solo e sparisce in un numero finale."
+    ],
+    "ferito": [
+     "Il re insegna a {A} a sgusciare sotto le porte per arrivare alla stanza: naso piatto."
+    ],
+    "male": [
+     "Arrivati alla stanza, il re fa il suo numero con botto finale: la villa accorre e {A} torna a casa."
+    ]
+   }
+  },
+  "La Contorsionista": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "La contorsionista entra dalla grata della cantina, apre da dentro e fa a {A} un massaggio con i piedi.",
+     "Cantina chiusa a chiave: la contorsionista passa dal tubo, gira il chiavistello e {A} esce al calduccio."
+    ],
+    "scappa": [
+     "La contorsionista apre la cantina a {A}, si piega in quattro e si spedisce da sola al circo di Mosca."
+    ],
+    "ferito": [
+     "La contorsionista fa passare {A} dalla grata della cantina: ora ha la schiena a punto interrogativo."
+    ],
+    "male": [
+     "La contorsionista resta incastrata nella grata della cantina e strilla: le guardie trovano lei e {A}. Fuori."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "La contorsionista striscia nei condotti e sbircia le stanze: a {A} dice quella con la cassaforte.",
+     "Arrotolata dentro un vaso, la contorsionista ha sentito dov'è il segreto e lo ridice a {A}."
+    ],
+    "scappa": [
+     "La contorsionista indica la stanza a {A} con un piede, poi si annoda e rotola via verso la tournée."
+    ],
+    "ferito": [
+     "La contorsionista mostra a {A} come infilarsi nel condotto che porta al segreto: collo a fisarmonica."
+    ],
+    "male": [
+     "La contorsionista indica la stanza a {A} in spaccata sul buffet: Perfidi mette alla porta il duo."
+    ]
+   }
+  },
+  "La Scrittrice di Gialli": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "La scrittrice sa dove si nasconde ogni chiave nei gialli: nell'orologio. Apre e porta a {A} un tè.",
+     "«Nei gialli c'è sempre una seconda porta»: la scrittrice la trova e {A} esce dalla cantina al caldo."
+    ],
+    "scappa": [
+     "La scrittrice apre a {A}, poi scopre il finale del suo romanzo e corre a scriverlo su un'isola."
+    ],
+    "ferito": [
+     "La scrittrice libera {A} leggendo il suo libro ad alta voce: 600 pagine, palpebre di piombo."
+    ],
+    "male": [
+     "La scrittrice urla «Il colpevole è in cantina!»: le guardie trovano {A} e lo show finisce fuori dal cancello."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "«Il colpevole nasconde tutto vicino al letto»: la scrittrice manda {A} in camera di Perfidi, ed è lì.",
+     "La scrittrice ricostruisce le impronte come in un giallo: {A} arriva nella stanza col segreto."
+    ],
+    "scappa": [
+     "La scrittrice dice a {A} la stanza, poi parte in tournée per presentare il suo nuovo libro."
+    ],
+    "ferito": [
+     "Prima di dire a {A} qual è la stanza, la scrittrice riassume sette romanzi: mal di testa."
+    ],
+    "male": [
+     "La scrittrice narra a Perfidi un giallo con {A} come colpevole: lui ci crede e paga il taxi di ritorno."
+    ]
+   }
+  },
+  "La Centralinista della Villa": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "La centralinista chiama la guardia e finge di essere la moglie di Perfidi: «Apra la cantina!». {A} esce.",
+     "La centralinista passa la linea della cantina a una spa: arriva la massaggiatrice e libera {A}."
+    ],
+    "scappa": [
+     "La centralinista apre a {A}, poi riceve la telefonata di un ascoltatore affascinante e vola da lui."
+    ],
+    "ferito": [
+     "La centralinista spiega a {A} al telefono per tre ore come uscire dalla cantina: orecchio rosso fuoco."
+    ],
+    "male": [
+     "La centralinista sbaglia spinotto e il piano di {A} esce dagli altoparlanti: le guardie aprono il cancello."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "La centralinista origlia il Commendatore: «Il segreto sta in serra». E lo gira subito a {A}.",
+     "Per ogni telefonata Perfidi va nello stesso studio: la centralinista lo dice a {A}, il segreto è lì."
+    ],
+    "scappa": [
+     "La centralinista dice a {A} la stanza, stacca tutti i fili e va al mare, dove il telefono non prende."
+    ],
+    "ferito": [
+     "La centralinista urla la stanza nella cornetta di {A}: ora l'orecchio sembra un cavolfiore."
+    ],
+    "male": [
+     "La centralinista dà l'indizio col vivavoce acceso: Perfidi ringrazia e chiama un taxi per {A}."
+    ]
+   }
+  },
+  "Il Vecchio Rivale del Cattivo": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "Per far dispetto a Perfidi il vecchio rivale apre la cantina e serve a {A} il suo miglior cioccolato.",
+     "Il rivale forza la porta della cantina col suo bastone elegante e regala a {A} il plaid di Perfidi."
+    ],
+    "scappa": [
+     "Il rivale libera {A}, sente che Perfidi ha perso un anello e corre a cercarlo per ridergli in faccia."
+    ],
+    "ferito": [
+     "Il rivale apre la cantina e, trionfante, stritola {A} in un abbraccio: schiena che scricchiola."
+    ],
+    "male": [
+     "Il rivale apre la cantina e grida «Perfidi, ti ho battuto!»: Perfidi arriva e fa sloggiare {A}."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "Il rivale spia Perfidi da trent'anni: sa che il segreto è dietro la sua statua preferita, e {A} ci va.",
+     "Il rivale conosce ogni vizio di Perfidi: dove accarezza il gatto c'è la cassaforte. {A} la vede."
+    ],
+    "scappa": [
+     "Il rivale dice a {A} la stanza, disegna i baffi alla statua di Perfidi e scappa ridendo per sempre."
+    ],
+    "ferito": [
+     "Il rivale fa correre {A} alla stanza del segreto per battere Perfidi sul tempo: fiatone da mantice."
+    ],
+    "male": [
+     "Il rivale si vanta con Perfidi: «C'è {A} nel tuo studio!». Le guardie corrono e la missione finisce lì."
+    ]
+   }
+  },
+  "L'Ammiraglio in Congedo": {
+   "tag": "r",
+   "cantina": {
+    "ok": [
+     "L'ammiraglio ordina «Aprite la stiva!»: la guardia, per riflesso, apre la cantina e serve zuppa a {A}.",
+     "L'ammiraglio scioglie i nodi della porta della cantina e avvolge {A} nella sua mantella da mare."
+    ],
+    "scappa": [
+     "L'ammiraglio libera {A} dalla cantina, poi vede una tinozza e salpa: ha ripreso servizio."
+    ],
+    "ferito": [
+     "L'ammiraglio issa {A} fuori dalla cantina con una cima e un nodo da nave: girovita segnato a righe."
+    ],
+    "male": [
+     "L'ammiraglio apre la cantina urlando «Uomo in mare!»: le guardie, col salvagente, sbarcano {A} al cancello."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "Da buon marinaio l'ammiraglio segue la corrente d'aria fino a una porta blindata: {A} ha la stanza.",
+     "Col cannocchiale l'ammiraglio vede l'unica finestra con le tende chiuse: è la stanza per {A}."
+    ],
+    "scappa": [
+     "L'ammiraglio dà a {A} le coordinate della stanza, saluta e parte per il mare in un canotto del laghetto."
+    ],
+    "ferito": [
+     "L'ammiraglio fa marciare {A} fino alla stanza col passo da parata: un ginocchio che scricchiola."
+    ],
+    "male": [
+     "L'ammiraglio annuncia la stanza col fischietto di bordo: accorre tutta la villa e {A} finisce al cancello."
     ]
    }
   },
@@ -12219,6 +17780,534 @@ window.SG_ASTA_VILLA = {
     ]
    }
   },
+  "Il Tecnico della Caldaia": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "Il tecnico apre la cantina col passe della caldaia e a {A} porge un asciugamano scaldato sui tubi.",
+     "Il tecnico conosce la botola della caldaia: {A} ci passa e sbuca in bagno, davanti a una vasca fumante."
+    ],
+    "scappa": [
+     "Il tecnico fa uscire {A} dalla cantina e si innamora di una caldaia a gas vicina: non torna più."
+    ],
+    "ferito": [
+     "Il tecnico alza troppo la caldaia per aprire la cantina: {A} esce color aragosta."
+    ],
+    "male": [
+     "Il tecnico batte sui tubi per scaldare la cantina: arrivano le guardie e scortano {A} al portone."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "Il tecnico sa che un solo termosifone resta acceso tutta l'estate: {A} capisce che il segreto è lì.",
+     "I tubi della caldaia portano ovunque: il tecnico ascolta e dice a {A} dove Perfidi borbotta del segreto."
+    ],
+    "scappa": [
+     "Il tecnico mostra a {A} la stanza seguendo il tubo giusto, poi chiude la cassetta degli attrezzi e va al mare."
+    ],
+    "ferito": [
+     "Il tecnico guida {A} alla stanza del segreto strisciando tra i tubi bollenti: un gomito scottato."
+    ],
+    "male": [
+     "Il tecnico apre una valvola che fischia come un treno: Perfidi regala a {A} il biglietto di ritorno."
+    ]
+   }
+  },
+  "L'Operaio del Cantiere": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "L'operaio toglie due mattoni, {A} passa dal buco della cantina e si divide con lui il panino.",
+     "Con la mazzetta l'operaio apre la porta della cantina e offre a {A} il caffè del cantiere."
+    ],
+    "scappa": [
+     "L'operaio libera {A}, poi è l'ora della pausa: si siede sul muretto e non lo smuove più nessuno."
+    ],
+    "ferito": [
+     "L'operaio fa uscire {A} dal buco nel muro: la polvere di calce scatena starnuti per tutta la sera."
+    ],
+    "male": [
+     "L'operaio abbatte il muro della cantina: {A} sbuca in mezzo al ballo in una nuvola di calce, e fuori."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "L'operaio ha murato lui una porta blindata: indica il muro a {A}, il segreto è dietro.",
+     "Cento stanze? L'operaio ne ha rifatta una sola col cemento armato: è quella, e {A} lo sa."
+    ],
+    "scappa": [
+     "L'operaio dà a {A} la stanza, poi suona la sirena del turno: posa il casco e va a cena felice."
+    ],
+    "ferito": [
+     "L'operaio porta {A} alla stanza del segreto su un montacarichi a sbalzi: stomaco in gola."
+    ],
+    "male": [
+     "L'operaio sfonda la stanza col martello pneumatico: la villa trema e le guardie sgomberano, {A} in testa."
+    ]
+   }
+  },
+  "Il Meccanico del Garage": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "Il meccanico alza la porta della cantina col cric e fa a {A} un tagliando completo: motore a mille.",
+     "Il meccanico entra in cantina sul carrello sotto la porta, la sblocca e dà a {A} il caffè del garage."
+    ],
+    "scappa": [
+     "Il meccanico apre a {A}, poi sente una marmitta che gracchia e corre dietro a quell'auto: sparito."
+    ],
+    "ferito": [
+     "Il meccanico fa leva col cric per aprire la cantina e il cric scappa sul piede di {A}: passo saltellante."
+    ],
+    "male": [
+     "Il meccanico apre la cantina col martello pneumatico: le guardie mostrano a {A} la strada di casa."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "Il meccanico nota che ogni sera Perfidi parcheggia sotto una sola finestra: è la stanza per {A}.",
+     "Il meccanico nota l'autista di Perfidi lucidare le maniglie di una sola porta: per {A} è quella."
+    ],
+    "scappa": [
+     "Il meccanico scrive la stanza per {A} sul parabrezza impolverato, poi parte per fare il pilota di rally."
+    ],
+    "ferito": [
+     "Il meccanico fa rotolare {A} sul carrello fino alla stanza del segreto: mal di mare da garage."
+    ],
+    "male": [
+     "Il meccanico indica la stanza a {A} appoggiandosi al clacson di Perfidi: arrivano tutti e la missione finisce."
+    ]
+   }
+  },
+  "Il Tappezziere": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "Il tappezziere stacca i cardini della porta della cantina e fa sdraiare {A} su un divano appena rifatto.",
+     "«Questa porta è solo cartone e tappezzeria», dice il tappezziere: un taglio e {A} è al caldo."
+    ],
+    "scappa": [
+     "Il tappezziere fa uscire {A}, poi vede una poltrona scucita e ci si siede a ricucirla per giorni."
+    ],
+    "ferito": [
+     "Il tappezziere apre la cantina e, per abitudine, liscia {A} col rullo da capo a piedi: schiena indolenzita."
+    ],
+    "male": [
+     "Il tappezziere strappa la carta della cantina e viene giù la parete: {A} finisce in pista, poi fuori."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "Il tappezziere ha foderato la cassaforte di velluto: ricorda la stanza e la dice a {A}.",
+     "Un solo studio ha la carta nuova di zecca: il tappezziere dice a {A} che sotto si nasconde il segreto."
+    ],
+    "scappa": [
+     "Il tappezziere dice a {A} la stanza, poi accetta l'incarico di rifare un castello e parte."
+    ],
+    "ferito": [
+     "Il tappezziere manda {A} a picchiare ogni parete per trovare la stanza: nocche a polpette."
+    ],
+    "male": [
+     "Il tappezziere rovescia la colla nella stanza: le guardie portano fuori {A} con tutto il tappeto."
+    ]
+   }
+  },
+  "La Lavandaia": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "La lavandaia scende in cantina col carrello, copre {A} di lenzuola calde e spinge il carico su.",
+     "La lavandaia trova la chiave in una tasca da lavare: apre la cantina e dà a {A} calzini appena asciutti."
+    ],
+    "scappa": [
+     "La lavandaia libera {A} e vince una lavatrice nuova in una lotteria: parte per inaugurarla a casa."
+    ],
+    "ferito": [
+     "La lavandaia porta via {A} dalla cantina coi calzini sporchi: un attacco di starnuti che non passa."
+    ],
+    "male": [
+     "La lavandaia nasconde {A} nella cesta dei panni e la rovescia per sbaglio ai piedi delle guardie."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "Nelle tasche di Perfidi la lavandaia trova un bigliettino: «Segreto: sala degli specchi». Per {A}.",
+     "La lavandaia sa che le tovaglie di una sola stanza non si possono toccare: {A} cerca il segreto lì."
+    ],
+    "scappa": [
+     "La lavandaia dà a {A} la stanza, stende l'ultimo lenzuolo e va al mare a stendere il resto."
+    ],
+    "ferito": [
+     "La lavandaia avvolge {A} in un lenzuolo per portarlo di nascosto alla stanza: braccia addormentate."
+    ],
+    "male": [
+     "La lavandaia legge la stanza a voce alta da un foglietto: le guardie mettono fuori {A} col bucato."
+    ]
+   }
+  },
+  "Il Giardiniere del Labirinto": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "Il giardiniere passa dalla botola tra le siepi, apre la cantina e porta a {A} un infuso di menta.",
+     "Il giardiniere conosce ogni angolo: apre la cantina e sdraia {A} su un tappeto di foglie morbide."
+    ],
+    "scappa": [
+     "Il giardiniere libera {A} e, sentendo una siepe che ha bisogno di lui, parte con le forbici."
+    ],
+    "ferito": [
+     "Il giardiniere fa uscire {A} strisciando nel roseto: due spine nel sedere e niente sedie per stasera."
+    ],
+    "male": [
+     "«Sinistra, destra, sinistra», spiega il giardiniere: {A} sbuca nel ballo con le foglie in testa, e fuori."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "Dall'alto delle siepi il giardiniere vede sempre una finestra illuminata: indica a {A} la stanza.",
+     "Il giardiniere trova le foglie della siepe davanti allo studio: Perfidi passa lì, e {A} lo capisce."
+    ],
+    "scappa": [
+     "Il giardiniere traccia a {A} la mappa nella terra, poi va a potare il prato di un re."
+    ],
+    "ferito": [
+     "Il giardiniere guida {A} alla stanza passando dal labirinto, ottanta svolte: piedi gonfi."
+    ],
+    "male": [
+     "Il giardiniere indica la stanza con lo spruzzino e innaffia Perfidi, che mostra a {A} la porta."
+    ]
+   }
+  },
+  "L'Ascensorista": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "L'ascensorista scende fino al piano cantina senza pulsante, apre e porta {A} su con la musichetta.",
+     "Cantina chiusa: l'ascensorista ci arriva col montacarichi e porta su {A} con uno sgabello comodo."
+    ],
+    "scappa": [
+     "L'ascensorista porta {A} fuori, poi preme il piano «Vacanze» e non torna più giù."
+    ],
+    "ferito": [
+     "L'ascensorista riparte di scatto dalla cantina con {A} a bordo: orecchie tappate e stomaco in gola."
+    ],
+    "male": [
+     "L'ascensorista chiede «Che piano?» e porta {A} in mezzo al ballo, con le ragnatele in testa: fuori."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "L'ascensorista sa che il Commendatore scende sempre a un piano senza numero: {A} va proprio lì.",
+     "Perfidi canticchia in ascensore la stanza della valigetta: l'ascensorista la ricanta a {A}."
+    ],
+    "scappa": [
+     "L'ascensorista porta {A} al piano giusto, poi va a lavorare in un grattacielo con novanta pulsanti."
+    ],
+    "ferito": [
+     "L'ascensorista porta {A} al piano del segreto e le porte si chiudono sulla giacca: collo tirato."
+    ],
+    "male": [
+     "L'ascensorista ferma {A} al piano delle guardie per salutare un collega: fine della serata."
+    ]
+   }
+  },
+  "La Fioraia di Fiducia": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "La fioraia taglia il lucchetto della cantina con le cesoie e avvolge {A} nella coperta del furgone.",
+     "La fioraia chiede i vasi vuoti in cantina, la guardia apre e {A} esce con una margherita all'occhiello."
+    ],
+    "scappa": [
+     "La fioraia libera {A}, poi un tulipano raro fiorisce in Olanda e vola a vederlo."
+    ],
+    "ferito": [
+     "La fioraia, liberando {A}, sparge polline a manate: naso giallo per tutta la sera."
+    ],
+    "male": [
+     "La fioraia porta {A} fuori dentro un vaso gigante, lo posa in mezzo alla festa: spuntano i piedi. Fuori."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "I fiori freschi vanno sempre in una stanza sola: la fioraia lo dice a {A}, lì c'è il segreto.",
+     "La fioraia consegna mazzi alla villa: nota che in biblioteca nessuno entra, e {A} ci va."
+    ],
+    "scappa": [
+     "La fioraia dà a {A} la stanza, poi apre un chiosco al mare e saluta col girasole."
+    ],
+    "ferito": [
+     "La fioraia manda {A} alla stanza del segreto con un vaso enorme da portare: braccia molli."
+    ],
+    "male": [
+     "La fioraia porta {A} nella camera di Perfidi coi fiori: lui, in pigiama, strilla e caccia il duo."
+    ]
+   }
+  },
+  "Il Lattaio": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "All'alba il lattaio apre la porta di servizio della cantina e dà a {A} una bottiglia di latte caldo.",
+     "Il lattaio posa le bottiglie, trova la chiave sotto lo zerbino e porta {A} su col carretto, ben coperto."
+    ],
+    "scappa": [
+     "Il lattaio fa uscire {A} e saluta tutti: ha vinto una mucca e va a fare il formaggiaio."
+    ],
+    "ferito": [
+     "Il lattaio apre la cantina e fa bere a {A} un litro di latte gelato: pancia che gorgoglia per ore."
+    ],
+    "male": [
+     "Il lattaio lascia le bottiglie fuori dalla cantina: le guardie passano per il latte e portano via {A}."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "Il lattaio porta il latte solo a una stanza, di nascosto: è quella del segreto, e {A} lo segue.",
+     "Il lattaio nota che davanti a una porta le bottiglie vuote sanno di lucido da valigia: {A} entra lì."
+    ],
+    "scappa": [
+     "Il lattaio indica la stanza a {A}, suona il campanello e va a consegnare latte in un altro paese."
+    ],
+    "ferito": [
+     "Il lattaio fa portare a {A} la cassa del latte fino alla stanza del segreto: braccia da polpo molle."
+    ],
+    "male": [
+     "Il lattaio sbaglia porta e manda {A} tra le guardie che aspettano il cappuccino: missione finita."
+    ]
+   }
+  },
+  "Il Cantiniere": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "Per il cantiniere la cantina è casa: apre la porticina e serve a {A} formaggio e marmellata.",
+     "Il cantiniere sente bussare, apre e scalda {A} col grembiule, pane caldo e un bel sorriso."
+    ],
+    "scappa": [
+     "Il cantiniere apre a {A}, poi vince il concorso della marmellata e parte per la fiera mondiale."
+    ],
+    "ferito": [
+     "Il cantiniere fa uscire {A} rotolando tra due botti: la testa gira come una trottola."
+    ],
+    "male": [
+     "Il cantiniere apre la cantina e urta lo scaffale delle marmellate: che crollo! Le guardie cacciano {A}."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "Il cantiniere porta ogni notte la merenda a Perfidi, che veglia la valigetta: {A} segue il vassoio.",
+     "Il cantiniere sa che il padrone nasconde le cose preziose dietro i vasetti dello studio. {A} va."
+    ],
+    "scappa": [
+     "Il cantiniere passa a {A} la stanza e parte per un viaggio a caccia di formaggi stagionati."
+    ],
+    "ferito": [
+     "Il cantiniere guida {A} alla stanza del segreto passando tra le botti: un sorso di vapori e singhiozzo."
+    ],
+    "male": [
+     "Il cantiniere sbaglia sala: {A} trova le guardie in pausa, che posano i panini e accompagnano fuori."
+    ]
+   }
+  },
+  "Il Pizzaiolo del Paese": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "Il pizzaiolo consegna una margherita alla porta della cantina: la guardia apre per assaggiare e {A} esce.",
+     "Il pizzaiolo apre la cantina con la paletta del forno e regala a {A} una pizza fumante."
+    ],
+    "scappa": [
+     "Il pizzaiolo libera {A}, lancia la pasta così in alto che parte a cercarla sulla luna."
+    ],
+    "ferito": [
+     "Il pizzaiolo passa a {A} una pizza rovente per scaldarsi in cantina: lingua lessa fino a domani."
+    ],
+    "male": [
+     "Il pizzaiolo bussa in cantina urlando «Consegna per {A}!»: le guardie prendono pizza e cliente. Fuori."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "In una sola stanza Perfidi vieta anche l'odore di pizza: il pizzaiolo lo dice a {A}, che va lì.",
+     "Sul cartone della pizza il pizzaiolo disegna la piantina: {A} trova la stanza del segreto."
+    ],
+    "scappa": [
+     "Il pizzaiolo infila a {A} l'indizio sotto la mozzarella e parte per Napoli, per aprire un locale suo."
+    ],
+    "ferito": [
+     "Il pizzaiolo accompagna {A} alla stanza del segreto e gli cade una fetta: scivolata e sedere dolorante."
+    ],
+    "male": [
+     "Il pizzaiolo urla a {A} il numero della stanza come un'ordinazione: le guardie rispondono «Arriviamo!»."
+    ]
+   }
+  },
+  "Il Ciabattino": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "Il ciabattino apre la cantina con la lesina e regala a {A} un paio di pantofole morbide.",
+     "Il ciabattino apre col martellino e mette i piedi di {A} in un catino di acqua calda."
+    ],
+    "scappa": [
+     "Il ciabattino libera {A}, poi nota le scarpe di una guardia che gridano vendetta e le segue."
+    ],
+    "ferito": [
+     "Il ciabattino fa uscire {A} e, già che c'è, stringe troppo le scarpe: piedi a salsicciotto."
+    ],
+    "male": [
+     "Il ciabattino apre e inchioda a {A} un tacco che batte come un tamburo: tutti si girano, e fuori."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "Il ciabattino guarda le suole di Perfidi, tutte consumate di moquette rossa: {A} trova la stanza.",
+     "Dal fango sulle scarpe di Perfidi il ciabattino capisce da dove viene: {A} va nella serra."
+    ],
+    "scappa": [
+     "Il ciabattino dice a {A} la stanza, poi apre una scarpiera sua e non si vede più."
+    ],
+    "ferito": [
+     "Il ciabattino presta a {A} scarpe silenziose per la stanza, due numeri più piccole: piedi viola."
+    ],
+    "male": [
+     "Il ciabattino dà a {A} scarpe scricchiolanti: le guardie le sentono da lontano e la serata è finita."
+    ]
+   }
+  },
+  "La Cantante del Coro": {
+   "tag": "r",
+   "cantina": {
+    "ok": [
+     "La cantante fa un acuto, il vetro della cantina va in pezzi e {A} esce a braccia aperte come a teatro.",
+     "La cantante canta la ninna nanna alla guardia, che russa: {A} le prende le chiavi ed esce dalla cantina."
+    ],
+    "scappa": [
+     "La cantante libera {A} con un do altissimo, poi un impresario la sente e la porta al Teatro."
+    ],
+    "ferito": [
+     "La cantante rompe la porta della cantina con un acuto, proprio nell'orecchio di {A}: tutto ovattato."
+    ],
+    "male": [
+     "La cantante prova un acuto sulla porta della cantina: saltano tutti i vetri e le guardie mandano a casa {A}."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "La cantante canta la stanza del segreto nell'ultima strofa: «Terzo piano, studio». {A} capisce.",
+     "A ogni porta la cantante fa un vocalizzo: solo dietro una torna l'eco del caveau, e {A} la trova."
+    ],
+    "scappa": [
+     "La cantante sussurra la stanza a {A}, poi corre alle audizioni di un coro in Austria."
+    ],
+    "ferito": [
+     "La cantante indica la stanza del segreto a {A} con un sovracuto: tutti i denti che vibrano."
+    ],
+    "male": [
+     "La cantante mette l'indizio di {A} in un acuto: i vetri cadono, Perfidi si affaccia e la serata chiude lì."
+    ]
+   }
+  },
+  "Il Fotografo delle Feste": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "Il fotografo accende il flash, abbaglia la guardia e prende la chiave: {A} esce dalla cantina.",
+     "Il fotografo scende per un ritratto, apre la cantina e offre a {A} il tè del suo zaino."
+    ],
+    "scappa": [
+     "Il fotografo apre a {A}, vede un tramonto perfetto e corre a fotografarlo in un altro continente."
+    ],
+    "ferito": [
+     "Il fotografo libera {A} a colpi di flash: ora vede solo pallini bianchi."
+    ],
+    "male": [
+     "Il fotografo proietta sul maxischermo lo scatto di {A} fuori dalla cantina: Perfidi chiama il taxi."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "In una foto della festa il fotografo nota una porta dietro la statua: {A} la riconosce e ci va.",
+     "Il flash del fotografo fa brillare una serratura in una stanza sola: {A} la memorizza."
+    ],
+    "scappa": [
+     "Il fotografo indica a {A} la stanza e scappa a inseguire un'esclusiva sul gatto bianco."
+    ],
+    "ferito": [
+     "Il fotografo mette in posa {A} davanti a ogni porta per trovare quella giusta: sorriso bloccato."
+    ],
+    "male": [
+     "Il fotografo scatta davanti alla stanza del segreto: lampo, allarme, e le guardie mettono {A} alla porta."
+    ]
+   }
+  },
+  "La Parrucchiera della Moglie": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "La parrucchiera apre la cantina con una forcina, fa a {A} un impacco caldo e una piega.",
+     "Sotto il casco la guardia racconta dov'è la chiave: la parrucchiera la prende e libera {A}."
+    ],
+    "scappa": [
+     "La parrucchiera libera {A}, vede i capelli crespi della moglie di Perfidi e corre a salvarla."
+    ],
+    "ferito": [
+     "La parrucchiera asciuga {A} col phon al massimo: fuori dalla cantina, ma con un'orecchia bollente."
+    ],
+    "male": [
+     "La parrucchiera vuole prima tingere {A} di viola acceso: le guardie notano il faro e lo spengono fuori."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "La moglie di Perfidi, sotto il casco, confida dov'è il segreto: la parrucchiera corre a dirlo a {A}.",
+     "La parrucchiera porta a {A} il pettegolezzo giusto: Perfidi va sempre in camera cinese, col segreto."
+    ],
+    "scappa": [
+     "La parrucchiera svela a {A} la stanza tra un bigodino e l'altro, poi inaugura un salone tutto suo."
+    ],
+    "ferito": [
+     "La parrucchiera manda {A} alla stanza del segreto con un bigodino tirato stretto: mal di testa a riccioli."
+    ],
+    "male": [
+     "La parrucchiera grida l'indizio a {A} per coprire il phon: le guardie sentono tutto e li mettono fuori."
+    ]
+   }
+  },
+  "Il Pescatore del Laghetto": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "Il pescatore infila la lenza dalla grata, pesca la chiave della cantina e dà a {A} un brodo di pesce.",
+     "Il pescatore apre la cantina e passa a {A} gli stivaloni e il maglione caldo da barca."
+    ],
+    "scappa": [
+     "Il pescatore libera {A}, sente che il luccio gigante ha abboccato e corre al laghetto, felice."
+    ],
+    "ferito": [
+     "Il pescatore tira {A} fuori dalla cantina con l'amo nel colletto: collo lungo da tonno."
+    ],
+    "male": [
+     "Il pescatore aggancia il lampadario con la lenza: le guardie accorrono e pescano {A} fuori dalla villa."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "Il pescatore ha pescato nel laghetto un mazzo di chiavi con scritto «studio»: {A} sa dove andare.",
+     "Perfidi parla da solo al laghetto e il pescatore tace, ascolta e poi svela a {A} la stanza."
+    ],
+    "scappa": [
+     "Il pescatore dà a {A} la stanza e torna alla canna: oggi finalmente ha abboccato qualcosa."
+    ],
+    "ferito": [
+     "Il pescatore guida {A} con la lenza fino alla stanza del segreto: un dito a salsicciotto."
+    ],
+    "male": [
+     "Il pescatore lancia l'amo per indicare a {A} la stanza e pesca il parrucchino di Perfidi: fuori entrambi."
+    ]
+   }
+  },
   "Il Gatto del Cattivo": {
    "tag": "",
    "cantina": {
@@ -13305,6 +19394,567 @@ window.SG_ASTA_VILLA = {
     ],
     "male": [
      "Il robot aspirapolvere guida {A} e aspira la tovaglia: cadono i piatti, arrivano tutti."
+    ]
+   }
+  },
+  "La Gallina in Fuga": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "La gallina scappa e la guardia la insegue fino in cantina, apre la porta e {A} esce.",
+     "La gallina razzola in cantina e scopre una chiave sotto la paglia: {A} esce e fa merenda con un uovo sodo."
+    ],
+    "scappa": [
+     "La gallina becca il chiavistello e {A} esce: lei punta l'orto e non si volta più."
+    ],
+    "ferito": [
+     "La gallina accoglie {A} fuori dalla cantina con un volo in faccia: piume in gola per tutta la sera."
+    ],
+    "male": [
+     "La gallina fa l'uovo davanti alla cantina e canta vittoria: le guardie arrivano e {A} finisce fuori."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "La gallina va a covare sempre nella stessa stanza: {A} la segue e il nido è sulla valigetta.",
+     "Le guardie rincorrono la gallina in tutte le stanze tranne una: {A} capisce che è quella."
+    ],
+    "scappa": [
+     "La gallina porta {A} alla stanza del segreto, poi vede la finestra aperta e spicca il volo."
+    ],
+    "ferito": [
+     "La gallina trascina {A} di corsa alla stanza del segreto passando sotto un tavolo: che bernoccolo!"
+    ],
+    "male": [
+     "La gallina entra nella stanza giusta chiocciando: dietro arrivano tre guardie e beccano {A}."
+    ]
+   }
+  },
+  "Il Riccio del Giardino": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "Il riccio entra dal buco della cantina, fa cadere la chiave e si accoccola su {A}, tiepido.",
+     "Il riccio gironzola di notte: trova la fessura sotto la porta, {A} la allarga e sono fuori."
+    ],
+    "scappa": [
+     "Il riccio apre a {A} una via d'uscita col naso, poi si appallottola e rotola fino alla siepe di casa."
+    ],
+    "ferito": [
+     "Il riccio fa strada fuori dalla cantina e si infila sotto il piede di {A}: aghi nel calzino."
+    ],
+    "male": [
+     "Il riccio si infila nella manica di {A} e pizzica: che strillo! Le guardie arrivano, e tutti fuori."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "Di notte il riccio va sempre sotto il mobile dello studio: {A} lo segue e scopre il segreto.",
+     "Il riccio annusa a lungo davanti a una sola porta: {A} capisce che il segreto è lì."
+    ],
+    "scappa": [
+     "Il riccio mostra a {A} la stanza, poi trova un cespuglio morbido e ci resta in letargo."
+    ],
+    "ferito": [
+     "Il riccio si appallottola davanti alla stanza del segreto e {A} lo prende in mano: dita a puntini."
+    ],
+    "male": [
+     "Il riccio entra nella stanza delle guardie: {A} lo segue fin dentro, e fine della serata."
+    ]
+   }
+  },
+  "La Rana della Fontana": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "La rana salta dal tubo nella cantina e fa cra: la guardia apre per cercarla e {A} esce.",
+     "La rana si siede sulla chiave caduta e {A} la trova, poi si scalda facendo cento saltelli con lei."
+    ],
+    "scappa": [
+     "La rana trova la chiave per {A}, poi sente un cra dalla fontana e ci si tuffa senza voltarsi."
+    ],
+    "ferito": [
+     "Per farsi aprire la cantina la rana salta sul naso di {A} e fa cra: prurito verde fino a domani."
+    ],
+    "male": [
+     "La rana fa cra davanti alla cantina: le guardie vengono a sentire il concerto e scortano fuori {A}."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "La rana segue le impronte bagnate di Perfidi, appena uscito dallo stagno: {A} arriva alla stanza.",
+     "La rana fa cra ogni volta che Perfidi passa: {A} la ascolta e scopre in quale stanza va."
+    ],
+    "scappa": [
+     "La rana salta nella stanza del segreto, fa un cra di saluto a {A} e si trasferisce nell'acquario."
+    ],
+    "ferito": [
+     "La rana conduce {A} alla stanza giusta passando dallo stagno: scarpe zuppe e raffica di starnuti."
+    ],
+    "male": [
+     "La rana trova la porta giusta e fa cra a squarciagola: le guardie corrono e fanno sloggiare {A}."
+    ]
+   }
+  },
+  "Il Grillo": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "Il grillo canta nella cantina, la guardia apre per zittirlo e {A} sgattaiola al calduccio.",
+     "Il canto del grillo tira su il morale a {A}: segue la voce fino a una grata aperta ed esce."
+    ],
+    "scappa": [
+     "Il grillo fa compagnia a {A} finché la porta si apre, poi salta nell'orto e riprende il concerto."
+    ],
+    "ferito": [
+     "Il grillo canta tutta la notte nell'orecchio di {A} in cantina: gli occhi non si chiudono più."
+    ],
+    "male": [
+     "Il grillo salta in tasca a {A} e canta a squarciagola sulle scale: le guardie trovano la coppia."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "Il grillo canta più forte dove c'è aria fredda: è la porta blindata, e {A} la riconosce.",
+     "Il grillo si ferma davanti a un vaso dello studio: dietro c'è la cassaforte, {A} la scopre."
+    ],
+    "scappa": [
+     "Il grillo salta nella stanza del segreto per indicarla a {A}, poi vola fuori dalla finestra."
+    ],
+    "ferito": [
+     "Il grillo salta nel colletto di {A} davanti alla stanza del segreto: brividi a ripetizione."
+    ],
+    "male": [
+     "Il grillo canta davanti alla stanza: la guardia viene a zittirlo e rimanda a casa {A} col grillo."
+    ]
+   }
+  },
+  "Il Coniglio della Figlia": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "Il coniglio scava un buco sotto la porta della cantina: {A} ci passa e trova pure una carota.",
+     "Il coniglio si accoccola sul petto di {A} in cantina, caldo, poi trova la fessura per uscire."
+    ],
+    "scappa": [
+     "Il coniglio scava un tunnel per {A}, poi ne fa un secondo verso l'orto e ci si trasferisce."
+    ],
+    "ferito": [
+     "Il coniglio scava e spara terra in faccia a {A}: dalla cantina si esce, ma con un occhio solo aperto."
+    ],
+    "male": [
+     "Il coniglio scava dalla cantina fin sotto il tavolo di Perfidi: {A} sbuca durante il brindisi, fuori."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "Il coniglio sparisce dietro un mobile: {A} lo segue e dietro c'è la porta del segreto.",
+     "Il coniglio va sempre a sgranocchiare nello studio: {A} ci va e scorge la valigetta rossa."
+    ],
+    "scappa": [
+     "Il coniglio porta {A} alla stanza, trova una carota di marzapane e se ne va abbracciandola."
+    ],
+    "ferito": [
+     "Il coniglio conduce {A} alla stanza da un buco di armadio: naso schiacciato."
+    ],
+    "male": [
+     "Il coniglio porta {A} nella stanza della figlia, che urla «Papà!»: la serata finisce sulla porta."
+    ]
+   }
+  },
+  "La Formica": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "Le formiche escono dalla cantina da un'asse allentata: {A} la sposta e sbuca in cucina, al caldo.",
+     "Le formiche di Perfidi vanno alla dispensa: {A} trova un cracker, si riprende e le segue fuori."
+    ],
+    "scappa": [
+     "La formica mostra a {A} la fessura, poi trova una briciola enorme e la porta a casa per sempre."
+    ],
+    "ferito": [
+     "La formica sale sulla gamba di {A} in cantina: un prurito che dura tutta la notte."
+    ],
+    "male": [
+     "La formica guida {A} alla merendina di Perfidi, che arriva proprio allora: saluti e a casa."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "La fila di formiche porta briciole via da una sola stanza, dove Perfidi mangia accanto alla valigetta. {A} va.",
+     "Le formiche si fermano tutte davanti a una porta: c'è il miele del padrone. {A} annota la stanza."
+    ],
+    "scappa": [
+     "La formica guida {A} alla stanza, poi torna al formicaio con una nocciola e non esce più."
+    ],
+    "ferito": [
+     "Seguendo la formica sotto i mobili, {A} arriva alla stanza del segreto: starnuti da polvere a raffica."
+    ],
+    "male": [
+     "La formica pizzica il collo di Perfidi: lui si gira, vede {A} davanti alla stanza e chiude la festa."
+    ]
+   }
+  },
+  "La Guardia Miope": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "La guardia miope scambia {A} per il capo: apre la cantina e offre tè, coperta e poltrona.",
+     "Cercando il bagno, la guardia miope apre la cantina: {A} esce, e lei saluta con un inchino."
+    ],
+    "scappa": [
+     "Senza occhiali, la guardia miope fa uscire {A}, poi imbocca il cancello e non si vede più."
+    ],
+    "ferito": [
+     "La guardia miope apre la cantina e la richiude sul piede di {A}: alluce a lampadina."
+    ],
+    "male": [
+     "La guardia miope crede che {A} abbia chiesto un taxi e, con tanti auguri, accompagna fino al cancello."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "Credendo di parlare col capo, la guardia miope chiede a {A}: «Controllo la valigetta in biblioteca?».",
+     "Credendo di parlare col capo, la miope dice a {A}: «Il segreto è al suo posto, stanza nove»."
+    ],
+    "scappa": [
+     "Data la stanza a {A}, la guardia miope si compra gli occhiali, vede la busta paga e si licenzia."
+    ],
+    "ferito": [
+     "La guardia miope porta {A} alla stanza del segreto e richiude subito la porta sulle dita: cinque salsicciotti."
+    ],
+    "male": [
+     "La porta che la guardia miope apre a {A} è il bagno di Perfidi: lui in mutande, e festa finita."
+    ]
+   }
+  },
+  "Il Bambino col Raffreddore": {
+   "tag": "r",
+   "cantina": {
+    "ok": [
+     "Il bambino, sveglio per la tosse, apre la cantina e porta a {A} il brodino che non vuole finire.",
+     "Cercando fazzoletti, il bambino apre la cantina e copre {A} col suo plaid."
+    ],
+    "scappa": [
+     "Il bambino apre a {A}, poi la mamma grida «A letto!» e lui fila su per le scale con la tisana."
+    ],
+    "ferito": [
+     "Il bambino apre la cantina e fa un eccì dritto in faccia a {A}: naso chiuso tutta la sera."
+    ],
+    "male": [
+     "Il bambino apre la cantina con un eccì da terremoto che fa suonare l'allarme: {A} va a casa."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "Il bambino lascia fazzoletti come briciole fino allo studio proibito: {A} li segue e capisce.",
+     "Cercando i fazzoletti, il bambino ha visto lo zio con la valigetta rossa: dice a {A} in che stanza."
+    ],
+    "scappa": [
+     "Il bambino porta {A} alla stanza, poi trova una scatola di fazzoletti morbidi e va a dormirci."
+    ],
+    "ferito": [
+     "Per la strada verso il segreto il bambino passa a {A} il suo raffreddore: un eccì ogni tre passi."
+    ],
+    "male": [
+     "Sulla porta del segreto il bambino fa un eccì gigante: si accendono le luci e {A} deve andarsene."
+    ]
+   }
+  },
+  "Il Cugino che Si Perde Sempre": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "Perso da un'ora, il cugino sbuca dalle scale della cantina: apre, e {A} esce con lui al caldo.",
+     "Il cugino cerca il bagno, apre la cantina e offre a {A} il suo panino d'emergenza e il plaid."
+    ],
+    "scappa": [
+     "Il cugino apre a {A}, poi prende l'uscita sbagliata e arriva in Portogallo: ci resta."
+    ],
+    "ferito": [
+     "Il cugino guida {A} fuori dalla cantina e gira in tondo per un'ora: piedi gonfi."
+    ],
+    "male": [
+     "Il cugino apre e urla «{A}, da che parte si esce?»: una guardia gentile indica il cancello."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "Il cugino ha sbagliato tutte le stanze tranne una, sempre sorvegliata: {A} va proprio lì.",
+     "Perso da ore, il cugino ha visto la stanza con la valigetta: la disegna a {A} su un tovagliolo."
+    ],
+    "scappa": [
+     "Il cugino conduce {A} alla stanza giusta per sbaglio, poi continua a cercare il bagno. Per sempre."
+    ],
+    "ferito": [
+     "Il cugino porta {A} alla stanza del segreto attraverso un armadio: ginocchio gonfio come un melone."
+    ],
+    "male": [
+     "Il cugino porta {A} in una stanza «sicura»: è lo spogliatoio delle guardie, che chiamano un taxi."
+    ]
+   }
+  },
+  "La Zia che Fa le Foto Mosse": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "La zia scatta, e nella foto mossa si vede la chiave sotto un vaso: {A} esce e si riposa.",
+     "La zia scende in cantina per una foto, apre la porta e passa a {A} lo scialle."
+    ],
+    "scappa": [
+     "La zia libera {A}, poi le si scarica il telefono e torna a casa a cercare il caricatore."
+    ],
+    "ferito": [
+     "La zia fa uscire {A} e scatta col flash in pieno viso: ora vede tutto a macchie."
+    ],
+    "male": [
+     "La zia manda in famiglia la foto di {A} che esce dalla cantina: risponde Perfidi, «Arrivederci»."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "In fondo a una foto mossa della zia c'è una porta dorata: {A} la trova ed è quella giusta.",
+     "La zia mostra la foto a {A}: dietro il suo dito si intravede la valigetta, in studio."
+    ],
+    "scappa": [
+     "La zia indica a {A} la stanza, poi vede il buffet e parte a fotografare ogni pasticcino."
+    ],
+    "ferito": [
+     "La zia arretra per fotografare la porta del segreto e pianta il tacco sul piede di {A}: zoppia."
+    ],
+    "male": [
+     "Il flash della zia scatta davanti alla stanza del segreto: le guardie accorrono e {A} torna a casa."
+    ]
+   }
+  },
+  "Quello che Parla Solo di Calcio": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "Il tifoso blocca la guardia sul rigore di domenica: {A} le sfila la chiave ed esce dalla cantina.",
+     "Il tifoso apre la cantina e scalda {A} con la sua sciarpa da stadio e la telecronaca della finale."
+    ],
+    "scappa": [
+     "Il tifoso apre la cantina a {A}, sente che fuori c'è il derby e corre via in ciabatte."
+    ],
+    "ferito": [
+     "Il tifoso apre la cantina e per la gioia urla «Gol!» dritto nell'orecchio di {A}: fischia tutto."
+    ],
+    "male": [
+     "Il tifoso apre la cantina urlando «Goool!»: le guardie accorrono ed espellono {A} col cartellino rosso."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "Il tifoso spiega la villa come uno schema: «La difesa è tutta sul terzo piano». {A} ci va.",
+     "Il tifoso vede le guardie fare muro davanti a una porta: «Il pallone è lì». E {A} annota."
+    ],
+    "scappa": [
+     "Il tifoso mostra a {A} la stanza, poi discute di fuorigioco con una guardia e finiscono allo stadio."
+    ],
+    "ferito": [
+     "Il tifoso spiega a {A} la stanza del segreto con schemi e spintoni: spalla dolorante."
+    ],
+    "male": [
+     "Il tifoso urla a {A} la stanza da telecronista: le guardie fischiano il fuorigioco e indicano il cancello."
+    ]
+   }
+  },
+  "La Signora che Balla da Sola": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "La signora piroetta giù per le scale, urta la porta della cantina e trascina {A} in un valzer caldo.",
+     "Danzando per i corridoi, la signora prende la chiave dal gancio, apre la cantina e riscalda {A}."
+    ],
+    "scappa": [
+     "La signora apre la cantina a {A}, sente l'orchestra e vola in pista senza voltarsi."
+    ],
+    "ferito": [
+     "La signora libera {A} con un giro di tango: stomaco a lavatrice."
+    ],
+    "male": [
+     "La signora esce ballando con {A} in mezzo alla sala: Perfidi ferma la musica e indica il cancello."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "La signora volteggiando urta una porta: dietro c'è la valigetta, e {A} la vede.",
+     "La signora balla ovunque, ma gira sempre alla larga da una stanza chiusa: {A} intuisce."
+    ],
+    "scappa": [
+     "La signora accompagna {A} alla stanza in punta di piedi, poi sente un mambo e va via."
+    ],
+    "ferito": [
+     "La signora piroetta fino alla stanza e usa {A} come partner: capogiro per tutta la sera."
+    ],
+    "male": [
+     "La signora danza nella stanza del segreto e rovescia un vaso: {A} lascia la villa a passo di valzer."
+    ]
+   }
+  },
+  "Il Postino in Pensione": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "Il postino ha ancora il passe di quando consegnava in villa: apre la cantina e dà a {A} un tè nel thermos.",
+     "Il postino fa il suo giro, sente bussare in cantina, apre e consegna a {A} un maglione di lana."
+    ],
+    "scappa": [
+     "Il postino libera {A}, si trova in tasca una lettera del 1998 e parte subito a consegnarla."
+    ],
+    "ferito": [
+     "Il postino apre la cantina e timbra {A} come un pacco, con troppa forza: bernoccolo col francobollo."
+    ],
+    "male": [
+     "Il postino apre e chiede la firma per la consegna: la guardia timbra «Reso al mittente» su {A}."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "Il postino sa a quale porta Perfidi non fa mai consegnare niente, nemmeno gli auguri: {A} capisce.",
+     "Il postino ha consegnato cento volte quei pacchi rossi allo studio: {A} va dritto lì."
+    ],
+    "scappa": [
+     "Il postino indica la stanza a {A} e riparte in bici per il giro: troppo tardi per fermarlo."
+    ],
+    "ferito": [
+     "Il postino fa portare a {A} il sacco della posta fino alla stanza: schiena di legno."
+    ],
+    "male": [
+     "Il postino suona due volte alla stanza del segreto per annunciare {A}: apre Perfidi, e tanti saluti."
+    ]
+   }
+  },
+  "Il Principiante di Magia": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "Il mago principiante fa sparire la chiave, la fa riapparire nella serratura della cantina: {A} esce.",
+     "Il principiante sbaglia il trucco: fa sparire la porta della cantina e {A} esce, con una coperta."
+    ],
+    "scappa": [
+     "Il principiante apre a {A}, poi fa sparire sé stesso davvero e non torna più indietro."
+    ],
+    "ferito": [
+     "Il principiante fa uscire {A} con un trucco che lega la cravatta alle scarpe: schiena piegata in due."
+    ],
+    "male": [
+     "Il mago principiante prova ad aprire la cantina e sbuca un piccione: le guardie portano via {A} e l'uccello."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "Il mago fa un trucco con le carte: esce sempre la stanza nove. {A} ci va, è quella.",
+     "Il principiante ha fatto sparire per errore una porta finta: dietro c'è il segreto, e {A} lo vede."
+    ],
+    "scappa": [
+     "Il principiante indica a {A} la stanza, poi entra nella scatola magica e si spedisce a Las Vegas."
+    ],
+    "ferito": [
+     "Il mago cerca la stanza giusta nel cappello e ne tira fuori un coniglio per {A}: starnuti continui."
+    ],
+    "male": [
+     "Il mago urla «Abracadabra!» accanto a {A}: la porta si spalanca su Perfidi in vestaglia, e fuori."
+    ]
+   }
+  },
+  "Il Quadro Storto": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "{A} raddrizza il quadro storto in cantina: scatta un passaggio che porta in una stanza col camino.",
+     "Dietro il quadro storto della cantina c'è una stufa accesa e una scaletta: {A} si scalda e sale."
+    ],
+    "scappa": [
+     "Raddrizzato il quadro, si apre un passaggio per {A}; un esperto lo vede dritto e se lo porta al museo."
+    ],
+    "ferito": [
+     "La cornice del quadro storto apre il passaggio dalla cantina e si richiude sulle dita di {A}."
+    ],
+    "male": [
+     "{A} tocca il quadro storto in cantina, parte una campana e le guardie fanno da scorta fino al cancello."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "Tra cento quadri uno solo è storto: {A} lo raddrizza e si apre la stanza col segreto.",
+     "Il quadro storto pende sempre verso la stessa porta: {A} la apre e trova la stanza del segreto."
+    ],
+    "scappa": [
+     "Il quadro cade dal chiodo, scopre la stanza del segreto a {A} e finisce dal restauratore per sempre."
+    ],
+    "ferito": [
+     "{A} raddrizza il quadro giusto ma il chiodo salta: unghia nera e la stanza del segreto davanti."
+    ],
+    "male": [
+     "Appena raddrizzato, il quadro fa partire l'inno di Perfidi: tutta la villa accorre e trova {A}."
+    ]
+   }
+  },
+  "L'Eco del Corridoio": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "«Apri, apri, apri»: l'eco ripete l'ordine e la guardia, credendo sia il capo, apre a {A} la cantina.",
+     "L'eco risponde tre volte alla guardia e la confonde: {A} le prende la chiave ed esce al caldo."
+    ],
+    "scappa": [
+     "L'eco aiuta {A} a uscire, poi segue un turista che urla bene e va a vivere in una grotta."
+    ],
+    "ferito": [
+     "L'eco ripete ogni «aiuto!» di {A} in cantina: un mal di testa in tre copie."
+    ],
+    "male": [
+     "{A} chiede all'eco il codice e l'eco ripete «CODICE, CODICE!»: arrivano le guardie col cappotto pronto."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "L'eco riporta tre volte «sala blu» detto da una guardia: {A} capisce dove cercare.",
+     "In una sola stanza l'eco non risponde: è blindata come una cassaforte, e {A} capisce."
+    ],
+    "scappa": [
+     "L'eco ripete la stanza a {A}, poi prende la valigia e va a fare l'eco in montagna."
+    ],
+    "ferito": [
+     "L'eco ripete il nome della stanza a {A} fino a farlo risuonare in testa per ore."
+    ],
+    "male": [
+     "L'eco ripete «AGENTE, AGENTE!» a {A} davanti alla stanza: la guardia indica il cancello."
+    ]
+   }
+  },
+  "Il Navigatore Satellitare": {
+   "tag": "",
+   "cantina": {
+    "ok": [
+     "«Tra due metri, botola a destra»: il navigatore porta {A} fuori dalla cantina.",
+     "Il navigatore ricalcola: {A} esce dalla cantina dal montacarichi che porta alla lavanderia calda."
+    ],
+    "scappa": [
+     "Il navigatore porta {A} fuori dalla cantina, dice «destinazione raggiunta» e si scarica del tutto."
+    ],
+    "ferito": [
+     "Il navigatore fa fare a {A} il giro largo per uscire dalla cantina: polpacci a pezzi."
+    ],
+    "male": [
+     "«Girare a sinistra e gridare», ordina il navigatore: le guardie ricalcolano per {A} la strada di casa."
+    ]
+   },
+   "indizio": {
+    "ok": [
+     "«Destinazione: studio privato»: il navigatore ha in memoria dove va Perfidi, e {A} lo segue.",
+     "Il navigatore vede l'unico posto della villa senza mappa: {A} capisce che il segreto è lì."
+    ],
+    "scappa": [
+     "Il navigatore porta {A} alla stanza, poi si collega a un camion e va in gita in Germania."
+    ],
+    "ferito": [
+     "Il navigatore dice «dritto» davanti alla porta chiusa della stanza: {A} picchia il naso."
+    ],
+    "male": [
+     "Il navigatore strilla «Siete arrivati!» a tutto volume: con {A} arrivano anche le guardie, e si va a casa."
     ]
    }
   }
