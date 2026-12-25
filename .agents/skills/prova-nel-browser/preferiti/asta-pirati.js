@@ -1,6 +1,6 @@
 // =========================================================================================================================
 // 🏴‍☠️ L'Asta · Pirati: Caccia al Tesoro (25 dic 2026), IN PROVA: lo vede solo IL PAPPONE (chi lo vede: se3 in asta-superpoteri.js). Dopo preferiti/asta.js.
-// pi0 Senza telefoni: le frasi dei 400 oggetti, senza oggetto, finale ed eventi; 3.000 racconti (2-10). pi7 Niente spoiler in alto: 200 racconti.
+// pi0 Senza telefoni: le frasi dei 600 oggetti, senza oggetto, finale ed eventi; 3.000 racconti (2-10). pi7 Niente spoiler in alto: 200 racconti.
 // pi1 Stesso telefono in 3: l'asta, il racconto a tappe, la classifica («🏝️ Fuori dalla caccia · Tappa 4»).
 // =========================================================================================================================
 (function () {
@@ -39,7 +39,7 @@
   function kitCaso(tm, rnd) { var pesca = function (l) { return l[Math.floor(rnd() * l.length)]; }; return tm.round.map(function (r) { var k = pesca(["A", "B", "C"]), c = pesca(r[k]); return { nome: c.nome, emoji: c.emoji, tier: k }; }); }
 
   // ===================================================================== nf0
-  COPIONE.aggiungi("pi0", { nome: "🏴‍☠️ Le frasi dei 400 oggetti e 3.000 racconti col motore vero (e lo zombie uguale a prima)", fai: async function () {
+  COPIONE.aggiungi("pi0", { nome: "🏴‍☠️ Le frasi dei 600 oggetti e 3.000 racconti col motore vero (e lo zombie uguale a prima)", fai: async function () {
     var X = await datiGioco(), tm = X.tema, F = X.F, MO = X.MO, x = [];
     // il mondo: i posti nell'ordine dei round, le emergenze col loro posto
     if (MO.posti.join() !== POSTI.join()) no("i posti del mondo sono " + MO.posti.join());
@@ -58,7 +58,7 @@
         }); });
       }); });
     });
-    if (n !== 400) no("gli oggetti del tema sono " + n + " (attesi 400)");
+    if (n !== 600) no("gli oggetti del tema sono " + n + " (attesi 600)");
     // senza oggetto e il finale
     var S = F.senza || {}, nS = 0;
     Object.keys(EM).forEach(function (p) { EM[p].forEach(function (e) { ["ok", "ferito", "male"].forEach(function (s) {

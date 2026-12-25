@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 808,
+    data: "25 dicembre 2026",
+    titolo: "🏎️ L'Asta, La Scuderia: 150 carte in ogni round",
+    descrizione: [
+      "200 carte nuove con le loro storie: ora sono 600, centocinquanta tra piloti, accessori, squadre ai box e sponsor.",
+      "Dal surfista al sonnambulo, dal radar anticollisione al cuscino rumoroso, dalla neurochirurga al mimo, dal porto commerciale al coro degli stonati: ogni gara è ancora più varia."
+    ]
+  },
+  {
     v: 807,
     data: "25 dicembre 2026",
     titolo: "🏦 L'Asta, Colpo in Banca: 150 carte in ogni round",
