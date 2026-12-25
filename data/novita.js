@@ -9,13 +9,43 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 798,
+    v: 801,
     data: "25 dicembre 2026",
     titolo: "🏎️ L'Asta, La Scuderia: arriva 💰 Lo Sponsor",
     descrizione: [
       "Il quarto round cambia: al posto del tifo in tribuna si compra lo sponsor, 66 carte nuove, dal Gigante dei Computer alla Zia col Salvadanaio.",
       "Quando si rompe un pezzo o arriva una multa, paga lui. Se va male, ritira i soldi a metà gara.",
       "Ogni momento dice subito che cosa sta succedendo: che cosa si è rotto e per che cosa ti hanno multato."
+    ]
+  },
+  {
+    v: 800,
+    data: "25 dicembre 2026",
+    titolo: "🏦 L'Asta: 100 carte per ogni round anche nel Colpo in Banca",
+    descrizione: [
+      "Il Colpo in Banca passa da 260 a 400 carte: 100 menti, 100 travestimenti, 100 fughe e 100 nascondigli.",
+      "Arrivano la campionessa di scacchi e lo stagista al primo giorno, la tuta da astronauta e lo scolapasta in testa, la teleferica privata e la cyclette, il museo delle cere e la piscina di palline.",
+      "Ogni carta nuova ha le sue frasi nella storia, e due carte simili non escono più nello stesso round, finché ce ne sono altre."
+    ]
+  },
+  {
+    v: 799,
+    data: "25 dicembre 2026",
+    titolo: "🏝️ L'Asta, I Naufraghi: 100 carte in ogni round",
+    descrizione: [
+      "140 carte nuove, tutte con le loro storie: ora sono 400, cento per ogni round.",
+      "Puoi salvare la gabbia con due galline, dormire in un pollaio, avere per compagno un elefante e provare a tornare a casa svuotando il mare col secchiello.",
+      "Più carte vuol dire racconti più vari: è molto più raro ritrovare le stesse frasi."
+    ]
+  },
+  {
+    v: 798,
+    data: "25 dicembre 2026",
+    titolo: "🧟 L'Asta: 100 carte per ogni round contro gli zombie",
+    descrizione: [
+      "Sopravvivenza Zombie passa da 264 a 400 carte: 100 armi, 100 rifugi, 100 trasporti e 100 compagni.",
+      "Arrivano le trappole per orsi e la baguette rafferma, la funivia ferma a metà montagna e l'armadio a due ante, il monster truck e il pedalò a forma di cigno, il falconiere e il criceto.",
+      "Ogni carta nuova ha le sue frasi nella storia, e due carte simili non escono più nello stesso round, finché ce ne sono altre."
     ]
   },
   {
