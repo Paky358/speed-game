@@ -334,7 +334,7 @@ window.SG_ASTA_GLADIATORI = {
      "L'ascia di {A} spacca lo sgabello sotto il campione, che va giù e corre a cercarne un altro."
     ],
     "perde": [
-     "Il campione blocca l'ascia di {A} a mani nude: gli serve per la legna. Se la porta a casa."
+     "Il campione blocca l'ascia di {A} con due dita: gli serve per la legna. Se la porta a casa."
     ],
     "ferito": [
      "L'ascia taglia un ombrellone, che si chiude sulla testa di {A}: dieci minuti al buio."
@@ -4475,7 +4475,7 @@ window.SG_ASTA_GLADIATORI = {
      "Il sole asciuga il bunker e crolla in un mucchietto: {A} esce dalla sabbia a testa alta."
     ],
     "ferito": [
-     "{A} scava il bunker in fretta a mani nude e ora ha le unghie che fanno male."
+     "{A} scava il bunker in fretta con le unghie e ora ha le unghie che fanno male."
     ],
     "male": [
      "Il bunker crolla con un leone sopra: {A} fugge tra i sacchi di avena e resta a spostarli."
