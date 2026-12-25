@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 805,
+    data: "25 dicembre 2026",
+    titolo: "🏝️ L'Asta, I Naufraghi: 150 carte in ogni round",
+    descrizione: [
+      "200 carte nuove con le loro storie: ora sono 600, centocinquanta per ogni round.",
+      "Dal canotto di salvataggio alla papera di gomma, dal castello sul promontorio al cartone della pizza: ogni partita è ancora più varia."
+    ]
+  },
+  {
     v: 804,
     data: "25 dicembre 2026",
     titolo: "🏎️ L'Asta: 100 carte per ogni round anche nella Scuderia",
