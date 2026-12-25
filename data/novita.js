@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 806,
+    data: "25 dicembre 2026",
+    titolo: "🧟 L'Asta, Sopravvivenza Zombie: 150 carte in ogni round",
+    descrizione: [
+      "200 carte nuove con le loro storie: ora sono 600, centocinquanta tra armi, rifugi, trasporti e compagni.",
+      "Dalla casa galleggiante nella laguna alla tenda della doccia, dallo struzzo alla bici senza catena: ogni partita è ancora più varia."
+    ]
+  },
+  {
     v: 805,
     data: "25 dicembre 2026",
     titolo: "🏝️ L'Asta, I Naufraghi: 150 carte in ogni round",
