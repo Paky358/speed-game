@@ -335,7 +335,7 @@
     }
     var K = await W.apriTel("IL PAPPONE", { x: 0, pa: true, soloVisibili: true }); senzaAnimazioni(K);
     await alleRegole(K, ["IL PAPPONE", "Giulia"]);
-    var ck = chips(K); if (ck.length !== 6 || !/Superpoteri/.test(ck[4]) || !/Pirati/.test(ck[5])) no("IL PAPPONE vede: " + ck.join(", "));
+    var ck = chips(K); if (ck.length !== 7 || !/Gladiatori/.test(ck[6]) || !/Superpoteri/.test(ck[4]) || !/Pirati/.test(ck[5])) no("IL PAPPONE vede: " + ck.join(", "));
     qa(K, ".cat-chip").filter(function (c) { return /Superpoteri/.test(c.textContent); })[0].click(); await W.dorme(200);
     var ri = q(K, ".as-rigatema"); if (!visibile(ri) || ri.textContent !== "Il supercattivo attacca la città: chi resta in piedi?") no("la riga sotto il tema: «" + (ri && ri.textContent) + "»");
     ri.scrollIntoView({ block: "center" });
@@ -346,11 +346,11 @@
       var B = await W.apriTel(v[0], Object.assign({ x: 555, soloVisibili: true, prima: function (w) { if (v[0] === "Pino") w.localStorage.setItem("sg-nome-ospite", "Pino"); } }, v[1])); senzaAnimazioni(B);
       if (v[0] === "Pino") { await W.aspetta(function () { return /Come ti chiami/.test(T(B)); }, 4000); W.clicca(B, /▶ Gioca/); await W.dorme(900); }
       await alleRegole(B, [v[0], "Giulia"]); var cb = chips(B);
-      if (cb.length !== 4 || /Superpoteri|supercattivo|Pirati/i.test(T(B))) no(v[0] + " vede: " + cb.join(", ")); if (visibile(q(B, ".as-rigatema"))) no(v[0] + " vede la riga del tema");
+      if (cb.length !== 4 || /Superpoteri|supercattivo|Pirati|Gladiatori/i.test(T(B))) no(v[0] + " vede: " + cb.join(", ")); if (visibile(q(B, ".as-rigatema"))) no(v[0] + " vede la riga del tema");
       x.push(v[0] + (v[0] === "Pino" ? " (ospite)" : "") + ": " + cb.length + " temi");
     }
     // online: un profilo qualsiasi con la regola «superpoteri» gioca lo Zombie; ospitata da IL PAPPONE si giocano I Superpoteri
-    for (var h of [["Bea", "zombie", 4], ["IL PAPPONE", "superpoteri", 6]]) {
+    for (var h of [["Bea", "zombie", 4], ["IL PAPPONE", "superpoteri", 7]]) {
       var H = await W.apriTel(h[0], { x: 0, pa: true, soloVisibili: true, prima: function (w) { w.__imp = IMPS; w.__astaZombieSeme = 777; } }); senzaAnimazioni(H);
       var C = await W.apriStanza(H, "L'Asta"), G = await W.apriTel("Giulia", { hash: "gioco=asta&stanza=" + C, x: 185 });
       if (!await W.aspetta(function () { return (vm(C).giocatori || []).length === 2; }, 12000)) no("Giulia non entra da " + h[0]);

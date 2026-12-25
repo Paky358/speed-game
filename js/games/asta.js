@@ -2739,7 +2739,7 @@
   // con un tema nascosto giocano il primo tema visibile (una partita ripresa già cominciata finisce col suo). Con un tema solo il ⚙️ non
   // ha la scelta del tema. (window.__astaTuttiTemi: solo per le prove, che giocano anche gli altri temi; window.__astaTemiInProva: le prove
   // di TEMI_IN_PROVA)
-  var TEMI_VISIBILI = ["zombie", "rapina", "scuderia", "naufraghi"], TEMI_IN_PROVA = ["superpoteri", "pirati"];   // (🦸 I Superpoteri: dal 25 dic 2026 lo vede solo IL PAPPONE, che lo deve guardare; 🏎️ e 🏝️ accesi il 24 dic 2026; 🏦 Il Colpo in Banca aperto a tutti il 4 dic 2026; lo zombie resta il primo, quello di partenza)
+  var TEMI_VISIBILI = ["zombie", "rapina", "scuderia", "naufraghi"], TEMI_IN_PROVA = ["superpoteri", "pirati", "gladiatori"];   // (🦸 I Superpoteri: dal 25 dic 2026 lo vede solo IL PAPPONE, che lo deve guardare; 🏎️ e 🏝️ accesi il 24 dic 2026; 🏦 Il Colpo in Banca aperto a tutti il 4 dic 2026; lo zombie resta il primo, quello di partenza)
   // 💔 IL QUARTO ROUND A CASO (25 dic 2026, il proprietario: «del supereroe mi piace sia l'identità segreta che il punto debole»): un tema può avere
   // una VARIANTE (un tema con variante: "<id del tema base>", stessi primi tre round e un altro quarto: data/asta-superpoteri-debole.js). Nel ⚙️ si vede
   // sempre e solo il tema base; se l'interruttore è acceso, quando la partita COMINCIA chi la tiene estrae quale dei due si gioca (gli altri telefoni lo

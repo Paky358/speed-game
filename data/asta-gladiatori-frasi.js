@@ -510,7 +510,7 @@ window.SG_ASTA_GLADIATORI = {
      "Riprendere il boomerang con la mano aperta lascia a {A} il palmo rosso come un pomodoro."
     ],
     "male": [
-     "Il boomerang torna quando lo spettacolo è finito: {A} è già alle stalle con la scopa."
+     "Il boomerang torna a spettacolo finito: colpisce il campanello delle stalle, e {A} va ad aprire."
     ]
    },
    "finale": [
@@ -544,7 +544,7 @@ window.SG_ASTA_GLADIATORI = {
      "{A} spinge l'ariete con la pancia: viene un singhiozzo che non passa più."
     ],
     "male": [
-     "L'ariete scappa di mano e rotola fin dentro le stalle: {A} lo insegue e ci resta a spalare."
+     "L'ariete sfonda per sbaglio la porta delle stalle: {A} fa da porta finché non arriva il falegname."
     ]
    },
    "finale": [
@@ -1462,7 +1462,7 @@ window.SG_ASTA_GLADIATORI = {
      "A forza di trascinare l'ancora, a {A} si allungano le braccia: ora le mani toccano le ginocchia."
     ],
     "male": [
-     "L'ancora di {A} rotola nelle stalle e si pianta lì: per non lasciarla sola, si resta a spalare."
+     "L'ancora di {A} si pianta nelle stalle e non si muove più: per compagnia, si fa amicizia coi muli."
     ]
    },
    "finale": [
@@ -1564,7 +1564,7 @@ window.SG_ASTA_GLADIATORI = {
      "La farina e il sudore fanno una crosta su {A}: per muoversi bisogna spaccarla a pezzetti."
     ],
     "male": [
-     "La farina fa una nebbia così fitta che {A} entra nelle stalle e la porta si chiude. Si spala."
+     "La farina fa una gran nebbia: {A} sbuca nelle stalle, e i cavalli chiedono se c'è anche la torta."
     ]
    },
    "finale": [
@@ -2380,7 +2380,7 @@ window.SG_ASTA_GLADIATORI = {
      "La cartapesta si incolla al palmo di {A}: per staccarla si tira per un'ora."
     ],
     "male": [
-     "Il campione non ama il teatro: {A} riceve fischi, una scopa e un ruolo fisso nelle stalle."
+     "Il campione non ama il teatro. I cavalli sì: {A} recita per loro nelle stalle, due volte al giorno."
     ]
    },
    "finale": [
@@ -2414,7 +2414,7 @@ window.SG_ASTA_GLADIATORI = {
      "La piuma resta dentro la tunica di {A}: risatine senza motivo per tutto il giorno."
     ],
     "male": [
-     "Il campione non soffre il solletico. {A} insiste, lui sbadiglia e indica le stalle: scopa in mano."
+     "Il campione non soffre il solletico, i cavalli sì: {A} va a farli ridere, e poi a calmarli tutti."
     ]
    },
    "finale": [
@@ -2516,7 +2516,7 @@ window.SG_ASTA_GLADIATORI = {
      "Dopo il lancio {A} saltella a lungo su un piede solo: ora nel polpaccio c'è un crampo."
     ],
     "male": [
-     "Il lancio manca il campione e il sandalo cade nel letame. {A} va a recuperarlo e resta lì a spalare."
+     "Il sandalo manca il campione e cade nel letame: {A} lo cerca con due dita, per il resto dei Giochi."
     ]
    },
    "finale": [
@@ -2618,7 +2618,7 @@ window.SG_ASTA_GLADIATORI = {
      "La spugna piena di sapone finisce nell'occhio di {A}: bruciore e lacrimoni per tutta la prova."
     ],
     "male": [
-     "La spugna al sole diventa dura come un biscotto: il campione ride e {A} va a strigliare i cavalli."
+     "La spugna si secca e il campione ride. I cavalli, invece, vogliono tutti il bagnetto: {A} comincia."
     ]
    },
    "finale": [
@@ -3196,7 +3196,7 @@ window.SG_ASTA_GLADIATORI = {
      "Il filo si arrotola al pollice di {A}, che diventa viola come una melanzana."
     ],
     "male": [
-     "Il gomitolo rotola fino alle stalle: {A} segue il filo e in fondo lo aspetta una scopa."
+     "Il gomitolo rotola fino alle stalle: i muli hanno freddo, e {A} si mette a fare calzini per tutti."
     ]
    },
    "finale": [
@@ -3298,7 +3298,7 @@ window.SG_ASTA_GLADIATORI = {
      "Il succo di cipolla sulle mani di {A}: ogni carezza al naso è un pianto."
     ],
     "male": [
-     "La cipolla ha fatto piangere tutti tranne il campione: {A} spala le stalle piangendo."
+     "Il campione è raffreddato e la cipolla non la sente: {A} va a tagliare carote per quaranta cavalli."
     ]
    },
    "finale": [
@@ -3614,7 +3614,7 @@ window.SG_ASTA_GLADIATORI = {
      "{A} fa «roar» sotto il mantello di pelle di leone: il leone pensa che il turno sia coperto e rincasa."
     ],
     "perde": [
-     "Un leoncino scambia il mantello di pelle di leone per la mamma e se lo porta via. {A} non insiste."
+     "Le tarme aspettavano da anni: il mantello di pelle di leone diventa un colino e {A} lo lascia lì."
     ],
     "ferito": [
      "Una leonessa saluta il mantello di pelle di leone con una leccata: a {A} restano i capelli tutti ritti."
@@ -4505,7 +4505,7 @@ window.SG_ASTA_GLADIATORI = {
      "Il leone si fa le unghie sullo scudo di legno, soddisfatto: poi ringrazia con una leccata a {A}."
     ],
     "perde": [
-     "Il leone si porta via lo scudo di legno come grattatoio personale. {A} non osa reclamarlo."
+     "Dentro lo scudo di legno abitava un tarlo: proprio adesso finisce il pranzo, e a {A} resta la segatura."
     ],
     "ferito": [
      "Il leone sale sullo scudo di legno come su un albero: {A} regge, e ora ha le braccia lunghe un metro."
@@ -4571,7 +4571,7 @@ window.SG_ASTA_GLADIATORI = {
      "Il branco insegue il mantello rosso in tondo come in una giostra: {A} sta al centro e fischietta."
     ],
     "perde": [
-     "Il leone capo addenta il mantello rosso di {A} e se ne va sfilando come un torero in pensione."
+     "Il mantello rosso era in lavatrice coi calzini bianchi dell'imperatore: sequestrato, e {A} fa senza."
     ],
     "ferito": [
      "{A} fa il torero col mantello rosso e gira troppo: ora cammina con le gambe annodate."
@@ -4835,7 +4835,7 @@ window.SG_ASTA_GLADIATORI = {
      "Branco a muso duro, poi arriva la maschera: {A} fa «buh» e i leoni si nascondono dietro il domatore."
     ],
     "perde": [
-     "Il leone più anziano si innamora della maschera paurosa e la mette la domenica: {A} ride."
+     "{A} vede la maschera paurosa in uno specchio, prende uno spavento e la lancia oltre il muro."
     ],
     "ferito": [
      "La maschera è stretta: {A} si sfila e resta col segno del ghigno stampato sulle guance."
@@ -4868,7 +4868,7 @@ window.SG_ASTA_GLADIATORI = {
      "Il mantello antipioggia scricchiola come patatine: {A} lo sventola a lato e i leoni corrono là."
     ],
     "perde": [
-     "Il leone si innamora del fruscio del mantello antipioggia e se lo porta a spasso: {A} fa senza."
+     "Per una volta che non piove, il vento si offende e strappa via il mantello antipioggia: {A} fa senza."
     ],
     "ferito": [
      "Sotto il mantello antipioggia al sole {A} fa la sauna: esce color aragosta."
@@ -4967,7 +4967,7 @@ window.SG_ASTA_GLADIATORI = {
      "La vasca ha i piedini e {A} la fa camminare: il leone crede sia un bufalo bianco e si scansa."
     ],
     "perde": [
-     "Il leone si accomoda nella vasca, accende il rubinetto e non esce più: {A} va altrove."
+     "{A} dimentica il tappo della vasca aperto, poi pure la vasca: due idraulici la portano a riparare."
     ],
     "ferito": [
      "Scappando con la vasca in testa {A} inciampa: il rubinetto lascia un bernoccolo."
@@ -5462,7 +5462,7 @@ window.SG_ASTA_GLADIATORI = {
      "Il leone si fa serio davanti al ritratto, come davanti al capo: si siede e {A} passa in punta di piedi."
     ],
     "perde": [
-     "Il leone assaggia il ritratto dell'imperatore dal naso e se lo finisce: {A} fa finta di niente."
+     "Il pittore vuole correggere il naso del ritratto: lo riporta in bottega e {A} resta allo scoperto."
     ],
     "ferito": [
      "Per tenere il ritratto dritto in faccia a tutti {A} ha le braccia che tremano come foglie."
@@ -5627,7 +5627,7 @@ window.SG_ASTA_GLADIATORI = {
      "Sul coperchio della pentola {A} serve due polpette: il leone si siede composto e aspetta il bis."
     ],
     "perde": [
-     "Il leone si porta via il coperchio della pentola per coprire il suo pranzo. {A} non discute."
+     "La pentola bolle, fischia e rivuole il suo coperchio: il cuoco arriva di corsa e {A} lo consegna."
     ],
     "ferito": [
      "{A} suona il coperchio della pentola troppo forte: ora ha le orecchie che fanno ancora gong."
@@ -5825,7 +5825,7 @@ window.SG_ASTA_GLADIATORI = {
      "{A} si nasconde dietro la foglia di palma facendo l'albero: il leone ci riposa all'ombra e basta."
     ],
     "perde": [
-     "Il leone afferra la foglia di palma, se la fa da ventaglio e se ne va col venticello. {A} la saluta."
+     "L'imperatore ha caldo e chiede un ventaglio: due servi prendono la foglia di palma a {A} e sventolano."
     ],
     "ferito": [
      "{A} sventola la foglia di palma per tutto il duello: ora ha il polso molle come un budino."
@@ -5891,7 +5891,7 @@ window.SG_ASTA_GLADIATORI = {
      "Il leone vede le pantofole di peluche, pensa al divano di casa e si accuccia: {A} saluta."
     ],
     "perde": [
-     "Un cucciolo di leone si prende una pantofola come pupazzo: {A} lascia anche l'altra, in coppia."
+     "Il nonno in terza fila cercava le sue pantofole da un mese: {A} le restituisce ancora calde."
     ],
     "ferito": [
      "Le pantofole imbottite sulla sabbia scottano: {A} saltella come sui carboni."
@@ -5990,7 +5990,7 @@ window.SG_ASTA_GLADIATORI = {
      "Il leone ha caldo: {A} pianta l'ombrello nella sabbia e lui ci si accuccia sotto, buono."
     ],
     "perde": [
-     "Il leone trascina l'ombrello di {A} in prima fila e si sistema come in vacanza."
+     "Una folata apre l'ombrello di {A} al contrario e lo spedisce verso il mare: lì, almeno, serve."
     ],
     "ferito": [
      "L'ombrello si richiude di scatto sulla testa di {A}: acconciatura a punta fino a sera."
@@ -6353,7 +6353,7 @@ window.SG_ASTA_GLADIATORI = {
      "{A} stende lo zerbino davanti a sé: il branco si ferma a pulirsi e perde la voglia di attaccare."
     ],
     "perde": [
-     "Un leone molto pulito si porta lo zerbino nella tana per gli ospiti. {A} non protesta."
+     "Mille gladiatori si puliscono i piedi sullo zerbino: a {A} restano solo le lettere «S» e «e»."
     ],
     "ferito": [
      "Il leone pulisce le zampe sullo zerbino mentre {A} lo tiene: braccia molli e polvere negli occhi."
@@ -7283,7 +7283,7 @@ window.SG_ASTA_GLADIATORI = {
      "Una foglia vola e il levriero gira di colpo: {A} fa un tuffo nella sabbia e ne mangia un po'."
     ],
     "male": [
-     "Il levriero insegue una mosca fuori pista, poi dentro le stalle: lì {A} trova pure la scopa."
+     "Il levriero corre così veloce che esce da Roma: {A} torna a piedi e trova tutti già a cena."
     ]
    },
    "sotterranei": {
@@ -7316,7 +7316,7 @@ window.SG_ASTA_GLADIATORI = {
      "Il falco consegna a {A} un messaggio in piena curva, dritto in faccia: occhi storti fino a cena."
     ],
     "male": [
-     "Il falco porta l'ordine sbagliato: «Fermati». {A} tira subito le redini e finisce a strigliare muli."
+     "Il falco porta l'ordine sbagliato: «Fermati». {A} si ferma, e i muli trovano chi porta la colazione."
     ]
    },
    "sotterranei": {
@@ -7613,7 +7613,7 @@ window.SG_ASTA_GLADIATORI = {
      "Il granchio va di lato, la biga di {A} anche: a fine corsa resta il mal di mare."
     ],
     "male": [
-     "Il granchio al via scava una buca e ci si infila con tutta la biga: {A} scende e va a spazzare le stalle."
+     "Il granchio corre fortissimo, ma di lato: la biga di {A} entra dritta nelle stalle e parcheggia."
     ]
    },
    "sotterranei": {
@@ -7646,7 +7646,7 @@ window.SG_ASTA_GLADIATORI = {
      "La lince salta sul cappello di {A} per vedere meglio: ora ci sono due graffi e un buco."
     ],
     "male": [
-     "La lince calcola la traiettoria perfetta, dritta in stalla: {A} ci arriva e trova una scopa."
+     "La lince vede un topolino a un chilometro: sterzata, e la biga di {A} attraversa il muro della stalla."
     ]
    },
    "sotterranei": {
@@ -7712,7 +7712,7 @@ window.SG_ASTA_GLADIATORI = {
      "Il tricheco applaude a se stesso con le pinne in piena corsa: la biga sbanda e {A} perde l'elmo nella sabbia."
     ],
     "male": [
-     "Il tricheco scivola all'indietro, fino alle stalle: {A} scende e trova una scopa che aspettava."
+     "Il tricheco vuole il pesce prima di partire: {A} va a pescarlo, e la corsa finisce senza di loro."
     ]
    },
    "sotterranei": {
@@ -8438,7 +8438,7 @@ window.SG_ASTA_GLADIATORI = {
      "Il pony punta i piedi per orgoglio: {A} vola oltre il bordo, col naso nella sabbia."
     ],
     "male": [
-     "Il pony pretende uno sgabello per partire: non si trova, e {A} passa il giorno a strigliare muli."
+     "Il pony pretende le treccine prima di correre: {A} ne fa quaranta, e intanto gli altri hanno finito."
     ]
    },
    "sotterranei": {
@@ -8636,7 +8636,7 @@ window.SG_ASTA_GLADIATORI = {
      "Il bracco trascina la biga dietro un odore: {A} finisce in un banco di cipolle, occhi lucidi."
     ],
     "male": [
-     "Il bracco segue la pista di un gatto fino alle stalle, e {A} ci resta con la scopa."
+     "Il bracco sente odore di salsiccia e cambia strada: la biga di {A} vince, ma alla sagra del paese."
     ]
    },
    "sotterranei": {
@@ -8801,7 +8801,7 @@ window.SG_ASTA_GLADIATORI = {
      "Il pappagallo grida «destra!» invece di «sinistra!»: {A} si incarta e il collo resta torto."
     ],
     "male": [
-     "Il pappagallo urla «alt!» per scherzo e {A} si ferma di botto: ora striglia cavalli."
+     "Il pappagallo urla «alt!» per scherzo e {A} si ferma: i cavalli delle stalle ridono ancora adesso."
     ]
    },
    "sotterranei": {
@@ -8834,7 +8834,7 @@ window.SG_ASTA_GLADIATORI = {
      "Il procione lava il sandalo di {A} in corsa: ci si arriva con un piede gocciolante."
     ],
     "male": [
-     "Il procione lava le redini nel secchio, poi le stende: {A} aspetta e intanto spala la stalla."
+     "Il procione lava le redini, poi le stende: {A} aspetta che asciughino. ¦ Domani mette pioggia."
     ]
    },
    "sotterranei": {
@@ -8867,7 +8867,7 @@ window.SG_ASTA_GLADIATORI = {
      "Il mulo si ferma di colpo, da mulo: {A} vola avanti, atterra in piedi e perde un sandalo."
     ],
     "male": [
-     "Il mulo si siede e non si alza nemmeno per l'imperatore: {A} va a strigliare i suoi colleghi."
+     "Il mulo si siede e non si alza nemmeno per l'imperatore: {A} gli porta il cuscino e perde la corsa."
     ]
    },
    "sotterranei": {
@@ -9032,7 +9032,7 @@ window.SG_ASTA_GLADIATORI = {
      "{A} scivola sulla bava della lumaca mentre sale sulla biga: ora cammina a piccoli passi."
     ],
     "male": [
-     "La lumaca tira la biga: smontano il traguardo prima che arrivi. {A} va a spazzare le stalle."
+     "La lumaca tira la biga: smontano il traguardo prima che arrivi. {A} dà una mano a caricare le assi."
     ]
    },
    "sotterranei": {
@@ -9164,7 +9164,7 @@ window.SG_ASTA_GLADIATORI = {
      "Il piccione sbaglia mira e centra {A} sulla spalla: si corre col naso arricciato."
     ],
     "male": [
-     "Il piccione centra l'arbitro, che squalifica la biga: {A} finisce a spazzare fieno."
+     "Il piccione centra l'arbitro proprio in fronte: squalifica, e a {A} tocca lavargli la toga."
     ]
    },
    "sotterranei": {
@@ -9692,7 +9692,7 @@ window.SG_ASTA_GLADIATORI = {
      "{A} conta i puntini sulla coccinella in piena curva: un palo, un bernoccolo, sette punti."
     ],
     "male": [
-     "La coccinella porta fortuna all'avversario di fianco: {A} finisce a spazzare in stalla."
+     "La coccinella porta fortuna, ma all'avversario di fianco: la biga di {A} arriva a luci spente."
     ]
    },
    "sotterranei": {
@@ -12866,7 +12866,7 @@ window.SG_ASTA_GLADIATORI = {
    "pollice": {
     "ok": [
      "Il dito cala: il lavapiatti porta un piatto lucidissimo, l'imperatore si specchia e fa sì a {A}.",
-     "Il lavapiatti, ritirando i piatti, soffia all'imperatore «uno così va tenuto» e indica {A}."
+     "Il lavapiatti, ritirando i piatti, soffia all'imperatore «gente così va tenuta» e indica {A}."
     ],
     "perde": [
      "Il lavapiatti salva {A} rompendo l'intero servizio imperiale: fugge senza più lavoro."
@@ -13816,34 +13816,43 @@ window.SG_ASTA_MONDI.gladiatori = {
   "chiude": 0.65,
   "peso": {
    "pochi": {
-    "arma": 0.69,
+    "arma": 0.729,
     "rifugio": 1.1,
     "trasporto": 1.47,
     "compagno": 0.9,
     "potere": 0.679,
     "spalla": 1.081,
     "covo": 1.465,
-    "identita": 1.016
+    "identita": 1.016,
+    "protezione": 1.318,
+    "belva": 1.149,
+    "protettore": 1.045
    },
    "medi": {
-    "arma": 0.72,
+    "arma": 0.779,
     "rifugio": 1.3,
     "trasporto": 1.08,
     "compagno": 0.99,
     "potere": 0.836,
     "spalla": 1.082,
     "covo": 1.226,
-    "identita": 1.096
+    "identita": 1.096,
+    "protezione": 1.26,
+    "belva": 1.123,
+    "protettore": 1.079
    },
    "tanti": {
-    "arma": 0.88,
+    "arma": 0.768,
     "rifugio": 1.01,
     "trasporto": 1.25,
     "compagno": 0.9,
     "potere": 0.861,
     "spalla": 1.075,
     "covo": 1.186,
-    "identita": 1.118
+    "identita": 1.118,
+    "protezione": 1.26,
+    "belva": 1.107,
+    "protettore": 1.105
    }
   },
   "fasi": 10,
