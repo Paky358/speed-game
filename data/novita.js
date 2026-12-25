@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 800,
+    data: "25 dicembre 2026",
+    titolo: "🏦 L'Asta: 100 carte per ogni round anche nel Colpo in Banca",
+    descrizione: [
+      "Il Colpo in Banca passa da 260 a 400 carte: 100 menti, 100 travestimenti, 100 fughe e 100 nascondigli.",
+      "Arrivano la campionessa di scacchi e lo stagista al primo giorno, la tuta da astronauta e lo scolapasta in testa, la teleferica privata e la cyclette, il museo delle cere e la piscina di palline.",
+      "Ogni carta nuova ha le sue frasi nella storia, e due carte simili non escono più nello stesso round, finché ce ne sono altre."
+    ]
+  },
+  {
     v: 799,
     data: "25 dicembre 2026",
     titolo: "🏝️ L'Asta, I Naufraghi: 100 carte in ogni round",
