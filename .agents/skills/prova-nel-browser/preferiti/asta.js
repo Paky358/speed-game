@@ -64,6 +64,8 @@
             (w.__giochiAsta = w.__giochiAsta || {})[g.id] = g;   // (le registrazioni, per le prove che leggono il riassunto sul telefono)
             var av = g.avvia;
             g.avvia = function (t) {
+              // 📦 (25 dic 2026) i temi col voto di una volta stanno in un pezzo che il gioco non scarica più: le prove che li giocano se lo prendono qui
+              if (g.id === "asta" && w.__astaTuttiTemi && !(w.SG_ASTA_TEMI || []).some(function (y) { return y.id === "pizza"; })) { w.SGCuore.caricaPezzo("asta-vecchi").then(function () { g.avvia(t); }); return; }
               w.__t = t;
               if (w.__imp && t.impostazioni) Object.keys(w.__imp).forEach(function (k) { t.impostazioni[k] = w.__imp[k]; });
               // 🔄 (13 nov 2026) gli scambi a fine asta: le prove di prima vanno dritte alla classifica delle rose; li accendono solo le prove degli scambi (scambi: true)

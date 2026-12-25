@@ -1,7 +1,7 @@
 // =========================================================================================================================
 // 🏎️ L'Asta · La Scuderia (24 dic 2026, il proprietario: «sì, facciamo la scuderia»), tema SPENTO: i due file (data/asta-scuderia.js,
 // data/asta-scuderia-frasi.js) non stanno nell'elenco dell'app, li carica la prova. Nata da preferiti/asta-rapina.js. Dopo preferiti/asta.js.
-// cu0 Senza telefoni: le frasi dei 260 oggetti (la partenza senza ritiri), quelle senza oggetto, del finale e degli eventi; 3.000 racconti (2-10):
+// cu0 Senza telefoni: le frasi dei 400 oggetti (la partenza senza ritiri), quelle senza oggetto, del finale e degli eventi; 3.000 racconti (2-10):
 //     al Giro 1 sempre la partenza, nessuno si ritira nelle prime due prove, paddock e volata rari, chi vince ha usato quasi sempre tutto.
 // cu7 Niente spoiler in alto: 200 racconti disegnati dalla vista vera, avanti e indietro; mai una scritta degli altri temi (Notte, Giorno, 🚔…).
 // cu1 Stesso telefono in 3: l'asta della scuderia, il racconto coi giri, la classifica («🏳️ Ritiro · Giro 22»).
@@ -42,7 +42,7 @@
   function kitCaso(tm, rnd) { var pesca = function (l) { return l[Math.floor(rnd() * l.length)]; }; return tm.round.map(function (r) { var k = pesca(["A", "B", "C"]), c = pesca(r[k]); return { nome: c.nome, emoji: c.emoji, tier: k }; }); }
 
   // ===================================================================== cu0
-  COPIONE.aggiungi("cu0", { nome: "🏎️ Le frasi dei 260 oggetti e 3.000 racconti col motore vero (e lo zombie uguale a prima)", fai: async function () {
+  COPIONE.aggiungi("cu0", { nome: "🏎️ Le frasi dei 400 oggetti e 3.000 racconti col motore vero (e lo zombie uguale a prima)", fai: async function () {
     var X = await datiGioco(), tm = X.tema, F = X.F, MO = X.MO, x = [];
     // il mondo: i posti nell'ordine dei round, le emergenze col loro posto
     if (MO.posti.join() !== POSTI.join()) no("i posti del mondo sono " + MO.posti.join());
@@ -61,7 +61,7 @@
         }); });
       }); });
     });
-    if (n !== 260) no("gli oggetti del tema sono " + n + " (attesi 260)");
+    if (n !== 400) no("gli oggetti del tema sono " + n + " (attesi 400)");
     // senza oggetto e il finale
     var S = F.senza || {}, nS = 0;
     Object.keys(EM).forEach(function (p) { EM[p].forEach(function (e) { ["ok", "ferito", "male"].forEach(function (s) {
@@ -253,10 +253,7 @@
     return conta.racconti + " racconti, " + conta.slide + " slide avanti e indietro: in alto sempre lo stato di prima del fatto (" + conta.dentro + " ritirati alla slide dopo, " + conta.ammaccate + " ammaccate col 🔎, " + conta.duelli + " slide dell'ultima volata, " + conta.bar + " paddock), mai una scritta dello zombie";
   } });
 
-  async function caricaTema(w) {
-    var fs = ["data/asta-scuderia.js", "data/asta-scuderia-frasi.js"];
-    for (var i = 0; i < fs.length; i++) await new Promise(function (si) { var e = w.document.createElement("script"); e.src = "/" + fs[i] + "?" + Date.now(); e.onload = e.onerror = si; w.document.head.appendChild(e); });
-    if (!w.SG_ASTA_SCUDERIA) no("il tema della scuderia non si carica");
+  async function caricaTema() {   // 📦 (25 dic 2026) la storia arriva da sola quando il tema si sceglie
   }
 
   // ---- stesso telefono: dall'home fino all'asta ----

@@ -17,13 +17,13 @@
   function bott(w, sel, re) { return qa(w, sel).filter(function (b) { return re.test(b.textContent) && vis(b); })[0] || null; }
   var NOMI8 = ["Paky", "Massimiliano", "Giulia", "MariaVittoria", "Luca", "Alessandrina", "Sery", "Francescopaolo"];
   var MIS = [[360, 640], [412, 915], [390, 844], [360, 740], [375, 667], [430, 932], [393, 852], [320, 568]];
-  var TEMI = { superpoteri: { vince: /🦸 Salva la città/, fuori: /🧥 Mantello appeso|🥈/ }, naufraghi: { vince: /🚢 Torna a casa/, fuori: /🌴 Resta|🥈/ }, scuderia: { vince: /🏆 Vince la gara/, fuori: /🏳️ Ritiro|🥈/ } };
+  var TEMI = { dinosauri: { vince: /🚪 Fuori dal parco/, fuori: /🌳 Aspetta i soccorsi|🥈/ }, marte: { vince: /🌍 Torna sulla Terra/, fuori: /☕ Prossima missione|🥈/ }, gladiatori: { vince: /👑 Campione dell.arena/, fuori: /🧹 Alle stalle|🥈/ }, pirati: { vince: /💰 Trova il tesoro/, fuori: /🏝️ Fuori dalla caccia|🥈/ }, superpoteri: { vince: /🦸 Salva la città/, fuori: /🧥 Mantello appeso|🥈/ }, naufraghi: { vince: /🚢 Torna a casa/, fuori: /🌴 Resta|🥈/ }, scuderia: { vince: /🏆 Vince la gara/, fuori: /🏳️ Ritiro|🥈/ } };
   function idDi(nome) { return nome === "Paky" ? "host" : A.mioId(nome); }
   function nomeDiId(C, id) { var g = (vm(C).giocatori || []).filter(function (y) { return y.id === id; })[0]; return g ? g.nome : null; }
   function passo(w) { var c = q(w, ".zb-corpo"); return c ? c.textContent.replace(/\s+/g, " ").trim() : ""; }
   async function carica(w, tema) {
-    if ((w.SG_ASTA_TEMI || []).some(function (x) { return x.id === tema; })) return;   // (acceso: arriva già col gioco)
-    var fs = ["data/asta-" + tema + ".js", "data/asta-" + tema + "-frasi.js"]; if ((W.__pfOpz || {}).quarto) fs.push("data/asta-" + W.__pfOpz.quarto + ".js");   // (💔 il quarto round alternativo)
+    if (!(W.__pfOpz || {}).quarto) return;   // 📦 (25 dic 2026: ogni tema arriva da solo quando si gioca, anche agli ospiti: qui si prova proprio quello)
+    var fs = ["data/asta-" + tema + ".js", "data/asta-" + tema + "-frasi.js"]; if (W.__pfOpz.quarto) fs.push("data/asta-" + W.__pfOpz.quarto + ".js");   // (💔 il quarto round alternativo)
     for (var i = 0; i < fs.length; i++) await new Promise(function (si) { var e = w.document.createElement("script"); e.src = "/" + fs[i] + "?" + Date.now(); e.onload = e.onerror = si; w.document.head.appendChild(e); });
     if (!w["SG_ASTA_" + tema.toUpperCase()]) no("il tema " + tema + " non si carica");
   }

@@ -2739,13 +2739,56 @@
   // con un tema nascosto giocano il primo tema visibile (una partita ripresa già cominciata finisce col suo). Con un tema solo il ⚙️ non
   // ha la scelta del tema. (window.__astaTuttiTemi: solo per le prove, che giocano anche gli altri temi; window.__astaTemiInProva: le prove
   // di TEMI_IN_PROVA)
-  var TEMI_VISIBILI = ["zombie", "rapina", "scuderia", "naufraghi"], TEMI_IN_PROVA = [];   // (🏎️ e 🏝️ accesi il 24 dic 2026; 🏦 Il Colpo in Banca aperto a tutti il 4 dic 2026; lo zombie resta il primo, quello di partenza)
+  var TEMI_VISIBILI = ["zombie", "rapina", "scuderia", "naufraghi"], TEMI_IN_PROVA = ["superpoteri", "pirati", "gladiatori", "marte", "dinosauri"];   // (🦸 I Superpoteri: dal 25 dic 2026 lo vede solo IL PAPPONE, che lo deve guardare; 🏎️ e 🏝️ accesi il 24 dic 2026; 🏦 Il Colpo in Banca aperto a tutti il 4 dic 2026; lo zombie resta il primo, quello di partenza)
   // 💔 IL QUARTO ROUND A CASO (25 dic 2026, il proprietario: «del supereroe mi piace sia l'identità segreta che il punto debole»): un tema può avere
   // una VARIANTE (un tema con variante: "<id del tema base>", stessi primi tre round e un altro quarto: data/asta-superpoteri-debole.js). Nel ⚙️ si vede
   // sempre e solo il tema base; se l'interruttore è acceso, quando la partita COMINCIA chi la tiene estrae quale dei due si gioca (gli altri telefoni lo
   // sanno da temaId nella foto; una partita ripresa finisce col suo). Le carte già uscite e lo sfondo sono quelli del tema base.
   // QUARTO_A_CASO = false: sempre il tema base. (window.__astaQuarto = "<id>": solo per le prove, quale esce)
   var QUARTO_A_CASO = false;
+  // 📦 OGNI TEMA COL SUO PEZZO (25 dic 2026: con sette temi L'Asta pesava troppo per chi la apre). Il pezzo "asta-temi" ha le carte dei temi di tutti, il
+  // motore e il disegno; la storia di un tema (frasi e mondo: il grosso del peso) sta nel suo pezzo "asta-t-<id>" di js/elenco-giochi.js, che arriva solo
+  // quando il tema si sceglie o si gioca (anche da ospite: vedi disegnaAstaVM). Un tema IN PROVA ha nel suo pezzo anche le carte: per farlo vedere nel ⚙️
+  // a chi lo prova basta la sua scheda qui sotto (nome, icone). Quando si apre a tutti: il file delle carte passa in "asta-temi" e la scheda si toglie.
+  var TEMI_PEZZO = ["zombie", "rapina", "scuderia", "naufraghi", "superpoteri", "pirati", "gladiatori", "marte", "dinosauri"];
+  function schedaTema(id, nome, icona, sottotitolo, round) { return { id: id, nome: nome, icona: icona, sottotitolo: sottotitolo, riga: true, round: round.map(function (x) { return { nome: x[0], icona: x[1] }; }), scheda: true }; }
+  var SCHEDE_PROVA = [
+    schedaTema("superpoteri", "I Superpoteri", "🦸", "Il supercattivo attacca la città: chi resta in piedi?", [["Il Superpotere", "⚡"], ["La Spalla", "🐕"], ["Il Covo Segreto", "🏚️"], ["L'Identità Segreta", "🎭"]]),
+    schedaTema("pirati", "Pirati: Caccia al Tesoro", "🏴‍☠️", "Un tesoro solo, tante ciurme: chi resta in mare?", [["La Nave", "🚢"], ["La Ciurma", "🦜"], ["L'Arma", "⚔️"], ["La Mappa del Tesoro", "🗺️"]]),
+    schedaTema("gladiatori", "Gladiatori nell'Arena", "🏟️", "Vince l'ultimo in piedi, chi esce pulisce le stalle", [["L'Arma", "⚔️"], ["La Protezione", "🛡️"], ["La Belva", "🦁"], ["Il Protettore in Tribuna", "👑"]]),
+    schedaTema("marte", "Bloccati su Marte", "🚀", "Il razzo è rotto, l'aria finisce: chi torna a casa?", [["Il Compagno di Missione", "👩‍🚀"], ["Le Provviste", "🥫"], ["L'Attrezzo", "🛠️"], ["Il Piano per Tornare", "📡"]]),
+    schedaTema("dinosauri", "Fuga dal Parco dei Dinosauri", "🦖", "I recinti sono saltati: chi arriva all'uscita?", [["Il Mezzo", "🚙"], ["La Guida", "🧑‍🔬"], ["L'Esca", "🥩"], ["Il Rifugio", "🏚️"]])
+  ];
+  function temaVero(id) { return (window.SG_ASTA_TEMI || []).filter(function (x) { return x.id === id; })[0] || null; }
+  function temaDi(id) { return temaVero(id) || SCHEDE_PROVA.filter(function (x) { return x.id === id; })[0] || null; }   // (il tema con le carte; se non sono ancora arrivate, la sua scheda)
+  function temaPronto(id) { id = temaBase(id); return TEMI_PEZZO.indexOf(id) < 0 || !!(temaVero(id) && raccontoDi(id)); }
+  function caricaTema(id, fatto) {   // scarica la storia del tema (se non c'è già); fatto(ok)
+    id = temaBase(id);
+    if (temaPronto(id)) { if (fatto) fatto(true); return; }
+    var C = window.SGCuore; function no() { if (fatto) fatto(false); }
+    if (!(C && C.caricaPezzo)) return no();
+    C.caricaPezzo("asta-t-" + id).then(function () { if (fatto) fatto(temaPronto(id)); }, function (e) {
+      if (!C.ricaricaSeNuova) return no();
+      C.ricaricaSeNuova(e).then(function (si) { if (!si) no(); }, no);   // (app aperta da prima di una pubblicazione: la pagina si ricarica una volta, come per le stagioni)
+    });
+  }
+  // ⏳ la schermata che aspetta la storia: riprova da sola ogni 4 secondi, o col tasto. vale() = si aspetta ancora?
+  function attesaTema(t, id, vale, fn) {
+    var x = temaDi(temaBase(id)) || {}, s = t.schermata({ chiara: true, indietro: t.esci }), riga = t.el("p", { class: "as-attesa-stag" }), conto = null, giro = 0;
+    s._contenuto.appendChild(riga); t.mostra(s);
+    (function prova() {
+      clearTimeout(conto); var g = ++giro;
+      riga.textContent = "⏳ Arriva «" + (x.nome || "il tema") + "»…"; svuotaNodo(s._piede);
+      caricaTema(id, function (ok) {
+        if (g !== giro || !s.isConnected || !vale()) return;
+        if (ok) return fn();
+        riga.textContent = "📶 Il tema non arriva: controlla la rete";
+        svuotaNodo(s._piede); s._piede.appendChild(t.el("button", { class: "btn btn-primario", text: "↻ Riprova", onclick: prova }));
+        conto = setTimeout(function () { if (s.isConnected && vale()) prova(); }, 4000);
+      });
+    })();
+  }
+  function conTema(t, id, fn) { if (temaPronto(id)) return fn(); attesaTema(t, id, function () { return true; }, fn); }   // (prima di cominciare o di riprendere una partita)
   function temaBase(id) { var x = (window.SG_ASTA_TEMI || []).filter(function (y) { return y.id === id; })[0]; return x && x.variante || id; }
   function quartoDiStasera(tema) {
     var fisso = window.__astaQuarto;
@@ -2754,7 +2797,8 @@
     return l.filter(function (x) { return x.id === fisso; })[0] || (QUARTO_A_CASO ? l[Math.floor(Math.random() * l.length)] : null) || tema;
   }
   function temiVisibili() {
-    var tt = (window.SG_ASTA_TEMI || []).filter(function (x) { return !x.variante; });
+    var prova = SCHEDE_PROVA.map(function (x) { return x.id; });
+    var tt = (window.SG_ASTA_TEMI || []).filter(function (x) { return !x.variante && prova.indexOf(x.id) < 0; }).concat(prova.map(temaDi));   // (quelli in prova in fondo, sempre nello stesso ordine anche se il loro pezzo arriva dopo)
     if (!TEMI_VISIBILI || window.__astaTuttiTemi) return tt;
     var ids = TEMI_VISIBILI.concat(eIlProprietario() ? window.__astaTemiInProva || TEMI_IN_PROVA : []);
     var v = tt.filter(function (x) { return ids.indexOf(x.id) >= 0; });
@@ -2873,18 +2917,23 @@
       // --- Tema (solo Temi classici) ---
       var temi = temiVisibili();   // (🧟 un tema alla volta: con un tema solo niente scelta, si gioca quello)
       dove.tema = temi.length ? (temaVisibile(dove.tema) || temi[0]).id : null;   // (riaprendo «⚙️ Regole» resta il tema scelto)
+      if (dove.tema && formatoDi(null, dove) !== "fanta") caricaTema(dove.tema);   // 📦 (la storia del tema scelto comincia ad arrivare)
       if (temi.length > 1) {
         wrapTema.appendChild(el("div", { class: "etichetta", text: "Tema" }));
         var g = el("div", { class: "cat-griglia" });
+        // la riga sotto i temi: solo per i temi con riga: true (il loro sottotitolo)
+        var rigaT = el("div", { class: "as-rigatema", style: "text-align:center;font-size:.86rem;line-height:1.3;opacity:.85;margin-top:8px" });
+        function scriviRiga(tm) { rigaT.textContent = tm && tm.riga ? tm.sottotitolo : ""; rigaT.style.display = rigaT.textContent ? "" : "none"; }
+        scriviRiga(temaVisibile(dove.tema));
         temi.forEach(function (tm) {
           var chip = el("button", { class: "cat-chip" + (tm.id === dove.tema ? " attiva" : ""), onclick: function () {
-            dove.tema = tm.id;
+            dove.tema = tm.id; caricaTema(tm.id);   // 📦
             [].forEach.call(g.children, function (c) { c.className = "cat-chip"; });
-            chip.className = "cat-chip attiva";
+            chip.className = "cat-chip attiva"; scriviRiga(tm);
           } }, [ el("span", { class: "ci", text: tm.icona }), el("span", { text: tm.nome }), el("span", { class: "spunta", text: "✓" }) ]);
           g.appendChild(chip);
         });
-        wrapTema.appendChild(g);
+        wrapTema.appendChild(g); wrapTema.appendChild(rigaT);
       }
       box.appendChild(wrapTema);
 
@@ -3184,7 +3233,11 @@
       var tema = temaVisibile(t.impostazioni && t.impostazioni.tema);   // (🧟 un tema nascosto, da una regola ricordata o da un link vecchio: il primo visibile)
       if (!tema) return niente(t, "Mancano le carte del gioco.");
       var crediti = (t.impostazioni && t.impostazioni.crediti) || 15;
-      if (t.impostazioni && t.impostazioni.modo === "online") return hostAsta(t, tema, crediti);
+      if (t.impostazioni && t.impostazioni.modo === "online") {
+        if (rs && rs.formato === "temi" && rs.fase !== "lobby" && rs.temaId) return conTema(t, rs.temaId, function () { hostAsta(t, tema, crediti); });   // 📦 (la partita ripresa: prima la storia del SUO tema)
+        return hostAsta(t, tema, crediti);   // (in saletta non si aspetta: la storia arriva intanto, vedi comincia)
+      }
+      if (!temaPronto(tema.id)) return conTema(t, tema.id, function () { avviaAsta(t); });   // 📦 (sullo stesso telefono si parte quando c'è tutto)
 
       var st = {
         tema: quartoDiStasera(tema), crediti: crediti, sessione: nuovaSessione(), roundIdx: 0, chooserPtr: 0, tavolo: [], senzaCarta: [], asta: null,
@@ -13375,6 +13428,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
           votiDa: st.fase === "fine" && g.votiDa !== null ? (g.votiDa || []) : undefined };   // (🧟 il racconto: null = niente voti, niente riga «5 ⭐ da»)
       }),
       maledetta: !!st.maledetta,   // 🧨 la regola (per la saletta)
+      malTx: st.maledetta ? malRacconto(st.tema.id) || null : null,   // (🧨📦 cosa fa la carta maledetta in questa storia: per chi non ha ancora scaricato il tema)
       round: st.tipi.some(function (x) { return x !== "normale"; }) ? "misti" : "normali",
       mal: st.fase === "maledetta" && st.mal ? { n: st.mal.n, carta: st.mal.carta, ordine: st.mal.ordine.slice(), offerte: st.mal.offerte, prezzo: st.mal.prezzo,
         turnoId: st.mal.ordine[st.mal.turno % st.mal.ordine.length], giro: st.mal.giro, forzato: !!st.mal.forzato,
@@ -13547,17 +13601,18 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var R0 = prendiRipresa(t, "temi"), ripresa = !!R0, attesi = {}, tAttesi = null;
     if (ripresa) {
       ripristina(st, R0);
-      st.tema = (st.iniziata ? (window.SG_ASTA_TEMI || []).filter(function (x) { return x.id === R0.temaId; })[0] : temaVisibile(R0.temaId)) || st.tema;   // (🧟 in saletta un tema nascosto diventa quello visibile; una partita già cominciata finisce col suo)
+      st.tema = (st.iniziata ? temaDi(R0.temaId) : temaVisibile(R0.temaId)) || st.tema;   // (🧟 in saletta un tema nascosto diventa quello visibile; una partita già cominciata finisce col suo)
       st.giocatori.forEach(function (g) { if (g.id !== IO && !g.via) attesi[g.id] = 1; });
       senzaRoundSpeciali(st);   // 🔨 (3 dic 2026 notte)
     }
+    caricaTema(st.tema.id);   // 📦 (la storia comincia ad arrivare mentre si aspettano gli amici)
     var TM = timerHost(st, function () { return !cb._uscito && !st.morto; });
     function stopTo() { TM.ferma(); }
     // "⚙️ Regole" in saletta: tema e crediti nuovi; se passi al Fantacalcio cambia motore (stessa stanza, stessi amici)
     t.onRegole = function (im) {
       if (st.iniziata) return;
       if (formatoDi(t, im) === "fanta") { st.morto = true; TM.smetti(); return avviaAsta(t); }
-      st.tema = temaVisibile(im.tema) || st.tema;
+      st.tema = temaVisibile(im.tema) || st.tema; caricaTema(st.tema.id);   // 📦
       st.crediti = im.crediti || 15;
       st.maledetta = !!im.maledetta;
       st.tipi = tipiPartita(im);
@@ -13667,7 +13722,13 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
 
     function comincia() {
       if (st.iniziata || st.giocatori.length < 2) return;
-      st.iniziata = true; st.sessione = nuovaSessione(); st.roundIdx = 0; st.tema = quartoDiStasera(st.tema);   // 💔
+      if (!temaPronto(st.tema.id)) {   // 📦 la storia del tema non è ancora arrivata: si comincia appena c'è (senza rete si riprova da soli)
+        if (st._aspettoTema) return;
+        st._aspettoTema = 1; if (window.SGCuore && SGCuore.pillola) SGCuore.pillola("asta-tema", "⏳ Arriva «" + st.tema.nome + "»: si comincia tra un attimo", "blu", 3000);
+        caricaTema(st.tema.id, function (ok) { setTimeout(function () { st._aspettoTema = 0; if (!st.morto && !cb._uscito) comincia(); }, ok ? 0 : 3000); });
+        return;
+      }
+      st.iniziata = true; st.sessione = nuovaSessione(); st.roundIdx = 0; st.tema = quartoDiStasera(temaDi(st.tema.id) || st.tema);   // 💔 (📦 il tema con le sue carte)
       st.malPiano = st.maledetta ? pianoMaledetta(st.giocatori.length) : null; st.mal = null; st.malEsito = null;   // 🧨 quando uscirà la carta maledetta
       nuovoRound();
     }
@@ -13966,7 +14027,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     function scegliTema(idx) {  // l'host cambia argomento in lobby
       if (st.iniziata) return;
       var temi = temiVisibili();
-      if (temi[idx]) { st.tema = temi[idx]; bd(); }
+      if (temi[idx]) { st.tema = temi[idx]; caricaTema(st.tema.id); bd(); }
     }
     function nuovaInLobby() {   // "Nuova partita": tutti tornano in lobby, stessi giocatori
       stopTo();
@@ -14217,6 +14278,17 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     USC_F = null;
     cb._vmA = vm;   // (l'ultima foto: un tocco in arrivo si ridisegna solo se si è ancora in quell'asta)
     var el = t.el, myId = cb.myId;
+    // 📦 la storia del tema della partita (chi entra, chi arriva tardi, chi guarda): comincia ad arrivare dalla saletta; l'asta si gioca lo stesso, solo il
+    // racconto la aspetta (se la rete era caduta ci si riprova a ogni foto)
+    if (!temaPronto(vm.temaId)) {
+      if (vm.fase === "racconto") {
+        if (cb._attTema === vm.temaId) return;
+        cb._attTema = vm.temaId;
+        return attesaTema(t, vm.temaId, function () { return cb._attTema === vm.temaId && !cb._uscito; }, function () { cb._attTema = null; if (cb._vmA) disegnaAstaVM(t, cb._vmA, cb); });
+      }
+      caricaTema(vm.temaId);
+    }
+    cb._attTema = null;
     if (vm.fase === "lobby") { cb._busta = null; cb._mioVoto = null; return lobbyAsta(t, vm, cb); }
     if (vm.fase === "fine") return schermataFineAsta(t, vm, cb);
     // (online) l'asta si gioca nella sala; finita, il martello batte prima di mostrare chi l'ha presa
@@ -14275,7 +14347,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
 
     else if (vm.fase === "malEsito" && vm.malEsito) {   // 🧨 chi si è presa la carta maledetta e chi ha pagato
       var em = vm.malEsito; s.classList.add("as-esito");
-      nodiEsitoMal(el, Object.assign({ zombie: malRacconto(vm.temaId) }, em), myId).forEach(function (n) { s._contenuto.appendChild(n); });
+      nodiEsitoMal(el, Object.assign({ zombie: malRacconto(vm.temaId) || vm.malTx || false }, em), myId).forEach(function (n) { s._contenuto.appendChild(n); });
       if (em.chiId === myId && cb._vibMal !== vm.sessione + "|" + em.n) { cb._vibMal = vm.sessione + "|" + em.n; vibra([40, 60, 40]); }   // è toccata a te: un momento che conta
       piedeAuto(t, s, vm, cb, "Avanti ▶", "Si va avanti da soli…");
     }
@@ -14308,7 +14380,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   // (online) 🧨 l'asta al contrario della carta maledetta vista da questo telefono: i tasti solo a chi è di turno
   function salaMalVM(t, vm, cb) {
     var M = vm.mal, myId = cb.myId, io = trova(vm.giocatori, myId);
-    salaMal(t, { zombie: malRacconto(vm.temaId), chiave: "vm|" + (vm.codice || "") + "|" + vm.sessione + "|" + M.n, info: "Round " + (vm.roundIdx + 1) + " di " + vm.totRound, carta: M.carta, prezzo: M.prezzo,
+    salaMal(t, { zombie: malRacconto(vm.temaId) || vm.malTx || false, chiave: "vm|" + (vm.codice || "") + "|" + vm.sessione + "|" + M.n, info: "Round " + (vm.roundIdx + 1) + " di " + vm.totRound, carta: M.carta, prezzo: M.prezzo,
       persone: vm.giocatori.map(function (g) { return { id: g.id, nome: g.nome, offerta: (M.offerte || {})[g.id] || 0, crediti: g.crediti, via: !!g.via }; }),
       turnoId: M.turnoId, forzato: M.forzato, giro: M.giro, resta: M.resta, durata: M.durata, io: io ? myId : "—",
       onPaga: function () { cb.onMal({ n: M.n, a: "paga", prezzo: M.prezzo + 1 }); },
