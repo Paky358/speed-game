@@ -5827,36 +5827,36 @@ window.SG_ASTA_GLADIATORI = {
     ]
    }
   },
-  "Il Cavallo di Pegaso": {
+  "Il Cavallo Alato": {
    "tag": "",
    "bighe": {
     "ok": [
-     "Tamponamento in curva: il cavallo di Pegaso spalanca le ali, scavalca il mucchio e {A} saluta dall'alto.",
-     "Ultimo rettilineo: il cavallo di Pegaso solleva la biga di un palmo e {A} sfreccia senza toccare terra."
+     "Tamponamento in curva: il cavallo alato spalanca le ali, scavalca il mucchio e {A} saluta dall'alto.",
+     "Ultimo rettilineo: il cavallo alato solleva la biga di un palmo e {A} sfreccia senza toccare terra."
     ],
     "scappa": [
-     "A mezz'aria il cavallo di Pegaso si ricorda dell'Olimpo, posa {A} piano e sparisce tra le nuvole."
+     "A mezz'aria il cavallo alato si ricorda dell'Olimpo, posa {A} piano e sparisce tra le nuvole."
     ],
     "ferito": [
-     "Piume ovunque: il cavallo di Pegaso fa la muta in piena corsa e {A} starnutisce fino a sera."
+     "Piume ovunque: il cavallo alato fa la muta in piena corsa e {A} starnutisce fino a sera."
     ],
     "male": [
-     "Il cavallo di Pegaso decolla e fa il giro del mondo: quando atterra {A} ha perso, e va alle stalle."
+     "Il cavallo alato decolla e fa il giro del mondo: quando atterra {A} ha perso, e va alle stalle."
     ]
    },
    "sotterranei": {
     "ok": [
-     "Pagliericcio durissimo: il cavallo di Pegaso stende un'ala a materasso e {A} dorme sulle piume.",
-     "Nella cella buia il cavallo di Pegaso sventola piano le ali: aria buona, muffa via, {A} sta benone."
+     "Pagliericcio durissimo: il cavallo alato stende un'ala a materasso e {A} dorme sulle piume.",
+     "Nella cella buia il cavallo alato sventola piano le ali: aria buona, muffa via, {A} sta benone."
     ],
     "scappa": [
-     "Il cavallo di Pegaso trova la finestrella aperta, lascia a {A} una piuma d'oro e va a brucare le nuvole."
+     "Il cavallo alato trova la finestrella aperta, lascia a {A} una piuma d'oro e va a brucare le nuvole."
     ],
     "ferito": [
-     "Nella notte il cavallo di Pegaso si scrolla le ali: {A} si ritrova in bocca mezzo cuscino di piume."
+     "Nella notte il cavallo alato si scrolla le ali: {A} si ritrova in bocca mezzo cuscino di piume."
     ],
     "male": [
-     "Il cavallo di Pegaso si sgranchisce le ali e butta giù il soffitto: {A} ripaga il tetto in stalla."
+     "Il cavallo alato si sgranchisce le ali e butta giù il soffitto: {A} ripaga il tetto in stalla."
     ]
    }
   },

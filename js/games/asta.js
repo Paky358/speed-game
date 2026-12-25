@@ -2808,7 +2808,7 @@
     schedaTema("marte", "Bloccati su Marte", "🚀", "Il razzo è rotto, l'aria finisce: chi torna a casa?", [["Il Compagno di Missione", "👩‍🚀"], ["Le Provviste", "🥫"], ["L'Attrezzo", "🛠️"], ["Il Piano per Tornare", "📡"]]),
     schedaTema("dinosauri", "Fuga dal Parco dei Dinosauri", "🦖", "I recinti sono saltati: chi arriva all'uscita?", [["Il Mezzo", "🚙"], ["La Guida", "🧑‍🔬"], ["L'Esca", "🥩"], ["Il Rifugio", "🏚️"]]),
     schedaTema("farwest", "Guerra tra Bande nel Far West", "🤠", "Una miniera d'oro: vince l'ultima banda rimasta", [["Il Cavallo", "🐎"], ["Il Socio", "🤠"], ["Il Ferro del Mestiere", "🎯"], ["Il Covo", "🏚️"]]),
-    schedaTema("villa", "Missione nella Villa del Cattivo", "🕵️", "Agenti rivali alla festa: chi esce col segreto?", [["L'Auto", "🚗"], ["Il Gadget", "🖊️"], ["La Copertura", "🎭"], ["Il Contatto sul Posto", "🤝"]]),
+    schedaTema("villa", "Missione nella Villa del Cattivo", "🕵️", "Agenti rivali alla festa: chi esce col segreto?", [["Il Mezzo", "🚗"], ["Il Gadget", "🖊️"], ["La Copertura", "🎭"], ["Il Contatto sul Posto", "🤝"]]),
     schedaTema("drago", "Caccia al Drago", "🐉", "Cavalieri improvvisati: chi batte il drago?", [["L'Arma", "⚔️"], ["La Cavalcatura", "🐎"], ["Il Compagno", "🧙"], ["La Pozione", "🧪"]]),
     schedaTema("casastregata", "Una Notte nella Casa Stregata", "👻", "Una villa, mille spaventi: chi arriva all'alba?", [["La Luce", "🔦"], ["La Protezione", "🧄"], ["Il Compagno", "🐈"], ["Il Nascondiglio", "🚪"]])
   ];

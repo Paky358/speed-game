@@ -11,7 +11,7 @@
   scenari: [{"emoji":"🕵️","testo":"Il cattivo dà una festa e nel caveau c'è il suo segreto: chi riesce a portarlo fuori?"}],
   round: [
     {
-      nome: "L'Auto", icona: "🚗",
+      nome: "Il Mezzo", icona: "🚗",
       A: [
         { nome: "L'Auto di James Bond", emoji: "🏎️", f: "gadget" },
         { nome: "L'Auto Volante", emoji: "🛸", f: "volo" },

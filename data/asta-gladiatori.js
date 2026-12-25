@@ -205,7 +205,7 @@
         { nome: "Il Cinghiale delle Foreste", emoji: "🐗" },
         { nome: "Il Condor delle Montagne", emoji: "⛰️", f: "volanti" },
         { nome: "I Tre Cani da Guardia", emoji: "🐶", f: "cani" },
-        { nome: "Il Cavallo di Pegaso", emoji: "🎠", f: "cavalli" },
+        { nome: "Il Cavallo Alato", emoji: "🎠", f: "cavalli" },
         { nome: "Il Canguro Pugile", emoji: "🦘" },
         { nome: "La Coppia di Ghepardi", emoji: "💨", f: "felini" },
         { nome: "Il Granchio Gigante", emoji: "🦀", f: "mare" },

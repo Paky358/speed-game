@@ -46,7 +46,7 @@
         { nome: "Lanterna del Vecchio Capitano", emoji: "⚓", f: "lanterna" },
         { nome: "Luci della Pista d'Atterraggio", emoji: "🛬", f: "cielo" },
         { nome: "Faro della Barca dei Pescatori", emoji: "🚤", f: "faro" },
-        { nome: "Bracciere di Bronzo", emoji: "🥘", f: "fiamma" },
+        { nome: "Braciere di Bronzo", emoji: "🥘", f: "fiamma" },
         { nome: "Guanti che Fanno Luce", emoji: "🧤" }
       ],
       B: [

@@ -888,7 +888,7 @@ window.SG_ASTA_ZOMBIE = {
         perde: ["L'orda spinge la cabina telefonica, che cade a terra: {A} esce dal vetro rotto e la cabina resta lì."],
         ferito: ["Un pezzo di vetro incrinato punge il polso di {A}: graffio, ma la cabina resta in piedi."],
         male: ["{A} compone un numero per sentire una voce e la cabina diventa la sua ultima chiamata. ¦ Risponde l'orda."] } },
-    "Igloo di Neve In Primaverile": { notte: {
+    "Igloo di Neve in Primavera": { notte: {
         ok: ["L'igloo non si scioglie fino a mezzogiorno: {A} dorme al fresco e gli zombie passano oltre senza notarlo.",
           "Nel buio l'igloo sembra un cumulo di neve sporca: gli zombie passano oltre e {A} dorme dentro."],
         perde: ["L'igloo comincia a gocciolare nel tepore e crolla: {A} esce di corsa e resta senza tetto."],

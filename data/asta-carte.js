@@ -253,7 +253,7 @@
         { nome: "Gazebo da Giardino", emoji: "⛱️", f: "ombra" },
         { nome: "Cabina Telefonica", emoji: "☎️", f: "cabine" },
         { nome: "Casetta per Cani", emoji: "🐕" },
-        { nome: "Igloo di Neve In Primaverile", emoji: "⛄", f: "gelo" },
+        { nome: "Igloo di Neve in Primavera", emoji: "⛄", f: "gelo" },
         { nome: "Fortino di Cuscini", emoji: "🛋️" },
         { nome: "Ombrellone da Spiaggia", emoji: "☂️", f: "ombra" },
         { nome: "Baracca di Lamiera", emoji: "🛖" },

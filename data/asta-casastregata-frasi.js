@@ -998,33 +998,33 @@ window.SG_ASTA_CASASTREGATA = {
     ]
    }
   },
-  "Bracciere di Bronzo": {
+  "Braciere di Bronzo": {
    "tag": "",
    "portone": {
     "ok": [
-     "Il portone si chiude e {A} accende il bracciere di bronzo: fiamme dorate e l'atrio sembra un tempio.",
-     "Il portone sbatte e il bracciere di bronzo di {A} scalda i piedi al fantasma del Conte, che ringrazia."
+     "Il portone si chiude e {A} accende il braciere di bronzo: fiamme dorate e l'atrio sembra un tempio.",
+     "Il portone sbatte e il braciere di bronzo di {A} scalda i piedi al fantasma del Conte, che ringrazia."
     ],
     "perde": [
-     "Il portone sbatte, il vento rovescia il bracciere di {A} nel secchio dell'acqua: tsss, spento."
+     "Il portone sbatte, il vento rovescia il braciere di {A} nel secchio dell'acqua: tsss, spento."
     ],
     "ferito": [
-     "Il portone sbatte e {A} soffia sul bracciere: la cenere vola e il naso diventa tutto grigio."
+     "Il portone sbatte e {A} soffia sul braciere: la cenere vola e il naso diventa tutto grigio."
     ]
    },
    "luci": {
     "ok": [
-     "Salta la corrente e il bracciere di bronzo di {A} resta acceso: i fantasmi arrostiscono le castagne.",
-     "La villa è al buio, ma il bracciere di {A} fa un bagliore rosso e la Contessa del quadro si sventola."
+     "Salta la corrente e il braciere di bronzo di {A} resta acceso: i fantasmi arrostiscono le castagne.",
+     "La villa è al buio, ma il braciere di {A} fa un bagliore rosso e la Contessa del quadro si sventola."
     ],
     "perde": [
-     "Saltano le luci e il fantasma del Conte, che ha freddo da trecento anni, si porta via il bracciere di {A}."
+     "Saltano le luci e il fantasma del Conte, che ha freddo da trecento anni, si porta via il braciere di {A}."
     ],
     "ferito": [
-     "Saltano le luci, {A} soffia sul bracciere e il fumo torna indietro: starnuti a raffica, tutti neri."
+     "Saltano le luci, {A} soffia sul braciere e il fumo torna indietro: starnuti a raffica, tutti neri."
     ],
     "male": [
-     "Saltano le luci, il bracciere di {A} fa un gran fumo: arrivano i pompieri e fanno uscire chi lo ha acceso."
+     "Saltano le luci, il braciere di {A} fa un gran fumo: arrivano i pompieri e fanno uscire chi lo ha acceso."
     ]
    }
   },
