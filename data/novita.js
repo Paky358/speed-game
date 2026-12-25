@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 799,
+    data: "25 dicembre 2026",
+    titolo: "🏝️ L'Asta, I Naufraghi: 100 carte in ogni round",
+    descrizione: [
+      "140 carte nuove, tutte con le loro storie: ora sono 400, cento per ogni round.",
+      "Puoi salvare la gabbia con due galline, dormire in un pollaio, avere per compagno un elefante e provare a tornare a casa svuotando il mare col secchiello.",
+      "Più carte vuol dire racconti più vari: è molto più raro ritrovare le stesse frasi."
+    ]
+  },
+  {
     v: 798,
     data: "25 dicembre 2026",
     titolo: "🧟 L'Asta: 100 carte per ogni round contro gli zombie",
