@@ -3,7 +3,7 @@
 // meglio poche cose fatte bene che tante fatte a cazzo»). Lo stesso motore e lo stesso disegno dello zombie (js/asta-zombie.js col MONDO
 // della rapina, data/asta-rapina-frasi.js). Si carica dopo preferiti/asta.js (la spia: le regole della prova in w.__imp, tutti i temi).
 // cb20 Le tracce (data/asta-tracce.js), accese qui per i due temi: frasi e 6.000 racconti.
-// cb0 Senza telefoni: le frasi dei 400 oggetti (ogni emergenza del suo posto, ogni esito; il caveau senza «finisce dentro»), quelle senza oggetto,
+// cb0 Senza telefoni: le frasi dei 600 oggetti (ogni emergenza del suo posto, ogni esito; il caveau senza «finisce dentro»), quelle senza oggetto,
 //     del finale e degli eventi rari, e 3.000 racconti (2-10 giocatori) col motore vero: la prima fase è sempre il colpo, di notte; nessuno
 //     finisce dentro nelle prime due fasi; il bar dei ladri solo il giorno dopo il colpo, al massimo uno, circa una volta su 3; l'ultimo
 //     volo circa una volta su 4; l'oggetto soffiato passa davvero nello zaino; sempre chi la fa franca; e i racconti dello zombie uguali a prima
@@ -53,7 +53,7 @@
   function kitCaso(tm, rnd) { var pesca = function (l) { return l[Math.floor(rnd() * l.length)]; }; return tm.round.map(function (r) { var k = pesca(["A", "B", "C"]), c = pesca(r[k]); return { nome: c.nome, emoji: c.emoji, tier: k }; }); }
 
   // ===================================================================== cb0
-  COPIONE.aggiungi("cb0", { nome: "🏦 Le frasi dei 400 oggetti e 3.000 racconti col motore vero (e lo zombie uguale a prima)", fai: async function () {
+  COPIONE.aggiungi("cb0", { nome: "🏦 Le frasi dei 600 oggetti e 3.000 racconti col motore vero (e lo zombie uguale a prima)", fai: async function () {
     var X = await datiGioco(), tm = X.tema, F = X.F, MO = X.MO, x = [];
     // il mondo: i posti nell'ordine dei round, le emergenze col loro posto
     if (MO.posti.join() !== POSTI.join()) no("i posti del mondo sono " + MO.posti.join());
@@ -72,7 +72,7 @@
         }); });
       }); });
     });
-    if (n !== 400) no("gli oggetti del tema sono " + n + " (attesi 400)");
+    if (n !== 600) no("gli oggetti del tema sono " + n + " (attesi 600)");
     // senza oggetto e il finale
     var S = F.senza || {}, nS = 0;
     Object.keys(EM).forEach(function (p) { EM[p].forEach(function (e) { ["ok", "ferito", "male"].forEach(function (s) {
