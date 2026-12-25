@@ -291,6 +291,7 @@ Grandezza: 🟢 piccola · 🟡 media · 🔴 grande.
 ## 5. 🗒️ Diario delle chat
 
 Una riga per ogni lavoro finito, salvato o pubblicato. **La più recente in cima.** Formato: `data ora · chat · salvato / PUBBLICATO · cosa (novità vN) · salvataggio`.
+- 25 dic 2026 04:17 · 🔨 L'Asta, temi nuovi (dal Cervello) · PUBBLICATO, solo per IL PAPPONE · **Gladiatori nell'Arena in prova** (400 carte, circa 3.900 frasi; bilanciato, le 938 frasi riscritte rilette, 35 trovate ripetute cambiate; prove gl0, gl7, gl1, se3 e online in 2 e in 4 OK); nessuna novità scritta. Mancano lo sfondo di Gemini e le altre 50 carte per round
 - 25 dic 2026 03:50 · 🔨 L'Asta, temi nuovi (dal Cervello) · PUBBLICATO, solo per IL PAPPONE · **Pirati: Caccia al Tesoro in prova** (400 carte, circa 3.900 frasi; bilanciato, ritocchi e frasi a parte riletti; prove pi0, pi7, pi1, se3 e online in 2 e in 4 OK); nessuna novità scritta. Mancano lo sfondo di Gemini e le altre 50 carte per round
 - 25 dic 2026 03:05 · 🔨 L'Asta, temi nuovi (dal Cervello) · PUBBLICATO, solo per IL PAPPONE · **I Superpoteri in prova**: lo vede e lo ospita solo lui, profili qualsiasi e ospiti no (prove se3, zb5 e online in 2 OK); nessuna novità scritta
 - 25 dic 2026 02:55 · 🔨 L'Asta, temi nuovi (dal Cervello) · PUBBLICATO · **La Scuderia a 100 carte per round** (400 in tutto, 1.366 frasi nuove, pesi rifatti; prove cu0, cu1, cu7 e online in 2 e in 4 OK; novità v804)

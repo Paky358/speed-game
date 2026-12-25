@@ -4475,7 +4475,7 @@ window.SG_ASTA_GLADIATORI = {
      "Il sole asciuga il bunker e crolla in un mucchietto: {A} esce dalla sabbia a testa alta."
     ],
     "ferito": [
-     "{A} scava il bunker in fretta con le unghie e ora ha le unghie che fanno male."
+     "{A} scava il bunker in fretta senza paletta e ora ha le unghie che fanno male."
     ],
     "male": [
      "Il bunker crolla con un leone sopra: {A} fugge tra i sacchi di avena e resta a spostarli."
