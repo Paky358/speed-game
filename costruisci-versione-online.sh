@@ -42,7 +42,7 @@ fi
 
 # 💤 i contenuti pronti ma ancora SPENTI (es. un tema nuovo dell'Asta non ancora acceso; adesso I Superpoteri; Scuderia e Naufraghi accesi il 24 dic 2026): senza questa riga finirebbero nel cuore,
 # scaricati da tutti all'apertura per niente. Quando si accendono si mettono nel loro pezzo di js/elenco-giochi.js e si tolgono da qui.
-SPENTI="data/asta-superpoteri.js data/asta-superpoteri-frasi.js"
+SPENTI="data/asta-superpoteri.js data/asta-superpoteri-frasi.js data/asta-superpoteri-debole.js"
 
 # ---- 📦 i pezzi dei giochi (le righe pezzo("…", "…") dell'elenco): un file per pezzo, col pezzo d'impronta ----
 rm -rf dist/giochi; mkdir -p dist/giochi

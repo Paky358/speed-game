@@ -112,7 +112,7 @@ module.exports = {
       {
         "t": "Come funziona l'asta",
         "p": [
-          "Chi apre la partita sceglie il tema. Ognuno ha gli stessi crediti e quattro cose da comprare, una per round: contro gli zombie 🔪 un'arma, 🏠 un rifugio, 🚗 un mezzo per scappare e 🤝 un compagno; per il colpo in banca 🧠 la mente, 🎭 il travestimento, 🚗 la fuga e 🏚️ il nascondiglio; per il Gran Premio 🏎️ il pilota, 🔩 l'accessorio, 🧰 la squadra ai box e 📣 il tifo in tribuna; sull'isola 🧳 quello che hai salvato, ⛺ il riparo, 🦜 il compagno e 🗺️ il piano per andartene. Gli oggetti escono uno alla volta: si parte da 1 credito, si rilancia o si passa."
+          "Chi apre la partita sceglie il tema. Ognuno ha gli stessi crediti e quattro cose da comprare, una per round: contro gli zombie 🔪 un'arma, 🏠 un rifugio, 🚗 un mezzo per scappare e 🤝 un compagno; per il colpo in banca 🧠 la mente, 🎭 il travestimento, 🚗 la fuga e 🏚️ il nascondiglio; per il Gran Premio 🏎️ il pilota, 🔩 l'accessorio, 🧰 la squadra ai box e 💰 lo sponsor; sull'isola 🧳 quello che hai salvato, ⛺ il riparo, 🦜 il compagno e 🗺️ il piano per andartene. Gli oggetti escono uno alla volta: si parte da 1 credito, si rilancia o si passa."
         ],
         "li": [
           "Dopo ogni rilancio parte il conto alla rovescia: allo scadere vince l'offerta più alta.",

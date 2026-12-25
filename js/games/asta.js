@@ -2594,6 +2594,7 @@
   // circa un terzo di fascia A, un terzo di C e il resto B.
   // Con 4 giocatori esce 1 carta A, 2 B e 1 C: mai quattro pezzi top.
   function carteDelRound(r, n, temaId) {
+    temaId = temaBase(temaId);   // (💔 le due varianti di un tema hanno la stessa memoria)
     var visti = elencoVisti(temaId);
     // prima le carte mai viste, poi le altre
     function perFreschezza(lista) {
@@ -2705,7 +2706,7 @@
   // lo stesso (la foto dell'host dice il formato)
   var REGOLE_TEMI = [
       "Online ognuno offre dal suo telefono. <b>Sullo stesso telefono</b> il telefono sta appoggiato al tavolo: tutti vedono le carte e ognuno offre toccando <b>il suo gettone</b>.",
-      "Quattro temi, si sceglie prima di cominciare: <b>🧟 Sopravvivenza Zombie</b>, dove si costruisce il kit per sopravvivere (🔪 l'arma, 🏠 il rifugio, 🚗 il trasporto, 🤝 il compagno); <b>🏦 Il Colpo in Banca</b>, dove si mette su la banda (🧠 la mente, 🎭 il travestimento, 🚗 la fuga, 🏚️ il nascondiglio); <b>🏎️ La Scuderia</b>, dove si prepara il Gran Premio (🏎️ il pilota, 🔩 l'accessorio, 🧰 i box, 📣 il tifo in tribuna); <b>🏝️ I Naufraghi</b>, dove si prova a tornare a casa da un'isola (🧳 cosa hai salvato, ⛺ il riparo, 🦜 il compagno, 🗺️ il piano). <b>4 round</b>, uno per pezzo: in ogni round sul tavolo ci sono tante carte quanti sono i giocatori e <b>ognuno se ne aggiudica una</b>.",
+      "Quattro temi, si sceglie prima di cominciare: <b>🧟 Sopravvivenza Zombie</b>, dove si costruisce il kit per sopravvivere (🔪 l'arma, 🏠 il rifugio, 🚗 il trasporto, 🤝 il compagno); <b>🏦 Il Colpo in Banca</b>, dove si mette su la banda (🧠 la mente, 🎭 il travestimento, 🚗 la fuga, 🏚️ il nascondiglio); <b>🏎️ La Scuderia</b>, dove si prepara il Gran Premio (🏎️ il pilota, 🔩 l'accessorio, 🧰 i box, 💰 lo sponsor); <b>🏝️ I Naufraghi</b>, dove si prova a tornare a casa da un'isola (🧳 cosa hai salvato, ⛺ il riparo, 🦜 il compagno, 🗺️ il piano). <b>4 round</b>, uno per pezzo: in ogni round sul tavolo ci sono tante carte quanti sono i giocatori e <b>ognuno se ne aggiudica una</b>.",
       "A turno uno sceglie quale carta mettere all'asta: parte da <b>1 credito</b>. Gli altri possono <b>rilanciare</b> o <b>passare</b>. Si rilancia <b>a salto</b>: <b>+1</b> o <b>+3</b> (sullo stesso telefono scegli il salto e tocchi il tuo gettone).",
       "Dopo ogni rilancio partono <b>10 secondi</b>: allo scadere la carta va a chi ha l'offerta più alta. <b>Paga solo chi vince.</b> Chi ha già l'offerta più alta <b>può rialzare ancora</b>: è strategia, così chi ha pochi crediti non ci arriva più.",
       "Attenzione: devi tenere <b>almeno 1 credito per ogni round che resta</b>, altrimenti rimani a piedi. Sotto ogni gettone si leggono i crediti e <b>fin dove può arrivare</b>.",
@@ -2739,8 +2740,21 @@
   // ha la scelta del tema. (window.__astaTuttiTemi: solo per le prove, che giocano anche gli altri temi; window.__astaTemiInProva: le prove
   // di TEMI_IN_PROVA)
   var TEMI_VISIBILI = ["zombie", "rapina", "scuderia", "naufraghi"], TEMI_IN_PROVA = [];   // (🏎️ e 🏝️ accesi il 24 dic 2026; 🏦 Il Colpo in Banca aperto a tutti il 4 dic 2026; lo zombie resta il primo, quello di partenza)
+  // 💔 IL QUARTO ROUND A CASO (25 dic 2026, il proprietario: «del supereroe mi piace sia l'identità segreta che il punto debole»): un tema può avere
+  // una VARIANTE (un tema con variante: "<id del tema base>", stessi primi tre round e un altro quarto: data/asta-superpoteri-debole.js). Nel ⚙️ si vede
+  // sempre e solo il tema base; se l'interruttore è acceso, quando la partita COMINCIA chi la tiene estrae quale dei due si gioca (gli altri telefoni lo
+  // sanno da temaId nella foto; una partita ripresa finisce col suo). Le carte già uscite e lo sfondo sono quelli del tema base.
+  // QUARTO_A_CASO = false: sempre il tema base. (window.__astaQuarto = "<id>": solo per le prove, quale esce)
+  var QUARTO_A_CASO = false;
+  function temaBase(id) { var x = (window.SG_ASTA_TEMI || []).filter(function (y) { return y.id === id; })[0]; return x && x.variante || id; }
+  function quartoDiStasera(tema) {
+    var fisso = window.__astaQuarto;
+    if (!tema || !QUARTO_A_CASO && !fisso) return tema;
+    var b = temaBase(tema.id), l = (window.SG_ASTA_TEMI || []).filter(function (x) { return x.id === b || x.variante === b; });
+    return l.filter(function (x) { return x.id === fisso; })[0] || (QUARTO_A_CASO ? l[Math.floor(Math.random() * l.length)] : null) || tema;
+  }
   function temiVisibili() {
-    var tt = window.SG_ASTA_TEMI || [];
+    var tt = (window.SG_ASTA_TEMI || []).filter(function (x) { return !x.variante; });
     if (!TEMI_VISIBILI || window.__astaTuttiTemi) return tt;
     var ids = TEMI_VISIBILI.concat(eIlProprietario() ? window.__astaTemiInProva || TEMI_IN_PROVA : []);
     var v = tt.filter(function (x) { return ids.indexOf(x.id) >= 0; });
@@ -3173,7 +3187,7 @@
       if (t.impostazioni && t.impostazioni.modo === "online") return hostAsta(t, tema, crediti);
 
       var st = {
-        tema: tema, crediti: crediti, sessione: nuovaSessione(), roundIdx: 0, chooserPtr: 0, tavolo: [], senzaCarta: [], asta: null,
+        tema: quartoDiStasera(tema), crediti: crediti, sessione: nuovaSessione(), roundIdx: 0, chooserPtr: 0, tavolo: [], senzaCarta: [], asta: null,
         tipi: tipiPartita(t.impostazioni), salto: 1,   // 🎭 i round diversi; di quanto rilancia chi tocca il suo avatar
         malPiano: t.impostazioni && t.impostazioni.maledetta ? pianoMaledetta(t.giocatori.length) : null,   // 🧨 la carta maledetta (regola dell'host)
         giocatori: (function (OL) { return t.giocatori.map(function (n, i) { return { nome: n, crediti: crediti, kit: [], stelle: 0, asteVinte: 0, st: statNuove(), omino: OL[i] }; }); })(ominiLocali(t.giocatori))
@@ -3859,7 +3873,7 @@
   function bancoAsta(t, d) {
     fermaConta(SALA);
     var el = t.el, S = { chiave: d.chiave, pers: {}, conta: [], banco: true }, sfondo = el("div", { class: "sa-sfondo ab-sfondo" });
-    if (d.tema && SFONDI_TEMI[d.tema]) { sfondo.style.backgroundImage = "url(\"carte/asta/sfondi/" + d.tema + ".webp\")"; sfondo.classList.add("img"); }
+    if (d.tema && SFONDI_TEMI[temaBase(d.tema)]) { sfondo.style.backgroundImage = "url(\"carte/asta/sfondi/" + temaBase(d.tema) + ".webp\")"; sfondo.classList.add("img"); }
     S.dice = function (testo, conta) { parlaBanco(S, testo, conta); };
     S.voce = el("div", { class: "ab-voce" });
     S.pannello = el("div", { class: "sa-pannello ab-pannello" }, [
@@ -13653,7 +13667,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
 
     function comincia() {
       if (st.iniziata || st.giocatori.length < 2) return;
-      st.iniziata = true; st.sessione = nuovaSessione(); st.roundIdx = 0;
+      st.iniziata = true; st.sessione = nuovaSessione(); st.roundIdx = 0; st.tema = quartoDiStasera(st.tema);   // 💔
       st.malPiano = st.maledetta ? pianoMaledetta(st.giocatori.length) : null; st.mal = null; st.malEsito = null;   // 🧨 quando uscirà la carta maledetta
       nuovoRound();
     }

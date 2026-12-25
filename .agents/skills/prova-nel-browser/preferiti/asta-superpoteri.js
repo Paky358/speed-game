@@ -255,14 +255,14 @@
   } });
 
   async function caricaTema(w) {
-    var fs = ["data/asta-superpoteri.js", "data/asta-superpoteri-frasi.js"];
+    var fs = ["data/asta-superpoteri.js", "data/asta-superpoteri-frasi.js", "data/asta-superpoteri-debole.js"];
     for (var i = 0; i < fs.length; i++) await new Promise(function (si) { var e = w.document.createElement("script"); e.src = "/" + fs[i] + "?" + Date.now(); e.onload = e.onerror = si; w.document.head.appendChild(e); });
     if (!w.SG_ASTA_SUPERPOTERI) no("il tema dei superpoteri non si carica");
   }
 
   // ---- stesso telefono: dall'home fino all'asta ----
   async function apriLocale(imp, nomi, nome) {
-    var P = await W.apriTel(nome || "Paky", { x: 0, pa: true, prima: function (w) { w.__imp = imp; w.__astaZombieSeme = W.__semeSe || 4242; w.__astaTemiInProva = ["superpoteri"]; } });
+    var P = await W.apriTel(nome || "Paky", { x: 0, pa: true, prima: function (w) { w.__imp = imp; w.__astaZombieSeme = W.__semeSe || 4242; w.__astaTemiInProva = ["superpoteri"]; w.__astaQuarto = W.__seQuarto || null; } });
     senzaAnimazioni(P); await caricaTema(P);
     var tess = await W.aspetta(function () { return A.tessera(P, "L'Asta"); }, 6000); if (!tess) no("non trovo la tessera dell'Asta");
     tess.click(); await W.dorme(400);
@@ -317,7 +317,9 @@
   function scritteZombie(w) { var t = (q(w, ".zb") || {}).textContent || ""; var m = t.match(ZOMBIE_VISTA); return m ? "…" + t.slice(Math.max(0, m.index - 30), m.index + 20) + "…" : ""; }
 
   // ===================================================================== nf1
-  COPIONE.aggiungi("se1", { nome: "🦸 Stesso telefono in 3: l'asta dei superpoteri, poi il racconto (▶, ◀, Torna al punto), poi la classifica coi «🏳️ Dentro»", fai: async function () {
+  // se2: come se1, ma col quarto round alternativo «💔 Il Punto Debole» (window.__astaQuarto; per tutti è spento: QUARTO_A_CASO)
+  [["se1", null, "🎭 Identità", "💔"], ["se2", "superpoteri-debole", "💔 Debolezza", "🎭"]].forEach(function (V) { COPIONE.aggiungi(V[0], { nome: "🦸 Stesso telefono in 3: l'asta dei superpoteri, poi il racconto (▶, ◀, Torna al punto), poi la classifica coi «🏳️ Dentro»", fai: async function () {
+    W.__seQuarto = V[1];
     var P = await apriLocale(IMP, ["Paky", "Giulia", "Luca"]), x = [];
     if (!await W.aspetta(function () { return /Superpotere/i.test(T(P)); }, 8000)) no("il primo round non è «Il Pilota»: «" + T(P).replace(/\s+/g, " ").slice(0, 140) + "»");
     if (!await astaLocale(P)) no("l'asta non arriva alla fine («" + T(P).slice(0, 120) + "»)");
@@ -329,6 +331,10 @@
     if (!/Episodio 1.*attacco/i.test(f0 + " " + p0)) no("il primo passo non è la partenza: «" + f0 + "» «" + p0.slice(0, 80) + "»");
     var sz = scritteZombie(P); if (sz) no("nel racconto dei superpoteri c'è una scritta dello zombie: «" + sz + "»");
     if (!/in azione/.test((q(P, ".zb-vivi") || {}).textContent || "")) no("in alto non c'è «🦸 N in gara»");
+    if (P.SG_ASTA_TEMI.filter(function (y) { return y.id.indexOf("superpoteri") === 0; }).length !== 2) no("la variante non è caricata");
+    var q4 = [].concat.apply([], ["A", "B", "C"].map(function (k) { return P.SG_ASTA_TEMI.filter(function (y) { return y.id === (V[1] || "superpoteri"); })[0].round[3][k]; })).map(function (c) { return c.nome; });
+    var t4 = qa(P, ".zb-z").map(function (z) { return (z.querySelectorAll(".zb-t .nm")[3] || {}).textContent; }); if (!t4.every(function (n) { return q4.indexOf(n) >= 0; })) no("il quarto round non è quello giusto: " + t4.join(", "));
+    x.push("quarto round: " + t4.join(", "));
     x.push("primo passo «" + f0 + "»; zaini: " + qa(P, ".zb-z")[0].textContent.replace(/\s+/g, " ").slice(0, 70));
     await W.dorme(10000);
     if (passoZ(P) !== p0) no("il racconto va avanti da solo");
@@ -355,7 +361,8 @@
     if (!/🧥 Mantello appeso · Episodio\s\d|🥈 A un passo/.test(righe.join("|"))) no("in classifica non c'è quando sono ritirati gli altri: " + righe.join(" | "));
     if (/Sopravvive|💀/.test(righe.join("|"))) no("in classifica ci sono le scritte dello zombie: " + righe.join(" | "));
     x.push(Object.keys(visti).length + " passi visti, " + dentro + " ritirati; classifica: " + righe.join(" | "));
+    if (Object.keys(visti).some(function (v) { return v.indexOf(V[3] + " ") >= 0 && v.indexOf(V[3] === "💔" ? "Debolezza" : "Identità") >= 0; })) no("nel racconto c'è l'altro quarto round");
     return x.join(" · ");
-  } });
+  } }); });
 
 })();

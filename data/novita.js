@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 798,
+    data: "25 dicembre 2026",
+    titolo: "🏎️ L'Asta, La Scuderia: arriva 💰 Lo Sponsor",
+    descrizione: [
+      "Il quarto round cambia: al posto del tifo in tribuna si compra lo sponsor, 66 carte nuove, dal Gigante dei Computer alla Zia col Salvadanaio.",
+      "Quando si rompe un pezzo o arriva una multa, paga lui. Se va male, ritira i soldi a metà gara.",
+      "Ogni momento dice subito che cosa sta succedendo: che cosa si è rotto e per che cosa ti hanno multato."
+    ]
+  },
+  {
     v: 797,
     data: "25 dicembre 2026",
     titolo: "🤥 La Balla Colossale supera le 2.000 notizie!",

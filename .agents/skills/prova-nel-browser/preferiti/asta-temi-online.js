@@ -23,7 +23,7 @@
   function passo(w) { var c = q(w, ".zb-corpo"); return c ? c.textContent.replace(/\s+/g, " ").trim() : ""; }
   async function carica(w, tema) {
     if ((w.SG_ASTA_TEMI || []).some(function (x) { return x.id === tema; })) return;   // (acceso: arriva già col gioco)
-    var fs = ["data/asta-" + tema + ".js", "data/asta-" + tema + "-frasi.js"];
+    var fs = ["data/asta-" + tema + ".js", "data/asta-" + tema + "-frasi.js"]; if ((W.__pfOpz || {}).quarto) fs.push("data/asta-" + W.__pfOpz.quarto + ".js");   // (💔 il quarto round alternativo)
     for (var i = 0; i < fs.length; i++) await new Promise(function (si) { var e = w.document.createElement("script"); e.src = "/" + fs[i] + "?" + Date.now(); e.onload = e.onerror = si; w.document.head.appendChild(e); });
     if (!w["SG_ASTA_" + tema.toUpperCase()]) no("il tema " + tema + " non si carica");
   }
@@ -46,14 +46,14 @@
     function segna(dove) { NOMI.forEach(function (n) { var w = W.finestra(n); guai(w).forEach(function (s) { var k = s + " @" + w.innerWidth; if (!G[k]) { G[k] = dove + " " + n; } }); }); }
     function mis(n) { var i = NOMI.indexOf(n), L = 0; for (var k = 0; k < i; k++) L += MIS[k][0] + 12; W.misuraTel(n, MIS[i][0], MIS[i][1], L); }
     var IMP = { formato: "temi", tema: tema, crediti: 15, round: "normali", maledetta: false };
-    var P = await W.apriTel("Paky", { x: 0, pa: true, prima: function (w) { w.__imp = IMP; w.__astaZombieSeme = seme; w.__astaTemiInProva = [tema]; } }); await carica(P, tema);
+    var P = await W.apriTel("Paky", { x: 0, pa: true, prima: function (w) { w.__imp = IMP; w.__astaZombieSeme = seme; w.__astaTemiInProva = [tema]; w.__astaQuarto = opz.quarto || null; } }); await carica(P, tema);
     var C = await W.apriStanza(P, "L'Asta"); mis("Paky");
     for (var i = 1; i < N; i++) { var w = await W.apriTel(NOMI[i], { hash: "gioco=asta&stanza=" + C, x: 185 * i, prima: function (w) { w.__astaTuttiTemi = true; } }); await carica(w, tema); mis(NOMI[i]); }
     if (!await W.aspetta(function () { return (vm(C).giocatori || []).length === N; }, 20000)) no("non sono entrati in " + N + " (" + (vm(C).giocatori || []).length + ")");
     await W.dorme(900); await foto("saletta", NOMI.slice(0, 2));
     W.clicca(P, /Comincia/);
     if (!await W.aspetta(function () { return vm(C).fase && vm(C).fase !== "lobby"; }, 8000)) no("la partita non comincia");
-    if (vm(C).temaId !== tema) no("si gioca «" + vm(C).temaId + "» invece di " + tema);
+    if (vm(C).temaId !== (opz.quarto || tema)) no("si gioca «" + vm(C).temaId + "» invece di " + tema);
     var fino = Date.now() + 600000, visto = {}, lotti = 0, tk = 0;
     while (Date.now() < fino && !/^(racconto|voto|fine)$/.test(vm(C).fase)) {
       var v = vm(C), k = v.fase + "|" + (v.asta ? v.asta.n : v.nScelta || v.round || "");
