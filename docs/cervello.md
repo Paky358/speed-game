@@ -291,6 +291,7 @@ Grandezza: 🟢 piccola · 🟡 media · 🔴 grande.
 ## 5. 🗒️ Diario delle chat
 
 Una riga per ogni lavoro finito, salvato o pubblicato. **La più recente in cima.** Formato: `data ora · chat · salvato / PUBBLICATO · cosa (novità vN) · salvataggio`.
+- 25 dic 2026 08:55 · 🔨 L'Asta, temi nuovi (dal Cervello) · PUBBLICATO, solo per IL PAPPONE · **Guerra tra Bande nel Far West in prova** (400 carte, 4.091 frasi; bilanciato, frasi comuni e riscritte rilette; prove fw0, fw7, fw1, se3, al1 e online in 2 e in 4 OK); nessuna novità scritta. Mancano lo sfondo di Gemini e le altre 50 carte per round · salvataggio di questa riga
 - 25 dic 2026 06:09 · chat «Balla e party game» (dal Cervello) · PUBBLICATO · L'Asta, Colpo in Banca: 150 carte per ogni round (200 nuove, 1.700 frasi, tutte lette da chi non le aveva scritte) (novità v807) · salvataggio di questa riga
 - 25 dic 2026 05:24 · chat «Balla e party game» (dal Cervello) · PUBBLICATO · L'Asta, Sopravvivenza Zombie: 150 carte per ogni round (200 nuove, 1.750 frasi, tutte lette da chi non le aveva scritte) (novità v806) · salvataggio di questa riga
 - 25 dic 2026 05:11 · 📜 Carte nuove (dal Cervello) · PUBBLICATO · L'Asta, I Naufraghi: 150 carte per ogni round (50 forti, 50 medie, 50 scarse), 200 nuove con 2.050 frasi, tutte rilette; prove nf0, nf7, nf1, to4 OK (novità v805) · salvataggio di questa riga
