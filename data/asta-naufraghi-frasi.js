@@ -368,7 +368,7 @@ window.SG_ASTA_NAUFRAGHI = {
         ok: ["{A} mostra le bustine di semi a una signora del villaggio: lei in cambio offre tetto, zappa e zuppa.",
           "{A} pianta subito un seme di zucchina: un pescatore vede l'orto, si mette a ridere e regala l'annaffiatoio."],
         perde: ["{A} apre le bustine al vento per contare i semi. Il vento li conta meglio e se li tiene tutti."],
-        ferito: ["{A} zappa a mani nude per l'intero sbarco: la schiena resta piegata a forma di virgola."]
+        ferito: ["{A} zappa con le unghie per l'intero sbarco: la schiena resta piegata a forma di virgola."]
       },
       fame: {
         ok: ["Dispensa vuota, ma i semi di ravanello di {A} sono già spuntati: a cena c'è l'insalata.",
@@ -5349,7 +5349,7 @@ window.SG_ASTA_NAUFRAGHI = {
         ok: ["{A} trova il nodo giusto e la corda arriva allo scoglio di mezzo: metà strada fatta.",
           "{A} fa la prova appendendo un cocco: scorre fino all'altra isola e qualcuno lo restituisce. C'è gente!"],
         perde: ["La corda si consuma sugli scogli e si spezza: di liane lunghe così non ce ne sono più, {A} fa nodi."],
-        ferito: ["{A} si aggrappa alla corda a mani nude e ora ha due palmi rosso aragosta."],
+        ferito: ["{A} si aggrappa alla corda senza guanti e ora ha due palmi rosso aragosta."],
         male: ["La corda arriva alle terme dell'altra isola: {A} si immerge fino al mento e ci resta per sempre."]
       },
       finale: ["Il guardiano dell'isola col porto trova {A} a penzoloni sulla corda, ride e paga il traghetto per casa.",
@@ -5417,7 +5417,7 @@ window.SG_ASTA_NAUFRAGHI = {
         ok: ["{A} manda i volantini su foglie di banano a tutte le barche: due pescatori confermano la presenza.",
           "Prova generale con tamburi di bidone: un traghetto al largo si ferma ad ascoltare e {A} prende il bis."],
         perde: ["La pioggia allaga il palco e la band si scioglie in polemica: {A} smonta anche l'ultimo tronco."],
-        ferito: ["{A} monta il palco a mani nude e si tira un muscolo: adesso balla a scatti, anche quando dorme."],
+        ferito: ["{A} monta il palco senza aiuto e si tira un muscolo: adesso balla a scatti, anche quando dorme."],
         male: ["Il capo villaggio offre a {A} la direzione artistica del festival: firma, trent'anni rinnovabili."]
       },
       finale: ["Un promoter sbarca per il festival, resta stregato dall'isola e riporta {A} a casa per il tour.",
@@ -6079,7 +6079,7 @@ window.SG_ASTA_NAUFRAGHI = {
       fuga: {
         ok: ["{A} spalma la zattera di grasso di cocco: collaudo in acqua per venti minuti senza sciogliersi.",
           "Con i biscotti più secchi al centro, la zattera di {A} regge fino allo scoglio e torna quasi intera."],
-        perde: ["Gli uccelli scoprono la zattera in forno al sole: in dieci minuti di briciole {A} non vede altro."],
+        perde: ["Gli uccelli scoprono la zattera ad asciugare al sole: in dieci minuti a {A} restano le briciole."],
         ferito: ["{A} assaggia ogni biscotto per controllare la qualità: mal di pancia da pasticceria intera."],
         male: ["Il forno del villaggio chiede la ricetta e {A} si mette a sfornare: la zattera finisce nel menù."]
       },
