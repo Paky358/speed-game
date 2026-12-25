@@ -9,6 +9,25 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 802,
+    data: "25 dicembre 2026",
+    titolo: "🏝️ L'Asta, I Naufraghi: storie più chiare",
+    descrizione: [
+      "Quasi 200 frasi delle carte nuove riscritte: adesso si capisce subito che cosa succede e che cosa fa ogni oggetto.",
+      "Le carte e le regole restano le stesse."
+    ]
+  },
+  {
+    v: 801,
+    data: "25 dicembre 2026",
+    titolo: "🏎️ L'Asta, La Scuderia: arriva 💰 Lo Sponsor",
+    descrizione: [
+      "Il quarto round cambia: al posto del tifo in tribuna si compra lo sponsor, 66 carte nuove, dal Gigante dei Computer alla Zia col Salvadanaio.",
+      "Quando si rompe un pezzo o arriva una multa, paga lui. Se va male, ritira i soldi a metà gara.",
+      "Ogni momento dice subito che cosa sta succedendo: che cosa si è rotto e per che cosa ti hanno multato."
+    ]
+  },
+  {
     v: 800,
     data: "25 dicembre 2026",
     titolo: "🏦 L'Asta: 100 carte per ogni round anche nel Colpo in Banca",
