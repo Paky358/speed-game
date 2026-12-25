@@ -35,7 +35,18 @@
         { nome: "Istruttrice di Guida Sportiva", emoji: "📋", f: "patente" },
         { nome: "Ex Rivale di Tutti", emoji: "😎" },
         { nome: "Erede di una Famiglia di Piloti", emoji: "👑" },
-        { nome: "Pilota Giramondo", emoji: "🌍", f: "pilota" }
+        { nome: "Pilota Giramondo", emoji: "🌍", f: "pilota" },
+        { nome: "Campione di Derapate", emoji: "💨", f: "campione" },
+        { nome: "Pilota di Formula Elettrica", emoji: "⚡", f: "pilota" },
+        { nome: "Campionessa di Gare di Camion", emoji: "💪", f: "campione" },
+        { nome: "Istruttore della Polizia Stradale", emoji: "🚓", f: "patente" },
+        { nome: "Pilota di Motoslitte", emoji: "⛄", f: "neve" },
+        { nome: "Astronauta", emoji: "🛰️" },
+        { nome: "Pilota di Aerei Acrobatici", emoji: "🛩️", f: "pilota" },
+        { nome: "Regina dei Circuiti Cittadini", emoji: "🏙️" },
+        { nome: "Navigatrice di Rally", emoji: "📍", f: "strade" },
+        { nome: "Campione di Quad", emoji: "🏜️", f: "campione" },
+        { nome: "Pilota di Auto Solari", emoji: "🔆", f: "pilota" }
       ],
       B: [
         { nome: "Tassista di Città", emoji: "🚕", f: "autista" },
@@ -61,7 +72,17 @@
         { nome: "Campione di Macchinine Telecomandate", emoji: "🕹️", f: "campione" },
         { nome: "Skipper di Barca a Vela", emoji: "⛵", f: "barche" },
         { nome: "Venditrice Porta a Porta", emoji: "💼" },
-        { nome: "Vigilessa in Pensione", emoji: "👮" }
+        { nome: "Vigilessa in Pensione", emoji: "👮" },
+        { nome: "Trattorista", emoji: "🌾" },
+        { nome: "Gondoliere", emoji: "🛶", f: "barche" },
+        { nome: "Cocchiera di Carrozze", emoji: "🐴" },
+        { nome: "Macchinista di Treni", emoji: "🚆", f: "autista" },
+        { nome: "Autista del Camion dei Gelati", emoji: "🍦", f: "autista" },
+        { nome: "Pattinatrice sul Ghiaccio", emoji: "⛸️", f: "neve" },
+        { nome: "Parcheggiatore d'Albergo", emoji: "🛎️" },
+        { nome: "Campione di Skateboard", emoji: "🛹", f: "campione" },
+        { nome: "Pilota di Droni", emoji: "🛸", f: "videogiochi" },
+        { nome: "Carrellista del Magazzino", emoji: "🏭" }
       ],
       C: [
         { nome: "La Nonna con la Patente del Sessantadue", emoji: "👵", f: "nonni" },
@@ -83,7 +104,20 @@
         { nome: "L'Influencer in Diretta", emoji: "🤳" },
         { nome: "L'Autista del Trenino Turistico", emoji: "🚂", f: "autista" },
         { nome: "Quello che Canta al Volante", emoji: "🎤" },
-        { nome: "Lo Stagista", emoji: "☕" }
+        { nome: "Lo Stagista", emoji: "☕" },
+        { nome: "Il Turista con la Guida a Sinistra", emoji: "💂" },
+        { nome: "La Signora col Cagnolino in Braccio", emoji: "🐩" },
+        { nome: "Quello del Trattorino Tagliaerba", emoji: "🌿" },
+        { nome: "L'Autostoppista", emoji: "👍" },
+        { nome: "Il Papà della Fila Davanti a Scuola", emoji: "🏫" },
+        { nome: "La Coppia che Litiga sulla Strada", emoji: "💑", f: "strade" },
+        { nome: "Il Cameriere con Tre Piatti", emoji: "🍽️" },
+        { nome: "Il Golfista col Carrellino", emoji: "⛳" },
+        { nome: "Il Re del Carrello della Spesa", emoji: "🛒" },
+        { nome: "La Sposa in Ritardo", emoji: "👰" },
+        { nome: "Il Cavaliere della Festa Medievale", emoji: "🛡️" },
+        { nome: "Quello del Risciò", emoji: "🛺" },
+        { nome: "Il Babbo Natale del Centro Commerciale", emoji: "🎅" }
       ]
     },
     {
@@ -108,7 +142,20 @@
         { nome: "Marmitta in Titanio", emoji: "💨", f: "spinta" },
         { nome: "Stazione Meteo di Bordo", emoji: "🌡️" },
         { nome: "Computer della Telemetria", emoji: "💻" },
-        { nome: "Serbatoio Supplementare", emoji: "⛽" }
+        { nome: "Serbatoio Supplementare", emoji: "⛽" },
+        { nome: "Cinture a Sei Punti", emoji: "🎗️" },
+        { nome: "Assetto Ribassato", emoji: "📉" },
+        { nome: "Turbina Supplementare", emoji: "🌪️", f: "spinta" },
+        { nome: "Visiera Idrorepellente", emoji: "💧", f: "addosso" },
+        { nome: "Sterzo di Precisione", emoji: "🎯", f: "volante" },
+        { nome: "Termocoperte per le Gomme", emoji: "🧣", f: "gomme" },
+        { nome: "Carburante da Gara", emoji: "🧪", f: "spinta" },
+        { nome: "Sistema Antislittamento", emoji: "🧲" },
+        { nome: "Luce Posteriore da Pioggia", emoji: "🚨", f: "dietro" },
+        { nome: "Raffreddamento ad Acqua", emoji: "🌊", f: "fresco" },
+        { nome: "Cerchi Leggeri", emoji: "⚪", f: "gomme" },
+        { nome: "Sensori della Pressione delle Gomme", emoji: "🎈", f: "gomme" },
+        { nome: "Scudo Termico sul Motore", emoji: "🌋" }
       ],
       B: [
         { nome: "Tergicristalli Nuovi", emoji: "🧽" },
@@ -132,7 +179,19 @@
         { nome: "Scarpe da Pilota", emoji: "👟", f: "addosso" },
         { nome: "Barra di Traino", emoji: "⚓", f: "paraurti" },
         { nome: "Paraurti Rinforzato", emoji: "🛡️", f: "paraurti" },
-        { nome: "Portatelefono a Ventosa", emoji: "📱" }
+        { nome: "Portatelefono a Ventosa", emoji: "📱" },
+        { nome: "Antifurto con la Sirena", emoji: "🔐", f: "suono" },
+        { nome: "Frigobar", emoji: "🥶", f: "bere" },
+        { nome: "Triangolo di Emergenza", emoji: "🔺" },
+        { nome: "Crick", emoji: "⬆️" },
+        { nome: "Telo Copriauto", emoji: "⛺" },
+        { nome: "Luci al Neon", emoji: "🌈" },
+        { nome: "Vetri Oscurati", emoji: "⬛", f: "sole" },
+        { nome: "Poggiatesta Imbottito", emoji: "🛏️", f: "sedile" },
+        { nome: "Cavi per la Batteria", emoji: "⚡" },
+        { nome: "Cuffie Antirumore", emoji: "🎧", f: "addosso" },
+        { nome: "Bussola", emoji: "🧭", f: "strada" },
+        { nome: "Panno Antiappannante", emoji: "🌫️" }
       ],
       C: [
         { nome: "Alberello Profumato", emoji: "🌲", f: "cruscotto" },
@@ -154,7 +213,20 @@
         { nome: "Cuscino a Forma di Gatto", emoji: "🐱", f: "sedile" },
         { nome: "Cestino da Picnic", emoji: "🧺", f: "bere" },
         { nome: "Mappa di Carta Stropicciata", emoji: "🗺️", f: "strada" },
-        { nome: "Campanello da Bicicletta", emoji: "🔔", f: "suono" }
+        { nome: "Campanello da Bicicletta", emoji: "🔔", f: "suono" },
+        { nome: "Fiocco Gigante sul Cofano", emoji: "🎀" },
+        { nome: "Zerbino «Benvenuti»", emoji: "🚪" },
+        { nome: "Paperella di Gomma", emoji: "🦆", f: "cruscotto" },
+        { nome: "Fiamme Adesive", emoji: "🌶️", f: "scritte" },
+        { nome: "Festone di Compleanno", emoji: "🎉" },
+        { nome: "Vasetto di Basilico", emoji: "🌿" },
+        { nome: "Girandola di Carta", emoji: "🎏" },
+        { nome: "Corna da Toro sul Cofano", emoji: "🐂" },
+        { nome: "Carillon", emoji: "🎶", f: "musica" },
+        { nome: "Piumino per la Polvere", emoji: "🧹" },
+        { nome: "Naso Rosso sul Paraurti", emoji: "🔴", f: "paraurti" },
+        { nome: "Ciglia Finte sui Fari", emoji: "👁️" },
+        { nome: "Sacchetto di Caramelle", emoji: "🍬", f: "bere" }
       ]
     },
     {
@@ -181,7 +253,18 @@
         { nome: "Capo Cantiere", emoji: "👷", f: "cantiere" },
         { nome: "Meccanico della Metropolitana", emoji: "🚇", f: "meccanico" },
         { nome: "Restauratore di Auto d'Epoca", emoji: "🚗", f: "lamiera" },
-        { nome: "Elettricista dei Concerti", emoji: "🎸", f: "fili" }
+        { nome: "Elettricista dei Concerti", emoji: "🎸", f: "fili" },
+        { nome: "Specialista dei Freni", emoji: "🛑" },
+        { nome: "Esperta di Aerodinamica", emoji: "🌬️", f: "numeri" },
+        { nome: "Controllore di Volo", emoji: "🗼" },
+        { nome: "Artificiere", emoji: "💣", f: "fili" },
+        { nome: "Meccanica dei Traghetti", emoji: "🚢", f: "meccanico" },
+        { nome: "Tecnico delle Montagne Russe", emoji: "🎢" },
+        { nome: "Programmatrice", emoji: "⌨️", f: "numeri" },
+        { nome: "Inventrice con Trenta Brevetti", emoji: "💡" },
+        { nome: "Gruista del Porto", emoji: "🏗️", f: "cantiere" },
+        { nome: "Ex Capo dei Box", emoji: "🎧" },
+        { nome: "Liutaio", emoji: "🎻", f: "legno" }
       ],
       B: [
         { nome: "Cuoco del Box", emoji: "👨‍🍳", f: "cucina" },
@@ -207,7 +290,17 @@
         { nome: "Lavavetri", emoji: "🧽", f: "pulizie" },
         { nome: "Radiotecnico", emoji: "📻", f: "fili" },
         { nome: "Parrucchiera", emoji: "💇" },
-        { nome: "Pasticciere", emoji: "🎂", f: "cucina" }
+        { nome: "Pasticciere", emoji: "🎂", f: "cucina" },
+        { nome: "Calzolaio", emoji: "👞" },
+        { nome: "Vetraio", emoji: "🔷" },
+        { nome: "Imbianchino", emoji: "🖌️" },
+        { nome: "Cassiera del Supermercato", emoji: "🛒" },
+        { nome: "Casellante", emoji: "🚧" },
+        { nome: "Dentista", emoji: "🦷", f: "medico" },
+        { nome: "Tecnico delle Caldaie", emoji: "🔥" },
+        { nome: "Riparatore di Telefoni", emoji: "📱", f: "fili" },
+        { nome: "Allenatrice di Basket", emoji: "🏀" },
+        { nome: "Spazzacamino", emoji: "🏭" }
       ],
       C: [
         { nome: "Il Cugino Tuttofare", emoji: "🔧", f: "parenti" },
@@ -229,7 +322,20 @@
         { nome: "Il Collezionista di Bulloni", emoji: "🗃️" },
         { nome: "Lo Zio che Dice «Ci Penso Io»", emoji: "👍", f: "parenti" },
         { nome: "Il Mago dei Palloncini", emoji: "🎈" },
-        { nome: "Quello in Pausa Pranzo", emoji: "🥪", f: "quello" }
+        { nome: "Quello in Pausa Pranzo", emoji: "🥪", f: "quello" },
+        { nome: "La Nonna con l'Uncinetto", emoji: "🧶" },
+        { nome: "Il Vicino col Trapano", emoji: "🏠" },
+        { nome: "Il Nipote Bravo col Computer", emoji: "🖥️", f: "parenti" },
+        { nome: "Il Ragazzo delle Fotocopie", emoji: "🖨️", f: "prova" },
+        { nome: "L'Astrologa", emoji: "🔮" },
+        { nome: "L'Amico Appena Svegliato", emoji: "😴" },
+        { nome: "La Zia dei Rimedi Naturali", emoji: "🧄", f: "parenti" },
+        { nome: "Quello con le Istruzioni in Svedese", emoji: "📖", f: "quello" },
+        { nome: "Il Campione di Briscola", emoji: "🃏" },
+        { nome: "Il Critico d'Arte", emoji: "🖼️" },
+        { nome: "Il Maestro di Yoga", emoji: "🧘" },
+        { nome: "Il Cowboy del Luna Park", emoji: "🤠" },
+        { nome: "Il Giocoliere", emoji: "🤹" }
       ]
     },
     {
@@ -256,7 +362,18 @@
         { nome: "La Torrefazione del Caffè", emoji: "☕", f: "bar" },
         { nome: "Il Parco Acquatico", emoji: "🌊", f: "acqua" },
         { nome: "La Fabbrica di Occhiali", emoji: "🕶️", f: "foto" },
-        { nome: "L'Impresa di Costruzioni", emoji: "🏗️" }
+        { nome: "L'Impresa di Costruzioni", emoji: "🏗️" },
+        { nome: "Il Marchio di Orologi", emoji: "⌚" },
+        { nome: "La Casa Cinematografica", emoji: "🎬", f: "spettacolo" },
+        { nome: "La Fabbrica di Elicotteri", emoji: "🚁", f: "viaggi" },
+        { nome: "La Catena di Hamburger", emoji: "🍔", f: "carne" },
+        { nome: "La Fabbrica di Giocattoli", emoji: "🧸", f: "gioco" },
+        { nome: "La Casa Editrice", emoji: "📚", f: "carta" },
+        { nome: "La Società Elettrica", emoji: "🔌" },
+        { nome: "La Marca di Scarpe Sportive", emoji: "👟", f: "vestiti" },
+        { nome: "La Compagnia Telefonica", emoji: "📱" },
+        { nome: "La Casa di Profumi", emoji: "🌹", f: "fiori" },
+        { nome: "La Ditta di Videogiochi", emoji: "🎮", f: "gioco" }
       ],
       B: [
         { nome: "Il Salumificio del Paese", emoji: "🥓", f: "carne" },
@@ -282,7 +399,17 @@
         { nome: "La Fabbrica di Materassi", emoji: "🛏️", f: "legno" },
         { nome: "La Scuola di Ballo", emoji: "💃", f: "musica" },
         { nome: "La Discoteca", emoji: "🎧", f: "musica" },
-        { nome: "Lo Studio Dentistico", emoji: "🦷", f: "salute" }
+        { nome: "Lo Studio Dentistico", emoji: "🦷", f: "salute" },
+        { nome: "Il Negozio di Biciclette", emoji: "🚲", f: "motori" },
+        { nome: "Il Negozio di Dischi", emoji: "💿", f: "musica" },
+        { nome: "La Ditta di Fuochi d'Artificio", emoji: "🎆" },
+        { nome: "Il Fioraio", emoji: "💐", f: "fiori" },
+        { nome: "L'Apicoltura", emoji: "🍯", f: "animali" },
+        { nome: "Il Ristorante di Sushi", emoji: "🍣" },
+        { nome: "Il Campeggio", emoji: "⛺", f: "viaggi" },
+        { nome: "Il Centro Estetico", emoji: "💅", f: "salute" },
+        { nome: "L'Agriturismo", emoji: "🐄" },
+        { nome: "Il Teatro Comunale", emoji: "🎭", f: "spettacolo" }
       ],
       C: [
         { nome: "La Macelleria che Paga in Salsicce", emoji: "🌭", f: "carne" },
@@ -304,7 +431,20 @@
         { nome: "Il Negozio Tutto a Un Euro", emoji: "💶", f: "negozi" },
         { nome: "La Cartoleria", emoji: "✏️", f: "carta" },
         { nome: "Il Luna Park di Paese", emoji: "🎠", f: "paese" },
-        { nome: "La Zia col Salvadanaio", emoji: "🐷", f: "soldi" }
+        { nome: "La Zia col Salvadanaio", emoji: "🐷", f: "soldi" },
+        { nome: "La Bancarella dei Calzini", emoji: "🧦", f: "vestiti" },
+        { nome: "Il Banchetto delle Limonate", emoji: "🍋" },
+        { nome: "Il Venditore di Castagne", emoji: "🌰" },
+        { nome: "Il Carretto dei Popcorn", emoji: "🍿" },
+        { nome: "La Banda del Paese", emoji: "🎺", f: "musica" },
+        { nome: "Il Rifugio dei Gatti", emoji: "🐱", f: "animali" },
+        { nome: "Il Mago delle Feste", emoji: "🐇", f: "spettacolo" },
+        { nome: "La Chiromante", emoji: "🔮" },
+        { nome: "Il Pollaio del Vicino", emoji: "🐔", f: "animali" },
+        { nome: "Il Corso di Uncinetto", emoji: "🧶", f: "vestiti" },
+        { nome: "La Colletta della Classe", emoji: "🎒", f: "soldi" },
+        { nome: "Il Circolo degli Scacchi", emoji: "♟️", f: "gioco" },
+        { nome: "Il Venditore di Cocco", emoji: "🥥" }
       ]
     }
   ]

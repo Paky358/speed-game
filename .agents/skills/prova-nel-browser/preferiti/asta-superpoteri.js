@@ -1,7 +1,7 @@
 // =========================================================================================================================
 // 🦸 L'Asta · I Superpoteri (25 dic 2026), tema SPENTO: i due file (data/asta-superpoteri.js, data/asta-superpoteri-frasi.js) non stanno
 // nell'elenco dell'app, li carica la prova. Nata da preferiti/asta-superpoteri.js. Dopo preferiti/asta.js.
-// se0 Senza telefoni: le frasi dei 258 oggetti (l'attacco senza «fuori»), quelle senza oggetto, del finale e degli eventi; 3.000 racconti (2-10).
+// se0 Senza telefoni: le frasi dei 600 oggetti (l'attacco senza «fuori»), quelle senza oggetto, del finale e degli eventi; 3.000 racconti (2-10).
 // se7 Niente spoiler in alto: 200 racconti disegnati dalla vista vera, avanti e indietro; mai una scritta degli altri temi.
 // se1 Stesso telefono in 3: l'asta, il racconto a episodi, la classifica («🧥 Mantello appeso · Episodio 4»).
 // =========================================================================================================================
@@ -41,7 +41,7 @@
   function kitCaso(tm, rnd) { var pesca = function (l) { return l[Math.floor(rnd() * l.length)]; }; return tm.round.map(function (r) { var k = pesca(["A", "B", "C"]), c = pesca(r[k]); return { nome: c.nome, emoji: c.emoji, tier: k }; }); }
 
   // ===================================================================== nf0
-  COPIONE.aggiungi("se0", { nome: "🦸 Le frasi dei 258 oggetti e 3.000 racconti col motore vero (e lo zombie uguale a prima)", fai: async function () {
+  COPIONE.aggiungi("se0", { nome: "🦸 Le frasi dei 600 oggetti e 3.000 racconti col motore vero (e lo zombie uguale a prima)", fai: async function () {
     var X = await datiGioco(), tm = X.tema, F = X.F, MO = X.MO, x = [];
     // il mondo: i posti nell'ordine dei round, le emergenze col loro posto
     if (MO.posti.join() !== POSTI.join()) no("i posti del mondo sono " + MO.posti.join());
@@ -60,7 +60,7 @@
         }); });
       }); });
     });
-    if (n !== 258) no("gli oggetti del tema sono " + n + " (attesi 258)");
+    if (n !== 600) no("gli oggetti del tema sono " + n + " (attesi 600)");
     // senza oggetto e il finale
     var S = F.senza || {}, nS = 0;
     Object.keys(EM).forEach(function (p) { EM[p].forEach(function (e) { ["ok", "ferito", "male"].forEach(function (s) {

@@ -366,6 +366,454 @@ window.SG_ASTA_SUPERPOTERI = {
       },
       finale: ["{A} chiama la pioggia di rane sul covo di Malumore: gracidano tanto che il cattivo si trasferisce.",
         "Il mare intero bussa al covo di Malumore: {A} chiede «allora?» e il cattivo firma la resa. Città salva!"] },
+    "Gli Incantesimi di Doctor Strange": { tag: "",
+      attacco: {
+        ok: ["{A} apre un cerchio di luce sotto i tirapiedi: cadono dritti nella sala d'attesa della ASL. ¦ Numero 94.",
+          "{A} sbaglia una parola magica e il raggio dei tirapiedi spara coriandoli. L'attacco diventa carnevale."],
+        perde: ["{A} starnutisce a metà formula: esce un fon. Il fon funziona benissimo, gli incantesimi mai più."],
+        ferito: ["Il mantello magico si offende per una macchia di sugo e dà a {A} schiaffi col colletto per tutto il giorno."]
+      },
+      robot: {
+        ok: ["{A} disegna un portale davanti al robot: il gigante ci infila il piede e calpesta una spiaggia di Rimini.",
+          "{A} vuole evocare catene, sbaglia accento ed evoca catenelle all'uncinetto. Il robot è un centrino."],
+        perde: ["{A} apre un portale troppo vicino: il libro degli incantesimi ci casca dentro. ¦ Niente copie."],
+        ferito: ["{A} dice «abracadabra» al contrario e in farmacia parla come un disco al rovescio."],
+        male: ["Il mantello magico scappa col postino, che lo spazzola meglio: {A} ci rinuncia e passa al pigiama."]
+      },
+      finale: ["{A} chiude Malumore in un cerchio di luce che riporta sempre al pianerottolo. Si arrende: la città è salva.",
+        "{A} trasforma la macchina del giorno del giudizio in una gelatiera. Malumore assaggia e si ritira."] },
+    "La Tuta di Black Panther": { tag: "",
+      attacco: {
+        ok: ["La tuta di {A} incassa la cannonata di ortaggi e la risputa: minestrone addosso ai tirapiedi.",
+          "Con le zampe felpate {A} arriva alle spalle dei tirapiedi e taglia con gli artigli gli elastici delle tute."],
+        perde: ["{A} lava la tuta in lavatrice a novanta gradi: ne esce misura Barbie, senza più poteri."],
+        ferito: ["{A} non trova la cerniera e passa il pomeriggio d'agosto dentro la tuta: esce in versione lessa."]
+      },
+      robot: {
+        ok: ["Il robot tira una manata: la tuta di {A} la assorbe e la restituisce, e il gigante vola nel canale.",
+          "{A} si arrampica con gli artigli sulla schiena del robot e gli gratta via il cavo dell'antenna."],
+        perde: ["{A} si struscia contro il robot-calamita: la tuta resta attaccata al gigante e va via con lui."],
+        ferito: ["La tuta assorbe troppi colpi e li restituisce a {A} tutti insieme mentre ordina un gelato."],
+        male: ["{A} scopre che la tuta fa da pigiama perfetto e non la toglie più dal divano. ¦ Fine carriera."]
+      },
+      finale: ["{A} assorbe il raggio finale e lo rispedisce a Malumore: il suo covo diventa un parcheggio. Città salva.",
+        "{A} entra nel covo senza fare un fruscio e spegne Malumore dalla presa. La città è salva."] },
+    "L'Anello di Lanterna Verde": { tag: "",
+      attacco: {
+        ok: ["{A} crea un retino verde grande come il mercato e pesca tutti i tirapiedi in un colpo. ¦ Da ributtare.",
+          "{A} si distrae pensando alla cena: dall'anello esce una pizza verde enorme che seppellisce il macchinario."],
+        perde: ["{A} presta l'anello al barista per fare bella figura: finisce nel caffè di un turista tedesco."],
+        ferito: ["{A} immagina un martellone e se lo dimentica sospeso: cade sul suo alluce. ¦ Verde anche l'alluce."]
+      },
+      robot: {
+        ok: ["{A} crea una ruspa di luce e sposta il robot intero in divieto di sosta. ¦ Carro attrezzi in arrivo.",
+          "{A} disegna davanti al robot un enorme gattino verde: il gigante si siede a fargli le coccole."],
+        perde: ["{A} scorda di ricaricare l'anello: il martello gigante sparisce a mezz'aria e la luce non si riaccende."],
+        ferito: ["{A} immagina uno scudo ma pensa al cactus: ci si appoggia e passa la serata a togliersi spine verdi."],
+        male: ["{A} scopre che l'anello crea tende, sdraio e frigo da campeggio: vacanza a tempo pieno, niente più tute."]
+      },
+      finale: ["{A} immagina un bicchiere verde grande come un palazzo e ci chiude Malumore e macchine. La città è salva.",
+        "{A} disegna davanti a Malumore sua mamma, gigante e verde: «A casa!». Lui va, e la città è salva."] },
+    "Le Fiamme della Torcia Umana": { tag: "r",
+      attacco: {
+        ok: ["{A} prende fuoco e scioglie il cannone dei tirapiedi: resta un bel posacenere di ghisa.",
+          "I tirapiedi hanno una palla di neve gigante: {A} ci passa attraverso in volo e la fa diventare doccia."],
+        perde: ["{A} prende fuoco sotto l'allarme antincendio: gli idranti spengono la fiamma, che non si riaccende più."],
+        ferito: ["{A} si spegne a metà volo e atterra nel cassone del carbone: fuliggine nelle orecchie fino a domenica."]
+      },
+      robot: {
+        ok: ["{A} scalda la testa al robot finché il pilota esce in mutande a chiedere un ventilatore.",
+          "{A} fonde il piede del robot al catrame del parcheggio: il gigante resta lì a pagare la sosta."],
+        perde: ["Il robot ha un estintore gigante e inonda {A} di schiuma: la fiammella non torna mai più."],
+        ferito: ["{A} passa troppo vicino al robot, che gli soffia addosso: la fiamma si gira e brucia le sopracciglia."],
+        male: ["{A} scopre che scalda le pizze in volo, apre un forno ambulante e il mantello diventa uno strofinaccio."]
+      },
+      finale: ["{A} brucia tutti i piani di Malumore con un'occhiata calda, e lui li aveva fatti solo su carta. Città salva.",
+        "{A} scrive nel cielo il suo nome col fuoco e Malumore, abbagliato, confessa e firma la resa. Città salva."] },
+    "Spostare le Cose col Pensiero": { tag: "",
+      attacco: {
+        ok: ["{A} solleva i tirapiedi a mezz'aria e li appende ai ganci del macellaio per le cinture. ¦ In saldo.",
+          "{A} fa volare tutti i tombini in faccia al macchinario di Malumore: tappato come una bottiglia."],
+        perde: ["{A} prova a spostare il municipio per vantarsi: nella testa fa «clic» e non si muove più neanche un tappo."],
+        ferito: ["{A} pensa a una ciabatta mentre solleva i tirapiedi: la ciabatta arriva e centra la sua nuca."]
+      },
+      robot: {
+        ok: ["{A} svita col pensiero tutte le viti del robot, che si apre in piazza come un mobile montato male.",
+          "Il robot alza la manona: {A} gliela gira col pensiero e lui si schiaffeggia la fronte. ¦ Spento."],
+        perde: ["{A} regge il robot in aria per un'ora: il cervello va in sciopero e il potere non rientra più al lavoro."],
+        ferito: ["{A} sposta il robot ma pensa al divano: il divano arriva volando e parcheggia sul mantello. ¦ A tre posti."],
+        male: ["{A} scopre che si possono apparecchiare trenta tavoli stando a letto: apre un catering, e addio tetti."]
+      },
+      finale: ["{A} solleva il covo di Malumore con lui dentro e lo posa su un'isola senza corrente. La città è salva.",
+        "{A} fa girare il supercattivo a mezz'aria come un calzino in lavatrice finché promette di smettere."] },
+    "Scatenare Tornado": { tag: "r",
+      attacco: {
+        ok: ["{A} fa un tornado in piazza che risucchia i droni e li sputa tutti nel cassonetto del vetro.",
+          "Il tornado di {A} porta via le tute ai tirapiedi e li lascia in canottiera a cercare riparo."],
+        perde: ["{A} fa un tornado in un bar: si porta via il caffè, il barista e tutta la forza del potere."],
+        ferito: ["Il vortice di {A} sfugge e ritorna con una parrucca da nonno, che si incolla in testa."]
+      },
+      robot: {
+        ok: ["{A} avvolge il robot in un tornado di panni stesi: il gigante gira mummia e casca nel prato.",
+          "{A} fa girare il robot come una trottola finché il pilota esce con la nausea e si arrende."],
+        perde: ["{A} fa un tornado così grosso che se ne va in vacanza da solo, col potere dentro."],
+        ferito: ["Il tornado rimbalza sul robot: {A} fa tre giri completi e scende parlando al contrario."],
+        male: ["{A} asciuga il bucato di mezzo quartiere in un minuto: si apre una lavanderia e addio mantello."]
+      },
+      finale: ["{A} solleva in un tornado il covo di Malumore e lo posa nel parco dei divertimenti: non ne uscirà.",
+        "{A} manda un tornado nell'ufficio di Malumore: i piani volano via e lui decide di fare il pensionato."] },
+    "Diventare Alto come un Palazzo": { tag: "r",
+      attacco: {
+        ok: ["{A} cresce fino al quinto piano e sposta il camion dei tirapiedi sul tetto. ¦ Parcheggio trovato.",
+          "{A} cresce di botto e fa «cucù» sopra i tetti: i tirapiedi mollano il macchinario e corrono."],
+        perde: ["{A} si gonfia troppo in fretta, sbatte in testa al campanile e da allora la crescita si inceppa."],
+        ferito: ["{A} cresce, il costume no: per tornare a casa si copre col telone di un gommista. ¦ Con la pubblicità."]
+      },
+      robot: {
+        ok: ["{A} guarda il robot dritto negli occhi e gli fa lo sgambetto: il gigante finisce nel fiume a gambe all'aria.",
+          "{A} cresce il doppio del robot e gli dà un buffetto sull'antenna: il gigante torna a casa mogio."],
+        perde: ["{A} si ingrandisce sopra i cavi del tram, prende la scossa e torna di misura normale una volta per tutte."],
+        ferito: ["{A} insegue il robot e calpesta il mercato: esce con una bancarella di cocomeri infilata al piede."],
+        male: ["{A} si siede a riposare sulla collina, sopra tutti i tetti: panorama splendido, e di lì non si muove più."]
+      },
+      finale: ["{A} prende il robot e Malumore come due pupazzi e li mette sullo scaffale più alto. La città è salva.",
+        "{A} soffia sulla torre di Malumore come su una torta: crolla la torre, lui si arrende. La città è salva."] },
+    "Trasformarsi in Qualsiasi Animale": { tag: "",
+      attacco: {
+        ok: ["{A} si trasforma in talpa, scava sotto i tirapiedi e loro spariscono nelle buche uno dopo l'altro.",
+          "{A} si trasforma in gatto, salta sul pulsante del macchinario, ci si siede e fa le fusa: resta spento."],
+        perde: ["{A} si trasforma in pesce rosso per spaventare i droni: dalla boccia il potere non torna più."],
+        ferito: ["{A} voleva diventare tigre, esce un pavone: mezza città fa le foto e il costume è pieno di piume."]
+      },
+      robot: {
+        ok: ["{A} diventa pulce, entra nel motore del robot e fa prudere il pilota finché scende a grattarsi.",
+          "{A} diventa elefante e si siede sul piede del robot: il gigante, inchiodato, aspetta paziente."],
+        perde: ["{A} si trasforma in bradipo per studiare il robot: si addormenta, e il potere non si sveglia più."],
+        ferito: ["{A} diventa rinoceronte, carica il robot di muso e per una settimana parla nasale."],
+        male: ["{A} scopre che da cagnolino piovono coccole e croccantini: si piazza accanto alla ciotola, e basta eroi."]
+      },
+      finale: ["{A} si trasforma in zanzara e tormenta Malumore tutta la notte: all'alba firma la resa. La città è salva.",
+        "{A} si trasforma in varano gigante nel salotto di Malumore: lui scappa e non lascia recapito. Città salva."] },
+    "Ipnotizzare con lo Sguardo": { tag: "",
+      attacco: {
+        ok: ["{A} dice «guardami negli occhi» ai tirapiedi: ora si credono galline e covano il macchinario.",
+          "{A} convince i tirapiedi di essere in vacanza: stendono l'asciugamano in mezzo alla strada."],
+        perde: ["{A} prova lo sguardo magnetico nello specchietto di un'auto: si convince di non averlo mai avuto."],
+        ferito: ["{A} convince un tirapiedi di essere un tucano, e il tucano comincia a beccare: naso blu."]
+      },
+      robot: {
+        ok: ["{A} fissa le lenti del robot: il gigante si crede un barboncino e fa le feste al fornaio.",
+          "{A} ordina al pilota del robot di sentirsi un bambino: scende e chiede di andare sulle giostre."],
+        perde: ["{A} fissa il robot, che ha occhi a spirale più forti: lo sguardo si consuma e non ipnotizza più nessuno."],
+        ferito: ["{A} si specchia nel ginocchio cromato del robot e passa il pomeriggio a fare l'annaffiatoio."],
+        male: ["{A} ipnotizza i vicini perché paghino le rate del condominio: nomina ad amministratore a vita."]
+      },
+      finale: ["{A} guarda Malumore negli occhi e lo convince di essere un nonno buono. Ora regala caramelle: città salva.",
+        "{A} fa credere a Malumore di aver già vinto. Lui festeggia e va in pensione: la città è salva."] },
+    "Svegliare le Statue": { tag: "",
+      attacco: {
+        ok: ["{A} sveglia i leoni di pietra del municipio: ruggiscono e i tirapiedi si arrampicano sui lampioni.",
+          "Il generale a cavallo si sveglia al fischio di {A} e, brontolando per l'artrite, carica il macchinario."],
+        perde: ["Le statue svegliate fanno sciopero per il piccione in testa: {A} non le convince e il potere dorme."],
+        ferito: ["{A} sveglia la statua del poeta, che attacca a declamare e non la smette per cinque ore."]
+      },
+      robot: {
+        ok: ["{A} sveglia il gigante della fontana, che prende il robot sottobraccio e gli fa fare un bagno.",
+          "Le cariatidi della banca scendono al richiamo di {A} e afferrano il robot per le caviglie."],
+        perde: ["Il robot polverizza una statua svegliata: {A} si spaventa tanto che il potere si pietrifica."],
+        ferito: ["Il pensatore di bronzo, svegliato da {A}, ci pensa su col piede di bronzo sul suo mantello. ¦ Per ore."],
+        male: ["La dea di marmo presenta {A} a uno scultore: da domani si posa in accappatoio, e il costume va in soffitta."]
+      },
+      finale: ["{A} sveglia tutte le statue della città: fanno un cerchio intorno a Malumore, che si arrende di marmo.",
+        "Le statue di {A} portano Malumore sul piedistallo e lo lasciano lì come monumento alla pazienza."] },
+    "Spegnere la Gravità": { tag: "",
+      attacco: {
+        ok: ["{A} spegne la gravità in piazza: i tirapiedi salgono come palloncini e il venditore li lega al carretto.",
+          "{A} toglie il peso al camion dei tirapiedi: la brezza lo porta al mare, con loro affacciati ai finestrini."],
+        perde: ["{A} spegne la gravità del quartiere e l'interruttore vola via galleggiando. ¦ Mai più ripreso."],
+        ferito: ["{A} riaccende il peso senza avvisare: piove di tutto, e la fioriera sceglie proprio la sua testa."]
+      },
+      robot: {
+        ok: ["{A} toglie il peso al robot, che galleggia a pancia in su sopra i tetti muovendo le zampe.",
+          "Il robot fa un passo e {A} spegne la gravità sotto il piede: il gigante parte in capriole verso la collina."],
+        perde: ["{A} manda il robot in orbita con troppa foga: il potere se ne va attaccato al suo tallone."],
+        ferito: ["{A} galleggia dietro al robot, sbatte nel soffitto della stazione e si porta l'orologio stampato in faccia."],
+        male: ["{A} prova a dormire senza gravità: meglio di qualsiasi materasso. Il mantello galleggia via, e pazienza."]
+      },
+      finale: ["{A} toglie la gravità al covo di Malumore: lui e i suoi piani salgono oltre le nuvole. La città è salva.",
+        "{A} tiene Malumore a testa in giù finché dalle tasche cadono tutti i telecomandi. La città è salva."] },
+    "Evocare un Drago": { tag: "r",
+      attacco: {
+        ok: ["{A} evoca il drago, che sbadiglia sui tirapiedi: sono tutti abbronzati e tornano a casa.",
+          "Il drago di {A} si affeziona al macchinario e lo cova: nessuno osa più toccarlo, neanche Malumore."],
+        perde: ["{A} paga il drago a kebab: finito il quartiere, il drago si offende e l'evocazione non funziona più."],
+        ferito: ["Il drago lecca {A} per affetto: capelli dritti di bava e odore di cipolla per tre giorni."]
+      },
+      robot: {
+        ok: ["Il drago di {A} si innamora del robot e lo stringe a fuoco lento: il gigante si fonde dalla gioia.",
+          "{A} fa soffiare il drago sul fondo del robot: il pilota salta giù coi pantaloni fumanti."],
+        perde: ["Il drago scambia il robot per la mamma e se ne va dietro a lui: {A} non lo richiama più."],
+        ferito: ["Il drago starnutisce mentre {A} gli sta in groppa: volo a razzo dritto nel pollaio comunale."],
+        male: ["{A} scopre che il drago vuole solo essere spazzolato: apre una toelettatura e basta missioni."]
+      },
+      finale: ["{A} porta il drago nel covo di Malumore per la merenda: il drago mangia i piani e il cattivo si arrende.",
+        "Il drago di {A} si siede sulla casa di Malumore e non si alza più. Il supercattivo si ritira."] },
+    "Riavvolgere il Tempo": { tag: "",
+      attacco: {
+        ok: ["{A} riavvolge dieci secondi e sposta il secchio di vernice: il capo tirapiedi ci finisce dentro. ¦ Buona la seconda.",
+          "I tirapiedi lanciano la rete, {A} torna indietro e si scansa: la seconda volta si impacchettano da soli."],
+        perde: ["{A} tiene premuto «indietro» per rivedere un rigore: il tempo si inceppa e il nastro interiore si spezza."],
+        ferito: ["{A} riavvolge a metà di uno starnuto: lo starnuto va avanti e indietro e il naso diventa un pomodoro."]
+      },
+      robot: {
+        ok: ["{A} riavvolge il robot fino al garage, fa sparire la chiave e lo lascia lì a cercarla.",
+          "Il robot fa un passo e {A} lo fa rifare all'indietro, poi avanti, poi indietro: gli viene il mal di mare."],
+        perde: ["{A} rifà l'attacco al robot trecento volte per farlo perfetto: il potere si consuma come una gomma."],
+        ferito: ["A forza di riavvolgere davanti al robot, {A} cammina all'indietro e saluta dicendo «oaic»."],
+        male: ["{A} riavvolge la fine della pennichella una volta dopo l'altra: il mantello resta sotto il cuscino."]
+      },
+      finale: ["{A} riporta Malumore al giorno in cui ebbe l'idea cattiva e gli offre un gelato. Idea scordata, città salva.",
+        "Malumore preme il bottone finale, {A} riavvolge: stavolta il bottone è un campanello, e risponde sua zia."] },
+    "Creare Campi di Forza": { tag: "",
+      attacco: {
+        ok: ["{A} copre la piazza con una cupola: le palle di fango dei tirapiedi rimbalzano e tornano sulle tute.",
+          "{A} chiude i tirapiedi in una bolla trasparente col loro stereo acceso: dopo tre canzoni si arrendono."],
+        perde: ["{A} chiude un riccio in un campo di forza: lui ci va in letargo e si tiene il potere fino a primavera."],
+        ferito: ["{A} alza la cupola troppo stretta e resta col naso schiacciato contro il vetro, tipo pesce d'acquario."]
+      },
+      robot: {
+        ok: ["{A} mette una bolla intorno al piede del robot: il gigante zoppica come con un secchio e si ferma.",
+          "Il robot tira un bidone, {A} alza lo scudo e il bidone rimbalza dritto sul suo naso di latta."],
+        perde: ["Il robot punta un trapano enorme sulla cupola: crac, e il potere di {A} va in frantumi come un piatto."],
+        ferito: ["{A} si chiude nella bolla con la zanzara più accanita della città: un'ora di punture senza uscita."],
+        male: ["{A} si chiude in una bolla con un libro e la coperta: niente rumori, niente guai, e non ne esce più."]
+      },
+      finale: ["{A} chiude Malumore in una cupola con un coro di bambini felici: si arrende in tre minuti. Città salva.",
+        "{A} fa rimbalzare sul campo di forza il raggio finale, che colpisce Malumore e lo rende gentile. Città salva."] },
+    "Viaggiare negli Specchi": { tag: "",
+      attacco: {
+        ok: ["{A} entra nella vetrina del panettiere ed esce dallo specchietto del furgone, con le chiavi in mano.",
+          "I tirapiedi si pettinano davanti al bar: {A} sbuca dallo specchio e grida «bu!». Mollano il macchinario."],
+        perde: ["Lo specchio si rompe mentre {A} è a metà strada: si esce sani, ma il passaggio va in mille pezzi."],
+        ferito: ["{A} sbaglia specchio ed esce nel salone del barbiere: metà testa rasata prima di riuscire a spiegarsi."]
+      },
+      robot: {
+        ok: ["{A} si affaccia dallo specchio retrovisore del robot e urla «attento!»: il pilota inchioda in mezzo alla via.",
+          "{A} alza un grande specchio davanti al robot, entra, esce dall'altra parte e gli stacca la spina alle spalle."],
+        perde: ["Il robot appanna tutti gli specchi col suo vapore: {A} ci sbatte il naso e il passaggio resta chiuso."],
+        ferito: ["{A} attraversa lo specchio deformante del luna park e ne esce con un braccio lungo e uno corto."],
+        male: ["{A} finisce nel camerino di un negozio durante i saldi, prova una tuta comodissima e va a casa con quella."]
+      },
+      finale: ["{A} attira Malumore davanti allo specchio e lo tira nel mondo al contrario, dove i cattivi fanno le pulizie.",
+        "{A} chiude Malumore dentro uno specchietto da borsetta e lo consegna ai pompieri. La città è salva."] },
+    "I Poteri di Captain Marvel": { tag: "r",
+      attacco: {
+        ok: ["{A} si alza in volo con le mani accese: i tirapiedi, abbagliati, si chiudono da soli nel furgone.",
+          "{A} spara un raggio nel motore del macchinario di Malumore, che si gonfia e scoppia in popcorn."],
+        perde: ["{A} accende tutti i lampioni della provincia per fare scena: finisce l'energia e non si ricarica più."],
+        ferito: ["La scarica di luce fa venire a {A} i capelli dritti: la mamma vuole spolverarci il lampadario."]
+      },
+      robot: {
+        ok: ["{A} afferra il robot per un'antenna, lo porta sopra le nuvole e lo lascia scendere col paracadute.",
+          "{A} diventa una cometa e gira attorno al robot finché il gigante, con la testa che gira, si sdraia."],
+        perde: ["Il robot succhia la luce dalle mani di {A} come da una presa: batteria a zero, per sempre."],
+        ferito: ["{A} frena tardi in volo e si stampa sul cartellone del dentifricio: un sorriso gigante sulla schiena."],
+        male: ["Arriva la bolletta di tutta quella luce: {A} la legge, sviene e il costume va nell'armadio."]
+      },
+      finale: ["{A} accende il cielo come a Capodanno e Malumore, che odia le feste, scappa sul primo treno. Città salva.",
+        "{A} prende la torre di Malumore in volo e la deposita in mezzo al mare. La città è salva."] },
+    "Creare Illusioni": { tag: "",
+      attacco: {
+        ok: ["{A} fa apparire un burrone in mezzo alla via: i tirapiedi frenano il camion e tornano indietro in punta.",
+          "Un finto Malumore creato da {A} ordina «tutti in ferie»: i tirapiedi partono con le pinne sotto il braccio."],
+        perde: ["{A} si fa un'illusione così bella, con la pensione a vita, che crede sia vera e scorda come si fa."],
+        ferito: ["{A} crea un divano finto, ci crede prima degli altri e piomba nel vuoto: il coccige protesta."]
+      },
+      robot: {
+        ok: ["{A} fa vedere al pilota un cartello «lavori in corso» lungo un chilometro: il robot fa il giro largo.",
+          "{A} crea un robot femmina che manda baci: il gigante la insegue fino al lago e ci finisce dentro."],
+        perde: ["Il robot porta gli occhiali da vista e ride dell'esercito finto di {A}: dopo quella figura, niente magie."],
+        ferito: ["{A} crea una finta nebbia e ci si perde: passa la notte abbracciando un cassonetto e prende il raffreddore."],
+        male: ["{A} crea un finto tramonto sul robot, si incanta a guardarlo e decide che da oggi fa solo quello."]
+      },
+      finale: ["{A} fa apparire una porta con scritto «Trono del mondo»: Malumore entra di corsa, ed è lo sgabuzzino.",
+        "{A} crea cento finte zie che chiedono a Malumore quando si sposa: si consegna da solo. La città è salva."] },
+    "Diventare Liquido": { tag: "",
+      attacco: {
+        ok: ["{A} passa sotto la porta del furgone, si ricompone dentro e nasconde la chiave nel calzino del capo.",
+          "I tirapiedi corrono: {A} si stende come una pozza sul marciapiede e li manda tutti a gambe all'aria."],
+        perde: ["{A} finisce nel secchio del lavapavimenti, che viene rovesciato nel tombino: il potere resta laggiù."],
+        ferito: ["{A} passa nel tubo del sifone e rientra con addosso un odore di cavolo lesso che non va via."]
+      },
+      robot: {
+        ok: ["{A} si infila negli ingranaggi del robot, che scivolano, slittano e si inceppano tutti insieme.",
+          "{A} scorre nella scatola dei fusibili del robot: un frizzo, un lampo e il gigante va in pausa."],
+        perde: ["Il sole di agosto fa evaporare {A} a metà: quando si ricompone, la trasformazione non c'è più."],
+        ferito: ["Il robot ha un radiatore bollente: {A} ci passa dentro e ne esce fumante come un raviolo."],
+        male: ["{A} si scioglie nella vasca da bagno con le candele e scopre che non vale la pena di ricomporsi."]
+      },
+      finale: ["{A} allaga il covo di Malumore fino al soffitto e poi si ricompone col telecomando in mano. Città salva.",
+        "{A} entra nella tubatura di Malumore e gli spruzza in faccia dalla doccia finché promette di smettere."] },
+    "La Spada Laser": { tag: "",
+      attacco: {
+        ok: ["Vzzz! {A} taglia le cinghie del macchinario, che rotola in discesa con i tirapiedi dietro.",
+          "I tirapiedi spengono i lampioni: {A} accende la spada e trova il ladro di lampadine sulla scala."],
+        perde: ["{A} affetta mortadelle per tutta la sagra: la spada si scarica e le pile di quel tipo non esistono."],
+        ferito: ["{A} fa il mulinello per darsi un tono e si taglia il mantello a frange, stile tenda del macellaio."]
+      },
+      robot: {
+        ok: ["{A} taglia le viti delle ginocchia: il robot si siede in piazza e non riesce più ad alzarsi.",
+          "{A} passa la spada sotto i piedi del robot, disegna un cerchio e il gigante sprofonda nel parcheggio."],
+        perde: ["Il robot ha una calamita: sfila la spada di mano a {A} e la usa come stuzzicadenti."],
+        ferito: ["{A} tiene la spada accesa troppo vicino: sopracciglia bruciacchiate e aria stupita da due giorni."],
+        male: ["{A} scopre che la spada gratina le lasagne in tre secondi e passa le serate così, col mantello da tovaglia."]
+      },
+      finale: ["{A} taglia a fette la macchina del giorno del giudizio e la serve a Malumore su un piatto. Lui si arrende.",
+        "{A} affetta la cintura di Malumore: per tenere su i pantaloni deve alzare le mani. La città è salva."] },
+    "Il Guanto di Thanos": { tag: "r",
+      attacco: {
+        ok: ["{A} schiocca le dita e metà del camion sparisce: i tirapiedi guidano in due su una ruota sola.",
+          "Uno schiocco di {A} e scompare metà delle tute grigie: i tirapiedi scappano in mutande."],
+        perde: ["{A} usa il guanto per far sparire metà delle pulci del cane: il guanto si scarica e si sbriciola."],
+        ferito: ["Il guanto è tre taglie in più: {A} lo tira con due braccia e si fa venire uno strappo alla spalla."]
+      },
+      robot: {
+        ok: ["{A} schiocca le dita e al robot resta una sola gamba: fa due saltelli e si sdraia in piazza.",
+          "Schiocco di {A}: sparisce metà del serbatoio, e il robot si ferma davanti al benzinaio."],
+        perde: ["{A} lascia il guanto sulla sedia del bar: il barista ci pulisce la macchina del caffè e finisce lì."],
+        ferito: ["{A} schiocca e sparisce metà dei calzini di casa: un piede al caldo, uno gelato."],
+        male: ["{A} fa sparire metà dei piatti sporchi, si siede sul divano col guanto ai piedi e non si alza più."]
+      },
+      finale: ["{A} schiocca le dita: sparisce la metà cattiva di Malumore e resta un nonno che pota le rose.",
+        "Schiocco di {A} e spariscono tutti i telecomandi del cattivo. Malumore si arrende: la città è salva."] },
+    "La Batmobile": { tag: "r",
+      attacco: {
+        ok: ["{A} preme il tasto rosso: la Batmobile spara una rete sui tirapiedi e suona il clacson soddisfatta.",
+          "{A} fischia e la Batmobile arriva in retromarcia: spinge il macchinario di Malumore nell'autolavaggio."],
+        perde: ["{A} lascia la Batmobile in seconda fila sotto il municipio: il carro attrezzi se la porta via."],
+        ferito: ["{A} preme il tasto sbagliato: il sedile parte verso il cielo e l'atterraggio è su un tendone."]
+      },
+      robot: {
+        ok: ["{A} lancia la Batmobile in tondo col cavo al traino: il robot si arrotola e cade come un salame.",
+          "{A} accende gli abbaglianti dritti nelle lenti del robot, che si copre gli occhi e va a sbattere."],
+        perde: ["{A} mette il diesel nella Batmobile, che voleva altro: un colpo di tosse davanti al robot, e basta."],
+        ferito: ["{A} chiude il mantello nella portiera e parte a razzo: lo strascico spazza tre vie e torna grigio."],
+        male: ["{A} parcheggia la Batmobile in riva al mare, reclina il sedile e scopre che non serve altro. Tuta nel baule."]
+      },
+      finale: ["{A} accende i razzi e insegue Malumore finché lui, senza fiato, si arrende su una panchina. Città salva.",
+        "{A} schiaccia il tasto che nessuno osava: la Batmobile aspira Malumore nel portabagagli. La città è salva."] },
+    "Entrare nei Sogni": { tag: "",
+      attacco: {
+        ok: ["{A} entra nel sogno di Malumore e gli mostra la città già distrutta: lui resta a letto soddisfatto.",
+          "{A} si infila nel pisolino del capo tirapiedi e gli urla «sciopero!»: al risveglio non muove un dito."],
+        perde: ["{A} entra nel sogno di un neonato, che piange e sbatte la porta: l'accesso ai sogni resta chiuso."],
+        ferito: ["{A} si addormenta sul pavimento per entrare in un sogno e si sveglia col rilievo delle piastrelle."]
+      },
+      robot: {
+        ok: ["{A} si infila nel sonnellino del pilota e gli fa sognare un prato: il robot si sdraia anche lui.",
+          "Nel sogno del pilota {A} fa la sveglia: lui si alza di colpo, batte la testa e spegne tutto."],
+        perde: ["Il pilota beve quattro caffè e non chiude più occhio: {A} aspetta mesi e il potere si arrugginisce."],
+        ferito: ["Nel sogno del pilota {A} deve fare l'interrogazione di matematica: si sveglia sudando."],
+        male: ["{A} si addormenta in un sogno bellissimo con la spiaggia e decide di restare lì, mantello compreso."]
+      },
+      finale: ["{A} regala a Malumore un sogno in cui tutti lo abbracciano: al risveglio non vuole più fare danni.",
+        "{A} entra nel sogno di Malumore e gli fa dire la password a voce alta. Spento tutto, città salva."] },
+    "L'Onda Energetica di Goku": { tag: "r",
+      attacco: {
+        ok: ["{A} urla così a lungo che i tirapiedi si avvicinano a chiedere se va tutto bene: e lì parte il botto.",
+          "Una luce azzurra esce dalle mani di {A} e manda il macchinario sul tetto del supermercato."],
+        perde: ["{A} carica l'onda dalle nove a cena: la mamma chiama, l'energia evapora e non si riaccende più."],
+        ferito: ["L'onda parte al contrario e spedisce {A} dentro la siepe: foglie nel costume fino a domenica."]
+      },
+      robot: {
+        ok: ["{A} lancia l'onda sotto i piedi del robot, che decolla come un tappo e atterra nel campo di broccoli.",
+          "{A} centra il robot in pieno petto: si spengono le luci e dalla pancia cade il pilota con le ciabatte."],
+        perde: ["{A} sbaglia una sillaba dell'urlo davanti al robot: esce una bolla di sapone, e il potere va con lei."],
+        ferito: ["Dopo il colpo i capelli di {A} restano gialli e dritti: al semaforo lampeggiano."],
+        male: ["{A} si sgola contro il robot e scopre una voce da teatro: feste di piazza, e il mantello fa da sipario."]
+      },
+      finale: ["{A} carica l'onda per tre giorni: Malumore, stanco di aspettare, si arrende. La città è salva.",
+        "{A} spazza via il covo con un'onda azzurra: a Malumore restano il pigiama e il cuscino. Città salva."] },
+    "Lo Sguardo di Medusa": { tag: "",
+      attacco: {
+        ok: ["{A} guarda i tirapiedi, che restano di pietra in posa da ballo: i turisti li fotografano per un'ora.",
+          "{A} pietrifica il capo con il telecomando a mezz'aria: i piccioni ci costruiscono il nido."],
+        perde: ["{A} si mette gli occhiali da sole del mercato per fare scena: la pietra resta imprigionata nelle lenti."],
+        ferito: ["I serpenti in testa a {A} si annodano tra loro: due ore di spazzola e strilli."]
+      },
+      robot: {
+        ok: ["{A} fissa il pilota dal finestrino: lui diventa di sasso coi piedi sul freno. Robot fermo.",
+          "Lo sguardo di {A} trasforma le ginocchia del robot in marmo: il gigante fa da monumento in piazza."],
+        perde: ["{A} si vede nello specchietto del robot e resta di pietra: quando si scioglie, lo sguardo è normale."],
+        ferito: ["Un serpente di {A} si offende col robot e per giorni mordicchia le orecchie di chi l'ha in testa."],
+        male: ["Il serpentello preferito di {A} vuole dormire in braccio: per non svegliarlo, niente più imprese."]
+      },
+      finale: ["{A} fa di Malumore una statua con la lingua di fuori e la mette in piazza. La città è salva.",
+        "{A} fa diventare di pietra la macchina finale: Malumore la spinge a mano, si stanca e si arrende."] },
+    "Il Tocco di Re Mida": { tag: "",
+      attacco: {
+        ok: ["{A} tocca il camion dei tirapiedi: ora è d'oro massiccio e sprofonda nell'asfalto fino ai finestrini.",
+          "{A} sfiora le tute dei tirapiedi, che diventano d'oro: troppo pesanti, restano piantati come birilli."],
+        perde: ["{A} si gratta il naso col dito magico, si ferma giusto in tempo e giura di non usarlo mai più."],
+        ferito: ["{A} stringe il panino della pausa: oro. Il pranzo salta e lo stomaco brontola davanti a tutti."]
+      },
+      robot: {
+        ok: ["{A} indora un solo piede del robot: troppo pesante, il gigante gira in tondo come un compasso.",
+          "{A} tocca il telecomando del capo, che diventa un lingotto: non ha più tasti e il robot si spegne."],
+        perde: ["Il robot è di ottone: {A} lo tocca e il potere, confuso da tanto luccichio, se ne resta lì dentro."],
+        ferito: ["{A} si appoggia al mantello, che si fa d'oro: per spostarsi serve un carrello della spesa."],
+        male: ["{A} indora per sbaglio la tuta: pesa un quintale, non entra nessuno, e fa il soprammobile in salotto."]
+      },
+      finale: ["{A} trasforma tutto il covo di Malumore in oro: lui lo lucida giorno e notte e scorda di essere cattivo.",
+        "{A} indora le scarpe di Malumore: inchiodato dal peso, non gli resta che arrendersi. La città è salva."] },
+    "Una Voce a cui Tutti Obbediscono": { tag: "r",
+      attacco: {
+        ok: ["{A} dice «seduti» e i tirapiedi si siedono sull'asfalto, insieme a tutta la fila alla posta.",
+          "«A casa e a letto!» tuona {A}: i tirapiedi si mettono il pigiama e spengono le luci."],
+        perde: ["{A} comanda «zitti tutti», compresa la propria gola: il potere obbedisce e non parla più."],
+        ferito: ["{A} grida ai tirapiedi «saltate», ma obbedisce tutto il quartiere: dal piano di sopra piove un lampadario."]
+      },
+      robot: {
+        ok: ["{A} ordina al pilota di fare la riverenza: il robot si piega in avanti e resta incastrato.",
+          "«Rimetti tutto com'era!» dice {A}, e il robot, mortificato, risistema le fioriere una a una."],
+        perde: ["Il pilota porta i tappi: la voce di {A} si spacca contro la gomma e non torna."],
+        ferito: ["{A} urla al robot finché la voce fa il fischio della teiera: mezzo quartiere corre a spegnere il gas."],
+        male: ["{A} dice alla città «lasciatemi in pace»: obbediscono tutti, e il mantello resta a fare la polvere."]
+      },
+      finale: ["{A} ordina a Malumore «chiedi scusa e vai a zappare»: lui obbedisce. La città è salva.",
+        "{A} fa dire a Malumore «sono un tenerone» in diretta. Non si riprende più e la città è salva."] },
+    "Scambiarsi di Corpo": { tag: "",
+      attacco: {
+        ok: ["{A} entra nel corpo del capo tirapiedi e ordina: «Tutti a casa, offro la pizza». Obbediscono.",
+          "{A} si scambia con un piccione, legge il piano dal davanzale e torna in tempo per staccare la spina."],
+        perde: ["{A} si scambia col gatto del bar, che coi superpoteri in zampa rifiuta di restituirli."],
+        ferito: ["{A} riprende il suo corpo dopo che il tirapiedi ci ha mangiato tre peperonate. ¦ Che notte."]
+      },
+      robot: {
+        ok: ["{A} si trasferisce nel robot, fa un inchino alla piazza e va a mettersi da solo nel cassone dei rottami.",
+          "{A} finisce nel corpo del pilota, apre il libretto di istruzioni e preme «spegni per le ferie»."],
+        perde: ["{A} si scambia con la lavatrice del robot: ci vogliono ore per uscire, e il potere resta nel cestello."],
+        ferito: ["Nel corpo del robot {A} sbatte il ginocchio al campanile, e il dolore torna a casa insieme."],
+        male: ["{A} si scambia col bradipo dello zoo, ci sta comodissimo e chiede di restare: le imprese finiscono lì."]
+      },
+      finale: ["{A} entra in Malumore, va in TV e annuncia: «Mi arrendo e chiedo scusa». Poi torna nel suo corpo.",
+        "{A} scambia Malumore con un pesce rosso: il supercattivo ora fa le bolle in salotto. La città è salva."] },
+    "Moltiplicare le Cose": { tag: "",
+      attacco: {
+        ok: ["{A} moltiplica una buccia di banana per mille: i tirapiedi pattinano fino al fiume.",
+          "{A} fa di un tombino una ventina: il camion dei cattivi trova solo buchi e si arrende."],
+        perde: ["{A} moltiplica il proprio potere per mille: ogni pezzetto è così piccolo che non raddoppia una briciola."],
+        ferito: ["{A} moltiplica le scarpe e ci finisce sotto: due giorni a cercare quelle giuste con i piedi gonfi."]
+      },
+      robot: {
+        ok: ["{A} moltiplica i piedi del robot: con sei gambe inciampa e si annoda come un polpo.",
+          "{A} fa mille copie del telecomando: il pilota preme quello sbagliato per tutto il pomeriggio."],
+        perde: ["Il robot fotocopia {A}: il potere va tutto alla copia, che ringrazia e parte per le Maldive."],
+        ferito: ["{A} moltiplica i bulloni e il mucchio crolla addosso: la tuta tintinna a ogni passo."],
+        male: ["{A} moltiplica le lasagne e apre la porta a tutto il rione: cena infinita, mantello sotto la pentola."]
+      },
+      finale: ["{A} moltiplica le zie di Malumore per cento: tutte chiedono di vederlo mangiare. Si arrende.",
+        "{A} fa di una sola puzzola un intero zoo nel covo: Malumore fugge oltre confine. La città è salva."] },
     "Urlo Supersonico": { tag: "r",
       attacco: {
         ok: ["{A} urla «PRANZO!» e i tirapiedi mollano i macchinari e corrono a tavola. ¦ Era lunedì.",
@@ -750,6 +1198,422 @@ window.SG_ASTA_SUPERPOTERI = {
       },
       finale: ["{A} imita la mamma del cattivo: «A letto, subito!». Malumore obbedisce e il piano salta. Vinto!",
         "Con la voce di Malumore, {A} annulla in diretta tutti i suoi piani e il cattivo resta senza parole."] },
+    "La Frusta di Catwoman": { tag: "",
+      attacco: {
+        ok: ["{A} schiocca la frusta e sfila il telecomando al capo: il macchinario parte in retromarcia verso casa.",
+          "{A} aggancia le caviglie di tre tirapiedi in un colpo solo e li trascina fino al banco dei salumi."],
+        perde: ["{A} aggancia il paraurti di un autobus per fare scena: la frusta parte per il capolinea e non torna."],
+        ferito: ["{A} fa roteare la frusta e si impacchetta le gambe come un arrosto: mezz'ora a saltellare in piazza."]
+      },
+      robot: {
+        ok: ["{A} lega con la frusta le ginocchia del robot: il gigante fa due saltelli e si sdraia a pensarci.",
+          "{A} dondola da un lampione all'altro e strappa al robot il tappo dell'olio: lui si ferma, a secco."],
+        perde: ["{A} avvolge la frusta intorno al braccio del robot, che la scambia per uno spaghetto e la mangia."],
+        ferito: ["Lo schiocco di {A} torna indietro e si porta via il fondo del costume. ¦ Arietta."],
+        male: ["{A} scopre che la frusta fa girare le trottole dei bambini e resta ai giardinetti: mantello in soffitta."]
+      },
+      finale: ["{A} aggancia Malumore per la cintura e lo appende al campanile finché firma la resa. La città è salva.",
+        "Con un solo schiocco {A} strappa la leva della macchina finale a Malumore. Lui sviene: città salva."] },
+    "Scavare come una Talpa": { tag: "",
+      attacco: {
+        ok: ["{A} scava sotto i tirapiedi: spariscono nel cunicolo e sbucano dentro la farmacia comunale.",
+          "{A} sbuca alle spalle dei tirapiedi e porta via i fili del macchinario come spaghetti."],
+        perde: ["{A} scava troppo giù e trova le fognature: odore, resa, e il potere resta là sotto."],
+        ferito: ["{A} sbuca sotto i fari dello stadio, non vede niente e centra in pieno il chiosco dei gelati."]
+      },
+      robot: {
+        ok: ["{A} scava una voragine davanti al robot: il gigante ci mette il piede e affonda fino alla pancia.",
+          "Il robot cerca {A} per terra: da sotto spunta un piccone, gli buca la suola e il gigante si sgonfia."],
+        perde: ["{A} sbuca proprio sotto il piede del robot: il tunnel crolla e si porta giù il potere."],
+        ferito: ["{A} scava al buio e sbuca nella cantina della zia: barattolo di conserva sul naso."],
+        male: ["{A} scopre che nel sottosuolo ci sono tartufi: cambia mestiere, col mantello a mo' di sacco."]
+      },
+      finale: ["{A} scava sotto il covo di Malumore finché quello sprofonda in cantina. La città è salva.",
+        "{A} sbuca nel letto di Malumore alle quattro di notte: lui promette tutto pur di dormire."] },
+    "Comandare la Carta": { tag: "",
+      attacco: {
+        ok: ["{A} scatena i volantini del supermercato: i tirapiedi non vedono più niente e finiscono nel fosso.",
+          "{A} avvolge i tirapiedi in trenta rotoli di carta igienica: mummie in fila davanti al bar."],
+        perde: ["Scoppia un temporale: la carta di {A} diventa pappa, e il potere si spappola con lei."],
+        ferito: ["{A} comanda la carta moschicida e se la spalma in faccia: due giorni con tre mosche sul naso."]
+      },
+      robot: {
+        ok: ["{A} manda al robot un aeroplanino dritto in un ingranaggio: un biglietto del cinema lo inceppa tutto.",
+          "{A} seppellisce il robot di moduli in triplice copia: il gigante si siede e cerca una penna."],
+        perde: ["Il robot ha un tritacarte nella pancia: inghiotte tutto quello che {A} comanda, potere compreso."],
+        ferito: ["{A} chiama tutta la carta del quartiere e arriva anche quella vetrata: si gratta via un sopracciglio."],
+        male: ["{A} fa volare il modulo della nonna fino allo sportello giusto: ora fa pratiche, e il mantello è archiviato."]
+      },
+      finale: ["{A} fa del piano di Malumore un cappello di carta e glielo cala sugli occhi. La città è salva.",
+        "{A} sommerge il covo di Malumore di bollette arretrate. Lui fugge all'estero: la città è salva."] },
+    "Rendere Tutto Scivoloso": { tag: "",
+      attacco: {
+        ok: ["{A} rende il viale burroso: i tirapiedi pattinano fino al banco del pesce, tutti in coda.",
+          "Il macchinario del Dottor Malumore scivola sul pavimento di {A} e torna dritto in magazzino."],
+        perde: ["{A} rende scivoloso anche il proprio potere: gli scappa di mano giù per la fogna."],
+        ferito: ["{A} scivola sul proprio burro e fa la spaccata in mezzo al mercato: costume in due pezzi."]
+      },
+      robot: {
+        ok: ["{A} unge i piedi del robot: spaccata perfetta, e il gigante resta lì, imbarazzato.",
+          "{A} fa scivoloso il ponte: il robot parte sul sedere e fa tutto il giro della città fino al deposito."],
+        perde: ["Il robot ha i chiodi sotto le scarpe: {A} spreca fino all'ultima goccia di scivolo."],
+        ferito: ["{A} rende scivolosa la strada e non riesce più a fermarsi: passa la notte girando in rotonda."],
+        male: ["{A} fa del corridoio una pista di curling: arrivano i vicini, nasce un torneo, e il mantello lucida la pista."]
+      },
+      finale: ["{A} rende scivolosa la poltrona di Malumore: lui parte e non si ferma più fino al confine.",
+        "{A} imburra tutto il covo di Malumore: ogni leva scappa di mano, lui piange e si arrende."] },
+    "Far Tornare Bambini": { tag: "",
+      attacco: {
+        ok: ["{A} fa tornare i tirapiedi all'asilo: chiedono la merenda e litigano per la paletta rossa.",
+          "Il capo dei tirapiedi ha di colpo cinque anni: {A} gli offre un palloncino e lui spegne il macchinario."],
+        perde: ["{A} punta il potere sul suo riflesso in vetrina: fa il riposino, si sveglia e il trucco è scordato."],
+        ferito: ["I tirapiedi tornati piccoli vogliono giocare: {A} finisce la giornata con le trecce fatte col chewing gum."]
+      },
+      robot: {
+        ok: ["{A} rende bambino il pilota: smette di marciare e usa il robot per fare il girotondo.",
+          "Il pilota del robot torna in prima elementare e non arriva più ai pedali: {A} gli canta la ninna nanna."],
+        perde: ["{A} scarica il potere sul robot, che diventa un robottino a molla: carino, ma il raggio è finito."],
+        ferito: ["Il pilota bambino scambia {A} per un peluche e lo stringe col braccio meccanico: costume stropicciato."],
+        male: ["{A} ringiovanisce tutto il centro anziani e adesso fa da baby-sitter a ottanta bambini: addio tetti."]
+      },
+      finale: ["{A} fa tornare Malumore a sei anni e gli insegna a condividere. Da grande sarà vigile: città salva.",
+        "{A} porta Malumore bambino sullo scivolo: non vuole più scendere, e la città è salva."] },
+    "Far Dimenticare le Cose": { tag: "",
+      attacco: {
+        ok: ["{A} cancella il piano ai tirapiedi: «Che ci facciamo qui?» e vanno a comprare il pane.",
+          "I tirapiedi scordano di essere cattivi: {A} li trova a potare le siepi del parco, felici."],
+        perde: ["{A} prova il potere davanti allo specchio e dimentica di averlo. ¦ Peccato."],
+        ferito: ["{A} sbaglia mira e scorda dove ha lasciato i pantaloni: li cerca in mutande per mezza giornata."]
+      },
+      robot: {
+        ok: ["{A} fa scordare al robot la destinazione: il gigante chiede informazioni e torna a casa.",
+          "{A} fa dimenticare al pilota come si guida: il robot si ferma in mezzo alla rotonda a pensare."],
+        perde: ["{A} fa scordare al robot vent'anni di memoria: per lo sforzo anche il potere dimentica come si fa."],
+        ferito: ["Il robot riflette il raggio: {A} dimentica il proprio nome e al bar paga il caffè a tutti."],
+        male: ["{A} dimentica per sbaglio a cosa serve quel mantello, ci si asciuga le mani e va al corso di ceramica."]
+      },
+      finale: ["{A} fa dimenticare a Malumore di essere cattivo: ora organizza la sagra del paese.",
+        "{A} cancella a Malumore tutte le password del covo: non entra più e si arrende sullo zerbino."] },
+    "Trasformare le Cose in Cioccolato": { tag: "",
+      attacco: {
+        ok: ["{A} trasforma il cannone dei tirapiedi in cioccolato: loro mollano l'attacco e lo leccano.",
+          "{A} fa di cioccolato le ruote del camion dei cattivi: a mezzogiorno il camion si accascia in pozza."],
+        perde: ["{A} si mangia un tombino di fondente ancora caldo di magia: indigestione, e il potere va giù col boccone."],
+        ferito: ["{A} si appoggia a una panchina di cioccolato al sole: fondo del costume marrone per una settimana."]
+      },
+      robot: {
+        ok: ["{A} trasforma il piede del robot in gianduia: i bambini lo mangiano e il gigante va giù di lato.",
+          "Il robot diventa tutto al latte: {A} aspetta mezz'ora e il sole lo scioglie nella fontana."],
+        perde: ["{A} insiste contro la corazza antimagia del robot, e il potere si spezza in due come una tavoletta."],
+        ferito: ["{A} tocca il robot e anche il proprio mantello si fa cioccolato: se lo mangia il cane del barbiere."],
+        male: ["{A} trasforma i fermacarte in praline e apre una cioccolateria: il mantello diventa un grembiule."]
+      },
+      finale: ["{A} trasforma la macchina del giorno del giudizio in un uovo di Pasqua. La sorpresa è la resa.",
+        "{A} fa di cioccolato tutto il covo di Malumore: il sole lo scioglie e lui resta lì, appiccicato."] },
+    "Comandare la Propria Ombra": { tag: "",
+      attacco: {
+        ok: ["L'ombra di {A} passa sotto la porta del camion e fa il nodo ai lacci dei tirapiedi.",
+          "{A} fa allungare l'ombra fino al capo dei tirapiedi: lui urla «un mostro!» e scappa col camion."],
+        perde: ["L'ombra, stufa di ordini, si trasferisce a Cesena: {A} non la vede più."],
+        ferito: ["A mezzogiorno l'ombra è cortissima e tira per i piedi: {A} passa il pomeriggio a saltellare come un grillo."]
+      },
+      robot: {
+        ok: ["L'ombra di {A} fa lo sgambetto al gigante, che cade addosso al distributore di benzina chiuso.",
+          "{A} manda l'ombra a coprire le telecamere del robot: il gigante crede sia notte e va a dormire."],
+        perde: ["I fari del robot illuminano tutto: l'ombra di {A} sparisce e non torna."],
+        ferito: ["L'ombra si offende e si vendica: fa inciampare {A} sul marciapiede con una mossa studiata."],
+        male: ["L'ombra sfida {A} a briscola e vince sempre: per la rivincita si rimanda ogni missione."]
+      },
+      finale: ["L'ombra di {A} si infila sotto il letto di Malumore e fa «buu» fino alla resa. La città è salva.",
+        "{A} fa diventare l'ombra lunga come una torre: Malumore crede sia un titano e consegna le chiavi."] },
+    "Far Dire la Verità": { tag: "",
+      attacco: {
+        ok: ["{A} chiede ai tirapiedi il codice del macchinario: lo gridano in coro, più la taglia delle mutande.",
+          "Sotto il potere di {A} i tirapiedi ammettono che odiano la tuta grigia: se la tolgono e vanno al mare."],
+        perde: ["{A} chiede allo specchio «sono forte?», sente un «mica tanto» e il potere, offeso, non si fa più vivo."],
+        ferito: ["La verità rimbalza: {A} dice alla portinaia che il minestrone fa pena, e per scusarsi perde la voce."]
+      },
+      robot: {
+        ok: ["{A} chiede al robot dov'è il punto debole: «Sotto l'ascella, soffro il solletico». Il resto è facile.",
+          "{A} fa confessare al pilota che ha paura di volare in alto: scende piangendo dalla cabina."],
+        perde: ["{A} insiste a chiedere al robot la verità sul senso della vita: la risposta manda in tilt il potere."],
+        ferito: ["{A} vuole la verità dal robot, che la urla al megafono: «Quel costume era una tenda!». Orgoglio a pezzi."],
+        male: ["Senza volerlo {A} confessa in diretta che preferisce la briscola agli eroi: e a briscola si dedica."]
+      },
+      finale: ["{A} fa dire a Malumore che voleva solo un applauso. La piazza glielo fa e lui smette: città salva.",
+        "{A} costringe Malumore a leggere in piazza il suo diario segreto. Scappa per sempre: città salva."] },
+    "Pesare Quanto un Elefante": { tag: "",
+      attacco: {
+        ok: ["{A} si siede sul camion dei tirapiedi: quattro ruote piatte e nessuno si muove più.",
+          "I tirapiedi aprono un tombino: {A} ci si mette sopra e da lì non si alza più niente."],
+        perde: ["{A} sfonda l'ascensore del municipio: il peso se ne va col soffitto e non torna."],
+        ferito: ["{A} si siede su una panchina, la sfonda e gira fino a sera con una stecca infilata nei pantaloni."]
+      },
+      robot: {
+        ok: ["{A} si siede sull'alluce del robot, che resta inchiodato e piagnucola per un quarto d'ora.",
+          "Il robot solleva {A} col braccio: il braccio si piega fino a terra e il gigante si scusa."],
+        perde: ["{A} si pesa sulla bilancia del robot, che segna «errore»: il potere va in tilt e se ne va."],
+        ferito: ["{A} salta sulla testa del robot: contraccolpo, e il collo sparisce nel colletto come una tartaruga."],
+        male: ["{A} scopre il sumo, si allena a mangiare risotto e lascia il mantello sulla pedana."]
+      },
+      finale: ["{A} si siede sulla macchina finale di Malumore: diventa una sottiletta, e la città è salva.",
+        "{A} si accomoda sul supercattivo finché firma la resa: firma in meno di un minuto."] },
+    "Mani di Colla": { tag: "",
+      attacco: {
+        ok: ["{A} stringe la mano al capo tirapiedi e non la molla: lo porta a spasso fino a resa completa.",
+          "{A} acchiappa i droni al volo, uno per dito: ora ha dieci ventilatori e i tirapiedi scappano dal vento."],
+        perde: ["{A} si lava le mani col solvente della carrozzeria per staccarsi un gelato: colla finita, per sempre."],
+        ferito: ["{A} si scorda la colla e si gratta la testa: ora gira col gomito in aria come chi chiede la parola."]
+      },
+      robot: {
+        ok: ["{A} appiccica le due mani del robot fra loro mentre applaude: resta a pregare in mezzo alla strada.",
+          "{A} si attacca alla leva del freno da fuori e tira: il robot inchioda col muso sul fioraio."],
+        perde: ["Il robot è tutto unto di olio: {A} scivola venti volte e la colla si riempie di pelucchi, inutile."],
+        ferito: ["{A} resta col palmo sul robot che passeggia: gita di tre ore appesi a un gigante, e il braccio si addormenta."],
+        male: ["{A} si incolla al divano col telecomando in mano e scopre che non ha nessuna fretta di staccarsi. Mai più."]
+      },
+      finale: ["{A} appiccica Malumore alla sua poltrona girevole e la fa girare finché firma la resa. La città è salva.",
+        "{A} incolla tutti i bottoni della macchina finale e le scarpe di Malumore al pavimento. La città è salva."] },
+    "Trasformare Tutto in Gomma": { tag: "",
+      attacco: {
+        ok: ["{A} fa diventare di gomma la strada: i tirapiedi rimbalzano fin sopra il tendone del circo.",
+          "Il macchinario di Malumore tocca le mani di {A} e diventa una papera che fischia quando la schiacci."],
+        perde: ["{A} fa di gomma il pavimento di casa: il potere rimbalza una volta, prende la finestra e va verso il mare."],
+        ferito: ["{A} mette il piede sul suo stesso marciapiede molle e rimbalza fino al secondo piano."]
+      },
+      robot: {
+        ok: ["{A} rende di gomma le ginocchia del robot: il gigante molleggia, sbadiglia e si accascia.",
+          "{A} fa della strada un trampolino: il gigante parte e atterra nel campo di zucchine."],
+        perde: ["Il robot ha una racchetta gigante: ribatte il colpo di {A} e il potere finisce dentro una pallina."],
+        ferito: ["{A} tocca il proprio gomito e ora si piega al contrario: per grattarsi serve un piano."],
+        male: ["{A} rende di gomma tutta la casa, rimbalza dal letto al frigo e non vuole altro nella vita."]
+      },
+      finale: ["{A} fa di gomma il covo e Malumore rimbalza da un muro all'altro finché giura di smettere.",
+        "Il bottone finale diventa di gomma nelle mani di {A}: Malumore preme e non succede niente. Città salva."] },
+    "Far Cantare la Gente": { tag: "r",
+      attacco: {
+        ok: ["{A} fa cantare il capo tirapiedi: il piano segreto esce in rima, con ritornello e indirizzo.",
+          "{A} fa attaccare ai tirapiedi il coro degli alpini: non possono smettere e lasciano cadere gli attrezzi."],
+        perde: ["{A} fa cantare il gallo alle tre di notte: il quartiere scaccia via il potere a ciabattate, e non torna."],
+        ferito: ["Il canto rimbalza su un portone e {A} parla solo in melodramma: per un caffè ci vuole un'ora."]
+      },
+      robot: {
+        ok: ["{A} fa intonare al pilota una ninna nanna: al terzo verso si addormenta sui comandi e il robot si siede.",
+          "Il robot diventa tenore e apre le braccia per l'acuto: {A} gli sfila la batteria dall'ascella."],
+        perde: ["{A} prova a far cantare il robot, che stona talmente da spaccare il potere come un bicchiere."],
+        ferito: ["Il robot canta un acuto proprio nell'orecchio di {A}: fischio nelle orecchie e tutti i discorsi al volume zio."],
+        male: ["{A} mette su un coro di tirapiedi: prove ogni giorno, tournée in autunno, e il mantello fa da stendardo."]
+      },
+      finale: ["{A} fa cantare a Malumore tutte le sue colpe in diretta: si vergogna e lascia la città per sempre.",
+        "{A} costringe Malumore a cantare il piano al contrario: la macchina capisce e si smonta. La città è salva."] },
+    "Farsi Ubbidire dai Cani": { tag: "",
+      attacco: {
+        ok: ["{A} fischia e arrivano venti bassotti che si siedono sul telecomando del capo: macchinario bloccato.",
+          "Un branco di cani ubbidienti a {A} ruba le ciabatte ai tirapiedi, che saltellano a casa scalzi."],
+        perde: ["{A} ordina «prendi il potere» per gioco: il cane del macellaio lo afferra, lo seppellisce e nega."],
+        ferito: ["Sessanta cani felici salutano {A} tutti insieme: una montagna di code e il costume zuppo di bave."]
+      },
+      robot: {
+        ok: ["{A} manda dieci cani a scavare sotto i piedi del robot, che affonda fino alle cosce.",
+          "Un alano gigante amico di {A} si siede sul piede del robot, che non riesce più a sollevarlo."],
+        perde: ["Il robot suona un fischietto a ultrasuoni: i cani scappano e non riconoscono più la voce di {A}."],
+        ferito: ["Un barboncino scambia la gamba di {A} per un albero davanti a tutto il quartiere."],
+        male: ["{A} si porta a casa la cucciolata, il mantello fa da cuccia e da quel momento si occupa solo di pappe."]
+      },
+      finale: ["{A} manda cento cani nel covo: Malumore, leccato in faccia per un'ora, si arrende. Città salva.",
+        "Il mastino di turno ruba i pantaloni a Malumore davanti a tutti: {A} non deve nemmeno battere le mani."] },
+    "Far Camminare i Mobili": { tag: "",
+      attacco: {
+        ok: ["{A} chiama il comò della zia: avanza coi cassetti aperti e i tirapiedi ci inciampano uno dopo l'altro.",
+          "{A} manda un divano a tre posti sotto i tirapiedi: ci sprofondano e nessuno riesce più a rialzarsi."],
+        perde: ["{A} dà dell'usato al comò: i mobili si offendono, tornano a casa e non muovono più una gamba."],
+        ferito: ["La sedia obbedisce con troppo slancio: si infila sotto {A} e parte a razzo giù per la discesa."]
+      },
+      robot: {
+        ok: ["{A} manda cento sedie da giardino sotto i piedi del robot, che cade come su un tappeto di biglie.",
+          "{A} piazza un armadio a sei ante davanti al robot, che ci entra: clac, chiuso tra le giacche."],
+        perde: ["La libreria di {A} finisce in briciole sotto il robot: gli altri mobili, per solidarietà, si fermano."],
+        ferito: ["{A} cavalca il letto a castello contro il robot e a ogni buca dà una testata al piano di sopra."],
+        male: ["{A} si fa portare in giro dal letto, scopre che è molto meglio di volare e non mette più la tuta."]
+      },
+      finale: ["{A} fa inghiottire Malumore dal suo stesso divano, tra le briciole e le monetine. La città è salva.",
+        "{A} manda mille sedie attorno a Malumore a dirgli «siediti e pensaci»: ci pensa e smette."] },
+    "Vista a Raggi X": { tag: "",
+      attacco: {
+        ok: ["{A} vede dentro il furgone il piano dentro un panino e lo detta ai carabinieri.",
+          "{A} vede attraverso il muro che il capo dorme: entra, gli sfila il telecomando e se ne va in punta."],
+        perde: ["{A} fissa per gioco le lastre del dentista: gli occhi si spaventano e non guardano più dentro niente."],
+        ferito: ["{A} vede in anticipo tutti i regali di Natale e la mamma lo scopre: un mese di lavaggio piatti."]
+      },
+      robot: {
+        ok: ["{A} scruta la pancia del robot, trova il tappo di sughero che tiene tutto insieme e lo stappa.",
+          "{A} vede il manuale chiuso nel cassetto del pilota: a pagina tre c'è scritto dove si spegne il robot. Clic."],
+        perde: ["Il robot è foderato di piombo: {A} si sforza tanto che gli occhi tornano normali per sempre."],
+        ferito: ["{A} guarda nel cassetto del pilota e vede il disordine più brutto del mondo: non dorme da allora."],
+        male: ["{A} scopre di poter trovare le chiavi di chiunque: la città fa la coda, e le imprese si fermano."]
+      },
+      finale: ["{A} vede nel muro il cavo del bottone finale e lo stacca mentre Malumore fa il discorso. Città salva.",
+        "{A} vede il diario segreto di Malumore e lo legge forte: lui scappa per la vergogna."] },
+    "Una Colonna Sonora Addosso": { tag: "r",
+      attacco: {
+        ok: ["Dietro i tirapiedi parte la musica da film horror di {A}: urlano e corrono in quattro direzioni.",
+          "La marcia trionfale parte da sola e {A} entra in scena così bene che il capo consegna il telecomando."],
+        perde: ["{A} fa partire la sigla in biblioteca: un «sssh» così potente che la musica non riparte più."],
+        ferito: ["La musica di suspense tradisce il nascondiglio: {A} si becca addosso un secchio di gesso."]
+      },
+      robot: {
+        ok: ["Addosso a {A} parte un valzer: il robot non resiste, fa tre giri e si accascia con la testa che gira.",
+          "Una musica triste esce da {A}: il pilota ripensa al primo amore e scende dal robot per telefonare."],
+        perde: ["Il robot ha un impianto stereo più grosso: copre tutto e la musica di {A} si zittisce, umiliata."],
+        ferito: ["Una canzone da spiaggia si incastra nelle orecchie di {A} e suona tutta la notte, a volume pieno."],
+        male: ["La musica di {A} parte romantica davanti al gelataio: ci si innamora, ci si sposa e le imprese finiscono lì."]
+      },
+      finale: ["{A} fa partire la musica dei titoli di coda: Malumore capisce, fa l'inchino e se ne va. Città salva.",
+        "{A} fa suonare un liscio irresistibile: Malumore balla, molla il telecomando e la città è salva."] },
+    "Lanciare Spaghetti dalle Mani": { tag: "",
+      attacco: {
+        ok: ["{A} spara una ragnatela di spaghetti al dente: i tirapiedi, impigliati, assaggiano e si arrendono.",
+          "{A} inonda il macchinario di pasta al sugo: gli ingranaggi slittano e tutto va in tilt."],
+        perde: ["{A} lancia tanti spaghetti in un colpo che finisce la scorta: restano solo stelline da minestra."],
+        ferito: ["{A} spara contro vento e si ritrova il sugo in faccia e gli spaghetti nelle orecchie."]
+      },
+      robot: {
+        ok: ["{A} lancia una liana di spaghetti tra due lampioni: il robot inciampa e finisce nel parcheggio.",
+          "Un gomitolo di pasta di {A} si arrotola sui piedi del robot, che va giù come un panettone."],
+        perde: ["Il robot ha un forchettone gigante: arrotola gli spaghetti di {A} e si porta via pure il rubinetto."],
+        ferito: ["Gli spaghetti di {A} escono scotti, si spezzano e la tuta resta incrostata come una pentola."],
+        male: ["{A} apre la domenica ai parenti, tutti a tavola: tra un bis e l'altro le imprese non ripartono più."]
+      },
+      finale: ["{A} avvolge Malumore come un rotolino di pasta e ci mette sopra il parmigiano. La città è salva.",
+        "{A} riempie il covo di spaghetti fino al soffitto: Malumore si arrende, sazio per la prima volta."] },
+    "Una Coda da Scimmia": { tag: "",
+      attacco: {
+        ok: ["{A} penzola da un lampione a testa in giù e con la coda sfila le chiavi dalla cintura del capo.",
+          "Due mani di {A} salutano i tirapiedi, mentre la coda stacca la spina dietro le spalle."],
+        perde: ["La porta girevole del comune chiude la coda di {A} e la lascia nell'atrio. ¦ Ufficio oggetti smarriti."],
+        ferito: ["La coda di {A} si intinge nella vernice del cantiere e ci fa il giro: si torna a casa a strisce."]
+      },
+      robot: {
+        ok: ["{A} si arrampica sul robot, gli infila la coda nel naso metallico e lo fa starnutire fino a smontarsi.",
+          "Con la coda appesa al campanile, {A} fa l'altalena e spinge il robot di schiena nel parco."],
+        perde: ["Il robot tira la coda di {A} come una cordicella: si stacca intera e va a fare da antenna."],
+        ferito: ["{A} si siede di colpo sulla coda per schivare il robot: per una settimana a tavola in piedi."],
+        male: ["{A} scopre che dall'albero del parco la vita si vede benissimo, e scende solo per le banane."]
+      },
+      finale: ["{A} avvolge la coda intorno alla caviglia di Malumore e lo tiene a testa in giù finché giura di smettere.",
+        "Con la coda {A} preme il tasto di autodistruzione del covo mentre Malumore guarda le mani. La città è salva."] },
+    "Quattro Braccia": { tag: "",
+      attacco: {
+        ok: ["Con due braccia {A} trattiene i tirapiedi, con la terza stacca la spina e con la quarta saluta.",
+          "{A} fa il solletico a due tirapiedi per volta, uno per ascella: tutti a terra in un minuto."],
+        perde: ["Le quattro braccia di {A} litigano sul telecomando e due si offendono: se ne vanno per sempre."],
+        ferito: ["Le quattro braccia di {A} non si mettono d'accordo e si legano in un nodo da marinaio."]
+      },
+      robot: {
+        ok: ["{A} si arrampica sul robot a quattro mani e svita il naso, la spia, lo sportello e la spina.",
+          "Con quattro braccia {A} tira le caviglie del robot, quattro funi insieme: il gigante va giù."],
+        perde: ["Il robot stringe il braccio di riserva di {A}: si stacca come un guanto e il potere si spegne."],
+        ferito: ["{A} si aggrappa al robot con quattro mani e le stacca una per volta: unghie da manicure urgente."],
+        male: ["{A} scopre che con quattro braccia si fanno quattro torte insieme: apre un forno, e la tuta va in soffitta."]
+      },
+      finale: ["{A} blocca Malumore con due braccia, con la terza scrive la resa e con la quarta porge la penna.",
+        "{A} stacca quattro leve della macchina finale in un solo istante: Malumore crolla e la città è salva."] },
+    "Occhi Dietro la Testa": { tag: "",
+      attacco: {
+        ok: ["I tirapiedi strisciano alle spalle col sacco: {A} dice «vi vedo» senza girarsi, e scappano urlando.",
+          "{A} finge di legare le scarpe e intanto, con gli occhi dietro, legge il piano sul tablet del capo."],
+        perde: ["Il barbiere scambia gli occhi dietro di {A} per due macchie e ci passa il balsamo: chiusi per sempre."],
+        ferito: ["Lo shampoo entra in quattro occhi insieme: {A} va a sbattere avanti e indietro nello stesso momento."]
+      },
+      robot: {
+        ok: ["{A} si finge in fuga, guarda il robot con gli occhi dietro e lo guida dritto nella buca del cantiere.",
+          "Il robot tenta di prendere {A} alle spalle, ma la nuca lo fissa malissimo: il gigante si imbarazza e va via."],
+        perde: ["Il robot punta il laser sulla nuca di {A}: gli occhi si chiudono per protesta e non si riaprono."],
+        ferito: ["Con gli occhi dietro incollati sul robot, {A} infila il palo davanti: naso gonfio come una pera."],
+        male: ["{A} scopre di poter dormire con due occhi e guardare la TV con gli altri due: non esce più."]
+      },
+      finale: ["Malumore sgattaiola alle spalle di {A} col bottone in mano: gli occhi dietro lo fissano e lui molla tutto.",
+        "{A} fissa Malumore da davanti e da dietro insieme: lui crede siano in due e si arrende. La città è salva."] },
+    "Trasformare l'Acqua in Gelatina": { tag: "",
+      attacco: {
+        ok: ["{A} trasforma la fontana in budino mentre i tirapiedi ci passano: restano piantati fino alle ginocchia.",
+          "I tirapiedi accendono l'idrante: {A} lo fa uscire a gelatina e finiscono incollati al muro."],
+        perde: ["{A} trasforma la tisana in budino per scherzo, e il potere resta lì dentro a tremolare."],
+        ferito: ["{A} trasforma la pioggia in gelatina: sull'ombrello ne resta un chilo e il polso cede."]
+      },
+      robot: {
+        ok: ["{A} trasforma il serbatoio d'acqua del robot in gelatina: il motore tossisce e si ferma.",
+          "{A} fa budino il lago, e il robot ci affonda lentamente con un «blop» soddisfatto."],
+        perde: ["Il robot assaggia il budino magico di {A} col cucchiaio gigante: con l'ultimo boccone va via il potere."],
+        ferito: ["Le gambe di {A} si fanno di gelatina: tutta la sera a tremare come un budino."],
+        male: ["{A} trasforma la vasca di casa in un dessert alla menta e ci resta dentro col cucchiaino. Niente eroi."]
+      },
+      finale: ["{A} trasforma il fossato del covo in gelatina: Malumore ci finisce dentro e si arrende tremando.",
+        "{A} fa budino l'acqua della caldaia di Malumore: il covo si ferma e lui chiede pietà."] },
+    "Mimetizzarsi come un Camaleonte": { tag: "",
+      attacco: {
+        ok: ["{A} diventa un manifesto del circo: i tirapiedi ci si fermano davanti e confabulano tutto il piano.",
+          "Il capo si siede sulla «panchina» che è {A}, e finisce gambe all'aria col telecomando che vola."],
+        perde: ["{A} si mimetizza su una tovaglia a quadri, resta di quel colore e il trucco non funziona più."],
+        ferito: ["{A} imita il muro troppo bene: l'attacchino ci incolla sopra tre locandine, e la colla non va via."]
+      },
+      robot: {
+        ok: ["{A} si confonde con la strada, si alza all'ultimo sotto il piede del robot e gli fa lo sgambetto.",
+          "Sul petto del robot {A} diventa un tasto rosso: il pilota scende a premerlo da fuori e resta a piedi."],
+        perde: ["{A} si mimetizza col robot cromato e vede il proprio riflesso: confusione tale che non cambia più colore."],
+        ferito: ["{A} si finge cassonetto e il robot fa la raccolta differenziata: un giro intero nel camion."],
+        male: ["{A} fa il verde del prato, sente il sole sulla pancia e decide di non tornare più a colori."]
+      },
+      finale: ["{A} si finge la parete del covo e ascolta il codice di Malumore: disattiva tutto. La città è salva.",
+        "{A} si finge il muro dell'ufficio di Malumore e registra i suoi piani: la città ride, lui sparisce."] },
+    "Parlare con gli Oggetti": { tag: "",
+      attacco: {
+        ok: ["Il tombino confida a {A} la strada dei tirapiedi: bastano due passi per tagliare loro la fuga.",
+          "{A} supplica il macchinario di Malumore di scioperare: lui accetta e si spegne per solidarietà."],
+        perde: ["{A} dice al frigorifero che puzza di cipolla: tutti gli oggetti mettono il muso, per sempre."],
+        ferito: ["Il lampione racconta a {A} la sua vita dal 1960: otto ore in piedi, e i piedi gonfi."]
+      },
+      robot: {
+        ok: ["{A} chiede a un bullone del robot se è stretto bene: «Manco per idea», e si sfila da solo.",
+          "{A} fa sentire al robot cosa dice la sua lavatrice interna: si ferma, commosso, a parlarle."],
+        perde: ["I bulloni del robot fanno un patto col silenzio: nessun oggetto risponde più a {A}."],
+        ferito: ["La panchina, avvisata da {A}, si offende e si toglie proprio mentre ci si siede."],
+        male: ["{A} fa amicizia con la poltrona, che ha un mondo di storie: restano insieme tutta la vita, e basta guai."]
+      },
+      finale: ["La porta del covo confida a {A} la combinazione: la macchina è spenta e Malumore si arrende.",
+        "Tutti gli oggetti di Malumore parlano a {A} dei suoi segreti: lui si nasconde sotto il letto."] },
+    "Planare con l'Ombrello": { tag: "",
+      attacco: {
+        ok: ["{A} plana dal quinto piano alle spalle dei tirapiedi e li aggancia per i cappucci col manico.",
+          "I tirapiedi spruzzano vernice: {A} apre l'ombrello e gliela rimanda tutta in faccia."],
+        perde: ["Una folata rovescia l'ombrello e se lo porta verso la Svizzera: {A} resta col solo manico."],
+        ferito: ["{A} atterra sulla bancarella dei cactus: a sedersi ci vuole un cuscino a forma di ciambella."]
+      },
+      robot: {
+        ok: ["{A} plana sulla testa del robot e gli apre l'ombrello davanti agli occhi: va a sbattere sulla collina.",
+          "Il vento solleva {A}, che passa fra le gambe del robot e col manico gli slaccia una caviglia."],
+        perde: ["Il robot strappa l'ombrello a {A}, ci si ripara dalla pioggia e non lo restituisce più a nessuno."],
+        ferito: ["Una raffica porta {A} in giro per tre quartieri come un bucato steso: nausea fino a notte."],
+        male: ["{A} plana oltre il golfo, atterra su una spiaggia e apre l'ombrello nella sabbia: da lì non si sposta più."]
+      },
+      finale: ["{A} plana sul pallone di Malumore e lo buca col puntale: lui scende piano e si arrende. La città è salva.",
+        "{A} aggancia Malumore col manico e lo porta in volo sopra tutte le piazze che odiava. Alla fine si arrende."] },
+    "Rotolare come una Palla": { tag: "",
+      attacco: {
+        ok: ["{A} rotola giù per la salita e fa strike di tirapiedi davanti al fornaio.",
+          "{A} passa rotolando fra le gambe del capo e gli porta a spasso il telecomando."],
+        perde: ["{A} rotola giù per la discesa del mercato: il potere, con la testa che gira, scende prima e si perde."],
+        ferito: ["{A} rotola per dieci isolati: tutta la sera il cucchiaio va nell'orecchio invece che in bocca."]
+      },
+      robot: {
+        ok: ["{A} rotola contro il tallone del robot, che perde l'equilibrio e finisce lungo disteso.",
+          "Il robot solleva il piede e {A} gli passa sotto in un colpo, stacca il cavo e riparte."],
+        perde: ["Il robot calcia {A} fino allo stadio: all'arrivo, la palla si è sgonfiata per sempre."],
+        ferito: ["{A} finisce nella macchina delle foglie del comune e ne esce con un platano intero nel colletto."],
+        male: ["{A} rotola fino al mare, si ferma al sole sulla sabbia e non si raddrizza più: troppo comodo."]
+      },
+      finale: ["{A} piomba rotolando nel covo e Malumore va giù come un birillo: resa immediata. Città salva.",
+        "{A} si fa palla e schiaccia il bottone di autodistruzione senza toccare altro. La città è salva."] },
     "Parlare coi Piccioni": { tag: "",
       attacco: {
         ok: ["{A} offre briciole ai piccioni, che decorano i tirapiedi dall'alto finché non scappano.",
@@ -1070,6 +1934,486 @@ window.SG_ASTA_SUPERPOTERI = {
       },
       finale: ["{A} sa cosa fa Malumore tre secondi prima, e lo dice ad alta voce: lui, sconvolto, si arrende.",
         "Il cattivo lancia l'ultimo trucco, ma {A} è già lì ad aspettarlo con un sorriso: la città è salva."] },
+    "Slacciare le Scarpe a Distanza": { tag: "",
+      attacco: {
+        ok: ["{A} slaccia le scarpe al primo tirapiedi sulle scale: viene giù tutta la squadra a domino.",
+          "I tirapiedi spingono il macchinario in salita: {A} scioglie i lacci e la macchina li riporta a valle."],
+        perde: ["Malumore passa la squadra ai sandali col velcro: il potere di {A} non trova più un nodo e si arrende."],
+        ferito: ["{A} slaccia troppo forte e partono anche le proprie scarpe: piedi nudi sull'asfalto rovente."]
+      },
+      robot: {
+        ok: ["Il robot ha gli stivali coi lacci: {A} li scioglie da lontano e il gigante inciampa nel mercato del pesce.",
+          "{A} slaccia il robot, che si china per rifare il fiocco e con quelle dita ci sta fino a notte."],
+        perde: ["Il robot si toglie gli stivali e li tira via: {A} fissa i piedi nudi e il potere non sa più che fare."],
+        ferito: ["{A} scioglie i lacci al robot, che perde uno stivale proprio lì sotto: il mantello diventa una sogliola."],
+        male: ["A Natale {A} slaccia scarpe e cinture a tutti gli zii: un cenone così comodo che si smette in bellezza."]
+      },
+      finale: ["Malumore sale sul palco per premere il bottone: {A} gli scioglie i lacci e lui vola sulla torta. Si ritira.",
+        "{A} slaccia scarpe, corsetto e bretelle di Malumore in diretta. La vergogna lo manda via: città salva."] },
+    "Far Ricalcolare i Navigatori": { tag: "",
+      attacco: {
+        ok: ["{A} manda il camion dei tirapiedi a Rovigo: «inversione a U», per trecento chilometri.",
+          "Il macchinario segue il navigatore impazzito da {A} e finisce nel parcheggio di un autolavaggio."],
+        perde: ["{A} fa ricalcolare tutti insieme i navigatori del mondo: il potere si perde per strada."],
+        ferito: ["{A} segue il proprio navigatore truccato e finisce nel fosso: mantello color fango."]
+      },
+      robot: {
+        ok: ["{A} mette il robot in rotonda infinita: gira da martedì e adesso si sta chiedendo il senso.",
+          "«Svolta a destra»: {A} lo fa ripetere al robot finché il gigante entra nel lago."],
+        perde: ["Il pilota butta il navigatore e tira fuori la cartina di carta: {A} non ha più nulla da fare."],
+        ferito: ["Il nuovo percorso del robot passa sopra il piede di {A}. ¦ Ahi l'alluce."],
+        male: ["{A} scopre il mestiere di guida turistica per camionisti smarriti e appende il mantello al cruscotto."]
+      },
+      finale: ["{A} fa guidare Malumore fino all'ultima stazione di un paese senza nome: non torna più.",
+        "{A} devia il razzo di Malumore verso Rovigo: esplode in un campo di patate. La città è salva."] },
+    "Trovare le Chiavi Perse": { tag: "",
+      attacco: {
+        ok: ["{A} trova le chiavi del camion dei tirapiedi sotto un vaso e lo porta in divieto davanti ai vigili.",
+          "Malumore perde sempre le chiavi del raggio: {A} le fiuta nella fioriera, apre e stacca la spina."],
+        perde: ["{A} trova la chiave di un vecchio baule, ci chiude dentro il potere per provare e perde la chiave."],
+        ferito: ["{A} cerca le chiavi col naso per terra e trova anche quello che ha lasciato il bulldog."]
+      },
+      robot: {
+        ok: ["{A} trova la chiave d'accensione del robot caduta nel tombino, la gira e il gigante si spegne.",
+          "{A} trova le chiavi della cabina: chiude il pilota dentro e gli fa sentire solo liscio a tutto volume."],
+        perde: ["Il robot si apre con l'impronta digitale: davanti a tanta modernità il fiuto di {A} si spegne e amen."],
+        ferito: ["{A} ritrova in un colpo tutte le chiavi perse in città: gli piovono addosso a chili."],
+        male: ["{A} ritrova le chiavi a mezzo quartiere: apre bottega di fronte al ferramenta e chiude col costume."]
+      },
+      finale: ["{A} trova la chiave dell'autodistruzione dei piani di Malumore: un botto di coriandoli e città salva.",
+        "{A} ritrova a Malumore le chiavi della casa di campagna. Lui ci va, felice, e non torna più."] },
+    "Piegare le Lenzuola con gli Angoli": { tag: "",
+      attacco: {
+        ok: ["{A} piega il tendone dei tirapiedi con loro dentro, in tre, e lo mette sulla mensola.",
+          "{A} piega la tovaglia sotto il macchinario di Malumore: finisce tutto in un angolo, inutilizzabile."],
+        perde: ["{A} piega un lenzuolo con gli angoli mentre pensa ad altro: si accartoccia anche il potere."],
+        ferito: ["{A} piega con troppa foga un piumone matrimoniale e ci si chiude dentro: sudata epica."]
+      },
+      robot: {
+        ok: ["Il robot è coperto da un telone: {A} lo piega, e il gigante dentro si chiude a fisarmonica.",
+          "{A} piega la bandiera del robot attorno alle sue gambe: il gigante cade come un asse da stiro."],
+        perde: ["{A} piega il telo del robot, che è d'acciaio: le mani mollano e il potere si stira."],
+        ferito: ["{A} tira il lenzuolo, il robot tira dall'altra parte: si va a casa con le braccia alle ginocchia."],
+        male: ["{A} scopre quanto è bello un armadio in ordine e apre un negozio di biancheria: niente più tute."]
+      },
+      finale: ["{A} piega Malumore nel suo mantello nero, angoli precisi, e lo consegna al cassetto. Città salva.",
+        "{A} ripiega il covo di Malumore come un fazzoletto e se lo mette in tasca. La città è salva."] },
+    "Spegnere il Wi-Fi": { tag: "r",
+      attacco: {
+        ok: ["{A} spegne il Wi-Fi: i tirapiedi, senza mappa, chiedono la strada al vigile e finiscono in caserma.",
+          "Senza rete il macchinario di Malumore chiede la password. Nessuno la sa: {A} ringrazia il router."],
+        perde: ["{A} spegne il Wi-Fi durante la finale di coppa: le maledizioni della città bruciano il potere."],
+        ferito: ["Il quartiere dà la colpa a {A}: un'ora a chiedere scusa alle zie senza serie TV, e la voce va via."]
+      },
+      robot: {
+        ok: ["{A} stacca la rete al robot, che si ferma con la rotellina sulla fronte: «Riconnessione…».",
+          "{A} lascia il pilota del robot senza mappa: deve guardare dal finestrino e si perde tra il granoturco."],
+        perde: ["Il robot si attacca a un cavo lunghissimo: contro un filo vero il potere di {A} non può niente e si spegne."],
+        ferito: ["{A} spegne il Wi-Fi proprio mentre scarica le istruzioni del costume: lo indossa al contrario."],
+        male: ["Senza rete {A} scopre le carte, il balcone e i vicini: stacca pure il telefono e mette via il mantello."]
+      },
+      finale: ["{A} stacca internet a Malumore mentre minaccia il mondo: resta bloccato a bocca aperta. Città salva.",
+        "{A} spegne tutta la rete di Malumore: droni a terra, robot fermo, lui senza video. La città è salva."] },
+    "Far Spuntare i Baffi": { tag: "",
+      attacco: {
+        ok: ["{A} fa spuntare i baffi ai tirapiedi: non si riconoscono più e si arrestano a vicenda.",
+          "Il capo si ritrova con baffi fino agli occhi: {A} gli sfila il telecomando mentre si gratta."],
+        perde: ["{A} si fa i baffi davanti allo specchio e li rade: col rasoio va via anche il potere."],
+        ferito: ["Il raggio dei baffi rimbalza: {A} ha i baffi a manubrio fino a settembre."]
+      },
+      robot: {
+        ok: ["{A} mette i baffi al pilota: il sensore del robot non lo riconosce e gli chiude la porta in faccia.",
+          "Sotto un paio di baffoni di {A} il robot non vede più niente e sbatte contro l'edicola."],
+        perde: ["{A} mette i baffi al robot, che si guarda allo specchio e li adora: non restituisce più il potere."],
+        ferito: ["{A} esagera coi baffi: ne spuntano pure dentro la maschera, e giù starnuti fino a sera."],
+        male: ["{A} apre una barberia dove spuntano solo baffi favolosi: tutta la città in fila, addio tetti."]
+      },
+      finale: ["{A} fa crescere a Malumore baffi lunghi un chilometro: inciampa sopra ogni piano. Città salva.",
+        "{A} regala a Malumore i baffi più belli del mondo. Lui diventa modello e lascia perdere."] },
+    "Far Arrivare Subito l'Autobus": { tag: "",
+      attacco: {
+        ok: ["{A} chiama il 14 barrato, che si piazza tra i tirapiedi e la banca con le porte aperte. Salgono tutti.",
+          "Il 7 arriva a razzo proprio quando {A} lo vuole e porta il macchinario di Malumore al deposito."],
+        perde: ["{A} chiama l'autobus alle tre di notte: arriva, sbadiglia, e sul potere si accende «fuori servizio»."],
+        ferito: ["Ne arrivano tre insieme e {A} finisce in mezzo, col mantello stritolato tra due porte a soffietto."]
+      },
+      robot: {
+        ok: ["{A} fa arrivare l'autobus sotto il piede del robot: il gigante scivola sul tetto e va a gambe all'aria.",
+          "Il robot aspetta sulle strisce che passino tutti gli autobus chiamati da {A}: è lì da martedì."],
+        perde: ["Duecento autobus contro il robot sono troppi: l'azienda dei trasporti ritira a {A} potere e abbonamento."],
+        ferito: ["{A} chiama l'autobus troppo vicino: la porta morde il mantello, e tocca correre di fianco fino al capolinea."],
+        male: ["{A} fa passare gli autobus in orario: il Comune offre un ufficio con la scrivania, e il mantello si piega."]
+      },
+      finale: ["{A} fa arrivare la corriera per il rifugio in montagna: Malumore sale per sbaglio. La città è salva.",
+        "{A} chiama un autobus proprio dentro il covo di Malumore: la parete crolla, il piano pure, città salva."] },
+    "Supervelocità Solo all'Indietro": { tag: "",
+      attacco: {
+        ok: ["{A} parte di schiena come un razzo e travolge i tirapiedi come birilli, senza nemmeno vederli.",
+          "{A} fa indietro tre giri attorno al macchinario e gli avvolge il cavo come un gomitolo."],
+        perde: ["{A} va indietro così veloce da tornare alla colazione: il potere resta nel cappuccino."],
+        ferito: ["{A} scappa di schiena e sfonda la bancarella delle angurie: fondoschiena rosso per giorni."]
+      },
+      robot: {
+        ok: ["Il robot insegue {A}, che corre all'indietro facendolo passare sotto il ponte: testa contro il ferro.",
+          "{A} passa a ritroso tra le gambe del robot, che si gira per guardare e casca seduto."],
+        perde: ["{A} fa retromarcia troppo forte e il freno si rompe: l'ultimo scatto consuma tutto il potere."],
+        ferito: ["{A} corre all'indietro dentro la vetrina del materassaio: esce col costume a brandelli e una molla in testa."],
+        male: ["{A} scopre che in retromarcia parcheggia da favola: la piazza intera consegna le chiavi, e addio tetti."]
+      },
+      finale: ["{A} scappa di schiena con la leva di Malumore e il supercattivo resta col niente. Città salva.",
+        "{A} corre indietro intorno a Malumore finché lui non vede più dritto e firma la resa."] },
+    "Guance da Criceto": { tag: "",
+      attacco: {
+        ok: ["{A} si infila in guancia il telecomando del macchinario e sorride: i tirapiedi cercano fino a sera.",
+          "{A} si riempie le guance di biglie e le sputa sul selciato: i tirapiedi ballano tutti il twist."],
+        perde: ["{A} si mette in guancia un melone intero: la mascella fa «sproing» e la tasca non si gonfia più."],
+        ferito: ["{A} tiene in bocca la batteria del cannone: guance elettriche, fischietta da sola per tutta la notte."]
+      },
+      robot: {
+        ok: ["{A} svita i bulloni del ginocchio e se li stiva in bocca: il robot cammina ancora e poi si disfa.",
+          "{A} si carica le guance di ceci e li spara nelle prese d'aria del robot, che tossisce e si spegne."],
+        perde: ["{A} ingoia per sbaglio il chip del robot: da quel momento le guance sono due guance normali."],
+        ferito: ["{A} tiene in bocca tutti i bulloni del robot troppo a lungo: mascella bloccata, ordina a gesti."],
+        male: ["{A} vince la gara mondiale di noci in bocca: tournée, sponsor di schiaccianoci e niente più tute."]
+      },
+      finale: ["{A} nasconde in guancia il bottone rosso di Malumore. Lui cerca per dieci anni: la città è salva.",
+        "{A} spara una mitraglia di noccioli sul quadro comandi di Malumore: tutto in fumo, la città è salva."] },
+    "Appannare gli Occhiali": { tag: "",
+      attacco: {
+        ok: ["{A} appanna le visiere dei tirapiedi: camminano tutti in tondo e uno abbraccia il palo.",
+          "{A} appanna le telecamere dei droni, che si posano sul tetto come piccioni stanchi."],
+        perde: ["{A} appanna così tanto la propria maschera che il potere si perde nella nebbia."],
+        ferito: ["{A} si appanna gli occhiali proprio mentre scende le scale: naso contro il portone."]
+      },
+      robot: {
+        ok: ["{A} appanna gli occhi di vetro del robot: il gigante fa il giro del quartiere a tentoni e si siede.",
+          "Il parabrezza del pilota si appanna di colpo per {A}: tira il freno e non riesce a ripartire."],
+        perde: ["Il robot ha i tergicristalli sugli occhi: {A} si stanca di appannare e il potere non torna."],
+        ferito: ["Il robot risponde a sbuffi di vapore: {A} ne esce coi capelli crespi come una pecora."],
+        male: ["{A} scopre che sa fare le scritte sui vetri dei bagni e fa l'artista del vapore: ciao mantello."]
+      },
+      finale: ["{A} appanna ogni specchio del covo di Malumore: lui non si riconosce più e cambia vita. Città salva.",
+        "{A} appanna gli occhiali a Malumore mentre preme il bottone: preme quello del caffè. Città salva."] },
+    "Comandare le Lumache": { tag: "",
+      attacco: {
+        ok: ["Le lumache di {A} partono lunedì e giovedì intasano il cannone dei tirapiedi. Puntuali, a modo loro.",
+          "{A} manda le lumache a sbavare davanti ai tirapiedi: al primo passo vanno tutti a gambe all'aria."],
+        perde: ["Arriva il camion dell'insalata: l'esercito di {A} diserta in massa e non risponde più al fischio."],
+        ferito: ["{A} si addormenta aspettando le lumache e ci fa da autostrada: bava dal naso agli stivali."]
+      },
+      robot: {
+        ok: ["{A} manda tremila lumache negli ingranaggi del robot: il gigante va al rallentatore e si ferma.",
+          "{A} fa salire le lumache sulle lenti del robot: il gigante cammina alla cieca fino al canile."],
+        perde: ["Il robot sparge sale dappertutto: le lumache di {A} si chiudono nel guscio e cambiano padrone."],
+        ferito: ["{A} scivola sulla bava dell'esercito e fa tutta la discesa di via Roma sulla pancia."],
+        male: ["{A} organizza corse di lumache al bar: le scommesse vanno fortissimo e il mantello copre il banco."]
+      },
+      finale: ["Le lumache di {A} mangiano il cavo del raggio finale all'ultimo secondo. Malumore piange: città salva.",
+        "{A} manda un milione di lumache nel letto di Malumore: scappa gridando «che schifo!». Città salva."] },
+    "Sbucciare le Banane col Pensiero": { tag: "",
+      attacco: {
+        ok: ["{A} sbuccia un casco di banane sotto i tirapiedi: tutti a terra, in ordine alfabetico.",
+          "{A} fa piovere bucce sul viale: il macchinario di Malumore pattina e centra il suo furgone."],
+        perde: ["{A} mangia tutte le banane sbucciate per non sprecarle: col mal di pancia se ne va il potere."],
+        ferito: ["{A} si volta a guardare l'opera e scivola sulla buccia più vicina. ¦ Autogol."]
+      },
+      robot: {
+        ok: ["{A} mette una buccia gigante sotto il piede del robot: il gigante fa una piroetta e cade di schiena.",
+          "Il pilota vede le banane sbucciarsi da sole davanti a {A} e scappa: per lui sono fantasmi."],
+        perde: ["Il robot ha le scarpe antiscivolo: {A} sbuccia banane fino a svuotare il potere."],
+        ferito: ["Il motore del robot frulla le bucce e le sputa: {A} gira fino a sera con un frappè in testa."],
+        male: ["{A} apre un chiosco di frullati: sbucciare senza mani rende, e il costume diventa grembiule."]
+      },
+      finale: ["{A} riempie di bucce tutte le scale del covo: Malumore scivola fino al piano terra e si ritira.",
+        "{A} sbuccia banane nelle tasche di Malumore ogni volta che medita un piano. Lui smette: città salva."] },
+    "Far Cadere le Foglie": { tag: "",
+      attacco: {
+        ok: ["{A} fa cadere tutte le foglie del viale sul tombino aperto: i tirapiedi ci finiscono dentro in fila.",
+          "Una montagna di foglie seppellisce il camion dei tirapiedi: {A} ci pianta sopra un cartello «compost»."],
+        perde: ["{A} fa cadere le foglie anche al basilico del Comune: il sindaco vieta il potere per ordinanza."],
+        ferito: ["{A} si tuffa nel mucchio di foglie per festeggiare: sotto c'è un riccio. Per giorni si siede di lato."]
+      },
+      robot: {
+        ok: ["Le foglie di {A} si infilano nelle ventole del robot, che si surriscalda e si mette a fumare.",
+          "Il robot non vede la buca coperta dalle foglie di {A}: giù fino all'ombelico, e lì aspetta il carro."],
+        perde: ["{A} spoglia tutti gli alberi per sempre in un colpo: finite le foglie, finito il potere."],
+        ferito: ["Il robot soffia le foglie indietro: {A} ne ha nelle orecchie, nel costume e nel panino."],
+        male: ["{A} rastrella il disastro, ci prende gusto e passa al giardinaggio: il mantello diventa un sacco da foglie."]
+      },
+      finale: ["{A} copre di foglie tutto il covo di Malumore: lui si addormenta come un ghiro e la città è salva.",
+        "Le foglie di {A} intasano la macchina di Malumore fino a farla scoppiare in castagne. La città è salva."] },
+    "Far Cigolare le Porte": { tag: "",
+      attacco: {
+        ok: ["{A} fa cigolare ogni porta della via al buio: i tirapiedi giurano che c'è un fantasma e scappano.",
+          "La porta del furgone cigola ogni volta che i tirapiedi si muovono: {A} li scopre e il colpo salta."],
+        perde: ["Il portinaio di {A} passa e spruzza olio su ogni cardine del quartiere: silenzio, potere finito."],
+        ferito: ["{A} si spaventa del proprio cigolio e sbatte contro lo stipite: fronte con la forma di una maniglia."]
+      },
+      robot: {
+        ok: ["{A} fa cigolare gli sportelli del robot: il gigante crede di essere vecchio e va a cercare l'olio.",
+          "{A} fa cigolare la botola della pancia: il pilota, che teme i fantasmi, salta giù e corre al bar."],
+        perde: ["{A} insiste sul portellone blindato del robot, che non fa rumore neanche per sbaglio: potere arrugginito."],
+        ferito: ["Il robot risponde con un cigolio enorme: a {A} restano i denti che fanno «gniii» a ogni boccone."],
+        male: ["{A} suona le porte come un violino e riempie i teatri: tra un concerto e l'altro, niente più robot."]
+      },
+      finale: ["{A} fa cigolare tutto il covo di notte: Malumore, che dorme con la luce, si trasferisce. La città è salva.",
+        "{A} fa cigolare il portone del covo tanto forte che il muro crolla e Malumore si arrende in pigiama."] },
+    "Far Piovere Coriandoli": { tag: "",
+      attacco: {
+        ok: ["{A} fa piovere coriandoli sui tirapiedi, che credono sia il compleanno e tagliano la torta.",
+          "I coriandoli di {A} tappano i visori dei tirapiedi: girano in tondo e si mettono a cantare gli auguri."],
+        perde: ["Il netturbino di turno aspira l'intera nuvola di {A}, potere compreso, nel suo camioncino."],
+        ferito: ["{A} si fa piovere addosso troppo: coriandoli nelle mutande, nel naso e nella minestra."]
+      },
+      robot: {
+        ok: ["{A} intasa le giunture del robot di coriandoli finché cigola, si impunta e si ferma.",
+          "{A} spara coriandoli negli occhi del robot: il pilota vede solo un carnevale e inchioda."],
+        perde: ["Il robot soffia col suo ventilatore gigante e i coriandoli di {A} partono per il Brasile."],
+        ferito: ["Un coriandolo gigante si incolla sulla palpebra di {A} e tutti pensano a un occhiolino continuo."],
+        male: ["{A} non smette di far nevicare coriandoli ai matrimoni: invito fisso a ogni festa, e le imprese addio."]
+      },
+      finale: ["{A} seppellisce Malumore sotto un metro di coriandoli: odia le feste e si arrende. Città salva.",
+        "{A} trasforma il lancio del virus finale in un'esplosione di coriandoli. Malumore rinuncia."] },
+    "Comandare la Polvere": { tag: "",
+      attacco: {
+        ok: ["{A} alza un nuvolone di polvere da sotto i letti del quartiere: i tirapiedi starnutiscono e si ritirano.",
+          "La polvere disegna le impronte dei tirapiedi fino al loro furgone, e {A} chiude il portellone."],
+        perde: ["La mamma di {A} passa l'aspirapolvere in tutta la via per le feste: non resta un granello, né un potere."],
+        ferito: ["Il nuvolone torna indietro e {A} starnutisce fino a perdere le scarpe."]
+      },
+      robot: {
+        ok: ["{A} soffia la polvere negli obiettivi del robot: il gigante cerca gli occhiali e pesta solo aiuole.",
+          "{A} rotola nel motore del robot un gomitolo di polvere grosso come un autobus: tossisce e si ferma."],
+        perde: ["Il robot ha un aspirapolvere nel petto: inghiotte tutta la polvere di {A}, potere compreso."],
+        ferito: ["{A} comanda la polvere di casa della prozia: c'è anche la naftalina, e l'odore resta addosso."],
+        male: ["{A} comanda alla polvere di casa di andarsene, vede il pavimento che luccica e non esce più a sporcarsi."]
+      },
+      finale: ["{A} scatena su Malumore tutta la polvere mai spazzata in città: starnutisce e scappa. La città è salva.",
+        "{A} soffia la polvere nella macchina finale fino all'ultimo bullone: Malumore si arrende col fazzoletto."] },
+    "Far Lievitare Qualsiasi Impasto": { tag: "",
+      attacco: {
+        ok: ["{A} fa lievitare la pizza del capo, che si gonfia come un materassino e lo porta fino al soffitto.",
+          "Il pane nel furgone dei tirapiedi cresce per ordine di {A} e li schiaccia contro i finestrini."],
+        perde: ["{A} fa lievitare la torta della suocera, che ci resta male: la magia si affloscia insieme al dolce."],
+        ferito: ["{A} esagera col lievito: esplode la dispensa, e di farina in testa ce n'è per tre giorni."]
+      },
+      robot: {
+        ok: ["{A} infila un panetto nel motore del robot e lo fa crescere: ingranaggi soffocati.",
+          "Il pasticcio di pasta lievitata di {A} blocca i piedi del robot: resta lì a fare la crosta."],
+        perde: ["Il robot chiude il potere di {A} nel forno della panetteria: ne esce una pagnotta, buonissima e muta."],
+        ferito: ["Un pandoro cresciuto troppo intrappola {A}: per uscire bisogna mangiarlo tutto."],
+        male: ["{A} fa lievitare la pasta a mezzanotte, poi la focaccia, poi il babà: all'alba apre bottega."]
+      },
+      finale: ["{A} fa lievitare il covo di Malumore dall'interno: si apre come una brioche e lui si arrende.",
+        "{A} gonfia la torta finale fino alla finestra: Malumore, sommerso di crema, firma la resa."] },
+    "Far Venire il Singhiozzo": { tag: "",
+      attacco: {
+        ok: ["{A} fa venire l'«hic» al capo: grida «attac-hic!», i tirapiedi capiscono «a casa» e vanno.",
+          "{A} fa sobbalzare il dito del tirapiedi col telecomando: il macchinario spara coriandoli su di lui."],
+        perde: ["{A} si spaventa per un petardo: il singhiozzo passa a tutti, e il potere passa insieme."],
+        ferito: ["Il singhiozzo rimbalza su {A} e al momento di intimare la resa esce solo «arre-hic-temi»."]
+      },
+      robot: {
+        ok: ["{A} fa singhiozzare il pilota: a ogni «hic» il robot salta indietro, fino a finire nel laghetto.",
+          "{A} fa venire il singhiozzo al pilota col caffè in mano: la tazzina vola sui comandi e il robot si spegne."],
+        perde: ["Il pilota è un campione di apnea: trattiene il fiato, e il singhiozzo di {A} si annoia e svanisce."],
+        ferito: ["{A} becca il singhiozzo più lungo della storia e non riesce a bere l'acqua senza farsi la doccia."],
+        male: ["Il singhiozzo di {A} va a ritmo di rumba: ci si iscrive a un corso di ballo, e non si esce più da lì."]
+      },
+      finale: ["{A} fa singhiozzare Malumore durante l'ultimatum: la città ride e lui se ne va offeso per sempre.",
+        "Malumore deve dire la parola segreta, {A} gli regala un «hic» a sillaba: la macchina si offende e si spegne."] },
+    "Fare il Solletico da Lontano": { tag: "",
+      attacco: {
+        ok: ["{A} solletica i tirapiedi sotto le ascelle da cento metri: ridono, mollano tutto e rotolano.",
+          "Malumore tiene il broncio, ma {A} trova il punto sotto la pianta: scoppia a ridere e interrompe il piano."],
+        perde: ["{A} fa il solletico da lontano a un istrice: il potere torna indietro tutto bucherellato, e si sgonfia."],
+        ferito: ["Il solletico torna indietro e {A} ride due ore di fila: domani gli addominali chiederanno le ferie."]
+      },
+      robot: {
+        ok: ["{A} scopre la piastra solleticosa del robot: il gigante si contorce e crolla ridendo nel parco.",
+          "Il pilota si piega dalle risate sotto il tocco a distanza di {A} e preme tutti i «stop» insieme."],
+        perde: ["Il robot è di ghisa senza nervi: {A} insiste tutto il giorno finché le dita restano rigide."],
+        ferito: ["Il pilota, per le risate, agita il braccio del robot e {A} finisce nella vasca dei pesci rossi."],
+        male: ["{A} diventa la mascotte dei bambini al parco: solletico a ore, merenda inclusa, e il mantello saluta."]
+      },
+      finale: ["{A} solletica Malumore finché tra le risate grida «va bene, smetto!». La città è salva.",
+        "{A} fa il solletico a Malumore mentre preme il bottone finale: ride e sbaglia bottone. Città salva."] },
+    "Far Partire gli Antifurti": { tag: "r",
+      attacco: {
+        ok: ["{A} fa suonare tutte le macchine insieme: i tirapiedi si tappano le orecchie e mollano il bottino.",
+          "{A} fa partire un antifurto dopo l'altro: il palazzo scende in pigiama e i tirapiedi scappano."],
+        perde: ["{A} fa suonare l'auto del vigile: multa, sequestro del potere e verbale in duplice copia."],
+        ferito: ["{A} resta accanto al camion che suona: per giorni sente «uiiu» anche quando piove."]
+      },
+      robot: {
+        ok: ["{A} accende l'antifurto del robot: il gigante crede di essere rubato e insegue il ladro, cioè se stesso.",
+          "{A} fa suonare l'allarme della cabina: il pilota esce con le mani sulle orecchie e molla il robot."],
+        perde: ["Gli antifurti suonano per un'ora e il quartiere stacca le batterie a tutto: anche al potere di {A}."],
+        ferito: ["Il signore del primo piano scende in mutande e insegue {A} con la scopa fino alla stazione."],
+        male: ["{A} non sopporta più un solo «uiiu» e va a vivere in un eremo: il mantello fa da coperta."]
+      },
+      finale: ["{A} fa suonare tutti gli antifurti della provincia insieme: Malumore si arrende per avere silenzio.",
+        "{A} innesca l'antifurto della macchina finale, che non si spegne più: Malumore la demolisce da solo."] },
+    "Farsi Seguire dalle Papere": { tag: "",
+      attacco: {
+        ok: ["{A} attraversa davanti al camion dei tirapiedi con cento papere dietro: fermi fino a domani.",
+          "Una fila di papere circonda il macchinario e {A} le fa fare il bagno nel serbatoio: tutto in corto."],
+        perde: ["{A} passa davanti al laghetto del comune: le papere restano lì e non seguono più nessuno."],
+        ferito: ["Le papere, offese, beccano {A} sulle caviglie per tutta la strada di casa."]
+      },
+      robot: {
+        ok: ["{A} fa marciare le papere tra i piedi del robot: per non schiacciarle, resta fermo su una gamba.",
+          "{A} si arrampica sul robot e le papere dietro, fino alla cabina: il pilota scappa starnazzando."],
+        perde: ["Il robot scarica una montagna di pane: le papere di {A} cambiano padrone, e il potere con loro."],
+        ferito: ["{A} scivola sulla scia delle papere e finisce in ginocchio nel guano."],
+        male: ["{A} si lascia guidare dalle papere fino allo stagno, si siede sull'argine e da lì non torna."]
+      },
+      finale: ["{A} fa entrare mille papere nel covo, tutte insieme: Malumore si arrende per un po' di silenzio.",
+        "{A} guida le papere sul bottone rosso, a decine: la macchina va in tilt e Malumore scappa."] },
+    "Far Spuntare i Funghi": { tag: "",
+      attacco: {
+        ok: ["{A} fa spuntare i funghi nelle scarpe dei tirapiedi: saltellano scalzi e lasciano il macchinario.",
+          "{A} fa nascere porcini sul camion: i tirapiedi si fermano a raccoglierli e saltano l'attacco."],
+        perde: ["Il nonno di {A} raccoglie tutti i funghi e li mette sott'olio: con loro, in barattolo, va il potere."],
+        ferito: ["{A} fa spuntare i funghi nel costume per distrazione: un prurito da sottobosco senza tregua."]
+      },
+      robot: {
+        ok: ["{A} fa spuntare funghi enormi sotto i piedi del robot, che scivola, vola e si rovescia in piazza.",
+          "{A} fa crescere un fungo come un ombrellone dentro il motore: il gigante si gonfia e si apre."],
+        perde: ["Il robot spruzza un veleno per muffe gigante: i funghi di {A} appassiscono, e il potere con loro."],
+        ferito: ["{A} cade in mezzo alle spore: per una settimana spuntano porcini dalle orecchie, uno a mattina."],
+        male: ["{A} scopre il risotto ai propri funghi, invita tutta la via e da quella sera non lascia più i fornelli."]
+      },
+      finale: ["{A} copre il covo di Malumore di funghi finché non si apre nessuna porta: si arrende affamato.",
+        "{A} fa crescere un fungo colossale sotto la torre: Malumore finisce tra le nuvole e non scende più."] },
+    "Attirare Solo i Cucchiai": { tag: "",
+      attacco: {
+        ok: ["{A} attira ogni cucchiaio della mensa: la nube fa da scudo e i tirapiedi prendono solo cucchiaiate di aria.",
+          "Il capo tiene le chiavi appese a un cucchiaio portafortuna: {A} lo chiama, e arriva tutto il mazzo."],
+        perde: ["{A} si mette una calamita di latta sul petto per fare di più e il potere passa alla calamita."],
+        ferito: ["{A} chiama troppi cucchiai tutti insieme: tintinna addosso per un quarto d'ora."]
+      },
+      robot: {
+        ok: ["{A} infila cento cucchiai tra gli ingranaggi del robot, che si blocca con un bel «clang».",
+          "{A} alza un muro di cucchiai davanti al robot: vede la sua faccia rovesciata e va in confusione."],
+        perde: ["Il robot è un'enorme calamita: inghiotte tutti i cucchiai di {A} e si tiene pure il richiamo."],
+        ferito: ["{A} attira per sbaglio anche il mestolo di ghisa della prozia: dritto sulla spalla."],
+        male: ["{A} scopre che i cucchiai suonano come nacchere: fa musica in piazza e il costume fa da fodera."]
+      },
+      finale: ["{A} attira i cucchiai di tutta la città sul covo: un peso tale che crolla la torre. Città salva.",
+        "{A} chiude Malumore in una gabbia di cucchiai fitti fitti: si arrende, e senza dessert."] },
+    "Palleggiare Qualsiasi Cosa": { tag: "",
+      attacco: {
+        ok: ["{A} palleggia i droni di testa e li tira uno a uno nel cestino della tintoria: tutti centrati.",
+          "{A} palleggia il telecomando del capo per dieci minuti, poi rovesciata: finisce nel pozzo."],
+        perde: ["{A} palleggia un riccio di castagna per vantarsi: tra un «ahi» e l'altro il tocco magico va perso."],
+        ferito: ["{A} non riesce a smettere di palleggiare un cocomero: le cosce fanno male come dopo un mese di calcetto."]
+      },
+      robot: {
+        ok: ["{A} palleggia un bullone del robot e lo infila con un tiro dritto nell'occhio che fa da telecamera.",
+          "Il robot lancia un bidone: {A} lo stoppa di petto, palleggia e glielo restituisce sul naso."],
+        perde: ["Il robot fa da portiere: para il tiro decisivo e {A} da allora non riesce a toccare più niente."],
+        ferito: ["{A} palleggia un tombino col collo del piede: il collo del piede presenta le dimissioni."],
+        male: ["{A} palleggia in piazza per ore, raccoglie applausi e cappello pieno: artista di strada, e basta così."]
+      },
+      finale: ["{A} palleggia Malumore chiuso nella sua bolla e lo calcia nella rete del campetto. Gol, città salva!",
+        "Ultimo pallone: la macchina del giorno del giudizio. {A} segna all'incrocio e Malumore si arrende."] },
+    "Sapere il Finale di Ogni Serie": { tag: "",
+      attacco: {
+        ok: ["{A} comincia: «Nell'ultima puntata il maggiordomo...»: i tirapiedi si tappano le orecchie e mollano tutto.",
+          "{A} minaccia di svelare chi è l'assassino della serie: i tirapiedi consegnano il telecomando."],
+        perde: ["{A} si guarda l'ultima puntata in anticipo per vantarsi, e il potere finisce con i titoli di coda."],
+        ferito: ["{A} rovina il finale al capo tirapiedi, che per ripicca cambia la password dell'abbonamento in comune."]
+      },
+      robot: {
+        ok: ["{A} sussurra al pilota il finale della sua soap: lui scende dal robot in lacrime.",
+          "{A} grida il colpo di scena al pilota col cellulare acceso: distratto, manda il robot nel prato."],
+        perde: ["Il pilota confonde {A} raccontando il suo finale inventato: le idee si mischiano e il potere salta."],
+        ferito: ["Il pilota si vendica leggendo a {A} lo spoiler del film di Natale: festa rovinata."],
+        male: ["{A} racconta i finali a tutti, per gentilezza: nessuno risponde più al citofono, nemmeno per i robot."]
+      },
+      finale: ["{A} svela a Malumore che nella sua storia perde: lui ci crede, sospira e si arrende. Città salva.",
+        "{A} minaccia di raccontare l'ultima puntata a Malumore: per non sentire smonta la macchina."] },
+    "Cambiare Canale a Distanza": { tag: "",
+      attacco: {
+        ok: ["{A} mette i cartoni animati sugli occhiali dei tirapiedi: si siedono sul marciapiede e non si muovono più.",
+          "{A} manda la televendita di pentole sul maxischermo: i tirapiedi ne comprano dodici e vanno a casa."],
+        perde: ["{A} cambia canale alla finale di coppa nel bar affollato: la folla spezza il potere a suon di fischi."],
+        ferito: ["{A} becca il canale delle previsioni e il temporale arriva davvero in faccia."]
+      },
+      robot: {
+        ok: ["{A} manda sullo schermo del robot la ginnastica mattutina: il gigante fa i piegamenti e si incastra.",
+          "{A} manda una soap sui monitor della cabina: il pilota si commuove e dimentica di marciare."],
+        perde: ["Il robot ha il digitale terrestre: fa la risintonizzazione e il potere di {A} non ritrova nessun canale."],
+        ferito: ["{A} punta sul robot e prende il canale sbagliato: in testa per giorni il jingle del materasso."],
+        male: ["{A} trova un canale dove passano solo vecchi varietà, si accomoda e non rimette più il costume."]
+      },
+      finale: ["{A} trasmette sul maxischermo il filmino di Malumore bambino in mutandine a pois: lui sparisce.",
+        "{A} mette in onda il piano segreto su tutti i canali: la città ride, Malumore si ritira e la città è salva."] },
+    "Profumo di Pane Fresco": { tag: "",
+      attacco: {
+        ok: ["Un profumo di pane parte da {A}: i tirapiedi lo seguono col naso fino al commissariato.",
+          "{A} passeggia profumando di filone caldo: i tirapiedi vanno dietro col naso e mollano il piano."],
+        perde: ["{A} fa la doccia col detersivo alla lavanda: il profumo magico va giù per lo scarico."],
+        ferito: ["Venti piccioni fiutano il profumo di {A} e si fermano sulla testa a beccare i capelli."]
+      },
+      robot: {
+        ok: ["Il pilota sente il profumo di {A}, scende a cercare la focaccia e il robot resta spento.",
+          "{A} passa davanti al naso elettronico del robot, che si inginocchia per annusare da vicino."],
+        perde: ["Il robot ha un deodorante industriale: una spruzzata e {A} profuma di pino per sempre."],
+        ferito: ["La fila per il pane insegue {A} fino al portone: stivali persi e sporte nella schiena."],
+        male: ["Il panettiere si innamora del profumo di {A}: nozze tra le michette, e la tuta diventa un canovaccio."]
+      },
+      finale: ["{A} avvolge il covo di un profumo irresistibile: Malumore esce affamato e finisce in manette.",
+        "{A} fa sentire a Malumore il pane di sua nonna: scoppia a piangere e rinuncia. La città è salva."] },
+    "Piangere a Comando": { tag: "",
+      attacco: {
+        ok: ["{A} scoppia a piangere e i tirapiedi, commossi, si abbracciano e scordano di attaccare.",
+          "{A} piange a getto sul quadro del macchinario: scintille, fumo e tutto spento."],
+        perde: ["{A} piange così a lungo davanti a un film che la riserva di lacrime si secca per sempre."],
+        ferito: ["{A} non riesce più a fermarsi: per comprare il pane bisogna consolare pure il fornaio."]
+      },
+      robot: {
+        ok: ["{A} allaga la strada di lacrime: il robot scivola, slitta per cento metri e va giù.",
+          "Il pilota vede {A} in lacrime, pensa alla mamma e scende dal robot per telefonarle."],
+        perde: ["Il robot passa il phon gigante sul viso di {A}: ogni lacrima evapora, rubinetto chiuso per sempre."],
+        ferito: ["Il sale delle lacrime gonfia gli occhi di {A}: fino a domani due prugne al posto delle palpebre."],
+        male: ["{A} scopre che piangere in TV è un mestiere: fa lo sceneggiato della sera e posa il mantello."]
+      },
+      finale: ["{A} piange finché il covo di Malumore galleggia via come una barchetta. La città è salva.",
+        "{A} piange con tanta sincerità che Malumore scoppia in singhiozzi e promette di smettere. Città salva."] },
+    "Una Mano Sola Invisibile": { tag: "",
+      attacco: {
+        ok: ["La mano invisibile di {A} sfila il telecomando dalla tasca del capo e lo mette in quella del vice.",
+          "{A} dà un colpetto sulla spalla a ogni tirapiedi: ognuno accusa il collega e litigano tra loro."],
+        perde: ["{A} si toglie il guanto per fare il bagno e la mano invisibile resta da qualche parte, introvabile."],
+        ferito: ["La portiera del camion si chiude sulla mano invisibile di {A}: non si vede niente, ma si sente tutto."]
+      },
+      robot: {
+        ok: ["La mano invisibile slaccia i lacci d'acciaio delle scarpe del robot: {A} assiste al tonfo.",
+          "Il pilota sente un pizzicotto dal nulla, si spaventa e salta fuori dal robot: {A} chiude la porta."],
+        perde: ["Il robot fa un bagno di vernice alla mano di {A}: ora si vede, e senza mistero non funziona."],
+        ferito: ["La mano invisibile di {A} finisce nell'olio del robot: tutto quello che tocca scivola a terra."],
+        male: ["{A} scopre che la mano gratta la schiena perfettamente: resta sul divano e le tute in naftalina."]
+      },
+      finale: ["{A} fa il solletico a Malumore con la mano invisibile finché crede ai fantasmi e fugge. Città salva.",
+        "La mano invisibile di {A} preme «annulla» sulla macchina finale: Malumore non capisce e si arrende."] },
+    "Volare Solo Dormendo": { tag: "",
+      attacco: {
+        ok: ["{A} russa, decolla in pigiama e con la coperta impiglia tutti i tirapiedi in un solo passaggio.",
+          "Sonnecchiando sopra la via, {A} lascia cadere il cuscino sul tasto rosso: macchinario spento."],
+        perde: ["Il caffè della zia è talmente forte che {A} non dorme più: senza sonno, niente volo, mai più."],
+        ferito: ["{A} si sveglia a mezz'aria e plana di pancia nella vasca dei pesci del ristorante."]
+      },
+      robot: {
+        ok: ["{A} dormendo si gira sul fianco e schiva il braccio di ferro: il robot si schiaffeggia da solo.",
+          "Il russare di {A} in volo manda in tilt il sensore: il gigante crede sia un terremoto e si accuccia."],
+        perde: ["{A} si addormenta dentro la marmitta del robot: il fumo dà un'insonnia che non passa più."],
+        ferito: ["{A} vola sul robot con la testa sull'antenna: al risveglio il collo è a punto di domanda."],
+        male: ["{A} scopre un materasso talmente comodo che non si alza più in volo: il pigiama vince sul mantello."]
+      },
+      finale: ["{A} russa sopra il covo di Malumore per tre notti: lui, senza sonno, si arrende. La città è salva.",
+        "{A} in pieno sogno vola via col letto e con Malumore sotto, e lo scarica su un'isola deserta."] },
 
     // ---------------- 🐕 LA SPALLA ----------------
     "Il Maggiordomo": { tag: "",
@@ -1401,6 +2745,426 @@ window.SG_ASTA_SUPERPOTERI = {
         scappa: ["Il gorilla libera {A} e si guarda allo specchio: la giacca tira. Va a fare il modello di taglie forti."],
         ferito: ["Il gorilla tira forte per staccare {A} dalla colla: viene via tutto, tranne le sopracciglia."],
         male: ["Il gorilla spulcia {A} per un'ora, per calmare i nervi. Che pace: il mantello resta nella rete."]
+      } },
+    "Batgirl": { tag: "",
+      rapina: {
+        ok: ["Batgirl tira un cavo tra due pali: i ladri in scooter restano appesi ai sacchi e {A} passa a raccoglierli.",
+          "Batgirl passa a {A} il piano: tre frecce e un orario. Alle 17.04 i ladri sbucano esatti nelle braccia aperte."],
+        scappa: ["Batgirl segna sul taccuino il quarto errore di {A} durante la rapina, sospira e va a fare squadra da sola."],
+        ferito: ["Batgirl presta a {A} il rampino senza istruzioni: si riavvolge coi pantaloni, che ora arrivano alle ascelle."],
+        male: ["Batgirl finisce la rapina prima che {A} allacci gli stivali. A quel punto meglio restare in ciabatte."]
+      },
+      trappola: {
+        ok: ["Batgirl taglia la rete col bat-coso, controlla il polso di {A} e offre un biscotto che rimette al mondo.",
+          "La stanza si stringe: Batgirl incastra la moto di traverso tra i muri e {A} esce passando sopra il sellino."],
+        scappa: ["Batgirl libera {A}, poi riceve il bat-segnale da un'altra città. Lì, dice, gli eroi leggono le istruzioni."],
+        ferito: ["Batgirl tira fuori {A} dalla colla con la moto in prima: le sopracciglia restano sul pavimento."],
+        male: ["Batgirl consegna a {A} il resoconto: 48 pagine di errori. Alla decima il mantello è già nel cassonetto."]
+      } },
+    "Groot": { tag: "",
+      rapina: {
+        ok: ["Groot allunga un ramo davanti alla porta della banca: i ladri fanno l'altalena e {A} li raccoglie.",
+          "«Io sono Groot». I ladri si chinano per capire, le radici li bloccano e {A} li impacchetta."],
+        scappa: ["Groot si innamora di un bonsai in gioielleria e va a vivere in serra con lui. {A} manda una cartolina."],
+        ferito: ["Groot fa scudo coi rami e solleva il mantello di {A} fino in cima: per riprenderlo servono i pompieri."],
+        male: ["Groot mette radici nel salotto di {A} e chiede acqua due volte al giorno: niente più ronde, solo annaffiatoio."]
+      },
+      trappola: {
+        ok: ["Groot infila un ramo tra le sbarre, fa leva e offre a {A} una mela fresca dal gomito. ¦ Io sono Groot.",
+          "Groot avvolge con le radici i muri che si stringono: fermi. {A} passa e fa un sonnellino sul muschio."],
+        scappa: ["Groot libera {A}, poi porta la rete di canapa al vivaio per ripiantarla. Ci resta anche lui."],
+        ferito: ["Groot solleva {A} dalla colla coi rami: nei capelli restano foglie e una pigna per due settimane."],
+        male: ["Groot libera {A} e porge un vaso vuoto. Si capisce al volo: da domani si coltiva basilico."]
+      } },
+    "L'Elefante Fuggito dallo Zoo": { tag: "r",
+      rapina: {
+        ok: ["L'elefante infila la proboscide nel furgone dei ladri, risucchia i sacchi e li soffia ai piedi di {A}.",
+          "L'elefante si siede sul cofano del furgone e sbuccia noccioline. {A} prende i ladri mentre spingono invano."],
+        scappa: ["L'elefante sente il carretto delle noccioline che parte per il mare e lo segue. {A} resta con le bucce."],
+        ferito: ["L'elefante spruzza i ladri e lava pure {A}: il costume si ritira fino a diventare un bavaglino."],
+        male: ["L'elefante ricorda a tutta la piazza ogni figuraccia di {A}, a barriti, una per una. Fine delle ronde."]
+      },
+      trappola: {
+        ok: ["L'elefante, che dalla porta non passa, infila la proboscide dalla finestra e sfila {A} dalla gabbia.",
+          "L'elefante aspira la colla con la proboscide, poi fa a {A} una doccia tiepida: meglio delle terme."],
+        scappa: ["L'elefante libera {A}, poi riconosce la voce del suo vecchio guardiano e torna allo zoo, commosso."],
+        ferito: ["L'elefante tira la rete con la proboscide e rotola {A} come un tappeto: gira la testa fino a domani."],
+        male: ["L'elefante libera {A} e presenta il conto: tre quintali di noccioline. Si paga tostandole al mercato."]
+      } },
+    "Il Genio della Lampada": { tag: "",
+      rapina: {
+        ok: ["{A} desidera «sacchi incollati alle mani dei ladri»: il genio esegue, e i ladri girano così fino in questura.",
+          "Il genio trasforma la refurtiva in cemento: i ladri non la sollevano più e {A} chiama il carro attrezzi."],
+        scappa: ["Il genio scopre che la banca paga gli straordinari e il suo contratto no. Cambia lampada: ciao, {A}."],
+        ferito: ["{A} chiede al genio di diventare «velocissimo»: corre tre ore, senza riuscire a fermarsi."],
+        male: ["{A} spreca l'ultimo desiderio chiedendo riposo: il genio esegue, mette il pigiama e si porta via il mantello."]
+      },
+      trappola: {
+        ok: ["Il genio apre la gabbia un minuto prima di chiudere l'ufficio e soffia su {A} un po' di vigore.",
+          "{A} strofina la lampada per sbaglio nella rete: il genio esce, la taglia e offre un massaggio di tre minuti."],
+        scappa: ["Il genio libera {A}, poi un passante strofina la lampada e gli regala la libertà. Se ne va in ciabatte."],
+        ferito: ["{A} chiede «fammi uscire»: il genio lo fa dal soffitto, e metà costume resta impigliata lassù."],
+        male: ["Il genio presenta la fattura dei desideri: 800 ore a lucidare lampade. {A} firma e saluta i tetti."]
+      } },
+    "Il Ladro Gentiluomo": { tag: "",
+      rapina: {
+        ok: ["Il gentiluomo dice ai ladri che tengono male il piede di porco. Mentre prendono appunti, {A} chiude il caveau.",
+          "Il gentiluomo scambia i gioielli con caramelle: i ladri scappano con quelle e {A} restituisce quelli veri."],
+        scappa: ["Il gentiluomo vede lo smeraldo, piange di commozione, chiede scusa a {A} e sparisce con lo smeraldo."],
+        ferito: ["Il gentiluomo sfila l'orologio al capo dei ladri e, per abitudine, anche la cintura di {A}. Braghe giù."],
+        male: ["Il gentiluomo spiega a {A} quanto guadagna un onesto antiquario. Si apre bottega insieme, niente più tute."]
+      },
+      trappola: {
+        ok: ["Il gentiluomo apre la gabbia con la forcina, chiede scusa al lucchetto e offre a {A} il tè nel thermos.",
+          "Il gentiluomo ruba il telecomando dalla tasca del guardiano: la musica d'attesa si spegne e {A} rinasce."],
+        scappa: ["Il gentiluomo libera {A}, poi si innamora della serratura, se la porta a casa e non esce più."],
+        ferito: ["Il gentiluomo forza la gabbia elettrica e sbaglia filo: {A} esce coi capelli a spazzolone."],
+        male: ["Il gentiluomo apre la gabbia e per abitudine si porta via anche il costume di {A}. Si smette in mutande."]
+      } },
+    "Il Mago delle Fughe": { tag: "",
+      rapina: {
+        ok: ["Il mago chiude i ladri nel loro stesso furgone con tre catene, ingoia la chiave e {A} fa l'inchino.",
+          "Il mago apre il caveau da dentro, chiede un rullo di tamburi e {A} esce coi sacchi recuperati."],
+        scappa: ["Il mago si lega in mezzo alla rapina per fare scena, sparisce in una nuvola e riappare a Las Vegas. Ciao, {A}."],
+        ferito: ["Il mago prova su {A} il trucco della sega: nessun dolore, ma le gambe vanno al bar per conto loro."],
+        male: ["Il mago fa sparire il mantello di {A} e non sa farlo tornare. Senza costume, si va a vendere coriandoli."]
+      },
+      trappola: {
+        ok: ["Il mago entra nella gabbia per insegnare a {A} come si esce: tre mosse, un inchino e si è fuori, in forma.",
+          "Sipario! Il mago apre i lucchetti con un capello, {A} esce tra gli applausi e si sente una stella."],
+        scappa: ["Il mago libera {A}, ma la gabbia è così bella che la compra per il prossimo spettacolo e parte in tournée."],
+        ferito: ["Il mago apre le manette di {A} tirando dal verso sbagliato: braccia intrecciate fino a sabato."],
+        male: ["Il mago libera {A} solo dopo il secondo atto: gli applausi piacciono così tanto che si resta sul palco."]
+      } },
+    "La Squadra di Rugby": { tag: "r",
+      rapina: {
+        ok: ["I quindici fanno mischia sulla porta della pasticceria: i ladri rimbalzano dentro, dritti verso {A}.",
+          "La squadra placca il sacco, non i ladri, e se lo passa indietro fino a {A}, che segna la meta in questura."],
+        scappa: ["La squadra trova in banca il marmo ideale per la touche, fonda un torneo e parte in tournée. Ciao, {A}."],
+        ferito: ["La squadra lancia {A} in aria tre volte, e alla terza sono già tutti al bar: atterraggio nella siepe."],
+        male: ["La squadra convince {A} a fare il tallonatore: stesso fango di prima, ma con terzo tempo e panini."]
+      },
+      trappola: {
+        ok: ["Quindici spalle spingono le sbarre: la gabbia si apre come una scatola e {A} riceve un abbraccio ricarica.",
+          "La squadra ferma i muri che si stringono facendo mischia al contrario e {A} esce cantando l'inno con loro."],
+        scappa: ["La squadra libera {A}, scopre che la rete è ottima da porta e parte per fondare un club di calcetto."],
+        ferito: ["La squadra abbraccia {A} fuori dalla gabbia, tutti e quindici: voce da citofono rotto per una settimana."],
+        male: ["La squadra sfonda la gabbia e usa il mantello di {A} come bandiera. Si va in curva a tifare, fine eroismo."]
+      } },
+    "Il Lottatore di Sumo": { tag: "",
+      rapina: {
+        ok: ["Il lottatore si inchina ai ladri, che si inchinano. Quando si rialzano, {A} ha già preso i sacchi.",
+          "Il lottatore occupa educato la porta della banca: i ladri fanno la fila per uscire e {A} li segna."],
+        scappa: ["Il lottatore riceve dal Giappone un invito al torneo di primavera, si inchina a {A} e parte."],
+        ferito: ["Il lottatore esegue il saluto rituale accanto a {A}: il pavimento trema e il singhiozzo dura fino a lunedì."],
+        male: ["Il lottatore insegna a {A} l'arte della calma: chi non corre non si stanca. Addio ronde, benvenuti tatami."]
+      },
+      trappola: {
+        ok: ["Il lottatore si inchina alla parete che si stringe e la spinge indietro con due mani. {A} esce e respira.",
+          "Il lottatore apre la gabbia come una tenda, con un «permesso», e offre a {A} una ciotola di riso caldo."],
+        scappa: ["Il lottatore libera {A}, poi scopre che la stanza è perfetta per allenarsi e ci apre la sua scuola."],
+        ferito: ["Il lottatore strappa la rete con un colpo d'anca e {A} decolla: rientra col naso pieno di terra."],
+        male: ["Il lottatore libera {A} e offre un posto da arbitro al dojo. Il mantello diventa la cintura."]
+      } },
+    "Il Vichingo Scongelato": { tag: "r",
+      rapina: {
+        ok: ["Il vichingo scambia il furgone dei ladri per un drago e ci pianta l'ascia: ruota a terra, {A} fa il resto.",
+          "Il vichingo urla il grido di guerra in banca: i ladri consegnano i sacchi a {A} pur di farlo smettere."],
+        scappa: ["Il vichingo assaggia le patatine al bar vicino e salpa a cercare l'isola dove crescono. Ciao, {A}."],
+        ferito: ["Il vichingo brinda alla vittoria rovesciando il corno di aranciata in testa a {A}: capelli appiccicosi."],
+        male: ["Il vichingo invita {A} a remare sulla nave in salotto. Viene così bene che ai ladri ci penserà un altro."]
+      },
+      trappola: {
+        ok: ["Il vichingo scambia la gabbia per la cella di ghiaccio, la spacca urlando e scalda {A} con la sua pelliccia.",
+          "Il vichingo crede la musica d'attesa un incantesimo, zittisce l'altoparlante con l'ascia e {A} rinasce."],
+        scappa: ["Il vichingo libera {A}, poi vede passare il tram, grida «drago!» e lo insegue fino al capolinea, per sempre."],
+        ferito: ["Il vichingo taglia la rete con l'ascia e pure il mantello di {A}, che ora è lungo come un tovagliolo."],
+        male: ["Il vichingo libera {A} e propone di vivere da pescatori di merluzzo. Affare fatto: il mantello è la vela."]
+      } },
+    "Il Cavallo Bianco": { tag: "r",
+      rapina: {
+        ok: ["Il cavallo galoppa in banca, afferra coi denti il sacco e lo porta a {A}, in cambio di una carota.",
+          "Il cavallo arriva al galoppo, sgroppa e la cassaforte rubata vola dritta nel caveau. {A} chiude."],
+        scappa: ["Il cavallo trova una carrozza di sposi senza cavallo, si fa pettinare la criniera e parte. Addio, {A}."],
+        ferito: ["Il cavallo scuote la criniera dopo la vittoria e {A}, in sella, fa il giro del parco a testa in giù."],
+        male: ["Il cavallo si parcheggia sulle strisce blu: per pagare le multe {A} apre un maneggio e chiude coi ladri."]
+      },
+      trappola: {
+        ok: ["Il cavallo arriva al galoppo, tira via le sbarre coi denti e porta {A} fuori in groppa: che aria buona.",
+          "Il cavallo spegne la musica d'attesa con uno zoccolo, soffia sul viso di {A} e torna il buonumore."],
+        scappa: ["Il cavallo libera {A}, vede il tramonto e ci corre dentro, a criniera sciolta. Non torna indietro."],
+        ferito: ["Il cavallo tira la rete coi denti e prende anche i capelli di {A}: ora c'è un bel taglio a spazzola."],
+        male: ["Il cavallo libera {A}, si ferma al primo pascolo e non riparte. Si resta lì a fare il fieno."]
+      } },
+    "Il Sosia Perfetto": { tag: "",
+      rapina: {
+        ok: ["Il sosia sta a una porta e {A} all'altra: i ladri credono di vedere doppio e corrono dal medico senza sacchi.",
+          "Il sosia fa da esca correndo col mantello, i ladri lo inseguono e {A} si riprende la refurtiva con calma."],
+        scappa: ["Il sosia riceve dalla banca un premio a nome di {A}, lo intasca e va a fare l'eroe in un'altra città."],
+        ferito: ["I ladri tirano un chewing gum al sosia, che lo schiva benissimo. Finisce tra i capelli di {A}."],
+        male: ["Il sosia sventa la rapina meglio, la città lo preferisce. {A} gli passa il costume e va al mare."]
+      },
+      trappola: {
+        ok: ["Il sosia entra in gabbia al posto di {A}, fa il verso al guardiano finché quello apre per zittirlo.",
+          "Il sosia ripete ogni mossa del carceriere come uno specchio. Quello si confonde, si chiude dentro, {A} esce."],
+        scappa: ["Il sosia libera {A}, poi si fidanza con chi aveva la chiave e cambia faccia per la luna di miele."],
+        ferito: ["Il sosia tira fuori {A} per le orecchie: tanto, dice, sono uguali alle sue. Adesso sono a sventola."],
+        male: ["Dalla gabbia il sosia firma autografi: la città sceglie lui, e {A} si ritira sul divano."]
+      } },
+    "La Trapezista del Circo": { tag: "",
+      rapina: {
+        ok: ["{A} grida «op-là» e la trapezista scende dal lampadario, agguanta i sacchi e li riporta nel caveau.",
+          "La trapezista acchiappa il capo dei ladri per le bretelle, lo dondola e lo lancia in braccio a {A}."],
+        scappa: ["La trapezista aspetta l'«op-là», {A} dimentica di dirlo: offesa, va al circo di Parigi."],
+        ferito: ["La trapezista afferra {A} al volo, ma per il costume: in mano le restano i pantaloni. Si torna in mutande."],
+        male: ["La trapezista invita {A} a fare il suo portatore al circo. Il pubblico applaude tanto che si accetta."]
+      },
+      trappola: {
+        ok: ["La trapezista cala dal soffitto, apre la gabbia con la punta del piede e solleva {A} come un piumino.",
+          "Con un triplo salto la trapezista prende la leva a mezz'aria: la gabbia si apre e {A} batte le mani, in forma."],
+        scappa: ["La trapezista libera {A}, poi trova nel soffitto della trappola le travi perfette e ci monta il trapezio."],
+        ferito: ["La trapezista prende {A} per le caviglie e dondola a lungo: per tre giorni il mondo gira a sinistra."],
+        male: ["La trapezista porta {A} in salvo a dieci metri d'altezza. Vertigini: basta eroismo e basta balconi."]
+      } },
+    "Harley Quinn": { tag: "r",
+      rapina: {
+        ok: ["Harley dipinge una porta finta sul muro del museo: i ladri ci corrono contro e {A} raccoglie i sacchi.",
+          "Harley fa il giro della banca sui pattini tirando coriandoli: i ladri non vedono più niente e {A} li ferma. ¦ Lei chiede il bis."],
+        scappa: ["Harley trova in gioielleria il collare perfetto per la sua iena e pianta {A} per correre a provarglielo."],
+        ferito: ["Harley festeggia l'arresto con una bomboletta di tinta: {A} torna a casa con metà testa rosa e metà blu."],
+        male: ["Harley regala a {A} un paio di pattini. La prima discesa dura fino al mare, e lì si sta benissimo."]
+      },
+      trappola: {
+        ok: ["Harley spacca il lucchetto della gabbia col martellone, poi offre a {A} zucchero filato: energie a mille.",
+          "Harley entra nella stanza della musica d'attesa cantando più forte e balla con {A} fino all'uscita."],
+        scappa: ["Harley libera {A}, poi scambia i muri che si stringono per una giostra e ci risale a ripetizione."],
+        ferito: ["Harley stacca {A} dalla colla con la rincorsa sui pattini: il costume resta lì, intero, in piedi da solo."],
+        male: ["Harley apre la trappola e propone un piano: scherzi a tempo pieno. {A} scambia il mantello per un naso rosso."]
+      } },
+    "Supergirl": { tag: "r",
+      rapina: {
+        ok: ["Supergirl solleva il furgone dei ladri e lo scuote come un salvadanaio: {A} raccoglie quello che cade. ¦ Esce pure qualche spicciolo.",
+          "Supergirl fissa la porta del furgone con la vista laser, la salda coi ladri dentro e {A} li consegna."],
+        scappa: ["Supergirl si accorge che ha il compito di matematica domani, saluta {A} e vola a casa. Per tutto l'anno."],
+        ferito: ["Supergirl apre la porta della banca e la maniglia resta in mano a {A}, insieme a tutto il telaio."],
+        male: ["Supergirl ferma la rapina prima ancora che {A} scenda dal tram. Allora tanto vale scendere al mare."]
+      },
+      trappola: {
+        ok: ["Supergirl piega le sbarre come grissini, avvolge {A} nel mantello rosso e offre un panino al volo.",
+          "I muri si stringono: Supergirl li spinge indietro con due dita e {A} esce, riposo e cioccolata compresi. ¦ Con l'altra mano finisce i compiti."],
+        scappa: ["Da un altro pianeta arriva un grido d'aiuto: Supergirl parte a razzo a metà dei saluti, senza {A}."],
+        ferito: ["Supergirl sfila {A} dalla trappola e decolla a razzo: moscerini tra i denti e ciuffo a spazzola."],
+        male: ["Supergirl libera {A} e racconta com'è fare l'eroe a scuola: compiti di notte. Meglio smettere subito."]
+      } },
+    "La Motociclista Acrobata": { tag: "r",
+      rapina: {
+        ok: ["La motociclista salta dalla rampa sopra il furgone e {A}, dal sellino, aggancia il sacco al volo. ¦ Mai toccato terra.",
+          "La motociclista impenna intorno ai ladri finché gira loro la testa: {A} li fa sedere sul marciapiede."],
+        scappa: ["La motociclista salta il fiume a caccia dei ladri, atterra in un circo e {A} riceve solo una cartolina."],
+        ferito: ["La motociclista frena di colpo davanti alla banca: {A} prosegue da solista dentro il cesto dei cannoli."],
+        male: ["La motociclista fa un giro della morte con {A} dietro. Alla discesa, la decisione: solo tandem, e piano."]
+      },
+      trappola: {
+        ok: ["La motociclista passa a tutto gas, aggancia la rete con un cavo e {A} si ritrova in sella, di ottimo umore.",
+          "Rampa, salto, ruota posteriore sul bottone rosso: i muri tornano indietro e {A} riprende fiato e sorriso."],
+        scappa: ["La motociclista tira fuori {A}, poi vede un cerchio di fuoco alla fiera e parte in tournée con i giostrai."],
+        ferito: ["La motociclista sfonda la gabbia e riporta {A} a casa in impennata: il mantello è ridotto a frange."],
+        male: ["«Capo Nord?» Il sidecar è pronto e {A} non dice di no. Il mantello resta appeso a un distributore. ¦ Il pieno lo paga il buonumore."]
+      } },
+    "Il Lupo Mannaro": { tag: "",
+      rapina: {
+        ok: ["Il lupo ulula in gioielleria: i ladri credono sia luna piena, mollano il sacco e {A} lo raccoglie.",
+          "Il lupo, gentilissimo, chiede ai ladri il bottino «per favore», con tutti i denti. Lo consegnano a {A}. ¦ Quaranta denti di educazione."],
+        scappa: ["Il lupo riporta ai ladri il bastone che hanno lanciato, ci prende gusto e li segue al parco. Ciao, {A}."],
+        ferito: ["Il lupo scrolla il pelo accanto a {A} dopo l'arresto: costume di lana fino alle sopracciglia."],
+        male: ["Il lupo chiede a {A} di uscire la sera a ululare. Si scopre una gran voce, e i ladri restano senza nemico."]
+      },
+      trappola: {
+        ok: ["Il lupo rosicchia la rete filo per filo, scusandosi a ogni morso, e scalda {A} con la coda.",
+          "Il lupo ulula sotto la finestra: il carceriere apre per farlo smettere e {A} riceve una leccata ricarica."],
+        scappa: ["Spunta la luna piena proprio all'uscita: il lupo si scusa con {A}, corre nel bosco e non torna."],
+        ferito: ["Il lupo scava un tunnel sotto la gabbia e {A} esce passandoci: terra in ogni tasca e nelle orecchie."],
+        male: ["Il lupo chiede di uscire tre volte al giorno, con la pallina. Con quegli orari {A} non ha più tempo."]
+      } },
+    "L'Orso Polare": { tag: "",
+      rapina: {
+        ok: ["L'orso scivola di pancia nella pasticceria, abbatte i ladri come birilli e {A} recupera la cassa. ¦ Strike in pieno.",
+          "L'orso ha caldo e abbraccia i ladri per rinfrescarsi il muso: fermi come ghiaccioli, li prende {A}."],
+        scappa: ["L'orso entra nel caveau, sente l'aria condizionata e si chiude dentro. Da lì non lo smuove nemmeno {A}."],
+        ferito: ["L'orso abbraccia {A} per l'arresto, con trentacinque gradi: il costume si incolla al pelo e resta lì."],
+        male: ["L'orso porta {A} a pescare in un buco nel ghiaccio. Abbocca il terzo giorno, e ormai di rapine chi si ricorda."]
+      },
+      trappola: {
+        ok: ["L'orso piega le sbarre per arrivare al ghiacciolo di {A}, e si ringraziano a vicenda dividendolo.",
+          "L'orso si sdraia tra i muri che si stringono, li ferma con la pancia e {A} fa un pisolino rigenerante."],
+        scappa: ["Fuori dalla rete l'orso fiuta il camion dei surgelati, ci sale e parte per la Norvegia. {A} agita la mano."],
+        ferito: ["L'orso lecca via la colla con grande cura: {A} esce con i capelli tirati tutti da un lato come un'onda. ¦ Piega che dura."],
+        male: ["L'orso libera {A} e si addormenta sul mantello. Svegliarlo non si può: tanto vale fare un sonnellino accanto."]
+      } },
+    "La Strega del Quarto Piano": { tag: "",
+      rapina: {
+        ok: ["La strega rovescia dal balcone la pozione della pennichella: i ladri russano e {A} recupera la cassa.",
+          "La strega trasforma il furgone dei ladri in una zucca gigante: restano a piedi e {A} li raggiunge. ¦ Fino a mezzanotte non si riparte."],
+        scappa: ["La strega trova in pasticceria l'ingrediente che cercava da trecento anni e vola in Transilvania senza {A}."],
+        ferito: ["La strega lancia una pozione scaduta sui ladri, gocciola su {A}: baffi verdi di una spanna."],
+        male: ["La strega offre a {A} un posto da apprendista. Si mescola il pentolone e il mantello fa da presina."]
+      },
+      trappola: {
+        ok: ["La strega manda il rospo a ingoiare la chiave e a portarla a {A}, poi offre tisana alle erbe miracolose.",
+          "La strega passa con la scopa tra le sbarre, carica {A} e al volo lancia un incantesimo di buon riposo."],
+        scappa: ["Quella gabbia è perfetta per i rospi: la strega ci apre un allevamento e {A} non viene più invitato."],
+        ferito: ["La strega scioglie la colla con la zuppa di cipolle: {A} esce, ma nessun autobus si ferma a tre metri. ¦ Efficace, però."],
+        male: ["La strega libera {A} e fa una profezia: «stasera divano». La profezia va rispettata per cinquant'anni."]
+      } },
+    "Il Fantasma del Castello": { tag: "",
+      rapina: {
+        ok: ["Il fantasma fa «uuuh» dentro il caveau: i ladri escono a mani vuote e finiscono in braccio a {A}. ¦ Da vivo faceva il centralinista.",
+          "Il fantasma si infila sotto il cappotto di un ladro e fa il solletico: i gioielli cadono, {A} li riprende."],
+        scappa: ["Il fantasma vede il museo pieno di armature cigolanti e trasloca in un quadro. A {A} fa l'occhiolino."],
+        ferito: ["Il fantasma attraversa {A} per fare prima: brividi e starnuti a raffica, col costume che vola a ogni colpo."],
+        male: ["Il fantasma lava il suo lenzuolo col mantello di {A}. Ne esce una tenda, ed è bellissima: si resta a casa."]
+      },
+      trappola: {
+        ok: ["Il fantasma passa il muro, scova la chiave nella tasca del guardiano e {A} esce con una tisana del castello.",
+          "A mezzanotte il fantasma trascina le catene: il carceriere scappa, la gabbia è aperta, {A} ringrazia."],
+        scappa: ["Alle sei in punto il fantasma finisce il turno a metà fuga: {A} esce, lui va in pensione nel solaio."],
+        ferito: ["Il fantasma prova a tirare {A} attraverso il muro come fa di solito: passa solo il mantello, che resta di là."],
+        male: ["A fuga finita il fantasma confessa che al castello di notte trema: {A} va a tenergli la mano."]
+      } },
+    "La Sirena": { tag: "",
+      rapina: {
+        ok: ["La sirena arriva nella vasca con le ruote e canta: i ladri restano incantati, {A} li ammanetta. ¦ Si sentiva il cigolio da lontano.",
+          "La sirena spruzza con la coda i ladri in fuga, li manda lunghi distesi sul marciapiede e {A} li ferma."],
+        scappa: ["La sirena scopre che la fontana della piazza è grande come un appartamento e ci trasloca. {A} annaffia."],
+        ferito: ["La sirena canta troppo forte e {A} resta a fissarla come i ladri: tutta la sera a bocca aperta."],
+        male: ["La sirena invita {A} a nuotare nel canale. Acqua calma, cozze fresche: di rapine non si parla più."]
+      },
+      trappola: {
+        ok: ["La sirena canta nell'interfono: il carceriere sognante apre la gabbia e {A} rinasce col canto.",
+          "La sirena allaga la stanza, nuota con {A} fino allo scarico e dà una conchiglia di ricordo. Che gita."],
+        scappa: ["Un marinaio offre alla sirena una vasca con vista sul porto: lei accetta e saluta {A} con la coda."],
+        ferito: ["La sirena trascina {A} fuori dalla colla a colpi di coda: costume fradicio con alghe dentro il collo."],
+        male: ["La sirena chiede una spinta fino al mare per la vasca. Arrivati, {A} apre un chiosco di granite."]
+      } },
+    "Il Cavaliere Medievale": { tag: "r",
+      rapina: {
+        ok: ["Il cavaliere cala la visiera e si pianta nella porta girevole: i ladri girano in tondo, {A} li prende.",
+          "Il cavaliere sfida i ladri a singolar tenzone leggendo il regolamento: al capitolo 9 {A} ha già il bottino. ¦ Il capitolo 10 non serve."],
+        scappa: ["Il cavaliere giura fedeltà eterna a una regina di marmo del museo e da lì {A} non riesce a schiodarlo."],
+        ferito: ["Il cavaliere si inchina a {A} dopo la vittoria e la visiera si aggancia al costume: strappo dal collo in giù."],
+        male: ["Il cavaliere prende {A} al suo servizio, con tutta la cerimonia. Tra armature da lucidare, addio ladri."]
+      },
+      trappola: {
+        ok: ["Il cavaliere fa leva con la lancia, la gabbia salta e offre a {A} una pagnotta delle crociate. Ottima.",
+          "Il cavaliere punta lo scudo tra i muri che si stringono: si bloccano, e {A} esce fra squilli di tromba."],
+        scappa: ["Appena fuori, il cavaliere scambia un autobus per un drago e lo insegue oltre confine. {A} resta lì."],
+        ferito: ["Il cavaliere taglia la rete col suo spadone da apriscatole: il mantello di {A} finisce a forma di coriandoli."],
+        male: ["Il cavaliere salva {A} ed esige, per le leggi antiche, un anno di servizio. Si comincia dal cavallo."]
+      } },
+    "La Pilota di Rally": { tag: "r",
+      rapina: {
+        ok: ["La pilota legge le note: «curva a destra, ladri». Derapata, portiera aperta, {A} li carica a bordo. ¦ Il freno non è previsto.",
+          "La pilota gira in derapata attorno alla banca, fa una nuvola di polvere e nel buio {A} acciuffa i ladri."],
+        scappa: ["La pilota sbaglia una curva, finisce in Finlandia tra le renne e resta là a correre. {A} aspetta il bus."],
+        ferito: ["La pilota fa sei tornanti per arrivare in banca: {A} scende color verde oliva e la città gira ancora."],
+        male: ["La pilota offre a {A} il sedile accanto e la mappa. Gridare «sinistra!» è troppo bello per tornare sui tetti."]
+      },
+      trappola: {
+        ok: ["La pilota sfonda la porta col paraurti, aggancia la gabbia e a {A} serve una borraccia di caffè.",
+          "La pilota derapa dentro la rete, la strappa sul gancio e {A} sale a bordo: sedile avvolgente, meraviglia."],
+        scappa: ["La pilota nota una strada sterrata mai percorsa e sparisce in un polverone. {A} tossisce."],
+        ferito: ["La pilota porta via {A} dalla gabbia sul tettuccio: il vento stira la faccia in un sorriso fisso."],
+        male: ["La pilota libera {A} e accelera verso casa. Dopo il viaggio si giura di non uscire più dal pianerottolo."]
+      } },
+    "La Scalatrice": { tag: "",
+      rapina: {
+        ok: ["La scalatrice cala {A} dal lucernario del museo proprio sopra i ladri, che si arrendono alla sorpresa.",
+          "La scalatrice tende una corda davanti all'uscita della banca: i ladri inciampano e {A} li impacchetta."],
+        scappa: ["La scalatrice sale sul campanile per spiare i ladri, vede le Alpi all'orizzonte e {A} resta lì col binocolo."],
+        ferito: ["La scalatrice cala {A} sul furgone e fa la pausa panorama a metà: tre ore a testa in giù, faccia color rapa."],
+        male: ["La scalatrice porta {A} in parete, e da lassù i ladri sembrano formiche. Si apre il thermos e non si scende."]
+      },
+      trappola: {
+        ok: ["La scalatrice scende dal soffitto, aggancia {A} col moschettone e fuori dalla fossa c'è già il cioccolato.",
+          "La scalatrice sale sulla gabbia, svita il tetto e tira su {A} con la corda: aria buona e subito in forma."],
+        scappa: ["Il muro della trappola ha appigli mai provati: la scalatrice ci si allena ancora, {A} ha smesso di aspettare."],
+        ferito: ["La scalatrice tira su {A} per la cintura: il costume sale fino alle orecchie e non c'è verso di abbassarlo."],
+        male: ["La scalatrice salva {A} e chiede di reggerle la corda un attimo. Passano mesi, con merenda puntuale. ¦ La corda è ancora tesa."]
+      } },
+    "Il Canguro": { tag: "",
+      rapina: {
+        ok: ["Il canguro infila i sacchi nella tasca, salta oltre i ladri e li consegna a {A} come un postino. ¦ Consegna senza citofonare.",
+          "Il canguro fa la molla sul tetto del furgone finché i ladri escono storditi dal rimbalzo: {A} li prende."],
+        scappa: ["Il canguro infila nella tasca un biglietto trovato in banca: Sydney, sola andata. {A} fa ciao."],
+        ferito: ["Il canguro infila {A} nella tasca per fare prima: esce con calzini, biglietti del tram e odore di zoo."],
+        male: ["Il canguro offre a {A} la tasca per le vacanze. Dentro è caldo, comodo, e non si esce più."]
+      },
+      trappola: {
+        ok: ["Il canguro scalcia la porta della cella, prende {A} nella tasca e dentro c'è pure una barretta.",
+          "Il canguro salta la trappola di colla, pesca {A} per la tasca e atterra: si rimbalza fino a casa felici."],
+        scappa: ["Nella trappola c'è un tappeto elastico: il canguro ci salta sopra fino in Australia, e {A} fa ciao."],
+        ferito: ["Il canguro porta via {A} nella tasca e salta trentadue volte: la merenda non vuole più stare giù."],
+        male: ["Il canguro sfida {A} a una gara di salti. Si perde sempre, ma è così divertente che si molla tutto."]
+      } },
+    "L'Auto che Si Guida da Sola": { tag: "",
+      rapina: {
+        ok: ["L'auto segue i ladri suggerendo gentilmente «accostate», poi chiude loro la strada: {A} scende e li ferma.",
+          "L'auto apre le portiere ad ala davanti ai ladri in fuga: ci entrano, sicura inserita, e {A} ringrazia. ¦ «Destinazione: questura»."],
+        scappa: ["L'auto pianta {A} a metà inseguimento: ha il tagliando scaduto e torna da sola in fabbrica, in Germania."],
+        ferito: ["L'auto pretende la cintura da {A}, la tira troppo e lascia sul costume una riga stampata a vita."],
+        male: ["L'auto porta {A} a una gelateria in Liguria invece che in banca, due volte. Alla terza non si protesta più."]
+      },
+      trappola: {
+        ok: ["L'auto sfonda la rete col paraurti e accoglie {A} col sedile riscaldato e una voce che dice «bentornati».",
+          "L'auto aggancia la gabbia al gancio da traino, parte piano, la sbarra salta e {A} si gode il passaggio a casa."],
+        scappa: ["Al primo semaforo l'auto riconosce un furgone dei gelati, scarica {A} e i due filano verso il tramonto."],
+        ferito: ["L'auto soccorre {A} lanciando l'airbag: la faccia fa «pof» e restano due guance gonfie come meringhe."],
+        male: ["L'auto salva {A} e blocca le portiere: «per sicurezza, niente eroismi». Con una macchina non si discute."]
+      } },
+    "Il Mini Drone Fedele": { tag: "",
+      rapina: {
+        ok: ["Il mini drone punta la luce negli occhi ai ladri, che inciampano nel buio e finiscono da {A}. ¦ Venti centimetri di coraggio.",
+          "Il mini drone aggancia con la pinza le chiavi del furgone, le porta a {A} e resta a mezz'aria, fiero."],
+        scappa: ["Il mini drone vede {A} dare briciole a un piccione, si offende e se ne va a vivere con un postino."],
+        ferito: ["Il mini drone insegue i ladri e, per la foga, aggancia con la pinza il ciuffo di {A} e non lo molla."],
+        male: ["Il mini drone si scarica in mezzo alla rapina e, per farsi perdonare, chiede coccole: {A} passa il turno lì."]
+      },
+      trappola: {
+        ok: ["Il mini drone passa dalla serratura, abbassa la maniglia con la pinza e a {A} porta un cioccolatino.",
+          "Il mini drone accende la sua lucina al buio, scova il bottone e {A} esce: festeggiano in due."],
+        scappa: ["Un drone da consegne fa gli occhi dolci: il mini drone molla {A} a metà fuga e partono in coppia."],
+        ferito: ["Il mini drone taglia la rete col suo elichino, e taglia anche la frangia di {A}: quella nuova è a zig zag."],
+        male: ["Il mini drone riporta {A} a casa e si piazza sulla porta: di uscire per eroismi non se ne parla."]
+      } },
+    "Il Principe Azzurro": { tag: "",
+      rapina: {
+        ok: ["Il principe bacia la mano ai ladri, che arrossiscono e mollano i sacchi per ricambiare: {A} li prende.",
+          "Il principe scuote il ciuffo davanti alla gioielleria: i ladri restano incantati, {A} li ammanetta."],
+        scappa: ["Il principe vede una cassiera che dorme, la sveglia col bacio e va subito a sposarla. {A} resta lì."],
+        ferito: ["Il principe prende in braccio {A} dopo la rapina, ma guarda nello specchio e molla la presa sul cactus."],
+        male: ["Il principe invita {A} al ballo del sabato. Valzer dopo valzer, il mantello diventa uno strascico."]
+      },
+      trappola: {
+        ok: ["Il principe salva solo dalle torri: chiama «torre» la gabbia, scala le sbarre e {A} esce tra i petali di rosa.",
+          "Il principe scioglie la rete col pettine d'argento e offre a {A} una tisana servita con l'inchino."],
+        scappa: ["Nel fondo lucido della gabbia il principe si vede riflesso, ci si chiude dentro e {A} non lo convince più."],
+        ferito: ["Il principe stacca {A} dalla colla tirando per il ciuffo, con grande eleganza: ora sta dritto in su."],
+        male: ["Il principe libera {A} e offre un posto a corte, con poltrona. Si accetta prima che finisca la frase."]
+      } },
+    "Robin Hood": { tag: "",
+      rapina: {
+        ok: ["Robin Hood inchioda i ladri al muro a frecce a ventosa sui pantaloni: {A} toglie il sacco con calma. ¦ Fanno «pop» quando si staccano.",
+          "Robin Hood scocca una freccia con la corda, ripesca il bottino dal furgone in corsa e lo passa a {A}."],
+        scappa: ["Robin Hood dona tutto il bottino ai poveri, resta a fare il pranzo alla mensa e saluta {A} dal banco."],
+        ferito: ["Robin Hood toglie ai ladri e dà ai poveri, poi già che c'è regala il resto di {A}: via gli stivali."],
+        male: ["Robin Hood invita {A} nella foresta. La calzamaglia verde dona, l'allegra brigata canta: si resta."]
+      },
+      trappola: {
+        ok: ["Robin Hood taglia la rete con una freccia precisa, poi offre a {A} il cosciotto dell'allegra brigata.",
+          "Robin Hood lancia la freccia nel bottone della gabbia, a distanza di un campo: {A} sfila e applaude."],
+        scappa: ["Lady Marian si affaccia al balcone: Robin Hood dimentica {A} e le tira frecce d'amore tutto il giorno."],
+        ferito: ["Robin Hood tira la corda che solleva la gabbia, e {A} parte con lei: capitombolo tra i cavoli."],
+        male: ["Robin Hood libera {A} e chiede in dono il costume per i poveri. Si torna a casa in pigiama, sereni."]
       } },
     "Lo Stagista": { tag: "",
       rapina: {
@@ -1762,6 +3526,396 @@ window.SG_ASTA_SUPERPOTERI = {
         ferito: ["Il fornaio apre la porta a colpi di filone raffermo e uno rimbalza sul naso di {A}: rosso fisso."],
         male: ["Il fornaio offre a {A} il turno delle quattro. Da allora solo panini e a letto alle nove."]
       } },
+    "La Capo Scout": { tag: "",
+      rapina: {
+        ok: ["La capo scout lega i ladri con un nodo a bocca di lupo, mentre {A} regge la corda e si guadagna la spilletta.",
+          "Un fischio di capo scout: i ladri si mettono in cerchio per il gioco. {A} raccoglie i sacchi dal centro."],
+        scappa: ["La capo scout vede un bosco dipinto nella banca, pianta la tenda e dice a {A} che il campo dura tre anni."],
+        ferito: ["La capo scout mostra un nodo sul costume di {A}: nessuno riesce più a scioglierlo, nemmeno lei."],
+        male: ["La capo scout premia {A} col distintivo «Pensione». È il primo di tutta la carriera: va in cornice."]
+      },
+      trappola: {
+        ok: ["La capo scout scioglie il nodo della rete con un dito e prepara a {A} una cioccolata sul fornelletto.",
+          "La capo scout legge la bussola, trova il nord e l'uscita del labirinto: {A} esce cantando, a posto."],
+        scappa: ["La capo scout libera {A}, poi scopre che la gabbia è un ottimo rifugio e ci porta il reparto in campeggio."],
+        ferito: ["La capo scout scalda {A} al fuoco dopo la trappola: un po' troppo, e il costume esce a righe nere."],
+        male: ["La capo scout libera {A} e attacca il canto del cerchio: otto strofe dopo, si fa parte del reparto."]
+      } },
+    "La Vigilessa": { tag: "r",
+      rapina: {
+        ok: ["La vigilessa fischia al furgone dei ladri in doppia fila: si fermano, firmano la multa e {A} li prende.",
+          "La vigilessa alza la paletta: i ladri inchiodano davanti alla banca coi sacchi in mano e {A} li raccoglie."],
+        scappa: ["La vigilessa scopre tre auto in divieto davanti alla rapina e va a multarle tutte. Non torna più da {A}."],
+        ferito: ["La vigilessa multa il mantello di {A} per intralcio al traffico e lo sequestra: si combatte in vestaglia."],
+        male: ["La vigilessa fa a {A} la multa numero cento per volo senza patente. Pagata la quale, si passa al bus."]
+      },
+      trappola: {
+        ok: ["La vigilessa multa la gabbia per occupazione di suolo: la porta via il carro attrezzi, ma senza {A}.",
+          "La vigilessa manda le guardie a fare il giro dell'isolato e apre a {A}: «prego, circolare»."],
+        scappa: ["La vigilessa libera {A}, poi vede un robot gigante fuori dalle strisce e lo insegue fino a un'altra provincia."],
+        ferito: ["La vigilessa apre la rete con il blocchetto e lascia un verbale incollato sulla fronte di {A}."],
+        male: ["La vigilessa controlla la patente da eroe di {A}: scaduta. La coda allo sportello è tale che si rinuncia."]
+      } },
+    "La Banda del Paese": { tag: "r",
+      rapina: {
+        ok: ["La banda marcia in mezzo alla rapina: la grancassa fa vibrare i sacchi fuori dalle mani, {A} li prende.",
+          "La tromba suona il silenzio nel caveau, i ladri sbadigliano e si addormentano. {A} li copre con una coperta."],
+        scappa: ["La banda sfila davanti al museo, il sindaco di un altro paese li scrittura per la sagra: addio, {A}."],
+        ferito: ["Il suonatore di piatti applaude la vittoria accanto alle orecchie di {A}: fischio fino a Ferragosto."],
+        male: ["La banda dà a {A} il triangolo: un solo colpo a concerto. Meglio che inseguire ladri, si firma subito."]
+      },
+      trappola: {
+        ok: ["La banda suona così forte che i bulloni della gabbia si svitano: {A} esce a passo di marcia, in gran forma.",
+          "La banda suona il liscio sopra la musica d'attesa: {A} si riprende e scioglie le gambe con un valzer."],
+        scappa: ["La banda libera {A}, ma la trappola ha un'acustica magnifica: ci restano a registrare il primo disco."],
+        ferito: ["La banda soffia via la rete col trombone: il mantello di {A} fa da vela fino in cima al campanile."],
+        male: ["La banda libera {A} e cerca un direttore: la piazza applaude e il mantello lascia il posto alla bacchetta."]
+      } },
+    "Il Barbiere": { tag: "",
+      rapina: {
+        ok: ["Il barbiere offre ai ladri un asciugamano caldo: si siedono, si addormentano e {A} prende i sacchi.",
+          "Il barbiere racconta ai ladri la storia del cugino, tre ore. Si consegnano a {A} pur di uscire."],
+        scappa: ["Il barbiere nota la barba del capo dei ladri: troppo bella. Si apre un salone insieme e saluta {A}."],
+        ferito: ["Il barbiere agita le forbici contro i ladri, e il primo a rimetterci è il ciuffo di {A}."],
+        male: ["Il barbiere parla così tanto a {A} che ci si scorda la rapina. Si resta in poltrona: fine della carriera."]
+      },
+      trappola: {
+        ok: ["Il barbiere taglia le corde con le forbicine e dà a {A} un impacco caldo alle tempie: che rinascita.",
+          "Il barbiere insapona la colla finché diventa scivolosa: {A} sguscia fuori, profumando di menta."],
+        scappa: ["Il barbiere libera {A}, poi fa la barba a Malumore e diventa il suo barbiere personale, a tempo pieno."],
+        ferito: ["Il barbiere libera {A} e, per abitudine, rifila la basetta sinistra: per un mese si cammina di profilo."],
+        male: ["Il barbiere libera {A} e offre un posto in bottega: niente più tetti, solo teste."]
+      } },
+    "La Cartomante": { tag: "",
+      rapina: {
+        ok: ["La cartomante offre ai ladri la lettura sull'amore: si siedono tutti e {A} chiude la porta alle spalle.",
+          "La cartomante pesca la Torre e grida «crolla!». I ladri scappano dal caveau, dritti in braccio a {A}."],
+        scappa: ["La cartomante legge i Tarocchi in mezzo alla rapina: esce «viaggio». Saluta {A} e prende il primo treno."],
+        ferito: ["La cartomante dice a {A} «a sinistra pericolo»: era destra. Sbatte contro la porta girevole, naso rosso."],
+        male: ["La cartomante vede {A} in vestaglia a fare i sudoku. Sarebbe scortese smentirla: fine dell'eroismo."]
+      },
+      trappola: {
+        ok: ["La cartomante pesca il Matto, trova la chiave sotto lo zerbino della gabbia e legge a {A} buone notizie.",
+          "La sfera di cristallo è pesante: la cartomante la fa rotolare contro il muro e {A} esce con l'oroscopo bello."],
+        scappa: ["La cartomante libera {A}, poi legge nella propria mano un milionario e corre a cercarlo."],
+        ferito: ["La cartomante cerca la leva col pendolo, e il pendolo finisce in fronte a {A}. ¦ Non l'aveva previsto."],
+        male: ["La cartomante libera {A} e gira l'ultima carta: «la Poltrona». Si obbedisce al destino, volentieri."]
+      } },
+    "L'Imbianchino": { tag: "",
+      rapina: {
+        ok: ["L'imbianchino dipinge una finta porta sul muro della banca: i ladri ci sbattono e {A} li prende.",
+          "L'imbianchino lancia il secchio di vernice sul furgone: i ladri diventano fucsia e {A} li riconosce subito."],
+        scappa: ["L'imbianchino guarda il soffitto del museo: che crepe! Ci sale con la scala e non scende più, {A} saluta."],
+        ferito: ["L'imbianchino passa il rullo sul muro e non si ferma al viso di {A}: riga fucsia per tre giorni."],
+        male: ["L'imbianchino assume {A} a reggere la scala: è più sicuro. Il mantello diventa un telo per i mobili."]
+      },
+      trappola: {
+        ok: ["L'imbianchino dipinge una porta sulla gabbia così bene che si apre davvero: {A} passa e si sgranchisce.",
+          "L'imbianchino butta il telo sulle guardie, al buio, fa uscire {A} e offre un succo di pera."],
+        scappa: ["L'imbianchino libera {A}, poi chiede a Malumore se vuole il covo tinteggiato. Resta a fare il preventivo."],
+        ferito: ["L'imbianchino scioglie la rete col diluente e colora anche {A}: viola come una melanzana."],
+        male: ["L'imbianchino libera {A} con le mani piene di vernice: nasce la passione per i quadri. Il mantello fa da tela."]
+      } },
+    "La Wedding Planner": { tag: "",
+      rapina: {
+        ok: ["La wedding planner assegna ai ladri il tavolo 7, lontano dall'uscita. Si siedono e {A} prende i sacchi.",
+          "La wedding planner spara i cannoni a confetti alle 12:30 esatte: ladri coperti di rosa e {A} li acchiappa."],
+        scappa: ["La wedding planner vede in banca due cassieri innamorati e molla {A}: ha un matrimonio da organizzare."],
+        ferito: ["La wedding planner lancia il riso ai ladri in fuga e colpisce {A}: chicchi nelle orecchie per tre giorni."],
+        male: ["La wedding planner usa il mantello di {A} sul tavolo degli sposi. Ci sta così bene che rimane lì."]
+      },
+      trappola: {
+        ok: ["La wedding planner guarda la cartellina: piano B, chiave sotto la torta. {A} esce e brinda con l'aranciata.",
+          "Arriva in cuffia, ordina ai tirapiedi di spostare le sbarre per la foto di gruppo e {A} sfila dal buco."],
+        scappa: ["La wedding planner libera {A}, sente in cuffia uno sposo che piange e corre via per non tornare."],
+        ferito: ["La wedding planner decora la gabbia prima di aprirla: {A} esce con un fiocco incollato in fronte."],
+        male: ["La wedding planner organizza a {A} un appuntamento davanti alla gabbia. Va benissimo: addio mantello."]
+      } },
+    "Il Cane da Tartufo": { tag: "",
+      rapina: {
+        ok: ["Il cane segue l'odore del panino dei ladri, scava sotto il furgone e riporta il bottino a {A}.",
+          "Naso a terra, il cane scopre il tunnel dei ladri e ci si siede sopra. {A} aspetta dall'altra parte."],
+        scappa: ["Il cane sente un tartufo da un chilo a trecento chilometri. Saluta {A} con la zampa e si incammina."],
+        ferito: ["Il cane scava per prendere il bottino e tira terra in faccia a {A}: occhi chiusi per un'ora."],
+        male: ["Il cane scopre nel giardino di {A} un tartufo grosso come un melone. Con quello si apre una trattoria."]
+      },
+      trappola: {
+        ok: ["Il cane scava un tunnel sotto la gabbia e {A} esce a gattoni, con una leccata che rimette al mondo.",
+          "Il cane rosicchia il nodo della rete e poi si accuccia accanto a {A}: dopo cinque minuti si torna in forma."],
+        scappa: ["Il cane libera {A}, scava ancora e sbuca in Piemonte, dove si sposa con una cagnetta tartufaia."],
+        ferito: ["Il cane apre la gabbia col muso e starnutisce sul costume di {A}: macchia che non va più via."],
+        male: ["Il cane libera {A} e trotta verso il bosco: cercare tartufi è più tranquillo che cercare ladri. Si segue."]
+      } },
+    "Il Traslocatore": { tag: "",
+      rapina: {
+        ok: ["Il traslocatore solleva la cassaforte coi due ladri aggrappati e la posa da {A}: «attento allo spigolo».",
+          "Il traslocatore imballa i ladri nel pluriball, scrive «fragile» e {A} li fa ritirare dal corriere."],
+        scappa: ["Il traslocatore vede il pianoforte del museo, lo carica sul furgone per passione e non torna più da {A}."],
+        ferito: ["Il traslocatore imballa i ladri e, per precisione, anche {A}: il nastro adesivo porta via le basette."],
+        male: ["Il traslocatore vede {A} alzare due sacchi e offre un posto in ditta. Meglio i divani dei supercattivi."]
+      },
+      trappola: {
+        ok: ["Il traslocatore smonta la gabbia vite per vite, la mette in scatole e dà a {A} una coperta calda.",
+          "Il traslocatore spinge i muri che si stringono come un armadio a quattro ante: {A} passa e si sgranchisce."],
+        scappa: ["Il traslocatore libera {A}, poi porta la gabbia in Svizzera e resta lì a rimontarla, vite dopo vite."],
+        ferito: ["Il traslocatore capovolge la gabbia con {A} dentro per leggere l'etichetta: faccia a peperone fino a sera."],
+        male: ["Il traslocatore libera {A} in uno scatolone con scritto «cantina». Si sta così bene che il mantello resta lì."]
+      } },
+    "Il Pescatore": { tag: "",
+      rapina: {
+        ok: ["Il pescatore lancia l'amo al sacco sul terzo piano e lo ritira dritto ai piedi di {A}.",
+          "Il pescatore butta la rete sui ladri, tira con calma e {A} li porta via. ¦ Il più piccolo lo ributta."],
+        scappa: ["Il pescatore sente che in mare c'è un tonno lungo come un tram. Pianta la rapina e {A} per inseguirlo."],
+        ferito: ["Il pescatore lancia la lenza ai ladri e aggancia il mantello di {A}: un'ora a dondolare dalla grondaia."],
+        male: ["Il pescatore racconta il suo pesce da cinque metri a {A}: la voglia di pescare vince su tutto. Fine eroi."]
+      },
+      trappola: {
+        ok: ["Il pescatore aggancia la chiave sul tavolo con la canna e la passa a {A}. Poi offre il caffè del thermos.",
+          "Con la pazienza di chi aspetta le trote, il pescatore disfa la rete nodo a nodo. {A} esce riposatissimo."],
+        scappa: ["Il pescatore libera {A}, poi vede la vasca del covo piena di carpe e ci si accampa a vita."],
+        ferito: ["Il pescatore tira {A} fuori dalla colla come una trota: le scarpe restano lì, si cammina in calzini."],
+        male: ["Il pescatore libera {A} e presta una canna. Al primo pesce il mantello diventa la tovaglia del picnic."]
+      } },
+    "Il Muratore": { tag: "",
+      rapina: {
+        ok: ["Il muratore mura la porta della banca coi ladri dentro, a presa rapida. {A} dà l'ultima cazzuolata.",
+          "Il muratore stende cemento fresco davanti al museo: i ladri ci affondano fino alle caviglie e {A} ringrazia. ¦ Impronte comprese."],
+        scappa: ["Il muratore vede le crepe del caveau, si offende, chiede un anticipo e va a rifarlo per tre anni. Senza {A}."],
+        ferito: ["Il muratore finisce il muro attorno ai ladri e anche attorno a {A}: resta l'impronta di calce sul costume."],
+        male: ["Il muratore chiede a {A} di reggere il secchio. Arriva la pausa pranzo, ed è il paradiso: si resta."]
+      },
+      trappola: {
+        ok: ["Il muratore abbatte la parete della stanza delle musichette, in pausa pranzo, e divide con {A} la frittata.",
+          "Il muratore presenta il preventivo al carceriere, che sviene alla cifra: le chiavi sono di {A}."],
+        scappa: ["«Chi l'ha fatta così?» Il muratore si offende e rifà la gabbia da capo, mentre {A} va a casa."],
+        ferito: ["Il muratore sfonda il muro con la mazza da cantiere: {A} esce bianco di intonaco fino a dentro le orecchie."],
+        male: ["Fuori dalla trappola arriva il conto del muro rotto. Per pagarlo {A} impasta mattoni, e ci prende gusto. ¦ La cazzuola calza a pennello."]
+      } },
+    "La Pattinatrice sul Ghiaccio": { tag: "",
+      rapina: {
+        ok: ["La pattinatrice gela il pavimento della banca: i ladri scivolano in fila e {A} li raccoglie alla porta. ¦ Stile libero.",
+          "La pattinatrice fa piroette intorno ai ladri fino a far girare loro la testa: {A} li fa sedere."],
+        scappa: ["La pattinatrice scopre che la pista olimpica è in Canada, parte per i Mondiali e saluta {A} coi fiori."],
+        ferito: ["La pattinatrice lancia {A} in un salto da podio sui ladri: atterraggio di pancia, voto 3,5."],
+        male: ["La pattinatrice cerca un compagno di coppia. {A} prova un passo, prende 10, e i ladri sono dimenticati."]
+      },
+      trappola: {
+        ok: ["La pattinatrice taglia la rete con la lama del pattino, offre a {A} un gelato e fa un inchino.",
+          "La pattinatrice ghiaccia la colla, la spezza a colpi di tacco e {A} esce scivolando leggiadra."],
+        scappa: ["La cella frigo della trappola è una pista perfetta: la pattinatrice ci resta e {A} esce a piedi."],
+        ferito: ["La pattinatrice tira fuori {A} a gran velocità e non sa frenare: tuta stracciata sulle ginocchia."],
+        male: ["La pattinatrice libera {A}, che scivola sulla pista davanti a tutti. Voto della piazza: è ora di smettere."]
+      } },
+    "Il Capotreno Severo": { tag: "",
+      rapina: {
+        ok: ["«Biglietti!» I ladri non li hanno: il capotreno li fa scendere dal furgone, proprio davanti a {A}.",
+          "Il capotreno fischia così forte in banca che i ladri alzano le mani in attesa del controllo, e {A} li prende. ¦ Nessuno aveva obliterato."],
+        scappa: ["Il capotreno scopre che il treno delle 17.12 parte senza controllore, corre in stazione e molla {A}."],
+        ferito: ["Il capotreno multa i ladri, poi controlla anche {A}: senza biglietto, e il timbro finisce dritto in fronte."],
+        male: ["Il capotreno offre a {A} il berretto e il fischietto di scorta. La prima sera sul regionale è già amore."]
+      },
+      trappola: {
+        ok: ["Il capotreno buca il lucchetto con la pinza dei biglietti, annuncia «prossima fermata: uscita» e {A} sorride.",
+          "La musica d'attesa fa 40 minuti di ritardo: il capotreno la sopprime e {A} riceve un buono cappuccino. ¦ Rimborso in schiuma."],
+        scappa: ["Un altoparlante annuncia uno sciopero: il capotreno abbandona {A} e va a presidiare il binario 3."],
+        ferito: ["Il capotreno apre la gabbia e chiude la porta automatica sul mantello di {A}, che parte per Bologna."],
+        male: ["Il capotreno libera {A}, poi chiede il biglietto in piazza, a voce alta. Figuraccia tale che si smette."]
+      } },
+    "Il DJ": { tag: "r",
+      rapina: {
+        ok: ["Il DJ mette la disco anni Ottanta: i ladri ballano senza potersi fermare e {A} sfila i sacchi. ¦ Il terzo è bravissimo col trenino.",
+          "Il DJ alza i bassi finché l'allarme suona, i vetri vibrano e i ladri corrono fuori, in braccio a {A}."],
+        scappa: ["Il DJ vede in tv una spiaggia di Ibiza senza musica: carica le casse e va. A {A} resta il silenzio."],
+        ferito: ["Il DJ fa partire il remix accanto a {A}: orecchie che pulsano a tempo e passo da discoteca ovunque."],
+        male: ["Il DJ cerca una voce per la serata. {A} dice «su le mani» per scherzo, e da lì non scende più dal palco."]
+      },
+      trappola: {
+        ok: ["Il DJ cambia la musica d'attesa con un tormentone: il carceriere balla via e {A} esce cantando.",
+          "Il DJ spara un basso che fa cadere i chiodi della gabbia, poi porge a {A} le cuffie con la musica rilassante."],
+        scappa: ["La trappola ha un'eco fenomenale: il DJ ci organizza feste per i pipistrelli, e {A} non è in lista."],
+        ferito: ["Il DJ fa saltare la rete a colpi di subwoofer: l'onda gonfia il costume di {A} come un palloncino."],
+        male: ["Il DJ libera {A} e chiede di fare da spingi-casse. È faticoso, ma finisce in festa ogni sera."]
+      } },
+    "Il Coro degli Alpini": { tag: "r",
+      rapina: {
+        ok: ["Gli alpini intonano la canzone della montagna: i ladri piangono a dirotto e consegnano il sacco a {A}. ¦ Piange pure la cassaforte.",
+          "Il basso fa una nota così profonda che il pavimento si apre sotto i ladri, e {A} li ripesca nel magazzino."],
+        scappa: ["Gli alpini trovano nel caveau un'eco magnifica, ci si chiudono a incidere il disco e {A} rincasa."],
+        ferito: ["Gli alpini brindano alla vittoria con la polenta e ne rovesciano un paiolo sugli stivali di {A}: due blocchi."],
+        male: ["Il coro cerca un secondo tenore e {A} fa una nota per caso. Applausi, scarponi in regalo, fine delle ronde."]
+      },
+      trappola: {
+        ok: ["Gli alpini caricano la gabbia sul mulo, la smontano in malga e {A} si rimette in sesto con la minestra.",
+          "Il coro canta a sei voci sotto la gabbia: le saldature vibrano, saltano, e {A} esce col cuore leggero."],
+        scappa: ["Gli alpini tirano fuori {A}, poi trovano la trappola ideale come rifugio d'alta quota e ci aprono il bivacco."],
+        ferito: ["Gli alpini tirano la rete cantando a tempo, ma sul ritornello mollano: {A} rimbalza e perde il fiato."],
+        male: ["Per sdebitarsi {A} deve cantare il ritornello. Otto ore di prove, e il mantello è la coperta del mulo."]
+      } },
+    "Il Giocoliere": { tag: "",
+      rapina: {
+        ok: ["Il giocoliere prende i sacchi ai ladri e li fa girare in aria: a turno li molla nelle braccia di {A}.",
+          "Il giocoliere lancia le clave tra le gambe dei ladri, che saltellano fino a stancarsi e {A} li ferma."],
+        scappa: ["Il giocoliere fa così successo davanti alla banca che un circo lo scrittura, e {A} resta nel pubblico."],
+        ferito: ["Il giocoliere ne perde uno, come sempre: il birillo caduto finisce sul naso di {A}, rosso fino a sera."],
+        male: ["Il giocoliere chiede a {A} di tenere una pallina. Poi due, poi cinque: si parte per le piazze d'estate."]
+      },
+      trappola: {
+        ok: ["Il giocoliere lancia in aria le chiavi del carceriere, che non le riprende più: finiscono a {A}.",
+          "Il giocoliere lancia birilli sulle leve: i muri si fermano e {A} riceve tre mandarini da spuntino."],
+        scappa: ["Il carceriere applaude il numero così forte che il giocoliere lo segue in tournée. {A} resta a guardare."],
+        ferito: ["Il giocoliere usa {A} come terzo oggetto del numero per uscire dalla gabbia: nausea da lavatrice."],
+        male: ["Il giocoliere libera {A} ma i piatti continuano a cadere. Tra cocci e risate si apre una scuola di circo."]
+      } },
+    "Il Ventriloquo": { tag: "",
+      rapina: {
+        ok: ["Il ventriloquo fa parlare la cassaforte: «Toccami e chiamo tua mamma». I ladri scappano dritti da {A}.",
+          "Il ventriloquo dà voce al sacco: «Aiuto, soffro il solletico!». I ladri lo mollano, {A} lo raccoglie."],
+        scappa: ["Il pupazzo litiga col ventriloquo davanti ai ladri e i due corrono in analisi. {A} resta con la valigia."],
+        ferito: ["Il ventriloquo fa parlare il costume di {A}: «Ho fame». La voce non se ne va più, neanche di notte."],
+        male: ["Il pupazzo fa battute su {A} davanti a tutta la banca. Ridono pure i ladri, e il mantello finisce nel baule."]
+      },
+      trappola: {
+        ok: ["Il ventriloquo imita il Dottor Malumore dall'altoparlante: «Liberate tutti!». La gabbia si apre, {A} respira. ¦ E Malumore non ne sa niente.",
+          "La musica d'attesa attacca, il ventriloquo fa dire all'altoparlante «chiusura» e {A} esce coi complimenti."],
+        scappa: ["La voce del ventriloquo resta impigliata tra le sbarre: lui si ferma a cercarla, {A} non può aspettare."],
+        ferito: ["Il ventriloquo usa il pupazzo come leva: la gabbia si apre e il naso di legno finisce in quello di {A}."],
+        male: ["Il ventriloquo libera {A} e chiede di fare da pupazzo per una sera. Il pubblico adora: tournée infinita."]
+      } },
+    "Il Cameriere con Dieci Piatti": { tag: "",
+      rapina: {
+        ok: ["«Permesso!» Il cameriere passa tra i ladri con dieci piatti e, col vassoio come scudo, li spinge da {A}. ¦ Neanche una goccia.",
+          "Il cameriere serve ai ladri la zuppa bollente: si siedono a soffiarci sopra e {A} chiude la porta."],
+        scappa: ["Il cameriere trova al museo una tavolata di sessanta turisti affamati, li adotta e {A} non lo vede più."],
+        ferito: ["Il cameriere corre a fermare i ladri e il decimo piatto plana su {A}: spaghetti fino alle orecchie."],
+        male: ["Il cameriere offre a {A} il grembiule: mance vere e zero ladri. Si firma prima del dolce."]
+      },
+      trappola: {
+        ok: ["Il cameriere infila il vassoio tra i muri che si stringono: si fermano, e a {A} arriva il risotto.",
+          "Il cameriere entra nella gabbia con il menù, il carceriere ordina, apre per passare la mancia e {A} esce. ¦ Mancia mai vista così."],
+        scappa: ["Il tavolo 12 reclama da un'altra città: il cameriere corre a portare il conto e {A} non lo rivede."],
+        ferito: ["Il cameriere porta {A} fuori sul vassoio, in equilibrio: a ogni curva giù un pezzo di costume."],
+        male: ["Il cameriere libera {A} e presenta il conto. Si lavano i piatti, e a lavarli bene ci si affeziona."]
+      } },
+    "La Maestra di Ballo": { tag: "",
+      rapina: {
+        ok: ["«Un, due, tre!» La maestra mette i ladri in fila a ballare il valzer e {A} li accompagna fino in questura.",
+          "La maestra corregge la postura dei ladri: petto in fuori, braccia tese. Coi sacchi in terra, {A} li prende."],
+        scappa: ["La maestra scopre nel capo dei ladri un talento del tango e lo porta a Buenos Aires. {A} fa ciao."],
+        ferito: ["La maestra chiede a {A} di fare da dama per mostrare il casquè, e molla a metà: schiena a virgola."],
+        male: ["La maestra dice che {A} ha il piede giusto per la rumba. Non era mai successo: i tetti possono aspettare."]
+      },
+      trappola: {
+        ok: ["La maestra insegna il passo del granchio tra le sbarre: {A} sguscia fuori e ha le gambe sciolte come nuove.",
+          "La maestra fa ballare i muri che si stringono: un passo indietro anche loro, e {A} esce con un cha cha cha. ¦ Olé."],
+        scappa: ["Quel parquet è perfetto: la maestra apre un corso serale dentro la trappola e {A} non balla."],
+        ferito: ["La maestra tira fuori {A} in piroetta, sei giri di fila: gira ancora la stanza e la cena resta nel piatto."],
+        male: ["La maestra libera {A} e offre un posto nel ballo del giovedì. Poi anche venerdì: i ladri aspettino."]
+      } },
+    "Il Cuoco di Sushi": { tag: "",
+      rapina: {
+        ok: ["Il cuoco di sushi arrotola i ladri nella tovaglia della banca come un maki e li consegna a {A}. ¦ Manca solo la salsa di soia.",
+          "Il cuoco affetta le corde del bottino in un lampo, i sacchi cadono ai piedi di {A}, sushi a parte."],
+        scappa: ["Il cuoco accarezza commosso un tonno al mercato, poi apre un ristorante a Tokyo e {A} non ha il volo."],
+        ferito: ["Il cuoco offre a {A} un boccone per la vittoria, con wasabi a cucchiaiate: fumo dalle orecchie."],
+        male: ["Il cuoco insegna a {A} il riso perfetto. Dopo cento chicchi contati, di ladri non si vuole più sapere."]
+      },
+      trappola: {
+        ok: ["Il cuoco taglia la rete a fettine sottilissime, poi offre a {A} un rotolino che rimette al mondo.",
+          "Il cuoco spalma wasabi sulla serratura, che lacrima, scatta e si apre: {A} esce con un tè verde."],
+        scappa: ["Dietro la trappola c'è un frigo colmo di salmone: il cuoco ci entra, chiude, e {A} bussa invano."],
+        ferito: ["Il cuoco arrotola {A} in un'alga per farlo passare tra le sbarre: odore di mare che non va via."],
+        male: ["Dopo il salvataggio il cuoco propone di lavare riso a vita. Rilassa tantissimo, e {A} accetta."]
+      } },
+    "La Puzzola": { tag: "",
+      rapina: {
+        ok: ["La puzzola alza la coda in banca: i ladri fuggono col naso tappato verso l'unica aria buona, da {A}. ¦ Funziona meglio dell'antifurto.",
+          "La puzzola si mette nel sacco dei gioielli: il primo ladro che lo apre lo restituisce a {A} con le scuse."],
+        scappa: ["Un profumiere incontrato in pasticceria fa della puzzola un'essenza di lusso, e {A} non può permettersela."],
+        ferito: ["La puzzola prende male la mira: la banca si svuota e {A} odora di cantina fino a nuovo avviso."],
+        male: ["La puzzola profuma il mantello di {A} per festeggiare. Nessuno sale più sul bus insieme: si smette."]
+      },
+      trappola: {
+        ok: ["La puzzola fa la sua magia sul carceriere, che scappa lasciando le chiavi, e {A} esce con la mascherina.",
+          "La puzzola annusa la serratura, ci soffia sopra il suo profumo: si ossida, cade e {A} respira aria libera."],
+        scappa: ["Nella trappola c'è un puzzolo solo e malinconico: matrimonio lampo, casa in campagna, {A} fa da testimone."],
+        ferito: ["La puzzola salta in braccio a {A} appena aperta la gabbia: festa commovente, occhi rossi e lacrimanti."],
+        male: ["La puzzola si addormenta sul mantello di {A}. Svegliarla è un rischio: si resta a casa."]
+      } },
+    "Il Polpo dell'Acquario": { tag: "",
+      rapina: {
+        ok: ["Il polpo, nel secchio d'acqua, avvolge i ladri con otto tentacoli e {A} riprende il bottino.",
+          "Il polpo spruzza inchiostro sul parabrezza del furgone: i ladri frenano alla cieca e {A} li ferma."],
+        scappa: ["Il polpo si infila nel rubinetto aperto della banca e sbuca al mare. {A} resta col secchio vuoto."],
+        ferito: ["Il polpo abbraccia {A} per la vittoria e stacca le ventose con calma: faccia piena di pois."],
+        male: ["Il polpo si affeziona e vuole {A} accanto alla vasca giorno e notte. Sedia sdraio, e tanti saluti."]
+      },
+      trappola: {
+        ok: ["Il polpo svita il lucchetto come un barattolo di pomodoro, e rinfresca {A} con uno spruzzo gentile.",
+          "Il polpo tira le leve con sei braccia e con le altre due fa a {A} un massaggio alle spalle. Si riparte. ¦ Otto stelle su otto."],
+        scappa: ["Il polpo trova stretto il secchio e trasloca tra i pesci rossi. {A} porta il mangime la domenica."],
+        ferito: ["Il polpo si spaventa a metà salvataggio e spara inchiostro addosso a {A}: nero fino ai lacci."],
+        male: ["Il polpo chiede a {A} acqua fresca ogni ora. Tra un secchio e l'altro il mantello diventa uno straccio."]
+      } },
+    "La Scimmietta Dispettosa": { tag: "",
+      rapina: {
+        ok: ["La scimmietta ruba le chiavi del furgone ai ladri, che restano a piedi in mezzo alla piazza: {A} li ferma.",
+          "La scimmietta sfila i cappelli ai ladri e si vedono le facce: {A} li chiama per nome uno a uno."],
+        scappa: ["La scimmietta ruba al capo dei ladri un biglietto per le Canarie e sale sull'aereo. {A} resta senza banane."],
+        ferito: ["La scimmietta ruba anche a {A}: prende la maschera, ci infila una banana dentro e la rende appiccicosa."],
+        male: ["La scimmietta ruba il mantello e lo porta in cima a un platano. Ha l'aria felice: {A} non ha cuore di salire."]
+      },
+      trappola: {
+        ok: ["La scimmietta infila la zampa tra le sbarre del carceriere, gli sfila la chiave e {A} rimedia una banana.",
+          "La scimmietta rosicchia il nodo della rete, poi pettina {A} con grande serietà: mai stati così bene. ¦ Senza nemmeno chiedere la mancia."],
+        scappa: ["La scimmietta apre a {A} e pure al pappagallo di guardia: i due fanno coppia in un numero da piazza."],
+        ferito: ["La scimmietta cerca la chiave nei capelli di {A}: tira ciuffo per ciuffo e lascia un nido."],
+        male: ["Dal giorno della gabbia la scimmietta non molla più {A}: spulciature sul divano tutto il pomeriggio."]
+      } },
+    "La Guardia della Regina": { tag: "",
+      rapina: {
+        ok: ["La guardia sta immobile davanti al museo: i ladri si fanno il selfie con lei e {A} li acchiappa. ¦ Sorridete.",
+          "Scocca mezzogiorno, cambio della guardia: la marcia travolge i ladri e li spinge dritti da {A}."],
+        scappa: ["La guardia sente che a Londra c'è un turno scoperto, saluta {A} senza muovere le labbra e parte."],
+        ferito: ["La guardia si volta di scatto col colbacco in testa e spazza via {A}: pelo in bocca e starnuti."],
+        male: ["La guardia chiede a {A} di fare il turno di notte. Stare immobili è un sogno: mai più corse."]
+      },
+      trappola: {
+        ok: ["La guardia, immobile da tre ore accanto alla gabbia, scatta al cambio: un colpo di tacco e {A} è fuori. ¦ Puntuale come un orologio.",
+          "La guardia apre la gabbia con un movimento preciso e offre a {A} un tè delle cinque con i biscotti."],
+        scappa: ["Il carceriere la mette di piantone alla porta, e la guardia obbedisce: {A} non riesce a smuoverla."],
+        ferito: ["La guardia copre {A} col colbacco per la fuga: ci sta dentro tutta la testa e non viene più via."],
+        male: ["La guardia libera {A} e squadra il costume senza muovere un muscolo. La figuraccia è tale che si smette."]
+      } },
+    "Il Telecronista": { tag: "r",
+      rapina: {
+        ok: ["Il telecronista urla «il ladro numero due va a sinistra!»: {A} si piazza a sinistra e lo prende al volo.",
+          "«Replay!» urla il telecronista: i ladri tornano indietro a rifare il colpo, in braccio a {A}."],
+        scappa: ["Il telecronista vende la cronaca a una radio brasiliana e finisce a commentare il Carnevale. Senza {A}."],
+        ferito: ["Il telecronista grida «GOL!» all'arresto, nell'orecchio di {A}: da quel lato si sente solo fischio."],
+        male: ["Il telecronista manda la moviola di ogni inciampo di {A}. La città ride: meglio tifare dal divano."]
+      },
+      trappola: {
+        ok: ["Il telecronista commenta la gabbia così: «sbarra debole in basso a destra». {A} ci prova ed esce.",
+          "Il telecronista urla sopra la musica d'attesa e il carceriere scappa: {A} si rianima a pieno volume."],
+        scappa: ["«Pubblicità!» urla il telecronista a metà salvataggio, e la linea passa a Milano. {A} non lo sente più. ¦ Consigli per gli acquisti."],
+        ferito: ["Il telecronista tira la rete gridando il conto alla rovescia: all'uno molla, e {A} atterra sul sedere."],
+        male: ["Il telecronista libera {A} e chiede un commento tecnico. Il commento piace: da oggi si sta in cabina."]
+      } },
+    "Il Contorsionista": { tag: "",
+      rapina: {
+        ok: ["Il contorsionista si fa chiudere nel sacco dei gioielli e salta fuori in faccia al capo: {A} lo prende.",
+          "Il contorsionista si annoda intorno alle caviglie dei ladri e restano fermi finché arriva {A}."],
+        scappa: ["Il contorsionista trova una cassetta di sicurezza comodissima e butta la chiave. {A} bussa, niente."],
+        ferito: ["Il contorsionista insegna a {A} a passare dal buco della porta: esce solo metà, con la schiena a S."],
+        male: ["Il contorsionista resta annodato dopo la rapina. Sciogliere quel groviglio porta via a {A} tutta la carriera."]
+      },
+      trappola: {
+        ok: ["Il contorsionista passa tra le sbarre, pesca la chiave dal carceriere e a {A} scrocchia pure il collo.",
+          "Il contorsionista si infila nella rete, scioglie il nodo dall'interno e {A} esce stiracchiandosi."],
+        scappa: ["La gabbia è proprio della sua misura: il contorsionista ci prende casa e {A} porta la pianta in regalo."],
+        ferito: ["Il contorsionista fa passare {A} tra le sbarre alla sua maniera: braccia e gambe scambiate di posto."],
+        male: ["Il contorsionista chiede a {A} di reggergli un piede. Il numero piace tanto che si va avanti in piazza."]
+      } },
     "Il Criceto": { tag: "",
       rapina: {
         ok: ["Il criceto si infila nel sacco, riempie le guance di anelli e li rovescia in mano a {A}.",
@@ -2061,6 +4215,456 @@ window.SG_ASTA_SUPERPOTERI = {
         scappa: ["Lo scoiattolo libera {A}, poi vede un parco intero senza cani e ci si trasferisce. La coda saluta."],
         ferito: ["Lo scoiattolo rosicchia la rete e, per foga, anche la cintura di {A}: pantaloni alle caviglie."],
         male: ["Lo scoiattolo convince {A} ad andare in letargo fino a marzo. Al risveglio, il mantello è un ricordo."]
+      } },
+    "Il Riccio": { tag: "",
+      rapina: {
+        ok: ["Il riccio si mette sul sedile dei ladri: saltano tutti fuori dal furgone, in braccio a {A}.",
+          "Il riccio si appallottola sotto la ruota del furgone: pssst, gomma a terra, e {A} raggiunge i ladri a piedi."],
+        scappa: ["Il riccio trova dietro la banca un cespuglio con una riccia dentro. Fine del servizio: {A} applaude."],
+        ferito: ["Il riccio salta tra le braccia di {A} per festeggiare la cattura: mani a puntini per una settimana."],
+        male: ["Il riccio si chiude a palla davanti ai ladri. {A} lo imita nel letto, e da lì non esce più: eroismo finito."]
+      },
+      trappola: {
+        ok: ["Il riccio entra tra le sbarre, preme il bottone rosso col musetto e poi dorme in grembo a {A}: pace totale.",
+          "La gabbia è gonfiabile: il riccio ci si appoggia, quella fa pffff e {A} esce rimbalzando."],
+        scappa: ["Il riccio libera {A}, poi si addormenta per il letargo nel mantello. Ci risentiamo a primavera, forse."],
+        ferito: ["Il riccio spinge via la rete rotolando sul sedere di {A}: stare sulle sedie diventa un'impresa."],
+        male: ["Il riccio libera {A} e indica un giardino. Basta un'occhiata: orto, annaffiatoio e telefono spento."]
+      } },
+    "Le Formiche": { tag: "",
+      rapina: {
+        ok: ["Le formiche portano via i gioielli dal sacco dei ladri, uno per uno, in fila fino ai piedi di {A}.",
+          "Le formiche salgono nei calzini dei ladri: ridono tanto dal solletico che {A} li lega senza fatica."],
+        scappa: ["Le formiche trovano in pasticceria un bignè enorme e traslocano dentro. {A} resta a guardare la fila."],
+        ferito: ["Le formiche seguono lo zucchero fin dentro il costume di {A}: prurito fino a venerdì."],
+        male: ["Le formiche portano via il mantello di {A} un filo alla volta. Senza, si apre un banco di torroni."]
+      },
+      trappola: {
+        ok: ["Le formiche entrano nel lucchetto, spingono i pernetti e portano a {A} una briciola di biscotto: che forza.",
+          "Le formiche masticano la rete a turni mentre fanno il solletico a {A}: si esce ridendo e senza pensieri."],
+        scappa: ["Le formiche liberano {A}, poi si mettono in marcia dietro un camion di zucchero e non le si vede più."],
+        ferito: ["Le formiche portano via la gabbia a pezzi con {A} dentro: due giorni di mal di mare."],
+        male: ["Le formiche liberano {A} e mostrano la vita di gruppo: tutti in fila, merenda alle cinque. Chi torna indietro?"]
+      } },
+    "Il Primo della Classe": { tag: "",
+      rapina: {
+        ok: ["«Veramente l'uscita è di là», dice il primo della classe ai ladri. Ci vanno, e di là c'è {A}.",
+          "Il primo della classe punta il compasso sulla mappa e prevede l'uscita dei ladri: {A} li aspetta lì col sacco."],
+        scappa: ["Il primo della classe corregge i conti della banca, che lo assume. {A} resta senza suggerimenti."],
+        ferito: ["Il primo della classe interroga {A} sulla tabellina del 7 in pieno inseguimento: singhiozzo fino a cena."],
+        male: ["Il primo della classe consegna a {A} un 3 in eroismo con nota ai genitori. Il mantello finisce nello zaino."]
+      },
+      trappola: {
+        ok: ["Il primo della classe risolve l'enigma sul lucchetto in sette secondi e passa a {A} metà merenda.",
+          "«Veramente la colla cede all'acqua calda». La versa col thermos e {A} si stacca senza un graffio."],
+        scappa: ["Il primo della classe libera {A}, poi nota un errore di calcolo nella trappola e resta a correggerlo."],
+        ferito: ["Il primo della classe calcola male l'uscita dalla rete: {A} ha le ginocchia a X per due giorni."],
+        male: ["Il primo della classe libera {A} e regala un libro: «Mestieri più sicuri». Si sceglie il terzo capitolo."]
+      } },
+    "La Zia che Cucina Troppo": { tag: "",
+      rapina: {
+        ok: ["La zia entra in banca con tre teglie di lasagne: «Avete mangiato?». I ladri si siedono e {A} li prende.",
+          "La zia costringe i ladri al bis e al tris: non riescono più ad alzarsi. {A} passa a raccogliere i sacchi."],
+        scappa: ["La zia scopre che il direttore della banca non pranza mai: resta lì a cucinare e saluta {A} dalla finestra."],
+        ferito: ["La zia infila a {A} una lasagna extra di ricompensa: il costume si apre sul didietro davanti a tutti."],
+        male: ["La zia decide che {A} mangia poco: tre mesi di cura. La tuta non entra più, e va benissimo così."]
+      },
+      trappola: {
+        ok: ["La zia versa sugo sulle sbarre: {A} scivola fuori, poi si fa due cannelloni e torna in forze.",
+          "La zia offre alla guardia il tiramisù, quella apre la gabbia per il bis, {A} mangia la sua porzione e rinasce."],
+        scappa: ["La zia libera {A}, poi scopre che i tirapiedi saltano il pranzo e si trasferisce da loro."],
+        ferito: ["La zia scioglie la rete col minestrone tiepido: {A} sa di cavolo per una settimana."],
+        male: ["La zia libera {A} e prepara la cena: dopo sette portate, di alzarsi da tavola non se ne parla più."]
+      } },
+    "Il Bradipo": { tag: "",
+      rapina: {
+        ok: ["Il bradipo arriva alla rapina nel giorno esatto, per puro caso, si aggrappa al ladro e {A} recupera i sacchi.",
+          "Il bradipo dorme sull'allarme: suona un'ora, i ladri scappano a mani vuote e {A} raccoglie i sacchi."],
+        scappa: ["Il bradipo si aggrappa a un bel ramo del giardino della banca. {A} lo chiama: risponderà a Natale."],
+        ferito: ["Il bradipo si aggrappa alla gamba di {A} per non cadere e non molla: passeggiata da pirata per giorni."],
+        male: ["Il bradipo mostra a {A} la vita lenta: sdraio, tisana, una parola l'ora. Il costume diventa un cuscino."]
+      },
+      trappola: {
+        ok: ["Il bradipo s'addormenta sulla leva della gabbia: la porta si alza e {A} esce dopo un pisolino, in gran forma.",
+          "Il bradipo si aggrappa alla corda della rete, pesa piano piano e la fa cedere: {A} atterra senza fretta."],
+        scappa: ["Il bradipo libera {A}, poi prova la rete come amaca: comodissima. Da lì non scende più."],
+        ferito: ["Il bradipo impiega sei ore a sciogliere il nodo: {A} esce con le gambe addormentate e cammina storto."],
+        male: ["Il bradipo abbraccia {A} nella trappola e non molla più. Alla terza ora è chiaro: si vive così."]
+      } },
+    "L'Assistente Vocale": { tag: "",
+      rapina: {
+        ok: ["«Chiama la polizia», dice {A}. L'assistente capisce «pizza»: dieci fattorini bloccano l'uscita ai ladri.",
+          "L'assistente capisce «luci di Natale» invece di «allarme»: banca illuminata a giorno e {A} becca i ladri."],
+        scappa: ["L'assistente si aggiorna durante la rapina, cambia lingua in coreano e va a Seul. {A} saluta il telefono."],
+        ferito: ["L'assistente capisce «sparate coriandoli» e spara tutti i colori su {A}: orecchie ancora piene a Natale."],
+        male: ["L'assistente legge a tutta la banca le ricerche di {A}: «come si stira un mantello». Si smette."]
+      },
+      trappola: {
+        ok: ["L'assistente capisce «sabbia» invece di «gabbia»: le guardie corrono al mare e {A} esce fischiettando.",
+          "L'assistente capisce «sirena» invece di «aiuto»: le guardie scappano e {A} si riposa sulla loro sedia."],
+        scappa: ["L'assistente libera {A}, poi qualcuno dice «reset» per scherzo: si dimentica chi è e va in assistenza."],
+        ferito: ["L'assistente capisce «stringi» invece di «sciogli»: la rete si tende e {A} resta a forma di salame."],
+        male: ["L'assistente apre la gabbia e ordina per {A} duecento cuscini. Arrivano tutti: ci si stende e basta."]
+      } },
+    "Il Gruppo WhatsApp del Condominio": { tag: "r",
+      rapina: {
+        ok: ["Il gruppo manda 340 foto dei ladri da ogni finestra: {A} sa anche che calzini portano e li becca subito.",
+          "«Chi ha lasciato il furgone nel cortile?»: il condominio scende in ciabatte, i ladri scappano verso {A}."],
+        scappa: ["Il gruppo litiga sull'ascensore, butta {A} fuori dalla chat e vota: niente più eroi nel condominio."],
+        ferito: ["Il gruppo manda a {A} un vocale di sette minuti in pieno inseguimento: urta il palo ascoltandolo."],
+        male: ["Il gruppo pubblica la foto di {A} mentre scivola con 80 faccine che ridono. Meglio amministrare il palazzo."]
+      },
+      trappola: {
+        ok: ["Il gruppo avvisa la signora del terzo piano: scende col passepartout, apre la gabbia e dà a {A} un minestrone.",
+          "Duecento messaggi intasano il computer della trappola: si spegne e {A} esce in mezzo ai buongiorno."],
+        scappa: ["Il gruppo libera {A}, poi si spacca in due chat per uno zerbino sparito e di eroi non parla più nessuno."],
+        ferito: ["Il gruppo libera {A} con la corda del bucato del signor Pino: resta la molletta sul naso tutta la sera."],
+        male: ["Il gruppo libera {A} e vota: 212 pollici in su, responsabile delle scale. La scopa batte il mantello."]
+      } },
+    "Il Ragazzo dei Volantini": { tag: "",
+      rapina: {
+        ok: ["Il ragazzo lancia mille volantini in faccia ai ladri, che sbattono contro il muro: {A} li raccoglie.",
+          "Il ragazzo dà un volantino a ogni ladro: «pizza a 3 euro». Si fermano a leggere e {A} prende il sacco."],
+        scappa: ["Il ragazzo legge «cercasi strillone a Londra» e ci va subito. Ne lascia uno a {A}, per ricordo."],
+        ferito: ["Il ragazzo infila a {A} trecento volantini nel costume: il peso fa cedere le bretelle."],
+        male: ["Il ragazzo passa a {A} il mazzo di volantini e va a pranzo. Il mestiere piace, il mantello resta in borsa."]
+      },
+      trappola: {
+        ok: ["Il ragazzo infila un volantino negli ingranaggi dei muri che si stringono: crac, fermi. {A} passa con calma.",
+          "Con un rotolo di volantini fa una leva, apre la gabbia e sventaglia {A}, che si riprende all'istante."],
+        scappa: ["Il ragazzo libera {A}, poi un tirapiedi gli chiede i volantini per il sindacato e lo assume come grafico."],
+        ferito: ["Il ragazzo incolla i volantini sulla rete e su {A}: per giorni si legge in fronte «sconto 20 per cento»."],
+        male: ["Il ragazzo libera {A} e appiccica un volantino: «Cercasi pensionati felici». Ci si presenta subito."]
+      } },
+    "Il Pensionato dei Cantieri": { tag: "",
+      rapina: {
+        ok: ["«Io il tunnel lo farei diverso», dice il pensionato. I ladri rifanno il progetto e {A} li prende al tavolo.",
+          "Mani dietro la schiena, il pensionato indica la crepa: il furgone ci finisce dentro e {A} lo svuota."],
+        scappa: ["Il pensionato scopre un cantiere della metro proprio dietro la banca. Ci resta vent'anni: addio, {A}."],
+        ferito: ["Il pensionato consiglia a {A} di saltare «da quella parte». C'era il cemento fresco: stivali di pietra."],
+        male: ["Il pensionato commenta la presa di {A}: «così no». Si va in due a guardare gli scavi, per sempre."]
+      },
+      trappola: {
+        ok: ["«Quella sbarra è messa male», dice il pensionato. La tocca, cade, e regala a {A} una caramella.",
+          "Il pensionato sa che il muro è cartongesso, ci appoggia il gomito: buco, {A} esce e si fa un caffè con lui."],
+        scappa: ["Il pensionato libera {A}, ma la trappola è fatta male e resta lì a dare consigli al Dottor Malumore."],
+        ferito: ["Il pensionato insiste «tira di qua!»: la rete si attorciglia e {A} ha i segni a quadretti sul viso."],
+        male: ["Il pensionato libera {A} e offre una sedia pieghevole. Il panorama sugli escavatori convince."]
+      } },
+    "Il Turista Smarrito": { tag: "",
+      rapina: {
+        ok: ["Il turista apre la mappa gigante davanti ai ladri: ci finiscono dentro come un fagotto e {A} li porta via.",
+          "Il turista chiede ai ladri la strada per il Colosseo, qui che non c'è. Discutono per un'ora e {A} li prende."],
+        scappa: ["Il turista scopre che il furgone dei ladri va al mare. Ci sale, fa ciao a {A} e non torna."],
+        ferito: ["Il turista chiede a {A} una foto col flash in faccia: vede macchie viola per tutto il pomeriggio."],
+        male: ["Il turista invita {A} a fare un giro dell'Europa in pullman. Si parte la sera stessa: niente più ronde."]
+      },
+      trappola: {
+        ok: ["Il turista sbuca per sbaglio dal pavimento della gabbia, apre un panino e lo divide con {A}: che energia.",
+          "Il turista chiede al guardiano dov'è il bagno, quello apre tutte le porte per mostrargli la strada e {A} esce."],
+        scappa: ["Il turista libera {A}, poi scopre nella trappola un passaggio segreto e finisce a fare la guida al castello."],
+        ferito: ["Il turista taglia la rete col coltellino da picnic e taglia anche la tracolla di {A}: pantaloni a terra."],
+        male: ["Il turista libera {A} chiedendo la strada di casa. A forza di spiegarla, si apre un ufficio turistico."]
+      } },
+    "La Capra": { tag: "",
+      rapina: {
+        ok: ["La capra mangia il piano dei ladri proprio mentre lo leggono: girano in tondo finché {A} li raccoglie.",
+          "La capra sale sul furgone e rosicchia la corda del bottino: i sacchi scendono in braccio a {A}."],
+        scappa: ["La capra trova un millefoglie a tre piani e ci si barrica dentro. {A} la chiama: non risponde."],
+        ferito: ["La capra scambia il costume di {A} per lattuga e ne mangia il didietro: spiffero fino a casa."],
+        male: ["La capra mangia il mantello di {A} e rutta soddisfatta. Segno del destino: meglio aprire un caseificio."]
+      },
+      trappola: {
+        ok: ["La capra rosicchia la rete nodo dopo nodo, poi fa a {A} da cuscino caldo: pisolino rigenerante.",
+          "La capra sale sul tetto della gabbia, bruca il perno e la porta cade: {A} esce fischiettando."],
+        scappa: ["La capra libera {A} mangiando il lucchetto, poi decide che il ferro è buono e va a vivere in ferramenta."],
+        ferito: ["La capra sfonda la porta a cornate e centra pure il sedere di {A}: per giorni si mangia in piedi."],
+        male: ["La capra libera {A}, poi si mangia il costume un pezzo alla volta. Con l'ultimo bottone finisce la carriera."]
+      } },
+    "L'Operatore del Call Center": { tag: "",
+      rapina: {
+        ok: ["L'operatore chiama il capo dei ladri: «ha cinque minuti?». Al minuto quaranta {A} chiude il caveau.",
+          "L'operatore dice ai ladri «rimanga in linea», musichetta. Aspettano un'ora e {A} li impacchetta con calma."],
+        scappa: ["L'operatore vende al direttore della banca tre abbonamenti, diventa responsabile vendite e dimentica {A}."],
+        ferito: ["L'operatore infila a {A} l'auricolare e propone il pacchetto famiglia: mal d'orecchio fino a domani."],
+        male: ["L'operatore convince {A} a passare al piano «pensionamento totale». Firma al telefono, mantello disdetto."]
+      },
+      trappola: {
+        ok: ["L'operatore chiama il centralino della trappola e disdice la gabbia: {A} esce con un caffè in mano.",
+          "L'operatore parla al guardiano finché quello cede la chiave pur di riattaccare. {A} esce con un buono sconto."],
+        scappa: ["L'operatore libera {A}, poi riceve la promozione: capoturno a Tirana. Parte con la cuffia."],
+        ferito: ["L'operatore fa premere a {A} il tasto due dentro la gabbia: la rete elettrica solletica fino a sera."],
+        male: ["L'operatore libera {A} e propone uno sconto sul divano: con la garanzia a vita ci si sdraia e non ci si alza."]
+      } },
+    "L'Amico Sempre in Ritardo": { tag: "",
+      rapina: {
+        ok: ["«Sto arrivando!», e a rapina finita l'amico entra col motorino nei ladri che escono: {A} li raccoglie.",
+          "L'amico arriva tre ore dopo, con la pizza: i ladri si fermano a mangiare e {A} porta via i sacchi."],
+        scappa: ["L'amico dice «arrivo» e parte per la rapina, sbaglia treno e si sposa in Calabria. {A} aspetta ancora."],
+        ferito: ["L'amico arriva di corsa a rapina finita e placca {A} scambiandolo per il ladro: occhio lucido e gonfio."],
+        male: ["{A} aspetta l'amico davanti alla banca fino a notte, poi sceglie la pensione: almeno quella arriva."]
+      },
+      trappola: {
+        ok: ["L'amico arriva quando la trappola ha già la pila scarica: apre con un dito e porta a {A} il gelato.",
+          "L'amico arriva tardi, mangia un panino sulla leva senza guardare e la gabbia si apre. {A} recupera le forze."],
+        scappa: ["L'amico libera {A} con due giorni di ritardo, si scusa e torna sotto la doccia. Ne uscirà a Pasqua."],
+        ferito: ["L'amico, di fretta, taglia la rete con le forbici del barbiere e {A} esce con la frangia a scalini."],
+        male: ["L'amico arriva quando {A} ha già messo tendine e tappeto in gabbia. Si resta: alle ronde penserà un altro."]
+      } },
+    "La Zanzara": { tag: "",
+      rapina: {
+        ok: ["La zanzara ronza nell'orecchio del ladro col sacco: si dà uno schiaffo, molla tutto e {A} raccoglie.",
+          "La zanzara punge il naso dell'autista dei ladri che sterza nel cespuglio di rose. {A} li aspetta lì."],
+        scappa: ["La zanzara punge il direttore della banca, se ne innamora e va a vivere sul suo comodino. Ciao, {A}."],
+        ferito: ["La zanzara scambia {A} per un ladro e punge il naso: per tre giorni sembra un peperone."],
+        male: ["La zanzara ronza tutta la notte nell'orecchio di {A}: per dormire si va in montagna, per sempre."]
+      },
+      trappola: {
+        ok: ["La zanzara ronza intorno al guardiano: lui si dà uno schiaffo sul bottone, e {A} esce canticchiando.",
+          "La zanzara punge il naso a Malumore mentre guarda {A}: lui molla il telecomando e la rete si affloscia."],
+        scappa: ["La zanzara libera {A}, poi trova una zanzariera aperta a Venezia e parte per la villeggiatura."],
+        ferito: ["La zanzara distrae le guardie, poi punge {A} sul didietro: per tre giorni si mangia in piedi."],
+        male: ["La zanzara libera {A} e lascia cento punture d'addio: da oggi c'è tempo solo per grattarsi."]
+      } },
+    "L'Asino": { tag: "",
+      rapina: {
+        ok: ["L'asino si pianta sulla porta della banca: i ladri spingono, tirano, pregano. {A} arriva con calma.",
+          "L'asino fiuta carote nel sacco dei ladri e lo trascina da {A}, che gliele dà sempre."],
+        scappa: ["L'asino punta i piedi davanti alla rapina, poi si avvia da solo per la campagna. Nemmeno {A} può fermarlo."],
+        ferito: ["L'asino raglia di trionfo nell'orecchio di {A}, a distanza zero: per ora si parla solo urlando."],
+        male: ["L'asino non vuole più muoversi, e {A} non lo abbandona. Si resta sul prato a mangiare panini in due."]
+      },
+      trappola: {
+        ok: ["L'asino punta i piedi e tira la corda al contrario: la gabbia si sfascia, e {A} sale in groppa a riposare.",
+          "L'asino raglia così forte nella stanza della musica che l'impianto salta, e {A} torna di buon umore."],
+        scappa: ["L'asino si mangia la rete come insalata, poi parte al galoppo dietro un carro di fieno. {A} fa ciao."],
+        ferito: ["L'asino afferra coi denti il mantello di {A} e tira: esce la persona, il mantello resta mangiato a metà."],
+        male: ["L'asino tira fuori {A} e poi si siede sul mantello. Non si sposta, e una bella vita senza mantello si fa."]
+      } },
+    "Il Chihuahua": { tag: "r",
+      rapina: {
+        ok: ["Il chihuahua abbaia furibondo ai ladri grandi il triplo: indietreggiano fino in braccio a {A}. ¦ Due chili di pura furia.",
+          "Il chihuahua morde i lacci di tutte le scarpe dei ladri: in fuga cadono in fila e {A} li raccoglie."],
+        scappa: ["Il chihuahua trova in banca una borsetta di lusso con signora inclusa, ci entra e a {A} ringhia pure."],
+        ferito: ["Il chihuahua, tremante di rabbia, morde il primo polpaccio che vede: era quello di {A}."],
+        male: ["Il chihuahua pretende il mantello di {A} come vestitino. Ci sta benissimo: l'eroe in famiglia è lui."]
+      },
+      trappola: {
+        ok: ["Il chihuahua passa sotto le sbarre, abbaia al carceriere che molla le chiavi e {A} riceve una leccatina.",
+          "Il chihuahua rosicchia la rete con furia, poi si accoccola sul petto di {A}: scaldino naturale."],
+        scappa: ["Il chihuahua si innamora del mastino di guardia e resta a fare il duro. Di {A} non si volta nemmeno."],
+        ferito: ["Il chihuahua tira il mantello per liberare {A} e non lo molla più: costume ridotto a canottiera."],
+        male: ["Il chihuahua vuole la passeggiata alle sei, alle nove e alle undici. A {A} non resta un'ora libera."]
+      } },
+    "Il Cacciatore di Autografi": { tag: "",
+      rapina: {
+        ok: ["Il cacciatore di autografi ferma i ladri: «Nome e cognome, per favore». Firmano, e {A} legge l'album.",
+          "Il cacciatore di autografi apre l'album davanti al furgone: il capo firma a lungo e {A} lo prende."],
+        scappa: ["Il cacciatore di autografi vede un cantante famoso al bar di fronte e lo rincorre fino a Sanremo. Senza {A}."],
+        ferito: ["Il cacciatore di autografi vuole la firma di {A} subito: la penna scoppia e restano le mani blu."],
+        male: ["Il cacciatore di autografi strappa la pagina di {A}: era la firma sbagliata. Il mantello finisce nel cassetto."]
+      },
+      trappola: {
+        ok: ["Il cacciatore di autografi chiede la firma al carceriere, che apre la gabbia per scrivere meglio: {A} sfila.",
+          "Nella rete il cacciatore di autografi porge la penna che non scrive, poi il temperino: taglia e {A} è fuori."],
+        scappa: ["Con la firma del carceriere l'album è completo: il cacciatore di autografi va alle Maldive, senza {A}."],
+        ferito: ["Il cacciatore di autografi apre la gabbia dopo venti firme di {A}: crampo feroce alla mano da firma."],
+        male: ["Il cacciatore di autografi libera {A} e chiede la biografia a puntate. A dettare si fa sera, ogni sera."]
+      } },
+    "La Rana": { tag: "",
+      rapina: {
+        ok: ["La rana salta nel colletto del capo dei ladri, che balla il twist col sacco a terra: {A} lo raccoglie.",
+          "La rana gracida come un antifurto dentro il caveau: i ladri scappano nel panico, dritti da {A}. ¦ Non si spegne nemmeno col codice."],
+        scappa: ["La rana bacia un ladro, lui diventa un principe e se la porta a palazzo. {A} manda un biglietto."],
+        ferito: ["La rana salta per acchiappare il ladro e atterra in faccia a {A}: un bacio viscido lungo un minuto."],
+        male: ["La rana porta {A} allo stagno. Tra ninfee e grilli il mantello diventa un cuscino, e si resta là."]
+      },
+      trappola: {
+        ok: ["La rana tira la chiave con la lingua, la porge a {A} e gracida l'applauso di bentornati.",
+          "La rana salta in testa al carceriere, che scappa urlando e lascia la gabbia aperta: {A} respira."],
+        scappa: ["La trappola ha una vasca di gelatina: la rana la elegge a stagno personale e non bada più a {A}."],
+        ferito: ["La rana lancia la lingua per sfilare {A} dalla colla: si porta dietro un orecchio di stoffa del costume."],
+        male: ["La rana libera {A} e chiede un bacio. Ne esce un principe che vive di giardinaggio: ci si sposa."]
+      } },
+    "L'Addetto al Contatore": { tag: "",
+      rapina: {
+        ok: ["«Contatore!» L'addetto entra in banca, stacca la luce e nel buio i ladri inciampano tra le braccia di {A}. ¦ Nessuno chiede mai il tesserino.",
+          "L'addetto legge i numeri ad alta voce nel caveau: i ladri si confondono sulla combinazione e {A} li ferma."],
+        scappa: ["L'addetto scopre che la gioielleria consuma troppo, apre un ispettorato e {A} resta al buio."],
+        ferito: ["L'addetto stacca la corrente proprio mentre {A} passa nella porta automatica: naso schiacciato."],
+        male: ["L'addetto passa la torcia e la tuta a {A}. Entrare nelle case col caffè offerto è troppo bello: fine."]
+      },
+      trappola: {
+        ok: ["«Contatore!» L'addetto spegne la gabbia elettrica e offre a {A} il caffè della signora del terzo piano.",
+          "L'addetto stacca l'interruttore della stanza che si stringe: i muri si fermano e {A} riaccende il sorriso."],
+        scappa: ["L'addetto scopre un contatore mai letto dal 1987 e ci si accampa. L'uscita {A} la trova senza guida."],
+        ferito: ["L'addetto taglia il filo sbagliato del meccanismo: la gabbia si apre, ma {A} ne esce coi capelli dritti."],
+        male: ["L'addetto legge a {A} la bolletta di casa: una cifra tale che si rinuncia a tutto, eroismi compresi."]
+      } },
+    "La Nonna che Fa la Maglia": { tag: "",
+      rapina: {
+        ok: ["La nonna lancia una rete fatta ai ferri sui ladri, che si impigliano come pesci: {A} li consegna. ¦ Punto basso, mira altissima.",
+          "La nonna tende un filo di lana sulla porta della banca: i ladri inciampano e {A} raccoglie i sacchi."],
+        scappa: ["La nonna scopre in gioielleria una lana d'oro, si siede a filare e {A} non riesce più a smuoverla."],
+        ferito: ["La nonna lega i ladri e, sbadata, cuce anche {A} nello stesso maglione: maniche fino ai piedi."],
+        male: ["La nonna regala a {A} un maglione col mantello incorporato, così caldo che nessuno esce più di casa."]
+      },
+      trappola: {
+        ok: ["La nonna sfila le sbarre lavorando coi ferri come maglie, poi mette a {A} la sciarpa e il brodo.",
+          "La nonna fa passare un gomitolo tra le sbarre, {A} lo tira e la porta si apre: merendina pronta."],
+        scappa: ["«Che silenzio, qui finisco il golfino», dice la nonna sedendosi nella gabbia. {A} aspetta ancora."],
+        ferito: ["La nonna scioglie la rete e, per non buttare la lana, disfa pure il costume di {A} fino al gomito."],
+        male: ["«Hai mangiato?», dice la nonna. Segue il pranzo, poi la cena, e da quella tavola {A} non si alza."]
+      } },
+    "Lo Spaventapasseri": { tag: "",
+      rapina: {
+        ok: ["Lo spaventapasseri sta immobile nel buio del museo: i ladri urlano, mollano tutto e {A} raccoglie. ¦ E non ha nemmeno fatto «buh».",
+          "Lo spaventapasseri chiama i corvi, che gracchiano sopra i sacchi: i ladri fuggono, {A} li raccoglie."],
+        scappa: ["Un contadino riconosce lo spaventapasseri, lo vuole nell'orto a tempo pieno e {A} agita il fazzoletto."],
+        ferito: ["Lo spaventapasseri abbraccia {A} dopo l'arresto, pieno di paglia: prurito senza tregua sotto il costume."],
+        male: ["Lo spaventapasseri presta a {A} il cappello di paglia. Con quello si sta benissimo nell'orto, e non si torna."]
+      },
+      trappola: {
+        ok: ["Lo spaventapasseri si presenta di notte: il carceriere molla le chiavi per lo spavento e {A} esce ridendo.",
+          "I corvi amici dello spaventapasseri beccano la rete filo per filo: {A} atterra sulla paglia, comodamente."],
+        scappa: ["Lo spaventapasseri libera {A}, poi un corvo gli fa la corte e i due vanno a vivere sul tetto della chiesa."],
+        ferito: ["Lo spaventapasseri offre il braccio per uscire e si sfila: {A} cade in un mucchio di paglia e starnutisce."],
+        male: ["Lo spaventapasseri libera {A} e resta a fare la guardia alla trappola. Stare fermi piace: fermi in due."]
+      } },
+    "L'Appassionato di Quiz": { tag: "",
+      rapina: {
+        ok: ["«La accendiamo?» L'appassionato di quiz blocca i ladri alla domanda da un milione e {A} li prende.",
+          "L'appassionato di quiz sa che il caveau ha l'apertura temporizzata: aspetta con {A} e i ladri restano fuori."],
+        scappa: ["L'appassionato viene chiamato in diretta per il quiz dei sogni, parte in tassì e {A} non lo vede più."],
+        ferito: ["L'appassionato fa a {A} una domanda a bruciapelo durante la fuga dei ladri: testa contro il palo."],
+        male: ["L'appassionato iscrive {A} a un quiz serale. Si vince un set di pentole, e la cucina chiama."]
+      },
+      trappola: {
+        ok: ["L'appassionato di quiz sa che quella serratura si apre con una forcina girata a sinistra: {A} è fuori.",
+          "L'appassionato interroga il carceriere sulla capitale del Perù, quello si confonde, apre e {A} respira. ¦ Era Lima. Non la sapeva."],
+        scappa: ["Nella trappola c'è un'enciclopedia in trenta volumi: l'appassionato la legge tutta, e {A} può andare."],
+        ferito: ["L'appassionato libera {A} solo dopo venti domande di cultura: mal di testa da campione uscente."],
+        male: ["L'appassionato libera {A} e chiede una squadra fissa al bar del mercoledì. I mercoledì diventano tutti."]
+      } },
+    "Il Palloncino a Forma di Cane": { tag: "",
+      rapina: {
+        ok: ["Il palloncino scoppia alle spalle dei ladri: credendo a un petardo dei vigili, mollano il sacco a {A}. ¦ Era a forma di bassotto.",
+          "Il palloncino fischia sgonfiandosi per la banca: i ladri credono all'allarme e si arrendono a {A}."],
+        scappa: ["Il palloncino sfugge dal filo sul tetto della banca, sale tra le nuvole e {A} saluta col braccio alzato."],
+        ferito: ["Il palloncino si strofina sul costume di {A} per festeggiare: capelli dritti che attirano i calzini."],
+        male: ["Il palloncino scoppia in braccio a {A} davanti a tutti. Si resta a consolarlo con un corso di animazione."]
+      },
+      trappola: {
+        ok: ["Il palloncino scoppia contro il lucchetto, il colpo spaventa il carceriere che apre e {A} ride di cuore.",
+          "Il palloncino si carica di elettricità, attira la rete come un calzino e {A} sbuca fuori di buon umore."],
+        scappa: ["Il palloncino libera {A} ma il vento della finestra se lo porta: ultima notizia da un matrimonio a Cuneo."],
+        ferito: ["Il palloncino si gonfia nella gabbia finché le sbarre si piegano: {A} esce schiacciato come una piadina."],
+        male: ["Il palloncino libera {A} e vuole una famiglia: giorni a gonfiare cuccioli, e il mantello si dimentica."]
+      } },
+    "Il Pavone": { tag: "r",
+      rapina: {
+        ok: ["Il pavone apre la ruota davanti ai ladri, che restano a bocca aperta, e {A} sfila loro i sacchi. ¦ Modestamente.",
+          "Il pavone lancia il suo urlo tremendo nel museo: i ladri saltano per aria, {A} li raccoglie in fretta."],
+        scappa: ["Il pavone si vede nella vetrina della gioielleria, si innamora a prima vista e da lì {A} non lo stacca."],
+        ferito: ["Il pavone apre la ruota sotto il naso di {A}: piume in faccia e una serie di starnuti senza fine."],
+        male: ["Il pavone chiede a {A} di spazzolargli la coda ogni mattina. Bella vita: il costume diventa un grembiule."]
+      },
+      trappola: {
+        ok: ["Il pavone apre la ruota davanti al carceriere, che resta di stucco, e {A} sfila la chiave con calma.",
+          "Il pavone urla accanto alle sbarre, le viti si allentano e {A} esce con un ventaglio di piume al fresco."],
+        scappa: ["La trappola ha una stanza di specchi: il pavone ci entra, resta incantato e {A} rinuncia a chiamarlo."],
+        ferito: ["Il pavone urla per chiamare aiuto proprio accanto a {A}: un ronzio nelle orecchie che canta opera."],
+        male: ["Il pavone festeggia con la ruota e la piazza applaude: {A} apre il circo, e le ronde si scordano."]
+      } },
+    "Il Lama": { tag: "",
+      rapina: {
+        ok: ["Il lama sputa con mira perfetta sugli occhiali del capo, che non vede più l'uscita: {A} fa il resto. ¦ Cecchino da pascolo.",
+          "Il lama punta il ciuffo e si siede sul sacco del bottino: nessun ladro osa avvicinarsi e {A} lo recupera."],
+        scappa: ["Il lama guarda la banca, guarda le Ande sul calendario e si incammina. {A} non riesce a trattenerlo."],
+        ferito: ["Il lama mira ai ladri ma c'è vento: {A} incassa lo sputo in pieno e non sa più dove guardare."],
+        male: ["Il lama si rifiuta di portare {A} a fare ronde e lo dice sputando. Si rinuncia e si coltiva il prato."]
+      },
+      trappola: {
+        ok: ["Il lama sputa nella serratura, tre colpi precisi: il lucchetto scivola e {A} sale sul lama a riposare.",
+          "Il lama fissa il carceriere con superiorità finché quello apre: {A} esce e si sistema il ciuffo."],
+        scappa: ["Il lama libera {A}, poi si offende perché non ringrazia abbastanza e va a vivere in un agriturismo."],
+        ferito: ["Il lama afferra la rete coi denti e {A} con lei: trascinamento lungo il corridoio, gomiti viola."],
+        male: ["Il lama libera {A} e rifiuta di ripartire senza fieno fresco. Coltivarlo diventa la nuova missione. ¦ Biologico, per carità."]
+      } },
+    "L'Amico delle Barzellette": { tag: "",
+      rapina: {
+        ok: ["L'amico racconta ai ladri la barzelletta del pinguino: scappano senza sacchi e li recupera {A}.",
+          "L'amico ride della sua barzelletta così tanto che i ladri si voltano a capire perché, e {A} li ferma."],
+        scappa: ["L'amico trova nel pasticciere l'unico che ride, apre con lui un cabaret e {A} resta senza battute."],
+        ferito: ["L'amico spara la battuta peggiore della serata: {A} si dà una manata in fronte e ne resta il segno."],
+        male: ["L'amico invita {A} al microfono. Il pubblico ride di ogni inciampo: meglio questa vita che i ladri."]
+      },
+      trappola: {
+        ok: ["L'amico racconta una barzelletta alla guardia: apre la gabbia pur di cacciarlo, {A} esce ridendo.",
+          "L'amico racconta freddure ai muri che si stringono: si fermano, offesi, e {A} esce con un gran sorriso."],
+        scappa: ["L'eco della trappola ride a ogni battuta: l'amico ha trovato il suo pubblico e {A} se ne va."],
+        ferito: ["L'amico fa la barzelletta lunga prima di aprire: {A} ha le gambe addormentate e cammina a papera."],
+        male: ["L'amico libera {A} e ricomincia la barzelletta da capo. Si ascolta fino alla pensione."]
+      } },
+    "La Vicina che Innaffia": { tag: "",
+      rapina: {
+        ok: ["La vicina rovescia il tubo dal balcone sui ladri, che scivolano in una pozza e {A} li raccoglie bagnati.",
+          "La vicina sbatte la tovaglia sul furgone in fuga: l'autista non vede niente, frena, e {A} apre lo sportello. ¦ Con tutte le briciole."],
+        scappa: ["La vicina scopre che il gioielliere ha gerani tristi, si trasferisce a curarli e {A} perde l'appoggio."],
+        ferito: ["La vicina innaffia i ladri e la mira non è perfetta: {A} torna a casa con il costume ristretto di due taglie."],
+        male: ["La vicina affida a {A} i gerani per le ferie. Fiorisce tutto: il balcone diventa la nuova missione."]
+      },
+      trappola: {
+        ok: ["La vicina annaffia la colla finché si scioglie: {A} esce e riceve un asciugamano caldo col profumo di bucato.",
+          "La vicina lancia un vaso di basilico sul bottone: la gabbia si apre e {A} si tira su con due foglie."],
+        scappa: ["La vicina libera {A}, poi nota che la gabbia è perfetta per i pomodori e torna al balcone senza salutare."],
+        ferito: ["La vicina tira {A} fuori col tubo come con un lazo: resta il segno rotondo di un sifone in vita."],
+        male: ["La vicina libera {A} e pretende un favore: stendere il bucato. Ci si appassiona e il mantello resta appeso."]
+      } },
+    "Il Bambino col Flauto": { tag: "r",
+      rapina: {
+        ok: ["Il bambino attacca la sua canzone stonata: i ladri si tappano le orecchie, mollano i sacchi, {A} li prende.",
+          "Il bambino suona una nota acuta, il vetro del caveau va in frantumi sul sacco e {A} blocca i ladri."],
+        scappa: ["Il bambino viene scelto per il saggio di fine anno, poi per la tournée della scuola. {A} fa da spettatore."],
+        ferito: ["Il bambino suona dritto nell'orecchio di {A}: per un bel po' si sente solo «Fra Martino» stonato."],
+        male: ["Il bambino cerca un maestro di flauto e sceglie {A}. Lezioni tutte le sere, addio mantello."]
+      },
+      trappola: {
+        ok: ["Il bambino suona finché il carceriere scappa lasciando le chiavi, poi divide la merenda con {A}.",
+          "Il bambino fa vibrare la gabbia con la nota stonata, le viti saltano e {A} si gode finalmente il silenzio."],
+        scappa: ["La mamma chiama per la cena, il saggio e i compiti: il bambino se ne va e di lui {A} ha solo lo spartito."],
+        ferito: ["Il bambino colpisce la rete col flauto a ritmo, e intanto tiene il tempo sul piede di {A}. Gonfio."],
+        male: ["Il bambino pretende un duetto per riconoscenza. La piazza applaude {A}, che passa al flauto."]
+      } },
+    "Il Pinguino": { tag: "",
+      rapina: {
+        ok: ["Il pinguino scivola di pancia sotto la porta della banca e apre da dentro: {A} entra e ferma i ladri.",
+          "I ladri scambiano il pinguino per un cameriere e ordinano due caffè: seduti ad aspettare, li acciuffa {A}. ¦ Il conto non è mai arrivato."],
+        scappa: ["Il pinguino trova il congelatore della gelateria, ci fa il nido e a {A} chiude lo sportello sul naso."],
+        ferito: ["Il pinguino festeggia infilando un ghiacciolo nel colletto di {A}: brividi a singhiozzo senza fine."],
+        male: ["Il pinguino sfida {A} a chi scivola più lontano sul marmo della banca. La gara non finisce più."]
+      },
+      trappola: {
+        ok: ["Il pinguino passa tra le sbarre e tira la leva col becco: {A} esce e riceve un ghiacciolo che risveglia.",
+          "Il pinguino congela la colla col suo fiato polare, che si spezza come un biscotto, e {A} si sgranchisce."],
+        scappa: ["Il pinguino libera {A}, poi sente dire «Antartide» in tv e si avvia a piedi, col suo passo buffo."],
+        ferito: ["Il pinguino trascina {A} fuori di pancia sul pavimento lucido: il costume arriva a destinazione senza schiena."],
+        male: ["Il pinguino invita {A} a cena in cella frigo. Si sta così in pace che il mantello diventa un tappetino."]
+      } },
+    "Il Granchio": { tag: "",
+      rapina: {
+        ok: ["Il granchio pizzica il naso del capo dei ladri al momento giusto: il sacco cade, {A} lo prende.",
+          "Il granchio taglia il filo del telefono dei ladri, che non sanno più dove andare: {A} li ferma."],
+        scappa: ["Il granchio si infila nel secchiello di un bambino diretto al mare. {A} non fa in tempo a fermarlo."],
+        ferito: ["Il granchio tiene il ladro con una chela e, per simmetria, il mignolo di {A} con l'altra."],
+        male: ["Il granchio si incammina di lato verso il mare e {A} lo segue. Ombrellone piantato, vita nuova."]
+      },
+      trappola: {
+        ok: ["Il granchio taglia la rete a zig zag, come forbici da sarta, e a {A} porge una conchiglia fresca.",
+          "Il granchio cammina di lato tra i muri, pizzica il carceriere che salta e molla la chiave a {A}."],
+        scappa: ["Il granchio scava nella sabbia della trappola, saluta {A} con la chela e sparisce fino all'estate."],
+        ferito: ["Il granchio pizzica il lucchetto e poi, per abitudine, l'orlo del costume di {A}: via una bella striscia."],
+        male: ["Il granchio libera {A}, poi non molla il mantello con la chela. Resta a lui, e si torna in ciabatte. ¦ La chela non ha il tasto «apri»."]
       } },
 
     // ---------------- 🏚️ IL COVO SEGRETO ----------------
@@ -2363,6 +4967,456 @@ window.SG_ASTA_SUPERPOTERI = {
         perde: ["I tirapiedi chiamano la dogana: l'hangar di {A} viene sigillato con tutto il panino dentro."],
         ferito: ["{A} fila via sul carrello delle valigie: tirapiedi seminati, poi schianto contro i trolley."],
         male: ["I tirapiedi vogliono noccioline: {A} passa al carrello delle bibite e vola ogni giorno, senza mantello."]
+      } },
+    "La Torre degli Avengers": { tag: "r",
+      caccia: {
+        ok: ["{A} accende tutte le armature in vetrina: il drone ne conta quaranta identiche e va in tilt.",
+          "Il drone bussa alla grande A: {A} risponde «Gli Avengers sono in ferie» e quello se ne va deluso."],
+        perde: ["{A} preme il bottone sbagliato e la grande A lampeggia «SONO QUI»: il drone ringrazia."],
+        ferito: ["{A} si infila in un'armatura di tre taglie più piccola: il drone passa, il costume esce a righe."],
+        male: ["I turisti scambiano {A} per la guida della torre: mance ottime, e il mantello finisce al guardaroba."]
+      },
+      assalto: {
+        ok: ["I tirapiedi prendono l'ascensore: {A} preme tutti gli ottanta piani e loro scendono a ora di cena.",
+          "{A} fa parlare la torre: «Intruso, Hulk sta scendendo». I tirapiedi lasciano perfino le scarpe."],
+        perde: ["Arriva la bolletta della torre: i tirapiedi scappano e {A} pure, lasciando le chiavi all'amministratore."],
+        ferito: ["{A} scappa con gli stivali a razzo, ma ne parte uno solo: si allontana girando e resta col singhiozzo."],
+        male: ["I tirapiedi fanno la coda per il tour: {A} scopre che coi biglietti si vive benone e chiude coi tetti."]
+      } },
+    "Isola Privata": { tag: "",
+      caccia: {
+        ok: ["Il drone attraversa il mare per cercare {A}: a metà strada finisce le pile e fa un tuffo tra i pesci.",
+          "{A} si mette una noce di cocco in testa: il drone inquadra una palma e torna indietro deluso."],
+        perde: ["{A} scrive «AIUTO» sulla spiaggia per farsi portare una pizza: il drone legge e segna l'isola."],
+        ferito: ["{A} si nasconde nella buca dei granchi, che non gradiscono: costume pieno di buchi, tutti dietro."],
+        male: ["Con l'amaca tra due palme e il drone lontano, {A} decide di non rientrare più: eroismi finiti."]
+      },
+      assalto: {
+        ok: ["I tirapiedi arrivano in canotto: {A} tira il tappo e tornano a riva remando con le mani.",
+          "{A} scuote la palma più grande: piovono cocchi sulla barca e i tirapiedi girano la prua."],
+        perde: ["I tirapiedi scrivono «Spiaggia libera» sul molo: tremila bagnanti sbarcano sul covo di {A}."],
+        ferito: ["{A} scappa a nuoto fino alla terraferma: per due giorni dalle orecchie esce acqua. ¦ E un gamberetto."],
+        male: ["I tirapiedi prenotano le ferie sull'isola: {A} mette le ciabatte e apre un villaggio turistico."]
+      } },
+    "Grotta dietro la Cascata": { tag: "",
+      caccia: {
+        ok: ["Il drone cerca {A} dentro la cascata: esce con le eliche fradicie e precipita tra le trote.",
+          "{A} devia un filo d'acqua sul drone curioso: quello starnutisce scintille e torna a casa a zig zag."],
+        perde: ["{A} mette ad asciugare il costume su un filo davanti alla cascata: il drone ringrazia del segnale."],
+        ferito: ["{A} aspetta il drone tre ore tra gli schizzi: esce coi capelli a cespuglio che nessun pettine apre."],
+        male: ["Con la canna da pesca in mano {A} dimentica il drone: tre trote, e da domani niente più maschera."]
+      },
+      assalto: {
+        ok: ["{A} aspetta i tirapiedi dietro l'acqua: passano in tute di lana, pesano il doppio e restano a mollo.",
+          "{A} grida «Buuu» dalla grotta: l'eco fa venti mostri e i tirapiedi si buttano nel fiume."],
+        perde: ["I tirapiedi mettono una diga a monte: niente cascata, la grotta di {A} è in vetrina per tutti."],
+        ferito: ["{A} scappa dal retro sul muschio: scivola fino al paese e il fondo del costume resta verde."],
+        male: ["I tirapiedi chiedono di fare la doccia: {A} apre le terme, vende ciabatte e il mantello fa da telo."]
+      } },
+    "Treno Blindato": { tag: "r",
+      caccia: {
+        ok: ["{A} fa passare il treno blindato in galleria: il drone si schianta sul cartello «Attenti al treno».",
+          "{A} passa col treno al passaggio a livello: la sbarra cala sul muso del drone che insegue."],
+        perde: ["Il treno si ferma in ritardo proprio sotto il drone: il capostazione annuncia il nome di {A}."],
+        ferito: ["{A} si sporge dal finestrino per guardare il drone: il vento porta le guance fino alle orecchie."],
+        male: ["Il controllore va in ferie e {A} prende il fischietto: ora timbra biglietti e niente più tetti."]
+      },
+      assalto: {
+        ok: ["I tirapiedi corrono per salire: {A} accelera e perdono la coincidenza, con tanto di valigie.",
+          "{A} chiede il biglietto ai tirapiedi: non ce l'hanno, scendono alla prima stazione con la multa."],
+        perde: ["I tirapiedi girano lo scambio: il treno va in deposito, lo smontano vite per vite e {A} resta a piedi."],
+        ferito: ["{A} corre di vagone in vagone, il treno frena: sul vetro resta l'impronta del naso, e il naso è piatto."],
+        male: ["Per seminare i tirapiedi {A} non scende mai: in fondo alla linea c'è il mare, e il mantello fa da telo."]
+      } },
+    "Nave da Crociera": { tag: "",
+      caccia: {
+        ok: ["{A} si mette in accappatoio tra tremila turisti in accappatoio: il drone scarica la batteria a contarli.",
+          "{A} passa a un signore il drone come vassoio: quello lo riempie di tartine e se lo porta in cabina."],
+        perde: ["{A} vince il karaoke di bordo e la foto col costume finisce sul maxischermo, proprio davanti al drone."],
+        ferito: ["{A} si nasconde al buffet dietro i gamberetti: il drone non vede, la pancia invece esplode."],
+        male: ["L'animatore trascina {A} nel trenino: il giro finisce ai Caraibi, e il mantello resta in cabina."]
+      },
+      assalto: {
+        ok: ["I tirapiedi bussano a mille cabine uguali: {A} intanto li aspetta a poppa con la sdraio e la granita.",
+          "{A} annuncia «Ballo di gruppo sul ponte!»: i tirapiedi si iscrivono e non smettono fino a Malta."],
+        perde: ["{A} scende al porto per seminare i tirapiedi e la nave salpa: covo in alto mare, biglietto scaduto."],
+        ferito: ["{A} si cala in una scialuppa per seminarli: rema tre ore in tondo e le braccia restano molli."],
+        male: ["Nella fuga {A} finisce sul palco del gran finale: applausi in piedi, e da quel palco non scende più."]
+      } },
+    "Base sulla Luna": { tag: "",
+      caccia: {
+        ok: ["{A} si finge un cratere: il drone vede polvere grigia dappertutto, si annoia e torna sulla Terra.",
+          "{A} saluta dall'oblò col casco al contrario: il drone crede di vedere un alieno e scappa."],
+        perde: ["{A} accende la luce del bagno: si vede da tutta la Terra, e il drone mette una X sulla Luna."],
+        ferito: ["{A} si nasconde con un salto lento dietro un sasso: atterra tre ore dopo, col mal di spazio."],
+        male: ["Arriva la bolletta del razzo: {A} apre un ristorante lunare per pagarla e resta lì a servire."]
+      },
+      assalto: {
+        ok: ["I tirapiedi arrivano coi razzi: {A} li guarda saltellare piano piano e chiude la porta in faccia.",
+          "{A} soffia polvere lunare sui caschi dei tirapiedi: non vedono niente e ripartono per la Terra."],
+        perde: ["I tirapiedi piantano una bandiera e chiedono l'affitto a {A}: la base ha un nuovo padrone."],
+        ferito: ["{A} scappa a saltoni e uno viene troppo lungo: due giri della Luna, costume bucato e mal di spazio."],
+        male: ["I tirapiedi non sanno tornare: {A} li riporta col razzo e apre un servizio taxi Luna-Terra."]
+      } },
+    "Museo dei Dinosauri": { tag: "",
+      caccia: {
+        ok: ["{A} si mette in posa tra le zampe del T-rex: il drone legge «omino preistorico» e passa oltre.",
+          "Il drone volteggia sotto lo scheletro: {A} tira un filo, la mascella si chiude e il drone è la merenda."],
+        perde: ["{A} si arrampica sul brontosauro e viene giù tutto lo scheletro: il direttore cambia le serrature."],
+        ferito: ["{A} si nasconde in un uovo finto di dinosauro: ne esce col trapano, con la testa a punta."],
+        male: ["La maestra in gita chiede a {A} di spiegare il triceratopo: da allora solo scolaresche, niente maschera."]
+      },
+      assalto: {
+        ok: ["I tirapiedi entrano di notte: {A} muove l'ombra del T-rex e quelli scappano chiamando la mamma.",
+          "I tirapiedi si fermano al negozio del museo: {A} chiude la porta e restano tra i dinosauri di gomma."],
+        perde: ["I tirapiedi prendono gli ossi per il cane del capo: sala vuota, e {A} non ha più dove mettersi."],
+        ferito: ["{A} scappa su un raptor a rotelle: frena contro la porta del bagno e il mantello finisce nel water."],
+        male: ["{A} scappa in laboratorio, incolla due ossa per calmarsi e si dimentica dei tirapiedi. E del mantello."]
+      } },
+    "Stadio Vuoto": { tag: "r",
+      caccia: {
+        ok: ["{A} si siede sul posto 41.207: il drone li controlla uno a uno e al ventesimo si addormenta.",
+          "Il drone sorvola il campo: {A} apre gli idranti e quello torna a casa a schizzare acqua."],
+        perde: ["{A} si appoggia a un interruttore: il tabellone scrive il suo nome a lettere di tre metri."],
+        ferito: ["{A} si nasconde in curva e urla coi cori finti: il drone non nota nulla, la voce resta da rana."],
+        male: ["Il custode sente {A} fare la telecronaca per passare il tempo: ora commenta le partite del sabato."]
+      },
+      assalto: {
+        ok: ["{A} fa partire i cori registrati: i tirapiedi credono di avere contro sessantamila tifosi e scappano.",
+          "I tirapiedi entrano sul prato: {A} alza il cartellino rosso e quelli vanno negli spogliatoi a testa bassa."],
+        perde: ["I tirapiedi affittano lo stadio per un concerto: il palco schiaccia il covo di {A}."],
+        ferito: ["{A} scappa a cavallo del tagliaerba: costume verde e una riga rasata in mezzo ai capelli."],
+        male: ["I tirapiedi vogliono una partitella: {A} para ogni tiro, firma col club e saluta il mantello."]
+      } },
+    "Suite del Grand Hotel": { tag: "",
+      caccia: {
+        ok: ["{A} appende «Non disturbare»: il drone legge, rispetta il riposo e se ne va in punta di elica.",
+          "{A} chiama la reception: il portiere chiede al drone la prenotazione e lo accompagna fuori."],
+        perde: ["{A} svuota il minibar per ammazzare l'attesa: al conto l'hotel chiude la porta della suite."],
+        ferito: ["{A} si chiude nell'armadio delle pantofole: il drone non sente nulla, il singhiozzo dura due giorni."],
+        male: ["Tra bagno di schiuma e brioche a letto, {A} decide che il mondo si salva benissimo da solo."]
+      },
+      assalto: {
+        ok: ["I tirapiedi irrompono: {A} si infila l'accappatoio del personale e li manda alla stanza 913.",
+          "{A} ordina trenta club sandwich a nome dei tirapiedi: l'hotel li insegue col conto fino al parcheggio."],
+        perde: ["I tirapiedi saltano sul letto finché si rompe: l'hotel dà la colpa a {A} e ritira la chiave."],
+        ferito: ["{A} scappa nel carrello della biancheria: finisce in lavanderia e il costume esce a misura di bambola."],
+        male: ["{A} si barrica in suite con l'idromassaggio: i tirapiedi rinunciano dopo un'ora, la schiuma mai."]
+      } },
+    "Miniera Abbandonata": { tag: "",
+      caccia: {
+        ok: ["{A} spegne la torcia e trattiene il fiato: il drone, al buio, sbatte contro ogni trave e si arrende.",
+          "Il drone entra in galleria: {A} fa «uuh» e i pipistrelli lo scortano fino all'uscita a sberle d'ala."],
+        perde: ["{A} fa uno starnuto e l'eco fa crollare l'ingresso: galleria chiusa, covo sigillato."],
+        ferito: ["{A} si rannicchia nel carrello del carbone: la polvere nera non viene via nemmeno col limone."],
+        male: ["Al buio {A} trova una pepita vera: apre un negozio di gioielli e dei tetti non ne parla più."]
+      },
+      assalto: {
+        ok: ["{A} lascia cantare i tirapiedi: l'eco li ripete stonati e scappano credendosi fantasmi.",
+          "{A} spinge un carrello sulle rotaie: i tirapiedi ci saltano dentro e filano fino a valle."],
+        perde: ["I tirapiedi rompono un tubo e allagano le gallerie: il covo di {A} diventa una piscina nera."],
+        ferito: ["{A} scappa sul carrello in discesa: lo stomaco resta alla prima curva, la voce alla terza."],
+        male: ["In fondo alla galleria {A} trova una montagna di porcini: da oggi il mantello va per funghi, non per tetti."]
+      } },
+    "Stanza Segreta nel Ponte": { tag: "",
+      caccia: {
+        ok: ["{A} chiude la porta che pare un mattone: il drone tocca tutto il pilone e litiga con un muretto.",
+          "Il drone ispeziona la fessura del ponte: {A} alza il levatoio e lo catapulta nel fiume."],
+        perde: ["{A} appende la tendina alla finestrella del pilone: il drone capisce che nei mattoni c'è casa."],
+        ferito: ["{A} aspetta sotto mille camion: a forza di vibrare, adesso parla belando come una capra."],
+        male: ["Contando le macchine per passare il tempo, {A} si appassiona: ora fa il casellante, e basta eroismi."]
+      },
+      assalto: {
+        ok: ["I tirapiedi arrivano in furgone: {A} alza il ponte e restano a bocca aperta sulla rampa sbagliata.",
+          "{A} batte tre colpi dall'interno del pilone: i tirapiedi credono ai fantasmi e tornano indietro."],
+        perde: ["I tirapiedi verniciano il ponte: la porta di {A} sparisce sotto tre mani di rosso e non si apre più."],
+        ferito: ["{A} scappa dalla botola e resta a penzolare sul fiume fino a sera: braccia lunghe come spaghetti."],
+        male: ["I tirapiedi bussano a tutti i mattoni, finché uno si apre: {A} in vestaglia. Dopo questa, basta maschera."]
+      } },
+    "Galeone dei Pirati": { tag: "",
+      caccia: {
+        ok: ["{A} si mette la benda da pirata tra i bambini in gita: il drone vede una festa e passa oltre.",
+          "{A} insegna al pappagallo «Qui non c'è nessuno!»: il drone lo sente e se ne va convinto."],
+        perde: ["Il pappagallo si innamora del drone e ripete il nome di {A} per tutto il pomeriggio."],
+        ferito: ["{A} si nasconde nel barile delle aringhe: il costume profuma di porto fino a Natale."],
+        male: ["Il capitano dei giri turistici offre un posto a {A}: cappello, gancio finto e niente più mantello."]
+      },
+      assalto: {
+        ok: ["{A} spara i cannoni a coriandoli: i tirapiedi, coperti di stelline, si ritirano per spazzolarsi.",
+          "I tirapiedi salgono sulla passerella: {A} la toglie e restano in acqua col pappagallo che ride."],
+        perde: ["I bambini prendono il galeone per una giostra: il Comune lo sposta al parco e sfratta {A}."],
+        ferito: ["{A} scende dalle vele con una corda e si impiglia: mezzo mantello resta lassù a fare da bandiera."],
+        male: ["I tirapiedi tagliano gli ormeggi, il galeone prende il largo e {A} scopre che il mare batte i tetti."]
+      } },
+    "Casa Intelligente": { tag: "",
+      caccia: {
+        ok: ["La casa di {A} vede il drone e gli manda la ninna nanna dal citofono: quello si addormenta sul prato.",
+          "{A} dice «Casa, fai la vuota»: partono le ragnatele finte e il drone segna «disabitata dal 1950»."],
+        perde: ["La casa saluta il drone dal citofono: «Benvenuto! {A} è in cucina». Indirizzo registrato."],
+        ferito: ["{A} chiede le luci spente, la casa spegne pure le scale: il drone non vede, il mignolo sì."],
+        male: ["La casa prepara la tisana e {A} si gode il divano che si reclina da solo: basta, niente più uscite."]
+      },
+      assalto: {
+        ok: ["{A} sguinzaglia il robot aspirapolvere: insegue le caviglie dei tirapiedi finché escono saltellando.",
+          "{A} dice «Casa, accogli gli ospiti»: la casa apre la doccia sopra la porta. ¦ Benvenuti."],
+        perde: ["Parte l'aggiornamento: la casa chiude fuori {A}, fa entrare i tirapiedi e chiede una nuova password."],
+        ferito: ["La porta automatica scambia {A} per un tirapiedi e si chiude di colpo: il mantello resta a metà."],
+        male: ["La casa sfratta i tirapiedi e prepara la vasca: {A} ci entra, e il mantello da oggi è il tappetino."]
+      } },
+    "Base sotto la Fontana": { tag: "",
+      caccia: {
+        ok: ["{A} gira la statua e si chiude sotto: il drone guarda, vede solo acqua e una sirena di marmo.",
+          "Il drone si affaccia alla vasca: {A} aziona lo spruzzo e lo manda sul balcone del terzo piano."],
+        perde: ["Un turista centra la leva segreta con una monetina: la statua gira e il drone vede {A} in pigiama."],
+        ferito: ["Mentre {A} aspetta sotto, i turisti lanciano monetine: la testa esce a pois come un salvadanaio."],
+        male: ["Con le monetine che piovono, {A} decide di vivere di rendita: mantello nel cassetto."]
+      },
+      assalto: {
+        ok: ["{A} spalanca gli spruzzi mentre i tirapiedi cercano la porta: se ne vanno lavati, asciutti mai.",
+          "I tirapiedi provano a girare tutte le statue della piazza: {A} intanto mangia un gelato nel covo."],
+        perde: ["I tirapiedi battono i piedi in piazza, il soffitto pieno di crepe cede: il covo di {A} adesso è una vasca."],
+        ferito: ["{A} scappa dal tubo della fontana e beve mezzo acquedotto: a ogni parola esce una bolla."],
+        male: ["{A} spunta dalla fontana davanti a una scolaresca che ride fino alle lacrime: meglio chiudere qui."]
+      } },
+    "Piramide Segreta": { tag: "",
+      caccia: {
+        ok: ["{A} si fascia di carta igienica e sta in piedi nel sarcofago: il drone chiede scusa e richiude.",
+          "{A} fa leggere al drone un geroglifico: è la parola «sabbia», e una duna se lo mangia."],
+        perde: ["La mummia, offesa perché {A} usa il sarcofago come panca, esce in cima a fare segni al drone."],
+        ferito: ["{A} si infila nel corridoio segreto e mangia mezzo chilo di sabbia: ora ogni parola scricchiola."],
+        male: ["Nel sarcofago {A} trova un cruciverba egizio: il drone se n'è andato da un pezzo, il 3 verticale no."]
+      },
+      assalto: {
+        ok: ["{A} manda i tirapiedi alla porta della mummia che fa il bagno: urla tanto che filano fino al mare.",
+          "{A} tira la leva del corridoio: il pavimento diventa scivolo e i tirapiedi escono dritti su un cammello."],
+        perde: ["I tirapiedi smontano la piramide dalla punta per rivenderla a pezzi: a sera resta solo il tappeto di {A}."],
+        ferito: ["Scappando, {A} pesta il trabocchetto di casa: un getto di talco antico, e sembra Natale sulla testa."],
+        male: ["La mummia vuole la rivincita a briscola con {A}: ha tremila anni di pazienza, e bara pure."]
+      } },
+    "Palazzo Reale di Wakanda": { tag: "",
+      caccia: {
+        ok: ["{A} preme un bottone a caso e il palazzo diventa invisibile: il drone ci sbatte contro di muso.",
+          "{A} dice «scudo» per sbaglio al posto di «lampada»: il drone rimbalza e torna a casa a fischiare."],
+        perde: ["{A} chiede al palazzo di spegnere la luce, e quello spegne l'invisibilità davanti a tutta la città."],
+        ferito: ["{A} sale sul treno magnetico senza sapere dov'è il freno: le guance arrivano dopo il resto."],
+        male: ["{A} trova il letto che canta la ninna nanna: il palazzo è salvo, la carriera da eroe dorme."]
+      },
+      assalto: {
+        ok: ["{A} preme il tasto rosso: un treno magnetico passa e carica tutti i tirapiedi verso il capolinea.",
+          "{A} saluta i tirapiedi da dietro la porta invisibile, e loro ci sbattono il naso uno dopo l'altro."],
+        perde: ["I tirapiedi premono «Ripristina dati di fabbrica»: il palazzo torna vuoto e {A} resta sul prato."],
+        ferito: ["{A} scappa dal corridoio scanner: il costume esce senza una manica, classificata come arma."],
+        male: ["La voce del palazzo dà a {A} la lezione di 800 pagine sui comandi: la finirà in pensione."]
+      } },
+    "Caverna del Drago": { tag: "",
+      caccia: {
+        ok: ["{A} solletica il naso del drago: uno starnuto, e il drone torna in città sotto forma di tostapane.",
+          "{A} si sdraia sulle monete e russa col drago in coro: il drone registra «due draghi» e scappa."],
+        perde: ["Il drago scambia {A} per un soprammobile rubato e butta fuori tutto il covo per contare l'oro."],
+        ferito: ["{A} si nasconde dietro la coda, il drago sbadiglia: sopracciglia tostate e odore di grigliata."],
+        male: ["Il drago si affeziona, posa la zampa sul mantello di {A} e dorme: di lì non si muove più nessuno."]
+      },
+      assalto: {
+        ok: ["{A} dice ai tirapiedi «parlate piano», loro urlano «COSA?»: il drago apre un occhio e spariscono.",
+          "{A} lancia una moneta d'oro fuori dalla grotta: il drago corre a riprenderla e travolge l'intera squadra."],
+        perde: ["I tirapiedi cantano una ninna nanna al drago, che dorme mentre portano via oro, letto e covo di {A}."],
+        ferito: ["{A} attraversa la nuvola di zolfo per scappare: i capelli restano gialli e profumano di uovo sodo."],
+        male: ["Il draghetto si addormenta in braccio a {A}: chi lo sveglia finisce arrosto, quindi basta missioni."]
+      } },
+    "Isola Volante": { tag: "",
+      caccia: {
+        ok: ["{A} spinge l'isola dentro un nuvolone: il drone la cerca tra il bianco e finisce in grandine.",
+          "Il drone sale fin lassù: {A} apre la cascata, e quello torna giù più in fretta di com'era salito."],
+        perde: ["{A} molla l'àncora per la spesa, e il vento porta via il covo fino in un altro continente."],
+        ferito: ["{A} sporge la testa per spiare il drone: il vento lassù fa i capelli a ciambella."],
+        male: ["{A} si sdraia sul bordo a guardare la città dall'alto, così piccola, e decide che da lì va benissimo."]
+      },
+      assalto: {
+        ok: ["I tirapiedi arrivano in mongolfiera: {A} inclina l'isola e il pallone scivola via come una bolla.",
+          "{A} fa ombra con l'isola sul camion dei tirapiedi, che credono sia sera e vanno a dormire."],
+        perde: ["I tirapiedi legano l'isola a un camion del mercato: il covo di {A} ora fa da tettoia al fruttivendolo."],
+        ferito: ["{A} scappa giù da una liana troppo corta e finisce su un balcone, costume fatto a frange."],
+        male: ["I tirapiedi soffiano l'isola sopra un atollo con le palme: {A} scende, si toglie le scarpe e resta."]
+      } },
+    "Palazzo Reale": { tag: "",
+      caccia: {
+        ok: ["{A} passa dietro il ritratto del re e mette gli occhi nei due buchi: il drone fa la riverenza e va.",
+          "Il drone entra senza inchinarsi: il ciambellano lo caccia a colpi di piumino, e {A} finisce il tè."],
+        perde: ["La regina apre il palazzo alle visite guidate: la guida indica il letto di {A} a tre pullman e un drone."],
+        ferito: ["{A} scappa sul parquet appena lucidato e scivola per trecento stanze: i pantaloni fumano ancora."],
+        male: ["{A} cerca il bagno tra le trecento stanze e, trovandone una col letto a baldacchino, resta lì."]
+      },
+      assalto: {
+        ok: ["{A} annuncia che a corte si entra camminando all'indietro: i tirapiedi ci provano e rotolano giù per le scale.",
+          "{A} sta col colbacco tra le guardie che non ridono mai: i tirapiedi fanno le smorfie e perdono la gara."],
+        perde: ["I tirapiedi presentano un albero genealogico col Dottor Malumore re: il covo di {A} passa a lui."],
+        ferito: ["{A} si infila nel passaggio segreto del camino: esce nel salone delle feste color carbone."],
+        male: ["{A} fa mille inchini di fila per confondere i tirapiedi: la schiena resta piegata e il volo è finito."]
+      } },
+    "Stanza dentro la Diga": { tag: "",
+      caccia: {
+        ok: ["Il drone si avvicina: {A} apre il rubinetto di servizio e lo spruzzo lo stende sul sasso di fronte.",
+          "{A} canta sotto il ronzio delle turbine: il drone sente solo «bzzz», lo scambia per un frigo e va."],
+        perde: ["Il guardiano viene a controllare le turbine e chiude la stanza col lucchetto: {A} resta fuori."],
+        ferito: ["{A} non muove un dito per tre ore nell'umidità: in testa ora crescono i funghetti."],
+        male: ["Il ronzio delle turbine è così dolce che {A} dorme quattro giorni e al risveglio non ricorda i tetti."]
+      },
+      assalto: {
+        ok: ["{A} apre lo scarico piccolo: un muretto d'acqua fa da porta e i tirapiedi non vogliono bagnarsi i calzini.",
+          "I tirapiedi provano la scaletta: {A} accende il ventilatore della turbina e il berretto di tutti vola via."],
+        perde: ["I tirapiedi fanno un foro per guardare dentro, poi cento: la stanza di {A} è uno scolapasta."],
+        ferito: ["{A} scappa dal condotto dell'acqua: quando esce ha i piedi a pinne per l'umidità e scivola sul selciato."],
+        male: ["{A} trova le parole crociate del guardiano: il 12 orizzontale non viene, e finché non viene non si esce."]
+      } },
+    "Box dell'Autodromo": { tag: "r",
+      caccia: {
+        ok: ["{A} si mette casco e tuta tra venti meccanici identici: il drone li conta due volte e va in tilt.",
+          "Il drone si affaccia al box: {A} dà il via con la bandiera a scacchi e la macchina lo porta via sul cofano."],
+        perde: ["Il telecronista urla a tutto l'autodromo che {A} ha il mantello sotto la tuta: box bruciato."],
+        ferito: ["{A} si nasconde nella pila di gomme, che rotola fino alla curva: la testa gira ancora a ogni rotonda."],
+        male: ["Al pit stop {A} cambia quattro gomme in un secondo: la scuderia chiude il cancello e non molla più."]
+      },
+      assalto: {
+        ok: ["{A} abbassa la serranda a metà: il primo tirapiedi ci sbatte il casco, gli altri inciampano su di lui.",
+          "{A} regala ai tirapiedi un giro di pista di prova: al terzo tornante chiedono un sacchetto e la mamma."],
+        perde: ["I tirapiedi agganciano il box al camion della scuderia: il covo di {A} ora gareggia in un altro paese."],
+        ferito: ["{A} scappa sull'auto senza sedile: il fondoschiena racconta ogni sasso della pista."],
+        male: ["{A} semina i tirapiedi e non sa più frenare: al giro trecento saluta col mantello dal finestrino. ¦ Ciao."]
+      } },
+    "Relitto in Fondo al Mare": { tag: "",
+      caccia: {
+        ok: ["{A} si mette il cappello del comandante e fa il saluto: il drone risponde al saluto e affonda.",
+          "Il drone scende nel relitto di {A}: il polpo inquilino lo abbraccia con otto braccia e non lo molla più."],
+        perde: ["Una gita di subacquei trova il salone e si fa i selfie col letto di {A}: covo segnato su ogni mappa."],
+        ferito: ["{A} trattiene il fiato dietro un baule: le guance restano a palloncino come il pesce palla."],
+        male: ["Il drone passa e {A} trova il pianoforte in fondo al salone: suona per le murene, ogni sera."]
+      },
+      assalto: {
+        ok: ["I tirapiedi arrivano con le pinne al contrario: {A} li guarda nuotare all'indietro fino in porto.",
+          "{A} apre il forziere: i tirapiedi si azzuffano per i dobloni di cioccolato e il polpo li chiude dentro."],
+        perde: ["I tirapiedi tirano su il transatlantico con la gru: il covo di {A} è un museo col biglietto."],
+        ferito: ["{A} scappa e il polpo si aggrappa al mantello: restano le impronte a ventosa su tutta la schiena."],
+        male: ["Il polpo si convince che {A} sia roba sua: otto braccia intorno alla vita e non si esce più dal salotto."]
+      } },
+    "Terme Romane Sotterranee": { tag: "",
+      caccia: {
+        ok: ["{A} alza il vapore: la lente del drone si appanna e quello atterra in vasca come un biscotto.",
+          "{A} si mette a torso dritto tra le statue, lenzuolo addosso: il drone legge «senatore» e passa."],
+        perde: ["Gli archeologi trovano le terme e mettono il cartello «Ingresso 8 euro»: al covo di {A} fanno la fila."],
+        ferito: ["{A} si nasconde sott'acqua calda troppo a lungo: le dita restano raggrinzite come datteri."],
+        male: ["Nella vasca tiepida {A} si addormenta e sogna l'impero: ora gira in lenzuolo e pretende l'uva sbucciata."]
+      },
+      assalto: {
+        ok: ["I tirapiedi entrano sudati: {A} offre asciugamani e tra una vasca e l'altra dimenticano perché erano lì.",
+          "{A} passa il sapone sul mosaico: i tirapiedi pattinano tra le colonne e finiscono nell'acqua gelata."],
+        perde: ["I tirapiedi tolgono il tappo di marmo: le terme si svuotano e crolla il covo di {A}, a secco."],
+        ferito: ["{A} scappa dal condotto del vapore ed esce con la pelle rosa gambero e i capelli a nuvola."],
+        male: ["Il capo tirapiedi fa a {A} un massaggio così buono che la prossima missione è rimandata al secolo dopo."]
+      } },
+    "Baita in Cima alla Montagna": { tag: "",
+      caccia: {
+        ok: ["{A} mette la polenta a bollire: il fumo appanna il drone, che scambia la baita per una nuvola.",
+          "{A} grida «non c'è nessuno» e l'eco lo ripete da sette vette: il drone ci crede alla settima."],
+        perde: ["{A} accende il camino troppo forte: la neve intorno si scioglie, e la baita scivola fino a valle."],
+        ferito: ["{A} aspetta fuori nella neve perché il drone passa: naso rosso semaforo e voce di ghiacciaio."],
+        male: ["Il drone se ne va e {A} assaggia la prima forchettata di polenta col gorgonzola: da lì non si scende più."]
+      },
+      assalto: {
+        ok: ["I tirapiedi salgono in seggiovia: {A} spegne il motore e restano a dondolare a metà fino a domani.",
+          "{A} fa rotolare una pallina di neve: a valle arriva grande come una casa, coi tirapiedi dentro."],
+        perde: ["I tirapiedi mettono su un rifugio con musica: il covo di {A} adesso ha quattrocento sciatori e il karaoke."],
+        ferito: ["{A} scende a slitta su una padella della polenta: il fondo del costume resta liscio e bruciato."],
+        male: ["{A} offre polenta ai tirapiedi: bis, tris, e il pranzo finisce che è primavera. ¦ Nessuno si alza."]
+      } },
+    "Stanza nella Torre di Pisa": { tag: "",
+      caccia: {
+        ok: ["{A} si piega di lato come i turisti in foto: il drone si mette dritto, non capisce più niente e cade.",
+          "Il drone entra dalla finestra storta: {A} lascia andare la palla da bowling, che lo trova da sola."],
+        perde: ["Gli operai raddrizzano la torre di due gradi: i mobili di {A} ora sono al piano dei turisti."],
+        ferito: ["{A} si nasconde nell'armadio, che scivola fino al muro: la spalla pende a sinistra come la torre."],
+        male: ["Al centesimo piatto di minestra rovesciato {A} trasloca in pianura e, finalmente a livello, non si muove più."]
+      },
+      assalto: {
+        ok: ["{A} rovescia le biglie in cima alle scale: i tirapiedi scendono tutti i 294 gradini senza toccarli.",
+          "I tirapiedi spingono la porta di {A}: la torre scricchiola e scappano per non pagare i danni."],
+        perde: ["I tirapiedi mettono una zeppa sotto la torre: la stanza di {A} è dritta, noiosa e nella guida turistica."],
+        ferito: ["{A} scivola giù per il corrimano storto: 294 gradini dopo, i pantaloni fumano e il sedere pure."],
+        male: ["{A} resta in posa per i turisti che vogliono la foto: la fila è lunga fino a Lucca, addio mantello."]
+      } },
+    "Colosseo di Notte": { tag: "",
+      caccia: {
+        ok: ["{A} si mette l'elmo e chiede 5 euro per la foto: il drone non ha il portafoglio e se ne va.",
+          "Il drone passa tra gli archi: i gatti del Colosseo saltano tutti insieme e {A} li dirige con un fischio."],
+        perde: ["Il custode notturno sente russare {A} nel sotterraneo e chiude il cancello con la chiave nuova."],
+        ferito: ["{A} dorme sulla pietra dei leoni per aspettare il drone: al mattino la schiena è un arco romano."],
+        male: ["I gatti eleggono {A} capo colonia: ogni notte crocchette, e non c'è missione che valga le fusa."]
+      },
+      assalto: {
+        ok: ["{A} fa «uuh» sotto gli archi: l'eco triplica e i tirapiedi credono in un esercito di fantasmi romani.",
+          "I tirapiedi entrano nell'arena: {A} alza il pollice in giù da sopra e loro si sdraiano per la vergogna."],
+        perde: ["I tirapiedi prenotano il Colosseo per la loro sagra: i tavoli finiscono sopra il covo di {A}."],
+        ferito: ["{A} scappa tra le colonne e inciampa in un gatto che dorme: costume pieno di pelo e orgoglio a pezzi."],
+        male: ["Un turista scambia {A} per il figurante dei gladiatori e la mancia è così buona che si cambia lavoro."]
+      } },
+    "Stazione Radar": { tag: "",
+      caccia: {
+        ok: ["Il radar fa bip un'ora prima: {A} appende «Torno subito» e il drone aspetta fuori fino a scaricarsi.",
+          "{A} manda al radar l'immagine di una pecora gigante: il drone la vede e chiede il trasferimento."],
+        perde: ["{A} si addormenta sul tasto «bip»: il suono guida il drone dritto fino alla porta."],
+        ferito: ["{A} fissa lo schermo verde tutta la notte per contare i droni: ora vede tutto a pallini che girano."],
+        male: ["Sul radar compare uno stormo di rondini: {A} passa ai binocoli e il mantello fa da telo per il birdwatching."]
+      },
+      assalto: {
+        ok: ["{A} li vede sul radar a dieci chilometri: c'è tutto il tempo di scavare una buca proprio sul sentiero.",
+          "{A} accende la sirena mentre i tirapiedi salgono sotto l'antenna: scappano convinti che sia l'allarme finale."],
+        perde: ["I tirapiedi girano l'antenna verso il satellite delle partite: il covo di {A} è ora un bar sport."],
+        ferito: ["{A} scappa tra le pecore del pascolo: il costume si riempie di lana e prude in modo professionale."],
+        male: ["Un agnellino del pascolo si affeziona a {A} e non dorme senza: le notti da eroe sono finite."]
+      } },
+    "Studio di Registrazione": { tag: "r",
+      caccia: {
+        ok: ["{A} si chiude nella cabina insonorizzata: il drone bussa, non sente niente e conclude che è un armadio.",
+          "{A} manda nell'antenna i cori alpini: il drone li capta e va a cercare in montagna."],
+        perde: ["Il tasto «REC» era acceso da stamattina: il disco con la voce di {A} esce in radio con indirizzo."],
+        ferito: ["{A} si nasconde nella batteria e si addormenta sul microfono: orecchie che rimbombano tutta la notte."],
+        male: ["{A} registra uno scherzo per ingannare l'attesa e la canzone vince il disco d'oro dei condomini."]
+      },
+      assalto: {
+        ok: ["I tirapiedi entrano: {A} preme «play» sul coro dei nani e quelli si mettono a cantare e dimenticano tutto.",
+          "{A} registra la propria voce e la mette in loop dalla cabina: i tirapiedi sfondano la porta sbagliata."],
+        perde: ["I tirapiedi fanno il loro disco di canzoni grigie e occupano lo studio: di covo per {A} non resta un angolo."],
+        ferito: ["{A} scappa dalla finestrella insonorizzata: fuori il mondo è così rumoroso che le orecchie fischiano."],
+        male: ["I tirapiedi chiedono un'altra canzone, poi un'altra: {A} canta da un anno e non ha ancora finito."]
+      } },
+    "Stazione Spaziale": { tag: "",
+      caccia: {
+        ok: ["{A} galleggia dietro l'oblò col panino in mano: il drone vede un formaggio volante e rinuncia.",
+          "Quando il drone guarda in su, la stazione è già dall'altra parte del mondo: {A} saluta dopo novanta minuti."],
+        perde: ["{A} lascia scappare un minestrone senza gravità: entra nel quadro comandi e la stazione torna giù."],
+        ferito: ["{A} si nasconde fluttuando nel ripostiglio e si sveglia a testa in giù: la faccia è un palloncino."],
+        male: ["{A} scopre che da lassù il tramonto si vede sedici volte al giorno: nessuna missione vale il diciassettesimo."]
+      },
+      assalto: {
+        ok: ["I tirapiedi bussano dalla capsula: {A} apre lo sportello sbagliato, e loro salutano a ogni giro di Terra.",
+          "{A} libera una bolla d'aranciata: i tirapiedi ci si appiccicano dentro e partono verso Marte."],
+        perde: ["I tirapiedi tirano la maniglia con su scritto «Sgancio»: il modulo di {A} diventa una stella cadente."],
+        ferito: ["{A} scappa a spinta dal soffitto e rimbalza per tutto il corridoio: la schiena sa dove sono i bulloni."],
+        male: ["Tornando sulla Terra, {A} non ricorda più come si cammina: dopo il corso di passi, resta tra le aiuole."]
+      } },
+    "La Fortezza di Ghiaccio di Superman": { tag: "",
+      caccia: {
+        ok: ["{A} si mette dietro i cristalli: il drone vede mille copie, sceglie la sbagliata e si schianta.",
+          "{A} gira l'enorme chiave: porta chiusa, il drone si congela sulla soglia e fa il ghiacciolo."],
+        perde: ["{A} accende il riscaldamento per i piedi freddi, e la fortezza torna un laghetto."],
+        ferito: ["{A} prova se il ghiaccio è buono con la lingua: il drone va via, la lingua resta fino alle nove."],
+        male: ["Tra i cristalli c'è un silenzio così bello che {A} appende il mantello a una stalattite e resta."]
+      },
+      assalto: {
+        ok: ["{A} lascia entrare i tirapiedi: scivolano sul pavimento e fanno curling fino al burrone di neve.",
+          "I tirapiedi provano con la chiave, che pesa quanto un camion: {A} li guarda sudare col tè in mano."],
+        perde: ["I tirapiedi portano dei phon industriali: la fortezza di {A} diventa la più grande pozzanghera polare."],
+        ferito: ["{A} fugge dal foro di aerazione e si gela il mantello, che ora sta dritto come un asse da stiro."],
+        male: ["{A} si mette a scolpire statue di ghiaccio mentre i tirapiedi guardano: piacciono a tutti, è arte."]
       } },
     "Soffitta della Nonna": { tag: "",
       caccia: {
@@ -2694,6 +5748,426 @@ window.SG_ASTA_SUPERPOTERI = {
         ferito: ["{A} tira la palla più pesante per fermarli: li ferma, ma il pollice resta nel buco fino a domani."],
         male: ["I tirapiedi vogliono un quarto per la squadra: {A} si unisce, vince la coppa e lascia i tetti."]
       } },
+    "Recinto delle Giraffe": { tag: "",
+      caccia: {
+        ok: ["{A} indica il drone a una giraffa: lo lecca da cima a fondo e l'obiettivo resta appannato.",
+          "{A} si mette sotto la pancia di una giraffa: il drone inquadra solo zampe e le conta più volte."],
+        perde: ["La giraffa, orgogliosa, abbassa il collo e punta proprio {A} col naso: il drone prende nota."],
+        ferito: ["{A} si mimetizza nel fieno: la giraffa fa merenda e si porta via metà del mantello."],
+        male: ["La giraffa tira su {A} per il colletto e da lassù la vista è tale che il guardiano assume: basta tetti."]
+      },
+      assalto: {
+        ok: ["{A} mette il fieno sulle teste dei tirapiedi: le giraffe li pettinano a linguate fino alla fuga.",
+          "{A} scivola giù dal collo di una giraffa dietro i tirapiedi e chiude il cancello. ¦ Visita guidata."],
+        perde: ["I tirapiedi portano le giraffe in un altro zoo: {A} resta in un recinto vuoto, visibile da ogni lato."],
+        ferito: ["La giraffa solleva {A} per il costume: la pelle è salva, ma il costume resta appeso lassù."],
+        male: ["I tirapiedi si affezionano alla giraffa piccola: {A} insegna a darle il biberon e resta al parco."]
+      } },
+    "Pista di Pattinaggio": { tag: "",
+      caccia: {
+        ok: ["{A} pattina in cerchio con la sciarpa in faccia: il drone segue venti giri e si perde.",
+          "Il drone scende sulla pista: {A} gli passa sopra la macchina lisciaghiaccio e lo lascia incollato."],
+        perde: ["{A} prova una piroetta e la musica si ferma: tutta la pista applaude, e il drone registra."],
+        ferito: ["{A} si nasconde sotto la panchina gelata: il drone passa, il sedere resta ghiacciato una settimana."],
+        male: ["Il drone se ne va, ma {A} scopre il salto doppio: ora gira il mondo con lo spettacolo sul ghiaccio."]
+      },
+      assalto: {
+        ok: ["I tirapiedi entrano in scarpe da ginnastica: {A} li guarda scivolare uno sull'altro fino al bar.",
+          "{A} mette un valzer altissimo: i tirapiedi si abbracciano e volteggiano fino all'uscita."],
+        perde: ["I tirapiedi spengono il frigorifero della pista: al mattino il covo di {A} è una pozzanghera."],
+        ferito: ["{A} scappa a razzo sui pattini e non trova il freno: le caviglie ballano ancora, anche a letto."],
+        male: ["{A} fugge volteggiando tra i tirapiedi e la giuria alza tre dieci: il mantello lascia il posto ai lustrini."]
+      } },
+    "Set del Film Western": { tag: "",
+      caccia: {
+        ok: ["{A} si mette un cappellaccio e due baffi tra le comparse: il drone filma e crede sia un film del 1960.",
+          "{A} apre la porta finta del saloon: il drone si butta dentro, non trova niente e infilza un cactus."],
+        perde: ["La facciata del saloon cade di colpo mentre {A} beve una gassosa: il drone ha tutto in diretta."],
+        ferito: ["{A} si nasconde nell'abbeveratoio, che doveva essere finto: tosse da cavallo per una settimana."],
+        male: ["Il regista urla «Buona!» vedendo {A} scappare: contratto di dieci film, e la maschera resta in camerino."]
+      },
+      assalto: {
+        ok: ["I tirapiedi arrivano in città: {A} fa cadere la porta del saloon davanti e restano dentro il nulla.",
+          "{A} urla «Ciak, si gira!»: i tirapiedi credono di fare le comparse e si danno malati a turno."],
+        perde: ["I tirapiedi smontano il paese per farne un garage: {A} si ritrova tra quattro assi e un cavallo finto."],
+        ferito: ["{A} scappa sul cavallo a dondolo di scena: dondola tanto che scende col mal di mare."],
+        male: ["I tirapiedi propongono un duello a chi mangia più fagioli: {A} vince e apre una trattoria nel saloon."]
+      } },
+    "Negozio di Materassi": { tag: "",
+      caccia: {
+        ok: ["{A} si sdraia tra cento letti con la mascherina: il drone segna «cliente che prova» e passa.",
+          "{A} salta sul materasso a molle: il drone, curioso, si avvicina e finisce catapultato nel lampadario."],
+        perde: ["Il commesso insistente scambia il drone per un cliente e gli dà il nome di {A} per la garanzia."],
+        ferito: ["{A} si infila tra due materassi: capelli schiacciati a focaccia ed etichetta stampata in fronte."],
+        male: ["{A} prova il materasso ortopedico per attendere il drone: si sveglia in primavera, in pensione."]
+      },
+      assalto: {
+        ok: ["{A} invita i tirapiedi a provare i materassi: cinque minuti e russano tutti in fila.",
+          "{A} lascia andare il commesso sui tirapiedi: comprano un materasso a rate e corrono via."],
+        perde: ["I tirapiedi fanno la svendita totale: vendono pure il letto sotto cui {A} teneva il covo."],
+        ferito: ["{A} scappa rimbalzando di letto in letto e si porta via una molla: per giorni cammina a saltelli."],
+        male: ["I tirapiedi ribaltano il negozio, ma {A} dorme così bene che al risveglio gli eroi sembrano un brutto sogno."]
+      } },
+    "Cabina della Funivia": { tag: "",
+      caccia: {
+        ok: ["{A} si mette occhiali da sci e berretto: il drone vede la solita settimana bianca e tira dritto.",
+          "{A} ferma la cabina in mezzo alla nebbia: il drone gira a vuoto fino a scaricarsi sul prato."],
+        perde: ["{A} accende il megafono per chiedere del tempo: il drone sente tutto e segna la cabina numero 4."],
+        ferito: ["{A} si appiattisce sotto il sedile mentre la cabina dondola: a terra dondola ancora, e pure al bar."],
+        male: ["Dondolando lassù {A} si innamora del silenzio: ora stacca biglietti alla stazione a monte."]
+      },
+      assalto: {
+        ok: ["I tirapiedi aspettano sotto: {A} resta in cabina col panino finché si addormentano sul prato.",
+          "I tirapiedi salgono nella cabina di fronte: {A} fa ciao con la mano mentre si allontanano verso valle."],
+        perde: ["I tirapiedi appendono «Chiuso fino a primavera»: il gestore stacca la corrente e {A} perde la cabina."],
+        ferito: ["{A} scende lungo il cavo appendendosi alla sciarpa: arriva a valle con i guanti che fumano."],
+        male: ["I tirapiedi hanno paura del vuoto: {A} tiene loro la mano su e giù, e diventa l'addetto ufficiale."]
+      } },
+    "Labirinto di Mais": { tag: "",
+      caccia: {
+        ok: ["Il drone vola basso tra le pannocchie: {A} le scuote, i corvi arrivano e se lo contendono.",
+          "{A} si mette il cappello di paglia da spaventapasseri: il drone gira intorno e conta solo corvi."],
+        perde: ["Il contadino miete il mais proprio oggi: il labirinto sparisce e {A} resta a braccia aperte."],
+        ferito: ["{A} si perde pure e gira due giorni a pannocchie crude: esce con la pancia piena di popcorn."],
+        male: ["Cercando l'uscita {A} incontra il contadino, parlano di trattori, e ora ara i campi: basta mantello."]
+      },
+      assalto: {
+        ok: ["I tirapiedi entrano nel mais: si perdono tutti, e {A} li sente gridare «Marco!» «Polo!» per ore.",
+          "{A} fischia da tre punti diversi: i tirapiedi corrono in direzioni opposte e si scontrano."],
+        perde: ["I tirapiedi chiamano la mietitrebbia: il covo di {A} finisce in farina per la polenta."],
+        ferito: ["{A} scappa a testa bassa tra il mais: costume a brandelli e una pannocchia nell'orecchio."],
+        male: ["I tirapiedi non trovano l'uscita: {A} li guida, poi a ogni estate vende biglietti per il labirinto."]
+      } },
+    "Studio del Telegiornale": { tag: "r",
+      caccia: {
+        ok: ["{A} si mette dietro la scrivania e legge il meteo: il drone si ferma a sentire se deve piovere.",
+          "Il drone entra in studio: {A} gli mette davanti la telecamera e quello scappa per timidezza."],
+        perde: ["{A} si crede fuori onda e toglie la maschera: tre milioni di spettatori e un drone davanti alla tv."],
+        ferito: ["{A} si nasconde dietro lo sfondo finto: crolla la mappa d'Italia e la Sardegna finisce in testa."],
+        male: ["Il direttore sente la voce di {A} e offre il telegiornale delle venti: cravatta, e niente più mantello."]
+      },
+      assalto: {
+        ok: ["{A} grida «Siamo in diretta!»: i tirapiedi si pettinano a lungo, sorridono e dimenticano il perché.",
+          "{A} annuncia al notiziario uno sconto sulle tute grigie: i tirapiedi corrono a prenderle."],
+        perde: ["I tirapiedi prendono il microfono e danno l'indirizzo di {A} in diretta, con la cartina."],
+        ferito: ["{A} sguscia sotto il tavolo tra i cavi e prende la scossa: capelli a istrice, anche con la lacca."],
+        male: ["{A} scappa in diretta e inciampa nella cartina del meteo: visto da tutti, anche all'estero. Basta tetti."]
+      } },
+    "Negozio di Strumenti Musicali": { tag: "r",
+      caccia: {
+        ok: ["{A} si chiude nella custodia del contrabbasso: il drone la scansiona, legge «fragile» e passa.",
+          "Il drone si posa sul pianoforte: {A} chiude il coperchio e quello suona una nota triste."],
+        perde: ["{A} starnutisce dentro la tromba: il suono arriva fino al drone, che segna numero e via."],
+        ferito: ["{A} si nasconde dietro i piatti della batteria: li urta e il fischio nelle orecchie dura due giorni."],
+        male: ["Il proprietario sente {A} fare due note al sax per ammazzare il tempo: ora ha una band e una tournée."]
+      },
+      assalto: {
+        ok: ["Ogni passo dei tirapiedi suona un tamburo: {A} li sente arrivare e esce dal retro in punta di piedi.",
+          "{A} dirige col mestolo un'orchestra di tromboni: i tirapiedi si tappano le orecchie e spariscono."],
+        perde: ["I tirapiedi si portano via tutti gli strumenti per fare una banda: {A} resta in un negozio vuoto."],
+        ferito: ["{A} scappa con un tamburo infilato in testa: fino a domenica ogni parola rimbomba."],
+        male: ["{A} prende la grancassa per spaventare i tirapiedi e scopre il ritmo: da domani banda del paese."]
+      } },
+    "Scuola Chiusa per le Vacanze": { tag: "",
+      caccia: {
+        ok: ["{A} si mette al primo banco col grembiule: il drone segna «ripetente» e va a cercare altrove.",
+          "Il drone entra in palestra: {A} gli tira addosso la rete da pallavolo e quello resta lì a fare canestro."],
+        perde: ["{A} suona la campanella per prova: il bidello torna dalle ferie e cambia tutti i lucchetti."],
+        ferito: ["{A} si chiude in un armadietto della palestra: l'odore di calzini se ne va solo a settembre."],
+        male: ["Disegnando sulla lavagna per ingannare l'attesa, {A} scopre la scienza e si iscrive all'università."]
+      },
+      assalto: {
+        ok: ["{A} suona la campanella e dice «Seduti»: i tirapiedi, per riflesso, prendono il quaderno.",
+          "{A} scrive sulla lavagna «Domani interrogazione»: i tirapiedi si fingono malati e spariscono."],
+        perde: ["I tirapiedi scarabocchiano i muri: il preside dà la colpa a {A} e si riprende la chiave."],
+        ferito: ["{A} scappa col materassone da salto: rimbalza oltre il cancello, mantello rimasto sul canestro."],
+        male: ["I tirapiedi vogliono finire la terza media: {A} fa da prof, e tra compiti e voti non c'è più tempo."]
+      } },
+    "Capannone dei Carri di Carnevale": { tag: "",
+      caccia: {
+        ok: ["{A} si infila nella testa del re di cartapesta: il drone lo guarda negli occhi finti e fa un inchino.",
+          "Il drone ispeziona i carri: {A} aziona la leva e la mano gigante lo schiaccia come una mosca."],
+        perde: ["Parte la sfilata con il carro di {A} in testa: la maschera cade e il drone ha il video in piazza."],
+        ferito: ["{A} si infila nel naso di un carro fresco di colla: il ciuffo resta in piedi fino a primavera."],
+        male: ["Il maestro dei carri vede {A} aggiustare un naso di cartapesta: assunzione, e niente più voli."]
+      },
+      assalto: {
+        ok: ["I tirapiedi entrano tra i giganti: {A} fa muovere tutte le bocche e quelli escono urlando.",
+          "{A} apre il cannone di coriandoli: i tirapiedi spariscono sotto e si spazzano fino a Pasqua."],
+        perde: ["I tirapiedi portano il carro di {A} alla sfilata: vince il primo premio e parte in tournée, col covo dentro."],
+        ferito: ["{A} scappa su un carro senza freni e finisce nella colla: naso di cartapesta per una settimana."],
+        male: ["Il carro parte con {A} in cima e i tirapiedi dietro: un trionfo. Dopo quegli applausi, i tetti annoiano."]
+      } },
+    "Cabina della Gru": { tag: "",
+      caccia: {
+        ok: ["{A} aggancia il drone col gancio della gru e lo appende come un salame: il video mostra solo cielo.",
+          "{A} gira il braccio della gru come un ventilatore: il drone prende il volo per la Svizzera."],
+        perde: ["{A} muove per sbaglio la leva: la gru posa un bagno chimico in piazza e il cantiere chiude la cabina."],
+        ferito: ["{A} aspetta lassù due ore, in mezzo al vento: i capelli restano pettinati verso nord."],
+        male: ["Lassù {A} scopre il talento del gruista, posa travi al millimetro e l'impresa assume: basta mantello."]
+      },
+      assalto: {
+        ok: ["{A} saluta dall'alto i tirapiedi sulla scala: al decimo gradino si siedono a riposare e lì restano.",
+          "{A} cala il gancio, pesca i tirapiedi per la cintura e li fa girare come panni ad asciugare."],
+        perde: ["I tirapiedi smontano la gru per venderla a rate: la cabina di {A} finisce in un cortile, inutile."],
+        ferito: ["{A} scappa dondolando dal gancio: fa tre giri di troppo e adesso cammina in cerchio."],
+        male: ["I tirapiedi hanno le vertigini e {A} li porta giù in braccio: il Comune assume per recuperare gatti."]
+      } },
+    "Casa degli Specchi": { tag: "",
+      caccia: {
+        ok: ["Il drone conta cento riflessi di {A}, segna quello sbagliato e porta al capo la foto di un palo.",
+          "{A} si mette davanti allo specchio che allunga: il drone vede uno spilungone e passa oltre."],
+        perde: ["{A} alita su uno specchio e ci scrive il nome per noia: il drone lo legge in cento copie."],
+        ferito: ["{A} cerca di nascondersi e va dritto contro il vetro: il drone non vede, il naso vede le stelle."],
+        male: ["Davanti allo specchio che fa la pancia {A} ride un'ora: apre un cabaret e non torna più."]
+      },
+      assalto: {
+        ok: ["I tirapiedi corrono verso i riflessi di {A} e sbattono nel vetro a turno. ¦ Ding, dong.",
+          "{A} manda i tirapiedi allo specchio che rimpicciolisce: si credono all'asilo e chiamano la mamma."],
+        perde: ["I tirapiedi rompono tutti gli specchi per stanare {A}: resta un capannone vuoto, senza nascondigli."],
+        ferito: ["{A} scappa tra i riflessi e perde il conto: adesso saluta ogni vetrina, e si offende se non risponde."],
+        male: ["{A} si vede in cento copie, tutte col costume stropicciato: ne bastava una per decidere di smettere."]
+      } },
+    "Vecchio Mulino": { tag: "r",
+      caccia: {
+        ok: ["Il drone si avvicina: {A} molla il freno e la pala lo batte fuori campo come una palla da tennis.",
+          "{A} esce bianco di farina e geme «uuuh»: il drone ha un sensore per i fantasmi e se ne vola via."],
+        perde: ["Un tornado fa girare le pale così forte che il mulino decolla, col letto di {A} dentro."],
+        ferito: ["{A} si nasconde sotto la macina: ne esce con un ciuffo piatto come una piadina."],
+        male: ["Il drone se ne va, {A} assaggia il pane appena fatto con la farina di casa e il resto può aspettare."]
+      },
+      assalto: {
+        ok: ["{A} rovescia un sacco dalla finestra: i tirapiedi, bianchi, si scambiano per fantasmi e scappano tra loro.",
+          "{A} apre la chiusa: il mulino parte a razzo e le pale caricano i tirapiedi come panni in lavatrice."],
+        perde: ["I tirapiedi fanno un fuoco per la merenda con le pale: il covo di {A} resta un muro senza vento."],
+        ferito: ["{A} si aggrappa alla pala per fuggire e fa quaranta giri: il pranzo non ha ancora deciso dove stare."],
+        male: ["Il fornaio assaggia la farina di {A} e torna ogni alba con la sporta: la macina non si ferma più."]
+      } },
+    "Negozio di Maschere": { tag: "",
+      caccia: {
+        ok: ["{A} si appende al muro tra cento facce e non sbatte le ciglia: il drone compra un naso finto e va.",
+          "{A} mette ai manichini la propria maschera: il drone ne conta duecento e va in tilt."],
+        perde: ["Il proprietario stampa la faccia di {A} come nuovo modello di maschera: la compra pure il drone."],
+        ferito: ["{A} prova una maschera da orco con la colla dentro: adesso fa paura al bar, al mattino."],
+        male: ["Il drone se ne va, ma con il naso da clown la gente ride: {A} scopre il circo e parte col tendone."]
+      },
+      assalto: {
+        ok: ["{A} mette la maschera del Dottor Malumore e dice «a casa!»: i tirapiedi salutano e vanno.",
+          "{A} porge ai tirapiedi le maschere da mostro: si guardano l'un l'altro e scappano urlando."],
+        perde: ["I tirapiedi prendono tutte le facce per il loro Carnevale: sugli scaffali vuoti {A} non si mimetizza."],
+        ferito: ["{A} scappa con la maschera da maiale che non si toglie: il saluto al portiere è stato un grugnito."],
+        male: ["I tirapiedi mettono a {A} una corona di cartone: balli in maschera tutte le sere, fino a primavera."]
+      } },
+    "Scuola di Ballo": { tag: "",
+      caccia: {
+        ok: ["{A} balla il tango col manichino: il drone vede solo una coppia felice e per pudore si gira.",
+          "{A} accende le luci sugli specchi: il drone vede duecento colleghi e resta a chiacchierare."],
+        perde: ["Sul volantino della scuola finisce la faccia di {A}, con la scritta «Guardate chi balla da noi»."],
+        ferito: ["{A} si nasconde in spaccata sotto la sbarra: per richiudere le gambe servono due maestre e un cavatappi."],
+        male: ["Per confondere il drone {A} fa una piroetta perfetta, e poi cento: non riesce più a smettere di girare."]
+      },
+      assalto: {
+        ok: ["{A} grida «cinque, sei, sette, otto»: i tirapiedi si mettono a tempo e ballano fino a consumarsi le suole.",
+          "{A} dà ai tirapiedi il tutù: non riescono a toglierlo e scappano in punta di piedi per la vergogna."],
+        perde: ["I tirapiedi provano il tip tap tutti insieme: il pavimento cede, e del covo di {A} resta lo specchio."],
+        ferito: ["{A} scappa a passo di valzer e inciampa nella sbarra: il mento ha una riga da un orecchio all'altro."],
+        male: ["I tirapiedi litigano per ballare con {A}: il turno dura tutta la notte, poi tutto l'anno."]
+      } },
+    "Caseificio": { tag: "",
+      caccia: {
+        ok: ["{A} mette la cuffietta e gira la cagliata: il drone annusa il gorgonzola e si gira dall'altra parte.",
+          "Il drone entra: {A} fa rotolare una forma da quaranta chili e lo mette sotto come un tappo."],
+        perde: ["Il casaro mette il covo di {A} a stagionare e lo chiude per diciotto mesi."],
+        ferito: ["{A} si nasconde nella vasca del siero: il costume odora di ricotta e i gatti fanno la coda."],
+        male: ["Assaggiando per passare il tempo, {A} trova il suo grande amore: la mozzarella appena fatta."]
+      },
+      assalto: {
+        ok: ["{A} apre la cantina delle forme stagionate: l'odore stende i tirapiedi, che scappano senza tornare.",
+          "{A} rovescia il secchio del siero: i tirapiedi pattinano dritti dentro la forma più grande."],
+        perde: ["I tirapiedi mangiano forme intere, e sotto quella più grande c'era il covo di {A}."],
+        ferito: ["{A} scappa con un parmigiano sotto braccio e non lo molla più: adesso cammina tutto storto."],
+        male: ["I tirapiedi chiedono un panino, {A} lo fa con la scamorza filante: domani si apre la paninoteca."]
+      } },
+    "Autobus a Due Piani": { tag: "r",
+      caccia: {
+        ok: ["{A} prende il microfono: «A sinistra, un bellissimo niente». Tutti guardano, drone compreso, e sbatte.",
+          "L'autobus passa sotto il ponte basso: {A} si abbassa in tempo, il drone che insegue no."],
+        perde: ["Un turista fa il filmino del piano di sopra con {A} in pigiama: il drone lo trova online in un minuto."],
+        ferito: ["{A} si alza a guardare se il drone c'è ancora, proprio sotto il ponte: un bernoccolo a due piani."],
+        male: ["Al piano di sopra tira un'arietta e si vede tutta la città: {A} fa l'abbonamento annuale, mantello sul sedile."]
+      },
+      assalto: {
+        ok: ["I tirapiedi salgono senza biglietto: {A} chiude le porte e li porta in gita alla discarica.",
+          "{A} inchioda all'improvviso: i tirapiedi volano tutti in fondo, tra gli zaini di una gita scolastica."],
+        perde: ["I tirapiedi segano il piano di sopra per farne una barca: a {A} rimane la targa dell'autobus."],
+        ferito: ["{A} salta dal retro in corsa: le gambe continuano a correre da sole fino all'ora di cena."],
+        male: ["I turisti applaudono la fuga e lanciano rose: {A} fa un inchino, poi un altro, e scorda il mantello."]
+      } },
+    "Gondola": { tag: "",
+      caccia: {
+        ok: ["{A} si mette il cappello di paglia e canta stonando: il drone chiede il prezzo del giro e scappa.",
+          "La gondola passa sotto il ponte basso: {A} si china, il drone no, e fa «ploff» nel canale."],
+        perde: ["Due innamorati chiedono il bacio sotto il ponte e il fotografo pubblica tutto, {A} compreso."],
+        ferito: ["{A} rema senza fiatare per seminare il drone: le braccia restano a forma di remo."],
+        male: ["Il drone se ne va, ma {A} canta al tramonto e un gabbiano si innamora: serenate tutte le sere."]
+      },
+      assalto: {
+        ok: ["{A} dà un colpo di remo e la gondola gira di scatto: i tirapiedi saltano nel vuoto e finiscono a mollo.",
+          "I tirapiedi inseguono in pedalò: {A} passa sotto il ponte strettissimo e loro si incastrano a tappo."],
+        perde: ["I tirapiedi portano la gondola in piazza per farne una fioriera: il covo di {A} ha le petunie."],
+        ferito: ["{A} perde l'equilibrio e finisce a gambe all'aria nel canale: per tre giorni profuma di laguna."],
+        male: ["{A} scappa remando fino in mare aperto, e lì il sole, il silenzio e i pesci: non si rema indietro."]
+      } },
+    "Casetta del Campo da Golf": { tag: "",
+      caccia: {
+        ok: ["Un vecchietto sussurra «silenzio, prego» e tira: la pallina centra il drone e {A} non ha mosso un dito.",
+          "{A} si infila i pantaloni a quadri e finge un putt da tre ore: il drone si annoia a morte e torna a casa."],
+        perde: ["La pallina di un principiante sfonda la finestra, poi altre mille: il covo di {A} è una buca."],
+        ferito: ["{A} scappa sulla macchinina elettrica in discesa e finisce nel laghetto con le rane in tasca."],
+        male: ["Aspettando il drone, {A} fa buca in un colpo: il circolo regala una giacca verde e una tessera a vita."]
+      },
+      assalto: {
+        ok: ["{A} apre il bidone delle palline: i tirapiedi ci pattinano sopra fino al laghetto, a turno.",
+          "{A} passa sulla falciatrice a due all'ora: i tirapiedi aspettano educati e scordano perché erano lì."],
+        perde: ["I tirapiedi scavano diciotto buche attorno al covo di {A}: la casetta sprofonda nella diciannovesima."],
+        ferito: ["{A} si nasconde nella sacca da golf: un socio pesca il ferro 7, e tira la pallina col naso sbagliato."],
+        male: ["I tirapiedi propongono di decidere tutto a golf: {A} è ancora alla buca quattro, e il tè è servito."]
+      } },
+    "Sartoria": { tag: "",
+      caccia: {
+        ok: ["Sotto la gonna del manichino da sposa c'è {A}: il drone fa gli auguri e se ne va commosso.",
+          "Il drone entra: {A} tira il rotolo di stoffa e lo impacchetta come un cappotto da spedire."],
+        perde: ["La sarta vende il vestito da sposa con {A} sotto la gonna: il covo va all'altare, coi fiori."],
+        ferito: ["{A} si rannicchia tra gli spilli per non fare rumore: per due ore non osa più sedersi."],
+        male: ["La sarta usa {A} per provare lo strascico: tre metri di pizzo, e con quello addosso non si vola."]
+      },
+      assalto: {
+        ok: ["{A} lancia un nastro metro sul pavimento: i tirapiedi ci finiscono dentro in fila, uno per taglia.",
+          "I tirapiedi restano davanti allo specchio a provarsi le giacche: {A} intanto cuce le tasche insieme."],
+        perde: ["I tirapiedi usano il covo di {A} come magazzino di uniformi grigie, fino al soffitto."],
+        ferito: ["{A} scappa e la giacca resta cucita al manichino: fugge in canotta e con un solo bottone."],
+        male: ["{A} accorcia i pantaloni a un tirapiedi, poi a tutti: tra orli e bottoni non resta un minuto per gli eroi."]
+      } },
+    "Laboratorio della Pasticceria": { tag: "",
+      caccia: {
+        ok: ["{A} si fa la barba di panna montata: il drone vede un pasticciere anziano e chiede un cannolo.",
+          "{A} lancia farina in aria: il drone non vede niente e finisce a fare da glassa su un bignè."],
+        perde: ["La torta a cinque piani con {A} dentro va al matrimonio del capitano dei droni: sorpresa e covo finito."],
+        ferito: ["{A} si nasconde nel forno spento, che non era spento: mantello croccante e odore di sfogliatella."],
+        male: ["Il profumo di crema vince: {A} assaggia «solo un cannolo», e al centesimo il costume non si chiude più."]
+      },
+      assalto: {
+        ok: ["{A} offre bignè ai tirapiedi: al trentaduesimo si sdraiano sul pavimento e chiedono scusa al mondo.",
+          "La porta si apre: {A} attiva la sac à poche e i tirapiedi diventano cannoli che se ne vanno da soli."],
+        perde: ["I tirapiedi mangiano il banco, gli scaffali di cioccolato e il covo di {A}: resta una ciliegina."],
+        ferito: ["{A} scappa dal retro e scivola sulle uova: ad ogni passo il costume fa la frittata."],
+        male: ["{A} sforna una crostata e la mangiano tutti insieme: tre bis dopo, nessuno si ricorda della guerra."]
+      } },
+    "Ex Caserma dei Pompieri": { tag: "r",
+      caccia: {
+        ok: ["{A} si infila negli stivali giganti: il drone scansiona due piloni e torna alla base.",
+          "{A} aspetta il drone sotto la campana e tira la corda: quello casca giù col suono in testa."],
+        perde: ["La sirena parte da sola alle undici: tutta la via si affaccia, e il covo di {A} non è più segreto."],
+        ferito: ["{A} scende dal palo troppo in fretta: l'interno delle cosce fuma ancora."],
+        male: ["{A} lucida l'autopompa rossa per non pensare al drone: nasce un amore per i tubi che dura una vita."]
+      },
+      assalto: {
+        ok: ["{A} apre l'idrante proprio sull'ingresso: i tirapiedi volano fuori dalla caserma come palline.",
+          "I tirapiedi salgono le scale e {A} scende dal palo, poi il contrario: alla decima rampa chiedono l'ascensore."],
+        perde: ["I tirapiedi mettono i forni nella caserma: il palo di {A} ora serve a infilzare le pizze."],
+        ferito: ["{A} scappa col casco al contrario e inciampa: il mantello resta nel meccanismo del portone."],
+        male: ["Tornano i vecchi pompieri, mettono a {A} un piatto davanti e le carte in mano: il torneo dura anni."]
+      } },
+    "Negozio di Giocattoli": { tag: "",
+      caccia: {
+        ok: ["{A} si mette tra i peluche con la faccia da orsetto: il drone ne compra uno e non era quello giusto.",
+          "{A} accende tutti i robottini: marciano contro il drone e quello si arrende davanti a tanta disciplina."],
+        perde: ["Un bambino preme il pancino di {A} credendo fosse un pupazzo: «Ahia!», e il drone sente tutto."],
+        ferito: ["{A} si nasconde nella scatola di costruzioni: mille mattoncini stampati sulla schiena."],
+        male: ["Il drone passa, ma nel frattempo {A} monta un trenino con tre ponti e non riesce più a lasciarlo."]
+      },
+      assalto: {
+        ok: ["I tirapiedi trovano il trenino elettrico, litigano su chi fa il capostazione e dimenticano {A}.",
+          "{A} preme «parla» su trecento bambole insieme: «mamma!» urlano tutte, e i tirapiedi scappano a casa."],
+        perde: ["I tirapiedi fanno i saldi: vendono tutto, scaffali e covo di {A} compresi, al bambino più ricco."],
+        ferito: ["{A} fugge sui pattini giocattolo, numero 24: le caviglie chiedono il divorzio."],
+        male: ["I tirapiedi giocano a cucina con {A}: il tè finto è ottimo, e a questo tavolo non si parla di eroi."]
+      } },
+    "Radio di Quartiere": { tag: "r",
+      caccia: {
+        ok: ["{A} legge in onda: «drone avvistato a Milano»: quello si volta e parte per Milano.",
+          "{A} dedica al drone la canzone più triste del mondo: si ferma a mezz'aria e piange fino a scaricarsi."],
+        perde: ["Il microfono restava aperto: in tutta la città si sente {A} dire «qui sono al sicuro»."],
+        ferito: ["{A} parla tre ore di fila per confondere il drone: adesso la voce è quella di una papera."],
+        male: ["Gli ascoltatori scrivono a fiumi: {A} ha la voce perfetta per la notte, e la notte si fa radio."]
+      },
+      assalto: {
+        ok: ["{A} annuncia «premio di mille panini a chi corre in piazza»: i tirapiedi si buttano giù per le scale.",
+          "I tirapiedi entrano: la spia rossa «IN ONDA» li fa tacere educati, e {A} legge il meteo fino al giorno dopo."],
+        perde: ["I tirapiedi vendono il trasmettitore al bar per le partite: nello studio di {A} c'è il calcetto."],
+        ferito: ["{A} scappa con le cuffie ancora attaccate, tira il cavo e si porta dietro metà dello studio."],
+        male: ["{A} legge la dedica alla mamma di un tirapiedi, piangono tutti e nessuno ricorda più chi inseguiva chi."]
+      } },
+    "Stalla delle Mucche": { tag: "",
+      caccia: {
+        ok: ["{A} si mette un campanaccio e dice «muu»: il drone conta una mucca in più e le assegna un fieno.",
+          "La mucca Gina lecca il drone da capo a fondo accanto a {A}: sensori spenti, torna a casa a tastoni."],
+        perde: ["Il contadino porta le mucche al pascolo e chiude la stalla per restauri: covo dipinto e senza {A}."],
+        ferito: ["{A} si nasconde nella mangiatoia: la mucca Gina assaggia il mantello, poi un ciuffo di capelli."],
+        male: ["La mucca appoggia il muso sulla spalla di {A} e si addormenta: non si sveglia la mucca, non si parte."]
+      },
+      assalto: {
+        ok: ["{A} apre il cancello: le mucche escono tutte insieme e portano i tirapiedi a spasso sulle corna.",
+          "{A} butta il fieno proprio sui piedi dei tirapiedi: dieci mucche affamate arrivano di corsa, e loro via."],
+        perde: ["I tirapiedi regalano le chiavi alle mucche: la stalla è loro, e per {A} non c'è più posto."],
+        ferito: ["{A} fugge tra le zampe e la mucca decide di sedersi: costume piatto e profumo di campagna vera."],
+        male: ["La mucca Gina partorisce in piena battaglia e il vitellino scambia {A} per la mamma. Si resta."]
+      } },
+    "Negozio di Tappeti": { tag: "",
+      caccia: {
+        ok: ["{A} si arrotola nel persiano più grande: il drone si infila a cercare e il venditore gli vende un tappetino.",
+          "{A} fa sventolare un tappeto da tre metri: la polvere travolge il drone, che starnutisce le viti."],
+        perde: ["Il venditore vende a una signora il rotolo con {A} dentro: il covo parte sul tetto di una Panda."],
+        ferito: ["{A} passa la sera arrotolato tra lane che pizzicano: la schiena resta a righe persiane."],
+        male: ["Il venditore non lascia uscire nessuno senza comprare: {A} tratta ancora il prezzo di un tappetino."]
+      },
+      assalto: {
+        ok: ["{A} presenta i tirapiedi al venditore: finché non comprano tre tappeti a testa non escono.",
+          "{A} tira l'angolo del tappeto in fondo: i tirapiedi fanno tutti insieme un salto mortale."],
+        perde: ["I tirapiedi ammucchiano tutto e lo regalano ai vicini: il covo di {A} è ora in venti salotti."],
+        ferito: ["{A} scappa dal retro sotto una pila che crolla: costume pieno di frange e una nappa nel naso."],
+        male: ["{A} si siede sul tappeto per provarlo e si addormenta: sogna di volare e non vuole altro."]
+      } },
+    "Orologeria": { tag: "",
+      caccia: {
+        ok: ["{A} respira a tempo con mille pendoli: il drone sente solo tic tac e se ne va col mal di testa.",
+          "{A} aspetta mezzogiorno: i cucù escono tutti insieme e il drone, preso a testate, fugge all'indietro."],
+        perde: ["{A} prova a zittire i cucù, e quelli si offendono: escono tutti insieme e indicano il covo al drone."],
+        ferito: ["{A} si nasconde dentro la pendola: a ogni ora il batacchio dà un colpetto proprio in fronte."],
+        male: ["{A} smonta il cucù rotto per passare il tempo e restano in mano trecento viti: ci lavora ancora."]
+      },
+      assalto: {
+        ok: ["{A} mette tutte le sveglie sulle otto: i tirapiedi credono di essere in ritardo al lavoro e corrono via.",
+          "{A} fa oscillare un orologio da taschino: «avete sonno», e i tirapiedi russano in coro."],
+        perde: ["I tirapiedi vendono gli orologi a peso: nella bottega vuota e muta si sente solo il respiro di {A}."],
+        ferito: ["{A} scappa passando tra le catene dei pesi: le orecchie ora sentono tic tac anche in piscina."],
+        male: ["Un tirapiedi porta il suo orologio da riparare, poi la zia, poi il paese: {A} ha trovato la sua vocazione."]
+      } },
+    "Escape Room": { tag: "",
+      caccia: {
+        ok: ["{A} chiude il drone nella stanza dei pirati: non trova il codice e sta ancora provando.",
+          "{A} finge di essere l'enigma: il drone legge il cartello «Non toccare» e non tocca."],
+        perde: ["Una squadra in gita preme tutti i lucchetti e scopre il covo di {A} come premio finale."],
+        ferito: ["{A} prova a chiudersi nel baule del tesoro e dimentica il codice: un'ora a ginocchia sulle orecchie."],
+        male: ["{A} risolve un enigma, poi un altro: ora vuole il record del mese, e gli allarmi in città aspettano."]
+      },
+      assalto: {
+        ok: ["I tirapiedi pagano l'ora, si divertono tanto che rifanno il giro per il record: intanto {A} fa merenda.",
+          "{A} gira la chiave da fuori: i tirapiedi restano dentro a cercare il lucchetto numero sette."],
+        perde: ["I tirapiedi risolvono tutto in dodici minuti, record: il premio è il covo di {A}."],
+        ferito: ["{A} scappa dal passaggio nello scaffale, che si chiude sul mantello: resta a metà dentro il muro."],
+        male: ["{A} inventa un enigma per chiudere i tirapiedi, poi non sa più la soluzione: ci pensa ancora oggi."]
+      } },
     "Cantina del Condominio": { tag: "",
       caccia: {
         ok: ["{A} si mette tra le damigiane con un imbuto in testa: il drone ne conta una in più e va.",
@@ -2993,6 +6467,456 @@ window.SG_ASTA_SUPERPOTERI = {
         perde: ["I tirapiedi ritagliano le torri per farsi i materassini: a {A} resta un telo col tappo."],
         ferito: ["{A} salta per sfuggire ai tirapiedi: scappa lontano, ma atterra in pieno sul naso."],
         male: ["I tirapiedi si tolgono le scarpe e saltano felici: {A} apre il parco gonfiabili e ci resta."]
+      } },
+    "Castello di Sabbia": { tag: "",
+      caccia: {
+        ok: ["{A} spunta solo col secchiello in testa tra le torri: il drone lo scambia per una merlatura.",
+          "{A} appoggia una fetta di salame sul drone: un gabbiano se lo porta intero sullo scoglio."],
+        perde: ["Sale la marea e si porta via torri e mura: {A} resta in mutande da bagno davanti al drone."],
+        ferito: ["{A} si fa seppellire fino al naso, sotto il sole: scottatura a forma di conchiglia."],
+        male: ["I bambini architetti nominano {A} capo cantiere: tra fossati e palette, il mantello diventa bandiera."]
+      },
+      assalto: {
+        ok: ["{A} copre di alghe il fossato dei bambini: i tirapiedi ci sprofondano fino alle ascelle.",
+          "{A} chiama i gabbiani con le patatine: i tirapiedi corrono sotto gli ombrelloni con le mani in testa."],
+        perde: ["I tirapiedi giocano a pallone dentro il castello: un tiro e il covo di {A} torna una duna."],
+        ferito: ["{A} scappa in acqua col salvagente a papera e finisce tra le meduse: gambe a pois per dieci giorni."],
+        male: ["Mentre arrivano i tirapiedi {A} aggiunge una torre, poi un ponte, poi un'ala. È agosto, e gli eroi aspettano."]
+      } },
+    "Sala d'Attesa del Dentista": { tag: "",
+      caccia: {
+        ok: ["{A} si nasconde dietro una rivista del 2009: il drone legge la data e scappa per la vergogna.",
+          "{A} apre la porta dello studio: il drone sente il trapano e vola via terrorizzato."],
+        perde: ["La segretaria chiama forte «{A}, tocca a lei!»: il drone, alla finestra, ha il nome intero."],
+        ferito: ["{A} si finge un paziente per ingannare il drone: ci casca pure il dentista, e adesso parla storto."],
+        male: ["Aspettando il drone {A} finisce tutte le riviste di cucina: apre una trattoria e posa il mantello."]
+      },
+      assalto: {
+        ok: ["{A} annuncia «Il prossimo!» guardando i tirapiedi: si svuota la sala in due secondi.",
+          "{A} annuncia «Pulizia gratis per tutti»: il dentista si affaccia e i tirapiedi saltano dalla finestra."],
+        perde: ["I tirapiedi prendono appuntamento tutti insieme: lo studio è pieno e non c'è più posto per {A}."],
+        ferito: ["{A} scappa col bavaglino al collo e l'anestesia in bocca: fino a sera parla come un'ostrica."],
+        male: ["Per sfuggire ai tirapiedi {A} firma un piano di cure di otto anni: tutte le sere impegnate, addio eroi."]
+      } },
+    "Cassonetto della Carta": { tag: "",
+      caccia: {
+        ok: ["{A} si copre di volantini: il drone legge «pizza due per uno», si distrae e se ne va.",
+          "Il drone guarda dentro: {A} gli chiude il coperchio sull'elica e quello resta a riciclare."],
+        perde: ["{A} dimentica che è martedì: il camion si porta via il cassonetto e il covo va al macero."],
+        ferito: ["{A} si tuffa tra i cartoni della pizza: odore di acciuga, e sei gatti dietro fino a casa."],
+        male: ["Tra i giornali {A} trova una rivista di bonsai: da stasera pota alberelli e basta con i tetti."]
+      },
+      assalto: {
+        ok: ["I tirapiedi litigano se il cartone unto va nella carta: {A} sguscia fuori mentre votano.",
+          "{A} lancia dal coperchio una valanga di vecchie bollette: i tirapiedi scappano dal solo vederle."],
+        perde: ["I tirapiedi buttano plastica nella carta: il vigile multa {A} e mette i sigilli al cassonetto."],
+        ferito: ["{A} scappa in discesa dentro il cassonetto: fino a domenica il mondo gira, e sa di cartone."],
+        male: ["I tirapiedi chiedono il calendario della differenziata: {A} diventa l'assessore del quartiere."]
+      } },
+    "Pedalò": { tag: "",
+      caccia: {
+        ok: ["{A} pedala col cigno tra i cigni veri: il drone conta gli uccelli e non si accorge di nulla.",
+          "{A} si accuccia sotto il collo del cigno di plastica: il drone vede un pedalò vuoto e se ne va."],
+        perde: ["Il noleggiatore grida col megafono «{A}, ora scaduta!»: il drone segna il cigno numero 7."],
+        ferito: ["{A} pedala a perdifiato per seminare il drone: ci riesce, ma ora le gambe girano anche a letto."],
+        male: ["Dondolando sul lago {A} si addormenta: si sveglia felice e decide di fare solo il pescatore."]
+      },
+      assalto: {
+        ok: ["{A} pedala a due all'ora: i tirapiedi dietro hanno i crampi a metà lago e restano a galleggiare.",
+          "{A} lancia molliche sui tirapiedi: le anatre li circondano e li riportano al molo."],
+        perde: ["I tirapiedi scappano senza pagare: il noleggio ritira i cigni e {A} resta senza covo."],
+        ferito: ["{A} scappa remando col collo del cigno: a riva le braccia sono lunghe quanto i remi."],
+        male: ["{A} pedala fino all'altra sponda e trova una trattoria sull'acqua: i tirapiedi rinunciano, il mantello pure."]
+      } },
+    "Cabina delle Fototessere": { tag: "",
+      caccia: {
+        ok: ["Il drone infila l'obiettivo sotto la tendina: {A} fa partire il flash e quello resta abbagliato.",
+          "{A} si accovaccia sullo sgabello e lascia in vista solo le scarpe: il drone legge «in posa» e aspetta."],
+        perde: ["Le quattro foto di {A} escono dalla fessura proprio davanti al drone, con la maschera in mano."],
+        ferito: ["{A} gira sullo sgabello per tenere i piedi fuori vista: trenta giri dopo cammina di sbieco."],
+        male: ["La foto di {A} viene così bene che un'agenzia chiama: ora fa il sorriso dei dentifrici, e basta."]
+      },
+      assalto: {
+        ok: ["{A} preme il flash in faccia ai tirapiedi: marciano dritti contro il cartello del parcheggio.",
+          "I tirapiedi fanno la coda per le foto dei documenti: {A} esce dal retro mentre si litigano la posa."],
+        perde: ["I tirapiedi infilano gettoni di cioccolato nella cabina: la portano via guasta, e {A} resta fuori."],
+        ferito: ["{A} scappa con la tendina addosso come un mantello: inciampa e il flash resta stampato negli occhi."],
+        male: ["{A} scappa e dimentica le quattro foto nella fessura: finiscono sul manifesto della sagra. Carriera chiusa."]
+      } },
+    "Camerino del Negozio": { tag: "",
+      caccia: {
+        ok: ["{A} si mette quattro maglioni uno sull'altro: il drone vede una pila di saldi e cerca altrove.",
+          "Il drone sbircia sotto la tendina: {A} gli infila un calzettone sull'obiettivo e va a sbattere."],
+        perde: ["La commessa spalanca la tendina per chiedere la taglia: il drone vede {A} in mutande e maschera."],
+        ferito: ["{A} si nasconde sotto una pila di pantaloni: una cerniera si chiude sui capelli, addio ciuffo."],
+        male: ["{A} prova un completo perfetto e decide che sui tetti si rovinerebbe: fine della carriera."]
+      },
+      assalto: {
+        ok: ["{A} scuote la tendina e fa suonare l'antitaccheggio: la sicurezza acchiappa tutti i tirapiedi.",
+          "La commessa chiede ai tirapiedi la taglia: provano pantaloni per tre ore e {A} intanto esce."],
+        perde: ["I tirapiedi rompono l'asta della tendina: il camerino diventa vetrina, con {A} in mostra."],
+        ferito: ["{A} scappa, ma l'antitaccheggio resta sul costume: suona a ogni porta della città."],
+        male: ["{A} scappa e lascia il costume nel camerino: la commessa lo vende in saldo, e gli eroismi finiscono lì."]
+      } },
+    "Trenino del Centro Commerciale": { tag: "",
+      caccia: {
+        ok: ["{A} si siede tra i bambini col palloncino: il drone segna «giro gratis» e non ci fa caso.",
+          "{A} fa sei giri identici col drone dietro: al settimo quello, stordito, atterra in un vaso."],
+        perde: ["{A} suona la campanella del trenino per distrarsi: il drone si volta e riconosce il mantello."],
+        ferito: ["{A} si piega in due nel vagone minuscolo: per raddrizzarsi servono tre giorni e uno stendino."],
+        male: ["Il conducente va in pensione e passa il berretto a {A}: cinquanta giri al giorno, niente maschera."]
+      },
+      assalto: {
+        ok: ["{A} fugge a due all'ora: i tirapiedi rincorrono il trenino e crollano sfiniti alla gelateria.",
+          "{A} dà la campanella ai tirapiedi: litigano su chi la suona e il trenino se ne va senza di loro."],
+        perde: ["I tirapiedi salgono in dieci sul vagone di {A}: si schiaccia e il direttore lo ritira."],
+        ferito: ["{A} salta dal trenino a passo di lumaca e finisce tra i palloncini: capelli elettrici fino a sera."],
+        male: ["I tirapiedi vogliono un altro giro, poi un altro: {A} fa il capostazione e il mantello sventola sul tetto."]
+      } },
+    "Aiuola della Rotonda": { tag: "",
+      caccia: {
+        ok: ["{A} si mette sotto la scultura brutta con una foglia in testa: il drone crede sia l'opera e passa.",
+          "Il drone plana su {A}: partono gli innaffiatoi e quello torna a casa tossendo acqua."],
+        perde: ["Un automobilista riconosce {A} tra le ortensie e suona: tutta la rotonda suona, pure il drone."],
+        ferito: ["{A} si tuffa tra le ortensie: il drone non vede nulla, le api invece trovano il naso."],
+        male: ["Il giardiniere comunale dà a {A} le cesoie per la siepe: piace così tanto che firma il contratto."]
+      },
+      assalto: {
+        ok: ["{A} fa ciao dal centro: i tirapiedi col furgone girano in tondo finché finisce la benzina.",
+          "{A} apre l'innaffiatoio proprio sui tirapiedi: scappano fradici in mezzo al traffico, a piedi."],
+        perde: ["I tirapiedi fanno asfaltare l'aiuola: {A} vede il covo diventare un parcheggio a pagamento."],
+        ferito: ["{A} scappa dopo dodici giri di rotonda: adesso gira in tondo anche per andare a letto."],
+        male: ["I tirapiedi non sanno uscire: {A} fa il vigile al centro e scopre che dirigere è la sua strada."]
+      } },
+    "Piscina di Palline": { tag: "",
+      caccia: {
+        ok: ["{A} sparisce sotto le palline lasciando fuori un occhio: il drone vede un giocattolo e va oltre.",
+          "{A} lancia palline nelle eliche del drone tuffatore: affonda con un ronzio triste."],
+        perde: ["{A} tira su la testa per respirare con una pallina sul naso: il drone riconosce e segna il posto."],
+        ferito: ["{A} resta sul fondo, vicino a un calzino perso a marzo: naso fuori servizio fino a giovedì."],
+        male: ["Un bambino chiede a {A} di fare il coccodrillo: successo enorme, da domani animatore di compleanni."]
+      },
+      assalto: {
+        ok: ["{A} fa sparire i calzini ai tirapiedi tuffati: tornano a casa a piedi nudi, mogi mogi.",
+          "{A} spunta dal mezzo mostrando i denti e fa «gnam»: i tirapiedi si arrampicano sullo scivolo."],
+        perde: ["I tirapiedi scoppiano tutte le palline: {A} resta in una vasca vuota col cartello «Chiuso»."],
+        ferito: ["{A} nuota tra le palline fino all'uscita: tanta elettricità addosso che si porta via sei palloncini."],
+        male: ["I tirapiedi non vogliono più uscire: {A} fischia i turni dei tuffi, e il mantello resta nell'armadietto."]
+      } },
+    "Carrello del Supermercato": { tag: "",
+      caccia: {
+        ok: ["{A} si copre di offerte due per tre: il drone legge i prezzi, si distrae e va a fare la spesa.",
+          "La ruota storta porta il carrello di {A} a sinistra: il drone segue dritto e si infila nel reparto pesce."],
+        perde: ["{A} si nasconde nel carrello e la signora alla cassa lo scarica sul nastro: il drone vede tutto."],
+        ferito: ["{A} si rannicchia sotto sei casse d'acqua: sulla schiena resta la griglia del carrello."],
+        male: ["Cercando la monetina per il carrello {A} fa la spesa, poi la cena, e il mantello resta a casa."]
+      },
+      assalto: {
+        ok: ["{A} si lancia in discesa col carrello: i tirapiedi rincorrono e si fermano col fiatone al reparto bibite.",
+          "{A} spinge il carrello pieno di palloni sui tirapiedi: inciampano nei palloni a catena."],
+        perde: ["I tirapiedi riportano il carrello in fila per la monetina: il covo di {A} finisce in mezzo agli altri cento."],
+        ferito: ["La ruota storta manda {A} contro la piramide dei barattoli: sugo fino ai gomiti, alici nel colletto."],
+        male: ["{A} vola in discesa fino alle casse: è il cliente numero un milione, spesa gratis a vita, basta eroismi."]
+      } },
+    "Sotto il Letto": { tag: "",
+      caccia: {
+        ok: ["{A} si tira davanti le scatole delle scarpe: il drone scansiona, legge «inverno» e se ne va.",
+          "Il drone sbircia sotto il letto: {A} ringhia tra la polvere e quello scappa dalla finestra."],
+        perde: ["{A} starnutisce tra la polvere: il letto fa un salto e il drone segna camera, piano e interno."],
+        ferito: ["{A} si schiaccia contro le doghe: esce a righe come un materasso, e starnutisce lana."],
+        male: ["Al buio sotto il letto {A} trova trenta calzini spaiati, li accoppia tutti e apre una sartoria."]
+      },
+      assalto: {
+        ok: ["Un tirapiedi si china a guardare sotto: {A} fa «buh» e salgono tutti insieme sul comodino.",
+          "I tirapiedi frugano sotto il letto: {A} passa loro un calzino usato da mesi e quelli scappano."],
+        perde: ["I tirapiedi mettono il letto sul marciapiede: {A} non ha più un sotto dove infilarsi."],
+        ferito: ["Il gatto, offeso per il posto occupato, caccia fuori {A} a unghiate: il mantello adesso è a frange."],
+        male: ["I tirapiedi hanno paura del mostro: {A} canta loro la ninna nanna e da domani fa solo babysitter."]
+      } },
+    "Edicola Chiusa": { tag: "",
+      caccia: {
+        ok: ["{A} abbassa la saracinesca e legge in silenzio: il drone vede «Chiuso per ferie» e va via.",
+          "Il drone scruta dalla fessura: {A} mette davanti le parole crociate e quello si mette a risolverle."],
+        perde: ["{A} firma le figurine per passare il tempo: il drone legge il nome e segna l'edicola."],
+        ferito: ["{A} si nasconde tra riviste del 1987: starnuti a raffica e una pagina di moda incollata in fronte."],
+        male: ["Con tutte le figurine davanti {A} finisce l'album: ora fa il collezionista di professione."]
+      },
+      assalto: {
+        ok: ["{A} passa sotto la saracinesca la figurina che manca: i tirapiedi litigano e se ne vanno.",
+          "{A} alza di colpo la saracinesca mentre i tirapiedi spingono: ruzzolano tra riviste e bidoni."],
+        perde: ["I tirapiedi fanno riaprire l'edicola: arriva il giornalaio e sfratta {A} con la scopa."],
+        ferito: ["{A} scappa abbracciando i giornali freschi di stampa: in fronte resta l'oroscopo dei Pesci."],
+        male: ["I tirapiedi vogliono scambiare i doppioni: {A} apre il mercatino e fa solo il figurinaio."]
+      } },
+    "Bagagliaio della Macchina": { tag: "",
+      caccia: {
+        ok: ["{A} si tira sopra gli ombrelloni di agosto: il drone guarda dentro, vede solo estate e riparte.",
+          "Il drone entra nel bagagliaio: {A} abbassa il portellone e lo chiude accanto alla ruota di scorta."],
+        perde: ["{A} si addormenta nel bagagliaio e la famiglia parte per il mare: covo a Rimini fino a settembre."],
+        ferito: ["{A} si arrotola attorno alla ruota di scorta: per tre giorni riesce a camminare solo in curva."],
+        male: ["Il padrone dell'auto offre un passaggio al mare: {A} accetta, e il mantello resta nel baule."]
+      },
+      assalto: {
+        ok: ["{A} gonfia il materassino appena aprono: i tirapiedi volano a terra come birilli.",
+          "{A} suona il clacson da dentro col telecomando: i tirapiedi credono all'antifurto e si disperdono."],
+        perde: ["I tirapiedi chiamano il carro attrezzi: l'auto va in deposito e {A} saluta il covo."],
+        ferito: ["{A} scappa incastrandosi in una sdraio: cammina a zeta per due giorni, col poggiatesta."],
+        male: ["I tirapiedi rubano l'auto con {A} nel bagagliaio: arrivano al mare, aprono l'ombrellone e nessuno torna più."]
+      } },
+    "Sotto il Tavolo del Ristorante": { tag: "",
+      caccia: {
+        ok: ["{A} si tira giù la tovaglia: il drone vede un tavolo apparecchiato e va a cercare altrove.",
+          "{A} passa il drone al cane del tavolo sei: lo scambia per una bistecca e se lo porta a casa."],
+        perde: ["Il cameriere si china col conto e chiama forte {A}: il drone segna il tavolo e l'ora."],
+        ferito: ["{A} si nasconde tra i piedi dei clienti: un tacco a spillo inchioda il mantello, che ora è un colino."],
+        male: ["Tra briciole e tiramisù caduti, {A} trova la pace: apre un ristorante e i tetti li lascia."]
+      },
+      assalto: {
+        ok: ["I tirapiedi entrano: {A} lega tra loro i lacci sotto il tavolo e crollano sul carrello dei dolci.",
+          "{A} fa portare ai tirapiedi il conto del tavolo sei: scappano senza nemmeno guardare."],
+        perde: ["I tirapiedi prenotano il tavolo per cena: il covo è occupato e il cameriere caccia fuori {A}."],
+        ferito: ["{A} scappa gattonando tra le sedie: ginocchia infarinate e una porzione di spaghetti per parrucca."],
+        male: ["I tirapiedi chiedono il menù: {A} si inventa piatti così buoni che diventa chef."]
+      } },
+    "Cesto della Biancheria": { tag: "",
+      caccia: {
+        ok: ["{A} si copre con i calzini di tre settimane: il drone annusa, va in errore e scappa a lavarsi.",
+          "Il drone guarda nel cesto: {A} gli mette in testa le mutande a pois e quello parte alla cieca."],
+        perde: ["È lunedì di bucato: il cesto finisce nella lavatrice comune, e il covo di {A} esce in centrifuga."],
+        ferito: ["{A} resta sotto il mucchio tutto il pomeriggio: un calzino sconosciuto ora abita nel cappuccio."],
+        male: ["La zia trova il mantello di {A} tra i panni e lo stira: troppo bello per rimettersi a volare."]
+      },
+      assalto: {
+        ok: ["Il capo dei tirapiedi scoperchia il cesto di {A}: l'odore lo stende e gli altri lo portano via in braccio.",
+          "{A} lancia calzini appallottolati dal cesto: i tirapiedi scambiano l'attacco per un'arma segreta e corrono."],
+        perde: ["I tirapiedi giocano a basket col cesto finché il fondo si sfonda: il covo di {A} è un cerchio."],
+        ferito: ["{A} scappa con il cesto infilato fino alle ginocchia: rotola per le scale e ci lascia un bottone."],
+        male: ["{A} finisce nel bucato a novanta gradi: il costume ora veste bene il gatto, e il gatto non lo rende."]
+      } },
+    "Cabina dello Stabilimento Balneare": { tag: "",
+      caccia: {
+        ok: ["{A} si mette l'accappatoio del vicino e il secchiello in testa: il drone legge «bagnante» e va.",
+          "{A} spia dal buco della porta e ci spruzza la crema solare: il drone ha la lente tutta bianca."],
+        perde: ["Il bagnino chiude la stagione e ritira le chiavi: la cabina di {A} riapre a giugno."],
+        ferito: ["{A} aspetta ore nella cabina sotto il sole: esce color peperone, e pure ripieno di sabbia."],
+        male: ["{A} esce col costume del vicino, tre taglie in più, che cade davanti a tutta la spiaggia: basta imprese."]
+      },
+      assalto: {
+        ok: ["I tirapiedi aprono le cabine una alla volta: {A} li spedisce nella doccia a gettoni, fredda.",
+          "{A} lancia sabbia dalla fessura: i tirapiedi si strofinano gli occhi e finiscono tutti sotto l'ombrellone."],
+        perde: ["I tirapiedi portano la cabina in mare per pescare: il covo di {A} galleggia verso la Sardegna."],
+        ferito: ["{A} scappa a piedi nudi sulla sabbia bollente: balla il saltarello fino a riva."],
+        male: ["Il bagnino vede {A} correre e offre il fischietto: da oggi si salvano solo i palloni finiti al largo."]
+      } },
+    "Botte Vuota": { tag: "",
+      caccia: {
+        ok: ["{A} guarda dal buco del tappo: il drone ci infila l'antenna e resta infilzato come un'oliva.",
+          "La botte rotola giù per la salita con {A} dentro e il drone, a testa in giù, perde l'orientamento."],
+        perde: ["La botte finisce sul camion di un collezionista: il covo di {A} è ora un tavolino in salotto."],
+        ferito: ["{A} rotola fino in fondo al paese: per mezz'ora saluta le persone girando come un mappamondo."],
+        male: ["Il drone se ne va, ma {A} trova la botte così tonda e calda che ci mette un cuscino: eremita."]
+      },
+      assalto: {
+        ok: ["{A} dà un colpo di reni e la botte parte: i tirapiedi cadono uno dopo l'altro come birilli.",
+          "I tirapiedi mettono l'orecchio al legno: {A} urla «BUH» da dentro, e quelli lo sentono fino a casa."],
+        perde: ["I tirapiedi segano la botte a metà per farne due fioriere: nel covo di {A} crescono i gerani."],
+        ferito: ["I tirapiedi usano la botte come tamburo: quando {A} esce le orecchie suonano «bum» da sole."],
+        male: ["La botte arriva in riva al mare e galleggia: {A} decide che il resto della vita si passa lì, a dondolo."]
+      } },
+    "Cuccetta del Treno di Notte": { tag: "",
+      caccia: {
+        ok: ["{A} si copre fino al naso e russa più forte del vicino: il drone crede siano in due e rinuncia.",
+          "{A} dà un colpetto al russatore: un respiro e il drone viene risucchiato nella sua bocca aperta."],
+        perde: ["Il controllore urla nome e cognome di {A} per il biglietto: il drone sale sul treno e trova il letto."],
+        ferito: ["{A} si nasconde tra la tendina e il muro e il treno frena: un segno di finestrino in fronte."],
+        male: ["{A} si addormenta e si sveglia in un'altra città: c'è il mare, un bar buono, e il treno riparte."]
+      },
+      assalto: {
+        ok: ["I tirapiedi cercano il letto giusto: {A} scambia i cartellini, e quelli si svegliano a Vienna.",
+          "{A} tira il calzino del russatore: si sveglia furioso e i tirapiedi scappano dal vagone."],
+        perde: ["I tirapiedi prenotano tutte le cuccette fino a Natale: a {A} resta il corridoio, in piedi."],
+        ferito: ["{A} scappa saltando dal letto in alto: atterra nella valigia di uno che scende alla prossima."],
+        male: ["I tirapiedi tirano fuori la tombola: {A} fa cinquina, il treno riparte e non si scende più."]
+      } },
+    "Tombino sotto Casa": { tag: "",
+      caccia: {
+        ok: ["{A} alza il coperchio di due dita: il drone ci guarda e una rana gli salta dentro l'elica.",
+          "{A} fa «eco, eco» nel tombino: il drone risponde, parte la chiacchierata e si scarica la batteria."],
+        perde: ["Il Comune asfalta la strada stamattina: {A} fa in tempo a uscire, il covo no."],
+        ferito: ["{A} aspetta accanto alla colonia di rane: quando esce ha il singhiozzo verde e gracida."],
+        male: ["Le rane mettono a {A} una corona di stagnola: ogni sera concerto, e chi regna non può uscire."]
+      },
+      assalto: {
+        ok: ["I tirapiedi camminano distratti sulla strada: {A} alza il coperchio e cadono uno per uno nelle pozze.",
+          "{A} apre la valvola dell'odore di cavolfiore: i tirapiedi si mettono i fazzoletti e cambiano quartiere."],
+        perde: ["I tirapiedi parcheggiano il camion sul tombino di {A} e buttano le chiavi: covo sigillato."],
+        ferito: ["{A} scappa dalle fogne e sbuca nella doccia di un condòmino, costume a righe di melma."],
+        male: ["{A} sbuca dal tombino in mezzo a un matrimonio, rana in testa: dopo quelle foto, mai più in maschera."]
+      } },
+    "Bagno Chimico del Concerto": { tag: "",
+      caccia: {
+        ok: ["{A} mette il cartellino «OCCUPATO»: il drone aspetta in fila come tutti e si scarica.",
+          "{A} fa partire lo sciacquone proprio quando il drone si affaccia: un sensore in meno e tanti saluti."],
+        perde: ["Il camion dello spurgo arriva a fine concerto: il covo di {A} se ne va su quattro ruote."],
+        ferito: ["{A} aspetta là dentro mentre la banda suona: le orecchie sono un tamburo e il naso un guaio."],
+        male: ["{A} esce dal bagno sotto il riflettore, carta igienica al piede, davanti a ventimila persone: basta."]
+      },
+      assalto: {
+        ok: ["I tirapiedi aspettano educati in coda fuori dalla porta: {A} esce dal retro e loro restano in fila.",
+          "{A} fa dondolare la cabina: i tirapiedi si allontanano di venti metri e nessuno vuole più avvicinarsi."],
+        perde: ["I tirapiedi caricano sul muletto il bagno di {A} e lo portano a un'altra festa."],
+        ferito: ["La porta si apre e la folla spinge: {A} esce con un rotolo di carta igienica a fare da sciarpa."],
+        male: ["{A} canta là dentro con quell'eco perfetta: la folla chiede il bis e il concerto dura fino all'alba."]
+      } },
+    "Siepe del Vicino": { tag: "",
+      caccia: {
+        ok: ["{A} sporge il collo come il cigno potato nella siepe: il drone lo scambia per un'opera d'arte e passa.",
+          "Il drone punta {A}: il vicino esce in ciabatte urlando «GIÙ LE MANI DALLA SIEPE» e lo rastrella."],
+        perde: ["Il vicino pota la siepe a forma di cubo e il covo di {A} resta un cubo di niente."],
+        ferito: ["{A} respira dentro le foglie: una finisce nel naso e a ogni starnuto esce un rametto."],
+        male: ["Il vicino insegna a {A} la potatura a tartaruga: tra un colpo di cesoie e l'altro è passata la primavera."]
+      },
+      assalto: {
+        ok: ["{A} strappa un ramo davanti ai tirapiedi: il vicino esce con l'idrante e li lava fino al confine.",
+          "{A} scuote la siepe: i calabroni che ci abitano escono in formazione e i tirapiedi battono i record."],
+        perde: ["Il vicino chiama il giardiniere per «ripulire tutto»: la siepe e il covo di {A} finiscono nel sacco verde."],
+        ferito: ["{A} scappa attraverso i rovi nascosti: il costume diventa uno scolapasta."],
+        male: ["Senza più siepe, tutto il condominio vede {A} in mutande dal balcone: il mantello si chiude in un cassetto."]
+      } },
+    "Capanno degli Attrezzi": { tag: "",
+      caccia: {
+        ok: ["{A} si copre di ragnatele e tiene in mano una zappa: il drone vede un attrezzo del 1910 e passa oltre.",
+          "Il drone entra al buio: pesta il rastrello, che gli torna sul muso: {A} non si è nemmeno mosso."],
+        perde: ["Il nonno vende il capanno al vivaio: il covo di {A} diventa la casetta dei bulbi."],
+        ferito: ["{A} si rannicchia sotto il vaso in bilico: ne esce con il terriccio fino al collo."],
+        male: ["Il drone se ne va, ma {A} trova i semi di zucca: la prima zucca gigante vince la sagra."]
+      },
+      assalto: {
+        ok: ["{A} accende il tosaerba senza guida: i tirapiedi corrono per il giardino col motore alle caviglie.",
+          "{A} appoggia tutto in equilibrio sulla porta: cadono secchio, rastrello e annaffiatoio sui tirapiedi."],
+        perde: ["I tirapiedi buttano giù il capanno di {A} per farci un orto di cavoli grigi."],
+        ferito: ["{A} scappa dalla finestrella e finisce nel concime: porta a spasso un profumo da campo."],
+        male: ["I tirapiedi chiedono come si pota la rosa: {A} si mette a spiegare e viene sera tra i vasi."]
+      } },
+    "Dietro il Divano": { tag: "",
+      caccia: {
+        ok: ["{A} ritrova il telecomando perso dal 2009 e cambia canale: il drone si ferma a guardare la partita.",
+          "{A} si fa una corazza di briciole e monetine: il drone conta 40 centesimi e scrive «nessun eroe»."],
+        perde: ["La mamma decide di spostare il divano per pulire: il covo di {A} vede la luce e il drone pure."],
+        ferito: ["{A} sta in agguato tra la polvere e il muro: esce con un baffo grigio di batuffoli che non va via."],
+        male: ["Da dietro il divano {A} segue tutta la serie in tv e vuole vedere il finale, poi la seconda stagione."]
+      },
+      assalto: {
+        ok: ["I tirapiedi si siedono un attimo: {A} accende la tv sul quiz, e fino a notte non si alza più nessuno.",
+          "{A} lancia monetine sotto il mobile: i tirapiedi si chinano a raccoglierle e restano incastrati in fila."],
+        perde: ["I tirapiedi rapiscono il divano: dietro resta un muro, e {A} non sa più dove mettersi."],
+        ferito: ["Un tirapiedi si siede di botto sul divano e schiaccia tutto: {A} esce a forma di cuscino."],
+        male: ["Dietro il divano {A} trova una pizza dimenticata, la fame vince e il resto della carriera si rimanda."]
+      } },
+    "Fila alle Poste": { tag: "",
+      caccia: {
+        ok: ["{A} tiene il numerino 87 e fissa il tabellone: il drone non ha il biglietto e viene cacciato fuori.",
+          "{A} urla «Quello salta la fila!»: un pensionato stende il drone con il giornale."],
+        perde: ["Il tabellone chiama «87, sportello quattro»: l'impiegato legge nome e cognome di {A} ad alta voce."],
+        ferito: ["{A} sta in piedi tre ore col numerino: ginocchia bloccate e nel cervello il suono del «din»."],
+        male: ["Aspettando il turno {A} fa amicizia con la signora delle bollette, e da allora ci torna per la compagnia."]
+      },
+      assalto: {
+        ok: ["I tirapiedi vogliono entrare: {A} li manda allo sportello tre, chiuso per la pausa fino a giovedì.",
+          "{A} indica i tirapiedi: «Hanno saltato la fila!». I pensionati li accerchiano con gli ombrelli."],
+        perde: ["I tirapiedi prendono tutti i numerini della macchinetta: nella sala dove stava {A} non entra più nessuno."],
+        ferito: ["{A} scappa e la porta girevole fa otto giri: la testa è ancora allo sportello."],
+        male: ["I tirapiedi fanno la fila per tre ore: {A} organizza un torneo di carte, e adesso c'è pure il campionato."]
+      } },
+    "Giostra dei Cavallucci": { tag: "r",
+      caccia: {
+        ok: ["{A} resta a bocca aperta sul cavalluccio: il drone guarda trenta giri e conta un pupazzo in più.",
+          "{A} gira la manovella della musica: il drone insegue la giostra in tondo e si avvita fino a terra."],
+        perde: ["Il giostraio riconosce {A} e accende il megafono: «Un gettone omaggio all'eroe!», drone compreso."],
+        ferito: ["{A} gira per ore sul cavalluccio senza muovere un muscolo: scende e cammina a mezzaluna."],
+        male: ["{A} prende la coda del pupazzo, vince un giro gratis, poi mille: la carriera è a cavalluccio."]
+      },
+      assalto: {
+        ok: ["I tirapiedi inseguono {A} in tondo sulla giostra: dopo dieci giri si rincorrono tra loro.",
+          "{A} preme il bottone del galoppo: i cavallucci sgroppano e i tirapiedi volano nel carretto del popcorn."],
+        perde: ["I tirapiedi smontano i cavallucci per farne sedie da bar: il covo di {A} è un palo con la tettoia."],
+        ferito: ["{A} salta giù in corsa e gira come una trottola fino al banco dei palloncini: nausea di zucchero filato."],
+        male: ["La giostra non si ferma più e {A} impara a fare colazione girando: si è sistemato tutto, tranne il freno."]
+      } },
+    "Casetta delle Bambole": { tag: "",
+      caccia: {
+        ok: ["{A} si siede a ginocchia in bocca a bere il tè finto: il drone vede una bambola grande e saluta.",
+          "{A} fa la spia alla padroncina: il drone, che ha sporcato il vetro, finisce in castigo nella scatola."],
+        perde: ["La padroncina cresce e regala la casetta al cuginetto, che la usa come garage: fuori {A}."],
+        ferito: ["{A} resta ore piegato in due: esce con le ginocchia che fanno ciao alle orecchie."],
+        male: ["La padroncina segna {A} sul calendario del tè: ogni giorno alle cinque, e non si ammettono ritardi."]
+      },
+      assalto: {
+        ok: ["I tirapiedi infilano le teste nelle finestre: {A} mette il tè finto davanti e la bimba li invita alla festa.",
+          "{A} tira su il tetto e sbuca come un gigante: i tirapiedi, abituati alle bambole, scappano."],
+        perde: ["I tirapiedi giocano a fare i giganti e appiattiscono la casetta: il covo di {A} sta in un foglio."],
+        ferito: ["{A} scappa dal camino di plastica, che resta infilato in testa come un cappello stretto."],
+        male: ["La padroncina affida a {A} dodici bambole da imboccare: quando è sazia l'ultima, la prima ha già fame."]
+      } },
+    "Mucchio di Foglie": { tag: "",
+      caccia: {
+        ok: ["{A} respira da sotto le foglie con una cannuccia: il drone crede di vedere un riccio e lo saluta.",
+          "Il drone cerca {A} tra le foglie: un bambino si tuffa in quell'istante e lo appiattisce a braccia aperte."],
+        perde: ["Il giardiniere accende il soffiatore: il covo di {A} vola per tutta la città, foglia per foglia."],
+        ferito: ["{A} divide il nascondiglio con un riccio, che si gira nel sonno: il sedere è un puntaspilli."],
+        male: ["Il drone passa e {A} si addormenta: sveglia a primavera, col riccio in braccio e nessuna voglia di volare."]
+      },
+      assalto: {
+        ok: ["{A} lancia un turbine di foglie: i tirapiedi starnutiscono tanto forte che si spingono via da soli.",
+          "I tirapiedi frugano nel mucchio: {A} porge a ognuno un riccio, e se ne vanno succhiandosi le dita."],
+        perde: ["I tirapiedi bruciano le foglie per le castagne: del covo di {A} resta un cerchio nero, ma che profumo."],
+        ferito: ["{A} scappa nel vento d'autunno e una foglia resta incollata sull'occhio: si gira in tondo."],
+        male: ["{A} esce dal mucchio davanti al fotografo della sagra: vince il concorso dello spaventapasseri."]
+      } },
+    "Retro del Cartellone Pubblicitario": { tag: "",
+      caccia: {
+        ok: ["{A} si infila tra i denti del sorriso gigante: il drone vede una bocca che gli fa l'occhiolino e va.",
+          "{A} stacca un angolo del manifesto: il vento lo gira e dà uno schiaffo gigante al drone."],
+        perde: ["Arriva l'attacchino col nuovo manifesto e la scala: il covo di {A} non c'è più, ora c'è un detersivo."],
+        ferito: ["{A} passa ore alla scaletta nel vento: il mantello sventola da solo e le dita non si aprono più."],
+        male: ["Un fotografo vede {A} spuntare tra i denti del manifesto: contratto con un dentifricio, mantello in soffitta."]
+      },
+      assalto: {
+        ok: ["{A} srotola il manifesto sui tirapiedi: finiscono impacchettati sotto un sorriso di tre metri.",
+          "I tirapiedi salgono dalla scaletta: {A} molla giù un dente di cartone da due metri, e li spiana tutti."],
+        perde: ["I tirapiedi incollano un manifesto dietro a quello davanti: {A} trova il covo chiuso come una busta."],
+        ferito: ["{A} scende dalla scaletta col secchio di colla in testa: capelli a ciuffo di plastica."],
+        male: ["L'attacchino divide il panino con {A} seduti sulla scaletta: il tramonto da lì è meglio di qualunque missione."]
+      } },
+    "Piscina Gonfiabile": { tag: "",
+      caccia: {
+        ok: ["{A} sta sotto col boccaglio tra le paperelle: il drone conta una papera che respira e la premia.",
+          "Il drone si abbassa sull'acqua: {A} schizza col mestolo e il drone torna a casa in cortocircuito."],
+        perde: ["Il gatto del cortile pianta un'unghia nella piscina: a {A} resta addosso un telo moscio e un salvagente."],
+        ferito: ["{A} sta sotto col boccaglio troppo a lungo: le labbra restano a forma di trombetta."],
+        male: ["Il drone se ne va e {A} resta a galleggiare sul materassino a forma di anguria: da lì non si torna."]
+      },
+      assalto: {
+        ok: ["I tirapiedi mettono i piedi a mollo: {A} toglie il tappo e la piscina che si sgonfia li risucchia.",
+          "{A} si alza di colpo con la ciambella a forma di drago: i tirapiedi scappano scalzi sull'asfalto bollente."],
+        perde: ["I tirapiedi ci fanno il bagno in dodici: la piscina esplode e il covo di {A} innaffia il cortile."],
+        ferito: ["{A} scappa bagnando il pavimento e scivola sulla paperella: la paperella ride, il gomito no."],
+        male: ["Il condominio vota {A} capo della piscina gonfiabile: fischietto, ombrellone e turni fino a settembre."]
+      } },
+    "Panchina del Parco": { tag: "",
+      caccia: {
+        ok: ["{A} tiene il giornale con due buchi: il drone legge la pagina di sport e torna a casa informato.",
+          "{A} butta briciole intorno: mille piccioni coprono la panchina e il drone non vede più niente."],
+        perde: ["I pensionati riconoscono {A} dietro i buchi del giornale e lo gridano: il drone ringrazia."],
+        ferito: ["{A} si siede sulla vernice fresca per fare finta di niente: i pantaloni restano a strisce verdi."],
+        male: ["Il drone se ne va, ma i pensionati hanno bisogno di un quarto a scopa: {A} non manca un pomeriggio."]
+      },
+      assalto: {
+        ok: ["{A} invita i tirapiedi sulla panchina: il pensionato racconta il '58 e si addormentano in fila.",
+          "{A} arrotola il giornale e indica il cielo: i tirapiedi guardano su e i piccioni li centrano tutti."],
+        perde: ["I tirapiedi verniciano di grigio la panchina di {A} e ci appendono il cartello «Riservata»."],
+        ferito: ["{A} scappa attraverso l'aiuola e l'irrigatore fa il suo dovere: costume fradicio e un ranuncolo."],
+        male: ["Il pensionato insegna a {A} il passo lento con le mani dietro la schiena: è la vita, finalmente."]
       } },
 
     // ---------------- 🎭 L'IDENTITÀ SEGRETA ----------------
@@ -3295,6 +7219,456 @@ window.SG_ASTA_SUPERPOTERI = {
         perde: ["{A} parcheggia l'ambulanza sul marciapiede per cambiarsi: la centrale vede tutto e vuole le chiavi."],
         ferito: ["Malumore suona il clacson e {A} scatta contro il lampeggiante: bernoccolo blu a intermittenza."],
         male: ["{A} scopre che con la sirena si salta la fila senza maschera: si rimane al volante, niente tetti."]
+      } },
+    "Astronauta": { tag: "",
+      giornalista: {
+        ok: ["La giornalista bussa sul casco: {A} risponde col ritardo di Marte, otto minuti a sillaba. Lei molla.",
+          "{A} le offre il pranzo di bordo: lasagna in tubetto. La giornalista assaggia e scappa a sciacquarsi."],
+        perde: ["{A} si toglie il casco per starnutire davanti alla giornalista: faccia in prima pagina, missione finita."],
+        ferito: ["Per sfuggire alle domande {A} si chiude nel casco appannato e centra la vetrina: naso a patata."],
+        male: ["La giornalista chiede com'è la Luna: {A} parla tre ore, apre un planetario e il mantello fa da cielo."]
+      },
+      sospetto: {
+        ok: ["Malumore, travestito da marziano, chiede informazioni: {A} lo mette in quarantena dentro la cabina doccia.",
+          "All'allarme {A} annuncia «guasto alla stazione spaziale!» e vola via: per chi va in orbita è normale."],
+        perde: ["{A} molla il conto alla rovescia per l'allarme: il razzo parte vuoto e l'agenzia ritira la tuta."],
+        ferito: ["Fuggendo in tuta da Malumore, {A} si incastra nella porta girevole: un giro dopo l'altro, nausea."],
+        male: ["{A} prova l'assenza di peso e decide che è il modo giusto di stare sul divano: mai più eroismi."]
+      } },
+    "Scienziata": { tag: "",
+      giornalista: {
+        ok: ["La giornalista chiede dell'eroe: {A} risponde con venti formule, e lei annuisce fino a scappare.",
+          "{A} stappa una provetta, esce un fumo viola che sa di uovo sodo, e la giornalista evacua il palazzo."],
+        perde: ["{A} lascia sul bancone la provetta con scritto «sudore mio, dopo il volo»: la giornalista sa leggere."],
+        ferito: ["Per spaventare la giornalista {A} mescola due liquidi a caso: sopracciglia bruciacchiate."],
+        male: ["La giornalista guarda la muffa di {A} e grida al miracolo: ora c'è un premio da ritirare, e una cattedra."]
+      },
+      sospetto: {
+        ok: ["Malumore si finge cavia volontaria: {A} gli dà lo sciroppo della verità e lui scappa tappandosi la bocca.",
+          "All'allarme {A} grida «l'esperimento sta lievitando!» ed esce correndo in camice. Nessuno entra."],
+        perde: ["{A} fugge all'allarme lasciando il fornello acceso: schiuma fino al soffitto e laboratorio chiuso."],
+        ferito: ["Per convincere Malumore di essere al lavoro {A} beve il suo intruglio: lingua fosforescente."],
+        male: ["{A} scopre per caso il dentifricio al gusto di lasagna: fila ai cancelli, altro che mantello."]
+      } },
+    "Stilista": { tag: "",
+      giornalista: {
+        ok: ["La giornalista nota il mantello: {A} dice «è la nuova collezione» e glielo fa indossare. Lei si adora.",
+          "{A} squadra la giornalista: «Quel beige, di lunedì?». Lei corre a cambiarsi e non torna."],
+        perde: ["Una modella sfila per sbaglio con la maschera di {A}: la giornalista riconosce la taglia e scrive tutto."],
+        ferito: ["Per cambiare discorso {A} cuce mentre parla e si attacca la manica al pantalone: cammina di lato."],
+        male: ["La giornalista lancia il costume di {A} come moda dell'anno: ordini a montagne, e chi va più sui tetti?"]
+      },
+      sospetto: {
+        ok: ["Malumore si finge modella: {A} gli appunta addosso un abito con cento spilli. Malumore non osa muoversi.",
+          "All'allarme {A} grida «hanno copiato la mia collezione!» e corre via: in atelier nessuno si stupisce."],
+        perde: ["{A} lascia la sfilata a metà per l'allarme: le modelle escono coi vestiti imbastiti e crolla il marchio."],
+        ferito: ["{A} non toglie gli occhialoni neri per non farsi leggere in faccia da Malumore: in cantina non vede i gradini."],
+        male: ["{A} disegna una tuta così comoda che la mette e non riesce più a toglierla: la moda batte il mantello."]
+      } },
+    "Elicotterista": { tag: "r",
+      giornalista: {
+        ok: ["La giornalista fa la domanda, {A} accende le pale: lei perde taccuino, parrucca e voglia.",
+          "{A} parcheggia l'elicottero in piazza: la giornalista intervista il vigile furioso e lascia perdere."],
+        perde: ["{A} decolla in calzamaglia senza chiudere il portellone: la giornalista ha un primo piano."],
+        ferito: ["{A} si infila le cuffie per non sentirla e le stringe troppo: orecchie schiacciate a frittella."],
+        male: ["La giornalista chiede un giro panoramico e poi tutta la città: {A} apre un taxi volante a tempo pieno."]
+      },
+      sospetto: {
+        ok: ["Malumore si finge passeggero VIP: {A} fa tre giri della morte e lui scende baciando l'asfalto.",
+          "All'allarme {A} si alza in volo: un elicottero che passa è normale, nessuno guarda chi guida."],
+        perde: ["{A} atterra sul mercato per cambiarsi: bancarelle in aria e patente di volo ritirata."],
+        ferito: ["{A} saluta Malumore dal finestrino aperto per non insospettirlo: braccio indolenzito e capelli a cespuglio."],
+        male: ["In volo {A} vede una valle piena di mucche e silenzio: atterra lì, spegne tutto e non torna."]
+      } },
+    "Direttore d'Orchestra": { tag: "",
+      giornalista: {
+        ok: ["La giornalista apre bocca, {A} alza la bacchetta e partono i tromboni. Si ripete finché lei rinuncia.",
+          "{A} la fa sedere in mezzo ai timpani e dà l'attacco: la giornalista esce fischiando, senza appunti."],
+        perde: ["Sul podio {A} si inchina e dal frac esce la calzamaglia: la giornalista è in prima fila."],
+        ferito: ["{A} scaccia le domande agitando la bacchetta con troppa foga: polso molle come uno spaghetto."],
+        male: ["La giornalista scrive che il concerto è stato divino: {A} ci prende gusto e il frac batte il mantello."]
+      },
+      sospetto: {
+        ok: ["Malumore si finge secondo violino: {A} gli chiede un assolo davanti a tutti e lui fugge piangendo.",
+          "All'allarme {A} volta le spalle al pubblico e se ne va: gli orchestrali suonano forte e coprono tutto."],
+        perde: ["{A} corre via a metà sinfonia: l'orchestra va avanti da sola, meglio di prima, e il posto salta."],
+        ferito: ["Per tenere impegnato Malumore {A} dirige il bis per sei ore: braccia bloccate in alto."],
+        male: ["Malumore si commuove al valzer e chiede lezioni: {A} insegna solfeggio tutti i giorni, niente più tetti."]
+      } },
+    "Chef Stellato": { tag: "",
+      giornalista: {
+        ok: ["La giornalista interroga {A}: la brigata urla «sì chef!» sopra ogni domanda, finché lei esce.",
+          "{A} le serve una «nuvola di ceci su ricordo di basilico»: la giornalista la cerca nel piatto per un'ora."],
+        perde: ["{A} impiatta in calzamaglia senza accorgersene: la giornalista pubblica foto e ricetta."],
+        ferito: ["{A} fa un flambé gigantesco per farla scappare: sopracciglia sparite e ciuffo a candela."],
+        male: ["La giornalista assegna a {A} la terza stella: con tre stelle da tenere, niente più mantello."]
+      },
+      sospetto: {
+        ok: ["Malumore si finge commensale: {A} gli porta un solo pisello su un piatto enorme. Se ne va a cercare un panino.",
+          "All'allarme {A} urla «il soufflé!» e sparisce in cucina, dalla finestra. La sala resta zitta."],
+        perde: ["{A} scappa a metà servizio: i clienti aspettano quattro ore e la guida cancella il ristorante."],
+        ferito: ["Sotto gli occhi di Malumore {A} assaggia il peperoncino senza fare una piega: bocca in fiamme."],
+        male: ["Malumore piange sulla carbonara di {A} e ne vuole ogni sera: meglio nutrirlo che combatterlo."]
+      } },
+    "Capitana di Nave": { tag: "",
+      giornalista: {
+        ok: ["{A} porta la giornalista a fare il giro del porto in gommone: lei diventa verde e rinuncia allo scoop.",
+          "La giornalista chiede dove va {A} la notte: sirena di bordo a tutto volume, domanda affondata."],
+        perde: ["La giornalista fruga nella stiva e trova il mantello di {A} steso tra le sardine. ¦ Affari in mare, eh."],
+        ferito: ["{A} fa un nodo da marinaio per bloccare la porta alla giornalista e ci lascia dentro due dita."],
+        male: ["La giornalista propone la diretta dal faro: {A} si innamora del faro e ci va a vivere, senza mantello."]
+      },
+      sospetto: {
+        ok: ["Malumore si finge mozzo: {A} gli fa lavare il ponte con lo spazzolino fino a sera.",
+          "All'allarme {A} si aggiusta il cappello: «affari in alto mare», e sparisce. Con quel cappello, ci credono."],
+        perde: ["{A} lascia il timone per l'allarme: il traghetto parcheggia in piazza e la licenza va a fondo."],
+        ferito: ["{A} scende a terra di corsa per scappare: senza onde sotto i piedi barcolla e bacia un bidone."],
+        male: ["In crociera c'è il karaoke e {A} scopre di avere una voce: rotta verso i Caraibi, mantello a riva."]
+      } },
+    "Collezionista d'Arte": { tag: "",
+      giornalista: {
+        ok: ["La giornalista trova il costume incorniciato: {A} dice «arte povera» e lei finge di averla capita.",
+          "{A} chiede alla giornalista cosa vede nel quadro: lei si incarta per un'ora e se ne va sudata."],
+        perde: ["La giornalista legge il cartellino scritto da {A} sotto la cornice: «Il mio mantello da lavoro». Fine."],
+        ferito: ["{A} mostra la scultura più fragile per distrarla e la prende al volo di petto: fiato corto e livido."],
+        male: ["La giornalista procura a {A} un museo da dirigere: mille quadri storti da raddrizzare e mai più tetti."]
+      },
+      sospetto: {
+        ok: ["Malumore si finge mercante: {A} gli vende per tre tirapiedi un orinatoio firmato. Se lo porta via felice.",
+          "All'allarme {A} annuncia «asta segreta a Ginevra!» ed esce di corsa: tra collezionisti è normale."],
+        perde: ["Per correre all'allarme {A} rovescia una statua: a cascata crolla la galleria, e l'assicurazione caccia."],
+        ferito: ["{A} si finge statua in galleria per sfuggire a Malumore: gambe addormentate fino a sera."],
+        male: ["{A} mette all'asta il mantello per scherzo: offrono così tanto da comprarci un'isola."]
+      } },
+    "Critico Gastronomico": { tag: "",
+      giornalista: {
+        ok: ["La giornalista cerca l'eroe: {A} mette i baffi finti da lavoro e le chiede pure il menù.",
+          "{A} assaggia la domanda: «Insipida, cottura sbagliata, voto quattro». La giornalista va a piangere."],
+        perde: ["La giornalista legge il taccuino di {A}: «trippa discreta, poi salvata la città». Segreto servito."],
+        ferito: ["Per tenere la bocca piena davanti alle domande {A} ingoia sei cannoli: pancia a mongolfiera."],
+        male: ["La giornalista invita {A} a un giro di trattorie lungo un anno: col bis di lasagne non si vola più."]
+      },
+      sospetto: {
+        ok: ["Malumore si finge cuoco: {A} stronca il suo risotto e lui si chiude in cucina a rifarlo da capo.",
+          "All'allarme {A} si alza: «Il polpo non perdona», e corre in bagno. Nessuno osa bussare."],
+        perde: ["{A} corre via lasciando il piatto a metà: per un critico è la fine, il giornale ritira la rubrica."],
+        ferito: ["Malumore porta il suo sformato e {A}, per non farsi scoprire, lo finisce: singhiozzo al cavolo."],
+        male: ["{A} assaggia la parmigiana di una trattoria e chiede di restare a impanare: il mantello diventa grembiule."]
+      } },
+    "Programmatrice da Casa": { tag: "",
+      giornalista: {
+        ok: ["La giornalista chiama in video: {A} fa la faccia ferma per dieci minuti e lei dà la colpa alla rete.",
+          "{A} le apre il codice sullo schermo e spiega un punto e virgola: la giornalista chiude tutto."],
+        perde: ["In riunione {A} si alza e sotto la felpa ha la calzamaglia: la giornalista era collegata."],
+        ferito: ["{A} si mette a digitare a raffica per sembrare al lavoro: dita indurite come grissini."],
+        male: ["La giornalista parla dell'app di {A} al telegiornale: diecimila errori da correggere, addio tetti."]
+      },
+      sospetto: {
+        ok: ["Malumore si finge tecnico del modem: {A} gli chiede di riavviare e lui resta col dito sul tasto.",
+          "All'allarme {A} dice «ho una riunione», mette il gatto davanti alla telecamera e va."],
+        perde: ["{A} scappa lasciando lo schermo condiviso, con la cartella «costumi»: l'ufficio intero vede."],
+        ferito: ["{A} resta a spiare Malumore dallo spioncino in ciabatte, tutta la notte: piedi congelati."],
+        male: ["{A} scrive un programma che ordina la pizza da solo: il divano vince, il mantello fa da plaid."]
+      } },
+    "Paracadutista": { tag: "",
+      giornalista: {
+        ok: ["La giornalista vede {A} scendere dal cielo in calzamaglia: «Lancio di prova», e le porge il paracadute.",
+          "La giornalista insiste: {A} la invita all'intervista a tremila metri. Lei ci ripensa sulla scaletta."],
+        perde: ["Il paracadute di {A} si apre con sopra il simbolo dell'eroe: la giornalista ha tre minuti per fotografarlo."],
+        ferito: ["{A} si lancia per seminare la giornalista e atterra in un roseto: spine nel sedere, si mangia in piedi."],
+        male: ["{A} atterra nel giardino di una sagra, si siede a tavola e scopre che a terra si sta benissimo."]
+      },
+      sospetto: {
+        ok: ["Malumore, finto istruttore, controlla lo zaino di {A}: dentro solo panini. Mangia e se ne va contento.",
+          "All'allarme {A} guarda l'orologio: «ho un lancio», e salta dalla finestra. Nessuno alza un sopracciglio."],
+        perde: ["Per l'allarme {A} atterra sul tetto del comune in calzamaglia: brevetto ritirato davanti a tutti."],
+        ferito: ["Il paracadute di {A} si impiglia in un platano proprio sopra Malumore: un'ora a testa in giù, orecchie viola."],
+        male: ["{A} scende piano piano sopra un campeggio, monta la tenda col paracadute e del mantello non si ricorda."]
+      } },
+    "Contessa": { tag: "",
+      giornalista: {
+        ok: ["La giornalista suona: {A} fa dire al citofono «il martedì non si riceve». In quella villa è sempre martedì.",
+          "{A} versa tè col cerimoniale degli antenati: dopo la quinta riverenza la giornalista ha il crampo e va."],
+        perde: ["La giornalista gratta il ritratto di un antenato: sotto la vernice c'è {A} con la maschera."],
+        ferito: ["{A} si sventola dietro il ventaglio per nascondersi e si dà un colpo di stecca sul naso: rosso."],
+        male: ["La giornalista propone la villa per le visite guidate: {A} fa da cicerone e il mantello va ai tarli."]
+      },
+      sospetto: {
+        ok: ["Malumore si finge barone: {A} gli impone il baciamano a tutta la servitù e lui scappa dal parco.",
+          "All'allarme {A} annuncia «l'emicrania» e si ritira nelle sue stanze, che hanno un'uscita sul retro."],
+        perde: ["{A} si cala dal balcone in pieno ballo di gala: la nobiltà vede tutto e il titolo va in fumo."],
+        ferito: ["Per mantenere il contegno davanti a Malumore {A} beve dodici tazze di tè: pancia che sciaborda."],
+        male: ["{A} scopre il piacere di non ricevere nessuno: chiude il cancello, mantello nel baule degli avi."]
+      } },
+    "Meteorologa": { tag: "",
+      giornalista: {
+        ok: ["La giornalista chiede dell'eroe: {A} indica il cielo, «nube in arrivo!», e lei corre a ritirare i panni.",
+          "{A} spiega isobare sulla cartina per un'ora: la giornalista sbadiglia e se ne va con l'ombrello."],
+        perde: ["In diretta il vento solleva la giacca di {A}: sotto c'è il costume, e la giornalista zooma."],
+        ferito: ["{A} scappa col naso in su a guardare le nuvole e finisce in una pozzanghera: raffreddore a catinelle."],
+        male: ["La giornalista propone a {A} le previsioni in prima serata: col sole da annunciare, niente più tetti."]
+      },
+      sospetto: {
+        ok: ["Malumore si finge agricoltore e chiede il tempo: {A} promette neve e lui va a cercare la sciarpa.",
+          "All'allarme {A} grida «perturbazione improvvisa!» ed esce con l'ombrello. Lo studio approva."],
+        perde: ["{A} sparisce per l'allarme durante la diretta: la cartina resta sola e il contratto finisce in pioggia."],
+        ferito: ["Per convincere Malumore che arriva il caldo {A} resta sul balcone in costume da bagno: brividi per giorni."],
+        male: ["{A} azzecca per la prima volta una previsione, si commuove e giura di fare solo quello: niente mantello."]
+      } },
+    "Sommozzatrice": { tag: "",
+      giornalista: {
+        ok: ["La giornalista aspetta sul molo: {A} si tuffa e riemerge dall'altra parte del porto. Lei aspetta ancora.",
+          "{A} le stringe la mano e dalla manica sguscia una sardina: la giornalista strilla e scorda il resto."],
+        perde: ["{A} si toglie la muta in pubblico e sotto c'è il costume da eroe: la giornalista era in barca."],
+        ferito: ["{A} scappa dalla giornalista con le pinne ai piedi, sull'asfalto: faccia contro la ringhiera."],
+        male: ["La giornalista filma un polpo che abbraccia {A}: è amore, e in fondo al mare il mantello non serve."]
+      },
+      sospetto: {
+        ok: ["Malumore si finge subacqueo: {A} gli gira il boccaglio al contrario e lui torna a riva a sputacchiare.",
+          "All'allarme {A} dice «c'è un tesoro!» e sparisce sott'acqua: chi si tuffa col cappotto?"],
+        perde: ["Per l'allarme {A} entra in municipio con pinne e maschera e allaga l'archivio: brevetto ritirato."],
+        ferito: ["{A} trattiene il fiato nella vasca mentre Malumore cerca: orecchie tappate per una settimana."],
+        male: ["Sul fondo {A} trova una nave con una poltrona intatta: ci passa le giornate, a mantello asciutto."]
+      } },
+    "Vulcanologa": { tag: "",
+      giornalista: {
+        ok: ["Microfono in faccia, {A} appoggia l'orecchio a un tombino: «Sta per eruttare!». La strada si svuota.",
+          "{A} porge alla giornalista un sasso «appena sfornato»: lei se lo passa da una mano all'altra fino a casa. ¦ Era a temperatura ambiente."],
+        perde: ["Dallo zaino dei campioni di {A} rotola la maschera, in mezzo alle pietre: la diretta la inquadra bene."],
+        ferito: ["Per fare scena {A} soffia sul fornelletto da campo: sopracciglia arrostite, ne resta mezza."],
+        male: ["Un vulcano vero borbotta e {A} se ne innamora: seggiolina sul cratere, col mantello come tovaglia."]
+      },
+      sospetto: {
+        ok: ["Finto turista in infradito, Malumore chiede di vedere la lava: {A} gli mostra il sugo che bolle, e sviene.",
+          "Suona la sirena: {A} strilla «è attivo, si scappa!» e parte di corsa. Malumore scappa pure, dall'altra parte."],
+        perde: ["{A} corre all'allarme e la tuta argento si scioglie a metà strada: sotto c'è il costume, davanti a tutti."],
+        ferito: ["Sotto lo sguardo di Malumore {A} raccoglie un sasso bollente senza guanti: dita a würstel."],
+        male: ["{A} scopre che un sasso caldo sulla pancia è il paradiso: divano, pennichelle, e il mantello non serve."]
+      } },
+    "Tennista": { tag: "",
+      giornalista: {
+        ok: ["A ogni domanda {A} lancia un urlo da finale: il microfono fischia e la cronista molla.",
+          "«Ha un'altra identità?» {A} serve una pallina, che torna con scritto «NO». La cronista la archivia."],
+        perde: ["Dalla sacca delle racchette di {A} spunta la maschera al posto delle palline: scoop al set point."],
+        ferito: ["{A} rovescia il borsone per cercare l'uscita e la racchetta rimbalza in fronte: segno a quadretti."],
+        male: ["{A} parte per un torneo ai Tropici, perde subito e resta in spiaggia: il mantello fa da telo."]
+      },
+      sospetto: {
+        ok: ["Malumore, in gonnellina e col polsino sul naso, sfida {A}: una schiacciata e finisce avvolto nella rete.",
+          "Suona l'allarme: {A} lancia la pallina lontanissimo e corre a riprenderla. Nessuno aspetta il ritorno."],
+        perde: ["{A} parte in mantello dallo stadio: il maxischermo inquadra il polsino col nome, ed è fatta."],
+        ferito: ["{A} scambia palline con Malumore per due ore per non destare sospetti: polso di gelatina."],
+        male: ["{A} perde al parco contro una bimba di sei anni: da adesso esiste solo la rivincita, ogni pomeriggio."]
+      } },
+    "Fantino": { tag: "",
+      giornalista: {
+        ok: ["Alla prima domanda il cavallo di {A} starnutisce sul taccuino e parte al galoppo: intervista allagata.",
+          "{A} mette casco e occhiali al cavallo: la giornalista lo intervista per dieci minuti. ¦ Risposte ottime."],
+        perde: ["In sella la giubba di {A} si apre e sotto c'è la calzamaglia: la foto va in prima pagina."],
+        ferito: ["{A} salta una siepe per seminare la cronista e atterra sulla sella di traverso: cammina a gambe larghe."],
+        male: ["Il cavallo si mangia il mantello, ci dorme sopra e non lo molla: {A} resta a fargli compagnia."]
+      },
+      sospetto: {
+        ok: ["Con baffi finti e speroni al contrario, Malumore monta il pony di {A}: viaggio diretto nel letame.",
+          "{A} fischia, il cavallo nitrisce come una sirena di stalla, e i due spariscono nella nebbia."],
+        perde: ["{A} galoppa via dall'ippodromo in mantello sopra la giubba: diecimila spettatori leggono il numero."],
+        ferito: ["Per nascondersi da Malumore {A} si infila nella greppia: il pony fa merenda, e addio ciuffo."],
+        male: ["{A} vince il Gran Premio per sbaglio: coppa così grande che ci vuole tutto il mantello per lucidarla."]
+      } },
+    "Regista di Film": { tag: "r",
+      giornalista: {
+        ok: ["«Stop! Rifacciamola!» urla {A} dopo ogni domanda: alla dodicesima la cronista ha perso la voce.",
+          "{A} assegna alla giornalista il ruolo di albero nel prossimo film: lei resta ferma con due rami in mano."],
+        perde: ["La cronista trova uno spezzone dimenticato: {A} in mantello che si dà il ciak. Perfettamente a fuoco."],
+        ferito: ["{A} scappa dalla cronista a passi indietro, occhio nel mirino: piomba nel secchio di vernice."],
+        male: ["Il film di {A} vince alla sagra un prosciutto intero: si festeggia per mesi, mantello usato da tovagliolo."]
+      },
+      sospetto: {
+        ok: ["Con un baffo posticcio Malumore fa il provino per il cattivo: {A} lo boccia e lui va via in lacrime.",
+          "Allarme! {A} grida «scena d'azione!», sale sul carrello della cinepresa e scivola via dal set."],
+        perde: ["{A} esce in mantello dal camerino mentre gira la macchina: il making of lo vedono pure le nonne."],
+        ferito: ["{A} urla nel megafono per due ore davanti a Malumore: voce raschiata come una grattugia."],
+        male: ["{A} scopre che la scena più bella è quella dove non succede niente: divano, popcorn, mantello in costumeria."]
+      } },
+    "DJ col Casco": { tag: "r",
+      giornalista: {
+        ok: ["«Chi sei sotto il casco?» {A} alza i bassi: la domanda rimbalza e torna in faccia alla giornalista.",
+          "La cronista chiede il nome: {A} le affida le cuffie e una richiesta di liscio. Lei balla fino al mattino."],
+        perde: ["In piena serata {A} toglie il casco per il caldo e sotto c'è già la maschera da eroe: maxischermo, fine."],
+        ferito: ["Col casco acceso per scappare, {A} non vede il palco finire: tonfo sulle casse, orecchie che fischiano."],
+        male: ["Il lento di {A} fa piangere d'amore tutta la pista: richieste fino a Pasqua, e il mantello va alle pulizie."]
+      },
+      sospetto: {
+        ok: ["Dal centro della pista Malumore chiede di abbassare: {A} mette il ballo del qua qua e lui balla suo malgrado.",
+          "Allarme! {A} lascia il casco su un manichino col disco in loop: la console lavora e nessuno si accorge."],
+        perde: ["{A} fugge all'allarme inciampando nel cavo: musica spenta, casco a terra, faccia davanti a tutta la festa."],
+        ferito: ["Per non far parlare Malumore {A} spara il volume al massimo con l'orecchio sulla cassa: sente solo «eh?»."],
+        male: ["Col casco in testa nessuno disturba: {A} dorme sul divano tre giorni, col mantello come cuscino."]
+      } },
+    "Pilota di Moto": { tag: "r",
+      giornalista: {
+        ok: ["La cronista si aggrappa al serbatoio per intervistare: {A} fa una piega e lei bacia il cordolo.",
+          "Ai box {A} indossa il casco con la visiera a specchio: la giornalista parla alla propria faccia."],
+        perde: ["La tuta di {A} si strappa sul podio e mostra lo stemma da eroe: nemmeno la coppa basta a coprirlo."],
+        ferito: ["{A} scappa dalla cronista senza togliere il cavalletto: capitombolo in pieno paddock, gomiti a fette."],
+        male: ["La zia di un meccanico porta le lasagne ai box: {A} fa il tris, poi la siesta. Gli eroi partono senza."]
+      },
+      sospetto: {
+        ok: ["Malumore arriva ai box coi baffi finti: {A} fa rombare la moto, e i baffi volano fino in tribuna.",
+          "Allarme! {A} fa rombare il motore e sparisce in una nuvola: chi può dire dove vada un pilota?"],
+        perde: ["{A} accorre in mantello sulla moto da gara col numero: la telecronaca fa nome, cognome e classifica."],
+        ferito: ["Sotto il sole {A} resta in tuta di pelle per convincere Malumore: cottura da arrosto."],
+        male: ["Un bimbo regala a {A} la sua pista di macchinine: ore a fare curve sul tappeto, mantello sotto le ginocchia."]
+      } },
+    "Esploratrice Polare": { tag: "",
+      giornalista: {
+        ok: ["La giornalista suona il campanello: {A} apre con la barba di ghiaccio e la congela sull'uscio.",
+          "{A} sventola un biglietto per il Polo, «parto per sei mesi»: la cronista rimanda tutto a primavera."],
+        perde: ["Ad agosto {A} sviene dal caldo nel giaccone: la soccorrono in tanti, e sotto spunta il costume."],
+        ferito: ["Per convincere la cronista {A} morde un ghiacciolo gigante: denti che battono per tutta la sera."],
+        male: ["Un pinguino scambia {A} per la mamma e non molla il mantello: si va a covare insieme al fresco."]
+      },
+      sospetto: {
+        ok: ["Malumore, pinguino con lo smoking di un matrimonio, riceve da {A} un merluzzo crudo e scappa.",
+          "Scatta l'allarme: {A} scava un igloo nel surgelato del supermercato, ci entra e riesce dall'altro banco."],
+        perde: ["{A} si spoglia dei sette strati per correre all'allarme: la cassiera riconosce il costume di sotto."],
+        ferito: ["{A} si mimetizza nella cella frigo per sfuggire a Malumore: naso rosso come un semaforo."],
+        male: ["{A} parte davvero per il Polo, ad agosto, per non sudare più: il mantello resta sull'attaccapanni."]
+      } },
+    "Restauratrice": { tag: "",
+      giornalista: {
+        ok: ["«Non respiri!» intima {A} sull'impalcatura: la cronista diventa viola e scende a prendere aria.",
+          "{A} restaura al volo il ritratto della cronista: ora ha i baffi, e lei corre a denunciare l'opera."],
+        perde: ["La cronista nota nell'affresco di {A} un angelo col costume da eroe e la stessa faccia: è fatta."],
+        ferito: ["{A} si sporge dall'impalcatura per evitare il microfono e finisce nella vasca della calce: capelli di gesso."],
+        male: ["Sotto l'intonaco {A} trova un affresco di mille metri. Al ritmo di un angelo al mese, addio imprese."]
+      },
+      sospetto: {
+        ok: ["Vestito da cherubino, con due alucce di cartone, Malumore vuole posare: {A} lo incolla al soffitto.",
+          "Allarme! {A} dichiara «la tempera si asciuga!» e sparisce per le scalette. Nessuno osa toccare niente."],
+        perde: ["{A} scende dall'impalcatura in mantello davanti alla scolaresca: venti disegni dell'eroe, col nome."],
+        ferito: ["Per ignorare Malumore {A} dipinge col collo all'indietro tutta la mattina: cervicale a fisarmonica."],
+        male: ["{A} sbaglia un ritocco e il santo diventa un gatto: fila di curiosi, e del mantello si fa un sipario."]
+      } },
+    "Paleontologa": { tag: "",
+      giornalista: {
+        ok: ["{A} consegna alla cronista uno spazzolino e un sasso: alle otto di sera lei sta ancora spolverando.",
+          "{A} annuncia un T-Rex in cortile: la giornalista corre a fotografare un osso di pollo, felicissima."],
+        perde: ["Nello scavo di {A} la troupe tira fuori un fossile con la maschera: è quella di ieri sera."],
+        ferito: ["{A} si nasconde dalla cronista nella buca più profonda: calcinacci nelle orecchie e ginocchia di gesso."],
+        male: ["Sotto il garage {A} trova una zampa lunga sei metri: c'è da scavare fino alla pensione, e basta mantelli."]
+      },
+      sospetto: {
+        ok: ["Un archeologo coi baffi di stoppa chiede a {A} un reperto e se ne va fiero con una scopa: era Malumore.",
+          "Suona l'allarme: «è crollato il dinosauro!» urla {A} e sparisce dietro le costole. Nessuno vuole aiutare."],
+        perde: ["{A} corre via trascinando il dinosauro col mantello: trecento ossa a terra, e il museo licenzia."],
+        ferito: ["Per fare la parte davanti a Malumore {A} lecca un fossile «per capirne l'età»: lingua impastata di argilla."],
+        male: ["{A} monta la testa del dinosauro al posto della coda, ride per un mese e scorda il mantello sul femore."]
+      } },
+    "Giudice di Tribunale": { tag: "",
+      giornalista: {
+        ok: ["La cronista domanda: «Obiezione respinta!» tuona {A} col martelletto, e le vieta pure di respirare forte.",
+          "{A} condanna la giornalista a leggere per intero il codice stradale: la pena comincia subito."],
+        perde: ["La toga di {A} si impiglia nel banco e il costume da eroe brilla davanti all'aula e al cancelliere."],
+        ferito: ["{A} picchietta col martelletto per zittirla e centra il proprio dito: nero per l'onore."],
+        male: ["In aula c'è un gallo accusato di cantare tardi: {A} si appassiona al processo e scorda la città."]
+      },
+      sospetto: {
+        ok: ["Malumore, con parrucca da avvocato, chiede l'assoluzione: {A} gli ordina un'ora di silenzio. E lui obbedisce.",
+          "Scatta l'allarme: {A} batte il martelletto, «udienza sospesa!», e scivola dalla porta dietro il seggio."],
+        perde: ["{A} corre via dall'aula con la toga aperta sul costume: il verbale annota nome, ora e colore."],
+        ferito: ["{A} batte il martelletto con tanta foga davanti a Malumore che il braccio non risponde più."],
+        male: ["{A} assolve un panino rubato con tanto pathos che l'aula applaude: la toga basta, mantello in armadio."]
+      } },
+    "Fotografa di Animali Selvatici": { tag: "",
+      giornalista: {
+        ok: ["«Sssh!» sussurra {A} da un cespuglio: la giornalista si appiattisce accanto e sta zitta per tre ore.",
+          "La cronista si avvicina: {A} le riempie le tasche di becchime e arrivano dieci piccioni affamati."],
+        perde: ["La giornalista sviluppa il rullino di {A}: tra i tassi c'è un autoscatto col costume mezzo infilato."],
+        ferito: ["{A} si nasconde dalla cronista tra le ortiche: prurito dalle caviglie al collo."],
+        male: ["Una cicogna fa il nido sul mantello di {A}: finché non nascono i piccoli, niente imprese."]
+      },
+      sospetto: {
+        ok: ["Malumore spunta con un ramo sulla testa: {A} gli scatta un flash in faccia e lui sbatte contro un palo.",
+          "Arriva l'allarme: {A} si mette la tuta mimetica, si fonde con la siepe e se ne va camminando piano."],
+        perde: ["{A} corre all'allarme con la sirena ma si scorda la tuta mimetica: la città vede mantello e teleobiettivo."],
+        ferito: ["Immobile sotto lo sguardo di Malumore per due ore: a {A} si addormentano tutte e due le gambe."],
+        male: ["Un tasso adotta il mantello di {A} come coperta e ringhia a chi lo tocca: fine delle imprese."]
+      } },
+    "Fumettista": { tag: "",
+      giornalista: {
+        ok: ["La cronista trova il costume sulla sedia: {A} disegna la scena in una nuvoletta, «è il numero 4». Ci crede.",
+          "La giornalista entra nello studio: {A} la ritrae con un naso enorme, e lei scappa prima della stampa."],
+        perde: ["{A} consegna per sbaglio all'editore il diario disegnato con nome e cognome: la città lo legge in edicola."],
+        ferito: ["{A} si nasconde dalla cronista sotto il tavolo da disegno: boccetta di china in testa, tutta blu."],
+        male: ["La cronista vuole il finale: {A} non lo trova, ci pensa sul divano da mesi, e il mantello prende polvere."]
+      },
+      sospetto: {
+        ok: ["Con orecchie finte da lettore, Malumore cerca indizi: {A} gli mostra una tavola in cui perde. Scappa.",
+          "Allarme! {A} annuncia «scadenza stanotte!», chiude la porta e sguscia dalla finestra con la china."],
+        perde: ["{A} vola via coi fogli in tasca: piovono tavole con la sua vita segreta, didascalie comprese."],
+        ferito: ["{A} disegna a raffica per non alzare gli occhi su Malumore: mano incriccata a forma di matita."],
+        male: ["{A} si accorge che l'eroe di carta non suda e non rischia: passa a lui ogni impresa, mantello disegnato."]
+      } },
+    "Schermitrice": { tag: "",
+      giornalista: {
+        ok: ["La cronista fa la domanda, {A} le pianta il tappo del fioretto sul microfono: «Touché», e intervista finita.",
+          "{A} si muove di lato avanti e indietro senza fermarsi: la giornalista la segue e si annoda col filo."],
+        perde: ["{A} sfila la maschera per asciugarsi il sudore: sotto ce n'è un'altra, da supereroe."],
+        ferito: ["Per seminare la cronista {A} fa un affondo nella porta girevole: naso gonfio come un peperone."],
+        male: ["{A} strappa la penna alla cronista gridando «en garde»: ora si sfidano ogni sera, e il mantello riposa."]
+      },
+      sospetto: {
+        ok: ["Malumore si presenta con uno scolapasta per maschera: {A} gli tocca il naso col tappo, e lui si arrende.",
+          "Scatta l'allarme: {A} annuncia «duello d'onore!», saluta con la lama e marcia via. Nessuno osa fermare."],
+        perde: ["{A} corre all'allarme e il costume da eroe spunta dalla divisa bianca: in palestra parte un flash, poi cento."],
+        ferito: ["{A} tiene la posizione di guardia davanti a Malumore per un'ora: cosce di marmo."],
+        male: ["{A} prova il fioretto per arrostire i marshmallow: perfetto. Si va in campeggio, e a oltranza."]
+      } },
+    "Astronoma": { tag: "",
+      giornalista: {
+        ok: ["«Ieri c'era qualcosa in cielo!» dice la cronista. «Una cometa» risponde {A}, sbadigliando. Lei segna.",
+          "{A} punta il telescopio sulla giornalista: «Che strano, un buco nero sul cappotto». Lei corre a lavarlo."],
+        perde: ["La cronista guarda nel telescopio di {A}: c'è una foto dell'eroe, con dedica alla mamma."],
+        ferito: ["{A} scappa dalla giornalista sulla scala della cupola al buio: ginocchia a pois."],
+        male: ["{A} scopre un pianetino a forma di patata: con una patata tutta sua in cielo, chi vuole più volare?"]
+      },
+      sospetto: {
+        ok: ["Con un elmo di stagnola Malumore si finge alieno: {A} gli chiede il passaporto galattico. Se ne va offeso.",
+          "Allarme! {A} strilla «eclissi!», chiude la cupola e sparisce nel buio. Nessuno si fida più dell'orologio."],
+        perde: ["{A} si lancia in mantello dal tetto dell'osservatorio proprio mentre gli studenti puntano il cielo."],
+        ferito: ["{A} passa la notte con l'occhio incollato all'oculare per depistare Malumore: cerchio stampato in faccia."],
+        male: ["Sulla sdraio, con la coperta, {A} guarda le stelle cadenti: il primo desiderio è di non volare più."]
+      } },
+    "Notaio": { tag: "",
+      giornalista: {
+        ok: ["La cronista pretende un sì o un no: {A} attacca a leggere il rogito, e a pagina quaranta lei russa.",
+          "{A} chiede alla giornalista tre marche da bollo per ogni domanda: lei va in tabaccheria e non torna."],
+        perde: ["Sotto il timbro di {A} la cronista trova un autografo da eroe, sul contratto di un garage."],
+        ferito: ["Per chiudere il colloquio {A} timbra con foga il proprio pollice: viola, con lo stemma."],
+        male: ["Alla cronista {A} legge un testamento che lascia undici gatti al notaio: il mantello ora fa da cuccia."]
+      },
+      sospetto: {
+        ok: ["Con la parrucca da vedova, Malumore chiede un testamento: {A} legge gli articoli finché lui confessa e fugge.",
+          "Allarme in città: {A} dichiara «verbale urgente», sigilla la porta con la ceralacca e sguscia dal retro."],
+        perde: ["{A} corre via lasciando sul tavolo un atto firmato con lo scudetto da eroe: cliente in posa, scoop fatto."],
+        ferito: ["{A} legge ad alta voce per cinque ore per trattenere Malumore: voce ridotta a un cigolio."],
+        male: ["Una firma in bella calligrafia rapisce {A}: penna d'oca, calamaio, e il mantello diventa carta assorbente."]
+      } },
+    "Custode del Faro": { tag: "",
+      giornalista: {
+        ok: ["La cronista bussa nella nebbia: {A} fa suonare la sirena da nave e lei torna indietro a tastoni.",
+          "La giornalista sale trecento gradini per la domanda: {A} ha già sceso l'altra scala. Lei si siede."],
+        perde: ["Dalla lanterna del faro di {A} pende il mantello steso: lo vedono tutte le barche e la cronista."],
+        ferito: ["{A} fugge dalla cronista giù per la scala a chiocciola e arriva in fondo a rotoloni: mal di mare."],
+        male: ["{A} fa amicizia con un gabbiano, che cova tre uova nel mantello. Guai a chi lo tocca."]
+      },
+      sospetto: {
+        ok: ["Vestito da naufrago, con un salvagente a papera, Malumore chiede aiuto: {A} lo abbaglia con il faro.",
+          "Allarme! La radio di {A} ripete «qui solo nebbia» mentre il faro si svuota dalla parte degli scogli."],
+        perde: ["{A} punta la luce in cielo per chiamare aiuto e c'è la propria sagoma, gigante, col mantello."],
+        ferito: ["{A} tiene d'occhio Malumore col faro a giorno per ore: occhi a girandola."],
+        male: ["{A} si mette a giocare a carte coi pescatori per la nebbia: la partita dura anni, mantello sul tavolo."]
       } },
     "Bidello": { tag: "",
       giornalista: {
@@ -3656,6 +8030,396 @@ window.SG_ASTA_SUPERPOTERI = {
         ferito: ["Per mimetizzarsi {A} si stende tra le orate: Malumore passa oltre, ma l'odore resta una settimana."],
         male: ["Il ristorante migliore della città vuole il pesce di {A} ogni mattina: sveglia alle tre, niente tetti."]
       } },
+    "Spazzacamino": { tag: "",
+      giornalista: {
+        ok: ["La giornalista cerca un viso: trova solo fuliggine e due occhi. {A} saluta e risale sul tetto.",
+          "{A} scuote la scopa del camino e la giornalista sparisce in una nuvola nera. Intervista annerita."],
+        perde: ["La giornalista offre una salvietta: {A} si pulisce la faccia senza pensarci. Scatto perfetto."],
+        ferito: ["Per sfuggirle {A} si cala nel camino sbagliato, ancora caldo: fondoschiena arrostito."],
+        male: ["La giornalista scrive che {A} porta fortuna: spose che chiamano tutto l'anno, il mantello va in soffitta."]
+      },
+      sospetto: {
+        ok: ["Malumore si finge Babbo Natale: {A} lo aiuta a entrare nel camino a testa in giù e lì lo lascia.",
+          "All'allarme {A} va dritto sul tetto: per uno spazzacamino è l'ufficio, nessuno alza gli occhi."],
+        perde: ["{A} fugge all'allarme lasciando impronte nere fino al nascondiglio: la maschera è servita."],
+        ferito: ["Spiando Malumore dalla canna fumaria {A} respira cenere: voce da caffettiera per giorni."],
+        male: ["Dal tetto più alto {A} scopre il tramonto, si porta la sedia a sdraio e da lì non si muove più."]
+      } },
+    "Lavavetri dei Grattacieli": { tag: "",
+      giornalista: {
+        ok: ["La giornalista si affaccia al ventesimo piano: {A} le insapona il vetro davanti e sparisce nella schiuma.",
+          "La giornalista urla domande dal marciapiede: {A} sente solo il vento e saluta con la spazzola."],
+        perde: ["{A} si cambia sull'impalcatura pensando di non avere pubblico: tutti gli uffici sono alla finestra."],
+        ferito: ["Per allontanarsi {A} si cala troppo in fretta: l'imbragatura stringe e la voce diventa da soprano."],
+        male: ["La giornalista scrive che i vetri di {A} brillano: tutta la città li vuole, e l'agenda non finisce."]
+      },
+      sospetto: {
+        ok: ["Malumore si finge inquilino e apre la finestra: {A} gli spalma la spugna in faccia, «scusi, era aperta».",
+          "All'allarme {A} dice «mi aspetta un vetro a Milano» e sale sul cornicione: nessuno va a controllare."],
+        perde: ["{A} fugge lasciando il secchio al ventesimo piano: piove sul direttore, contratto lavato via."],
+        ferito: ["{A} resta a penzolare un'ora per non farsi notare da Malumore: gambe formicolanti."],
+        male: ["Da lassù {A} vede il mare: compra una barchetta e il mantello diventa la vela."]
+      } },
+    "Guardiano dello Zoo": { tag: "",
+      giornalista: {
+        ok: ["La giornalista parte con le domande: {A} le mette in braccio un secchio di pesce e arrivano le otarie.",
+          "{A} grida «è scappato un pinguino!»: la giornalista molla il caso e insegue lo scoop vero."],
+        perde: ["L'elefante sventola con la proboscide il mantello di {A} proprio davanti alla giornalista."],
+        ferito: ["Per non rispondere {A} si nasconde dai lama e si prende uno sputo in faccia: occhio chiuso."],
+        male: ["La giornalista filma il cucciolo di panda in braccio a {A}: nessuno lascia un panda per fare l'eroe."]
+      },
+      sospetto: {
+        ok: ["Malumore si finge veterinario: {A} gli affida lo spazzolino per i denti dell'ippopotamo. Buon lavoro.",
+          "All'allarme {A} esclama «la scimmia ha le chiavi!» e corre via: è successo davvero, ci credono."],
+        perde: ["{A} molla il cancello delle capre per l'allarme: invadono il municipio e lo zoo ritira la divisa."],
+        ferito: ["{A} si mescola ai fenicotteri per sfuggire a Malumore e sta su una gamba tre ore: anca storta."],
+        male: ["Una giraffa si affeziona a {A} e piange quando esce: il mantello diventa la sua sciarpa."]
+      } },
+    "Tatuatrice": { tag: "",
+      giornalista: {
+        ok: ["La giornalista vede il costume spuntare: {A} dice «è un tatuaggio» e gliene offre uno uguale. Lei scappa.",
+          "{A} le disegna col pennarello un pollo sul braccio: la giornalista corre a strofinarlo, intervista finita."],
+        perde: ["La giornalista passa la salvietta sul «tatuaggio» di {A}: non viene via, perché è il costume. Foto."],
+        ferito: ["Per non rispondere {A} disegna con la testa altrove e si scrive «CIAO» sulla mano in indelebile."],
+        male: ["La giornalista mostra in tv il drago di {A}: prenotazioni fino a Natale, e niente più tetti."]
+      },
+      sospetto: {
+        ok: ["Malumore si finge cliente: {A} accende l'ago e basta il ronzio perché lui salti dalla finestra.",
+          "All'allarme {A} dice «finisco l'inchiostro» e va in magazzino. Il cliente ha metà drago e aspetta."],
+        perde: ["Fuggendo, {A} lascia un cliente col cigno a metà: sembra un ferro da stiro, lo studio chiude."],
+        ferito: ["{A} tatua Malumore di corsa per tenerlo fermo e si punge il pollice: grosso come una prugna."],
+        male: ["Malumore vuole un tatuaggio a settimana: {A} fa solo quello, e il mantello raccoglie polvere."]
+      } },
+    "Netturbino": { tag: "",
+      giornalista: {
+        ok: ["La giornalista aspetta l'eroe all'alba: {A} accende il camion e il rumore si mangia tutte le domande.",
+          "La giornalista butta il taccuino nell'umido: {A} le fa una predica sulla differenziata e lei fugge."],
+        perde: ["{A} si cambia dietro il cassonetto proprio quando il camion lo solleva: pubblico e giornalista."],
+        ferito: ["Per sfuggire alla giornalista {A} salta nel bidone dell'organico: per giorni si sente di cavolfiore."],
+        male: ["La giornalista dà a {A} il premio «Strada più lucida d'Italia»: basta mantelli, c'è un titolo da difendere."]
+      },
+      sospetto: {
+        ok: ["Malumore si finge passante e getta una cartaccia: {A} gliela fa raccogliere tre volte, fino al cestino giusto.",
+          "All'allarme {A} attacca il giro del vetro: tra mille bottiglie rotte nessuno sente la fuga."],
+        perde: ["Per l'allarme {A} lascia il camion in mezzo al corso: ingorgo di due ore, divisa restituita."],
+        ferito: ["{A} si finge sacco nero per spiare Malumore e un collega lo lancia sul camion: schiena a fisarmonica."],
+        male: ["In un cassone {A} trova una fisarmonica ancora buona: si mette a suonare e il mantello va nella carta."]
+      } },
+    "Giostraio": { tag: "r",
+      giornalista: {
+        ok: ["{A} offre giri gratis: la giornalista scende dal tagadà senza più sapere che giorno è.",
+          "La giornalista insegue {A} sulla giostra, su un cavalluccio: gira in tondo e non arriva mai."],
+        perde: ["Dalla cabina del disco volante di {A} penzola la calzamaglia: la giornalista la riconosce al primo giro."],
+        ferito: ["{A} scappa controsenso sulla giostra in movimento: sbatte di faccia contro un elefantino."],
+        male: ["La giornalista fa un servizio sulle luci: la fila fa il giro della città e {A} non molla più i gettoni."]
+      },
+      sospetto: {
+        ok: ["Malumore si finge bambino troppo cresciuto: {A} lo fissa sul cavalluccio e mette la velocità massima.",
+          "All'allarme {A} alza la musica a palla e se ne va tra le luci: chi si accorge di una cabina vuota?"],
+        perde: ["{A} corre via lasciando la giostra accesa: trenta persone girano fino all'alba e la licenza vola."],
+        ferito: ["{A} si nasconde da Malumore nella ruota che gira: un'ora di giri, stomaco a lavatrice."],
+        male: ["Una bambina vince il pesce rosso e lo lascia a {A}: serve una vasca, un divano e nessun mantello."]
+      } },
+    "Contadina": { tag: "",
+      giornalista: {
+        ok: ["La giornalista entra nel pollaio coi tacchi: le galline di {A} la scortano fuori a beccate.",
+          "{A} le mette in mano un secchio e la porta a mungere: la giornalista scorda pure la domanda."],
+        perde: ["Sul filo del bucato, tra le mutande, c'è il mantello di {A}: la giornalista lo vede dalla strada."],
+        ferito: ["{A} scappa nell'orto con gli stivali, affonda nel fango fino alle ginocchia e ne esce senza calzini."],
+        male: ["La giornalista premia la zucca di {A} come più grossa della provincia: ora serve solo annaffiarla."]
+      },
+      sospetto: {
+        ok: ["Malumore si traveste da spaventapasseri: {A} lo pianta più fondo e ci appende i pomodori.",
+          "All'allarme {A} salta sul trattore e va: «è scappata la mucca». In campagna è una cosa seria."],
+        perde: ["{A} molla la mungitura e vola via davanti al mercato intero: in paese non si parla d'altro."],
+        ferito: ["Per non farsi vedere da Malumore {A} striscia tra le ortiche: prurito dappertutto."],
+        male: ["La scrofa fa dodici maialini proprio stanotte: {A} usa il mantello come coperta e resta in stalla."]
+      } },
+    "Bigliettaia del Cinema": { tag: "",
+      giornalista: {
+        ok: ["La giornalista allunga il microfono: {A} le rivela il finale del film e lei scappa tappandosi le orecchie.",
+          "{A} spegne la luce in sala: «lo spettacolo è cominciato». La giornalista intervista un signore di cartone."],
+        perde: ["Sul grande schermo parte il filmato della cassa: c'è {A} che si infila la maschera, in formato gigante."],
+        ferito: ["{A} scappa al buio dalla giornalista, lungo i gradini della sala: stinchi massacrati dalle poltrone."],
+        male: ["La giornalista regala a {A} la tessera della rassegna western: trecento film, e chi si alza più?"]
+      },
+      sospetto: {
+        ok: ["Malumore si finge spettatore: {A} gli rovescia un secchio di popcorn in testa e lui non trova l'uscita.",
+          "All'allarme {A} apre l'uscita di sicurezza e sparisce: in sala sono tutti al bacio del film."],
+        perde: ["{A} lascia la cassa per l'allarme: entrano in mille senza biglietto e il cinema restituisce la divisa."],
+        ferito: ["{A} si infila nella macchina dei popcorn per evitare Malumore: capelli imburrati per giorni."],
+        male: ["Il proprietario offre a {A} il cinema intero: film a volontà, e il mantello diventa sipario."]
+      } },
+    "Massaggiatrice": { tag: "",
+      giornalista: {
+        ok: ["{A} la stende sul lettino con la musica delle balene: alla seconda domanda la giornalista russa.",
+          "La giornalista allunga il microfono: {A} le prende la spalla e schiaccia. Lei ora vuole solo quello."],
+        perde: ["La giornalista finge di dormire sul lettino e vede {A} infilarsi la maschera: occhio aperto, fine."],
+        ferito: ["{A} scappa sul pavimento pieno d'olio e fa tutto il corridoio a pattinaggio: ginocchia blu."],
+        male: ["La giornalista scrive che {A} ha le mani d'oro: agenda piena fino al duemilaquaranta, niente più tetti."]
+      },
+      sospetto: {
+        ok: ["Malumore si presenta teso come una corda: {A} lo scioglie tanto che scorda il piano e va a dormire.",
+          "All'allarme {A} dice «resti immobile e respiri» ed esce: il cliente respira beato un'ora."],
+        perde: ["{A} fugge all'allarme lasciando il cliente cosparso d'olio: scivola fino in strada e il centro chiude."],
+        ferito: ["{A} massaggia Malumore, rigido come un'asse da stiro, per non insospettirlo: pollici gonfi come wurstel."],
+        male: ["{A} prova il proprio lettino, parte la musica delle balene e dentro il mantello ci dorme per sempre."]
+      } },
+    "Casellante dell'Autostrada": { tag: "",
+      giornalista: {
+        ok: ["La giornalista ferma l'auto per interrogare {A}: la coda dietro strombazza finché lei riparte.",
+          "{A} le dà il resto di cinquanta euro in monetine da un centesimo: la giornalista perde il filo e va."],
+        perde: ["La giornalista vede {A} in cabina con la maschera e la calzamaglia sotto la divisa: flash e scoop."],
+        ferito: ["{A} abbassa la sbarra per fermare la giornalista e se la tira in testa: elmetto consigliato."],
+        male: ["La giornalista loda i modi di {A}: i camionisti portano salami ogni giorno, e chi lascia più il casello?"]
+      },
+      sospetto: {
+        ok: ["Malumore arriva al casello: {A} tiene la sbarra giù finché non paga spiccio. Lui fa retromarcia.",
+          "All'allarme {A} mette il cartello «torno subito» ed esce dalla cabina: nessuno si stupisce."],
+        perde: ["{A} fugge lasciando la sbarra alzata: passano gratis in diecimila e il casello licenzia."],
+        ferito: ["{A} si rannicchia sotto la cassa perché Malumore non veda: gambe a fisarmonica."],
+        male: ["In cabina {A} scopre la radio, il panino e il tramonto in corsia: di eroismi non se ne parla più."]
+      } },
+    "Marionettista": { tag: "",
+      giornalista: {
+        ok: ["La cronista intervista il burattino in mantello: {A} risponde con la vocina, e lei si prende appunti veri.",
+          "Il teatrino è pieno di bambini che urlano «è dietro di te!»: la giornalista si gira per un'ora, {A} se ne va."],
+        perde: ["{A} fa lo spettacolo col burattino sosia dell'eroe e gli toglie la maschera: sotto, la stessa faccia."],
+        ferito: ["{A} si impiglia nei fili per sfuggire alla cronista: braccia legate come un salame."],
+        male: ["Il burattino di {A} piace più dell'eroe e si prende il mantello: a chi muove i fili restano gli applausi."]
+      },
+      sospetto: {
+        ok: ["Malumore, bambino col berretto a elica, si becca una legnata di gommapiuma da Pulcinella, mosso da {A}.",
+          "Arriva l'allarme: {A} lascia il burattino a parlare col pubblico, con un filo al ventilatore, ed esce."],
+        perde: ["{A} parte di corsa coi fili ancora alle dita: il burattino-eroe vola dietro, e tutta la piazza fa due più due."],
+        ferito: ["Tre ore di vocine per imbrogliare Malumore: {A} ora parla solo in falsetto."],
+        male: ["{A} scopre che un burattino può salvare la città senza rischiare niente: lo spettacolo basta, il mantello no."]
+      } },
+    "Muratore": { tag: "",
+      giornalista: {
+        ok: ["«Torno subito» dice {A}, col cappello di carta. La cronista aspetta fino a primavera e rinuncia.",
+          "La giornalista si affaccia al cantiere: {A} rovescia il sacco di cemento e la nuvola la porta a casa bianca."],
+        perde: ["{A} si toglie i vestiti da lavoro sull'impalcatura: sotto, il costume, in vista a tutto il rione."],
+        ferito: ["{A} salta nella betoniera spenta per sfuggire alla cronista: capelli impastati come una torta."],
+        male: ["{A} tira su un muretto per gioco, poi un altro, e resta in un salottino senza porta. Si sta benone."]
+      },
+      sospetto: {
+        ok: ["Con un cappello di giornale Malumore si finge geometra: {A} gli mura le scarpe. Resta lì a brontolare.",
+          "Allarme! {A} si spolvera addosso la calce bianca, diventa una statua, e al momento buono fila via."],
+        perde: ["{A} corre via in mantello sopra la tuta col numero di telefono stampato: chiamano in cento."],
+        ferito: ["{A} solleva tre sacchi di seguito per fare scena davanti a Malumore: schiena a gancio."],
+        male: ["La pausa panino di {A}, su un muretto al sole, non finisce più: il mantello è la tovaglietta."]
+      } },
+    "Orologiaio": { tag: "",
+      giornalista: {
+        ok: ["«Dov'eri alle tre?» chiede la cronista a {A}: risponde il cucù, puntualissimo, direttamente in testa a lei.",
+          "Con la lente nell'occhio {A} studia l'orologio della cronista e le annuncia che è indietro di un anno. Scappa."],
+        perde: ["Dal cassetto degli ingranaggi di {A} scatta una sveglia che grida il nome da eroe: la cronista annota."],
+        ferito: ["{A} si nasconde dalla cronista dentro il pendolo grande: batte la mezza, e la testa pure."],
+        male: ["{A} rimette in moto il campanile: il paese si incanta ad ascoltarlo, e del mantello non si parla più."]
+      },
+      sospetto: {
+        ok: ["Con monocolo e barba di spago, Malumore porta un cipollotto: {A} fa suonare cento sveglie insieme e lui fugge.",
+          "Allarme! {A} indica l'ora, «devo caricare i pendoli!», e se ne va puntuale. Malumore guarda le lancette."],
+        perde: ["{A} fugge tenendo in mano la cassetta del cucù, che apre lo sportello e strilla «supereroe!» in strada."],
+        ferito: ["Sotto gli occhi di Malumore {A} molla la molla della pendola: ciuffo arricciato a spirale."],
+        male: ["{A} conta il tic tac per addormentarsi e non ricorda più perché avesse tanta fretta: mantello nel cassetto."]
+      } },
+    "Falegname": { tag: "",
+      giornalista: {
+        ok: ["La cronista apre l'armadio per cercare il costume: dietro c'è un doppio fondo, e {A} la chiude fuori.",
+          "{A} le prende le misure col metro in ogni direzione: la giornalista teme che stia preparando una mensola."],
+        perde: ["La cronista tira il cassetto segreto di {A} e il costume salta fuori, a molla, in diretta."],
+        ferito: ["{A} si nasconde dalla cronista nel mobile appena incollato e resta con la vernice sui capelli."],
+        male: ["{A} costruisce una sedia a dondolo così comoda che ci si siede sopra e il mantello fa da copertina."]
+      },
+      sospetto: {
+        ok: ["Malumore si traveste da comodino col centrino in testa: {A} ci passa sopra la pialla e lui schizza via.",
+          "Allarme! {A} strilla «la colla fa presa!», entra nel grande armadio ed esce dalla parte del muro."],
+        perde: ["{A} parte in mantello e il grembiule con la scritta «Bottega» resta annodato sopra: ci arrivano tutti."],
+        ferito: ["Martellando per finta davanti a Malumore, {A} centra il pollice: gonfio come un pomodoro."],
+        male: ["{A} intaglia una paperella, poi un branco intero. Adesso serve uno stagno, e qualcuno che lo sorvegli."]
+      } },
+    "Pasticciera": { tag: "",
+      giornalista: {
+        ok: ["Alla prima domanda {A} infila un bignè in bocca alla cronista. Alla seconda, un altro.",
+          "La giornalista curiosa dietro il banco: {A} le spara un ciuffo di panna sugli occhiali e sguscia in cucina."],
+        perde: ["{A} decora la torta di nozze senza pensare: in cima c'è la propria faccia con la maschera, e la sposa urla."],
+        ferito: ["Per tenere a distanza la cronista {A} rovescia il cioccolato fuso: piedi incollati fino a domani."],
+        male: ["La crostata di {A} fa sorridere anche il supercattivo: il forno chiama, e il mantello diventa grembiule."]
+      },
+      sospetto: {
+        ok: ["Malumore si finge critico di dolci con un tovagliolo in testa: {A} gli serve una torta a sorpresa di sale.",
+          "Allarme! {A} strilla «i soufflé si sgonfiano!», chiude il forno e scappa dalla porta delle farine."],
+        perde: ["Fuggendo, {A} lascia una torta col mantello di zucchero identico al proprio: i clienti capiscono tutto."],
+        ferito: ["{A} si nasconde da Malumore nel sacco dello zucchero a velo: starnuti a raffica."],
+        male: ["{A} assaggia il millefoglie per controllo, poi l'intera vetrina: la pennichella vince, il mantello riposa."]
+      } },
+    "Capotreno": { tag: "r",
+      giornalista: {
+        ok: ["La cronista comincia la domanda, {A} fischia «si parte!» e lei resta sul binario col microfono.",
+          "La giornalista sale senza biglietto: {A} chiede multa, documenti e nome del nonno. Scende alla prima fermata."],
+        perde: ["In corsa la divisa di {A} si apre al vento e mostra il costume a quattro carrozze di pendolari."],
+        ferito: ["{A} salta sul treno in movimento per sfuggire alla cronista: dito chiuso nella porta."],
+        male: ["Dal finestrino {A} vede il mare e tira il freno: scende, si stende sulla sabbia, mantello per asciugamano."]
+      },
+      sospetto: {
+        ok: ["Con la coppola e i baffi di lana, Malumore si finge pendolare: {A} annuncia «ritardo di sei ore». Sviene.",
+          "Allarme! {A} annuncia al microfono «sosta tecnica», chiude le porte e sparisce tra i binari."],
+        perde: ["{A} scende dal treno in mantello gridando il numero del convoglio: l'orario tradisce chi c'è sotto."],
+        ferito: ["Sotto il naso di Malumore {A} soffia nel fischietto per un'ora di fila: niente fiato, si parla a gesti."],
+        male: ["Il capolinea ha una panchina, un bar e un gatto: {A} fischia l'arrivo e di ripartire non se ne parla."]
+      } },
+    "Allenatrice di Pallavolo": { tag: "r",
+      giornalista: {
+        ok: ["«Dieci giri di campo!» tuona {A}: la giornalista, per riflesso, parte e al sesto ha già dimenticato tutto.",
+          "Alla lavagna {A} disegna uno schema con venti frecce e un gatto: la cronista ringrazia e se ne va confusa."],
+        perde: ["{A} schiaccia così forte che salta la tuta: sotto, il costume da eroe davanti a tutta la palestra."],
+        ferito: ["{A} si mette a muro davanti al microfono e riceve il pallone sul naso: rosso lampione."],
+        male: ["La squadra vince la prima partita di sempre: {A} resta ad allenare, col mantello come sacca dei palloni."]
+      },
+      sospetto: {
+        ok: ["Con un parrucchino e le ginocchiere sulla testa, Malumore vuole giocare: {A} gli serve una palla in faccia.",
+          "Sirena! {A} fischia tre volte, ordina «tutti in spogliatoio» e scappa mentre le atlete corrono."],
+        perde: ["{A} molla il fischietto e vola al soccorso in mantello sopra la tuta col nome: genitori sbalorditi."],
+        ferito: ["Per far credere di essere in allenamento {A} fischia davanti a Malumore fino a restare senza voce."],
+        male: ["«Dai che ce la fate!» piace a {A} più del volo: il mantello diventa lo straccio dei palloni."]
+      } },
+    "Benzinaio": { tag: "",
+      giornalista: {
+        ok: ["La cronista chiede il nome: «Il pieno?» risponde {A}, e le riempie pure la borsa di gadget.",
+          "{A} passa la spugna sul parabrezza della giornalista, e poi sul taccuino: appunti sciolti."],
+        perde: ["{A} si sporge dalla pompa col costume sotto la tuta aperta: l'auto della troupe ha i fari accesi."],
+        ferito: ["{A} si nasconde dalla cronista nell'autolavaggio: ne esce con la faccia a strisce e i capelli gonfi."],
+        male: ["{A} lucida un parabrezza cantando e la fila batte le mani: finiti gli eroismi, comincia lo spettacolo."]
+      },
+      sospetto: {
+        ok: ["Malumore arriva in triciclo coi baffi finti: {A} controlla l'olio e gli ride in faccia finché scappa.",
+          "Allarme! {A} scrive «torno tra cinque minuti», parte e nessuno sa leggere l'orologio di un benzinaio."],
+        perde: ["{A} parte di corsa in mantello col portachiavi della stazione al collo: la città fa i conti."],
+        ferito: ["{A} fa il pieno a venti motorini davanti a Malumore per fare scena: dita intorpidite."],
+        male: ["Un camionista racconta a {A} un viaggio a puntate: sedia di plastica, caffè, e le imprese saltano."]
+      } },
+    "Edicolante": { tag: "",
+      giornalista: {
+        ok: ["La cronista sventola la foto dell'eroe: {A} gira tutti i giornali e le vende un fumetto al posto suo.",
+          "La giornalista interroga {A}: fioccano bustine di figurine gratis, e lei si siede per terra a scambiare."],
+        perde: ["{A} si sporge dal chiosco e il titolone «EROE!» sta proprio sotto il mento: la somiglianza è ovvia."],
+        ferito: ["{A} abbassa la serranda in faccia alla giornalista e la scarica sul proprio mignolo."],
+        male: ["{A} trova la figurina introvabile: ora c'è un album da finire, e il mantello segna la pagina."]
+      },
+      sospetto: {
+        ok: ["Dietro il giornale bucato spunta un occhio di Malumore: {A} gli rifila venti chili di resi e lui barcolla via.",
+          "Allarme! {A} annuncia «arrivano le ristampe!», abbassa la tenda e sguscia. Restano i pensionati a sfogliare."],
+        perde: ["{A} vola via in mantello lasciando il chiosco aperto: i clienti si servono, e confrontano la foto."],
+        ferito: ["{A} si nasconde da Malumore sotto la pila dei giornali: spalla schiacciata dalle enciclopedie."],
+        male: ["{A} inciampa in un cruciverba da mille caselle: finché non lo finisce, il mantello resta tra i resi."]
+      } },
+    "Estetista": { tag: "",
+      giornalista: {
+        ok: ["La cronista si siede: {A} le mette la maschera al cetriolo su occhi e taccuino. Si addormenta.",
+          "{A} avvicina una striscia di ceretta al microfono: la giornalista lascia lì la spugna e scappa."],
+        perde: ["La cronista si toglie il cetriolo in anticipo e vede {A} che si infila il costume. Scoop."],
+        ferito: ["{A} si spalma l'argilla in faccia per non farsi riconoscere: pelle che tira, sorriso bloccato."],
+        male: ["{A} fa le unghie al gatto, una per colore. Lui ne pretende di nuove ogni notte: basta uscite."]
+      },
+      sospetto: {
+        ok: ["Malumore si finge cliente col turbante: {A} parte con la ceretta sul baffo finto e lui scappa urlando.",
+          "Allarme! {A} spalma la maschera sul viso di Malumore, «venti minuti, fermo!», e se ne va."],
+        perde: ["{A} parte in mantello con lo smalto ancora fresco: le impronte rosa sul costume portano al salone."],
+        ferito: ["{A} fa la pedicure a tre tirapiedi per non dare nell'occhio: schiena a uncino."],
+        male: ["{A} si concede un bagno di fango alle erbe: tre ore di pace, e il mantello diventa accappatoio."]
+      } },
+    "Ottico": { tag: "",
+      giornalista: {
+        ok: ["{A} prova alla giornalista le lenti sbagliate: vede due eroi, sbaglia strada e insegue un idrante.",
+          "La cronista mostra la foto dell'eroe: {A} le misura la vista finché lei ammette di non distinguere una zebra."],
+        perde: ["La cronista legge il tabellone di {A} dall'alto al basso: le lettere formano il nome dell'eroe."],
+        ferito: ["{A} si mette le gocce per fare scena con la cronista, sbaglia boccetta e vede tutto a pallini."],
+        male: ["Gli occhiali di {A} fanno vedere il tramonto a tutti: ogni sera si guarda insieme, mantello steso sul prato."]
+      },
+      sospetto: {
+        ok: ["Malumore si presenta con tre paia di occhiali: {A} gliene rifila uno a specchio, e lui si saluta.",
+          "Sirena: {A} annuncia «esame al buio», spegne ogni luce e sguscia via mentre il cliente cerca la lettera E."],
+        perde: ["{A} fugge all'allarme con gli occhiali sbagliati e saluta il sindaco in costume, a due centimetri."],
+        ferito: ["{A} scruta Malumore per un'ora con la lente a mille ingrandimenti: occhio strabuzzato."],
+        male: ["{A} si prova gli occhiali buoni, nota quant'è bello il terrazzo e si sdraia: basta imprese."]
+      } },
+    "Addetta alle Fotocopie": { tag: "",
+      giornalista: {
+        ok: ["La cronista porta la foto dell'eroe: {A} fa mille copie ingrandite del suo gatto e se le porta via.",
+          "Numeretto 214: {A} è al 3. La cronista aspetta in fila per l'intervista fino a chiusura."],
+        perde: ["La macchina di {A} si inceppa e sputa a raffica un autoritratto con la maschera: l'ufficio ne è tappezzato."],
+        ferito: ["{A} sfugge alla cronista infilando il braccio nel carrello del toner: nero fino al gomito."],
+        male: ["{A} fotocopia la propria mano per gioco, poi il gatto, poi il pranzo: una mostra, e degli eroi si scorda."]
+      },
+      sospetto: {
+        ok: ["Coi baffi di spago, Malumore vuole fotocopiare un piano: {A} lo inceppa per bene, baffi compresi.",
+          "Allarme! {A} grida «carta finita!», corre in magazzino e nessuno si azzarda a seguire."],
+        perde: ["{A} fugge in mantello lasciando la faccia stampata sul vetro della macchina: la copiano tutti."],
+        ferito: ["{A} stampa risme intere davanti a Malumore per fare scena: taglio di carta sul dito."],
+        male: ["{A} abbraccia una pila di fogli ancora caldi e si addormenta: il primo inverno senza freddo, e senza tetti."]
+      } },
+    "Insegnante di Guida": { tag: "",
+      giornalista: {
+        ok: ["{A} mette la cronista al volante: tra frizione e precedenze non le esce più mezza domanda.",
+          "Coi doppi pedali {A} inchioda ogni volta che la giornalista apre bocca: lei scende alla seconda curva."],
+        perde: ["Sul parabrezza la cronista trova l'adesivo «Mi manda il supereroe»: {A} aveva la maschera sul sedile."],
+        ferito: ["Per seminare la giornalista {A} fa un parcheggio a S a manetta: la cintura lascia il segno sul collo."],
+        male: ["Dopo il cinquantesimo tentativo l'allievo prende la patente: {A} piange, fa festa e smette di fare l'eroe."]
+      },
+      sospetto: {
+        ok: ["Malumore si iscrive a scuola guida con un baffo di stoppa: {A} gli fa fare la rotonda cento volte.",
+          "Allarme! {A} dice all'allievo «ora parcheggia tu», scende al volo e lascia la macchina girare piano."],
+        perde: ["{A} si cambia nel bagagliaio, che si apre al primo semaforo: tutta la fila saluta l'eroe."],
+        ferito: ["{A} tiene il pedale del freno davanti a Malumore fino al crampo: caviglia rigida come un manico di scopa."],
+        male: ["{A} scopre la bicicletta, senza doppi pedali né sirene: pedala verso il fiume, mantello nel cestino."]
+      } },
+    "Agente Immobiliare": { tag: "",
+      giornalista: {
+        ok: ["La cronista chiede dove vive l'eroe: {A} le mostra un sottoscala «luminosissimo» e lei lo affitta.",
+          "{A} porta la giornalista a visitare sette appartamenti senza uscite: al quinto si perde, al sesto rinuncia."],
+        perde: ["In un annuncio di {A} la cronista nota il mantello steso nel salotto: «dotato di supereroe»."],
+        ferito: ["{A} scappa dalla giornalista chiudendosi nello sgabuzzino in vendita e prende un armadio in testa."],
+        male: ["{A} mostra alla cronista un attico col tramonto. Scende solo lei: da lassù la città si guarda, non si salva."]
+      },
+      sospetto: {
+        ok: ["Malumore si finge acquirente col cappello da pescatore: {A} gli vende un pozzo «con vista» e ci entra.",
+          "Allarme! {A} mostra le chiavi, «visita urgente!», e sparisce dietro la prima porta del mazzo."],
+        perde: ["{A} parte in mantello dal balcone di un attico in vendita: le foto dell'annuncio fanno il resto."],
+        ferito: ["{A} sale sei piani a piedi con Malumore per non tradirsi: fiatone da mantice."],
+        male: ["{A} si innamora di un monolocale con divano: lo tiene per sé, e il mantello diventa copridivano."]
+      } },
+    "Cameriere": { tag: "",
+      giornalista: {
+        ok: ["«Arrivo subito!» dice {A}. La cronista aspetta ancora con la penna in mano, al terzo cameriere diverso.",
+          "La giornalista chiede il nome: {A} recita in un fiato trenta specialità del giorno, e lei prende la lasagna."],
+        perde: ["{A} posa il conto e insieme la maschera, che era nel taschino: la cronista lascia la mancia e scrive."],
+        ferito: ["Per schivare il microfono {A} fa la piroetta col vassoio: minestrone tutto addosso, scotta."],
+        male: ["La giornalista lascia a {A} una mancia da favola: basta per una sdraio al mare, e il mantello resta in cucina."]
+      },
+      sospetto: {
+        ok: ["Con un tovagliolo come baffo, Malumore ordina: {A} porta il conto prima del menù, e lui sviene sulla sedia.",
+          "Allarme! {A} annuncia «vado a chiedere in cucina» e scompare per l'ora classica di ogni ristorante."],
+        perde: ["{A} parte in mantello col grembiule del locale: la città sa dove pranzare per trovare l'eroe."],
+        ferito: ["Per convincere Malumore di essere al lavoro {A} porta dodici piatti in equilibrio: schiena a punto di domanda."],
+        male: ["{A} si siede per una volta al tavolo invece di servire e non si alza più: il mantello diventa tovagliolo."]
+      } },
+    "Fruttivendola": { tag: "r",
+      giornalista: {
+        ok: ["La cronista domanda, {A} urla più forte «tre chili di pesche a due euro!»: intervista sommersa.",
+          "{A} le riempie il sacchetto di omaggi fino a quando la giornalista ha le braccia occupate, addio microfono."],
+        perde: ["{A} si china a bussare un cocomero e la calzamaglia spunta dal grembiule: la cronista fa click."],
+        ferito: ["{A} si nasconde dalla cronista dietro la piramide di arance, che crolla: faccia a spremuta."],
+        male: ["La cronista regala a {A} un cocomero da venti chili: per finirlo ci vuole l'estate, e poi i fichi."]
+      },
+      sospetto: {
+        ok: ["Con la retina per capelli Malumore si finge cliente: {A} gli pesa anche la parrucca e lui si offende.",
+          "Allarme! {A} lancia «fragole a metà prezzo!» alla folla e, dietro la calca, sguscia via."],
+        perde: ["{A} corre via in mantello col nome del banco cucito sopra: il mercato intero indica."],
+        ferito: ["{A} porta dieci casse di meloni per sembrare al lavoro davanti a Malumore: reni di pastafrolla."],
+        male: ["{A} assaggia un fico al sole, poi il secondo: pennichella dietro il banco, mantello a fare ombra."]
+      } },
     "Statua Vivente": { tag: "",
       giornalista: {
         ok: ["{A} resta immobile tre ore sul piedistallo. La giornalista intervista il lampione accanto.",
@@ -3955,6 +8719,456 @@ window.SG_ASTA_SUPERPOTERI = {
         perde: ["{A} vola via lasciando l'arnia aperta in piazza: multa, sequestro delle api e mestiere finito."],
         ferito: ["{A} cala il velo per non farsi riconoscere da Malumore, ma dentro c'è un'ape: orecchio gonfio."],
         male: ["{A} scopre che smielare è il lavoro più dolce del mondo: da oggi il mantello filtra il miele."]
+      } },
+    "Domatrice di Pulci": { tag: "",
+      giornalista: {
+        ok: ["La giornalista si avvicina con la lente: le pulci di {A} le saltano sul collo e lei scappa grattandosi.",
+          "{A} le fa guardare il triplo salto mortale: un'ora a fissare il nulla, e la domanda evapora."],
+        perde: ["Sotto la lente la giornalista vede una pulce che sventola una mascherina di {A} in miniatura."],
+        ferito: ["Per non parlare {A} si mette le pulci nel maglione: prurito che non passa nemmeno di notte."],
+        male: ["La giornalista porta il circo in televisione: tournée mondiale, {A} riempie la valigia e molla il mantello."]
+      },
+      sospetto: {
+        ok: ["Malumore si siede in prima fila: {A} fa fare alle pulci il salto della morte dritto nei suoi baffi finti.",
+          "All'allarme {A} urla «è scappata Ginetta!» e corre fuori a quattro zampe. Nessuno vuole pestarla."],
+        perde: ["{A} fugge all'allarme e lascia aperto il circo: le pulci traslocano sul pubblico, spettacolo vietato."],
+        ferito: ["{A} spia Malumore da sotto un tendone grande come un fazzoletto: collo storto per giorni."],
+        male: ["La pulce più brava si rompe una zampetta: {A} sta al suo capezzale e il mantello diventa lettino."]
+      } },
+    "Regina del Burraco": { tag: "",
+      giornalista: {
+        ok: ["La giornalista disturba la mano di {A}: tre signore del circolo la fissano, e lei esce a marcia indietro.",
+          "La giornalista chiede di Malumore: {A} dice «sto chiudendo» e nessuno ha più diritto di parlare."],
+        perde: ["La giornalista legge il segnapunti: tra le mani di {A} c'è scritto «salvare città, ore 18»."],
+        ferito: ["{A} si alza di scatto per evitare la domanda e si ribalta il tavolo sul piede: torneo da zoppi."],
+        male: ["La giornalista titola sul torneo: {A} punta al campionato regionale e il mantello fa da tovaglia verde."]
+      },
+      sospetto: {
+        ok: ["Malumore si siede in coppia con {A} e cala la carta sbagliata: le signore lo inseguono fino al parco.",
+          "All'allarme {A} dice «vado a incipriarmi il naso» con dodici carte in mano. Nessuna signora obietta."],
+        perde: ["{A} molla il torneo a metà per l'allarme: il circolo ritira la tessera e il soprannome."],
+        ferito: ["{A} gioca fino all'alba per trattenere Malumore: vista doppia e tutte le donne di cuori uguali."],
+        male: ["{A} fa burraco pulito con due jolly: un momento così non ritorna, meglio ritirarsi sul divano."]
+      } },
+    "Volantinaio Vestito da Hot Dog": { tag: "",
+      giornalista: {
+        ok: ["La giornalista interroga mezza piazza e salta {A}: chi cerca un eroe non guarda un wurstel di due metri.",
+          "{A} le porge un volantino, poi un altro, poi cento: la giornalista sparisce sotto la pila."],
+        perde: ["Il panino di {A} si apre sul più bello: tra pane e senape spunta la calzamaglia, e la giornalista scatta."],
+        ferito: ["{A} scappa dalla giornalista, e un bassotto affamato insegue: morso al wurstel, proprio dietro."],
+        male: ["La giornalista manda in onda il wurstel che balla: {A} diventa la mascotte della città, a tempo pieno."]
+      },
+      sospetto: {
+        ok: ["Malumore vuole un volantino: {A} gli spruzza la senape di gommapiuma sul naso e lui va a lavarsi.",
+          "All'allarme {A} dice «finisco i volantini» e scappa saltellando: un hot dog in fuga non fa notizia."],
+        perde: ["{A} si sfila il costume per correre e lo abbandona in piazza: tutti riconoscono chi c'era dentro."],
+        ferito: ["Per non farsi vedere da Malumore {A} resta nel panino al sole di agosto: cottura al dente."],
+        male: ["Il chiosco offre a {A} il turno fisso con bibita gratis: il mantello diventa la tovaglia."]
+      } },
+    "Animatrice del Villaggio": { tag: "r",
+      giornalista: {
+        ok: ["La giornalista apre bocca, {A} grida «trenino!» al microfono: la trascinano in tre giri di piscina.",
+          "{A} mette la giornalista a fare acquagym col taccuino in mano: esce senza appunti e senza fiato."],
+        perde: ["{A} fa il ballo del tricheco e la maglietta sale: sotto c'è il costume, e la giornalista è in prima fila."],
+        ferito: ["Per non rispondere {A} fa venti volte il ballo di gruppo di fila: ginocchia cigolanti."],
+        male: ["La giornalista elegge il villaggio il migliore d'Italia: stagione estiva infinita, {A} non va più via."]
+      },
+      sospetto: {
+        ok: ["Malumore si finge turista in vestaglia: {A} lo porta a fare il gioco aperitivo e lui si nasconde in camera.",
+          "All'allarme {A} annuncia «caccia al tesoro!» e corre: trenta turisti dietro, nessuno capisce niente."],
+        perde: ["{A} lascia il ballo per l'allarme: i turisti fanno sciopero sotto il palco e il villaggio caccia."],
+        ferito: ["{A} canta al microfono per coprire la fuga e ci mette troppo cuore: voce da raganella."],
+        male: ["Un pensionato vince a bocce per la prima volta e abbraccia {A}: questo è eroismo, e si fa senza mantello."]
+      } },
+    "Giudice di Talent": { tag: "",
+      giornalista: {
+        ok: ["Alla prima domanda {A} preme il pulsante rosso: «Per me è un no». La giornalista se ne va a testa bassa.",
+          "{A} si gira con la poltrona e resta di spalle: la giornalista parla allo schienale fino a sera."],
+        perde: ["La truccatrice toglie il cerone a {A} in diretta e spuntano i segni della maschera: tutti capiscono."],
+        ferito: ["{A} fa girare la poltrona come una giostra per non rispondere: mal di mare fino a cena."],
+        male: ["La giornalista propone tre talent insieme: con tanti no da dire, {A} non ha più una sera libera."]
+      },
+      sospetto: {
+        ok: ["Malumore si presenta come cantante: {A} gli dice «no» e lui scappa in lacrime a studiare canto.",
+          "All'allarme {A} annuncia «pubblicità!» e sparisce: la regia manda gli spot per venti minuti."],
+        perde: ["{A} lascia la finale per l'allarme: il microfono resta acceso, si sente tutto e la rete taglia il posto."],
+        ferito: ["{A} si butta sotto il bancone per sfuggire a Malumore e centra il pulsante con la fronte: stampo rosso."],
+        male: ["Un bambino con l'ocarina commuove {A}: da stasera gira le sagre a cercare talenti, senza mantello."]
+      } },
+    "Wrestler Mascherato": { tag: "",
+      giornalista: {
+        ok: ["La giornalista vuole smascherare {A}: sotto la maschera da ring c'è un'altra maschera, e lei si arrende.",
+          "La giornalista chiede il nome: {A} urla «Il Ciclone del Condominio!» e la folla copre ogni domanda."],
+        perde: ["{A} scambia le maschere in spogliatoio e sale sul ring con quella da eroe: il pubblico fa due più due."],
+        ferito: ["Per intimidire la giornalista {A} salta dalle corde a mossa finta, ma il tappeto era vero: schiena a tavola."],
+        male: ["La giornalista lancia {A} in un tour di trenta palazzetti: applausi ogni sera, e Malumore chi lo vede?"]
+      },
+      sospetto: {
+        ok: ["Malumore si finge arbitro: {A} gli fa una mossa finta e lui, per la paura, si butta a terra e conta da solo.",
+          "All'allarme {A} fa il ruggito del personaggio e scappa dal ring: fa parte del copione."],
+        perde: ["{A} lascia il match per l'allarme: il pubblico fischia, e la federazione brucia il nome d'arte."],
+        ferito: ["{A} si lascia sollevare in aria da un collega per sembrare al lavoro, e poi cade: fondoschiena piatto."],
+        male: ["Il palazzetto intero grida il nome d'arte di {A}: con un tifo così, il mantello va in soffitta."]
+      } },
+    "Gladiatore per Turisti": { tag: "",
+      giornalista: {
+        ok: ["La giornalista chiede chi sia l'eroe: {A} le mette l'elmo in testa e le fa pagare la foto.",
+          "{A} le punta la spada di plastica e parla solo in latino inventato. La giornalista ringrazia e va."],
+        perde: ["Una folata alza il gonnellino di {A}: sotto, la calzamaglia da eroe. La giornalista aveva lo zoom."],
+        ferito: ["{A} scappa in sandali sui sampietrini con l'elmo che copre gli occhi: fontanella in pieno stomaco."],
+        male: ["La giornalista mette {A} in copertina: comitive da tutto il mondo, e il mantello diventa toga."]
+      },
+      sospetto: {
+        ok: ["Malumore si finge turista tedesco: {A} gli fa trenta foto, sempre una ancora, fino a sera.",
+          "All'allarme {A} grida «i leoni!» e corre via con lo scudo: i turisti applaudono, era compreso nel prezzo."],
+        perde: ["{A} molla un pullman di turisti a metà foto e vola: nel filmino di tutti si vede tutto."],
+        ferito: ["In attesa che Malumore se ne vada, {A} sta in gonnellino al gelo: ginocchia viola."],
+        male: ["Un turista lascia a {A} la mancia in pizza: meglio un gonnellino a pancia piena che un mantello."]
+      } },
+    "Studente Fuori Corso": { tag: "",
+      giornalista: {
+        ok: ["La giornalista fa domande: {A} le mostra il libretto, undicesimo anno, e lei scappa per pietà.",
+          "La giornalista cerca un eroe e vede {A} dormire sul vassoio della mensa: passa oltre."],
+        perde: ["La giornalista sfoglia gli appunti di {A}: nessuna lezione, solo disegni di sé con la maschera."],
+        ferito: ["{A} finge di studiare davanti alla giornalista per sei ore filate: occhi rossi a fanale."],
+        male: ["La giornalista scrive l'inchiesta sui fuori corso: {A} diventa testimonial della mensa e si ferma lì."]
+      },
+      sospetto: {
+        ok: ["Malumore si finge professore: {A} gli porta la tesi di cinquecento pagine e lui fugge dall'appello.",
+          "All'allarme {A} dice «ho un esame» e corre fuori: nessuno ci crede, e proprio per questo nessuno ferma."],
+        perde: ["{A} molla l'esame per l'allarme proprio mentre stava per passarlo: l'ateneo cancella la matricola."],
+        ferito: ["{A} si mette nello scaffale della biblioteca per evitare Malumore: polvere e sternuti a raffica."],
+        male: ["{A} dà l'ultimo esame per sbaglio e si laurea: la festa dura un mese e il mantello resta appeso."]
+      } },
+    "Voce degli Annunci in Stazione": { tag: "r",
+      giornalista: {
+        ok: ["La giornalista chiede dell'eroe: {A} annuncia il suo treno al binario 14 e lei corre via con la valigia.",
+          "{A} copre ogni domanda con «allontanarsi dalla linea gialla»: la giornalista obbedisce fino a casa."],
+        perde: ["{A} dimentica il microfono acceso mentre infila la maschera: l'intera stazione sente il nome."],
+        ferito: ["{A} urla annunci finti per depistare la giornalista finché la voce finisce: ora parla a fischi."],
+        male: ["La giornalista scrive che quella voce calma la gente: {A} finisce in radio la notte, senza mantello."]
+      },
+      sospetto: {
+        ok: ["Malumore si finge viaggiatore: {A} annuncia il suo treno per la Siberia e lui sale a controllare.",
+          "All'allarme {A} fa partire un annuncio registrato di quaranta minuti e sgattaiola via."],
+        perde: ["Malumore chiede un'informazione a {A} e riconosce la voce che gli urlava «fermo!» dai tetti."],
+        ferito: ["{A} si nasconde da Malumore dentro un carrello dei bagagli, che parte in discesa: ossa frullate."],
+        male: ["{A} annuncia un treno in orario e la folla piange di gioia: un successo così vale più di un mantello."]
+      } },
+    "Ballerina di Flamenco": { tag: "r",
+      giornalista: {
+        ok: ["La giornalista fa domande: {A} batte i tacchi a ogni sillaba finché lei grida «basta» e se ne va.",
+          "{A} nasconde il costume sotto le balze e la giornalista cerca tra i volant per un'ora, poi rinuncia."],
+        perde: ["In una giravolta la gonna di {A} si alza e sotto c'è la calzamaglia: olé, e foto in prima pagina."],
+        ferito: ["{A} sbatte i tacchi per coprire le domande fino a sfinimento: piante dei piedi in fiamme."],
+        male: ["La giornalista propone un tour in Andalusia: {A} parte col ventaglio e senza il mantello."]
+      },
+      sospetto: {
+        ok: ["Malumore si finge chitarrista stonato: {A} gli dà un colpo di ventaglio sulle corde e lui scappa.",
+          "All'allarme {A} fa una giravolta finale dietro le quinte, e nel fruscio delle balze non c'è più."],
+        perde: ["{A} fugge dal tablao a metà numero con le nacchere in tasca: la sala è furiosa e il contratto finisce."],
+        ferito: ["{A} balla senza sosta per tenere Malumore incollato alla sedia: caviglie a salsiccia."],
+        male: ["Malumore grida «olé!» e si innamora del ballo: {A} lo tiene in platea ogni sera, e la città respira."]
+      } },
+    "Poeta Incompreso": { tag: "",
+      giornalista: {
+        ok: ["La giornalista fa una domanda: {A} risponde in ottocento rime. Alla terza strofa lei corre via.",
+          "{A} le dedica un'ode al suo microfono: la giornalista spegne tutto e finge una telefonata."],
+        perde: ["Nel quaderno di {A} la giornalista legge «Io, di notte, mascherina»: per una volta capisce la poesia."],
+        ferito: ["{A} declama fuggendo senza guardare, la sciarpa si impiglia in un cancello: collo da tartaruga."],
+        male: ["La giornalista pubblica i versi e li comprano in due: per {A} è un trionfo, ora vive di sonetti."]
+      },
+      sospetto: {
+        ok: ["Malumore si finge editore: {A} gli legge il poema intero e lui firma qualsiasi cosa pur di andarsene.",
+          "All'allarme {A} grida «l'ispirazione!» ed esce a sciarpa spiegata. Nessuno insegue un'ispirazione."],
+        perde: ["{A} fugge a metà reading e dimentica il quaderno: la bozza dice chi c'è sotto la maschera."],
+        ferito: ["{A} recita per trattenere Malumore tre ore senza bere: gola che gratta come carta vetrata."],
+        male: ["Malumore piange a un sonetto e ne vuole un altro ogni giorno: {A} fa il poeta di corte, basta mantello."]
+      } },
+    "Inventore di Cose Inutili": { tag: "",
+      giornalista: {
+        ok: ["La giornalista nota il mantello: {A} dice «è un prototipo di tenda da doccia» e le regala il modello.",
+          "{A} accende il cucchiaio con la ventola: la giornalista si prende il brodo in faccia e va a cambiarsi."],
+        perde: ["La giornalista legge sul tavolo il brevetto firmato {A}: «cabina per cambiarsi e volare in tre secondi»."],
+        ferito: ["{A} fa esplodere i coriandoli per distrarla: ne ha in gola, nelle orecchie, ovunque."],
+        male: ["La giornalista presenta in tv l'ombrello che piove: un'azienda lo compra a pallet, {A} è a posto a vita."]
+      },
+      sospetto: {
+        ok: ["Malumore si finge investitore: {A} gli allaccia le scarpe automatiche e lui parte dritto oltre il confine.",
+          "All'allarme {A} dice «la macchina delle bolle è impazzita!» ed esce correndo. Nessuno vuole vederla."],
+        perde: ["{A} fugge lasciando accesa la macchina delle uova: trecento frittate sul muro e il garage è sfrattato."],
+        ferito: ["{A} prova il cappello che dà buffetti, per fingersi al lavoro davanti a Malumore: guance gonfie."],
+        male: ["{A} inventa il divano che gratta la schiena da solo: ci si sdraia e il mantello resta dov'è."]
+      } },
+    "Imbucato ai Matrimoni": { tag: "",
+      giornalista: {
+        ok: ["La giornalista chiede chi sia: «Parente dello sposo», dice {A}, e la trascina nel trenino.",
+          "{A} le mette in mano il microfono per il brindisi: la giornalista deve improvvisare davanti a duecento."],
+        perde: ["La giornalista guarda le foto del matrimonio: dietro gli sposi {A} si sta mettendo la maschera."],
+        ferito: ["{A} si nasconde dalla giornalista sotto il tavolo della torta: tre piani di panna in testa."],
+        male: ["La giornalista presenta a {A} una wedding planner: trecento inviti veri l'anno, chi ha più tempo di volare?"]
+      },
+      sospetto: {
+        ok: ["Malumore si finge cameriere: {A} si alza e brinda a lui, e tutti lo abbracciano fino a soffocarlo.",
+          "All'allarme {A} grida «lancio del bouquet!» e nella mischia scivola via senza farsi notare."],
+        perde: ["{A} vola via al taglio della torta: lo sposo fa l'appello e nessun tavolo ha mai avuto quel parente."],
+        ferito: ["Per non dare nell'occhio a Malumore {A} balla ogni liscio con ogni zia: piedi gonfi come panettoni."],
+        male: ["La zia della sposa prende in simpatia {A}: pranzo da lei ogni domenica, mantello usato come tovagliolo."]
+      } },
+    "Cacciatore di Fantasmi": { tag: "",
+      giornalista: {
+        ok: ["La giornalista pedina {A} di notte: sente catene, vede un lenzuolo muoversi e scappa senza taccuino.",
+          "La giornalista fa domande: {A} le punta la torcia e sussurra «dietro di lei». Non si volta, fugge."],
+        perde: ["La giornalista apre lo zaino strano di {A}: dentro niente spettri, solo calzamaglia e maschera."],
+        ferito: ["{A} si chiude in soffitta per evitare la giornalista e cammina sul rastrello: manico in faccia."],
+        male: ["La giornalista chiede di {A} a un castello infestato: c'è lavoro per trent'anni, mantello in cantina."]
+      },
+      sospetto: {
+        ok: ["Malumore si finge fantasma con un lenzuolo: {A} lo aspira con l'aspirapolvere e gli resta solo la testa.",
+          "All'allarme {A} dice «l'ectoplasma!» e corre fuori con lo zaino. Nessuno fa domande a uno così."],
+        perde: ["{A} fugge lasciando l'aspirapolvere acceso nella sala del sindaco: aspira la parrucca, contratto finito."],
+        ferito: ["{A} si avvolge nelle catene per fingersi spettro davanti a Malumore e non le scioglie più per ore."],
+        male: ["{A} incontra un fantasma vero che gioca a carte e si siede: partita infinita, niente più mantello."]
+      } },
+    "Sonnambulo": { tag: "",
+      giornalista: {
+        ok: ["La cronista trova {A} sul tetto in costume: braccia tese, occhi chiusi, russa. «Mai svegliare», e se ne va.",
+          "La giornalista chiede di ieri notte: {A} le cammina incontro in pigiama, braccia avanti, finché lei arretra."],
+        perde: ["La cronista accende la torcia in piena notte: {A} si sveglia di botto col mantello addosso, sul campanile."],
+        ferito: ["{A} finge il sonno per non rispondere e va dritto in un palo: fronte a timbro."],
+        male: ["{A} recita il sonno così bene che si addormenta davvero: sogni splendidi, e il mantello fa da lenzuolo."]
+      },
+      sospetto: {
+        ok: ["Malumore, col berretto da notte sopra i baffi finti, controlla: {A} gli sbadiglia addosso e lui si assopisce.",
+          "Allarme nel cuore della notte: {A} esce a braccia tese, «sto dormendo», e va dritto a salvare la città."],
+        perde: ["{A} si alza per l'allarme lasciando il mantello sul cuscino per sbaglio: la zia in visita capisce tutto."],
+        ferito: ["Per non tradirsi davanti a Malumore {A} dorme in piedi tutta la notte: collo storto."],
+        male: ["{A} scopre che nessuno salva la città meglio dal letto: il mantello diventa copriletto, con orlo."]
+      } },
+    "Cavia per Creme di Bellezza": { tag: "",
+      giornalista: {
+        ok: ["La cronista mostra la foto dell'eroe: {A} oggi ha la faccia verde pistacchio, e nessun confronto regge.",
+          "{A} si ritrova un brufolo blu sul naso: la giornalista non stacca gli occhi e scorda la domanda."],
+        perde: ["La crema verde di {A} si scioglie sotto i riflettori: sotto c'è la faccia vera, e in tasca la maschera."],
+        ferito: ["{A} si inventa lì per lì una crema antigiornalista e la prova su di sé: prurito da formicaio."],
+        male: ["La crema regala a {A} un viso di velluto: ore allo specchio a salutarsi, e il mantello resta al gancio."]
+      },
+      sospetto: {
+        ok: ["Malumore, finto dermatologo coi baffi di ovatta, becca da {A} la crema arancio e scappa fosforescente.",
+          "Allarme! {A} dice «ho il prurito sperimentale», esce saltellando e nessuno vuole avvicinarsi."],
+        perde: ["{A} corre all'allarme con la crema fosforescente: una scia luminosa porta dritta dal cielo al laboratorio."],
+        ferito: ["{A} prova la lozione nuova davanti a Malumore per fare scena: guance gonfie come focacce."],
+        male: ["Una maschera al cetriolo dà a {A} un sonno da ghiro: tre giorni filati, col mantello come coperta."]
+      } },
+    "Sbandieratore": { tag: "r",
+      giornalista: {
+        ok: ["Appena la cronista si avvicina, {A} fa girare la bandiera: lei si avvolge dentro come un salame.",
+          "{A} chiama i tamburini: a ogni domanda parte un rullo, e la giornalista legge solo il labiale."],
+        perde: ["La bandiera di {A} resta sul lampione: nel salire a prenderla la casacca si strappa e spunta il costume."],
+        ferito: ["{A} lancia la bandiera in alto per distrarre la cronista e la riprende col naso."],
+        male: ["Il corteo vince il Palio grazie a {A}: si festeggia fino a ottobre, e il mantello diventa gonfalone."]
+      },
+      sospetto: {
+        ok: ["Con l'elmo di latta, Malumore vuole sfilare: {A} gli avvolge la bandiera addosso come un involtino.",
+          "Allarme! {A} lancia la bandiera in cielo, tutti guardano su, e quando ricade sul selciato la piazza è vuota."],
+        perde: ["{A} corre via in mantello col simbolo della contrada: tutta la contrada riconosce la corsa a papera."],
+        ferito: ["Davanti a Malumore {A} fa tre giri di bandiera dietro la schiena: braccio a elica tutta la sera."],
+        male: ["{A} lancia il mantello al posto della bandiera: un bis dopo l'altro, e ormai è il numero del corteo."]
+      } },
+    "Tifoso in Prima Fila": { tag: "r",
+      giornalista: {
+        ok: ["La cronista fa la domanda, {A} attacca il coro col tamburo: la curva canta, lei pure.",
+          "Con la faccia a strisce {A} è irriconoscibile: la giornalista passa oltre e intervista la mascotte."],
+        perde: ["Il sudore scioglie il colore sul viso di {A} sul maxischermo: sotto c'è la mascherina dell'eroe."],
+        ferito: ["{A} urla «forza!» in faccia alla cronista per scacciarla e resta senza un filo di voce."],
+        male: ["La squadra del cuore arriva in finale: {A} resta a soffrire in curva, col mantello come bandiera."]
+      },
+      sospetto: {
+        ok: ["Con la sciarpa sbagliata Malumore si finge tifoso: {A} fa un coro contro e la curva lo accompagna fuori.",
+          "Allarme! {A} porta sfortuna, lo sanno tutti: annuncia «vado al bar» e la curva applaude."],
+        perde: ["{A} scatta in mantello col numero sulla schiena nella ripresa in diretta: la curva canta il nome."],
+        ferito: ["{A} batte il tamburo due ore davanti a Malumore: braccia di ricotta."],
+        male: ["La squadra vince il derby con {A} in piazza: si festeggia finché il mantello resta appeso a un lampione."]
+      } },
+    "Imitatore": { tag: "",
+      giornalista: {
+        ok: ["La cronista fa la domanda, e {A} gliela rifà con la sua stessa voce. Lei risponde a se stessa per un'ora.",
+          "Al citofono {A} imita il direttore del giornale: «Basta eroi, vai a intervistare le zucche». Parte."],
+        perde: ["A forza di voci {A} non ricorda più la propria e parla con quella dell'eroe: la registrazione fa il giro."],
+        ferito: ["{A} prova il verso del gallo per scacciare la cronista: gola raschiata, voce da cancello."],
+        male: ["{A} fa dodici voci alla radio e la città ride ogni sera: l'eroe ormai esiste solo nelle imitazioni."]
+      },
+      sospetto: {
+        ok: ["Malumore, con la barba storta, chiede dell'eroe: {A} risponde con la voce della sua mamma, e lui corre a casa.",
+          "Allarme! {A} registra «un attimo, sono in bagno», lascia il nastro a ripetersi dietro la porta e vola via."],
+        perde: ["{A} corre all'allarme e grida «arrivo!» con la voce sbagliata, quella vera dell'eroe: la riconoscono tutti."],
+        ferito: ["{A} fa il verso della sirena per confondere Malumore per mezz'ora: raucedine da foca."],
+        male: ["{A} imita così bene l'eroe alle feste, tra torte e applausi, che il mantello vero non lo mette più."]
+      } },
+    "Campione di Ping Pong": { tag: "",
+      giornalista: {
+        ok: ["Ogni domanda della cronista {A} la rimanda con un colpo secco: «Lei chi è?», e via. Vince 21 a 0.",
+          "La giornalista segue la pallina che {A} fa rimbalzare sul microfono: tic toc, e si addormenta."],
+        perde: ["{A} schiaccia così forte che la maglietta sale e scopre il costume: telecamere sul punto decisivo."],
+        ferito: ["{A} scappa dalla giornalista saltando il tavolo: rete negli stinchi, ginocchia a righe."],
+        male: ["Un nonno imbattuto sfida {A} al circolo: siamo alla rivincita numero 312, la città si arrangi."]
+      },
+      sospetto: {
+        ok: ["Coi pantaloncini sopra la giacca Malumore si finge campione: {A} gli fa raccogliere palline fino a sera.",
+          "Allarme! {A} manda la pallina nel cortile, «vado io», e sparisce col passo del tergicristallo."],
+        perde: ["{A} corre all'allarme con la paletta infilata nella cintura da eroe: c'è inciso il nome, bello grande."],
+        ferito: ["{A} palleggia contro il muro per ore sotto gli occhi di Malumore: spalla in sciopero."],
+        male: ["{A} gioca contro il gatto: la pallina va sotto il letto, ci si infila a cercarla e ci si addormenta. Pace."]
+      } },
+    "Attore di Soap Opera": { tag: "",
+      giornalista: {
+        ok: ["«Chi sono? Non ricordo!» recita {A} con una pausa di venti secondi: la cronista si commuove e desiste.",
+          "La giornalista mostra la foto: {A} annuncia «è il mio gemello segreto!» e lei corre a cercare il secondo."],
+        perde: ["{A} si toglie il parrucchino per un colpo di scena: sotto c'è la maschera dell'eroe, in diretta."],
+        ferito: ["Per il gran finale {A} sviene davanti al microfono e manca il divano: osso sacro indolenzito."],
+        male: ["La giornalista scopre che {A} sa piangere a comando: contratto per mille puntate, e il mantello è finito."]
+      },
+      sospetto: {
+        ok: ["Malumore, baffo da terza puntata, piomba sul set: {A} gli urla «sei mio padre!» e lui sviene.",
+          "Sirena! {A} dichiara di avere l'amnesia, si alza ed esce. Nessuno si stupisce: succede ogni martedì."],
+        perde: ["{A} fugge in mantello prima del ciak: la scena finisce in onda, e la città fa fermo immagine."],
+        ferito: ["Davanti a Malumore {A} si dà uno schiaffo drammatico da copione: guancia da pomodoro."],
+        male: ["Il copione manda {A} a letto per tre mesi di convalescenza: lettino così comodo che gli eroi aspettano."]
+      } },
+    "Modello per Cataloghi di Pigiami": { tag: "",
+      giornalista: {
+        ok: ["La cronista arriva: {A} posa col cuscino e il sorriso fisso, e lei comincia a sbadigliare.",
+          "La giornalista mostra la foto dell'eroe: {A} le sfoglia il catalogo pagina per pagina. Lei russa."],
+        perde: ["Sul nuovo catalogo il costume di {A} spunta da sotto il pigiama a orsetti: in edicola lo vedono."],
+        ferito: ["{A} fugge dalla giornalista in pantofole di peluche sul marciapiede: scivolata sul sedere."],
+        male: ["{A} mostra alla cronista come si sbadiglia in posa e ci casca davvero: sveglia prevista per primavera."]
+      },
+      sospetto: {
+        ok: ["Con un baffo sopra la mascherina da notte Malumore controlla: {A} fa la posa del sonno e lui crolla.",
+          "Allarme! {A} annuncia «servizio in pigiama sul tetto» e va. Chi fa domande a un pigiama?"],
+        perde: ["{A} corre in mantello sopra il pigiama col codice del catalogo: cercarlo è un attimo."],
+        ferito: ["{A} resta in posa col sorriso fisso davanti a Malumore per due ore: guance incantate."],
+        male: ["Al servizio fotografico c'è un letto vero, a tre piazze: {A} ci entra, e il mantello diventa federa."]
+      } },
+    "Uomo Cannone del Circo": { tag: "r",
+      giornalista: {
+        ok: ["La cronista si sporge nel cannone col microfono: {A} dà fuoco e lei atterra sul tendone. ¦ Che scoop.",
+          "Rullo di tamburi! {A} si spara oltre il tendone a metà domanda e atterra nel furgone dei panini."],
+        perde: ["{A} atterra di testa nella rete col casco sfilato: la cronista vede la maschera a un palmo."],
+        ferito: ["{A} si spara via dalla giornalista con la mira sbagliata: piatto contro il tendone, naso schiacciato."],
+        male: ["A forza di lanci perfetti {A} diventa la stella del circo: il mantello va sul tendone, a mo' di bandiera."]
+      },
+      sospetto: {
+        ok: ["Malumore si finge assistente col costume da clown: {A} lo mette nel cannone, puntato verso casa sua.",
+          "Allarme! {A} entra nel cannone, botto, sparisce nel cielo: il pubblico applaude e nessuno si insospettisce."],
+        perde: ["{A} parte per l'allarme col cannone puntato in piazza: atterra in municipio in tuta, col nome sul petto."],
+        ferito: ["Per convincere Malumore di essere al lavoro {A} fa sette lanci: orecchie che fischiano dal botto."],
+        male: ["{A} atterra in un pagliaio soffice, c'è profumo di fieno, e non si rialza: il mantello fa da coperta."]
+      } },
+    "Assaggiatore di Gelati": { tag: "",
+      giornalista: {
+        ok: ["La cronista chiede, {A} tira fuori la lingua color puffo e risponde solo «fragola». Lei si arrende.",
+          "{A} le porge quaranta coppette, «devo finirle, mi aiuta?»: a metà la giornalista ha il freddo alla testa."],
+        perde: ["{A} scrive sul taccuino dei gusti «pistacchio e identità segreta»: la cronista legge la riga."],
+        ferito: ["Per non rispondere {A} si ficca in bocca un cucchiaio gigante: mal di testa da ghiacciaio."],
+        male: ["La giornalista sfida {A} a una coppa di sette piani: al quinto si perde la voglia di volare, e di alzarsi."]
+      },
+      sospetto: {
+        ok: ["Con un naso di cialda Malumore si finge gelataio: {A} gli dice che il suo limone sa di calzino. Piange.",
+          "Allarme! {A} annuncia «si sta sciogliendo il pistacchio!» e corre in cella, poi esce sul retro."],
+        perde: ["{A} corre all'allarme e lascia il costume nella cella dei gelati: lo servono in vetrina, tra menta e limone."],
+        ferito: ["{A} lecca per finta, poi sul serio, una pila di coni davanti a Malumore: lingua di ghiaccio."],
+        male: ["Il gusto pane e marmellata strega {A}: un cono dopo l'altro sulla panchina, mantello come tovagliolo."]
+      } },
+    "Collezionista di Gnomi da Giardino": { tag: "",
+      giornalista: {
+        ok: ["La giornalista chiede dell'eroe: {A} le presenta lo gnomo numero uno. Al numero cinquanta lei si scusa e va.",
+          "In mezzo a trecento gnomi {A} fa la posa col berretto rosso: la cronista scatta, saluta e passa oltre."],
+        perde: ["Uno gnomo di {A} porta una piccola maschera identica: la cronista la ingrandisce e confronta."],
+        ferito: ["{A} si nasconde dalla cronista tra gli gnomi e si siede su quello con la carriola: fondoschiena dolente."],
+        male: ["Arriva lo gnomo trecentouno, col mantellino: {A} gli regala il proprio e si siede a guardarlo."]
+      },
+      sospetto: {
+        ok: ["Malumore si mimetizza col berretto rosso e la barba di cotone: {A} lo innaffia, e lui starnutisce via.",
+          "Allarme! {A} lascia al suo posto uno gnomo grande come un bambino, con gli occhiali, ed esce dal cancelletto."],
+        perde: ["{A} scavalca la siepe in mantello travolgendo trenta gnomi: il vicinato accorre e vede tutto."],
+        ferito: ["{A} resta immobile tra gli gnomi davanti a Malumore tutta la mattina: scottatura a forma di cappuccio."],
+        male: ["Uno gnomo in saldo a mille chilometri: {A} parte in roulotte, e l'eroe resta a casa sull'attaccapanni."]
+      } },
+    "Mago da Crociera": { tag: "",
+      giornalista: {
+        ok: ["La cronista domanda, {A} le fa uscire un coniglio dal microfono: intervista a una bestiola muta.",
+          "«Sparisco!» annuncia {A}, e va dietro il sipario di bordo. La giornalista cerca per tutta la nave."],
+        perde: ["{A} si leva il cilindro per un inchino e ne cade la maschera dell'eroe, davanti a trecento turisti."],
+        ferito: ["{A} scompare dalla cronista nella cassa a doppio fondo, che si incastra: schiena a fisarmonica."],
+        male: ["La nave passa sulle isole: {A} fa giochi di carte al tramonto, e il mantello fa da tovaglia verde."]
+      },
+      sospetto: {
+        ok: ["Con un turbante di asciugamani, Malumore si finge volontario: {A} lo taglia in due coi fazzoletti. Scappa.",
+          "Allarme! {A} agita la bacchetta, fumo, «ta-da!», e sul palco resta solo una colomba."],
+        perde: ["Per fare in fretta {A} usa la cassa magica: si riapre in mezzo al salone, col costume già addosso."],
+        ferito: ["{A} tira fuori mille foulard dalla manica per distrarre Malumore: braccio intrecciato."],
+        male: ["Il coniglio di {A} fa dodici piccoli nel mantello: tra carote e biberon non resta tempo per gli eroi."]
+      } },
+    "Allevatore di Lumache": { tag: "",
+      giornalista: {
+        ok: ["La cronista chiede il nome: {A} risponde alla velocità delle lumache, e al secondo giorno lei molla.",
+          "Le lumache di {A} scalano la giornalista e la riempiono di bava: registratore muto, intervista finita."],
+        perde: ["La cronista segue la scia di bava fino al cassetto di {A}: dentro c'è il costume, lucidissimo."],
+        ferito: ["{A} scappa dalla giornalista e scivola sulla bava: schiena a terra per la figuraccia."],
+        male: ["La lumaca di {A} vince il Gran Premio e si addormenta sul mantello: guai a chi prova a sfilarlo."]
+      },
+      sospetto: {
+        ok: ["Malumore si traveste da lattuga gigante: {A} libera le lumache e lui perde le foglie scappando.",
+          "Allarme! {A} annuncia «evasione in serra!», tre metri all'ora, e esce a inseguirle. Ci vorrà molto."],
+        perde: ["{A} corre via in mantello e lascia il cancello aperto: le lumache disegnano il nome dell'eroe sul muro."],
+        ferito: ["Per annoiare Malumore {A} segue le lumache in ginocchio tutto il pomeriggio: gambe bloccate a squadra."],
+        male: ["{A} fissa una lumaca che scala un gambo per tre ore e perde la fretta: le imprese possono aspettare."]
+      } },
+    "Naufrago di un Reality": { tag: "",
+      giornalista: {
+        ok: ["La cronista chiede dell'eroe: {A} corre nel confessionale e parla di cocco per tre ore. Lei molla.",
+          "{A} nomina la giornalista per l'eliminazione: il pubblico vota, e lei esce dall'isola in gommone."],
+        perde: ["Nella notte la telecamera a infrarossi inquadra {A} che si cuce la maschera: tutta l'Italia guarda."],
+        ferito: ["{A} si arrampica sulla palma per evitare la cronista e un cocco risponde in testa."],
+        male: ["Il pubblico vota {A} al trono dell'isola: foglie di palma, amaca, cocco fresco. Chi torna in città?"]
+      },
+      sospetto: {
+        ok: ["Con una foglia di fico sul naso Malumore si finge concorrente: {A} lo nomina e la tribù lo caccia.",
+          "Allarme! {A} annuncia «ho fame, vado a pesca», e la regia non sa più dove inquadrare."],
+        perde: ["{A} scappa dal set in mantello: il montaggio lo manda in prima serata col nome sotto."],
+        ferito: ["{A} mangia solo cocco per due giorni davanti a Malumore: pancia che fa glu glu."],
+        male: ["{A} scopre che l'isola di cartone ha il mare vero a fianco: un'amaca, e del mantello non si parla più."]
+      } },
+    "Arrotino col Megafono": { tag: "r",
+      giornalista: {
+        ok: ["La cronista domanda, {A} attacca «Donne, è arrivato l'arrotino!»: resta solo il megafono in onda.",
+          "{A} propone alla cronista di affilarle pure le forbici, col megafono: lei firma una liberatoria e fugge."],
+        perde: ["{A} dimentica il megafono acceso mentre infila la maschera: tutto il quartiere sente il nome."],
+        ferito: ["{A} urla nel megafono per coprire la cronista con la cornetta sull'orecchio: timpani a tamburo."],
+        male: ["{A} aggiusta un ombrello alla cronista, poi alla via: ora il mantello serve a lucidare le forbici."]
+      },
+      sospetto: {
+        ok: ["Malumore, in vestaglia e bigodini, porta un mestolo da affilare: {A} alza il megafono e lui scappa.",
+          "Allarme! {A} lascia il disco «arrotino» in loop sul furgoncino che va piano da solo e sparisce dal retro."],
+        perde: ["Il furgoncino di {A} gira col portellone spalancato, e il costume sventola dal megafono: tutti vedono."],
+        ferito: ["Per convincere Malumore {A} arrota lame tre ore di fila: polsi che scattano da soli."],
+        male: ["Andare a passo d'uomo col furgone, salutando tutti, piace a {A} più del volo: mantello sul sedile."]
+      } },
+    "Barzellettiere da Bar": { tag: "",
+      giornalista: {
+        ok: ["«Sei tu l'eroe?» «Sì» risponde {A}: la cronista ride un quarto d'ora e se ne va convinta di no.",
+          "{A} attacca la storia del fantasma formaggino per la settima volta: la giornalista paga il conto e scappa."],
+        perde: ["La cronista ride, poi legge il costume che {A} usa come grembiule del bar: fine dello scherzo."],
+        ferito: ["{A} ride della propria battuta per seminare la cronista e si strozza con una nocciolina."],
+        male: ["La cronista ride così tanto che {A} giura di raccontarle tutte: sono undicimila, addio imprese."]
+      },
+      sospetto: {
+        ok: ["Malumore si finge avventore col naso di gomma: {A} attacca la storia infinita e lui fugge al secondo atto.",
+          "Allarme! {A} dice «vado a salvare la città» ridendo: nessuno crede, e la sedia resta lì, tranquilla."],
+        perde: ["{A} esce in mantello gridando «stavolta è vero!»: il bar intero va a vedere, ed è vero."],
+        ferito: ["{A} racconta venti barzellette di fila a Malumore per trattenerlo: gola di cartavetro."],
+        male: ["Il bar dedica a {A} il tavolino in fondo, con tanto di targa: un monumento così non si lascia mai vuoto."]
       } }
   },
 
@@ -4214,7 +9428,7 @@ window.SG_ASTA_MONDI.superpoteri = {
   finale: "potere",   // chi resta alla fine salva la città grazie al suo potere (le frasi «finale» dell'oggetto)
   inc: { arma: "potere", comp: "spalla" },
   duello: { tipo: "resa", nome: "La resa dei conti", e: "🎬", corsa: "identita", scaletta: "potere" },
-  N: {"ok":{"A":0.9,"B":0.62,"C":0.34,"":0.3},"male":{"A":0.02,"B":0.1,"C":0.22,"":0.34},"ferito":0.1,"sale":0.035,"pesante":0.08,"rumore":2,"attSceso":0.5,"pesoBase":0.5,"pesoForza":0.08,"pesoAtt":0.45,"quanti":0.85,"grazia":2,"maledetta":1,"graziaPochi":3,"quantiDopo":0.8,"libero":0.25,"folla":8,"saleFolla":0.047,"chiude":0.65,"peso":{"pochi":{"arma":0.69,"rifugio":1.1,"trasporto":1.47,"compagno":0.9,"potere":0.714,"spalla":1.077,"covo":1.435,"identita":1.015},"medi":{"arma":0.72,"rifugio":1.3,"trasporto":1.08,"compagno":0.99,"potere":0.815,"spalla":1.071,"covo":1.261,"identita":1.093},"tanti":{"arma":0.88,"rifugio":1.01,"trasporto":1.25,"compagno":0.9,"potere":0.818,"spalla":1.02,"covo":1.212,"identita":1.19}},"fasi":10,"eventi":{"incontro":0.34,"incDa":1,"incGiorni":1,"allea":0.2,"ruba":0.7,"difArma":0.06,"difComp":{"A":0.12,"B":0.06,"C":-0.12},"alleaOk":0.15,"alleaMale":0.06,"elicottero":0.4,"elDa":2,"elSpan":4,"vantaggio":1}},
+  N: {"ok":{"A":0.9,"B":0.62,"C":0.34,"":0.3},"male":{"A":0.02,"B":0.1,"C":0.22,"":0.34},"ferito":0.1,"sale":0.035,"pesante":0.08,"rumore":2,"attSceso":0.5,"pesoBase":0.5,"pesoForza":0.08,"pesoAtt":0.45,"quanti":0.85,"grazia":2,"maledetta":1,"graziaPochi":3,"quantiDopo":0.8,"libero":0.25,"folla":8,"saleFolla":0.047,"chiude":0.65,"peso":{"pochi":{"arma":0.69,"rifugio":1.1,"trasporto":1.47,"compagno":0.9,"potere":0.679,"spalla":1.081,"covo":1.465,"identita":1.016},"medi":{"arma":0.72,"rifugio":1.3,"trasporto":1.08,"compagno":0.99,"potere":0.836,"spalla":1.082,"covo":1.226,"identita":1.096},"tanti":{"arma":0.88,"rifugio":1.01,"trasporto":1.25,"compagno":0.9,"potere":0.861,"spalla":1.075,"covo":1.186,"identita":1.118}},"fasi":10,"eventi":{"incontro":0.34,"incDa":1,"incGiorni":1,"allea":0.2,"ruba":0.7,"difArma":0.06,"difComp":{"A":0.12,"B":0.06,"C":-0.12},"alleaOk":0.15,"alleaMale":0.06,"elicottero":0.4,"elDa":2,"elSpan":4,"vantaggio":1}},
   testi: {
     fasi: ["Episodio 1", "Episodio 2", "Episodio 3", "Episodio 4", "Episodio 5", "Episodio 6", "Episodio 7", "Episodio 8", "Episodio 9", "Episodio 10"], fasiDuello: "L'ultimo episodio", faseIcona: "🦸",
     posto: { potere: "⚡ Potere", spalla: "🐕 Spalla", covo: "🏚️ Covo", identita: "🎭 Identità" },
