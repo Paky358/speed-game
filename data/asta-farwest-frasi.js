@@ -11427,7 +11427,7 @@ window.SG_ASTA_FARWEST = {
    "tag": "r",
    "saloon": {
     "ok": [
-     "Il fabbro piega a mani nude l'attizzatoio: i litiganti tacciono e {A} finisce la torta.",
+     "Il fabbro piega con due dita l'attizzatoio: i litiganti tacciono e {A} finisce la torta.",
      "Il fabbro vince la gara di braccio di ferro e il premio è il conto di {A} pagato."
     ],
     "scappa": [
