@@ -34,7 +34,18 @@
         { nome: "Borraccia Termica", emoji: "🧉", f: "acqua" },
         { nome: "Torcia Subacquea", emoji: "🔦", f: "luce" },
         { nome: "Sacco di Riso", emoji: "🍚", f: "cibo" },
-        { nome: "Pentola d'Acciaio", emoji: "🍲", f: "pentole" }
+        { nome: "Pentola d'Acciaio", emoji: "🍲", f: "pentole" },
+        { nome: "Bussola da Marinaio", emoji: "🧭" },
+        { nome: "Zanzariera", emoji: "🦟" },
+        { nome: "Sacco a Pelo", emoji: "🛌", f: "letto" },
+        { nome: "Semi per l'Orto", emoji: "🌱" },
+        { nome: "Cassa di Acqua Minerale", emoji: "🚰", f: "acqua" },
+        { nome: "Giubbotto di Salvataggio", emoji: "🦺" },
+        { nome: "Impermeabile da Marinaio", emoji: "🧥", f: "vestiti" },
+        { nome: "Lente d'Ingrandimento", emoji: "🔍" },
+        { nome: "Cassa di Arance", emoji: "🍊", f: "cibo" },
+        { nome: "Generatore a Benzina", emoji: "⛽" },
+        { nome: "Gabbia con Due Galline", emoji: "🐔" }
       ],
       B: [
         { nome: "Valigia di un Altro Passeggero", emoji: "🧳", f: "bagagli" },
@@ -60,7 +71,17 @@
         { nome: "Barattolo di Miele", emoji: "🍯", f: "cibo" },
         { nome: "Stivali di Gomma", emoji: "🥾", f: "piedi" },
         { nome: "Scacchiera", emoji: "♟️", f: "giochi" },
-        { nome: "Megafono dell'Animatore", emoji: "📣" }
+        { nome: "Megafono dell'Animatore", emoji: "📣" },
+        { nome: "Carrello dei Bagagli", emoji: "🛒", f: "bagagli" },
+        { nome: "Moka", emoji: "☕", f: "pentole" },
+        { nome: "Cappello di Paglia", emoji: "👒" },
+        { nome: "Retino per Farfalle", emoji: "🦋" },
+        { nome: "Bicicletta Pieghevole", emoji: "🚲" },
+        { nome: "Dizionario", emoji: "📚" },
+        { nome: "Vassoio d'Argento", emoji: "🥈" },
+        { nome: "Scopa", emoji: "🧹" },
+        { nome: "Prosciutto Intero", emoji: "🍖", f: "cibo" },
+        { nome: "Tanica Vuota", emoji: "🛢️", f: "acqua" }
       ],
       C: [
         { nome: "Telecomando della Tv", emoji: "📺" },
@@ -82,13 +103,26 @@
         { nome: "Pigiama di Flanella", emoji: "🥱", f: "vestiti" },
         { nome: "Spazzolino Elettrico", emoji: "🦷" },
         { nome: "Calcolatrice", emoji: "🧮" },
-        { nome: "Palla di Vetro con la Neve", emoji: "❄️" }
+        { nome: "Palla di Vetro con la Neve", emoji: "❄️" },
+        { nome: "Chiave della Cabina", emoji: "🔑" },
+        { nome: "Cuffie Senza Telefono", emoji: "🎧" },
+        { nome: "Cubo Rompicapo", emoji: "🧩", f: "giochi" },
+        { nome: "Bigodini", emoji: "💇" },
+        { nome: "Menu del Ristorante", emoji: "🍽️" },
+        { nome: "Piantina Grassa", emoji: "🌵" },
+        { nome: "Nano da Giardino", emoji: "🧙" },
+        { nome: "Bolle di Sapone", emoji: "🧼" },
+        { nome: "Tacchi a Spillo", emoji: "👠", f: "piedi" },
+        { nome: "Bilancia Pesapersone", emoji: "⚖️" },
+        { nome: "Dentiera di Scorta", emoji: "😁" },
+        { nome: "Cartello «Non Disturbare»", emoji: "⛔" },
+        { nome: "Sturalavandini", emoji: "🚽" }
       ]
     },
     {
       nome: "Il Riparo", icona: "⛺",
       A: [
-        { nome: "Grotta sulla Spiaggia", emoji: "🕳️" },
+        { nome: "Grotta sulla Spiaggia", emoji: "🕳️", f: "grotta" },
         { nome: "Casa sulla Palma", emoji: "🌳", f: "casa" },
         { nome: "Vecchio Faro", emoji: "🗼", f: "torre" },
         { nome: "Relitto del Galeone", emoji: "🏴‍☠️", f: "relitto" },
@@ -107,7 +141,20 @@
         { nome: "Mulino sulla Collina", emoji: "🌬️" },
         { nome: "Laboratorio del Naturalista", emoji: "🔬", f: "scienza" },
         { nome: "Yacht Incagliato", emoji: "🛥️", f: "relitto" },
-        { nome: "Cappella dei Marinai", emoji: "⛪" }
+        { nome: "Cappella dei Marinai", emoji: "⛪" },
+        { nome: "Villa sulla Scogliera", emoji: "🏡", f: "casa" },
+        { nome: "Osservatorio delle Stelle", emoji: "🌌", f: "scienza" },
+        { nome: "Sottomarino in Secca", emoji: "🔱", f: "relitto" },
+        { nome: "Rifugio della Forestale", emoji: "🦌", f: "capanna" },
+        { nome: "Vagone Letto nella Giungla", emoji: "🚃", f: "veicolo" },
+        { nome: "Scuola del Villaggio", emoji: "🏫" },
+        { nome: "Magazzino del Porto", emoji: "🏭" },
+        { nome: "Terme Abbandonate", emoji: "♨️" },
+        { nome: "Caverna Dietro la Cascata", emoji: "💦", f: "grotta" },
+        { nome: "Casa Galleggiante", emoji: "🏘️", f: "barca" },
+        { nome: "Hangar degli Idrovolanti", emoji: "🛬" },
+        { nome: "Ufficio Postale dell'Isola", emoji: "🏤" },
+        { nome: "Fattoria delle Ananas", emoji: "🍍" }
       ],
       B: [
         { nome: "Amaca tra Due Palme", emoji: "😴", f: "palma" },
@@ -131,7 +178,19 @@
         { nome: "Ponte di Corda", emoji: "🌉" },
         { nome: "Cucina di Bordo", emoji: "🍳", f: "cucina" },
         { nome: "Palco del Karaoke", emoji: "🎤" },
-        { nome: "Cella Frigorifera Spenta", emoji: "🧊" }
+        { nome: "Cella Frigorifera Spenta", emoji: "🧊" },
+        { nome: "Roulotte", emoji: "🚐", f: "veicolo" },
+        { nome: "Teatro all'Aperto", emoji: "🎭" },
+        { nome: "Pontile di Legno", emoji: "🛳️" },
+        { nome: "Gazebo delle Nozze", emoji: "💒" },
+        { nome: "Autobus Arrugginito", emoji: "🚌", f: "veicolo" },
+        { nome: "Pollaio", emoji: "🐔", f: "stalla" },
+        { nome: "Stalla delle Capre", emoji: "🐐", f: "stalla" },
+        { nome: "Spogliatoi della Piscina", emoji: "🩱", f: "cabina" },
+        { nome: "Scivolo dell'Acquapark", emoji: "🎢" },
+        { nome: "Cabina della Funivia", emoji: "🚡", f: "cabina" },
+        { nome: "Forno del Pane", emoji: "🥖", f: "cucina" },
+        { nome: "Paracadute tra i Rami", emoji: "🪂", f: "tenda" }
       ],
       C: [
         { nome: "Ombrellone a Strisce", emoji: "⛱️", f: "spiaggia" },
@@ -153,7 +212,20 @@
         { nome: "Botte Vuota", emoji: "🛢️" },
         { nome: "Cabina per Fototessere", emoji: "📸", f: "cabina" },
         { nome: "Tappeto del Salone", emoji: "🧶" },
-        { nome: "Pianoforte a Coda", emoji: "🎹" }
+        { nome: "Pianoforte a Coda", emoji: "🎹" },
+        { nome: "Cabina Telefonica", emoji: "☎️", f: "cabina" },
+        { nome: "Porta da Calcio", emoji: "🥅" },
+        { nome: "Buca nella Sabbia", emoji: "🐚", f: "spiaggia" },
+        { nome: "Carrello della Spesa", emoji: "🛒" },
+        { nome: "Passeggino", emoji: "👶" },
+        { nome: "Panchina del Lungomare", emoji: "🌅" },
+        { nome: "Materasso Bagnato", emoji: "🛏️" },
+        { nome: "Cartellone Pubblicitario", emoji: "📢" },
+        { nome: "Foglia di Banano", emoji: "🍌", f: "foglie" },
+        { nome: "Cassonetto", emoji: "🗑️" },
+        { nome: "Piscina Gonfiabile", emoji: "🤽" },
+        { nome: "Bagno Chimico", emoji: "🚻", f: "cabina" },
+        { nome: "Giostra dei Cavalli", emoji: "🎠" }
       ]
     },
     {
@@ -161,7 +233,7 @@
       A: [
         { nome: "Capitana di Lungo Corso", emoji: "⚓", f: "bordo" },
         { nome: "Pescatore dell'Arcipelago", emoji: "🎣" },
-        { nome: "Medico di Bordo", emoji: "🩺" },
+        { nome: "Medico di Bordo", emoji: "🩺", f: "medici" },
         { nome: "Capo Scout", emoji: "🏕️" },
         { nome: "Botanica Tropicale", emoji: "🌿", f: "scienza" },
         { nome: "Cuoco di Bordo", emoji: "👨‍🍳", f: "cucina" },
@@ -180,7 +252,18 @@
         { nome: "Ex Naufrago", emoji: "🏝️" },
         { nome: "Geologa", emoji: "⛏️", f: "scienza" },
         { nome: "Meteorologo", emoji: "🌦️" },
-        { nome: "Delfino", emoji: "🐬", f: "animali" }
+        { nome: "Delfino", emoji: "🐬", f: "animali" },
+        { nome: "Radioamatore", emoji: "📻" },
+        { nome: "Meccanica di Motori Marini", emoji: "🔧" },
+        { nome: "Infermiera Caposala", emoji: "💉", f: "medici" },
+        { nome: "Contadina di Montagna", emoji: "👩‍🌾" },
+        { nome: "Skipper di Regate", emoji: "⛵", f: "bordo" },
+        { nome: "Alpinista", emoji: "🧗" },
+        { nome: "Inventore", emoji: "💡" },
+        { nome: "Ambasciatrice", emoji: "🎖️" },
+        { nome: "Erborista", emoji: "🍵", f: "medici" },
+        { nome: "Soccorritore in Elicottero", emoji: "🚁" },
+        { nome: "Elefante", emoji: "🐘", f: "animali" }
       ],
       B: [
         { nome: "Animatore del Villaggio Turistico", emoji: "🎉", f: "festa" },
@@ -206,7 +289,17 @@
         { nome: "Coppia in Viaggio di Nozze", emoji: "💑" },
         { nome: "Guida del Museo", emoji: "🏛️", f: "guida" },
         { nome: "Vigile Urbano", emoji: "🚦" },
-        { nome: "Sarta", emoji: "🧵" }
+        { nome: "Sarta", emoji: "🧵" },
+        { nome: "Barista del Ponte Sei", emoji: "🍹", f: "cucina" },
+        { nome: "Detective Privato", emoji: "🕵️" },
+        { nome: "Portinaia", emoji: "🔑" },
+        { nome: "Idraulico", emoji: "🚰" },
+        { nome: "Tassista", emoji: "🚕" },
+        { nome: "Arbitro di Calcio", emoji: "⚽" },
+        { nome: "Bibliotecaria", emoji: "📖", f: "scuola" },
+        { nome: "Attore di Telenovele", emoji: "🎬" },
+        { nome: "Avvocata", emoji: "⚖️" },
+        { nome: "Asino", emoji: "🐴", f: "animali" }
       ],
       C: [
         { nome: "Il Turista in Ciabatte", emoji: "📸", f: "turisti" },
@@ -228,7 +321,20 @@
         { nome: "Il Rappresentante di Aspirapolvere", emoji: "🧽" },
         { nome: "Il Bradipo", emoji: "🦥", f: "animali" },
         { nome: "Il Gatto della Nave", emoji: "🐈", f: "animali" },
-        { nome: "Il Vicino di Ombrellone", emoji: "⛱️", f: "turisti" }
+        { nome: "Il Vicino di Ombrellone", emoji: "⛱️", f: "turisti" },
+        { nome: "La Zia che Sa Tutto", emoji: "👵", f: "parenti" },
+        { nome: "La Gallina", emoji: "🐔", f: "animali" },
+        { nome: "Il Manichino della Boutique", emoji: "👗" },
+        { nome: "La Tartaruga", emoji: "🐢", f: "animali" },
+        { nome: "L'Adolescente Annoiato", emoji: "🙄" },
+        { nome: "Il Passeggero Raffreddato", emoji: "🤧", f: "turisti" },
+        { nome: "Il Signore che Russa", emoji: "😴", f: "turisti" },
+        { nome: "Il Maiale", emoji: "🐷", f: "animali" },
+        { nome: "Il Robot Aspirapolvere", emoji: "🤖" },
+        { nome: "Quello delle Barzellette", emoji: "😂" },
+        { nome: "Lo Sposo in Fuga", emoji: "💍" },
+        { nome: "Il Pinguino di Peluche", emoji: "🐧" },
+        { nome: "La Signora del Burraco", emoji: "🃏", f: "turisti" }
       ]
     },
     {
@@ -236,7 +342,7 @@
       A: [
         { nome: "Zattera con la Vela", emoji: "⛵", f: "zattera" },
         { nome: "Razzo di Segnalazione", emoji: "🎆", f: "luce" },
-        { nome: "Motoscafo da Riparare", emoji: "🚤" },
+        { nome: "Motoscafo da Riparare", emoji: "🚤", f: "motore" },
         { nome: "Radio Trasmittente", emoji: "📡", f: "telefono" },
         { nome: "Idrovolante da Rimettere in Moto", emoji: "🛩️", f: "volo" },
         { nome: "Grande Falò sulla Scogliera", emoji: "🔥", f: "luce" },
@@ -255,7 +361,18 @@
         { nome: "Specchio per i Segnali", emoji: "🔆", f: "luce" },
         { nome: "Pedali e un'Elica", emoji: "🚲", f: "volo" },
         { nome: "Il Postino dell'Arcipelago", emoji: "📮", f: "posta" },
-        { nome: "Deltaplano di Bambù", emoji: "🪁", f: "volo" }
+        { nome: "Deltaplano di Bambù", emoji: "🪁", f: "volo" },
+        { nome: "Gommone a Motore", emoji: "⛽", f: "motore" },
+        { nome: "Moto d'Acqua", emoji: "🏍️", f: "motore" },
+        { nome: "Elicottero dei Turisti", emoji: "🚁", f: "volo" },
+        { nome: "Traghetto del Giovedì", emoji: "⛴️", f: "attesa" },
+        { nome: "Nave Cargo delle Banane", emoji: "🍌" },
+        { nome: "Galeone da Rimettere a Galla", emoji: "🏴‍☠️" },
+        { nome: "Foto dal Satellite", emoji: "🛰️", f: "posizione" },
+        { nome: "Drone con la Lettera", emoji: "🛸", f: "posta" },
+        { nome: "Sirena del Porto", emoji: "🚨", f: "voce" },
+        { nome: "Cavo del Telefono Sottomarino", emoji: "☎️", f: "telefono" },
+        { nome: "Paracadute Trainato dalla Barca", emoji: "🪂", f: "volo" }
       ],
       B: [
         { nome: "Aquilone con la Scritta «Aiuto»", emoji: "🎏", f: "scritta" },
@@ -265,13 +382,13 @@
         { nome: "Bandiera sulla Palma", emoji: "🚩", f: "scritta" },
         { nome: "A Nuoto da uno Scoglio all'Altro", emoji: "🏊", f: "nuoto" },
         { nome: "Concerto di Tamburi", emoji: "🥁", f: "voce" },
-        { nome: "Seguire le Tartarughe", emoji: "🐢" },
+        { nome: "Seguire le Tartarughe", emoji: "🐢", f: "animali" },
         { nome: "Tronco Scavato", emoji: "🌲", f: "barca" },
         { nome: "Surf fino alla Terraferma", emoji: "🏄", f: "nuoto" },
         { nome: "Aspettare la Bassa Marea", emoji: "🌊", f: "attesa" },
         { nome: "Pallone con l'Indirizzo", emoji: "🏐", f: "posta" },
         { nome: "Pedalò", emoji: "🦢", f: "barca" },
-        { nome: "Fingersi un Resort a Cinque Stelle", emoji: "⭐" },
+        { nome: "Fingersi un Resort a Cinque Stelle", emoji: "⭐", f: "finzione" },
         { nome: "Fuochi d'Artificio Fatti in Casa", emoji: "🎇", f: "luce" },
         { nome: "Zattera di Bottiglie", emoji: "♻️", f: "zattera" },
         { nome: "Arca di Valigie", emoji: "🧳", f: "zattera" },
@@ -280,8 +397,18 @@
         { nome: "Segnali con la Torcia", emoji: "🔦", f: "luce" },
         { nome: "Lettera al Consolato", emoji: "🏛️", f: "posta" },
         { nome: "Corda fino all'Altra Isola", emoji: "🧵" },
-        { nome: "Passaggio da una Balena", emoji: "🐋" },
-        { nome: "Scrivere sulla Sabbia", emoji: "✍️", f: "scritta" }
+        { nome: "Passaggio da una Balena", emoji: "🐋", f: "animali" },
+        { nome: "Scrivere sulla Sabbia", emoji: "✍️", f: "scritta" },
+        { nome: "Zattera di Bambù", emoji: "🎋", f: "zattera" },
+        { nome: "Organizzare un Festival", emoji: "🎪" },
+        { nome: "Fingere un Matrimonio da Vip", emoji: "💒", f: "finzione" },
+        { nome: "Aspettare la Barca del Dentista", emoji: "🦷", f: "attesa" },
+        { nome: "Canotto con l'Ombrello", emoji: "☂️", f: "barca" },
+        { nome: "Girare un Documentario", emoji: "🎥" },
+        { nome: "Murale sulla Scogliera", emoji: "🎨", f: "scritta" },
+        { nome: "Invitare Tutti alla Grigliata", emoji: "🍖" },
+        { nome: "Sci Dietro ai Delfini", emoji: "🐬", f: "animali" },
+        { nome: "Mappa del Tesoro in Vendita", emoji: "💰", f: "carta" }
       ],
       C: [
         { nome: "Il Messaggio in Bottiglia", emoji: "🍾", f: "posta" },
@@ -303,7 +430,20 @@
         { nome: "Il Desiderio alla Stella Cadente", emoji: "🌠" },
         { nome: "Fischiare con Due Dita", emoji: "😗", f: "voce" },
         { nome: "Il Biglietto di Ritorno", emoji: "🎫" },
-        { nome: "Il Cartello «Siamo Qui»", emoji: "👇", f: "scritta" }
+        { nome: "Il Cartello «Siamo Qui»", emoji: "👇", f: "scritta" },
+        { nome: "Un Tunnel Scavato a Mano", emoji: "⛏️" },
+        { nome: "La Telepatia", emoji: "🧠" },
+        { nome: "Svuotare il Mare col Secchiello", emoji: "🚰" },
+        { nome: "La Rincorsa e un Bel Salto", emoji: "🤸" },
+        { nome: "Le Candeline sulla Spiaggia", emoji: "🕯️", f: "luce" },
+        { nome: "La Valigia Pronta sulla Riva", emoji: "👜", f: "attesa" },
+        { nome: "Il Cuore di Conchiglie", emoji: "🐚", f: "scritta" },
+        { nome: "La Lettera a Babbo Natale", emoji: "🎅", f: "posta" },
+        { nome: "Il Puzzle della Mappa", emoji: "🧩", f: "carta" },
+        { nome: "Il Tappeto da Far Volare", emoji: "🧞", f: "volo" },
+        { nome: "La Zattera di Biscotti", emoji: "🍪", f: "zattera" },
+        { nome: "Remare con Tutta l'Isola", emoji: "💪" },
+        { nome: "Il Calendario coi Giorni Cancellati", emoji: "📅", f: "attesa" }
       ]
     }
   ]
