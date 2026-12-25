@@ -337,7 +337,7 @@
     await alleRegole(K, ["IL PAPPONE", "Giulia"]);
     var ck = chips(K); if (ck.length !== 13 || !/Casa Stregata/.test(ck[12]) || !/Caccia al Drago/.test(ck[11]) || !/Villa del Cattivo/.test(ck[10]) || !/Far West/.test(ck[9]) || !/Dinosauri/.test(ck[8]) || !/Marte/.test(ck[7]) || !/Gladiatori/.test(ck[6]) || !/Superpoteri/.test(ck[4]) || !/Pirati/.test(ck[5])) no("IL PAPPONE vede: " + ck.join(", "));
     qa(K, ".cat-chip").filter(function (c) { return /Superpoteri/.test(c.textContent); })[0].click(); await W.dorme(200);
-    var ri = q(K, ".as-rigatema"); if (!visibile(ri) || ri.textContent !== "Il supercattivo attacca la città: chi resta in piedi?") no("la riga sotto il tema: «" + (ri && ri.textContent) + "»");
+    var ri = q(K, ".as-rigatema"); if (!visibile(ri) || !/servono eroi/.test(ri.textContent)) no("la riga sotto il tema: «" + (ri && ri.textContent) + "»");
     ri.scrollIntoView({ block: "center" });
     var D = K.document.scrollingElement; if (D.scrollWidth > K.innerWidth + 1) no("le regole escono di lato");
     qa(K, ".cat-chip").filter(function (c) { return /Zombie/.test(c.textContent); })[0].click(); if (visibile(ri)) no("con lo Zombie la riga resta");

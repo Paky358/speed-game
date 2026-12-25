@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 810,
+    data: "25 dicembre 2026",
+    titolo: "🧹 L'Asta: via le carte che non c'entravano",
+    descrizione: [
+      "Niente più lampadari tra gli accessori della macchina: ne La Scuderia, in Sopravvivenza Zombie, in Colpo in Banca e ne I Naufraghi abbiamo tolto 599 carte fuori posto.",
+      "Le carte scarse ci sono ancora, ma sono scarse sul serio: tra gli accessori trovi l'alberello profumato e i dadi di peluche.",
+      "Sistemate anche le icone che non somigliavano alla carta."
+    ]
+  },
+  {
     v: 809,
     data: "25 dicembre 2026",
     titolo: "🔨 L'Asta: si capisce subito perché si compra",

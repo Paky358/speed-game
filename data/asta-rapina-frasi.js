@@ -299,20 +299,6 @@ window.SG_ASTA_RAPINA = {
         ferito: ["Il professore dimostra tutto, tranne che un testimone ricordi bene {A}. Il commissario scrive il suo nome."],
         male: ["Il commissario ricontrolla la dimostrazione del professore e trova un errore di segno: manette per {A}."]
       } },
-    "Truccatore del Cinema": { tag: "",
-      caveau: {
-        ok: ["Il truccatore dà a {A} la faccia del direttore con matita e cipria: il custode saluta e apre il caveau.",
-          "Il truccatore invecchia {A} di trent'anni con matita e cipria. Il custode tiene pure aperta la porta."],
-        scappa: ["Il truccatore riceve un ruolo da protagonista a teatro e lascia la banda di {A} tra cipria e applausi."],
-        ferito: ["Il trucco è perfetto, ma si scioglie sotto un faretto e una telecamera riprende il vero viso di {A}."]
-      },
-      indagine: {
-        ok: ["Il truccatore cambia faccia a {A} ogni giorno: i testimoni descrivono tre persone diverse.",
-          "Il truccatore dà a {A} una barba finta e un neo vistoso: i testimoni ricordano il neo e non la faccia."],
-        scappa: ["Il truccatore litiga col commissario sulle buste di cipria e se ne va indignato. {A} resta senza trucchi."],
-        ferito: ["Il neo finto si stacca davanti a un bar: il barista ricorda la faccia vera di {A}."],
-        male: ["Il truccatore è bravissimo, ma sotto la barba finta il commissario riconosce subito {A}. Manette."]
-      } },
     "Esperto di Allarmi": { tag: "s",
       caveau: {
         ok: ["L'esperto di allarmi taglia il filo giusto tra undici: il caveau di {A} resta muto e aperto.",
@@ -438,20 +424,6 @@ window.SG_ASTA_RAPINA = {
         scappa: ["Il giocatore di scacchi capisce di aver perso e lascia la banda di {A} con un inchino."],
         ferito: ["Il giocatore di scacchi prevede il commissario a dieci mosse, ma l'undicesima è un testimone che ricorda {A}."],
         male: ["Il commissario sacrifica una torre falsa e il giocatore ci casca: scacco matto, e manette per {A}."]
-      } },
-    "Videomaker di Tutorial": { tag: "r",
-      caveau: {
-        ok: ["Il videomaker spiega a bassa voce ogni passo del colpo come in un tutorial. {A} segue e il caveau si apre.",
-          "Il videomaker ha provato il colpo dieci volte. Al caveau di {A} manca solo «iscrivetevi al canale»."],
-        scappa: ["Il videomaker ha già pubblicato un video del colpo e lascia la banda di {A} per rispondere ai commenti."],
-        ferito: ["Il videomaker lascia la camera accesa per sbaglio. In rete c'è un video con la faccia di {A} in primo piano."]
-      },
-      indagine: {
-        ok: ["Il videomaker monta le immagini della banca in modo che sembrino vecchie. {A} resta fuori dal fascicolo.",
-          "Il videomaker pubblica un video che dice che {A} era a una fiera. Cinquanta commenti confermano."],
-        scappa: ["Il videomaker scopre che il commissario ha più iscritti di lui e va a seguirlo. Lascia {A}."],
-        ferito: ["Il videomaker cancella il video, ma qualcuno l'aveva già scaricato. Il nome di {A} è nei commenti."],
-        male: ["Il video dell'alibi diventa virale e il commissario lo guarda al rallentatore: si vede {A}. Manette."]
       } },
     "Cassiere di Banca Pentito": { tag: "",
       caveau: {
@@ -733,34 +705,6 @@ window.SG_ASTA_RAPINA = {
         ferito: ["Il nipote scrive in chat il vero nome di {A} per distrazione. Qualcuno lo copia."],
         male: ["Il nipote urla il nome di {A} nelle cuffie con il microfono aperto verso il commissario. Game over: manette."]
       } },
-    "La Maestra delle Elementari": { tag: "",
-      caveau: {
-        ok: ["La maestra rimprovera la guardia per le scarpe slacciate: lei fa il nodo e perde il giro. {A} passa.",
-          "La maestra suona il fischietto in giardino, lontano. La guardia va a controllare e {A} svuota il caveau."],
-        scappa: ["La maestra guarda l'orologio: è l'ora della ricreazione. Lascia {A} con una nota sul diario."],
-        ferito: ["La maestra mette un adesivo con il nome di {A} sulla borsa del bottino. Il commissario ci scopre il nome."]
-      },
-      indagine: {
-        ok: ["La maestra giura al commissario che {A} era alla recita della scuola, con venti genitori. Lui ne prende nota.",
-          "La maestra mostra al commissario il registro delle presenze: la sua classe era a casa. {A} respira."],
-        scappa: ["La maestra capisce che la banda è un gruppo di cattivi alunni e lascia {A} in castigo."],
-        ferito: ["La maestra riconosce la calligrafia di {A} sul biglietto che il commissario ha in mano e lo dice ad alta voce."],
-        male: ["La maestra dice al commissario «controlla il banco in fondo» e lui trova proprio {A}. Manette."]
-      } },
-    "Quello che Odia i Fogli di Calcolo": { tag: "",
-      caveau: {
-        ok: ["Quello che odia i fogli di calcolo cancella i turni: la guardia non sa quando fare il giro. {A} entra.",
-          "Chi odia i fogli di calcolo rovescia il caffè sul computer dei turni: nessun giro, {A} svuota il caveau."],
-        scappa: ["Quello che odia i fogli di calcolo vede il piano della banda di {A} in una tabella ed esce sbattendo la porta."],
-        ferito: ["Quello che odia i fogli di calcolo stampa un foglio per buttarlo e lo lascia in banca con il nome di {A}."]
-      },
-      indagine: {
-        ok: ["Quello che odia i fogli di calcolo cancella tutti i fogli del commissariato. {A} ringrazia la rabbia.",
-          "Il commissario riceve da chi odia i fogli di calcolo un elenco senza una colonna: quella con {A}."],
-        scappa: ["Quello che odia i fogli di calcolo trova una tabella nel commissariato e fugge urlando. Lascia {A}."],
-        ferito: ["Il foglio di calcolo bruciato dall'odio ha una cella intatta: quella con il nome di {A}."],
-        male: ["Quello che odia i fogli di calcolo strappa il foglio con l'alibi di {A}. Il commissario sorride: manette."]
-      } },
     "Il Vicino Ficcanaso": { tag: "",
       caveau: {
         ok: ["Il vicino ficcanaso guarda dalla vetrina: la guardia gli chiede cosa vuole e dimentica il giro. {A} lavora.",
@@ -789,20 +733,6 @@ window.SG_ASTA_RAPINA = {
         ferito: ["Quello che parla troppo nomina {A} sei volte in un solo discorso. Il commissario ne segna una."],
         male: ["Quello che parla troppo racconta al commissario l'intero colpo e dove si nasconde {A}. Manette."]
       } },
-    "Il Mago delle Feste": { tag: "r",
-      caveau: {
-        ok: ["Il mago delle feste fa svanire una moneta davanti alla guardia: la guardia applaude e {A} svuota il caveau.",
-          "Il mago delle feste fa uscire un coniglio dal cappello: la guardia corre a riprenderlo. {A} entra."],
-        scappa: ["Il mago delle feste ha una festa di compleanno e lascia la banda di {A} con una carta nella manica."],
-        ferito: ["Il mago delle feste fa il trucco dei foulard e agita il braccio verso la telecamera. Si vede anche {A}."]
-      },
-      indagine: {
-        ok: ["Il mago delle feste fa il trucco delle tre carte al commissario: lui perde la pazienza, {A} guadagna tempo.",
-          "Il mago delle feste fa uscire dalla manica una colomba e il commissario perde il filo. {A} se la cava."],
-        scappa: ["Il mago delle feste perde il cappello e va a cercarlo in un'altra città. Lascia {A}."],
-        ferito: ["Il trucco della scatola riesce, ma un bambino sbircia dietro e vede {A}."],
-        male: ["Il mago delle feste chiede al commissario di scegliere una carta: è la foto di {A}. Manette."]
-      } },
     "Quello delle Slide Assurde": { tag: "",
       caveau: {
         ok: ["Quello delle slide proietta venti grafici nella sala accanto: la guardia va a vedere e si perde. {A} entra.",
@@ -816,20 +746,6 @@ window.SG_ASTA_RAPINA = {
         scappa: ["Quello delle slide perde il telecomando e lascia {A} per cercarlo."],
         ferito: ["Quello delle slide dimentica una slide nascosta: «Dove nascondere il bottino di {A}»."],
         male: ["Quello delle slide proietta per sbaglio nome e foto di {A} sul muro del commissariato. Manette."]
-      } },
-    "Il Fotocopista Distratto": { tag: "",
-      caveau: {
-        ok: ["Il fotocopista copia il badge del direttore invece di un volantino. Per caso, {A} lo usa: il caveau si apre.",
-          "Il fotocopista copia per sbaglio la scheda del custode: nella fretta, il custode la dimentica e {A} entra."],
-        scappa: ["Il fotocopista si accorge di aver copiato una banconota e fugge. Lascia {A}."],
-        ferito: ["Il fotocopista lascia il piano sul vetro della macchina: l'ultima copia ha sopra il nome di {A}."]
-      },
-      indagine: {
-        ok: ["Il fotocopista invia al commissariato duemila copie dello stesso foglio. {A} esce mentre le contano.",
-          "Il fotocopista rimette in archivio i fogli al contrario: il commissario non capisce più nulla. {A} respira."],
-        scappa: ["Il fotocopista si blocca per una carta incastrata e se ne va. Lascia {A} senza copie."],
-        ferito: ["Il fotocopista copia il documento dell'alibi con il nome sbagliato, quello vero: {A}."],
-        male: ["Il fotocopista copia sul vetro il volto di {A}: il commissario trova il foglio e lo mostra a tutti. Manette."]
       } },
     "Quello che Perde le Chiavi": { tag: "",
       caveau: {
@@ -2381,14 +2297,6 @@ window.SG_ASTA_RAPINA = {
         ferito: ["Il biglietto della navetta dell'aeroporto è nominativo: l'autista ha letto bene il nome di {A}."],
         male: ["La navetta dell'aeroporto arriva al terminal con un'ora di ritardo: la polizia aspettava {A} proprio lì. ¦ Puntuali loro."]
       } },
-    "Ascensore Bloccato": { tag: "s",
-      inseguimento: {
-        ok: ["L'ascensore bloccato tra due piani è un posto sicuro: la volante cerca nelle scale e {A} aspetta.",
-          "{A} resta nell'ascensore bloccato mentre la polizia controlla ogni porta: nessuno pensa a un ascensore guasto."],
-        perde: ["L'ascensore bloccato viene riparato e portato al piano terra: {A} esce in strada e il mezzo non serve più."],
-        ferito: ["La telecamera dell'ascensore bloccato registra tutto il tempo la faccia di {A}: la polizia la guarda dopo."],
-        male: ["L'ascensore bloccato riparte da solo e si apre davanti al commissario sul pianerottolo: manette per {A}."]
-      } },
     "Tandem in Salita": { tag: "p",
       inseguimento: {
         ok: ["Il tandem in salita ha un posto vuoto: la volante lo supera e non vede che {A} pedala per due.",
@@ -2396,14 +2304,6 @@ window.SG_ASTA_RAPINA = {
         perde: ["Il tandem in salita perde la catena e gli ingranaggi: {A} lo lascia a un bar e va a piedi."],
         ferito: ["In cima alla salita un ciclista nota il tandem con una persona sola e ricorda bene {A}."],
         male: ["Il tandem in salita non supera i quattro all'ora: la volante cammina accanto, chiacchiera e poi ammanetta {A}."]
-      } },
-    "Mongolfiera Sgonfia": { tag: "pr",
-      inseguimento: {
-        ok: ["La mongolfiera sgonfia plana su un campo e la volante, guardando il cielo, non vede dove atterra {A}.",
-          "{A} usa la mongolfiera sgonfia come un telo sul prato: la volante passa accanto a un mucchio di stoffa."],
-        perde: ["La mongolfiera sgonfia si affloscia sul prato e non si rialza: {A} la lascia lì e va via a piedi."],
-        ferito: ["La mongolfiera sgonfia lascia una scia di tessuto colorato sulla collina: la polizia la segue fino a {A}."],
-        male: ["La mongolfiera sgonfia atterra nel cortile della questura: per {A} sono pronte le manette e una tazza di tè."]
       } },
 
     // ---------------- 🏚️ IL NASCONDIGLIO ----------------
@@ -3292,21 +3192,6 @@ window.SG_ASTA_RAPINA = {
         ferito: ["La luce del portico del vicino si accende e illumina una sagoma sul tetto del capanno: è {A}."],
         male: ["Il vicino in pigiama punta il capanno: «lì c'è qualcuno!». La squadra apre e {A} finisce dentro."]
       } },
-    "In Mezzo alla Piazza": { tag: "r",
-      perquisizione: {
-        ok: ["Gli agenti attraversano la piazza e vedono {A} sulla panchina col giornale sulla faccia. Nessuno insiste.",
-          "La polizia perquisisce i palazzi ma non la piazza, dove {A} fa la statua vivente. Applausi dai turisti."],
-        perde: ["La piazza non rivela {A}, ma un vigile annota la panchina: il rifugio più scoperto d'Italia è bruciato."],
-        ferito: ["Un turista fotografa la piazza e nella foto la faccia più in vista è quella di {A}. ¦ Selfie con sorpresa sullo sfondo."],
-        male: ["Un agente cerca un posto per sedersi e si siede proprio accanto a {A}. «Buongiorno.» «Buongiorno.» Manette."]
-      },
-      retata: {
-        ok: ["Il blitz notturno attraversa la piazza vuota ma i lampioni sono rotti e {A} sulla panchina resta nell'ombra.",
-          "I cani fiutano il chiosco dei panini e si fermano. La piazza resta calma e {A} dorme sul marmo."],
-        perde: ["Il blitz non nota {A}, ma i lampioni si sono accesi e le telecamere hanno ripreso la panchina: va lasciata."],
-        ferito: ["Un lampione si accende per sbaglio e illumina {A} sulla panchina. ¦ L'elettricista era puntuale."],
-        male: ["La fontana è l'unico rumore, finché un cane abbaia a una panchina: {A} finisce dentro, davanti a tutti."]
-      } },
     "Spogliatoio della Palestra": { tag: "",
       perquisizione: {
         ok: ["La polizia entra nello spogliatoio e arretra per l'odore. {A} ride in accappatoio dietro un armadietto.",
@@ -3321,21 +3206,6 @@ window.SG_ASTA_RAPINA = {
         perde: ["Il blitz non entra, ma il custode ha cambiato i lucchetti: {A} non può più rientrare."],
         ferito: ["Una torcia illumina il vapore e una sagoma con l'asciugamano in testa: nei verbali ora c'è {A}."],
         male: ["Il cane si ferma davanti alla doccia e abbaia al vapore. La squadra apre e {A} finisce dentro. ¦ Asciugamano da collo."]
-      } },
-    "Davanti alla Caserma (per Sbaglio)": { tag: "",
-      perquisizione: {
-        ok: ["La polizia esce dalla caserma senza guardare il marciapiede. {A} fa finta di aspettare l'autobus.",
-          "Un agente fa colazione al bar della caserma e saluta {A} come un cliente fisso. Nessuno sospetta niente."],
-        perde: ["La caserma non cerca {A}, ma un agente ha ricordato la panchina: va lasciata subito, con dignità."],
-        ferito: ["Una telecamera sopra l'ingresso della caserma riprende {A} che aspetta l'autobus. ¦ Telecamere della caserma, ottima definizione."],
-        male: ["Il comandante esce a prendere aria e riconosce {A} dai manifesti. Manette a due passi dalla cella."]
-      },
-      retata: {
-        ok: ["Il blitz parte dalla caserma, ma nessuno guarda il portone dietro: {A} entra in silenzio.",
-          "Le volanti escono a sirene spiegate e coprono il rumore dei passi di {A}. Nessuno si volta."],
-        perde: ["Il blitz non nota {A}, ma il turno di notte vede la bici legata fuori: il posto è bruciato."],
-        ferito: ["La luce di una pattuglia che esce illumina il marciapiede e {A} che fa finta di allacciarsi la scarpa."],
-        male: ["Il blitz esce dalla caserma e un agente apre una portiera: sul sedile dietro c'è {A}. Manette senza viaggio."]
       } },
     "Sagra di Paese Affollata": { tag: "r",
       perquisizione: {
@@ -3399,39 +3269,6 @@ window.SG_ASTA_RAPINA = {
       } },
 
     // ---------------- LE CARTE IN PIÙ (25 dic 2026: 100 per round) ----------------
-    "Orologiaio di Precisione": { tag: "s", caveau: {
-      ok: ["Il caveau ha la serratura a tempo: l'orologiaio la anticipa di un'ora e {A} trova già aperto. ¦ Ora legale.",
-        "Tre rotelline smontate e il portone del caveau si arrende in perfetto silenzio: {A} esce col bottino. ¦ Neanche un tic."],
-      scappa: ["Dentro il caveau l'orologiaio trova un pendolo antico, se lo abbraccia e pianta {A} per restaurarlo. ¦ Amore a prima corda."],
-      ferito: ["L'orologiaio scorda la sua lente nel caveau: sull'astuccio c'è il biglietto da visita di {A}. ¦ Precisione svizzera, memoria no."] },
-      indagine: {
-      ok: ["L'orologiaio manda avanti l'orologio della banca: per il commissario, durante il colpo {A} era al bar.",
-        "L'orologiaio sposta di venti minuti la pendola del bar e {A} ha un alibi perfetto. ¦ Precisione svizzera."],
-      scappa: ["Un interrogatorio fissato alle nove, il commissario arriva alle dieci: l'orologiaio, offeso, molla {A}. ¦ Non tollera i ritardi."],
-      ferito: ["Un ticchettio nel caveau attira il commissario: è un orologio appena riparato, con la ricevuta di {A}."],
-      male: ["L'orologiaio giura che il commissario torna alle sei: torna alle cinque, proprio da {A}. Manette. ¦ Che precisione."] } },
-    "Regista di Colossal": { caveau: {
-      ok: ["La guardia vede luci e ciak, crede che al caveau girino un film e tiene la porta a {A}. ¦ Senza copione.",
-        "«Silenzio, si gira!»: in banca credono tutti al film e {A} porta fuori il bottino nelle casse di scena."],
-      scappa: ["A caveau aperto, il regista decide che la scena merita un seguito, se ne va a scriverlo e saluta {A}. ¦ Sequel in vista."],
-      ferito: ["Il regista pretende un primo piano davanti al caveau: ora la telecamera ha un bel ritratto di {A}. ¦ E con la luce giusta."] },
-      indagine: {
-      ok: ["Il commissario chiede dov'era {A}: il regista mostra il filmato, girato bene, di una cena mai avvenuta. ¦ Due minuti di applausi.",
-        "Cinquanta comparse giurano al commissario di aver recitato con {A} tutta la notte. ¦ Pagate a panini."],
-      scappa: ["In commissariato il regista trova le facce giuste per un poliziesco, resta a fare provini e lascia {A}. ¦ Il primo provino è il commissario."],
-      ferito: ["L'alibi filmato è perfetto, ma nei titoli di coda c'è scritto: «Grazie a {A} per la rapina»."],
-      male: ["Il regista dà una parte al commissario, che entra in scena con manette vere e arresta {A}. ¦ Buona la prima."] } },
-    "Attrice di Teatro": { caveau: {
-      ok: ["Travestita da direttrice, l'attrice ordina di aprire il caveau: il custode scatta e {A} fa il pieno.",
-        "Un pianto disperato nell'atrio: le guardie corrono a consolare l'attrice e intanto {A} svuota il caveau. ¦ Che scena."],
-      scappa: ["Il monologo davanti al caveau riesce così bene che l'attrice parte in tournée e lascia {A} senza saluti."],
-      ferito: ["L'attrice chiude la recita con un inchino e presenta il cast alle telecamere: c'è anche {A}. ¦ Applausi."] },
-      indagine: {
-      ok: ["L'attrice si finge zia di {A} e giura al commissario che giocavano insieme a tombola: caso chiuso. ¦ Zia di primo grado.",
-        "Le lacrime a comando dell'attrice commuovono il commissario, che chiude il fascicolo di {A}."],
-      scappa: ["Il commissario non applaude nemmeno una volta: l'attrice, ferita nell'orgoglio, cambia città e lascia {A}. ¦ Senza pubblico non si lavora."],
-      ferito: ["La deposizione fila liscia finché l'attrice chiede al commissario di salutarle {A}. Lui prende nota. ¦ Un saluto di troppo."],
-      male: ["Al secondo interrogatorio l'attrice sbaglia personaggio, il commissario se ne accorge e arresta {A}."] } },
     "Campionessa Mondiale di Scacchi": { tag: "s", caveau: {
       ok: ["La scacchista prevede ogni giro di ronda dodici mosse prima: {A} lascia il caveau col sacco pieno. ¦ Arrocco compreso.",
         "Un passo a sinistra, due avanti: seguendo la scacchista {A} attraversa il caveau tra i sensori. ¦ Matto."],
@@ -3454,28 +3291,6 @@ window.SG_ASTA_RAPINA = {
       scappa: ["Per il commissario l'ex direttore è il primo sospettato: prende un treno e di {A} non vuol più sapere."],
       ferito: ["Tra le carte consegnate al commissario, l'ex direttore infila per sbaglio la rubrica col numero di {A}."],
       male: ["Il ritratto in corridoio non mente: il commissario riconosce l'ex direttore, lo segue e trova {A}. Cella."] } },
-    "Restauratrice di Quadri": { tag: "s", caveau: {
-      ok: ["La restauratrice piazza davanti al caveau una tela che copia il muro: la guardia passa oltre, {A} lavora.",
-        "Col solvente per cornici la restauratrice ammorbidisce la vecchia serratura: il caveau si apre per {A}."],
-      scappa: ["Nel caveau c'è una crosta del Seicento da salvare: la restauratrice se la porta via e molla {A}. ¦ L'arte prima di tutto."],
-      ferito: ["Sulla porta del caveau restano ditate di vernice blu e un anello: dentro c'è inciso il nome di {A}."] },
-      indagine: {
-      ok: ["La restauratrice lascia un quadro falso: il commissario indaga su un pittore e {A} resta fuori.",
-        "Con due pennellate sulla foto delle telecamere, al posto di {A} ora c'è una colonna molto elegante."],
-      scappa: ["Il commissario chiede alla restauratrice l'identikit del ladro: lei si spaventa e molla {A}."],
-      ferito: ["L'alibi dipinto è splendido, ma il commissario gratta un angolo e sotto spunta il nome di {A}."],
-      male: ["Il quadro falso ha la vernice ancora fresca: il commissario ci lascia il dito, capisce tutto e arresta {A}. ¦ Asciugatura: quattro giorni."] } },
-    "Acrobata del Circo": { caveau: {
-      ok: ["Appesa a un cavo, l'acrobata passa sopra i laser del caveau e cala il bottino nelle mani di {A}. ¦ Senza rete.",
-        "Il condotto d'aria è strettissimo, ma l'acrobata si piega in tre, apre il caveau da dentro e fa entrare {A}."],
-      scappa: ["Un salto così bello che l'acrobata lo vuole fare davanti a un pubblico: torna sotto il tendone senza {A}. ¦ Mancava il rullo di tamburi."],
-      ferito: ["L'acrobata si inchina alla telecamera del caveau e indica {A} per dividere l'applauso. ¦ Gentile."] },
-      indagine: {
-      ok: ["Il commissario trova impronte sul soffitto, conclude che è uno scherzo e archivia la pista di {A}. ¦ Piedi sul soffitto: roba da matti.",
-        "L'acrobata salta tra i balconi e recupera il suo volantino perso: il commissario non arriva a {A}."],
-      scappa: ["Quando il commissario misura il condotto, l'acrobata prende il cavo, saluta {A} e scivola via dal lucernario."],
-      ferito: ["Sfuggita al commissario dalla finestra, l'acrobata perde il biglietto del circo intestato a {A}."],
-      male: ["L'acrobata cade dal cavo in braccio al commissario, col piano di {A} in tasca: manette."] } },
     "Esperto di Tunnel": { tag: "p", caveau: {
       ok: ["Dal negozio di tende accanto, il tunnel sbuca dritto nel caveau: {A} riempie la carriola e torna indietro. ¦ La carriola non fa domande.",
         "Scava, scava, ecco il pavimento del caveau: {A} sale, carica il bottino e richiude la piastrella."],
@@ -3509,17 +3324,6 @@ window.SG_ASTA_RAPINA = {
       scappa: ["La campionessa, chiamata in tribunale, finge di non aver mai visto {A} e parte per sempre."],
       ferito: ["La campionessa ripassa il piano ad alta voce alle poste, nome di {A} compreso. Qualcuno annota."],
       male: ["Interrogata, la campionessa di memoria non riesce a dimenticare niente, neanche l'indirizzo di {A}: cella. ¦ Che dono terribile."] } },
-    "Direttrice d'Orchestra": { caveau: {
-      ok: ["Un cenno di bacchetta e il cric solleva la grata, un altro e {A} passa nel caveau. Tempo perfetto. ¦ Allegro con brio.",
-        "La direttrice fa scattare la serratura quando il traffico fa più chiasso: {A} porta via il bottino."],
-      scappa: ["Uno della banda sbaglia i tempi: la direttrice, furiosa, spezza la bacchetta e molla {A}. ¦ Le stecche non si perdonano."],
-      ferito: ["Per il gran finale la direttrice chiama {A} per nome davanti al microfono del caveau. ¦ Bis."] },
-      indagine: {
-      ok: ["La direttrice fa provare i testimoni come un coro: cantano tutti che {A} era a teatro.",
-        "La direttrice fa partire un coro in strada: il commissario si incanta e non nota {A}."],
-      scappa: ["Il teatro dell'opera chiama proprio mentre il commissario bussa: la direttrice molla {A} e corre."],
-      ferito: ["Il coro dei finti testimoni stona: uno si confonde e si lascia scappare il nome di {A}."],
-      male: ["Il commissario ha orecchio: sente una nota falsa nell'alibi della direttrice e ammanetta {A}."] } },
     "Idraulico del Palazzo Accanto": { caveau: {
       ok: ["L'idraulico arriva al caveau dalle tubature e passa i sacchi di soldi a {A}.",
         "Chiusa l'acqua alla banca, le guardie vanno a controllare in cantina e {A} apre il caveau senza pubblico. ¦ Il contatore ringrazia."],
@@ -3586,17 +3390,6 @@ window.SG_ASTA_RAPINA = {
       scappa: ["Un commissario come cliente fisso, al bancone tutto il giorno: il barista, coi nervi a pezzi, lascia {A}."],
       ferito: ["Sul tovagliolo dato al commissario c'è ancora la piantina della banca, firmata da {A} sotto il logo del bar."],
       male: ["Il barista dà di resto al commissario una banconota del caveau: si risale a {A}, manette."] } },
-    "Guida Turistica": { tag: "r", caveau: {
-      ok: ["La guida fa fotografare la facciata a trenta turisti, la guardia esce a sgridarli e {A} entra nel caveau.",
-        "Dal vecchio passaggio delle suore, che la guida racconta a tutti, si va al caveau: {A} fa il pieno. ¦ Visita guidata con bottino."],
-      scappa: ["Il gruppo di turisti reclama il pranzo: la guida alza l'ombrellino, li porta via e lascia {A} al caveau. ¦ La pausa pranzo è sacra."],
-      ferito: ["«Ed ecco il caveau, a destra {A}», annuncia la guida col megafono. Qualcuno fotografa."] },
-      indagine: {
-      ok: ["Venti turisti giurano al commissario che {A} era nel giro in carrozza. Parlano sette lingue, nessuno ritratta. ¦ Tutti con lo stesso cappellino.",
-        "La guida tiene il commissario tre ore davanti a un pozzo antico: la pista di {A} si raffredda."],
-      scappa: ["Il commissario chiede la licenza da guida: lei, che non ne ha mai avuta una, scappa e pianta {A}."],
-      ferito: ["Un turista mostra al commissario la foto ricordo della serata: dietro l'ombrellino sorride {A}."],
-      male: ["«Venite, il covo dei ladri!»: per dare colore al giro la guida ci porta il commissario. {A} finisce dentro."] } },
     "Vigile in Pensione": { caveau: {
       ok: ["Il vigile conosce i turni delle pattuglie: nel buco tra le due e le tre {A} svuota il caveau.",
         "Col vecchio fischietto il vigile spedisce le volanti dalla parte sbagliata e {A} svuota il caveau."],
@@ -3619,17 +3412,6 @@ window.SG_ASTA_RAPINA = {
       scappa: ["Alla domanda su chi aveva la chiave del vano, il manutentore prende le scale e abbandona {A}."],
       ferito: ["Sul registro di manutenzione, consegnato al commissario, c'è una nota: «Richiamare {A} dopo il colpo»."],
       male: ["{A} entra in ascensore col sacco e ci trova il commissario: due piani di domande, poi le manette."] } },
-    "Dj di Provincia": { tag: "r", caveau: {
-      ok: ["Il dj accanto pompa i bassi così forte che lo scatto del caveau non lo sente nessuno: {A} incassa.",
-        "La sirena dell'allarme finisce nel ritornello: la gente balla, le guardie pure, {A} esce dal caveau."],
-      scappa: ["La pista è piena e chiedono il bis: il dj lascia {A} al caveau e torna alla consolle per sempre. ¦ La consolle non aspetta."],
-      ferito: ["Dal palco il dj manda una dedica: «Questa è per {A} che sta nel caveau!». Qualcuno alza il telefono."] },
-      indagine: {
-      ok: ["Il commissario trova trecento persone sicure di aver ballato con {A} fino all'alba.",
-        "Interrogato, il dj risponde coi dischi: il commissario esce col mal di testa e senza il nome di {A}."],
-      scappa: ["Senza casse, sequestrate per le indagini, il dj carica il mixer e lascia {A}."],
-      ferito: ["Sulla registrazione della serata, tra un brano e l'altro, si sente «Vai, {A}!»."],
-      male: ["Il dj mette il pezzo preferito di {A}, che balla sul palco proprio davanti al commissario: manette. ¦ Il ballo tradisce."] } },
     "Quello che Ha Paura di Tutto": { caveau: {
       ok: ["Il fifone controlla tre volte ogni filo del caveau, scopre l'allarme e {A} lo evita. ¦ Meglio quattro volte.",
         "Al primo bip il fifone sviene sul pulsante giusto: il caveau si apre e {A} lo trascina fuori col bottino."],
@@ -3663,17 +3445,6 @@ window.SG_ASTA_RAPINA = {
       scappa: ["Il ritardatario arriva puntuale dal commissario, si spaventa di se stesso, cambia vita e molla {A}."],
       ferito: ["Il ritardatario irrompe in commissariato: «Scusa {A}, dopo il colpo ho perso l'autobus!» ¦ Il commissario prende nota."],
       male: ["Il ritardatario doveva avvisare {A} dell'arrivo del commissario: chiama a manette già scattate."] } },
-    "Il Poeta di Quartiere": { caveau: {
-      ok: ["Il poeta declama sotto la finestra, le guardie si affacciano a zittirlo e {A} apre il caveau.",
-        "Per il caveau il poeta scrive un'ode: il vecchio custode si commuove, va a cercare un fazzoletto, {A} entra. ¦ Rime da lacrime."],
-      scappa: ["Davanti alla cassaforte il poeta trova l'ispirazione della vita, corre a casa a scriverla e lascia {A}. ¦ La musa è più forte."],
-      ferito: ["Sulla porta del caveau il poeta lascia un biglietto d'amore in rima, e la rima è col nome di {A}."] },
-      indagine: {
-      ok: ["Sul posto c'è una poesia che parla solo di gabbiani: il commissario si perde e non arriva a {A}.",
-        "Al verbale il poeta risponde in endecasillabi: il commissario non trascrive una riga e {A} si salva."],
-      scappa: ["«Rime scontate», sentenzia il commissario: il poeta, distrutto, va in eremitaggio e lascia {A}."],
-      ferito: ["Il nuovo sonetto sul muro della caserma comincia con «O {A}, ladro gentile». Il commissario lo fotografa."],
-      male: ["Il poeta recita al commissario la ballata del colpo: il primo verso è il nome di {A}. Manette."] } },
     "Quello che Chiede Scusa a Tutti": { caveau: {
       ok: ["Il tipo delle scuse dà il cambio alla guardia: lei ringrazia, va a casa e {A} apre il caveau. ¦ L'educazione apre le porte.",
         "Chiede scusa al sistema d'allarme digitando il codice, e il caveau si apre piano: {A} porta fuori le borse."],
@@ -3696,17 +3467,6 @@ window.SG_ASTA_RAPINA = {
       scappa: ["Quando minacciano di chiamare la scuola, lo stagista impallidisce e scappa via da {A}."],
       ferito: ["«Commissario, ha visto il mio badge? C'è scritto ospite di {A}», chiede lo stagista."],
       male: ["Lo stagista porta il caffè al commissario e chiacchiera: «{A} lo prende dolce dopo ogni colpo». Manette."] } },
-    "Quello che Ha Sempre Fame": { caveau: {
-      ok: ["Ordina la pizza all'ingresso della banca, la guardia va a discutere col fattorino e {A} apre il caveau. ¦ Margherita, senza fretta.",
-        "L'affamato cerca merendine e trova la leva dell'allarme dietro il distributore: la spegne e {A} passa."],
-      scappa: ["Nel caveau trova i cioccolatini del direttore, decide che è la vita giusta e lascia {A} col sacco. ¦ Fondente al settanta."],
-      ferito: ["Dal caveau parte una scia di briciole fino al portone: in fondo c'è il tovagliolo col nome di {A}. ¦ Pollicino della rapina."] },
-      indagine: {
-      ok: ["Il commissario riceve la sua pizza preferita, pensa solo a mangiare e il fascicolo di {A} si ferma.",
-        "Il ragazzo della rosticceria ricorda che {A} era lì a mangiare arancini per tre ore. ¦ Credibilissimo."],
-      scappa: ["Un'ora di interrogatorio senza un panino è troppo: molla {A} e prende il primo treno per casa."],
-      ferito: ["Sul tavolo del commissario resta una busta di patatine unta, con dietro l'elenco spese di {A}."],
-      male: ["Il commissario offre cannoli all'affamato in cambio di un nome: al terzo gli scappa proprio quello di {A}."] } },
     "Quello che Starnutisce Sempre": { tag: "r", caveau: {
       ok: ["Il suo starnuto copre esattamente lo scatto della serratura: la guardia dice «salute» e {A} passa. ¦ Salute a te e al bottino.",
         "Per la polvere starnutisce verso il corridoio: le guardie vanno a cercare i fazzoletti e {A} riempie i sacchi. ¦ Etciù strategico."],
@@ -3718,17 +3478,6 @@ window.SG_ASTA_RAPINA = {
       scappa: ["Una stanza piena di gatti per l'interrogatorio: starnutisce fino alle lacrime e abbandona {A}."],
       ferito: ["Il commissario trova un fazzoletto nel caveau: il cartellino della lavanderia è intestato a {A}."],
       male: ["La telecamera della banca ha registrato lo starnuto: il commissario lo riconosce e ammanetta {A}."] } },
-    "L'Animatore del Villaggio": { tag: "r", caveau: {
-      ok: ["«Tutti insieme!»: l'animatore trascina guardie e passanti nel ballo di gruppo e {A} apre il caveau. ¦ Mani in alto, tutti a ballare.",
-        "Con il microfono l'animatore annuncia il quiz a premi: il custode corre a partecipare e {A} incassa. ¦ Montepremi: un prosciutto."],
-      scappa: ["Il gioco aperitivo gli manca troppo: a metà colpo saluta {A} e parte per la stagione al mare."],
-      ferito: ["L'animatore fa fare a tutta la banca un coro col nome di {A}. La telecamera registra ogni cosa. ¦ Che affiatamento."] },
-      indagine: {
-      ok: ["L'animatore organizza in commissariato il trenino: il fascicolo di {A} finisce sotto una sedia.",
-        "Cento vacanzieri giurano che {A} faceva il risveglio muscolare con l'animatore. ¦ A mezzanotte."],
-      scappa: ["Il commissario si rifiuta di ballare: l'animatore, offeso, fa le valigie e lascia {A}."],
-      ferito: ["Nel karaoke del commissariato l'animatore dedica la canzone a «{A}, il mio capo del colpo»."],
-      male: ["Nel gioco delle sedie dell'animatore {A} finisce in braccio al commissario: scattano le manette."] } },
     "Quello che Conta con le Dita": { caveau: {
       ok: ["Il codice ha undici cifre: finite le dita passa ai piedi, ci prende al primo colpo e {A} apre il caveau. ¦ Il mignolino ha salvato tutto.",
         "Il socio conta male sulle dita e fa uscire {A} un minuto prima: la ronda passa un attimo dopo."],
@@ -4133,18 +3882,6 @@ window.SG_ASTA_RAPINA = {
       perde: ["La tv mostra la criniera fucsia: {A} dona il costume all'asilo, da dove non tornerà più."],
       ferito: ["Una scia di brillantini va dalla banca fino alla porta di {A}: un agente l'ha già vista."],
       male: ["La mamma della festeggiata vede il tg, riconosce chi animava la festa e dà l'indirizzo: manette per {A}."] } },
-    "Tovaglia come Mantello": { tag: "r", blocco: {
-      ok: ["{A} passa il blocco con la tovaglia a quadretti che svolazza: gli agenti pensano a un picnic e salutano.",
-        "L'agente fissa la macchia di sugo, pensa alle lasagne di casa e si distrae: {A} ne approfitta."],
-      perde: ["La tovaglia si aggancia alla sbarra e resta a sventolare: {A} non ci pensa nemmeno a riprenderla."],
-      ferito: ["L'agente affamato riconosce il ristorante dal ricamo, chiede al padrone e il nome di {A} salta fuori."],
-      male: ["In coda al blocco c'è il ristoratore che urla «la mia tovaglia!»: l'agente ammanetta {A}."] },
-      identikit: {
-      ok: ["In tv c'è un mantello a quadretti: ogni trattoria ne ha cento uguali, e nessuno riconosce {A}.",
-        "L'identikit parla di un supereroe con la macchia di sugo: tutti ridono e il nome di {A} non esce."],
-      perde: ["La macchia è ormai famosa: {A} lava la tovaglia a novanta gradi e ne esce uno straccio."],
-      ferito: ["Il cameriere che aspetta il conto vede il tg, sospira e dà alla polizia il volto di {A}."],
-      male: ["Il commissario va a cena in quella trattoria: a un tavolo c'è {A} col tovagliolo. Conto e manette."] } },
     "Maschera di Bellezza al Cetriolo": { tag: "r", blocco: {
       ok: ["Faccia verde e due fette di cetriolo sugli occhi: l'agente indica la spa e lascia andare {A}.",
         "«Non posso muovere la faccia, si crepa!», mormora {A}: l'agente, comprensivo, alza la sbarra."],
@@ -4181,18 +3918,6 @@ window.SG_ASTA_RAPINA = {
       perde: ["La tv mostra la chela scucita: {A} regala il costume alla sagra, che lo appende sul banco del fritto."],
       ferito: ["Il commissario ha in mano la foto della sagra: {A} senza cappuccio rosso, col cartoccio di fritto."],
       male: ["Alla sagra il commissario trova un'aragosta che ride troppo: toglie la testa, ecco {A}. Manette."] } },
-    "Scolapasta in Testa": { tag: "r", blocco: {
-      ok: ["«È arte contemporanea», dice {A} dello scolapasta: l'agente, che non vuole fare figure, apre il varco.",
-        "Il sole rimbalza sullo scolapasta dritto negli occhi dell'agente: quando ci vede, {A} è già oltre."],
-      perde: ["Lo scolapasta vola via alla sbarra e rotola nel tombino: {A} passa in fretta a testa scoperta."],
-      ferito: ["Dai buchi spuntano i capelli: l'agente fa uno schizzo per gioco e il profilo di {A} finisce in caserma."],
-      male: ["L'agente è un cuoco e riconosce lo scolapasta del ristorante accanto alla banca: ammanetta {A}."] },
-      identikit: {
-      ok: ["Il tg parla di un casco coi buchi: tutti corrono a controllare in cucina e nessuno pensa a {A}.",
-        "In tv la foto è tutta un bagliore d'acciaio: il flash rimbalza e la faccia di {A} non si vede."],
-      perde: ["Il manico storto dello scolapasta si vede benissimo in tv: {A} lo butta tra i metalli da riciclare."],
-      ferito: ["La vicina riconosce in tv lo scolapasta prestato a {A} per la festa e lo va a chiedere in caserma."],
-      male: ["Il commissario bussa a pranzo: {A} apre con lo scolapasta in mano, pieno di banconote. Manette."] } },
     "Tuta da Astronauta": { tag: "r", blocco: {
       ok: ["La visiera a specchio riflette solo l'agente, che si piace moltissimo: {A} passa con calma.",
         "«Inaugurazione del planetario, mi aspettano!», dice {A}: l'agente, emozionato, apre il varco."],
@@ -4403,12 +4128,6 @@ window.SG_ASTA_RAPINA = {
       perde: ["La molla parte di colpo e il bastone vola sul tetto di una chiesa: {A} se la fila sulle proprie gambe."],
       ferito: ["La volante resta indietro, ma a ogni balzo qualcuno si affaccia e vede bene il viso di {A}."],
       male: ["Al semaforo il bastone non sta fermo un attimo: {A} rimbalza avanti e indietro fino alle manette."] } },
-    "Cyclette": { inseguimento: {
-      ok: ["La volante passa davanti alla palestra e vede solo {A} che pedala in vetrina con la fascia in fronte.",
-        "Gli agenti chiedono da quanto si allena: {A} indica i cento chilometri segnati sul display e loro se ne vanno. ¦ Erano del cliente di prima."],
-      perde: ["Il personale chiude la palestra con la cyclette dentro: {A} esce dal retro e la bici finta resta lì."],
-      ferito: ["La volante prosegue, ma l'istruttore chiede i dati per l'abbonamento e {A} scrive il nome vero."],
-      male: ["La volante parcheggia davanti alla vetrina: {A} pedala fortissimo e non va da nessuna parte. Manette."] } },
     "Rullo Compressore": { tag: "rp", inseguimento: {
       ok: ["In pettorina arancione {A} stende l'asfalto a passo d'uomo: la volante devia per non rovinare il lavoro.",
         "Il rullo occupa tutta la via: gli agenti fanno marcia indietro, credendo a un cantiere, e {A} avanza piano."],
@@ -4421,12 +4140,6 @@ window.SG_ASTA_RAPINA = {
       perde: ["Il materassino fischia e si sgonfia: {A} nuota a rana fino alla spiaggia vicina e lo lascia alle onde."],
       ferito: ["Il materassino passa la boa, ma il bagnino col binocolo ha visto benissimo chi ci sta sopra: {A}."],
       male: ["La corrente riporta il materassino a riva, proprio ai piedi degli agenti: manette per {A}, ancora in costume."] } },
-    "Valigia con le Ruote": { inseguimento: {
-      ok: ["La volante resta in cima alle scale mentre {A} cavalca la valigia giù e si infila nel sottopasso.",
-        "In aeroporto tutti corrono col trolley: la volante non capisce chi stia scappando e {A} passa tranquillamente."],
-      perde: ["La valigia si apre a metà discesa: {A} raccoglie il bottino e lascia il guscio vuoto e le mutande."],
-      ferito: ["La volante desiste, ma sul nastro dei bagagli resta l'etichetta col nome di {A}."],
-      male: ["La valigia finisce da sola sul nastro dei bagagli con {A} sopra: al termine c'è il commissario. Manette."] } },
     "Passaggio in Autostop": { inseguimento: {
       ok: ["Un camionista chiacchierone carica {A} e racconta la sua vita: la volante sorpassa e non guarda dentro.",
         "{A} alza il cartello «Ovunque»: un'auto si ferma e riparte subito, mentre la volante svolta altrove."],
@@ -4733,18 +4446,6 @@ window.SG_ASTA_RAPINA = {
       perde: ["Le torce entrano in vetrina: {A} finge di cadere, rotola nel retrobottega e scappa, negozio bruciato."],
       ferito: ["Il blitz trova il piedistallo vuoto e sotto ci sono le scarpe con dentro il nome di {A}."],
       male: ["La torcia abbaglia {A}, che chiude gli occhi: un manichino che strizza gli occhi finisce in manette."] } },
-    "Sala d'Attesa del Dentista": { perquisizione: {
-      ok: ["La polizia guarda in sala d'attesa, vede solo teste basse sulle riviste, anche quella di {A}, e se ne va.",
-        "Gli agenti sentono il trapano, si stringono la mascella e se ne vanno prima di cercare {A}. ¦ Nessuno è così coraggioso."],
-      perde: ["L'igienista riconosce {A} e telefona alla polizia: fuga con la bavetta addosso, addio sala d'attesa."],
-      ferito: ["La polizia esce a mani vuote, ma sul bancone c'è la cartella del dentista con nome e indirizzo di {A}."],
-      male: ["Il commissario ha mal di denti, si siede proprio accanto a {A} e tira fuori le manette."] },
-      retata: {
-      ok: ["Il blitz notturno controlla lo studio buio, trova solo riviste del secolo scorso e se ne va senza {A}.",
-        "Di notte il cane sente odore di disinfettante, ricorda il veterinario e trascina la squadra lontano da {A}. ¦ Trauma da siringa."],
-      perde: ["Le torce passano sotto le sedie: {A} scappa dalla finestrella del bagno e lo studio è ormai segnato."],
-      ferito: ["Il blitz trova sulla sedia una rivista con il cruciverba fatto e firmato da {A}."],
-      male: ["«Prego, tocca a lei», chiama il poliziotto col camice: {A} si alza per abitudine. Manette."] } },
     "Piscina di Palline": { perquisizione: {
       ok: ["La polizia entra alla festa, {A} è sotto le palline con solo il naso fuori e gli agenti mangiano la torta. ¦ Indagine al cioccolato.",
         "Un bambino dice all'agente che lì c'è un coccodrillo, l'agente ride e non controlla dove sta {A}."],
@@ -4876,28 +4577,6 @@ window.SG_ASTA_RAPINA = {
       scappa: ["L'assicuratrice scopre che per colpa del furto la licenziano: corre a salvare il posto e molla {A}."],
       ferito: ["Sulla polizza dell'assicuratrice il commissario trova un appunto a matita: «chiamare {A}». Ora indaga."],
       male: ["Per non perdere il posto l'assicuratrice dice tutto: il commissario legge i nomi e va a prendere {A}."] } },
-    "Astronoma": { caveau: {
-      ok: ["L'astronoma aspetta la notte senza luna: fuori è buio pesto e {A} attraversa il cortile fino al caveau.",
-        "Dal tetto l'astronoma segue le ronde col telescopio e avvisa via radio: {A} passa tra una e l'altra."],
-      scappa: ["Sul tetto della banca l'astronoma vede una cometa, la insegue col telescopio e lascia {A} col caveau chiuso."],
-      ferito: ["L'astronoma sceglie la notte buia, ma la luna esce in anticipo: la telecamera vede benissimo il viso di {A}. ¦ Era un errore di calcolo."] },
-      indagine: {
-      ok: ["L'astronoma mostra al commissario una foto di {A} al telescopio, con data e ora del colpo: alibi perfetto.",
-        "L'astronoma convince il commissario che il bagliore visto dai testimoni era una meteora, non la torcia di {A}."],
-      scappa: ["L'osservatorio chiama l'astronoma per una stella nuova: parte subito e {A} resta senza chi copre le tracce."],
-      ferito: ["Sul tetto della banca resta il copriobiettivo dell'astronoma, con un'etichetta: «prestato da {A}»."],
-      male: ["Il commissario chiede all'astronoma chi le reggeva il telescopio sul tetto: lei risponde {A}. Arresto."] } },
-    "Sarta Teatrale": { caveau: {
-      ok: ["La sarta cuce in una notte tasche segrete per tutti: {A} porta via il bottino sotto il cappotto liscio.",
-        "La sarta confeziona una tenda uguale a quella del corridoio: {A} ci si ferma dietro mentre passa la guardia."],
-      scappa: ["La sarta vede i sacchi di tela del caveau, li trova bellissimi, se ne riempie uno e saluta {A}. ¦ Ottima stoffa."],
-      ferito: ["Nel caveau resta uno spillo della sarta, con un cartellino attaccato: «misure di {A}»."] },
-      indagine: {
-      ok: ["Il commissario cerca chi si è strappato la giacca in banca, ma la sarta l'ha già ricucita a {A}.",
-        "In banca c'è un filo rosso: la sarta ne porta al commissario cento uguali e la pista verso {A} si perde."],
-      scappa: ["Il teatro offre alla sarta i costumi di una grande opera: parte in tournée e lascia {A} senza copertura."],
-      ferito: ["In banca resta un filo rosso: il commissario risale alla sarta e sul suo quaderno legge il nome di {A}."],
-      male: ["La sarta ricama per abitudine il nome di {A} sulla sacca del bottino: il commissario la trova. Cella."] } },
     "Progettista di Caveau": { caveau: {
       ok: ["La progettista ha disegnato quel caveau: sa che dietro un pannello c'è una leva, la tira e {A} entra.",
         "La progettista confessa che il suo caveau ha un solo punto debole: {A} passa proprio da lì."],
@@ -4942,39 +4621,6 @@ window.SG_ASTA_RAPINA = {
       scappa: ["L'esperta nota una telecamera puntata su casa sua, va nel panico, scappa all'estero e molla {A}."],
       ferito: ["L'esperta ha messo sui monitor un video vecchio: il commissario se ne accorge e tiene d'occhio {A}."],
       male: ["L'esperta consegna il filmato sbagliato: il commissario vede {A} che saluta la telecamera. Manette."] } },
-    "Scultrice": { caveau: {
-      ok: ["La scultrice scambia il lingotto con una copia di gesso: la guardia conta e {A} porta via l'originale.",
-        "La scultrice mette alla scrivania una statua del direttore: la guardia non osa entrare e {A} passa."],
-      scappa: ["I lingotti ispirano la scultrice: ne porta via metà per fonderli in una statua e molla {A}."],
-      ferito: ["La scultrice inganna la guardia con una statua del direttore, ma sotto c'è scritto «ordinata da {A}»."] },
-      indagine: {
-      ok: ["La scultrice mette alla finestra una statua col viso di {A}: per la polizia quella sera era in casa.",
-        "La scultrice cambia il calco di un'impronta preso dal commissario con quello di uno scimpanzé: {A} respira."],
-      scappa: ["La scultrice riceve l'ordine di una statua per la piazza: parte per la cava di marmo e molla {A}."],
-      ferito: ["In banca resta polvere di gesso: il commissario la segue fino dalla scultrice e lì trova il nome di {A}."],
-      male: ["Il commissario saluta alla finestra la statua di {A} e le cade la testa: capito il trucco, arresta."] } },
-    "Collezionista d'Arte Miliardaria": { caveau: {
-      ok: ["La collezionista entra dalla porta principale come cliente, va alle cassette e riempie la borsa di {A}.",
-        "La collezionista chiede della sua cassetta di sicurezza: il direttore apre il caveau e {A} si infila dietro."],
-      scappa: ["Nel caveau la collezionista si innamora di un quadro, se lo abbraccia, scappa con quello e molla {A}."],
-      ferito: ["La collezionista compra il silenzio del direttore con un assegno, ma sopra c'è il nome di {A}."] },
-      indagine: {
-      ok: ["La collezionista invita il commissario a un'asta di quadri: lui resta a bocca aperta e scorda {A}.",
-        "«Con tutti i miei soldi, perché dovrei rubare?» dice la collezionista, e il commissario lascia stare {A}."],
-      scappa: ["A un'asta a Parigi mettono in vendita il quadro dei suoi sogni: la collezionista parte e saluta {A}."],
-      ferito: ["In salotto il commissario vede il quadro rubato dal caveau: «Me l'ha regalato {A}», dice la collezionista."],
-      male: ["La collezionista, per tenersi il quadro, patteggia col commissario e gli consegna {A}. ¦ Affare fatto."] } },
-    "Meteorologa": { caveau: {
-      ok: ["La meteorologa aspetta il tuono: a ogni boato {A} dà un colpo alla porta del caveau e nessuno sente.",
-        "La meteorologa sceglie la notte di nebbia fitta: le guardie non vedono a un metro e {A} passa col bottino."],
-      scappa: ["La meteorologa vede arrivare un temporale mai visto, corre a studiarlo e lascia {A} davanti al caveau."],
-      ferito: ["La nebbia si dirada un'ora prima del previsto: la telecamera sul portone riprende {A} col sacco in spalla."] },
-      indagine: {
-      ok: ["La meteorologa dimostra che quella notte diluviava e le impronte si sono lavate via: niente prove su {A}.",
-        "La meteorologa annuncia al commissario un'alluvione: lui corre a mettere sacchi di sabbia e scorda {A}."],
-      scappa: ["Licenziata dalla tv per aver sbagliato un temporale, la meteorologa parte per un altro paese e lascia {A}."],
-      ferito: ["La meteorologa giura che {A} era in casa per la grandine, ma quella notte era serena: il commissario indaga."],
-      male: ["La pioggia prevista non arriva: il commissario segue le orme rimaste nel fango e arresta {A}."] } },
     "Regina del Contrabbando": { caveau: {
       ok: ["La regina del contrabbando entra in banca con una cassa a doppio fondo, e lì sotto {A} infila il bottino.",
         "La regina conosce una vecchia galleria dal molo al caveau: {A} la percorre in barchetta, andata e ritorno."],
@@ -5008,28 +4654,6 @@ window.SG_ASTA_RAPINA = {
       scappa: ["L'esperto riceve un messaggio cifrato che solo lui capisce, scatta in piedi, parte e lascia {A}."],
       ferito: ["Il nipote del commissario risolve il codice dell'esperto in cinque minuti: nel foglio c'è il nome di {A}."],
       male: ["L'esperto scrive in codice sul muro chi ha fatto il colpo, {A} compreso: il commissario lo legge. Cella."] } },
-    "Archeologa": { caveau: {
-      ok: ["L'archeologa trova un passaggio antico sotto la banca: {A} sbuca direttamente dentro il caveau.",
-        "Con un pennellino l'archeologa pulisce una vecchia botola che porta al caveau: {A} scende e prende il bottino."],
-      scappa: ["L'archeologa trova nel passaggio un vaso di duemila anni, lo abbraccia, va al museo e molla {A}."],
-      ferito: ["L'archeologa etichetta tutto per abitudine: su un cartellino rimasto in galleria c'è il nome di {A}."] },
-      indagine: {
-      ok: ["L'archeologa convince il commissario che il buco nel pavimento è di epoca romana: {A} non c'entra niente.",
-        "L'archeologa fa dichiarare il passaggio sito protetto: nessun poliziotto può cercare tracce di {A} là sotto."],
-      scappa: ["Una nuova tomba in Egitto chiama l'archeologa: fa le valigie e lascia {A} a coprire le tracce."],
-      ferito: ["L'archeologa mostra al commissario un coccio trovato sotto la banca: sopra c'è l'etichetta di {A}."],
-      male: ["L'archeologa vede pietre antiche prese a picconate, si infuria, va dal commissario e {A} finisce in cella."] } },
-    "Interprete di Dodici Lingue": { caveau: {
-      ok: ["L'interprete parla alla guardia in giapponese finché lei corre a cercare un dizionario: {A} entra.",
-        "L'interprete legge le istruzioni della cassaforte, scritte in tedesco, e {A} la apre senza far suonare nulla."],
-      scappa: ["Fuori dalla banca un turista perso chiede aiuto in cinese: l'interprete lo accompagna e saluta {A}."],
-      ferito: ["L'interprete si confonde e invece di «idraulici» dice «ladri»: la guardia si ricorderà bene di {A}."] },
-      indagine: {
-      ok: ["Il commissario interroga uno straniero: l'interprete traduce solo «ti piace il gelato?» e {A} respira.",
-        "L'interprete confonde il commissario passando da una lingua all'altra: lui ha mal di testa e lascia {A}."],
-      scappa: ["Un'ambasciata offre all'interprete un posto da sogno: parte domani e {A} resta senza di lei."],
-      ferito: ["L'interprete traduce a modo suo l'alibi di {A}: ne esce una confessione a metà e il commissario indaga."],
-      male: ["Il commissario fa tradurre a un altro le parole dell'interprete: erano una confessione, {A} va in cella."] } },
     "Tassista che Conosce Ogni Vicolo": { caveau: {
       ok: ["Il tassista sa che la pattuglia resta ferma tre minuti al semaforo rosso: in quel tempo {A} entra in banca.",
         "Il tassista lascia il tassametro acceso davanti alla banca e racconta barzellette alla guardia: {A} passa."],
@@ -5041,83 +4665,6 @@ window.SG_ASTA_RAPINA = {
       scappa: ["Stanco di domande, il tassista carica un cliente per un viaggio di mille chilometri e lascia {A}."],
       ferito: ["Nella ricevuta del taxi trovata in banca c'è scritto il nome di chi ha pagato: {A}. La polizia la legge."],
       male: ["Il tassista chiacchierone porta in giro il commissario, gli racconta tutto e {A} finisce in questura."] } },
-    "Parrucchiera del Centro": { caveau: {
-      ok: ["La parrucchiera sa dalla moglie del direttore che lui tiene la chiave sotto il cuscino: {A} apre il caveau.",
-        "La parrucchiera mette i bigodini alla guardia e la convince a non muoversi per un'ora: {A} svuota il caveau."],
-      scappa: ["La moglie del direttore offre alla parrucchiera un salone in centro: accetta, se ne va e molla {A}."],
-      ferito: ["La parrucchiera racconta del colpo a una cliente, facendo il nome di {A}: la voce arriva in questura."] },
-      indagine: {
-      ok: ["La parrucchiera taglia e tinge i capelli di {A}: il commissario mostra la foto e nessuno riconosce quel viso.",
-        "La moglie del commissario, sotto il casco, racconta le sue mosse: la parrucchiera avvisa {A} in tempo."],
-      scappa: ["Un concorso di acconciature in un'altra città chiama la parrucchiera: parte coi phon e saluta {A}."],
-      ferito: ["Nel caveau resta il pettine della parrucchiera: il commissario chiede in salone e sente il nome di {A}."],
-      male: ["La parrucchiera confida tutto alla cliente sotto il casco, moglie del commissario: la sera arrestano {A}."] } },
-    "Fioraia della Piazza": { caveau: {
-      ok: ["La fioraia consegna un mazzo enorme al direttore, con dentro gli attrezzi: {A} li prende e apre il caveau.",
-        "La fioraia riempie l'ingresso di polline: le guardie starnutiscono a occhi chiusi e {A} passa con la borsa."],
-      scappa: ["Un matrimonio da cinquecento rose chiama la fioraia: preferisce quello al colpo e lascia {A}."],
-      ferito: ["Tra i fiori la fioraia lascia il biglietto della consegna, che dice «da parte di {A}». La guardia lo legge."] },
-      indagine: {
-      ok: ["La fioraia manda al commissario un mazzo anonimo: lui cerca tutto il giorno chi l'ha mandato e scorda {A}.",
-        "La fioraia giura che {A} era da lei a scegliere le rose: ha perfino la ricevuta con l'ora del colpo."],
-      scappa: ["Un principe ordina diecimila tulipani per un giardino lontano: la fioraia parte e {A} resta a mani vuote."],
-      ferito: ["Il commissario segue i petali dal caveau fino al banco della fioraia, e lì sente il nome di {A}."],
-      male: ["La fioraia si intenerisce col commissario che le compra un mazzo e gli spiffera tutto: {A} in questura."] } },
-    "Pasticciere": { caveau: {
-      ok: ["Il pasticciere porta una torta alle guardie: mentre litigano per la fetta più grossa, {A} svuota il caveau.",
-        "Il pasticciere prende lo stampo della chiave nella glassa e {A} apre il caveau con la copia. ¦ Sapeva di fragola."],
-      scappa: ["La guardia chiede al pasticciere la torta delle nozze di sua figlia: lui accetta, e lascia {A}."],
-      ferito: ["Sulla scatola della torta regalata alle guardie c'è lo scontrino col nome di chi l'ha comprata: {A}."] },
-      indagine: {
-      ok: ["Il pasticciere mangia davanti al commissario la copia della chiave, fatta di zucchero: niente prove su {A}.",
-        "Il pasticciere giura che {A} montava la panna con lui tutta la notte, e il commissario assaggia la prova."],
-      scappa: ["Vinta una gara di torte in Francia, il pasticciere parte e lascia {A} con un cannolo e nessun alibi."],
-      ferito: ["Le briciole di crostata nel caveau portano il commissario in pasticceria: sul registro c'è {A}."],
-      male: ["Zucchero a velo sulle banconote e sulle dita di {A}: il commissario fa due più due e scattano le manette."] } },
-    "Infermiera del Turno di Notte": { caveau: {
-      ok: ["L'infermiera, sveglissima, tiene d'occhio la guardia e avvisa al momento giusto: {A} entra nel caveau.",
-        "La guardia si agita per un rumore, l'infermiera le misura la pressione con calma: {A} intanto passa."],
-      scappa: ["Il reparto chiama l'infermiera per un turno urgente: corre in ospedale e lascia {A} davanti al caveau."],
-      ferito: ["L'infermiera perde nel caveau il cartellino del turno, con scritto sul retro «chiamare {A}»."] },
-      indagine: {
-      ok: ["L'infermiera dà a {A} un alibi di ferro: tutta la notte in visita, con firma sul registro del reparto.",
-        "L'infermiera parla al commissario con voce dolce finché lui si addolcisce e cancella {A} dai sospetti."],
-      scappa: ["Stanca di coprire i guai altrui, l'infermiera torna a fare solo i turni in ospedale e molla {A}."],
-      ferito: ["Il commissario controlla il registro del reparto: la firma di {A} è di un colore diverso. Ora indaga."],
-      male: ["L'infermiera non sa mentire: il commissario chiede se {A} era in reparto e lei dice di no. Arresto."] } },
-    "Giardiniere": { caveau: {
-      ok: ["Il giardiniere pota la siepe davanti alla banca e apre un varco: {A} passa dal giardino fino al caveau.",
-        "Il giardiniere sposta un vaso gigante davanti alla telecamera del cortile: {A} entra dalla porta dietro."],
-      scappa: ["Nel giardino della banca il giardiniere scopre una rosa rarissima, la porta a casa e molla {A}."],
-      ferito: ["Il giardiniere semina terra dappertutto: dal cortile al caveau restano le impronte di {A}."] },
-      indagine: {
-      ok: ["Il giardiniere rastrella via le impronte dall'aiuola: il commissario guarda, non vede orme, e {A} respira.",
-        "Il giardiniere pianta fiori sopra gli attrezzi sepolti: il commissario li ammira, non scava, {A} respira."],
-      scappa: ["Il castello del conte cerca un capo giardiniere: parte con le forbici e lascia {A} in cerca di alibi."],
-      ferito: ["In banca il commissario trova un seme rarissimo: il giardiniere ne ha regalato uno solo, a {A}."],
-      male: ["Il commissario pesta le aiuole e il giardiniere, furioso, urla che il colpo è di {A}: arresto tra le petunie."] } },
-    "Fotografo di Matrimoni": { caveau: {
-      ok: ["Il fotografo ha le foto di tutte le porte della banca, fatte a un matrimonio: {A} sa quale non chiude.",
-        "Il fotografo mette le guardie in posa per una foto di gruppo lunghissima: {A} intanto svuota il caveau."],
-      scappa: ["La guardia del caveau chiede al fotografo un servizio per le sue nozze: lui accetta e molla {A}."],
-      ferito: ["Il flash del fotografo si accende nel buio del caveau e la telecamera fotografa bene il viso di {A}."] },
-      indagine: {
-      ok: ["Il fotografo ritocca una foto di nozze e ci mette {A} che balla: il commissario ha l'alibi davanti agli occhi.",
-        "Il fotografo mostra al commissario le foto di quella sera in piazza: tutti i sospetti ci sono, {A} no."],
-      scappa: ["Una coppia di milionari lo ingaggia per tre settimane di nozze: il fotografo parte e lascia {A}."],
-      ferito: ["Il commissario guarda le foto di una sposa e in fondo, sul portone della banca, riconosce {A}."],
-      male: ["Il fotografo dimentica la macchinetta in banca: il commissario guarda le foto, c'è {A} col bottino. Cella."] } },
-    "Farmacista": { caveau: {
-      ok: ["La farmacista sa dai suoi scontrini che la guardia esce alle due per le caramelle: {A} entra a quell'ora.",
-        "L'insegna verde della farmacista lampeggia davanti alla banca: la guardia guarda lì e {A} passa dal retro."],
-      scappa: ["La farmacista scopre che nel caveau ci sono solo banconote false, si offende e pianta {A}."],
-      ferito: ["La farmacista, precisa, lascia nel caveau lo scontrino delle pastiglie per la tosse comprate da {A}."] },
-      indagine: {
-      ok: ["La farmacista ha registrato che alle tre {A} comprava cerotti da lei: il commissario si fida dello scontrino.",
-        "La farmacista riordina l'archivio del commissario e intanto fa sparire i fogli che parlano di {A}."],
-      scappa: ["Il turno di notte in farmacia non si salta: la farmacista lascia il colpo a metà e saluta {A}."],
-      ferito: ["Il commissario trova in banca una bustina della farmacia e chiede chi l'ha comprata: la risposta è {A}."],
-      male: ["La farmacista, per fare ordine, porta al commissario la mappa del colpo col nome di {A}: arresto immediato."] } },
     "Portinaia": { caveau: {
       ok: ["La portinaia ha nel suo mazzo una chiave del palazzo della banca: {A} entra dalla porta di servizio.",
         "La portinaia vede le guardie uscire a fare la spesa, fa un fischio dalla finestra e {A} entra nel caveau."],
@@ -5140,17 +4687,6 @@ window.SG_ASTA_RAPINA = {
       scappa: ["Un cantiere per un grattacielo chiama il muratore: parte con la cazzuola e lascia {A} a cavarsela."],
       ferito: ["Il muratore dimentica in banca la cazzuola con inciso «regalo di {A}»: la polizia la trova."],
       male: ["Il muratore ha inciso nel cemento la sua firma e il nome di {A}: il commissario arresta tutti e due."] } },
-    "Attore di Recite di Paese": { caveau: {
-      ok: ["L'attore si veste da direttore e ordina alla guardia di aprire il caveau: {A} entra dietro di lui.",
-        "L'attore recita una nonna smarrita davanti alla banca: la guardia la accompagna a casa e {A} entra."],
-      scappa: ["L'attore sente i passanti applaudire il suo travestimento, resta a fare inchini e lascia {A}."],
-      ferito: ["L'attore esagera la parte del direttore, fa l'inchino alla telecamera e grida «Grazie, {A}!»."] },
-      indagine: {
-      ok: ["L'attore si presenta al commissario come un testimone e gli descrive un ladro tutto diverso da {A}.",
-        "L'attore piange così bene per difendere {A} che il commissario chiede scusa e se ne va."],
-      scappa: ["Il teatro di città offre all'attore la parte del re: lui parte senza voltarsi e lascia {A}."],
-      ferito: ["L'attore fa il direttore davanti al commissario, che conosce quello vero: lo smaschera e cerca {A}."],
-      male: ["L'attore vuole l'applauso: racconta sul palco tutto il colpo, con il commissario in prima fila. {A} in cella."] } },
     "Giornalista di Provincia": { caveau: {
       ok: ["Il giornalista intervista la guardia sulla sua vita: lei parla per un'ora e {A} svuota il caveau.",
         "Il giornalista chiede di fotografare il caveau per un articolo: il direttore apre e {A} entra con lui."],
@@ -5173,39 +4709,6 @@ window.SG_ASTA_RAPINA = {
       scappa: ["L'agente immobiliare vende un castello e va a festeggiare ai Caraibi: {A} resta senza piantine."],
       ferito: ["Il commissario trova una piantina della banca con le note dell'agente immobiliare: «per {A}»."],
       male: ["L'agente immobiliare affitta al commissario proprio la stanza col bottino di {A}: scattano le manette."] } },
-    "Istruttrice di Yoga": { caveau: {
-      ok: ["L'istruttrice di yoga guida la guardia in un respiro profondo a occhi chiusi: {A} passa col sacco.",
-        "L'istruttrice si piega come un nodo sotto i raggi dell'allarme, apre il caveau da dentro e {A} entra."],
-      scappa: ["Davanti al caveau l'istruttrice capisce che i soldi non danno pace, parte per l'India e molla {A}."],
-      ferito: ["A metà colpo l'istruttrice si mette a meditare e canta: la guardia accorre e si segna il nome di {A}."] },
-      indagine: {
-      ok: ["L'istruttrice fa fare yoga al commissario: rilassatissimo, chiude il fascicolo su {A} e va a dormire.",
-        "Il commissario chiede di quella sera: l'istruttrice giura che {A} era al corso, nella posizione del cane."],
-      scappa: ["Un ritiro di meditazione di un anno chiama l'istruttrice: parte in silenzio e lascia {A}."],
-      ferito: ["Il commissario trova il tappetino di yoga dimenticato nella banca, con sopra il nome di {A}."],
-      male: ["L'istruttrice, serena, dice al commissario che la verità libera: il bottino è a casa di {A}. Arresto."] } },
-    "Edicolante": { caveau: {
-      ok: ["L'edicolante sa dal giornale che il guardiano stanotte è in ferie: {A} entra nel caveau senza incontrarlo.",
-        "L'edicolante porta alla guardia il giornale con le figurine: mentre lei le attacca, {A} svuota il caveau."],
-      scappa: ["Davanti al caveau l'edicolante ricorda che alle cinque apre il chiosco: se ne va e lascia {A} a metà colpo."],
-      ferito: ["L'edicolante dimentica nel caveau il giornale tenuto da parte, col nome di {A} scritto sopra a penna."] },
-      indagine: {
-      ok: ["Il commissario compra il giornale e l'edicolante giura che a quell'ora {A} era lì a scegliere figurine.",
-        "L'edicolante sa prima di tutti dove cercherà il commissario: {A} brucia le prove un'ora prima."],
-      scappa: ["Un giornale scopre che l'edicolante sa sempre tutto e offre un posto da cronista: accetta e molla {A}."],
-      ferito: ["Chiacchierando col commissario l'edicolante si vanta di un cliente diventato ricco stanotte: {A}. ¦ Ora indagano."],
-      male: ["L'edicolante sbandiera la notizia del colpo prima che esca: il commissario si insospettisce e arresta {A}."] } },
-    "Allenatore di Calcetto": { caveau: {
-      ok: ["L'allenatore disegna il colpo sulla lavagna come uno schema: {A} scatta sulla fascia ed esce col bottino.",
-        "La guardia esce a vedere chi fischia in cortile: è l'allenatore. Intanto {A} svuota il caveau."],
-      scappa: ["A metà colpo la squadra di calcetto resta senza mister: l'allenatore corre al campo e molla {A} nel caveau."],
-      ferito: ["Nel caveau l'allenatore si lascia scappare una fischiata: un passante si affaccia e vede il viso di {A}."] },
-      indagine: {
-      ok: ["Per il commissario l'allenatore tira fuori il referto della partita: {A} risulta in campo all'ora del colpo.",
-        "Il commissario arriva con le domande, l'allenatore lo mette in porta a parare rigori e {A} brucia le prove."],
-      scappa: ["Il commissario ha una squadra senza allenatore: il mister accetta la panchina e lascia la banda di {A}."],
-      ferito: ["Il commissario trova sulla lavagna dell'allenatore lo schema del colpo, con una freccia e il nome di {A}."],
-      male: ["L'allenatore litiga col commissario come con un arbitro e nella foga urla il nome di {A}: dritti in cella."] } },
     "Quello che Legge l'Oroscopo": { caveau: {
       ok: ["L'oroscopo dice di agire alle tre e dieci: è proprio il cambio della guardia, e {A} entra nel caveau. ¦ Grazie, Saturno.",
         "L'amico dell'oroscopo legge che il numero fortunato è il sette: compone 777 e {A} entra nel caveau."],
@@ -5217,28 +4720,6 @@ window.SG_ASTA_RAPINA = {
       scappa: ["Il suo oroscopo dice «cambiate compagnia»: l'amico delle stelle lo prende alla lettera e lascia {A}."],
       ferito: ["L'amico dell'oroscopo dice al commissario che le stelle hanno portato soldi pure a {A}: lui prende nota."],
       male: ["L'oroscopo prometteva una giornata tranquilla: l'amico lascia in giro la mappa e {A} finisce dentro."] } },
-    "Quello che Fa Foto al Cibo": { caveau: {
-      ok: ["Il fotografo di panini nota nella foto il codice del caveau scritto su un foglietto: {A} entra al volo.",
-        "La guardia si ferma a mettere in posa il suo panino per il fotografo: intanto {A} esce col bottino."],
-      scappa: ["Il panino davanti al caveau viene così bene che il fotografo corre ad aprire una paninoteca e molla {A}."],
-      ferito: ["Il flash sul panino illumina tutto il caveau: la telecamera riprende {A} benissimo. ¦ Il panino pure."] },
-      indagine: {
-      ok: ["La foto della cena, con data e ora, mostra {A} a tavola durante il colpo: il commissario si arrende.",
-        "Il commissario vuole le foto di quella sera: riceve ottocento piatti di pasta e si scorda di {A}."],
-      scappa: ["Una rivista di cucina offre al fotografo di panini un giro del mondo: parte e lascia la banda di {A}."],
-      ferito: ["Nella foto della carbonara si vede, riflesso nel cucchiaio, il viso di {A} col sacco: il commissario indaga."],
-      male: ["Il fotografo pubblica il panino appoggiato sui lingotti: il commissario arriva a casa e arresta {A}."] } },
-    "Il Tifoso Sfegatato": { caveau: {
-      ok: ["Il tifoso urla «gol!» proprio mentre la porta del caveau cigola: nessuno sente niente e {A} entra.",
-        "Le guardie accorrono dal tifoso per sapere il risultato della radio: {A} intanto svuota il caveau."],
-      scappa: ["La sua squadra va in finale: il tifoso si avvolge nella sciarpa, corre allo stadio e molla {A}."],
-      ferito: ["Rigore sbagliato: il tifoso urla nel caveau, la gente si affaccia e vede {A} uscire col sacco."] },
-      indagine: {
-      ok: ["Il tifoso racconta al commissario la partita azione per azione: il commissario scappa e scorda {A}.",
-        "Il tifoso giura di aver visto la partita con {A} e sa ogni minuto: il commissario gli crede."],
-      scappa: ["Il tifoso scopre che il commissario tifa la squadra rivale, si offende e parte in trasferta lasciando {A}."],
-      ferito: ["Il commissario trova davanti al caveau la sciarpa del tifoso con ricamato il soprannome di {A}."],
-      male: ["Il tifoso canta al commissario il coro nuovo, «{A} ha svuotato la banca»: manette prima del ritornello."] } },
     "L'Influencer in Diretta": { caveau: {
       ok: ["L'influencer fa una diretta davanti alla banca: le guardie corrono a salutare e {A} entra dal retro.",
         "Un seguace che lavorava in banca scrive il codice nei commenti della diretta: {A} apre il caveau."],
@@ -5261,17 +4742,6 @@ window.SG_ASTA_RAPINA = {
       scappa: ["Il pasticcione, stufo di rovinare i piani, si iscrive a un corso di danza in un'altra città e molla {A}."],
       ferito: ["Il pasticcione inciampa davanti al commissario e gli sparge ai piedi la mappa, con l'iniziale di {A}."],
       male: ["Il pasticcione ruzzola nell'ufficio del commissario col sacco del bottino in braccio: {A} finisce dentro."] } },
-    "Il Nostalgico degli Anni Ottanta": { caveau: {
-      ok: ["L'allarme del caveau è del 1985: il nostalgico ricorda ancora il codice di fabbrica e {A} entra.",
-        "Il nostalgico offre alla guardia una cassetta coi successi di quando era giovane: balla e {A} passa."],
-      scappa: ["Nel caveau il nostalgico trova un walkman nuovo di zecca, si commuove, se lo porta a casa e molla {A}."],
-      ferito: ["La giacca fosforescente del nostalgico brilla nel caveau e illumina il viso di {A} per la telecamera."] },
-      indagine: {
-      ok: ["Il nostalgico mette al commissario i dischi di gioventù: quello si perde nei ricordi e scorda {A}.",
-        "Il nostalgico registra canzoni sopra il filmato delle telecamere: il commissario non trova più {A}."],
-      scappa: ["Un raduno di vecchi motorini chiama il nostalgico: mette il giubbotto, parte e lascia la banda di {A}."],
-      ferito: ["In banca è rimasta una cassetta del nostalgico con scritto «per {A}»: il commissario la fa suonare."],
-      male: ["Il nostalgico presta al commissario il walkman: nel nastro c'è il piano del colpo e {A} finisce dentro."] } },
     "Quello che Litiga col Navigatore": { caveau: {
       ok: ["Il navigatore sbaglia e porta l'autista testardo sul retro della banca, dove c'è la porta aperta per {A}.",
         "Il navigatore grida «inversione a U»: la guardia corre in strada a vedere chi è e {A} esce col bottino."],
@@ -5327,72 +4797,6 @@ window.SG_ASTA_RAPINA = {
       scappa: ["Lo smemorato scorda chi è {A}, saluta con un «piacere di conoscerla» e se ne va per la sua strada."],
       ferito: ["Il commissario trova il foglietto dello smemorato coi nomi per non scordarli: il primo è {A}. ¦ Sottolineato."],
       male: ["Lo smemorato mostra al commissario la foto di {A}: «Come si chiama? Abbiamo rubato insieme». Cella."] } },
-    "Il Cuoco della Domenica": { caveau: {
-      ok: ["Il cuoco porta lasagne alle guardie: si siedono a tavola a fare il bis e {A} svuota il caveau.",
-        "L'arrosto del cuoco fa tanto fumo che le guardie scappano a prendere aria: {A} entra nel caveau."],
-      scappa: ["Le guardie fanno i complimenti al cuoco, che apre una trattoria davanti alla banca e molla {A}."],
-      ferito: ["Il cuoco lascia nel caveau il grembiule con ricamato «Regalo di {A}»: lo trovano le guardie."] },
-      indagine: {
-      ok: ["Il cuoco invita il commissario a pranzo: mentre quello dorme, le carte contro {A} finiscono nel forno.",
-        "Il cuoco brucia tutto in forno, mappa del colpo compresa: il commissario non trova niente contro {A}."],
-      scappa: ["Un ristorante offre al cuoco un posto di capo: si allaccia il grembiule e lascia la banda di {A}."],
-      ferito: ["Il commissario trova la ricetta del cuoco scritta sul retro della pianta della banca, con su il numero di {A}."],
-      male: ["Il cuoco cucina per il commissario usando per tovaglia la mappa del colpo di {A}: scattano le manette."] } },
-    "Quello che Compra Tutto Online": { caveau: {
-      ok: ["Il fissato degli acquisti fa consegnare in banca un pacco enorme: la guardia va a firmare e {A} entra.",
-        "Il compratore ha ordinato online una chiave di ricambio del caveau: arriva in tempo e {A} apre."],
-      scappa: ["Arriva la notifica di un pacco a casa: il compratore corre a ritirarlo e pianta {A} davanti al caveau."],
-      ferito: ["Nel caveau resta la scatola del trapano del compratore, con l'etichetta: nome e indirizzo di {A}."] },
-      indagine: {
-      ok: ["Il compratore fa arrivare al commissario cento pacchi: sommerso dal cartone, non trova il fascicolo di {A}.",
-        "Il compratore mostra un pacco firmato a casa da {A} durante il colpo: per il commissario è un alibi."],
-      scappa: ["Il compratore ordina un biglietto per i tropici in offerta lampo, parte domattina e molla {A}."],
-      ferito: ["Il commissario scopre che il compratore ha ordinato tre sacchi per bottino, spediti a {A}: ora indaga."],
-      male: ["Il commissario legge nel carrello del compratore «piede di porco, consegna da {A}»: li arresta entrambi."] } },
-    "La Zia dei Proverbi": { caveau: {
-      ok: ["La zia prende sottobraccio la guardia e le recita proverbi fino in fondo al corridoio: {A} entra nel caveau.",
-        "La guardia, sfinita dai proverbi della zia, scappa in cortile a prendere aria: {A} passa."],
-      scappa: ["La zia sentenzia che «chi troppo vuole nulla stringe», rimette i ferri in borsa e lascia {A} al caveau."],
-      ferito: ["La zia lascia nel caveau la sciarpa che stava sferruzzando, col nome di {A} ricamato a metà."] },
-      indagine: {
-      ok: ["La zia prende il commissario per il braccio e non smette coi proverbi: lui scappa senza indagare su {A}.",
-        "La zia spiega al commissario che «l'apparenza inganna»: lui scarta la foto sospetta, proprio quella di {A}."],
-      scappa: ["La zia scopre che è «meglio soli che male accompagnati»: torna alla sua poltrona e lascia {A}."],
-      ferito: ["Fra un proverbio e l'altro la zia dice al commissario che {A} ha «le mani bucate»: lui prende nota."],
-      male: ["La zia ricorda che «le bugie hanno le gambe corte» e racconta il colpo al commissario: {A} finisce dentro."] } },
-    "Quello che Ha Sempre Freddo": { caveau: {
-      ok: ["Il freddoloso, coi suoi guanti, apre e prende tutto lui: di {A} nel caveau non resta un'impronta.",
-        "La serratura del caveau è gelata: il freddoloso la scalda col fiato, lo sportello si apre e {A} entra."],
-      scappa: ["Il caveau è freddo come un frigo: il freddoloso starnutisce, torna a casa sotto il piumone e molla {A}."],
-      ferito: ["La sciarpa di tre metri del freddoloso resta chiusa nella porta del caveau, col nome di {A} sull'etichetta."] },
-      indagine: {
-      ok: ["Il commissario cerca impronte e non ne trova: il freddoloso aveva prestato i guanti a {A}.",
-        "Il freddoloso butta le carte del colpo nella stufa per scaldarsi: il commissario non trova niente su {A}."],
-      scappa: ["Stufo del freddo, il freddoloso prende il primo volo per un'isola calda e saluta {A} con una cartolina."],
-      ferito: ["Il commissario trova fuori dalla banca un guanto del freddoloso, con dentro il biglietto «da {A}»."],
-      male: ["Il commissario offre un termosifone per un nome: il freddoloso dice subito {A}, che finisce al fresco."] } },
-    "Il Karateka del Mercoledì": { caveau: {
-      ok: ["Il karateka urla «kiai!» in cortile: le guardie corrono a vedere chi è e {A} svuota il caveau.",
-        "Il karateka fa un inchino così basso che passa sotto il raggio d'allarme: {A} lo imita ed è nel caveau."],
-      scappa: ["Il karateka spacca la tavoletta, si fa male alla mano e torna offeso in palestra, mollando {A}."],
-      ferito: ["Il karateka urla nel corridoio del caveau il nome di {A} per darsi coraggio: la guardia se lo segna."] },
-      indagine: {
-      ok: ["Il piano del colpo è scritto su una tavoletta: il karateka la riduce in briciole e {A} respira.",
-        "Il karateka mostra al commissario la tessera della palestra, timbrata quella sera anche a nome di {A}."],
-      scappa: ["Il karateka vuole la cintura nera e parte per un ritiro in montagna, lasciando {A} senza il suo braccio."],
-      ferito: ["Il commissario trova in banca la cintura gialla del karateka, con sopra scritto il numero di {A}."],
-      male: ["Il karateka fa la mossa della gru davanti al commissario e gli cade la mappa di {A}: cella per due."] } },
-    "Quello che Parla coi Gatti": { caveau: {
-      ok: ["L'amico dei gatti lancia croccantini: il guardiano si perde a coccolare dieci mici e {A} entra nel caveau.",
-        "L'amico dei gatti manda un micio sui tasti dell'allarme: lo spegne con la zampa e {A} apre il caveau."],
-      scappa: ["Un micio miagola fuori dalla banca: l'amico dei gatti lo porta a casa e lascia {A} davanti al caveau."],
-      ferito: ["L'amico dei gatti lascia una scia di croccantini dal caveau fino al portone di {A}."] },
-      indagine: {
-      ok: ["I gatti dell'amico saltano sulla scrivania del commissario e sparpagliano il fascicolo di {A}.",
-        "L'amico dei gatti giura di aver passato la notte a cercare un micio con {A}: il commissario ci crede."],
-      scappa: ["Il commissario ha sette gatti: l'amico dei gatti va a fare il micio-sitter da lui e molla {A}."],
-      ferito: ["In banca il commissario trova peli di gatto rosso, come quello che sta sul balcone di {A}."],
-      male: ["L'amico dei gatti confida il colpo a un micio, ma dietro il micio c'è il commissario: {A} finisce dentro."] } },
     "Divisa da Vigile Urbano": { blocco: {
       ok: ["{A}, in divisa da vigile, dirige il traffico al posto di blocco e se ne va con l'ultima auto.",
         "L'agente sbarra la strada, {A} tira fuori il blocchetto delle multe e lui sposta la volante. ¦ Era in doppia fila."],
@@ -5813,18 +5217,6 @@ window.SG_ASTA_RAPINA = {
       perde: ["In tv c'è lo squalo della banca: {A} gli toglie l'imbottitura e lo brucia nel barbecue."],
       ferito: ["Un bambino riconosce in tv lo squalo della sua festa e dice che era {A}: la polizia vuole fare due domande."],
       male: ["In tv si vede la toppa cucita sulla pinna: la sarta ricorda per chi l'ha fatta e gli agenti arrestano {A}."] } },
-    "Secchiello in Testa": { blocco: {
-      ok: ["L'agente sta per togliere il secchiello a {A}, ma passa una mandria e corre a fermarla: via libera.",
-        "{A} spiega che il secchiello è una penitenza tra amici: l'agente ci è passato e saluta. ¦ A lui toccò l'imbuto."],
-      perde: ["Al blocco {A} non vede dai due buchi, urta un muretto e il secchiello si spacca: si passa, ma è da buttare."],
-      ferito: ["L'agente afferra il secchiello per il manico: {A} si sfila e scappa, ma dentro restano le impronte."],
-      male: ["Col secchiello in testa {A} scappa senza vedere niente e si infila dritto nella volante aperta."] },
-      identikit: {
-      ok: ["In tv c'è un secchiello rosso con due buchi: il commissario non sa che farsene e nessuno riconosce {A}.",
-        "La telecamera ha visto solo plastica e un po' di sabbia: nessuno riconosce {A}."],
-      perde: ["Dopo il telegiornale, {A} regala il secchiello a un bambino in spiaggia, pieno di sabbia."],
-      ferito: ["Sul secchiello in tv c'è un'etichetta del campeggio: il gestore ricorda che era di {A}, e la polizia segna."],
-      male: ["In tv si legge il nome scritto a pennarello sul fondo del secchiello: è quello di {A}, e arriva l'arresto."] } },
     "Costume da Cactus": { blocco: {
       ok: ["{A} si ferma immobile tra i vasi di un vivaio accanto al blocco: gli agenti finiscono il turno e se ne vanno.",
         "L'agente vede il cactus che chiede un abbraccio, guarda le spine e preferisce far passare {A} a distanza."],
@@ -5957,18 +5349,6 @@ window.SG_ASTA_RAPINA = {
       perde: ["In tv c'è il robot ladro: {A} piega le scatole e le mette tutte nel cassone del cartone."],
       ferito: ["Sul robot in tv si legge la marca della lavatrice: il negoziante ricorda che l'ha venduta a {A}. Si indaga."],
       male: ["In tv si vede l'etichetta di spedizione sulla schiena del robot, col nome di {A}: la polizia va ad arrestare."] } },
-    "Tappeto Arrotolato Addosso": { blocco: {
-      ok: ["Al blocco {A}, nel tappeto, si fa caricare su un furgone già controllato, che riparte subito.",
-        "Al blocco, davanti a un negozio, c'è un tappeto in piedi: l'agente passa oltre e dentro c'è {A}."],
-      perde: ["Due facchini prendono il tappeto per una consegna: {A} si srotola, scappa e lo lascia a loro."],
-      ferito: ["Il tappeto si srotola davanti al blocco: {A} si rialza e corre via, ma l'agente ora ricorda quella faccia."],
-      male: ["L'agente vede due piedi che spuntano, solletica una caviglia, il tappeto ride: {A} si ritrova in arresto."] },
-      identikit: {
-      ok: ["La telecamera mostra un tappeto persiano che cammina via dalla banca: nessuno riconosce {A}.",
-        "In tv chiedono chi abbia visto due piedi e un tappeto: i piedi non dicono niente, nessuno riconosce {A}."],
-      perde: ["Con quel disegno su tutti i canali, {A} porta il tappeto in discarica."],
-      ferito: ["La lavanderia riconosce in tv il tappeto: sul tagliandino c'è il nome di {A}, e la polizia lo copia."],
-      male: ["La zia riconosce in tv il tappeto che le manca dal salotto, fa il nome di {A} e scatta l'arresto."] } },
     "Costume da Pacco Regalo": { blocco: {
       ok: ["{A}, da pacco regalo, ha un biglietto «Non aprire fino a Natale»: l'agente rispetta e fa passare.",
         "Il fiocco dice «per il commissario»: l'agente non osa toccare e fa passare {A} con tanto di saluto."],
@@ -5981,18 +5361,6 @@ window.SG_ASTA_RAPINA = {
       perde: ["In tv c'è il pacco ladro: {A} strappa la carta, schiaccia la scatola e la butta."],
       ferito: ["La cartolaia riconosce in tv quella carta a paperelle e ricorda di averne venduti metri a {A}. Si indaga."],
       male: ["Sul fiocco inquadrato in tv c'è il cartellino «Da {A}»: la polizia ringrazia e porta le manette in regalo."] } },
-    "Barba di Zucchero Filato": { blocco: {
-      ok: ["{A} sfoggia una barba rosa di zucchero: l'agente pensa a un clown diretto alla sagra e fa passare.",
-        "Un bambino in auto strilla perché vuole la barba di {A}: l'agente, stordito dal pianto, fa scorrere la fila."],
-      perde: ["Arrivano le vespe: {A} si strappa la barba, la lancia via e passa nel fuggi fuggi degli agenti."],
-      ferito: ["La barba si scioglie sotto il sole proprio al blocco: {A} scappa, ma l'agente ha visto il mento vero."],
-      male: ["L'agente ha fame, stacca un pezzo di barba, poi un altro: sotto c'è la faccia ricercata. {A} va in questura."] },
-      identikit: {
-      ok: ["L'identikit in tv ha una barba rosa enorme: ma quella si è già sciolta e nessuno riconosce {A}.",
-        "La gente telefona per segnalare tutti i nonni con la barba: nessuno riconosce {A}."],
-      perde: ["In tv cercano la barba rosa: {A} se la mangia, fino all'ultimo filo."],
-      ferito: ["Il venditore di zucchero filato ricorda in tv chi ha chiesto una barba da indossare: {A}. Ora indagano."],
-      male: ["In tv la barba lascia scoperti gli occhi: la fornaia riconosce lo sguardo di {A} e arriva l'arresto."] } },
     "Dirigibile Silenzioso": { inseguimento: {
       ok: ["La volante cerca {A} in ogni strada, ma nessuno alza gli occhi verso il dirigibile che se ne va piano. ¦ Nemmeno un piccione.",
         "Il vento spinge il dirigibile oltre il fiume, dove non ci sono ponti: la volante si ferma e {A} saluta. ¦ Con calma, molta calma."],
@@ -6023,24 +5391,6 @@ window.SG_ASTA_RAPINA = {
       perde: ["La vera redazione rivuole l'elicottero: {A} atterra dietro un capannone, lo lascia lì e se ne va."],
       ferito: ["La telecamera dell'elicottero resta accesa: al telegiornale va in onda {A} che conta le mazzette."],
       male: ["Il pilota deve tornare allo studio per la diretta delle otto: sul tetto la polizia arresta {A} in diretta."] } },
-    "Auto col Fumo dallo Scarico": { inseguimento: {
-      ok: ["L'auto di {A} sbuffa una nuvola così nera che la volante frena, e quando si dirada la strada è vuota.",
-        "La volante sta dietro, poi il fumo dello scarico le riempie l'abitacolo: si ferma a tossire e {A} svolta."],
-      perde: ["Il fumo ora entra anche dentro e non si vede più niente: {A} abbandona l'auto e scappa a piedi."],
-      ferito: ["La volante perde l'auto nel fumo, ma la scia nera porta fino al meccanico, che dà il nome di {A}."],
-      male: ["Il fumo riempie l'auto e {A} accosta per respirare: la volante si ferma accanto e scatta l'arresto."] } },
-    "Autocisterna del Latte": { inseguimento: {
-      ok: ["La volante cerca un'auto veloce e supera l'autocisterna del latte: nessuno immagina che dentro ci sia {A}.",
-        "L'autocisterna si ferma tra le mucche: la volante pensa al solito giro del latte e lascia stare {A}."],
-      perde: ["L'autocisterna si incastra nel cortile di una latteria: {A} la lascia lì e scavalca il recinto."],
-      ferito: ["L'autocisterna vuota perde le ultime gocce di latte: la scia porta al garage affittato da {A}."],
-      male: ["Un agente bussa sull'autocisterna per chiedere un po' di latte, sente starnutire, apre e arresta {A}."] } },
-    "Bisarca Carica d'Auto": { inseguimento: {
-      ok: ["La volante supera la bisarca senza guardare in alto: {A} viaggia nell'ultima auto del piano di sopra.",
-        "Gli agenti controllano nove delle dieci auto sulla bisarca, poi hanno fame: {A} è nella decima. ¦ Grazie, pranzo."],
-      perde: ["La bisarca si pianta sotto un ponte troppo basso: {A} la abbandona lì e scappa per i campi."],
-      ferito: ["La bisarca urta il cartello di un ponte basso: una foto del danno mostra bene {A} al volante."],
-      male: ["Sulla bisarca l'allarme di un'auto comincia a suonare: è quella con dentro {A}, che scende in manette."] } },
     "Metropolitana Senza Conducente": { inseguimento: {
       ok: ["Gli agenti corrono giù per le scale, ma le porte della metro si chiudono in faccia a loro: {A} parte.",
         "La metro senza conducente parte in orario al secondo: la volante, ferma nel traffico, non arriva mai a {A}."],
@@ -6197,12 +5547,6 @@ window.SG_ASTA_RAPINA = {
       perde: ["Seminata la volante, lo struzzo vede l'aperta campagna e se ne va per conto suo: {A} torna a piedi."],
       ferito: ["Lo struzzo scappa dalla volante attraverso un matrimonio: nel filmino degli sposi c'è {A} in groppa."],
       male: ["Inseguito dalla volante, lo struzzo decide di correre dritto nel cortile della questura: {A} finisce dentro."] } },
-    "Cavallo a Dondolo": { inseguimento: {
-      ok: ["La discesa è ripida e il cavallo a dondolo ci scivola come una slitta: {A} lascia la volante nel traffico.",
-        "{A} dondola sul cavallo nella vetrina dei giocattoli: sembra una pubblicità e la volante passa."],
-      perde: ["Il cavallo a dondolo parte giù per le scale, finisce in una fontana e galleggia via: {A} scappa a piedi."],
-      ferito: ["La volante passa oltre, ma un bambino fotografa {A} che dondola sul cavallo: la foto gira in paese."],
-      male: ["Per quanto {A} spinga, il cavallo di legno non avanza di un passo: è l'arresto più facile dell'anno."] } },
     "Palla Salterina Gigante": { inseguimento: {
       ok: ["Boing dopo boing, la palla salterina porta {A} oltre muretti e giardini: la volante deve fare il giro.",
         "La palla salterina rimbalza dentro un cortile pieno di palloncini: la volante non trova più {A}."],
@@ -6227,18 +5571,6 @@ window.SG_ASTA_RAPINA = {
       perde: ["La volante è vicina: {A} molla il carrello dei bagagli e salta sul tram. ¦ Addio anche alla monetina."],
       ferito: ["Per sbloccare il carrello {A} ha usato il portachiavi con l'indirizzo, e l'ha lasciato lì in vista."],
       male: ["La ruota storta fa girare il carrello in tondo fino davanti alla volante: {A} finisce dritto in questura."] } },
-    "Scopa da Strega": { inseguimento: {
-      ok: ["La volante arriva a sirene spiegate: {A} si mette a spazzare il marciapiede con la scopa e la fa passare.",
-        "Rincorsa ridicola, scopa tra le gambe e {A} si infila in un corteo di maschere: la volante perde la strada."],
-      perde: ["{A} tenta il decollo dalla scalinata, la scopa si spezza in due e finisce nel cassonetto. Si va a piedi."],
-      ferito: ["{A} spazza il marciapiede così male, mentre passa la volante, che una vecchietta si ricorda il viso."],
-      male: ["{A} prova a decollare con la scopa davanti agli agenti: la rincorsa finisce in braccio a uno di loro."] } },
-    "Sedia a Dondolo": { inseguimento: {
-      ok: ["La volante frena davanti a una veranda: {A} dondola con la coperta sulle ginocchia e gli agenti ripartono.",
-        "La sedia a dondolo scivola fino a un gruppo di pensionati in veranda: la polizia non cerca {A} lì."],
-      perde: ["La volante torna indietro: {A} balza dalla sedia a dondolo e scappa, lasciandola sulla veranda."],
-      ferito: ["La volante passa, ma la padrona di casa trova {A} sulla sua sedia a dondolo e lo racconta a tutti."],
-      male: ["{A} si mette a dondolare in mezzo al marciapiede: gli agenti riconoscono il sacco sotto la coperta. Arresto."] } },
     "Bici Senza Sella": { inseguimento: {
       ok: ["Pedalando in piedi come in volata, {A} si infila nel mercato e la volante resta tra le cassette.",
         "Senza sella non ci si può riposare: {A} pedala in piedi come una furia e la volante non tiene il passo."],
@@ -6257,42 +5589,12 @@ window.SG_ASTA_RAPINA = {
       perde: ["La paperella sbatte su un ramo, fa pssss e si sgonfia: {A} nuota a riva e la abbandona lì."],
       ferito: ["Il canotto giallo si vede a un chilometro: un bagnante fotografa {A} che rema con le mani."],
       male: ["La paperella si sgonfia in mezzo al lago e {A} annaspa fino al motoscafo della polizia: si va in questura."] } },
-    "Scala Mobile al Contrario": { inseguimento: {
-      ok: ["{A} scappa contromano sulla scala mobile: l'agente cerca un'altra scala e intanto perde le tracce.",
-        "{A} corre contromano e resta sempre a metà scala: l'agente pensa a una pubblicità e passa oltre."],
-      perde: ["La scala mobile si blocca di colpo e viene chiusa per guasto: {A} la lascia e scappa dall'uscita."],
-      ferito: ["{A} corre sul posto sulla scala mobile: l'agente non arriva, ma la telecamera del negozio riprende il viso."],
-      male: ["{A} corre a perdifiato sulla scala al contrario e resta lì: l'agente aspetta comodo in fondo e arresta."] } },
     "Mucca": { inseguimento: {
       ok: ["Con la polizia dietro, {A} attraversa il paese in groppa alla mucca: nessuno ferma una mucca.",
         "La volante passa e la mucca si infila in una mandria col suo campanaccio: di {A} nessuna traccia."],
       perde: ["La mucca trova un prato fresco e si ferma a brucare, irremovibile: {A} la saluta e scappa a piedi."],
       ferito: ["La mucca muggisce davanti alla volante: il contadino accorre e guarda bene in faccia {A}."],
       male: ["La mucca si ferma in mezzo alla strada a ruminare: gli agenti aspettano con calma e arrestano {A}."] } },
-    "Funicolare Ferma": { inseguimento: {
-      ok: ["La funicolare parte all'improvviso, proprio mentre la volante arriva in basso: {A} è già in cima.",
-        "Gli agenti vedono la funicolare ferma e passano oltre: {A} ci si accuccia dentro e poi se ne va."],
-      perde: ["La funicolare si blocca a metà e la chiudono per riparazioni: {A} scende a piedi e non torna più."],
-      ferito: ["La funicolare parte, ma il bigliettaio si ricorda bene il viso di {A} che pagava con banconote nuove."],
-      male: ["{A} aspetta la funicolare che non parte, e al posto del vagone arrivano gli agenti: si va in questura."] } },
-    "Auto Telecomandata": { inseguimento: {
-      ok: ["{A} lancia giù per la strada l'auto telecomandata col sacco finto: la volante insegue quella.",
-        "L'auto telecomandata sfreccia tra i tavolini e gli agenti le corrono dietro: {A} se ne va con calma."],
-      perde: ["L'auto telecomandata si infila sotto un camion che parte: {A} resta col telecomando e scappa a piedi."],
-      ferito: ["Le pile finiscono: l'auto si ferma davanti alla volante e sopra c'è scritto col pennarello il nome di {A}."],
-      male: ["L'auto telecomandata fa il giro e torna ai piedi di {A}, con la volante dietro: si va in questura."] } },
-    "Tappeto Volante Finto": { inseguimento: {
-      ok: ["Sul pavimento lucido del centro commerciale il tappeto finto scivola come una slitta: {A} semina l'agente.",
-        "Al mercato {A} si siede sul tappeto finto accanto a un venditore di tappeti: la volante passa oltre."],
-      perde: ["Le frange si incastrano nella porta girevole e il tappeto si disfa tutto: {A} scappa a gambe levate."],
-      ferito: ["Il tappeto non vola, scivola: {A} passa davanti a una coppia di turisti che scatta una foto."],
-      male: ["{A} si siede sul tappeto e dice «vola!»: non si muove, e la volante offre un passaggio in questura."] } },
-    "Tacchi Alti": { inseguimento: {
-      ok: ["Con i tacchi alti e un bel passo da signora, {A} passa accanto alla volante: nessuno sospetta niente.",
-        "La polizia cerca qualcuno che corre: {A} cammina elegante sui tacchi, tic tac, fino a casa."],
-      perde: ["Un tacco si incastra nel tombino e si stacca: {A} butta le scarpe e scappa a piedi nudi."],
-      ferito: ["Il tic tac dei tacchi nel vicolo richiama un vicino alla finestra, che vede {A} in faccia."],
-      male: ["Sui sampietrini coi tacchi {A} fa tre passi e traballa: l'agente arriva camminando e scatta l'arresto."] } },
     "Villa sul Lago": { perquisizione: {
       ok: ["La polizia suona al cancello, il giardiniere giura che in villa non c'è nessuno e {A} continua il pisolino. ¦ Il giardiniere vuole la mancia.",
         "La polizia entra dal viale, ma dietro le siepi altissime non vede {A} che legge sul pontile."],
@@ -6749,18 +6051,6 @@ window.SG_ASTA_RAPINA = {
       perde: ["La squadra presidia la piazza tutta la notte: {A} se ne va a passettini e la statua non serve più."],
       ferito: ["Scappando al buio {A} perde una scarpa ai piedi della statua: la polizia la mette in busta."],
       male: ["Un faro del blitz gira sulla piazza e disegna un'ombra con due teste: la squadra arresta {A}. ¦ Una era di troppo."] } },
-    "Carrello del Supermercato": { perquisizione: {
-      ok: ["La polizia cerca {A} tra le corsie, ma nessuno fruga nel carrello col cartello «tre per due». ¦ Sotto c'era la sorpresa.",
-        "Una signora spinge il carrello di {A} fino al parcheggio e la pattuglia le fa largo, pensando alla spesa. ¦ La spesa degli altri non si tocca."],
-      perde: ["La cassiera vuole la monetina indietro e ribalta tutto: {A} scappa e il carrello resta al negozio."],
-      ferito: ["Alla cassa il lettore suona sulla tessera punti di {A}: il nome finisce dritto alla polizia."],
-      male: ["Un agente vuole fare la spesa col carrello, lo trova pesante, scava tra le offerte e arresta {A}. ¦ Prezzo di listino: la libertà."] },
-      retata: {
-      ok: ["Nel parcheggio di notte le torce passano su cento carrelli uguali: quello di {A} si confonde col mucchio. ¦ Parcheggio anonimo.",
-        "Il cane del blitz scappa con le salsicce in offerta, la squadra lo insegue e lascia il carrello di {A}."],
-      perde: ["Durante il blitz il carrello rotola giù per la rampa: {A} salta fuori e addio nascondiglio."],
-      ferito: ["Il carrello di {A} cigola via dal blitz e perde il portachiavi col nome: un agente lo raccoglie."],
-      male: ["La ruota storta fa girare il carrello in tondo davanti alle torce: {A} finisce la corsa in volante."] } },
     "Cabina della Spiaggia": { perquisizione: {
       ok: ["Gli agenti aprono una cabina sì e una no, sbagliano il conto e saltano proprio quella di {A}.",
         "Alla porta della cabina {A} risponde «occupato, mi cambio!» e gli agenti vanno avanti."],
@@ -6773,18 +6063,6 @@ window.SG_ASTA_RAPINA = {
       perde: ["La squadra abbatte le porte vecchie per guardare meglio: {A} fugge in spiaggia e la cabina non c'è più."],
       ferito: ["{A} scappa di notte lasciando in cabina la chiave con la targhetta: il numero è nel registro."],
       male: ["La porta cigola nel silenzio della spiaggia: le torce la aprono in un attimo e {A} va in caserma."] } },
-    "Aiuola Spartitraffico": { perquisizione: {
-      ok: ["La volante fa tre giri di rotatoria cercando {A}, ma guarda solo le uscite e mai le margherite. ¦ Le margherite ringraziano.",
-        "In mezzo all'aiuola {A} resta immobile come un cespuglio: la polizia la attraversa senza farci caso."],
-      perde: ["Arriva il giardiniere col tosaerba: {A} deve scappare e l'aiuola, ormai rasata, non protegge più."],
-      ferito: ["Un automobilista col telefono filma un cespuglio che si gratta: la polizia riconosce la faccia di {A}."],
-      male: ["Il commissario è fermo al semaforo, guarda l'aiuola, riconosce {A} e scende con le chiavi delle manette. ¦ Il semaforo è durato abbastanza."] },
-      retata: {
-      ok: ["Il blitz circonda le case intorno alla rotatoria, mentre {A} dorme beatamente in mezzo al verde.",
-        "I cani non vogliono attraversare la strada di notte: la squadra li segue altrove e l'aiuola di {A} si salva."],
-      perde: ["Il comune accende i nuovi lampioni della rotatoria: nell'aiuola ormai si vede tutto e {A} scappa via."],
-      ferito: ["Fuggendo dalle torce {A} lascia tra le margherite la carta d'identità: ora gli agenti hanno il nome."],
-      male: ["I fari delle volanti girano intorno alla rotatoria e illuminano {A} in mezzo ai fiori: arresto."] } },
     "Dietro la Lavagna": { perquisizione: {
       ok: ["Sotto la lavagna spuntano due scarpe, ma l'agente si ricorda della sua maestra e non osa guardare {A}. ¦ Trauma delle elementari.",
         "La lavagna è piena di problemi di matematica: gli agenti la evitano per paura, e {A} passa la verifica. ¦ Le frazioni fanno paura a tutti."],
@@ -6821,18 +6099,6 @@ window.SG_ASTA_RAPINA = {
       perde: ["Il palco diventa scena del crimine: {A} esce dal retro e non può più tornare."],
       ferito: ["Nella fuga notturna, {A} perde il braccialetto del concerto col suo codice: la polizia lo legge."],
       male: ["Sotto il palco parte la prova luci in piena notte: un faro centra {A}, che va dritto in guardina."] } },
-    "Costume della Mascotte": { perquisizione: {
-      ok: ["La polizia cerca {A} allo stadio, ma la mascotte fa la danza della squadra e gli agenti ballano con lei. ¦ Il commissario conosce tutti i passi.",
-        "Un agente chiede una foto col volpone: {A} posa, fa il pollice su, e l'agente se ne va contento. ¦ La foto è appesa in commissariato."],
-      perde: ["Il caldo nel costume è troppo: {A} lo abbandona in spogliatoio e scappa, e la mascotte resta lì."],
-      ferito: ["Il volpone saluta gli agenti con la mano e mostra il tatuaggio di {A} sul polso: ne prendono nota."],
-      male: ["{A} si toglie la testa di volpe per respirare davanti al commissario: dritti in caserma."] },
-      retata: {
-      ok: ["Il blitz vede una volpe gigante che dorme sul divano, pensa a un peluche e non sveglia {A}. ¦ Un peluche che russa.",
-        "I cani abbaiano alla coda del volpone e la addentano per gioco: gli agenti li richiamano e scordano {A}."],
-      perde: ["Un cane strappa la coda al costume: {A} scappa in mutande e la mascotte ormai è da buttare."],
-      ferito: ["Scappando di notte, {A} lascia la testa di volpe con dentro l'abbonamento allo stadio col nome."],
-      male: ["Una torcia illumina un volpone che si gratta il naso: sotto la testa c'è {A}, che va in caserma."] } },
     "Ascensore a Vetri": { perquisizione: {
       ok: ["Gli agenti salgono le scale mentre l'ascensore scende: {A} si sdraia sul fondo e nessuno lo vede. ¦ Sul fondo il vetro non arriva.",
         "Un turista schiaccia tutti i pulsanti: l'ascensore va su e giù e gli agenti si stufano di aspettare {A}."],
@@ -6880,19 +6146,7 @@ window.SG_ASTA_RAPINA = {
         "La squadra inciampa nei pomodori, scivola in fila e si ritira: {A} resta sotto il banco a guardare."],
       perde: ["Gli agenti smontano tutti i banchi della piazza: {A} fugge tra le cassette e il rifugio non c'è più."],
       ferito: ["Fuggendo al buio, {A} pesta i pomodori: le scarpe rosse finiscono nel rapporto."],
-      male: ["La torcia vede due piedi dietro la tovaglia: {A} esce a mani alzate e sale in volante."] } },
-    "In Fila alle Poste": { perquisizione: {
-      ok: ["La polizia cerca {A} alle poste, ma in fila nessuno alza gli occhi: tutti guardano il numerino. ¦ È la legge non scritta delle poste.",
-        "Gli agenti fanno per passare davanti a tutti: la fila insorge e li rimanda indietro, lontano da {A}. ¦ «C'è la coda!»"],
-      perde: ["Chiamano il numero di {A} mentre la polizia guarda lo sportello: tocca scappare e addio posto."],
-      ferito: ["{A} se ne va, ma il numerino ha l'orario: la polizia trova il video con la faccia allo sportello."],
-      male: ["Dopo due ore chiamano {A} ad alta voce col nome intero: il commissario in fila si volta e arresta. ¦ Aveva il numero dopo."] },
-      retata: {
-      ok: ["In piena notte il blitz trova gente che dorme in coda alle poste e non vuole svegliare {A}.",
-        "I cani annusano la fila notturna, si addormentano pure loro dalla noia e {A} avanza di un posto. ¦ Il posto avanzato vale oro."],
-      perde: ["Per ordine degli agenti la coda si scioglie: {A} scappa e il posto, preso in tre ore, va perso."],
-      ferito: ["Scappando dal blitz nella coda notturna, {A} perde il modulo compilato: c'è scritto tutto."],
-      male: ["Il totem chiama ad alta voce il numero di {A}: le torce si voltano e si finisce in commissariato."] } }
+      male: ["La torcia vede due piedi dietro la tovaglia: {A} esce a mani alzate e sale in volante."] } }
   },
 
   // ---------------- quando il posto è vuoto (la Mente che ha mollato, il travestimento strappato, a piedi, senza nascondiglio) ----------------

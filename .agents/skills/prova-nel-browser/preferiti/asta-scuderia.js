@@ -1,7 +1,7 @@
 // =========================================================================================================================
 // 🏎️ L'Asta · La Scuderia (24 dic 2026, il proprietario: «sì, facciamo la scuderia»), tema SPENTO: i due file (data/asta-scuderia.js,
 // data/asta-scuderia-frasi.js) non stanno nell'elenco dell'app, li carica la prova. Nata da preferiti/asta-rapina.js. Dopo preferiti/asta.js.
-// cu0 Senza telefoni: le frasi dei 600 oggetti (la partenza senza ritiri), quelle senza oggetto, del finale e degli eventi; 3.000 racconti (2-10):
+// cu0 Senza telefoni: le frasi degli oggetti (la partenza senza ritiri), quelle senza oggetto, del finale e degli eventi; 3.000 racconti (2-10):
 //     al Giro 1 sempre la partenza, nessuno si ritira nelle prime due prove, paddock e volata rari, chi vince ha usato quasi sempre tutto.
 // cu7 Niente spoiler in alto: 200 racconti disegnati dalla vista vera, avanti e indietro; mai una scritta degli altri temi (Notte, Giorno, 🚔…).
 // cu1 Stesso telefono in 3: l'asta della scuderia, il racconto coi giri, la classifica («🏳️ Ritiro · Giro 22»).
@@ -42,7 +42,7 @@
   function kitCaso(tm, rnd) { var pesca = function (l) { return l[Math.floor(rnd() * l.length)]; }; return tm.round.map(function (r) { var k = pesca(["A", "B", "C"]), c = pesca(r[k]); return { nome: c.nome, emoji: c.emoji, tier: k }; }); }
 
   // ===================================================================== cu0
-  COPIONE.aggiungi("cu0", { nome: "🏎️ Le frasi dei 600 oggetti e 3.000 racconti col motore vero (e lo zombie uguale a prima)", fai: async function () {
+  COPIONE.aggiungi("cu0", { nome: "🏎️ Le frasi degli oggetti e 3.000 racconti col motore vero (e lo zombie uguale a prima)", fai: async function () {
     var X = await datiGioco(), tm = X.tema, F = X.F, MO = X.MO, x = [];
     // il mondo: i posti nell'ordine dei round, le emergenze col loro posto
     if (MO.posti.join() !== POSTI.join()) no("i posti del mondo sono " + MO.posti.join());
@@ -61,7 +61,7 @@
         }); });
       }); });
     });
-    if (n !== 600) no("gli oggetti del tema sono " + n + " (attesi 600)");
+    if (n !== 394) no("gli oggetti del tema sono " + n + " (attesi 394)");
     // senza oggetto e il finale
     var S = F.senza || {}, nS = 0;
     Object.keys(EM).forEach(function (p) { EM[p].forEach(function (e) { ["ok", "ferito", "male"].forEach(function (s) {
