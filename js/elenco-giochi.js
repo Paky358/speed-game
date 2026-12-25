@@ -43,6 +43,7 @@
   pezzo("asta-t-gladiatori", "data/asta-gladiatori.js data/asta-gladiatori-frasi.js", "asta-temi");
   pezzo("asta-t-marte", "data/asta-marte.js data/asta-marte-frasi.js", "asta-temi");
   pezzo("asta-t-dinosauri", "data/asta-dinosauri.js data/asta-dinosauri-frasi.js", "asta-temi");
+  pezzo("asta-t-farwest", "data/asta-farwest.js data/asta-farwest-frasi.js", "asta-temi");
   pezzo("asta-2017", "data/fanta-2017.js data/album-2017.js");   // 📅 la Serie A 2017-18 della Mini Asta: solo quando chi tiene la partita sceglie quella stagione
   pezzo("asta-2022", "data/fanta-2022.js data/album-2022.js");   // 📅 la Serie A 2022-23 (come sopra: solo se si sceglie quella stagione)
   pezzo("asta-2018", "data/fanta-2018.js data/album-2018.js");   // 📅 la Serie A 2018-19 (solo se si sceglie quella stagione)

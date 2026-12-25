@@ -2739,7 +2739,7 @@
   // con un tema nascosto giocano il primo tema visibile (una partita ripresa già cominciata finisce col suo). Con un tema solo il ⚙️ non
   // ha la scelta del tema. (window.__astaTuttiTemi: solo per le prove, che giocano anche gli altri temi; window.__astaTemiInProva: le prove
   // di TEMI_IN_PROVA)
-  var TEMI_VISIBILI = ["zombie", "rapina", "scuderia", "naufraghi"], TEMI_IN_PROVA = ["superpoteri", "pirati", "gladiatori", "marte", "dinosauri"];   // (🦸 I Superpoteri: dal 25 dic 2026 lo vede solo IL PAPPONE, che lo deve guardare; 🏎️ e 🏝️ accesi il 24 dic 2026; 🏦 Il Colpo in Banca aperto a tutti il 4 dic 2026; lo zombie resta il primo, quello di partenza)
+  var TEMI_VISIBILI = ["zombie", "rapina", "scuderia", "naufraghi"], TEMI_IN_PROVA = ["superpoteri", "pirati", "gladiatori", "marte", "dinosauri", "farwest"];   // (🦸 I Superpoteri: dal 25 dic 2026 lo vede solo IL PAPPONE, che lo deve guardare; 🏎️ e 🏝️ accesi il 24 dic 2026; 🏦 Il Colpo in Banca aperto a tutti il 4 dic 2026; lo zombie resta il primo, quello di partenza)
   // 💔 IL QUARTO ROUND A CASO (25 dic 2026, il proprietario: «del supereroe mi piace sia l'identità segreta che il punto debole»): un tema può avere
   // una VARIANTE (un tema con variante: "<id del tema base>", stessi primi tre round e un altro quarto: data/asta-superpoteri-debole.js). Nel ⚙️ si vede
   // sempre e solo il tema base; se l'interruttore è acceso, quando la partita COMINCIA chi la tiene estrae quale dei due si gioca (gli altri telefoni lo
@@ -2750,14 +2750,15 @@
   // motore e il disegno; la storia di un tema (frasi e mondo: il grosso del peso) sta nel suo pezzo "asta-t-<id>" di js/elenco-giochi.js, che arriva solo
   // quando il tema si sceglie o si gioca (anche da ospite: vedi disegnaAstaVM). Un tema IN PROVA ha nel suo pezzo anche le carte: per farlo vedere nel ⚙️
   // a chi lo prova basta la sua scheda qui sotto (nome, icone). Quando si apre a tutti: il file delle carte passa in "asta-temi" e la scheda si toglie.
-  var TEMI_PEZZO = ["zombie", "rapina", "scuderia", "naufraghi", "superpoteri", "pirati", "gladiatori", "marte", "dinosauri"];
+  var TEMI_PEZZO = ["zombie", "rapina", "scuderia", "naufraghi", "superpoteri", "pirati", "gladiatori", "marte", "dinosauri", "farwest"];
   function schedaTema(id, nome, icona, sottotitolo, round) { return { id: id, nome: nome, icona: icona, sottotitolo: sottotitolo, riga: true, round: round.map(function (x) { return { nome: x[0], icona: x[1] }; }), scheda: true }; }
   var SCHEDE_PROVA = [
     schedaTema("superpoteri", "I Superpoteri", "🦸", "Il supercattivo attacca la città: chi resta in piedi?", [["Il Superpotere", "⚡"], ["La Spalla", "🐕"], ["Il Covo Segreto", "🏚️"], ["L'Identità Segreta", "🎭"]]),
     schedaTema("pirati", "Pirati: Caccia al Tesoro", "🏴‍☠️", "Un tesoro solo, tante ciurme: chi resta in mare?", [["La Nave", "🚢"], ["La Ciurma", "🦜"], ["L'Arma", "⚔️"], ["La Mappa del Tesoro", "🗺️"]]),
     schedaTema("gladiatori", "Gladiatori nell'Arena", "🏟️", "Vince l'ultimo in piedi, chi esce pulisce le stalle", [["L'Arma", "⚔️"], ["La Protezione", "🛡️"], ["La Belva", "🦁"], ["Il Protettore in Tribuna", "👑"]]),
     schedaTema("marte", "Bloccati su Marte", "🚀", "Il razzo è rotto, l'aria finisce: chi torna a casa?", [["Il Compagno di Missione", "👩‍🚀"], ["Le Provviste", "🥫"], ["L'Attrezzo", "🛠️"], ["Il Piano per Tornare", "📡"]]),
-    schedaTema("dinosauri", "Fuga dal Parco dei Dinosauri", "🦖", "I recinti sono saltati: chi arriva all'uscita?", [["Il Mezzo", "🚙"], ["La Guida", "🧑‍🔬"], ["L'Esca", "🥩"], ["Il Rifugio", "🏚️"]])
+    schedaTema("dinosauri", "Fuga dal Parco dei Dinosauri", "🦖", "I recinti sono saltati: chi arriva all'uscita?", [["Il Mezzo", "🚙"], ["La Guida", "🧑‍🔬"], ["L'Esca", "🥩"], ["Il Rifugio", "🏚️"]]),
+    schedaTema("farwest", "Guerra tra Bande nel Far West", "🤠", "Una miniera d'oro: vince l'ultima banda rimasta", [["Il Cavallo", "🐎"], ["Il Socio", "🤠"], ["Il Ferro del Mestiere", "🎯"], ["Il Covo", "🏚️"]])
   ];
   function temaVero(id) { return (window.SG_ASTA_TEMI || []).filter(function (x) { return x.id === id; })[0] || null; }
   function temaDi(id) { return temaVero(id) || SCHEDE_PROVA.filter(function (x) { return x.id === id; })[0] || null; }   // (il tema con le carte; se non sono ancora arrivate, la sua scheda)
