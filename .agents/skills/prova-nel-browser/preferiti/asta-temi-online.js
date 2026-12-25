@@ -82,7 +82,7 @@
     var FAM = {}; P.SG_ASTA_TEMI.filter(function (t) { return t.id === tema; })[0].round.forEach(function (r) { ["A", "B", "C"].forEach(function (f) { r[f].forEach(function (c) { FAM[c.nome] = c.f; }); }); });
     tavoli.forEach(function (t) { var f = {}; t.forEach(function (n) { if (FAM[n] && f[FAM[n]]) x.push("⚠️ simili insieme: " + f[FAM[n]] + " / " + n); f[FAM[n]] = n; }); });
     // il racconto
-    var R = vm(C).racconto.r, mom = R.momenti.length; if (R.mondo !== tema) no("il racconto è di " + R.mondo);
+    var R = vm(C).racconto.r, mom = R.momenti.length; if (R.mondo !== (opz.quarto || tema)) no("il racconto è di " + R.mondo);
     for (var nn of NOMI) { var ww = W.finestra(nn); if (!await W.aspetta(function () { return passo(ww); }, 6000)) no(nn + " non vede il racconto («" + T(ww).slice(0, 90) + "»)"); }
     var passi = 0, ricaricato = false, diversi = 0; fino = Date.now() + 400000;
     while (Date.now() < fino && vm(C).fase === "racconto") {
@@ -92,7 +92,8 @@
       R.momenti.slice(pp + 1).forEach(function (m) { if (m.fatto && NOMI.some(function (n) { return passo(W.finestra(n)).indexOf(m.fatto.slice(0, 60)) >= 0; }) && !R.momenti.slice(0, pp + 1).some(function (y) { return y.fatto === m.fatto; })) x.push("⚠️ passo " + pp + ": si legge già «" + m.fatto.slice(0, 40) + "»"); });
       segna("racconto " + pp); var mm = R.momenti[pp] || {};
       await foto("rac" + String(pp).padStart(2, "0") + "-" + (mm.k || "x") + (mm.es ? "-" + mm.es : ""), pp < 2 || mm.k === "fine" || mm.k === "duel" ? NOMI : [NOMI[pp % N], NOMI[N - 1]]);
-      if (!ricaricato && pp >= Math.floor(mom / 2)) { ricaricato = true; await W.ricarica(NOMI[1], { prima: function (w) { w.__astaTuttiTemi = true; } }); var wr = W.finestra(NOMI[1]); await carica(wr, tema); mis(NOMI[1]);
+      if (!ricaricato && pp >= Math.floor(mom / 2)) { ricaricato = true; var testi = []; if (opz.quarto) for (var fq of ["asta-" + tema, "asta-" + tema + "-frasi", "asta-" + opz.quarto]) testi.push(await (await fetch("/data/" + fq + ".js")).text());   // (i file del tema spento pronti PRIMA dell'app, come nel gioco vero: arrivando dopo, il racconto si disegnava senza il suo mondo)
+        await W.ricarica(NOMI[1], { prima: function (w) { w.__astaTuttiTemi = true; testi.forEach(function (tx) { w.eval(tx); }); } }); var wr = W.finestra(NOMI[1]); await carica(wr, tema); mis(NOMI[1]);
         if (!await W.aspetta(function () { return passo(wr) && passo(wr) === passo(P); }, 12000)) x.push("⚠️ " + NOMI[1] + " ricarica e non torna al passo («" + T(wr).slice(0, 80) + "»)"); else x.push("la ricarica torna al passo " + pp); await foto("ricarica", [NOMI[1]]); }
       var av = qa(P, ".zb-nav")[1]; if (av) av.click(); await W.dorme(150);
     }

@@ -120,7 +120,7 @@
           "Il cattivo porge a {A} un ghiacciolo al limone, ma gli viene voglia e se lo mangia lui. ¦ Poi fa il bis."],
         perde: ["Malumore stampa mille volantini: «{A} teme il ghiacciolo al limone». Il gelataio li espone."],
         ferito: ["Malumore infila un ghiacciolo al limone nel colletto di {A}: singhiozzo acido per tutto il giorno."],
-        male: ["Malumore apre chioschi di ghiaccioli al limone ovunque. {A} lascia i tetti e va a fare il bagnino al Polo."]
+        male: ["Malumore apre chioschi di ghiaccioli al limone ovunque. {A} lascia i tetti e va a sorvegliare spiagge al Polo."]
       },
       caso: {
         ok: ["Un ghiacciolo al limone in mano a un bimbo: {A} lo regala al ladro, che si ferma a leccarlo. ¦ Preso.",
@@ -225,7 +225,7 @@
           "La giostra di Malumore è a gettoni: finiti i gettoni si ferma, {A} si alza e riparte. ¦ Un giro basta."],
         perde: ["Malumore regala giri gratis con la scritta «così crolla {A}». Il quartiere fa la fila e impara."],
         ferito: ["Malumore accende i cavallucci davanti a {A}: testa che gira e naso stampato su un pony di legno."],
-        male: ["Malumore mette un carillon e un cavalluccio a ogni angolo. {A} parte per fare il mandriano vero."]
+        male: ["Malumore mette un carillon e un cavalluccio a ogni angolo. {A} parte per allevare cavalli veri."]
       },
       caso: {
         ok: ["La musica della giostra piega le ginocchia a {A}, che cade sul cavallo di legno e travolge lo scippatore.",
@@ -262,7 +262,7 @@
           "Una signora spazza il marciapiede tipo curling: {A} molla, e il ladro inciampa nella scopa al posto suo."],
         perde: ["{A} si addormenta di colpo alla finale di curling al circolo: il presidente lo mette in bacheca."],
         ferito: ["Un bidello lucida il pavimento da curling mentre {A} corre: spaccata involontaria e cuciture saltate."],
-        male: ["In paese aprono una palestra di curling e tutti spazzano. {A} lascia i tetti e fa il giardiniere."]
+        male: ["In paese aprono una palestra di curling e tutti spazzano. {A} lascia i tetti e cura le aiuole."]
       } },
     "I Cappelli di Paglia": { tag: "",
       colpo: {
@@ -292,7 +292,7 @@
           "{A} crolla davanti a un fenicottero, il ladro in fuga ci inciampa sopra e finiscono nello stagno. Preso."],
         perde: ["{A} trema davanti al fenicottero di plastica della zia di qualcuno: la foto finisce sul giornale."],
         ferito: ["Allo zoo un fenicottero sbircia {A}: gambe molli e mezz'ora su un piede solo per non cadere."],
-        male: ["La spiaggia si riempie di salvagenti a fenicottero. {A} smette con le missioni e fa lo speleologo."]
+        male: ["La spiaggia si riempie di salvagenti a fenicottero. {A} smette con le missioni e va a esplorare grotte."]
       } },
     "Il Formaggio di Capra": { tag: "",
       colpo: {
@@ -315,7 +315,7 @@
           "Malumore copre il sole con un coperchio: il vento glielo porta via e {A} si rialza. ¦ Era di pentola."],
         perde: ["Malumore vende occhialini con scritto «oggi {A} è fuori uso». Ne vende trentamila, e ora si sa."],
         ferito: ["Malumore spegne il sole con un telone: {A} si affloscia al buio e si sveglia con un sandalo per cappello."],
-        male: ["Malumore impara a fabbricare eclissi a comando. {A} va a fare il fornaio, che lavora di notte comunque."]
+        male: ["Malumore impara a fabbricare eclissi a comando. {A} va a sfornare pane, che si lavora di notte comunque."]
       },
       caso: {
         ok: ["Arriva l'eclissi: {A} si accascia sul bandito che guardava in su, e restano lì finché torna il sole.",
@@ -330,7 +330,7 @@
           "Il cattivo accende un finto vulcano: ne esce solo schiuma. {A} fa il bagno e lo ringrazia."],
         perde: ["Malumore porta in piazza un vulcano con la scritta «Paura, {A}?». La banda suona e tutti capiscono."],
         ferito: ["Malumore fa eruttare bicarbonato addosso a {A}: cenere nei capelli e voce da caverna."],
-        male: ["Malumore mette un vulcano in ogni giardino. {A} lascia i tetti e va a fare il gelataio in pianura."]
+        male: ["Malumore mette un vulcano in ogni giardino. {A} lascia i tetti e va a vendere gelati in pianura."]
       },
       caso: {
         ok: ["Il vulcanino della scuola erutta sul ladro, che si ferma a pulirsi: {A} non deve neanche guardarlo.",
@@ -390,7 +390,7 @@
           "Il cattivo manda il robot piumino: {A} indossa tre maglioni e la piuma non passa. ¦ Caldo, però."],
         perde: ["Al telegiornale Malumore mostra {A} che ride per una piuma. Ora in città girano tutti con la piuma."],
         ferito: ["Malumore passa una piuma sotto i piedi di {A}: a furia di ridere, addio voce."],
-        male: ["Malumore distribuisce piume a ogni cittadino. {A} appende il mantello e va a fare il palombaro."]
+        male: ["Malumore distribuisce piume a ogni cittadino. {A} appende il mantello e va a vivere in fondo al mare."]
       },
       caso: {
         ok: ["Uno spolverino solletica {A}: la risata è così forte che il ladro si gira a vedere e va a sbattere.",
@@ -420,7 +420,7 @@
           "Il cattivo alza il ponteggio, {A} guarda solo le proprie scarpe e arriva in fondo senza tremare."],
         perde: ["Malumore appende alla gru un manifesto: «{A} gira la testa oltre il primo piano». Lo legge tutta la città."],
         ferito: ["Malumore solleva {A} con la scala dei pompieri: stomaco a lavatrice e passo a zig zag."],
-        male: ["Malumore alza grattacieli finti dappertutto. {A} lascia il mantello e va a fare il sommozzatore."]
+        male: ["Malumore alza grattacieli finti dappertutto. {A} lascia il mantello e va a contare pesci in fondo al mare."]
       },
       caso: {
         ok: ["Il gatto è sull'albero: {A} chiude gli occhi, sale a tentoni e lo acchiappa senza guardare giù.",
@@ -435,7 +435,7 @@
           "Malumore spegne la luce su {A}, ma le lucciole del parco si radunano tutte e fanno giorno."],
         perde: ["Malumore vende torce con lo slogan «{A} al buio non va». Ne ha una ogni famiglia."],
         ferito: ["Malumore spegne tutte le lampade: {A} brancola e abbraccia un palo appena verniciato. ¦ Verde pisello."],
-        male: ["Malumore oscura la città ogni sera alle sette. {A} chiude con le missioni e va a fare il faro."]
+        male: ["Malumore oscura la città ogni sera alle sette. {A} chiude con le missioni e va a vivere in un faro."]
       },
       caso: {
         ok: ["Salta la luce: {A} agita lo schermo del telefono e il ladro, abbagliato, si siede a contare le stelline.",
@@ -495,7 +495,7 @@
           "Malumore porta palloncini e spillo, ma un bambino glieli frega e scappa. {A} tira il fiato."],
         perde: ["Malumore fa scoppiare palloncini alla sagra: la gente vede {A} saltare sul lampadario e prende appunti."],
         ferito: ["Un palloncino di Malumore scoppia in faccia a {A}: capelli dritti e un orecchio che fischia fino a sera."],
-        male: ["Malumore decora ogni finestra di palloncini. {A} va a fare il bibliotecario, lontano dalle feste."]
+        male: ["Malumore decora ogni finestra di palloncini. {A} va a lavorare in biblioteca, lontano dalle feste."]
       },
       caso: {
         ok: ["Scoppia un palloncino: {A} fa un salto di due metri e afferra al volo il ladro che scavalcava il muro.",
@@ -528,10 +528,10 @@
         male: ["Malumore apre ambulatori a ogni angolo. {A} si ritira su una barca senza medico a bordo."]
       },
       caso: {
-        ok: ["Il ladro si rifugia nel centro vaccini: {A} chiude gli occhi, tira la porta e lo lascia in fila.",
+        ok: ["Il ladro si rifugia nella sala prelievi: {A} chiude gli occhi, tira la porta e lo lascia in fila.",
           "Davanti a un ago {A} sviene sul rapinatore: l'infermiere li copre con un plaid. ¦ Missione compiuta."],
         perde: ["{A} sviene alle analisi strillando «mamma»: in sala d'attesa c'è la cronista del paese."],
-        ferito: ["{A} incrocia l'ambulanza dei vaccini in pieno inseguimento: impallidisce e finisce nell'aiuola."],
+        ferito: ["{A} incrocia un'infermiera con la siringa in pieno inseguimento: impallidisce e finisce nell'aiuola."],
         male: ["Il medico prescrive a {A} un mese di punture. Il mantello diventa un telo mare e si scappa in ferie."]
       } },
     "I Cani Piccoli": { tag: "r",
@@ -547,7 +547,7 @@
           "Un bassotto attraversa: {A} si pietrifica in mezzo alla strada e il furgone dei ladri deve inchiodare."],
         perde: ["{A} scappa davanti a un volpino col fiocco: la padrona lo racconta al parco a tutti i padroni."],
         ferito: ["Un barboncino salta in braccio a {A} a metà salto: caduta nella siepe e rametti nei capelli."],
-        male: ["Il cagnolino della portinaia non molla la caviglia di {A}. Fine delle missioni: si fa il dog sitter."]
+        male: ["Il cagnolino della portinaia non molla la caviglia di {A}. Fine delle missioni: si portano a spasso cani."]
       } },
     "Il Peperoncino": { tag: "",
       colpo: {
@@ -555,7 +555,7 @@
           "Il cattivo lancia peperoncini a {A}: una signora calabrese li afferra tutti al volo per la conserva."],
         perde: ["Malumore appende collane di peperoncini sotto casa di {A} e spiega a tutta la via il perché."],
         ferito: ["Malumore spruzza peperoncino nel costume di {A}: per un'ora saltella come su una piastra rovente."],
-        male: ["Malumore rende piccante ogni piatto della città. {A} si mette a fare il gelataio in Trentino."]
+        male: ["Malumore rende piccante ogni piatto della città. {A} si mette a vendere gelati in Trentino."]
       },
       caso: {
         ok: ["Il kebabbaro aggiunge peperoncino e {A} sputa fiamme d'aria addosso al ladro, che scappa urlando.",
@@ -637,7 +637,7 @@
           "Il camion del miele si rovescia: le api assediano i tirapiedi e {A} passa di fianco in punta di piedi."],
         perde: ["{A} si butta sotto il tavolo per un'ape alla sagra: il fioraio lo racconta a ogni cliente."],
         ferito: ["Nel salvare un gattino in un prato fiorito, {A} si prende un pizzico sul naso: naso a patata."],
-        male: ["Il nuovo vicino di {A} tiene api. Basta con i tetti: meglio fare il commercialista chiuso in casa."]
+        male: ["Il nuovo vicino di {A} tiene api. Basta con i tetti: meglio compilare moduli a finestre chiuse."]
       } },
     "I Temporali": { tag: "",
       colpo: {
@@ -690,12 +690,12 @@
           "Il cattivo legge il libro delle barzellette: non le capisce nessuno, nemmeno lui. {A} passa oltre."],
         perde: ["Malumore racconta in tv la barzelletta che stende {A}. Ora la sanno anche i bambini. ¦ Toc toc."],
         ferito: ["Malumore urla il finale di una barzelletta vecchia: {A} ride tanto che gli esce il caffè dal naso."],
-        male: ["Malumore assume un comico per seguire {A} ovunque. Meglio fare il notaio, dove non ride nessuno."]
+        male: ["Malumore assume un comico per seguire {A} ovunque. Meglio lavorare al catasto, dove non ride nessuno."]
       },
       caso: {
         ok: ["Il panettiere racconta una barzelletta: {A} ride, lascia cadere il sacco di farina e acceca il ladro.",
           "La barzelletta del tassista fa ridere così tanto che anche il ladro si piega, e {A} riprende il bottino."],
-        perde: ["{A} rotola ridendo per una barzelletta sul carabiniere in pieno salvataggio: il video è ovunque."],
+        perde: ["{A} rotola ridendo per una barzelletta sul pinguino in pieno salvataggio: il video è ovunque."],
         ferito: ["Un bambino grida una barzelletta a {A} in pieno volo: capriola dal ridere e mantello nel gelato."],
         male: ["Una barzelletta sentita in ascensore fa ridere {A} per una settimana. Il mantello? Può aspettare per sempre."]
       } },
@@ -765,14 +765,14 @@
           "{A} apre l'ombrellone del bar, ordina una granita e aspetta: Malumore suda e crolla per primo."],
         perde: ["Malumore scrive in cielo con il fumo «Al sole {A} è uno straccio». Tutti alzano il naso."],
         ferito: ["Malumore accende riflettori da spiaggia su {A}: faccia rosso pomodoro col segno degli occhiali."],
-        male: ["Malumore sposta le nuvole via per tutta l'estate. {A} si mette a fare il guardiano notturno."]
+        male: ["Malumore sposta le nuvole via per tutta l'estate. {A} si mette a lavorare solo di notte."]
       },
       caso: {
         ok: ["Col sole a picco {A} si ripara sotto un balcone, proprio dove il ladro voleva atterrare. Preso.",
           "{A} si scioglie in mezzo alla strada: il rapinatore gli inciampa addosso e perde tutto il bottino."],
         perde: ["In spiaggia {A} si squaglia e implora un ombrellone: il bagnino lo urla col megafono."],
         ferito: ["Un salvataggio a mezzogiorno: {A} finisce col mantello fumante e il naso da peperone."],
-        male: ["Arriva un'estate infinita. {A} chiude con le missioni e va a fare il magazziniere nelle celle frigo."]
+        male: ["Arriva un'estate infinita. {A} chiude con le missioni e va a lavorare nelle celle frigo."]
       } },
     "Il Sonno": { tag: "",
       colpo: {
@@ -802,7 +802,7 @@
           "La pancia di {A} brontola così forte che i rapinatori scambiano il rumore per un cane e scappano."],
         perde: ["{A} sviene dal fornaio davanti alla pizza bianca: la coda intera lo annota in agenda."],
         ferito: ["Per la fame {A} morde un lingotto della refurtiva credendolo un torrone: un dente resta ballerino."],
-        male: ["La fame vince: durante un allarme {A} resta al tavolo del matrimonio. Meglio fare il critico culinario."]
+        male: ["La fame vince: durante un allarme {A} resta al tavolo del matrimonio. Meglio recensire ristoranti."]
       } },
     "Il Vento": { tag: "",
       colpo: {
@@ -810,7 +810,7 @@
           "Il cattivo scatena un turbine: {A} si ancora al lampione col mantello e aspetta che finisca la corrente."],
         perde: ["Malumore appende girandole in tutta la città con scritto «{A} vola via». Nessuno può non capire."],
         ferito: ["Malumore soffia il ventilatore industriale su {A}: capelli dritti e occhi che lacrimano."],
-        male: ["Malumore monta turbine a ogni angolo. {A} lascia i tetti e va a fare il guardiano in una cantina."]
+        male: ["Malumore monta turbine a ogni angolo. {A} lascia i tetti e va a sorvegliare una cantina."]
       },
       caso: {
         ok: ["Una folata porta via {A} col mantello e lo deposita proprio sul tetto del ladro. ¦ Servizio porta a porta.",
@@ -830,7 +830,7 @@
       caso: {
         ok: ["Passa un camion dei rifiuti: {A} si tappa le orecchie con due bignè e scivola dritto sul rapinatore.",
           "Il rumore fa crollare {A} a terra, proprio mentre il ladro ci inciampa: caduta doppia, bottino salvo."],
-        perde: ["Allo stadio {A} si rannicchia al primo coro: diecimila tifosi capiscono come metterlo KO."],
+        perde: ["Allo stadio {A} si rannicchia al primo coro: diecimila tifosi capiscono come si vince la partita."],
         ferito: ["Un martello pneumatico durante il salvataggio: {A} sobbalza e finisce nel secchio della malta."],
         male: ["Sotto casa aprono un cantiere di tre anni. {A} consegna il mantello e affitta una baita sperduta."]
       } },
@@ -870,7 +870,7 @@
           "Il cattivo legge complimenti dal foglietto con voce da segreteria: {A} non sente nemmeno un brivido."],
         perde: ["Malumore mette un altoparlante che dice «Che bravura!» con la foto di {A}. Ora tutti lo ripetono."],
         ferito: ["Malumore grida «che mascella!» a {A}: guance di fuoco, ginocchia molli e mantello a terra."],
-        male: ["Malumore assume cento ammiratori finti. {A} si ritira per timidezza e fa il guardiano notturno."]
+        male: ["Malumore assume cento ammiratori finti. {A} si ritira per timidezza e passa a lavorare di notte."]
       },
       caso: {
         ok: ["La signora grida «che eroismo!»: {A} arrossisce a tal punto che il ladro, al semaforo, si ferma.",
@@ -892,7 +892,7 @@
           "{A} lancia il telefono che squilla dalla finestra e centra il cappello del rapinatore in fuga."],
         perde: ["Squilla il telefono in piena missione: {A} si affloscia tra i passanti, con la suoneria al massimo."],
         ferito: ["Al primo trillo {A} sobbalza e si tira il costume fin sulle orecchie, poi cade nella fioriera."],
-        male: ["Il telefono suona ogni notte per la riunione di condominio. {A} diventa pastore, senza campo."]
+        male: ["Il telefono suona ogni notte per la riunione di condominio. {A} va a pascolare pecore, dove non c'è campo."]
       } },
     "Il Caffè": { tag: "",
       colpo: {
@@ -900,7 +900,7 @@
           "Il cattivo apre la moka gigante per {A}: i tirapiedi sentono l'aroma e chiedono la pausa. ¦ Puntuali."],
         perde: ["Malumore accende l'insegna «Un caffè e {A} crolla». Ogni barista della città lo sa a memoria."],
         ferito: ["Malumore versa un ristretto nel termos di {A}: mani che tremano e baffi di schiuma."],
-        male: ["Malumore apre un bar in ogni condominio. {A} va a fare il pastore dove si beve solo latte."]
+        male: ["Malumore apre un bar in ogni condominio. {A} va a pascolare pecore dove si beve solo latte."]
       },
       caso: {
         ok: ["Il barista inciampa e il caffè macchia il ladro: {A} segue le gocce a naso tappato e lo trova.",
@@ -944,15 +944,15 @@
         ok: ["Malumore accende stufe in piazza per {A}, ma nel mantello di velluto crolla prima lui.",
           "Malumore alza il termostato della città: la corrente salta, torna il fresco e {A} lo acchiappa."],
         perde: ["Malumore pubblica il bollettino: «Sopra i 30 gradi {A} è uno straccio». Il meteo lo ripete."],
-        ferito: ["Malumore chiude {A} in un'auto parcheggiata a finestrini aperti: esce col costume incollato e rosso."],
-        male: ["Malumore porta il deserto in centro. {A} si ritira a fare il casaro in una grotta fresca."]
+        ferito: ["Malumore regala a {A} una tuta di lana e la chiama «estiva»: costume incollato e faccia color aragosta."],
+        male: ["Malumore porta il deserto in centro. {A} si ritira a stagionare formaggi in una grotta fresca."]
       },
       caso: {
         ok: ["{A} apre un frigo del supermercato per rinfrescarsi: il ladro nascosto tra i surgelati si arrende.",
           "Per il caldo {A} si tuffa nella vasca del parco: l'onda travolge il ladro col bottino. ¦ Splash."],
         perde: ["Al mercato {A} si scioglie su una cassa di meloni: il fruttivendolo racconta tutto ai clienti."],
         ferito: ["Un salvataggio a quaranta gradi: {A} si appiccica alla panchina e si strappa i pantaloni."],
-        male: ["Arriva un'ondata di caldo lunga un anno. {A} lascia il costume in freezer e diventa gelataio."]
+        male: ["Arriva un'ondata di caldo lunga un anno. {A} lascia il costume in freezer e passa a vendere gelati."]
       } },
     "Dire le Bugie": { tag: "",
       colpo: {
@@ -979,7 +979,7 @@
       },
       caso: {
         ok: ["{A} si arena nel traffico: per noia apre la portiera e il ladro in motorino ci finisce contro.",
-          "Fermo in coda {A} sbadiglia e stira le braccia: il rapinatore che scappa tra le auto ci sbatte contro."],
+          "In coda {A} sbadiglia e stira le braccia: il rapinatore che scappa tra le auto ci sbatte contro."],
         perde: ["In pieno ingorgo {A} piange sul volante: un autista fa il video e lo manda a mezza città."],
         ferito: ["Il salvataggio finisce in tangenziale: {A} scende dal tetto di un camion e perde una scarpa."],
         male: ["La nuova ZTL chiude il quartiere e l'ingorgo è eterno. {A} appende il mantello allo specchietto."]
@@ -1101,7 +1101,7 @@
     emergenze: { attacco: E.attacco, robot: E.robot, rapina: E.rapina, trappola: E.trappola, caccia: E.caccia, assalto: E.assalto,
       colpo: { posto: "debole", nome: "Colpo al punto debole", e: "🎯" }, caso: { posto: "debole", nome: "Proprio quello!", e: "😱" } },
     notte: giro(M.notte), giorno: giro(M.giorno), duello: con(M.duello, { corsa: "debole" }),
-    N: M.N,
+    N: con(M.N, { peso: {"pochi":{"potere":0.725,"spalla":1.071,"covo":1.427,"debole":1.017},"medi":{"potere":0.822,"spalla":1.086,"covo":1.241,"debole":1.09},"tanti":{"potere":0.836,"spalla":1.009,"covo":1.249,"debole":1.146}} }),
     testi: con(T, {
       posto: con(T.posto, { debole: "💔 Debolezza" }), senza: con(T.senza, { debole: "Segreto uscito" }),
       spiega: con(T.spiega, { colpo: "Malumore colpisce dove fa più male: tocca ai punti deboli.", caso: "In piena missione spunta proprio il punto debole.",
