@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 802,
+    data: "25 dicembre 2026",
+    titolo: "🏝️ L'Asta, I Naufraghi: storie più chiare",
+    descrizione: [
+      "Quasi 200 frasi delle carte nuove riscritte: adesso si capisce subito che cosa succede e che cosa fa ogni oggetto.",
+      "Le carte e le regole restano le stesse."
+    ]
+  },
+  {
     v: 801,
     data: "25 dicembre 2026",
     titolo: "🏎️ L'Asta, La Scuderia: arriva 💰 Lo Sponsor",
