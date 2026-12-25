@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 809,
+    data: "25 dicembre 2026",
+    titolo: "🔨 L'Asta: si capisce subito perché si compra",
+    descrizione: [
+      "Prima della prima offerta una schermata dice in grande che cosa succede e come si vince: per esempio «La nave è affondata e siete su un'isola deserta. Vince chi riesce a tornare a casa».",
+      "A ogni round leggi che cosa si compra e a che cosa ti serve nella storia, e durante l'asta resta scritto in alto.",
+      "Il motivo si legge anche sotto i temi, quando scegli quale giocare."
+    ]
+  },
+  {
     v: 808,
     data: "25 dicembre 2026",
     titolo: "🏎️ L'Asta, La Scuderia: 150 carte in ogni round",

@@ -21,7 +21,7 @@
   var BOT_FANTA = "tutti";   // 🤖 (17 dic 2026) i Bot della Mini Asta: "proprietario" = solo IL PAPPONE, "tutti", false = spenti (vedi «🤖 I BOT DELLA MINI ASTA»)
   var SCELTA_MS = 20000;  // (online) tempo per scegliere la carta da mettere all'asta: poi ne esce una a caso
   var AUTO_ULTIMO_MS = 2000;   // (23 dic 2026, il proprietario: «l'ultimo lotto» assegnato da solo restava 3-4 secondi: 2)
-  var AUTO_ESITO_MS = 4000, AUTO_ROUND_MS = 4500;   // temi: l'esito e l'inizio round vanno avanti da soli (c'è anche il tasto)
+  var AUTO_ESITO_MS = 4000, AUTO_ROUND_MS = 5000, AUTO_PRIMO_MS = 9000;   // temi: l'esito e l'inizio round vanno avanti da soli (c'è anche il tasto)
   var AUTO_ROUND_TIPO_MS = 7500, AUTO_BUSTE_MS = 6500;   // un round speciale da spiegare; l'esito con le buste aperte una alla volta
   // «🧨 La carta maledetta» (regola dell'host, solo nell'asta a temi): una volta a partita, in un round a caso tra il 2° e il 3°,
   // esce una carta che nessuno vuole. A turno si paga per scansarla o ce la si prende: il tempo per decidere, poi te la prendi.
@@ -1741,6 +1741,17 @@
     // il lampone per quello che conta, l'oro per i crediti. --tc è il colore del round (arancio, lilla, ciano, verde): fa la luce dietro gli oggetti
     ".as-notte{--tc:255,154,74;}.as-notte.r1{--tc:179,155,255;}.as-notte.r2{--tc:79,216,255;}.as-notte.r3{--tc:62,224,168;}",
     ".as-notte .as-round .n{color:var(--o-tenue);}",
+    // 💬 il motivo dell'asta: perché si compra (⚙️ e inizio dei round) e a che cosa serve quello che si compra
+    ".as-motivo{text-align:center;border-radius:20px;padding:14px 16px;background:radial-gradient(90% 80% at 50% 0%,rgba(255,194,71,.16),rgba(255,194,71,0) 72%),var(--o-carta-piena);border:1px solid rgba(255,194,71,.38);font-family:var(--o-tit);}",
+    ".as-motivo .mt{font-size:.8rem;font-weight:700;color:var(--o-tenue);}",
+    ".as-motivo .mp{font-size:1.16rem;font-weight:800;line-height:1.25;color:#fff;margin-top:4px;text-wrap:balance;}",
+    ".as-motivo .mv{font-size:.95rem;font-weight:700;line-height:1.3;color:var(--n-monete);margin-top:7px;text-wrap:balance;}",
+    ".as-rigatema{margin-top:10px;}.sa-info.due{white-space:pre-line;line-height:1.2;}",
+    ".as-inizio{flex:1 0 auto;display:flex;flex-direction:column;justify-content:space-evenly;gap:12px;padding:44px 0 12px;}",
+    ".as-inizio.primo .as-motivo{padding:18px 16px;}.as-inizio.primo .mt{font-size:.9rem;}.as-inizio.primo .mp{font-size:1.5rem;}.as-inizio.primo .mv{font-size:1.08rem;}",
+    ".as-compra{text-align:center;}.as-compra .n{font-size:.85rem;font-weight:700;color:var(--o-tenue);}.as-compra .ic{font-size:3.6rem;line-height:1.1;margin-top:6px;}",
+    ".as-compra .t{font-size:1.75rem;font-weight:800;line-height:1.1;color:#fff;margin-top:4px;text-wrap:balance;}.as-compra .sv{font-size:1.1rem;font-weight:600;line-height:1.35;color:var(--o-testo);margin:8px auto 0;max-width:30ch;text-wrap:balance;}",
+    "@media (max-height:680px){.as-inizio{gap:8px;padding:40px 0 8px;}.as-inizio.primo .as-motivo{padding:12px 14px;}.as-inizio.primo .mp{font-size:1.3rem;}.as-compra .ic{font-size:2.7rem;}.as-compra .t{font-size:1.5rem;}.as-compra .sv{font-size:1rem;}}",
     ".as-notte .as-round .t{background:linear-gradient(135deg,#fff,rgb(var(--tc)) 70%);-webkit-background-clip:text;background-clip:text;}",
     ".as-notte .as-step{background:var(--o-carta);box-shadow:inset 0 0 0 1px var(--o-filo);opacity:.7;}.as-notte .as-step.fatto{opacity:.45;}",
     ".as-notte .as-step.ora{opacity:1;border-color:rgb(var(--tc));background:linear-gradient(180deg,rgba(var(--tc),.24),rgba(var(--tc),.06)),var(--o-carta-piena);box-shadow:0 6px 16px -6px rgba(var(--tc),.55);}",
@@ -2752,6 +2763,44 @@
   // a chi lo prova basta la sua scheda qui sotto (nome, icone). Quando si apre a tutti: il file delle carte passa in "asta-temi" e la scheda si toglie.
   var TEMI_PEZZO = ["zombie", "rapina", "scuderia", "naufraghi", "superpoteri", "pirati", "gladiatori", "marte", "dinosauri", "farwest", "villa", "drago", "casastregata"];
   function schedaTema(id, nome, icona, sottotitolo, round) { return { id: id, nome: nome, icona: icona, sottotitolo: sottotitolo, riga: true, round: round.map(function (x) { return { nome: x[0], icona: x[1] }; }), scheda: true }; }
+  // 💬 IL MOTIVO IN GRANDE (25 dic 2026, il proprietario dopo una partita al Far West: «io l'ho capito solo alla fine che si trattava di una miniera d'oro…
+  // dovrebbe essere proprio in grande il motivo per cui stai facendo l'asta»). Per ogni tema: perche = che cosa succede, vince = come si vince, serve = a che
+  // cosa serve quello che si compra in ogni round. Si vede sotto i temi nel ⚙️ e all'inizio di ogni round (nel primo in grande). Un tema nuovo: la sua riga qui.
+  var MOTIVI = {
+    zombie: { perche: "Gli zombie hanno invaso la città e bisogna sopravvivere.", vince: "Vince chi resta in piedi più a lungo.", serve: ["Serve a respingere gli zombie quando attaccano.","Serve a passare la notte al sicuro.","Serve a scappare quando arriva l'orda.","Trova da mangiare e ti rimette in piedi se ti fai male."] },
+    rapina: { perche: "C'è una banca da svaligiare, e poi la polizia vi cercherà.", vince: "Vince chi non si fa prendere.", serve: ["La testa della banda: apre il caveau e non lascia indizi.","Serve a non farsi riconoscere ai posti di blocco.","Serve a seminare la polizia.","Serve quando la polizia bussa porta a porta."] },
+    scuderia: { perche: "C'è un Gran Premio da vincere: si mette su la squadra.", vince: "Vince l'ultima macchina rimasta in gara.", serve: ["Guida la tua macchina: conta in partenza e nei sorpassi.","Si monta sulla macchina: aiuta con la pioggia e sul rettilineo.","Chi ti cambia le gomme e ripara i guasti.","Chi paga i pezzi di ricambio e le multe."] },
+    naufraghi: { perche: "La nave è affondata e siete su un'isola deserta.", vince: "Vince chi riesce a tornare a casa.", serve: ["Quello che ti resta della nave: serve a cavarsela i primi giorni e a trovare da mangiare.","Serve contro la tempesta e i rumori della notte.","Ti cura se stai male e parla con chi abita l'isola.","Serve a farsi vedere dalle navi e a partire."] },
+    superpoteri: { perche: "Il Dottor Malumore attacca la città e servono eroi.", vince: "Vince chi resta in piedi fino alla fine.", serve: ["Serve a combattere il cattivo e i suoi robot.","Chi ti aiuta: ferma i ladri e ti libera dalle trappole.","Serve a nascondersi dai droni e a reggere gli assalti.","Chi fingi di essere di giorno: serve a non farsi scoprire."] },
+    pirati: { perche: "C'è un tesoro solo e tante ciurme che lo cercano.", vince: "Vince l'ultima ciurma rimasta in mare.", serve: ["Ti porta verso il tesoro e deve reggere le tempeste.","Chi lavora a bordo: conta quando manca il vento e quando c'è aria di rivolta.","Serve contro i pirati rivali e i mostri marini.","Ti porta fuori dalla nebbia e lontano dalla Marina."] },
+    gladiatori: { perche: "Siete gladiatori nell'antica Roma, tutti nella stessa arena.", vince: "Vince chi resta in piedi fino alla fine.", serve: ["Serve contro i gladiatori di casa e il campione.","Serve contro i leoni e nella battaglia navale.","Tira la tua biga nella corsa e ti rimette in forma di notte.","Dalla tribuna ti manda l'acqua e convince l'imperatore."] },
+    marte: { perche: "Il razzo è rotto e siete bloccati su Marte.", vince: "Vince chi riesce a tornare a casa.", serve: ["Ti aiuta quando finisce l'aria e quando bussano i marziani.","Servono nelle tempeste di sabbia e nelle notti gelate.","Serve ad atterrare e a riparare il rover.","Serve a chiamare la Terra e a ripartire."] },
+    dinosauri: { perche: "I recinti sono saltati e i dinosauri girano liberi nel parco.", vince: "Vince chi arriva all'uscita.", serve: ["Serve a scappare e a passare il fiume.","Conosce la strada e ti ridà le forze.","Serve a distrarre il T-Rex e i velociraptor.","Serve quando passa la mandria e quando cala la notte."] },
+    farwest: { perche: "C'è una miniera d'oro e tutte le bande la vogliono.", vince: "Vince l'ultima banda rimasta.", serve: ["Serve ad arrivare in città e a inseguire la diligenza dell'oro.","Ti copre le spalle al saloon e davanti allo sceriffo.","Serve nei duelli e per scavare in miniera.","Serve a passare la notte e a nascondersi dalle altre bande."] },
+    villa: { perche: "Il Commendator Perfidi nasconde un segreto nella sua villa: siete spie rivali.", vince: "Vince chi esce col segreto.", serve: ["Serve a scappare dai cani e dalle guardie.","Serve a passare i laser e ad aprire il caveau.","Chi fingi di essere: serve a entrare alla festa.","Chi ti aiuta da dentro: ti libera e ti dà gli indizi."] },
+    drago: { perche: "Un drago fa la guardia a un tesoro e si parte per batterlo.", vince: "Vince chi batte il drago.", serve: ["Serve contro i briganti e contro il drago.","Ti porta in viaggio e ti fa passare la palude.","Ti guida nel bosco e tratta col troll del ponte.","Serve contro il gigante e le fatture della strega."] },
+    casastregata: { perche: "Avete scommesso di passare la notte in una casa stregata.", vince: "Vince chi non si addormenta fino all'alba.", serve: ["Serve quando la casa resta al buio.","Serve contro il fantasma e il quadro che vi fissa.","Ti fa coraggio quando qualcosa cammina in soffitta.","Serve quando sale qualcosa dalla cantina."] }
+  };
+  function motivoDi(id) { return MOTIVI[id && temaBase(id)] || null; }
+  function nodoMotivo(el, id, icona, nome) {   // il riquadro «perché si compra»
+    var m = motivoDi(id); if (!m) return null;
+    return el("div", { class: "as-motivo" }, [ el("div", { class: "mt", text: (icona ? icona + " " : "") + (nome || "") }), el("div", { class: "mp", text: m.perche }), el("div", { class: "mv", text: "🏆 " + m.vince }) ]);
+  }
+  // l'inizio di un round (stesso telefono e online): il motivo, poi che cosa si compra e a che cosa serve
+  function nodoInizioRound(el, id, icona, nome, i, tot, r, tipo) {
+    var m = motivoDi(id), nt = nodoTipo(el, tipo);
+    if (nt) nt.style.textAlign = "center";
+    return el("div", { class: "as-inizio" + (i ? "" : " primo") }, [
+      nodoMotivo(el, id, icona, nome),
+      el("div", { class: "as-compra" }, [
+        el("div", { class: "n", text: "Round " + (i + 1) + " di " + tot + " · si compra" }),
+        el("div", { class: "ic", text: r.icona || "" }),
+        el("div", { class: "t", text: r.nome || "" }),
+        m && m.serve[i] ? el("p", { class: "sv", text: m.serve[i] }) : null
+      ]), nt ]);
+  }
+  function compraRound(r) { return r && r.nome ? (r.icona ? r.icona + " " : "") + r.nome : ""; }
+  function msRound(i, tipo) { return tipo !== "normale" ? AUTO_ROUND_TIPO_MS + (i ? 0 : 3000) : i ? AUTO_ROUND_MS : AUTO_PRIMO_MS; }   // (il primo resta di più: c'è da leggere perché si gioca)
   var SCHEDE_PROVA = [
     schedaTema("superpoteri", "I Superpoteri", "🦸", "Il supercattivo attacca la città: chi resta in piedi?", [["Il Superpotere", "⚡"], ["La Spalla", "🐕"], ["Il Covo Segreto", "🏚️"], ["L'Identità Segreta", "🎭"]]),
     schedaTema("pirati", "Pirati: Caccia al Tesoro", "🏴‍☠️", "Un tesoro solo, tante ciurme: chi resta in mare?", [["La Nave", "🚢"], ["La Ciurma", "🦜"], ["L'Arma", "⚔️"], ["La Mappa del Tesoro", "🗺️"]]),
@@ -2925,15 +2974,15 @@
       if (temi.length > 1) {
         wrapTema.appendChild(el("div", { class: "etichetta", text: "Tema" }));
         var g = el("div", { class: "cat-griglia" });
-        // la riga sotto i temi: solo per i temi con riga: true (il loro sottotitolo)
-        var rigaT = el("div", { class: "as-rigatema", style: "text-align:center;font-size:.86rem;line-height:1.3;opacity:.85;margin-top:8px" });
-        function scriviRiga(tm) { rigaT.textContent = tm && tm.riga ? tm.sottotitolo : ""; rigaT.style.display = rigaT.textContent ? "" : "none"; }
+        // 💬 sotto i temi, in grande: perché si gioca e come si vince (senza motivo: il sottotitolo del tema)
+        var rigaT = el("div", { class: "as-rigatema" });
+        function scriviRiga(tm) { svuotaNodo(rigaT); var m = tm && (nodoMotivo(el, tm.id, tm.icona, tm.nome) || (tm.riga && el("div", { class: "as-motivo" }, [ el("div", { class: "mp", text: tm.sottotitolo }) ]))); if (m) rigaT.appendChild(m); rigaT.style.display = m ? "" : "none"; }
         scriviRiga(temaVisibile(dove.tema));
         temi.forEach(function (tm) {
           var chip = el("button", { class: "cat-chip" + (tm.id === dove.tema ? " attiva" : ""), onclick: function () {
             dove.tema = tm.id; caricaTema(tm.id);   // 📦
             [].forEach.call(g.children, function (c) { c.className = "cat-chip"; });
-            chip.className = "cat-chip attiva"; scriviRiga(tm);
+            chip.className = "cat-chip attiva"; scriviRiga(tm); if (rigaT.firstChild && rigaT.scrollIntoView) rigaT.scrollIntoView({ block: "nearest", behavior: "smooth" });
           } }, [ el("span", { class: "ci", text: tm.icona }), el("span", { text: tm.nome }), el("span", { class: "spunta", text: "✓" }) ]);
           g.appendChild(chip);
         });
@@ -3310,16 +3359,9 @@
     st.chooserPtr = st.roundIdx; // ruota chi sceglie per primo a ogni round
     FX.round();
 
-    var s = schermataTemi(t, {}, st.roundIdx), ms = tipo === "normale" ? AUTO_ROUND_MS : AUTO_ROUND_TIPO_MS;   // (un round speciale resta di più: c'è da leggere come si gioca)
-    var box = el("div", { style: "flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:10px" }, [
-      el("div", { style: "font-size:4rem;line-height:1", text: r.icona }),
-      el("div", { class: "as-round" }, [
-        el("div", { class: "n", text: "Round " + (st.roundIdx + 1) + " di " + TOT_ROUND }),
-        el("div", { class: "t", text: r.nome })
-      ]),
-      nodoTipo(el, tipo),
-      el("p", { class: "as-msg", text: "Sul tavolo " + st.tavolo.length + (st.tavolo.length === 1 ? " lotto" : " lotti") + ": ognuno se ne aggiudica uno." })
-    ]);
+    var s = schermataTemi(t, {}, st.roundIdx), ms = msRound(st.roundIdx, tipo);   // (un round speciale resta di più: c'è da leggere come si gioca)
+    s.classList.add("as-fissa");
+    var box = nodoInizioRound(el, st.tema.id, st.tema.icona, st.tema.nome, st.roundIdx, TOT_ROUND, r, tipo);
     s._contenuto.appendChild(box);
     s._contenuto.appendChild(strisciaRound(el, st.tema.round, st.roundIdx, st.tipi));
     var vai = autoAvanti(st, s, function () { prossimaAsta(t, st); }, ms);
@@ -3999,7 +4041,7 @@
   }
   function aggiornaSala(d) {
     var S = SALA; if (!S) return; S.ultimiDati = d;
-    S.info.textContent = infoCorta(d.info);
+    S.info.textContent = (d.compra ? d.compra + "\n" : "") + infoCorta(d.info); S.info.classList.toggle("due", !!d.compra);   // 💬 (che cosa si compra in questo round, sempre a vista)
     S.prezzoN.textContent = d.prezzo + " 💰";
     var capo = trova(d.persone, d.leader);
     S.chi.textContent = capo ? (d.io != null && capo.id === d.io ? "👑 è tua" : "di " + capo.nome) : "nessuna offerta";
@@ -4966,7 +5008,7 @@
         puo: g.id === myId && inGara && !hoPassato && max >= prezzo };
     });
     salaAsta(t, {
-      chiave: chiaveVM(vm, a.carta), info: "Round " + (vm.roundIdx + 1) + " di " + vm.totRound + " · stanza " + (vm.codice || ""),
+      chiave: chiaveVM(vm, a.carta), compra: compraRound({ icona: vm.roundIcona, nome: vm.roundNome }), info: "Round " + (vm.roundIdx + 1) + " di " + vm.totRound + " · stanza " + (vm.codice || ""),
       carta: cartaLotto(el, a.carta), sotto: sottoLotto(a.carta), budget: vm.budget, grosso: 3, tema: vm.temaId,
       prezzo: v.offerta, leader: v.leader, persone: persone, io: myId || "—", mie: mie,
       kPiede: [a.n, hoPassato ? 1 : 0, inGara ? 1 : 0, max].join("|"),   // (prezzi e «Passo» cambiano al loro posto, anche quando divento io il capo: vedi tastiOfferta)
@@ -12652,7 +12694,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         nota: !inGara ? "✔ ha la carta" : pass ? "ha passato" : notaCrediti(g.crediti, max), manca: "",
         puo: inGara && !pass && max >= a.offerta + 1 };
     });
-    salaAsta(t, { chiave: "t|" + st.sessione + "|" + st.roundIdx + "|" + a.idxCarta + "|" + a.carta.nome, info: "Round " + (st.roundIdx + 1) + " di " + TOT_ROUND,
+    salaAsta(t, { chiave: "t|" + st.sessione + "|" + st.roundIdx + "|" + a.idxCarta + "|" + a.carta.nome, info: "Round " + (st.roundIdx + 1) + " di " + TOT_ROUND, compra: compraRound(st.tema.round[st.roundIdx]),
       carta: cartaLotto(el, vc), sotto: sottoLotto(vc), prezzo: a.offerta, base: false, leader: a.leader, budget: st.crediti, grosso: 3, tema: st.tema && st.tema.id,
       persone: persone, io: null, giro: a.giro, resta: a.scadenza - Date.now(), durata: SECONDI * 1000,
       nota: "Scegli il salto e tocca il tuo gettone per rilanciare (chi ha l'offerta può rialzare). Allo scadere la carta va a chi offre di più.",
@@ -13748,7 +13790,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       st.chooserPtr = st.roundIdx;
       st.asta = null; st.esito = null; st.scadenza = null; st.fineScelta = null; st.busta = null;
       st.fase = "round";
-      avantiDaSolo(tipo === "normale" ? AUTO_ROUND_MS : AUTO_ROUND_TIPO_MS);   // (un round speciale resta di più: c'è da leggere come si gioca)
+      avantiDaSolo(msRound(st.roundIdx, tipo));   // (un round speciale resta di più: c'è da leggere come si gioca)
       FX.round(); bd();
     }
     function prossima() {
@@ -14315,18 +14357,16 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
 
     var esci = function () { t.conferma("Uscire dalla partita?", notaUscita(), "Esci", function () { cb.onEsci(); }); };
     var s = vm.fase === "scelta" ? schermataTemi(t, { indietro: esci }, vm.roundIdx)   // la scelta della carta: il tavolo prima di tutto (niente titolo)
+      : vm.fase === "round" ? schermataTemi(t, { indietro: esci }, vm.roundIdx)   // 💬 (l'inizio del round: il motivo e che cosa si compra, senza titolo)
       : schermataTemi(t, { sotto: "Stanza " + (vm.codice || ""), icona: "🔨", titolo: titoloFaseAsta(vm, myId), indietro: esci }, vm.roundIdx);   // 🌙 (11 nov 2026: col vestito della notte)
     s.classList.add("as-fissa");   // (alta come lo schermo: «Avanti ▶» sempre a vista anche a 360x640, se serve scorre solo il centro)
 
-    s._contenuto.appendChild(testaRound(el, vm));
-    s._contenuto.appendChild(strisciaOnline(el, vm, myId));
+    if (vm.fase !== "round") { s._contenuto.appendChild(testaRound(el, vm)); s._contenuto.appendChild(strisciaOnline(el, vm, myId)); }
     if (t.guarda) s.classList.add("as-targa");   // chi guarda col link: in basso il posto della targhetta del core
 
     if (vm.fase === "round") {
-      s._contenuto.appendChild(el("div", { style: "text-align:center;font-size:3.4rem;line-height:1;margin:10px 0", text: vm.roundIcona }));
-      var nt = nodoTipo(el, vm.tipo);
-      if (nt) { nt.style.textAlign = "center"; s._contenuto.appendChild(nt); }
-      s._contenuto.appendChild(el("p", { class: "as-msg", text: "Sul tavolo " + vm.tavolo.length + " lotti: ognuno se ne aggiudica uno." }));
+      s._contenuto.appendChild(nodoInizioRound(el, vm.temaId, vm.temaIcona, vm.temaNome, vm.roundIdx, vm.totRound, { icona: vm.roundIcona, nome: vm.roundNome }, vm.tipo));
+      if (vm.rounds && vm.rounds.length) s._contenuto.appendChild(strisciaRound(el, vm.rounds, vm.roundIdx, vm.tipi));
       piedeAuto(t, s, vm, cb, "Vedi le carte ▶", "Tra poco le carte…");
     }
 
