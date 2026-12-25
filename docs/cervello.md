@@ -291,6 +291,7 @@ Grandezza: 🟢 piccola · 🟡 media · 🔴 grande.
 ## 5. 🗒️ Diario delle chat
 
 Una riga per ogni lavoro finito, salvato o pubblicato. **La più recente in cima.** Formato: `data ora · chat · salvato / PUBBLICATO · cosa (novità vN) · salvataggio`.
+- 25 dic 2026 02:16 · chat «Balla e party game» (dal Cervello) · PUBBLICATO · L'Asta, Sopravvivenza Zombie: 100 carte per round (33 oro, 34 argento, 33 bronzo), 136 nuove con 1.160 frasi, famiglie per non far uscire insieme le carte simili (novità v798) · salvataggio di questa riga
 - 25 dic 2026 00:50 · chat «Balla e party game» (dal Cervello) · PUBBLICATO · La Balla Colossale: tredicesimo blocco, 24 notizie nuove controllate a pagina aperta (da 1.984 a 2.008), giro chiuso (novità v797) · salvataggio di questa riga
 - 24 dic 2026 23:24 · chat «Balla e party game» (dal Cervello) · PUBBLICATO · La Balla Colossale: dodicesimo e ultimo blocco del 24 dic, 42 notizie nuove (scienza, invenzioni, animali) controllate a pagina aperta (da 1.942 a 1.984), giro finito (novità v796) · salvataggio di questa riga
 - 24 dic 2026 23:21 · 📜 Carte nuove della Linea (dal Cervello) · PUBBLICATO · La Linea del Tempo: 68 carte nuove (Storia 24, Invenzioni 24, Musica 20), ora 3.397; ogni anno trovato due volte da due mani diverse, senza foto; prove tp1, tp3, vs-timeline OK; giro delle carte nuove chiuso (novità v795)
