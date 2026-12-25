@@ -2739,7 +2739,7 @@
   // con un tema nascosto giocano il primo tema visibile (una partita ripresa già cominciata finisce col suo). Con un tema solo il ⚙️ non
   // ha la scelta del tema. (window.__astaTuttiTemi: solo per le prove, che giocano anche gli altri temi; window.__astaTemiInProva: le prove
   // di TEMI_IN_PROVA)
-  var TEMI_VISIBILI = ["zombie", "rapina", "scuderia", "naufraghi"], TEMI_IN_PROVA = [];   // (🏎️ e 🏝️ accesi il 24 dic 2026; 🏦 Il Colpo in Banca aperto a tutti il 4 dic 2026; lo zombie resta il primo, quello di partenza)
+  var TEMI_VISIBILI = ["zombie", "rapina", "scuderia", "naufraghi"], TEMI_IN_PROVA = ["superpoteri"];   // (🦸 I Superpoteri: dal 25 dic 2026 lo vede solo IL PAPPONE, che lo deve guardare; 🏎️ e 🏝️ accesi il 24 dic 2026; 🏦 Il Colpo in Banca aperto a tutti il 4 dic 2026; lo zombie resta il primo, quello di partenza)
   // 💔 IL QUARTO ROUND A CASO (25 dic 2026, il proprietario: «del supereroe mi piace sia l'identità segreta che il punto debole»): un tema può avere
   // una VARIANTE (un tema con variante: "<id del tema base>", stessi primi tre round e un altro quarto: data/asta-superpoteri-debole.js). Nel ⚙️ si vede
   // sempre e solo il tema base; se l'interruttore è acceso, quando la partita COMINCIA chi la tiene estrae quale dei due si gioca (gli altri telefoni lo
@@ -2876,15 +2876,19 @@
       if (temi.length > 1) {
         wrapTema.appendChild(el("div", { class: "etichetta", text: "Tema" }));
         var g = el("div", { class: "cat-griglia" });
+        // la riga sotto i temi: solo per i temi con riga: true (il loro sottotitolo)
+        var rigaT = el("div", { class: "as-rigatema", style: "text-align:center;font-size:.86rem;line-height:1.3;opacity:.85;margin-top:8px" });
+        function scriviRiga(tm) { rigaT.textContent = tm && tm.riga ? tm.sottotitolo : ""; rigaT.style.display = rigaT.textContent ? "" : "none"; }
+        scriviRiga(temaVisibile(dove.tema));
         temi.forEach(function (tm) {
           var chip = el("button", { class: "cat-chip" + (tm.id === dove.tema ? " attiva" : ""), onclick: function () {
             dove.tema = tm.id;
             [].forEach.call(g.children, function (c) { c.className = "cat-chip"; });
-            chip.className = "cat-chip attiva";
+            chip.className = "cat-chip attiva"; scriviRiga(tm);
           } }, [ el("span", { class: "ci", text: tm.icona }), el("span", { text: tm.nome }), el("span", { class: "spunta", text: "✓" }) ]);
           g.appendChild(chip);
         });
-        wrapTema.appendChild(g);
+        wrapTema.appendChild(g); wrapTema.appendChild(rigaT);
       }
       box.appendChild(wrapTema);
 

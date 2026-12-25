@@ -7,7 +7,7 @@
   id: "superpoteri",
   nome: "I Superpoteri",
   icona: "🦸",
-  sottotitolo: "Arriva il supercattivo: vince chi resta l'ultimo eroe in piedi",
+  sottotitolo: "Il supercattivo attacca la città: chi resta in piedi?", riga: true,
   scenari: [ { emoji: "🦸", testo: "Il supercattivo attacca la città: chi resta l'ultimo eroe in piedi?" } ],
   round: [
     {

@@ -1,6 +1,5 @@
 // =========================================================================================================================
-// 🦸 L'Asta · I Superpoteri (25 dic 2026), tema SPENTO: i due file (data/asta-superpoteri.js, data/asta-superpoteri-frasi.js) non stanno
-// nell'elenco dell'app, li carica la prova. Nata da preferiti/asta-superpoteri.js. Dopo preferiti/asta.js.
+// 🦸 L'Asta · I Superpoteri (25 dic 2026), dal 25 dic 2026 IN PROVA: lo vede solo IL PAPPONE (TEMI_IN_PROVA in js/games/asta.js). Nata da preferiti/asta-superpoteri.js. Dopo preferiti/asta.js.
 // se0 Senza telefoni: le frasi dei 600 oggetti (l'attacco senza «fuori»), quelle senza oggetto, del finale e degli eventi; 3.000 racconti (2-10).
 // se7 Niente spoiler in alto: 200 racconti disegnati dalla vista vera, avanti e indietro; mai una scritta degli altri temi.
 // se1 Stesso telefono in 3: l'asta, il racconto a episodi, la classifica («🧥 Mantello appeso · Episodio 4»).
@@ -264,7 +263,7 @@
   async function apriLocale(imp, nomi, nome) {
     var P = await W.apriTel(nome || "Paky", { x: 0, pa: true, prima: function (w) { w.__imp = imp; w.__astaZombieSeme = W.__semeSe || 4242; w.__astaTemiInProva = ["superpoteri"]; w.__astaQuarto = W.__seQuarto || null; } });
     senzaAnimazioni(P); await caricaTema(P);
-    var tess = await W.aspetta(function () { return A.tessera(P, "L'Asta"); }, 6000); if (!tess) no("non trovo la tessera dell'Asta");
+    var tess = await W.aspetta(function () { return A.tessera(P, "L'Asta"); }, 6000); if (!tess) no("non trovo la tessera (" + nomi[0] + "): «" + T(w).slice(0, 200) + "»");
     tess.click(); await W.dorme(400);
     if (!W.clicca(P, /Su questo telefono/, ".modo-grande")) no("non c'è «Su questo telefono»");
     await W.aspetta(function () { return q(P, ".sala-riga input"); }, 3000);
@@ -317,6 +316,53 @@
   function scritteZombie(w) { var t = (q(w, ".zb") || {}).textContent || ""; var m = t.match(ZOMBIE_VISTA); return m ? "…" + t.slice(Math.max(0, m.index - 30), m.index + 20) + "…" : ""; }
 
   // ===================================================================== nf1
+  // se3 Chi lo vede (solo coi file del gioco, niente ganci): IL PAPPONE sì, un profilo qualsiasi e un ospite no; ospitata da lui la giocano tutti.
+  COPIONE.aggiungi("se3", { nome: "🦸 In prova: I Superpoteri lo vede solo IL PAPPONE; gli altri lo giocano se ospita lui", fai: async function () {
+    var x = [], IMPS = { formato: "temi", tema: "superpoteri", crediti: 15, round: "normali", maledetta: false };
+    function chips(w) { return qa(w, ".cat-chip").filter(visibile).map(function (c) { return c.textContent.replace(/✓/g, "").trim(); }).filter(function (n) { return (w.SG_ASTA_TEMI || []).some(function (y) { return n.indexOf(y.nome) >= 0; }); }); }
+    async function alleRegole(w, nomi) {   // la tessera, «Su questo telefono», i nomi, «Avanti ▶»: le regole (crediti, round, tema)
+      var tess = await W.aspetta(function () { return A.tessera(w, "L'Asta"); }, 6000); if (!tess) no("non trovo la tessera (" + nomi[0] + "): «" + T(w).slice(0, 200) + "»");
+      tess.click(); await W.dorme(400);
+      if (!W.clicca(w, /Su questo telefono/, ".modo-grande")) no("non c'è «Su questo telefono»");
+      if (!await W.aspetta(function () { return q(w, ".sala-riga input") && (w.SG_ASTA_TEMI || []).length; }, 4000)) no("la sala dell'Asta non si apre");
+      while (qa(w, ".sala-riga input").length < nomi.length) { if (!W.clicca(w, /Aggiungi giocatore/)) break; await W.dorme(80); }
+      qa(w, ".sala-riga input").forEach(function (c, k) { c.value = nomi[k] || ""; c.dispatchEvent(new w.Event("input", { bubbles: true })); });
+      await W.dorme(150);
+      var av = qa(w, ".schermata .piede button").filter(function (x) { return /Avanti/.test(x.textContent) && !x.disabled; })[0];
+      if (!av) no("nella sala non c'è «Avanti ▶»"); av.click();
+      if (!await W.aspetta(function () { return /Crediti a testa/i.test(T(w)); }, 4000)) no("le regole dell'Asta non si aprono: «" + T(w).replace(/\s+/g, " ").slice(0, 160) + "»");
+      await W.dorme(200);
+    }
+    var K = await W.apriTel("IL PAPPONE", { x: 0, pa: true, soloVisibili: true }); senzaAnimazioni(K);
+    await alleRegole(K, ["IL PAPPONE", "Giulia"]);
+    var ck = chips(K); if (ck.length !== 5 || !/Superpoteri/.test(ck[4])) no("IL PAPPONE vede: " + ck.join(", "));
+    qa(K, ".cat-chip").filter(function (c) { return /Superpoteri/.test(c.textContent); })[0].click(); await W.dorme(200);
+    var ri = q(K, ".as-rigatema"); if (!visibile(ri) || ri.textContent !== "Il supercattivo attacca la città: chi resta in piedi?") no("la riga sotto il tema: «" + (ri && ri.textContent) + "»");
+    ri.scrollIntoView({ block: "center" });
+    var D = K.document.scrollingElement; if (D.scrollWidth > K.innerWidth + 1) no("le regole escono di lato");
+    qa(K, ".cat-chip").filter(function (c) { return /Zombie/.test(c.textContent); })[0].click(); if (visibile(ri)) no("con lo Zombie la riga resta");
+    x.push("IL PAPPONE: " + ck.length + " temi con la riga");
+    for (var v of [["Bea", { pa: true }], ["Pino", { profilo: false }]]) {
+      var B = await W.apriTel(v[0], Object.assign({ x: 555, soloVisibili: true, prima: function (w) { if (v[0] === "Pino") w.localStorage.setItem("sg-nome-ospite", "Pino"); } }, v[1])); senzaAnimazioni(B);
+      if (v[0] === "Pino") { await W.aspetta(function () { return /Come ti chiami/.test(T(B)); }, 4000); W.clicca(B, /▶ Gioca/); await W.dorme(900); }
+      await alleRegole(B, [v[0], "Giulia"]); var cb = chips(B);
+      if (cb.length !== 4 || /Superpoteri|supercattivo/i.test(T(B))) no(v[0] + " vede: " + cb.join(", ")); if (visibile(q(B, ".as-rigatema"))) no(v[0] + " vede la riga del tema");
+      x.push(v[0] + (v[0] === "Pino" ? " (ospite)" : "") + ": " + cb.length + " temi");
+    }
+    // online: un profilo qualsiasi con la regola «superpoteri» gioca lo Zombie; ospitata da IL PAPPONE si giocano I Superpoteri
+    for (var h of [["Bea", "zombie", 4], ["IL PAPPONE", "superpoteri", 5]]) {
+      var H = await W.apriTel(h[0], { x: 0, pa: true, soloVisibili: true, prima: function (w) { w.__imp = IMPS; w.__astaZombieSeme = 777; } }); senzaAnimazioni(H);
+      var C = await W.apriStanza(H, "L'Asta"), G = await W.apriTel("Giulia", { hash: "gioco=asta&stanza=" + C, x: 185 });
+      if (!await W.aspetta(function () { return (vm(C).giocatori || []).length === 2; }, 12000)) no("Giulia non entra da " + h[0]);
+      if ((vm(C).temi || []).length !== h[2]) no("i temi nella stanza di " + h[0] + ": " + (vm(C).temi || []).length);
+      W.clicca(H, /Comincia/); if (!await W.aspetta(function () { return vm(C).fase && vm(C).fase !== "lobby"; }, 8000)) no("non comincia da " + h[0]);
+      if (vm(C).temaId !== h[1]) no(h[0] + " ospita «" + vm(C).temaId + "» invece di " + h[1]);
+      if (h[1] === "superpoteri") { if (G.SGCuore.eProprietario()) no("Giulia risulta il proprietario"); if (!await W.aspetta(function () { return /Superpotere/i.test(T(G)); }, 8000)) no("Giulia non vede il round: «" + T(G).replace(/\s+/g, " ").slice(0, 160) + "»"); }
+      x.push("ospita " + h[0] + ": " + vm(C).temaId);
+    }
+    return x.join(" · ");
+  } });
+
   // se2: come se1, ma col quarto round alternativo «💔 Il Punto Debole» (window.__astaQuarto; per tutti è spento: QUARTO_A_CASO)
   [["se1", null, "🎭 Identità", "💔"], ["se2", "superpoteri-debole", "💔 Debolezza", "🎭"]].forEach(function (V) { COPIONE.aggiungi(V[0], { nome: "🦸 Stesso telefono in 3: l'asta dei superpoteri, poi il racconto (▶, ◀, Torna al punto), poi la classifica coi «🏳️ Dentro»", fai: async function () {
     W.__seQuarto = V[1];
