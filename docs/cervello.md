@@ -291,6 +291,7 @@ Grandezza: 🟢 piccola · 🟡 media · 🔴 grande.
 ## 5. 🗒️ Diario delle chat
 
 Una riga per ogni lavoro finito, salvato o pubblicato. **La più recente in cima.** Formato: `data ora · chat · salvato / PUBBLICATO · cosa (novità vN) · salvataggio`.
+- 25 dic 2026 02:46 · chat «Balla e party game» (dal Cervello) · PUBBLICATO · L'Asta, Zombie e Colpo in Banca: prima lettura completa delle 2.356 frasi nuove da aiutanti che non le avevano scritte, 393 riscritte perché non chiare (novità v803) · salvataggio di questa riga
 - 25 dic 2026 02:41 · 📜 Carte nuove (dal Cervello) · PUBBLICATO · L'Asta, I Naufraghi: prima lettura completa delle 1.434 frasi nuove, 194 riscritte per chiarezza; prove nf0, nf7 OK (novità v802) · salvataggio di questa riga
 - 25 dic 2026 02:35 · 🔨 L'Asta, temi nuovi (dal Cervello) · PUBBLICATO · **La Scuderia: il quarto round è 💰 Lo Sponsor** al posto del Tifo in Tribuna (66 carte, 660 frasi, pesi rifatti; prove cu0, cu1, cu7 e online in 2 e in 4 OK; novità v801). La Scuderia ha ancora 65 carte circa per round, non 100 come gli altri
 - 25 dic 2026 02:35 · 🔨 L'Asta, temi nuovi (dal Cervello) · salvato, SPENTO · **quinto tema 🦸 I Superpoteri** completo (258 carte, circa 2.500 frasi, pesi tarati; prove se0, se1, se7 e online in 2 e in 4 OK) e il quarto round di riserva 💔 Il Punto Debole (64 carte, 640 frasi; se2 e online in 2 OK) con l'interruttore `QUARTO_A_CASO` spento; manca lo sfondo di Gemini e il sì del proprietario

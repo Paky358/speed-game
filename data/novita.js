@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 803,
+    data: "25 dicembre 2026",
+    titolo: "📖 L'Asta: storie più chiare negli Zombie e nel Colpo in Banca",
+    descrizione: [
+      "Abbiamo riletto tutte le 2.356 frasi delle carte nuove e riscritto quasi 400 frasi che non si capivano al volo.",
+      "Adesso si vede subito che cosa succede, che cosa fa la tua carta e come va a finire."
+    ]
+  },
+  {
     v: 802,
     data: "25 dicembre 2026",
     titolo: "🏝️ L'Asta, I Naufraghi: storie più chiare",
