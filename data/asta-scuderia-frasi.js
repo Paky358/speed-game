@@ -3,9 +3,9 @@
    SPENTO: il file non sta in js/elenco-giochi.js finché il proprietario non ha letto le storie. Lo stesso motore e lo stesso disegno dello
    zombie (js/asta-zombie.js, js/asta-zombie-vista.js): qui il MONDO (SG_ASTA_MONDI.scuderia) e le FRASI (SG_ASTA_SCUDERIA). Le carte: data/asta-scuderia.js.
    LA STORIA: scuderie rivali al Gran Premio, la macchina è buona e uguale per tutti; si comprano 🏎️ il pilota, 🔩 l'accessorio, 🧰 chi sta ai box e
-   📣 il tifo in tribuna (nei dati il posto si chiama «asso»). Il giro 1 è sempre 🚦 la partenza (il pilota), poi 🏁 sorpasso, 🌧️ acquazzone, 💨 rettilineo, 🛞 pit stop, 🔧 guasto, 🌀 caos in
-   pista, 📋 commissari. Si esce col RITIRO; al posto della ferita la MACCHINA AMMACCATA (un buon pit stop la rimette a nuovo). Eventi rari:
-   🅿️ nel paddock (chi ha meno prova a portarsi via la cosa migliore; difendono il pilota e i box) e 🏁 l'ultimo giro (corsa = il pilota, l'ultima curva = il tifo).
+   💰 lo sponsor (dal 25 dic 2026, al posto del tifo in tribuna: docs/giochi/asta.md) (nei dati il posto si chiama «asso»). Il giro 1 è sempre 🚦 la partenza (il pilota), poi 🏁 sorpasso, 🌧️ acquazzone, 💨 rettilineo, 🛞 pit stop, 🔧 guasto, 💸 il conto da pagare,
+   📋 la multa. Si esce col RITIRO; al posto della ferita la MACCHINA AMMACCATA (un buon pit stop la rimette a nuovo). Eventi rari:
+   🅿️ nel paddock (chi ha meno prova a portarsi via la cosa migliore; difendono il pilota e i box) e 🏁 l'ultimo giro (corsa = il pilota, l'ultima curva = lo sponsor).
    LE REGOLE (guida intera: D:\\SG-asta-prove\\scuderia\\frasi\\GUIDA.md; docs/giochi/asta.md): ogni oggetto, anche il più scarso, ha il suo momento bello,
    credibile e buffo, mai un miracolo; nessuno si fa male; niente marche, piloti, scuderie o circuiti veri; {A} mai maschile né femminile.
    tag: r = si fa notare, p = pesante (frena sul rettilineo), s = discreto. Ogni frase è «fatto ¦ battuta».
@@ -320,6 +320,160 @@ window.SG_ASTA_SCUDERIA = {
         perde: ["Il giramondo ha il fuso di un altro continente: scende, cerca un albergo e saluta {A}. ¦ Buonanotte."],
         ferito: ["Il giramondo cerca una cartolina da spedire in piena curva: il muretto firma la macchina di {A}."],
         male: ["Il giramondo segue il cartello per l'aeroporto. La gara di {A} finisce al parcheggio delle partenze."]
+      } },
+    "Campione di Derapate": { tag: "r",
+      partenza: {
+        ok: ["Verde! Il derapatore parte di traverso, fa un muro di fumo e dalla nuvola sbuca prima l'auto di {A}. ¦ Scusate il fumo.",
+          "Alla prima curva sono in sei affiancati: il derapatore scivola di lato nell'unico spazio e {A} è in testa."],
+        perde: ["Al via il derapatore fa otto giri su se stesso, va a prendersi l'applauso in tribuna e {A} non lo rivede."],
+        ferito: ["Il derapatore parte con la coda larga e pizzica il muretto: il paraurti di {A} si apre come un cassetto."]
+      },
+      sorpasso: {
+        ok: ["Il rivale chiude la porta, il derapatore gli gira intorno di fianco, fa ciao e {A} si ritrova davanti.",
+          "Curva stretta, ruota a ruota: il derapatore la prende tutta storta e la macchina di {A} passa. ¦ Storto è meglio."],
+        perde: ["A furia di fare fumo le gomme sono finite: il derapatore si annoia, scende e {A} resta senza pilota."],
+        ferito: ["Il derapatore passa di traverso, ma troppo: lo specchietto di {A} resta appeso per un filo."],
+        male: ["Il derapatore vuole il testacoda perfetto, gli viene benissimo e finisce nella ghiaia: {A} va a casa."]
+      } },
+    "Pilota di Formula Elettrica": { tag: "s",
+      partenza: {
+        ok: ["Gli altri sgasano e rombano, l'elettrico parte zitto e scatta: {A} è davanti prima che se ne accorgano. ¦ Sssh.",
+          "Il pilota elettrico non spreca un grammo di energia, prende la traiettoria giusta e {A} guadagna il comando."],
+        perde: ["Appena sente puzza di benzina il pilota elettrico si tappa il naso, scende e {A} lo vede andare via."],
+        ferito: ["Il pilota elettrico cerca il tasto della partenza silenziosa, non lo trova e il fanale di {A} sbatte."]
+      },
+      sorpasso: {
+        ok: ["Il rivale non sente arrivare niente: l'elettrico gli compare di fianco senza rumore e {A} è già oltre.",
+          "L'elettrico lascia sfogare il rivale, poi lo passa con la batteria ancora piena: {A} sale di un posto."],
+        perde: ["Il pilota elettrico ha il telefono scarico: va al bar a cercare una presa e {A} non lo vede tornare."],
+        ferito: ["Il pilota elettrico frena presto per recuperare energia, si fa urtare e il cofano di {A} si riga."],
+        male: ["L'elettrico per risparmiare corrente spegne pure il motore e a bordo pista finisce la corsa di {A}."]
+      } },
+    "Campionessa di Gare di Camion": { tag: "r",
+      partenza: {
+        ok: ["La camionista suona al via un clacson da autostrada, i rivali si scansano e l'auto di {A} fila via.",
+          "La camionista prende la prima curva larghissima, da autotreno: nessuno osa infilarsi e {A} resta davanti."],
+        perde: ["Senza cuccetta la camionista in quell'abitacolo non resiste: scende indolenzita e {A} le fa ciao con la mano."],
+        ferito: ["La camionista sterza come col rimorchio e alla prima curva il parafango di {A} saluta il cordolo."]
+      },
+      sorpasso: {
+        ok: ["La camionista lampeggia, il rivale si fa da parte per educazione e {A} si prende il posto. ¦ Grazie, collega.",
+          "Ruota a ruota, la camionista lo fissa come dalla cabina di un tir: lui molla e l'auto di {A} sfila."],
+        perde: ["La chiamano via radio per un carico urgente di cipolle: la camionista accosta, saluta e {A} resta lì."],
+        ferito: ["La camionista si affianca credendo di avere dieci metri di lato e riga la fiancata dell'auto di {A}."],
+        male: ["La camionista fa retromarcia per sorpassare meglio e parcheggia nella ghiaia: {A} chiama il carro attrezzi."]
+      } },
+    "Istruttore della Polizia Stradale": { tag: "",
+      partenza: {
+        ok: ["L'istruttore controlla specchietti, frizione e semaforo in un secondo, e a {A} regala la partenza perfetta.",
+          "Nel mucchio l'istruttore tiene la distanza di sicurezza al millimetro: l'auto di {A} ne esce intera."],
+        perde: ["L'istruttore vede uno senza cintura in tribuna, scende a fargli la lezione e {A} lo aspetta invano."],
+        ferito: ["L'istruttore mette la freccia prima della curva, nessuno se l'aspetta e il baule di {A} prende una botta."]
+      },
+      sorpasso: {
+        ok: ["Il rivale va largo da solo, l'istruttore mette la freccia, lo sorpassa da manuale e {A} applaude.",
+          "Il rivale stringe, ma l'istruttore conosce le misure al centimetro, passa pulito e {A} tira il fiato."],
+        perde: ["Superare a quella velocità è vietato: l'istruttore si fa la multa, scende e abbandona la squadra di {A}."],
+        ferito: ["L'istruttore guarda lo specchietto come da manuale, non vede il cartello e l'ala di {A} si storce."],
+        male: ["L'istruttore prova la frenata d'emergenza, lezione numero tre, nell'erba alta: {A} può andare a casa."]
+      } },
+    "Pilota di Motoslitte": { tag: "",
+      partenza: {
+        ok: ["Il motoslittista si piega di lato con tutto il corpo, anche se non serve, e l'auto di {A} schizza avanti.",
+          "Alla prima curva tutti frenano, lui sulla neve non frena mai: trova il varco e {A} passa in testa."],
+        perde: ["Fa troppo caldo: il motoslittista si toglie tre giacche, cerca la neve e {A} lo perde."],
+        ferito: ["Il motoslittista si sporge dal finestrino per fare la curva e la portiera di {A} sbatte sul muretto."]
+      },
+      sorpasso: {
+        ok: ["Il rivale scivola sulla chiazza d'olio, il motoslittista ci surfa sopra come niente: {A} è davanti a lui.",
+          "Il motoslittista taglia la curva precisa come tra gli abeti e l'auto di {A} guadagna un posto."],
+        perde: ["Col caldo il motoslittista non regge più: scende, si infila nel furgone frigo e {A} non lo tira fuori."],
+        ferito: ["Il motoslittista salta il cordolo come un dosso di neve e graffia la pancia della macchina di {A}."],
+        male: ["Il motoslittista scambia la ghiaia per neve fresca e ci si tuffa felice: la corsa di {A} resta lì dentro."]
+      } },
+    "Astronauta": { tag: "",
+      partenza: {
+        ok: ["L'astronauta conta alla rovescia insieme ai semafori, allo zero decolla e {A} vola in testa in un attimo.",
+          "La spinta del via fa tremare tutti, ma lui ne ha viste di peggio: sbadiglia e {A} guadagna posizioni."],
+        perde: ["L'astronauta guarda il cielo, dice «lassù mi aspettano», scende al via e {A} resta senza pilota."],
+        ferito: ["L'astronauta aspetta l'ok della torre di controllo, da dietro lo urtano e storcono il paraurti di {A}."]
+      },
+      sorpasso: {
+        ok: ["L'astronauta si aggancia al rivale come a una stazione spaziale, poi lo scavalca e {A} è avanti a tutti.",
+          "Il rivale zigzaga, l'astronauta resta calmo come in orbita, aspetta il momento e {A} si trova davanti."],
+        perde: ["Arriva la chiamata per la missione: l'astronauta infila il casco spaziale e {A} lo vede partire."],
+        ferito: ["Abituato a galleggiare, l'astronauta molla il volante un attimo: l'ala di {A} bacia le barriere."],
+        male: ["L'astronauta cerca il tasto per staccare i razzi, spegne il motore e la gara di {A} finisce lì."]
+      } },
+    "Pilota di Aerei Acrobatici": { tag: "r",
+      partenza: {
+        ok: ["Il pilota acrobatico fa una virata da spettacolo in mezzo al mucchio e {A} si ritrova in testa.",
+          "Al verde l'acrobata non batte ciglio, quella spinta la prende a colazione: l'auto di {A} scatta via."],
+        perde: ["Al pilota acrobatico correre senza volare mette tristezza: torna al suo aereo e {A} resta senza pilota."],
+        ferito: ["Il pilota acrobatico tenta un avvitamento, che in macchina non esiste, e bozza il cofano di {A}."]
+      },
+      sorpasso: {
+        ok: ["L'acrobata saluta il rivale con un'ala immaginaria, lo passa sul filo e {A} vola in classifica.",
+          "Ruota a ruota in curva, l'acrobata misura lo spazio come in volo e porta davanti l'auto di {A}."],
+        perde: ["Sopra la pista passa la sua pattuglia: l'acrobata riconosce gli amici, scende e {A} lo perde di vista."],
+        ferito: ["Il pilota acrobatico guarda l'orizzonte invece del muretto: l'alettone di {A} si spacca in due."],
+        male: ["L'acrobata chiude il sorpasso con una vite, la macchina fa la trottola nell'erba e {A} ha finito."]
+      } },
+    "Regina dei Circuiti Cittadini": { tag: "",
+      partenza: {
+        ok: ["La regina scatta come al semaforo sotto casa, che conosce a memoria: {A} si trova al comando.",
+          "Barriere strette per tutti, non per la regina, che ci passa come nei vicoli del centro: {A} comanda."],
+        perde: ["La regina vede un parcheggio libero, ci si infila e se ne torna a casa: {A} parla nel vuoto in cuffia."],
+        ferito: ["La regina sfiora le barriere per abitudine, una di troppo: la fiancata di {A} resta segnata."]
+      },
+      sorpasso: {
+        ok: ["La regina frena all'angolo come davanti al suo panettiere, il rivale va lungo da solo e {A} passa.",
+          "Il rivale lascia un buco da motorino: per la regina è un'autostrada e {A} si ritrova davanti."],
+        perde: ["La mamma chiama, c'è la spesa da portare su: la regina corre da lei e {A} resta senza pilota."],
+        ferito: ["La regina passa rasente al cartellone, come agli angoli di casa: lo specchietto di {A} vola via."],
+        male: ["La regina imbocca la sua scorciatoia di sempre, ma qui non c'è: ghiaia, e {A} è fuori gara."]
+      } },
+    "Navigatrice di Rally": { tag: "",
+      partenza: {
+        ok: ["La navigatrice si detta le curve da sola, «destra tre», esegue alla lettera e {A} è davanti.",
+          "Al verde la navigatrice ha già in testa la prima curva: la fa senza un'esitazione e {A} è al comando."],
+        perde: ["La navigatrice non sa guidare senza dettare curve a qualcuno: scende a cercarsi un pilota e {A} la perde."],
+        ferito: ["La navigatrice legge il quaderno invece di guardare la pista: il muso di {A} finisce nelle gomme."]
+      },
+      sorpasso: {
+        ok: ["La navigatrice sa che lì il rivale allarga sempre: lo aspetta, gli passa dentro e {A} gongola.",
+          "La navigatrice conta i metri e sorpassa al centimetro, proprio nel punto segnato: {A} ringrazia il quaderno."],
+        perde: ["La navigatrice scopre che il quaderno è di un altro rally, scende offesa e {A} resta al palo."],
+        ferito: ["La navigatrice detta «sinistra» e gira a destra: la portiera di {A} porta i segni del muretto."],
+        male: ["La navigatrice salta una pagina e annuncia un rettilineo che è una curva: {A} finisce la gara in ghiaia."]
+      } },
+    "Campione di Quad": { tag: "r",
+      partenza: {
+        ok: ["Il quadista si alza sul sedile per vedere sopra il mucchio, trova il buco e {A} ci si infila.",
+          "Al verde gira il polso per dare gas, poi si ricorda del pedale: la macchina di {A} vola comunque."],
+        perde: ["Il quadista vede la sabbia oltre la curva, gli brillano gli occhi e {A} lo vede andare a fare dune."],
+        ferito: ["Il quadista prova a impennare una macchina: si alza mezza ruota e il fondo di {A} raschia forte."]
+      },
+      sorpasso: {
+        ok: ["Il rivale evita il cordolo, il quadista ci salta sopra come su un sasso di campagna e {A} guadagna il posto.",
+          "Il quadista mette due ruote sul cordolo, dove il rivale non osa, lo passa e {A} lancia il cappellino."],
+        perde: ["Senza il vento in faccia non vale la pena: il quadista scende, torna al fango e {A} non lo riavrà."],
+        ferito: ["Il quadista prende il cordolo come un dosso nel bosco: il paraurti di {A} resta a penzoloni."],
+        male: ["Il quadista taglia per il prato per fare prima, la macchina affonda e {A} spegne la radio: è finita."]
+      } },
+    "Pilota di Auto Solari": { tag: "s",
+      partenza: {
+        ok: ["Il pilota solare ha la pazienza di chi aspetta il sole: gli altri sbagliano e {A} si trova davanti.",
+          "Il sole spunta proprio al via, il pilota solare sorride, scatta calmissimo e {A} brinda col succo."],
+        perde: ["Il cielo si copre: senza sole il pilota non corre per principio, scende e {A} resta col sedile vuoto."],
+        ferito: ["Il pilota solare risparmia troppo sul gas, il gruppo lo travolge e l'auto di {A} resta con un bozzo."]
+      },
+      sorpasso: {
+        ok: ["Il rivale sgasa a tutta, il pilota solare va liscio come un pannello al sole e {A} se lo lascia dietro.",
+          "Il pilota solare tiene da parte la spinta per la curva giusta, poi scatta e {A} passa davanti."],
+        perde: ["Il pilota solare trova il tetto perfetto per prendere il sole, ci si stende e {A} non lo smuove più."],
+        ferito: ["Il pilota solare controlla le nuvole invece della strada e l'ala di {A} si storce sul muretto."],
+        male: ["Passa una nuvola e il pilota solare, per coerenza, spegne il motore: {A} finisce la gara all'ombra."]
       } },
     "Tassista di Città": { tag: "",
       partenza: {
@@ -657,6 +811,146 @@ window.SG_ASTA_SCUDERIA = {
         ferito: ["La vigilessa fa multa e sorpasso nello stesso momento: la macchina di {A} si graffia un fianco."],
         male: ["La vigilessa si dà da sola la contravvenzione, si ferma e spegne. La gara di {A} finisce lì."]
       } },
+    "Trattorista": { tag: "",
+      partenza: {
+        ok: ["Il trattorista guarda il cielo, poi il semaforo, e parte solido come in un campo: {A} esce davanti.",
+          "Nel mucchio il trattorista tiene la riga dritta dell'aratura, nessuno lo sposta e {A} ne esce bene."],
+        perde: ["Chiama il cugino: piove sul fieno. Il trattorista scende di corsa e {A} guarda il casco sul sedile."],
+        ferito: ["Il trattorista parte in prima ridotta, gli arrivano addosso: il paraurti di {A} ne esce schiacciato."]
+      },
+      sorpasso: {
+        ok: ["Il trattorista segue il rivale con la calma dei campi e al primo errore di quello mette davanti {A}.",
+          "Il rivale si fa grosso, ma chi schiva oche da trent'anni non si scompone: la macchina di {A} lo supera."],
+        perde: ["Il trattorista vede un terreno da arare oltre la rete, si toglie il casco e {A} lo vede correre tra le zolle."],
+        ferito: ["Il trattorista allarga come alla fine del solco: la fiancata di {A} finisce contro le gomme."],
+        male: ["Il trattorista torna indietro a ripassare il solco, si pianta nel prato e {A} posa le cuffie: è finita."]
+      } },
+    "Gondoliere": { tag: "",
+      partenza: {
+        ok: ["Il gondoliere grida «oè!» come a un incrocio di canali, si spostano tutti e {A} sfila alla prima curva.",
+          "Il gondoliere ondeggia a ogni colpo di volante, nessuno capisce dove va e {A} scivola davanti a tutti."],
+        perde: ["Il gondoliere si ricorda dei turisti in attesa, fa un inchino, scende e lascia a {A} solo il cappello."],
+        ferito: ["Il gondoliere si abbassa come sotto un ponte, ma l'ala di {A} no: si piega contro il cartellone."]
+      },
+      sorpasso: {
+        ok: ["Il gondoliere canta a squarciagola, il rivale si commuove, rallenta e gli cede il posto: {A} ha i brividi.",
+          "Il gondoliere passa a filo come fra due barche in un canale: la squadra di {A} sale di un posto."],
+        perde: ["Il gondoliere cerca il remo, non lo trova, scende offeso e la squadra di {A} resta orfana."],
+        ferito: ["Il gondoliere accosta di fianco come a un pontile: il parafango di {A} si accartoccia."],
+        male: ["Il gondoliere si alza in piedi per spingere meglio, lascia i pedali e {A} finisce la gara in ghiaia."]
+      } },
+    "Cocchiera di Carrozze": { tag: "",
+      partenza: {
+        ok: ["La cocchiera schiocca la lingua al motore come ai cavalli, lui parte al galoppo e {A} è già in curva.",
+          "La cocchiera dice «buoni, buoni» ai rivali che spingono, quelli si calmano e {A} trova la strada libera."],
+        perde: ["Fuori dai box si sente nitrire: è il suo cavallo che si annoia, e la cocchiera lascia la squadra di {A}."],
+        ferito: ["La cocchiera frena secco come con le redini: chi segue la urta e il retro dell'auto di {A} si sfonda."]
+      },
+      sorpasso: {
+        ok: ["La cocchiera alza il cappellino per salutare, il rivale ricambia, si distrae e {A} gli soffia il posto.",
+          "La cocchiera gira stretta, a passo di carrozza, proprio dove il rivale sbanda: {A} le manda un bacio."],
+        perde: ["È l'ora della biada: la cocchiera accosta, scende e va dai cavalli, mentre {A} fissa il sedile."],
+        ferito: ["La cocchiera cede il passo come a un corteo di nozze e il rivale graffia tutto il fianco di {A}."],
+        male: ["La cocchiera grida «ooh» a un cavallo che non c'è e spegne il motore: {A} torna a casa a piedi."]
+      } },
+    "Macchinista di Treni": { tag: "",
+      partenza: {
+        ok: ["Il macchinista parte al secondo esatto, mentre gli altri dormono ancora: {A} è già davanti.",
+          "Il macchinista segue la traiettoria come un binario, nessuno osa attraversarla e {A} passa il mucchio."],
+        perde: ["Senza il capostazione che gli dà il via il macchinista non ci sta: va a cercarlo e {A} lo aspetta."],
+        ferito: ["Il macchinista non sa sterzare di colpo, lui ha le rotaie: il fanale di {A} va in frantumi."]
+      },
+      sorpasso: {
+        ok: ["Il macchinista annuncia «prossima fermata davanti» e ci arriva davvero: la squadra di {A} sale in classifica.",
+          "Il macchinista va dritto come un espresso, il rivale si scansa per rispetto e {A} sale di un posto."],
+        perde: ["È il suo turno di pausa: il macchinista scende, si siede al bar col panino e {A} non lo smuove."],
+        ferito: ["In curva il macchinista aspetta uno scambio che non c'è, va dritto e storce l'ala di {A}."],
+        male: ["Il macchinista si ferma al cartello come in stazione ad aspettare i passeggeri: la gara di {A} finisce lì."]
+      } },
+    "Autista del Camion dei Gelati": { tag: "r",
+      partenza: {
+        ok: ["Parte col suo jingle a tutto volume, i rivali sorridono ripensando all'infanzia e {A} li brucia al via.",
+          "Chi porta la crema non si ostacola: i rivali fanno largo e {A} si ritrova al comando."],
+        perde: ["Si accorge che i gelati nel suo camion si stanno sciogliendo: scappa a salvarli e {A} resta senza pilota."],
+        ferito: ["L'autista parte pianissimo per non far cadere i coni, lo urtano e il paraurti di {A} si crepa."]
+      },
+      sorpasso: {
+        ok: ["Curva lenta e calma, come davanti alle scuole: il rivale va lungo da solo e {A} passa avanti.",
+          "L'autista guida stretto come tra i bambini col gelato, il rivale va largo e {A} è davanti."],
+        perde: ["Vede una spiaggia oltre la rete, dice che lì i coni vanno a ruba e {A} non lo vede più."],
+        ferito: ["L'autista frena dolce come al semaforo del lungomare e il rivale dietro ammacca il baule di {A}."],
+        male: ["L'autista si ferma per la merenda con tanto di campanella, spegne il motore e {A} ha finito la corsa."]
+      } },
+    "Pattinatrice sul Ghiaccio": { tag: "s",
+      partenza: {
+        ok: ["Un colpo di pattino sull'acceleratore, secco ed elegante, e l'auto di {A} parte prima di tutti.",
+          "Alla prima curva la pattinatrice fa una piroetta col volante e {A} esce dal mucchio senza un graffio."],
+        perde: ["Senza musica non ci si esibisce: la pattinatrice scende, va a cercare il giradischi e {A} la perde."],
+        ferito: ["La pattinatrice fa le curve a otto come sul ghiaccio: la seconda finisce sul muretto, e {A} ha un bozzo."]
+      },
+      sorpasso: {
+        ok: ["La pattinatrice passa il rivale con la grazia di un doppio salto: lui applaude e {A} è davanti.",
+          "L'asfalto è viscido per tutti, per lei è casa: la pattinatrice scivola via e {A} batte le mani."],
+        perde: ["La pattinatrice vede un voto basso dai tifosi: va a protestare in tribuna e {A} non la rivede più."],
+        ferito: ["La pattinatrice chiude il sorpasso con un inchino, molla il volante e l'alettone di {A} si storce."],
+        male: ["La pattinatrice tenta il salto triplo con la macchina, atterra di muso nella ghiaia e {A} è fuori."]
+      } },
+    "Parcheggiatore d'Albergo": { tag: "s",
+      partenza: {
+        ok: ["Il parcheggiatore sfila tra due rivali con un millimetro per lato, {A} si copre gli occhi ed è fatta.",
+          "Il parcheggiatore tocca il berretto e parte liscio come per un cliente ricco: {A} gli dà già la mancia."],
+        perde: ["Un signore con due valigie fatica in tribuna: il parcheggiatore scende ad aiutarlo e non torna da {A}."],
+        ferito: ["Il parcheggiatore per abitudine innesta la retro e chi sta dietro ammacca il baule di {A}."]
+      },
+      sorpasso: {
+        ok: ["Il rivale lascia uno spazio da utilitaria, il parcheggiatore ci si infila al primo colpo e {A} fischia.",
+          "Tra il rivale e le barriere passa a malapena una moneta: il parcheggiatore fischietta e {A} è davanti."],
+        perde: ["Un cliente gli lancia le chiavi da parcheggiare: il parcheggiatore scende, corre via e {A} lo perde."],
+        ferito: ["Il parcheggiatore per una volta sbaglia la distanza: lo specchietto di {A} vola via."],
+        male: ["Il parcheggiatore vede un posto libero perfetto nella ghiaia, ci parcheggia bene e {A} va a casa."]
+      } },
+    "Campione di Skateboard": { tag: "r",
+      partenza: {
+        ok: ["Lo skater dà per abitudine una spinta col piede, poi pesta il gas: l'auto di {A} schizza via.",
+          "Per lo skater il mucchio è una rampa piena di principianti: li scansa tutti e a {A} brillano gli occhi."],
+        perde: ["Una ringhiera perfetta accanto alla pista: lo skater scende a provarla e {A} non lo recupera più."],
+        ferito: ["Lo skater prova un trucco sul cordolo, atterra male e il fondo dell'auto di {A} si graffia."]
+      },
+      sorpasso: {
+        ok: ["Lo skater sale sul cordolo come su una rampa, ci scivola sopra e {A} si ritrova davanti.",
+          "Lo skater fa un saluto col pollice e il mignolo, il rivale ricambia, va largo e {A} ci guadagna."],
+        perde: ["Si rompe il laccio della sua scarpa fortunata: oggi non è giornata, se ne va e {A} resta a piedi."],
+        ferito: ["Lo skater chiude il sorpasso con un giro completo, riuscito a metà: il paraurti di {A} si stacca."],
+        male: ["Lo skater salta il cordolo come un bidone, resta a cavallo e {A} rientra col carro attrezzi."]
+      } },
+    "Pilota di Droni": { tag: "s",
+      partenza: {
+        ok: ["Il pilota di droni si immagina tutto dall'alto, al via vede il buco e {A} ci si trova dentro.",
+          "Ha i pollici più veloci del semaforo: la macchina di {A} arriva alla prima curva prima di tutti."],
+        perde: ["Cerca il joystick, non lo trova, dice che così non si guida e scende: a {A} resta un sedile vuoto."],
+        ferito: ["Il pilota di droni frena col pollice invece che col piede, lo tamponano e {A} ha un bozzo dietro."]
+      },
+      sorpasso: {
+        ok: ["Passa il drone delle riprese, il rivale si distrae a salutarlo, il pilota lo supera e {A} ringrazia.",
+          "Il pilota di droni immagina la curva vista da sopra, taglia nel punto esatto e {A} passa davanti."],
+        perde: ["Il suo drone vola via col vento: il pilota scende a rincorrerlo e {A} rimane in cuffia a chiamarlo."],
+        ferito: ["Il pilota di droni cerca il tasto «torna a casa», preme altro e l'ala di {A} si spacca."],
+        male: ["Il pilota di droni vuole fare il reset in piena curva, spegne tutto e {A} ha chiuso la giornata."]
+      } },
+    "Carrellista del Magazzino": { tag: "",
+      partenza: {
+        ok: ["Anni tra gli scaffali stretti: il carrellista passa tra le macchine senza toccarle e {A} respira.",
+          "Il carrellista suona il suo «bip bip» di retromarcia al verde, i rivali si bloccano confusi e {A} va via."],
+        perde: ["Suona la sirena di fine turno: il carrellista timbra un cartellino immaginario e {A} lo vede uscire."],
+        ferito: ["Il carrellista gira il volante col pomello, come sul muletto: il paraurti di {A} si accartoccia."]
+      },
+      sorpasso: {
+        ok: ["Il rivale ha un punto cieco, di quelli che il carrellista conosce bene: da lì sbuca {A} in un lampo.",
+          "Il carrellista infila la curva stretta come fra due bancali e {A} sfila sotto il naso del rivale."],
+        perde: ["Gomme accatastate storte: il carrellista scende a sistemarle e {A} non lo rivede al volante."],
+        ferito: ["Il carrellista cerca la leva delle forche, pesta il pedale sbagliato e stampa l'ala di {A} sul cartello."],
+        male: ["Il carrellista crede di dover scaricare, parcheggia nella ghiaia e ci resta: {A} è fuori gara."]
+      } },
     "La Nonna con la Patente del Sessantadue": { tag: "",
       partenza: {
         ok: ["La nonna si fa il segno della croce, parte in seconda e si lascia il mucchio alle spalle per {A}.",
@@ -936,6 +1230,188 @@ window.SG_ASTA_SCUDERIA = {
         perde: ["Lo stagista riceve un'offerta vera, da scrivania con sedia. La accetta e {A} resta senza."],
         ferito: ["Lo stagista chiede scusa al rivale a mani giunte, senza volante: {A} si porta a casa un graffio."],
         male: ["Lo stagista va a fare la spesa per il muretto a metà gara e finisce in ghiaia. {A} si copre gli occhi."]
+      } },
+    "Il Turista con la Guida a Sinistra": { tag: "",
+      partenza: {
+        ok: ["Il turista si butta a sinistra al via, come a casa sua: lì non c'è nessuno e {A} passa il mucchio.",
+          "Il turista parte piano, legge la guida tenendola al contrario, e intanto davanti si urtano: {A} li sorpassa."],
+        perde: ["Il turista scopre che questa non è la gita prenotata, saluta, scende e {A} resta a bocca aperta."],
+        ferito: ["Il turista cerca il volante dal lato passeggero, la macchina scatta di traverso e sfregia l'auto di {A}."]
+      },
+      sorpasso: {
+        ok: ["Il turista passa da sinistra, dove nessuno guarda, chiede scusa col cappello e {A} non sa che dire.",
+          "Il turista chiede scusa in tre lingue, il rivale si fa da parte per gentilezza e {A} non ci crede."],
+        perde: ["Il turista vede un bar con le cartoline, scende a scriverne una alla zia e {A} aspetta per ore."],
+        ferito: ["Il turista tiene la sinistra in una curva a destra: la fiancata di {A} striscia sul muretto."],
+        male: ["Il turista segue la mappa di un altro paese, imbocca la ghiaia e {A} può andare a casa."]
+      } },
+    "La Signora col Cagnolino in Braccio": { tag: "s",
+      partenza: {
+        ok: ["La signora parte piano per non svegliare il cagnolino, gli altri si urtano tra loro e {A} li scavalca.",
+          "Il cagnolino abbaia al verde prima che lei lo veda: la signora scatta e {A} gli lancia un biscotto."],
+        perde: ["Il cagnolino deve fare i bisogni: la signora accosta, lo porta al prato e {A} li aspetta invano."],
+        ferito: ["La signora cambia marcia con la mano che tiene il cane, sbanda e spacca il fanale di {A}."]
+      },
+      sorpasso: {
+        ok: ["Il cagnolino fa gli occhi dolci al rivale, lui si scioglie, rallenta e {A} lo supera.",
+          "La signora dice «permesso» sventolando la zampa del cane, il rivale si scansa e {A} si commuove."],
+        perde: ["Al cagnolino viene il mal di macchina: la signora scende offesa per lui e {A} resta col sedile vuoto."],
+        ferito: ["Il cagnolino si mette sul volante in piena curva: lo specchietto di {A} resta sul cartellone."],
+        male: ["Il cagnolino spegne il motore col naso, la signora applaude e la corsa di {A} è finita."]
+      } },
+    "Quello del Trattorino Tagliaerba": { tag: "",
+      partenza: {
+        ok: ["Parte regolare come sul prato di casa, davanti si scontrano in tre e {A} ci passa in mezzo.",
+          "Ha rasato aiuole per anni: resta al centro della striscia, lontano dal mucchio, e {A} si salva."],
+        perde: ["Vede l'erba alta vicino ai box, scende a controllarla col pollice e {A} lo richiama a vuoto."],
+        ferito: ["Parte in retromarcia, convinto di finire il giro del prato: il baule di {A} sbatte sulle gomme."]
+      },
+      sorpasso: {
+        ok: ["Il rivale scivola sull'erba, ma lui l'erba la conosce bene: gira largo e {A} passa davanti.",
+          "Si affianca e chiede al rivale se ha le talpe nel prato, quello ci pensa su e {A} lo sorpassa."],
+        perde: ["Telefona il vicino: il cane gli scava in giardino. Lui scende di corsa e {A} resta a bocca aperta."],
+        ferito: ["Per salvare un ciuffo d'erba scarta all'ultimo: la fiancata di {A} striscia il muretto."],
+        male: ["Vede un prato magnifico fuori pista, va a rifinirlo, la macchina affonda e {A} chiama il carro attrezzi."]
+      } },
+    "L'Autostoppista": { tag: "",
+      partenza: {
+        ok: ["Al via l'autostoppista si accoda al più svelto come a un passaggio gratis, e {A} sale al secondo posto.",
+          "Ha visto guidare mille persone e copia la partenza migliore: {A} non sapeva di averne una così."],
+        perde: ["Passa un camion diretto al mare: l'autostoppista alza il pollice, sale su e il sedile di {A} resta vuoto."],
+        ferito: ["L'autostoppista chiede la strada a un commissario mentre parte, sbanda e il paraurti di {A} si sfonda."]
+      },
+      sorpasso: {
+        ok: ["L'autostoppista chiede un passaggio davanti, il rivale lo accontenta per cortesia e {A} ringrazia.",
+          "Racconta al rivale tutta la sua vita dal finestrino, quello si incanta e {A} scivola oltre."],
+        perde: ["Dice che qui nessuno va dalla sua parte, scende, si mette sul ciglio e {A} lo vede salutare."],
+        ferito: ["L'autostoppista guida come ha visto fare agli altri, cioè male: il fanale di {A} va in pezzi."],
+        male: ["L'autostoppista accosta per dare un passaggio a un collega, si pianta in ghiaia e {A} è fuori gara."]
+      } },
+    "Il Papà della Fila Davanti a Scuola": { tag: "",
+      partenza: {
+        ok: ["Il papà ha vinto mille ingorghi davanti a scuola: si infila nel varco giusto e {A} passa avanti.",
+          "Il papà dice «allacciati» al sedile vuoto, controlla lo specchietto e parte secco: {A} applaude."],
+        perde: ["Squilla il telefono: merenda dimenticata. Il papà scende, corre a casa e {A} si tiene il casco in mano."],
+        ferito: ["Il papà si gira per passare un succo al sedile vuoto, sbanda e il muretto lascia un segno sull'auto di {A}."]
+      },
+      sorpasso: {
+        ok: ["Il papà fa al rivale lo sguardo di chi aspetta in doppia fila: lui cede e {A} salta sullo sgabello.",
+          "Il papà mette la freccia, si sporge col busto, ringrazia e la mossa porta {A} un posto più su."],
+        perde: ["Si ricorda della recita delle quattro, saluta la squadra, se ne va e {A} non lo trattiene."],
+        ferito: ["Il papà cerca uno zaino caduto sotto il sedile: la portiera di {A} si graffia sul muretto."],
+        male: ["Il papà accende le quattro frecce in piena curva, «solo un secondo»: la gara di {A} finisce lì."]
+      } },
+    "La Coppia che Litiga sulla Strada": { tag: "r",
+      partenza: {
+        ok: ["Litigano su chi guida, premono il gas in due e la macchina di {A} parte come un razzo.",
+          "Lei grida «destra!», lui va a sinistra per dispetto, e lì non c'è mucchio: {A} è fuori dai guai."],
+        perde: ["Al semaforo lui sbaglia tono: lei scende, lui la insegue e {A} non rivede nessuno dei due."],
+        ferito: ["Lei indica la curva, lui guarda lei: il paraurti di {A} finisce nelle barriere."]
+      },
+      sorpasso: {
+        ok: ["Urlano così forte che il rivale si gira a vedere chi ha ragione, va largo e {A} lo supera.",
+          "Per una volta sono d'accordo: «quello lo superiamo!». Lo superano e {A} non crede alle sue orecchie."],
+        perde: ["Lui dice «fai tu», lei dice «no, fai tu»: scendono in coppia e il volante di {A} non ha padroni."],
+        ferito: ["Litigano sul freno e lo pestano in due: il rivale dietro li urta e ammacca il cofano di {A}."],
+        male: ["Lei vuole uscire ai box, lui no: girano il volante in due, finiscono in ghiaia e {A} è fuori gara."]
+      } },
+    "Il Cameriere con Tre Piatti": { tag: "",
+      partenza: {
+        ok: ["Piatti in equilibrio e piede sul gas: il cameriere schiva tutti e {A} applaude dal muretto.",
+          "Nel mucchio il cameriere passa come fra i tavoli a ferragosto, senza urtare niente, e {A} sale in classifica."],
+        perde: ["Il tavolo sette chiama il conto: il cameriere scende coi piatti e {A} resta senza pilota."],
+        ferito: ["Il cameriere salva il terzo piatto, non il volante: il paraurti di {A} striscia contro le gomme."]
+      },
+      sorpasso: {
+        ok: ["Il rivale sbanda da solo, il cameriere lo schiva come una sedia tirata indietro e {A} applaude forte.",
+          "Il cameriere serve al rivale un sorriso da mancia, quello si confonde e {A} si prende il posto."],
+        perde: ["Si ricorda di avere il turno in sala, fa un inchino, scende e {A} resta col grembiule in mano."],
+        ferito: ["Il cameriere si piega per non versare il brodo e il fianco dell'auto di {A} gratta il muretto."],
+        male: ["Cade il primo piatto, poi il secondo: il cameriere frena nella ghiaia per raccoglierli e {A} è fuori."]
+      } },
+    "Il Golfista col Carrellino": { tag: "",
+      partenza: {
+        ok: ["Il golfista chiede silenzio, studia il semaforo, colpisce il gas al millimetro e {A} apre gli occhi: in testa!",
+          "Il golfista grida «palla!» alla prima curva, i rivali si coprono la testa e {A} li lascia indietro."],
+        perde: ["Oltre i box c'è un prato perfetto: il golfista prende la mazza, scende e {A} non lo riavrà."],
+        ferito: ["Il golfista cambia marcia con lo slancio di un colpo lungo: il fanale di {A} va in pezzi."]
+      },
+      sorpasso: {
+        ok: ["Il golfista legge il vento e la pendenza della curva, passa il rivale piano piano e {A} si leva il cappello.",
+          "Il rivale accelera a caso, il golfista calcola la curva come un colpo da maestro e {A} sale di un posto."],
+        perde: ["Decide che quella curva è la buca numero quattro, scende a piantare la bandierina e {A} lo perde."],
+        ferito: ["Il golfista gira lento come sul green, il rivale lo urta e segna la fiancata dell'auto di {A}."],
+        male: ["Il golfista finisce nella sabbia, la scambia per un bunker e ci resta a studiarla: {A} torna a casa."]
+      } },
+    "Il Re del Carrello della Spesa": { tag: "",
+      partenza: {
+        ok: ["Il re del carrello sa trovare sempre la cassa più veloce: imbocca la corsia libera e {A} va in testa.",
+          "Spinge il volante con due mani come il carrello del sabato e la macchina di {A} parte davanti."],
+        perde: ["Sente annunciare le offerte al microfono, scende, corre a fare la fila e {A} resta a guardare."],
+        ferito: ["Il re del carrello va storto, come con la rotella rotta: il paraurti di {A} assaggia il muretto."]
+      },
+      sorpasso: {
+        ok: ["Si incolla al rivale come in coda alla cassa e al primo spiraglio gli passa davanti: {A} esulta.",
+          "Il rivale tentenna, lui sceglie la corsia veloce come alla cassa e {A} salta un posto in su."],
+        perde: ["Gli manca la moneta per il carrello: va a cercarla in tasca, poi a casa, e {A} non ha più un pilota."],
+        ferito: ["Calcola la larghezza di un carrello, ma la macchina è più larga: la fiancata di {A} si riga."],
+        male: ["Lascia l'auto di traverso nella ghiaia, come un carrello nel parcheggio: {A} non riparte più."]
+      } },
+    "La Sposa in Ritardo": { tag: "r",
+      partenza: {
+        ok: ["La sposa ha già un'ora di ritardo: al verde schizza via e {A} ringrazia lo sposo.",
+          "I rivali vedono il velo, pensano a un corteo di nozze, si fanno da parte e {A} passa in testa."],
+        perde: ["Lo sposo l'aspetta in tribuna coi fiori: la sposa scende e {A} resta a fare il testimone."],
+        ferito: ["Il velo si impiglia nel cambio: la macchina di {A} sbanda e striscia sul muretto."]
+      },
+      sorpasso: {
+        ok: ["«Ho un matrimonio!» urla la sposa: il rivale si commuove, accosta e {A} ne approfitta.",
+          "La sposa lancia il bouquet, il rivale lo prende d'istinto e {A} gli sfila accanto."],
+        perde: ["Si accorge di avere le fedi in tasca, scende di corsa e il sedile di {A} resta pieno di riso."],
+        ferito: ["La sposa si ritocca il trucco mentre supera e lo specchietto di {A} le resta in mano."],
+        male: ["La sposa gira verso la chiesa, che non è in pista, finisce in ghiaia e {A} ha finito la gara."]
+      } },
+    "Il Cavaliere della Festa Medievale": { tag: "r",
+      partenza: {
+        ok: ["Il cavaliere urla «all'attacco!», i rivali si spaventano, fanno largo e {A} gli manda un applauso.",
+          "Lo urtano da dietro, ma con la corazza il cavaliere non sente, tira dritto e {A} ci guadagna."],
+        perde: ["Suonano le trombe del torneo: il cavaliere corre a salvare la dama delle frittelle e {A} lo vede galoppare."],
+        ferito: ["La lancia di cartapesta spunta dal finestrino, si impiglia e il paraurti di {A} si stacca."]
+      },
+      sorpasso: {
+        ok: ["Il cavaliere saluta con la spada di legno, il rivale applaude, rallenta e {A} passa davanti.",
+          "Il rivale vede l'elmo col pennacchio, scoppia a ridere, sbaglia curva e {A} gli va davanti."],
+        perde: ["Sotto l'armatura fa troppo caldo: scende, si leva i pezzi uno a uno e {A} li raccoglie."],
+        ferito: ["Dalla fessura dell'elmo il cavaliere non vede niente: l'auto di {A} rimbalza sulle gomme."],
+        male: ["Il cavaliere scende a inginocchiarsi davanti alla curva, lascia il motore spento e {A} è fuori."]
+      } },
+    "Quello del Risciò": { tag: "",
+      partenza: {
+        ok: ["Quello del risciò ha gambe d'acciaio: pesta il gas così forte che a {A} volano le cuffie.",
+          "Schiva la mischia come i pedoni in centro, suonando il suo campanello, e {A} non ci crede."],
+        perde: ["Un turista gli fa segno dalla tribuna: lui scende per la corsa e {A} lo aspetta ancora."],
+        ferito: ["Pedala sulla frizione per abitudine, la macchina singhiozza e da dietro segnano il portellone di {A}."]
+      },
+      sorpasso: {
+        ok: ["Dove il rivale frena in salita, lui spinge come con due clienti a bordo e {A} guadagna la posizione.",
+          "Il rivale ansima in curva, lui è allenato alle salite con due passeggeri e {A} va avanti."],
+        perde: ["Gli vengono i crampi a forza di spingere il pedale, va a farsi massaggiare e {A} perde l'autista."],
+        ferito: ["Allarga come per far salire un passeggero: la portiera di {A} sbatte sul cartellone."],
+        male: ["Si ferma in curva a contrattare il prezzo della corsa, spegne il motore e {A} ha chiuso."]
+      } },
+    "Il Babbo Natale del Centro Commerciale": { tag: "r",
+      partenza: {
+        ok: ["Babbo Natale fa «oh oh oh» al via, i rivali si voltano a salutarlo e {A} va in testa.",
+          "Con la barba sugli occhi va a naso, proprio nel varco giusto: {A} pensa di aver avuto un regalo."],
+        perde: ["Finisce il suo turno al centro commerciale: si toglie la barba, scende e {A} resta con la slitta vuota."],
+        ferito: ["La pancia finta spinge il volante di lato: il paraurti di {A} sbatte sul muretto."]
+      },
+      sorpasso: {
+        ok: ["Babbo Natale chiede al rivale se è stato buono, lui ci pensa su, rallenta e {A} lo supera.",
+          "Babbo Natale soffia un bacio attraverso la barba, il rivale resta a bocca aperta e {A} passa."],
+        perde: ["Sente le renne di plastica che lo aspettano alla vetrina, saluta e la squadra di {A} resta orfana."],
+        ferito: ["La giacca rossa si impiglia nel freno a mano: l'auto di {A} fa una piroetta e piega l'alettone."],
+        male: ["Cerca il camino per scendere, spegne il motore nella ghiaia e la gara di {A} finisce lì."]
       } },
 
     // ---------------- 🔩 L'ACCESSORIO ----------------
@@ -1238,6 +1714,201 @@ window.SG_ASTA_SCUDERIA = {
         ferito: ["Il serbatoio sbatte a ogni buca e sfonda il baule: la macchina di {A} ha il sedere a pera."],
         perde: ["Il serbatoio si sgancia e scivola via come una valigia dal nastro. La macchina di {A} va leggera."],
         male: ["Il tappo salta, la benzina se ne va a schizzi e la macchina di {A} si spegne col muso in avanti."]
+      } },
+    "Cinture a Sei Punti": { tag: "s",
+      acquazzone: {
+        ok: ["La pioggia fa girare la macchina come una trottola, ma il pilota di {A} resta incollato al sedile e riparte.",
+          "Sul bagnato il sedile diventa una saponetta, ma il pilota di {A} legato stretto non si sposta di un dito."],
+        ferito: ["Il pilota stringe tanto le cinture che non arriva alla leva: l'auto di {A} si riga contro un cartello."],
+        perde: ["Una fibbia bagnata scatta e si spacca in due: al box di {A} restano le cinture normali."],
+        male: ["La fibbia si inceppa: il pilota resta un salame nel sedile e la gara di {A} finisce lì."]
+      },
+      rettilineo: {
+        ok: ["La macchina sobbalza come un toro da rodeo, il pilota di {A} resta in sella col gas a tavoletta.",
+          "Con sei cinghie addosso il pilota non rimbalza più: il volante di {A} resta saldo sulle buche."],
+        ferito: ["Un laccio libero esce dal finestrino e frusta la carrozzeria: la macchina di {A} porta un bel graffio."],
+        perde: ["Per respirare, il pilota allenta le cinture e una fibbia parte come un tappo. {A} le saluta."],
+        male: ["Il pilota allaccia la sesta cinghia in corsa, la cerca tra le gambe e la macchina di {A} resta in ghiaia."]
+      } },
+    "Assetto Ribassato": { tag: "p",
+      acquazzone: {
+        ok: ["Bassa come un gatto in agguato, la macchina di {A} non si fa sollevare dal vento e tiene la curva allagata.",
+          "La pozza si apre davanti al muso piatto, che la taglia come il pane: {A} passa senza uno spruzzo sul vetro."],
+        ferito: ["La pozza è più alta del fondo: la macchina di {A} ci pattina sopra e si ammacca il paraurti su un cordolo."],
+        perde: ["L'acqua entra nelle molle accorciate e le spezza: il box di {A} rimonta l'assetto di serie."],
+        male: ["Così bassa che la pozza arriva al motore: la macchina di {A} si spegne a mollo e non riparte. ¦ Coi pesci."]
+      },
+      rettilineo: {
+        ok: ["Rasoterra, il vento non trova dove infilarsi sotto: la macchina di {A} fila come un ferro da stiro.",
+          "Rasoterra com'è, sul dritto la macchina di {A} prende meno vento del rivale e lo supera."],
+        ferito: ["Il fondo trova un sassolino e fa una scia di scintille: la macchina di {A} ha la pancia graffiata."],
+        perde: ["Il vento del dritto strappa le molle ribassate, una per una. {A} torna all'assetto alto."],
+        male: ["Un dosso alto come un biscotto e la macchina di {A} resta in bilico sulla pancia, con le ruote in aria."]
+      } },
+    "Turbina Supplementare": { tag: "r",
+      acquazzone: {
+        ok: ["La turbina dà una spinta dolce in uscita di curva e la macchina di {A} lascia la pozza dietro di sé.",
+          "Il motore tossisce per l'umido, la turbina lo aiuta a respirare: la macchina di {A} non perde un colpo."],
+        ferito: ["La spinta arriva tutta insieme sul bagnato: la macchina di {A} fa mezzo giro e si ammacca la coda."],
+        perde: ["La turbina beve un secchio di pioggia, gorgoglia come un lavandino e si spegne. {A} va senza."],
+        male: ["Tutta la spinta arriva sopra una pozza: la macchina di {A} gira come una giostra e resta nella ghiaia."]
+      },
+      rettilineo: {
+        ok: ["La turbina ruggisce come un leone affamato e la macchina di {A} divora il rettilineo.",
+          "Con un fischio da teiera la turbina si sveglia: la macchina di {A} si mangia il rettilineo."],
+        ferito: ["La turbina trema tanto che stacca un pezzo di carrozzeria: la macchina di {A} ha un buco sul fianco."],
+        perde: ["La turbina si stacca dal cofano e vola nel prato a pascolare. La macchina di {A} va col motore normale."],
+        male: ["La turbina aspira un sacchetto di patatine, tossisce, sputa fumo blu e {A} torna a casa col carro attrezzi."]
+      } },
+    "Visiera Idrorepellente": { tag: "s",
+      acquazzone: {
+        ok: ["Le gocce rimbalzano via dalla visiera: il pilota di {A} vede la curva mentre gli altri vedono una lavatrice.",
+          "Arriva una secchiata d'acqua in pieno casco e scivola via: chi guida per {A} non batte ciglio."],
+        ferito: ["La visiera è così liscia che gli occhiali scivolano giù sul naso: la macchina di {A} ammacca il muso."],
+        perde: ["Il pilota pulisce la visiera col guanto pieno di sabbia e la riga tutta: al muretto di {A} la buttano."],
+        male: ["La visiera si stacca in curva, il pilota accosta a cercarla nel diluvio e la gara di {A} è finita."]
+      },
+      rettilineo: {
+        ok: ["Un moscerino enorme si spalma sulla visiera e scivola via: chi corre per {A} non perde la curva.",
+          "Visiera lucida anche controsole: il pilota di {A} vede la frenata un attimo prima."],
+        ferito: ["Il sole rimbalza sulla visiera e acceca un attimo: la macchina di {A} si graffia sul guardrail."],
+        perde: ["La visiera si sgancia e fa il frisbee fino in tribuna. Al muretto di {A} contano i danni."],
+        male: ["La visiera si scurisce da sola: il pilota crede sia notte, parcheggia e la gara di {A} finisce lì."]
+      } },
+    "Sterzo di Precisione": { tag: "s",
+      acquazzone: {
+        ok: ["Il pilota passa tra due pozze per un dito, correggendo di un capello: la macchina di {A} non si bagna.",
+          "Arriva una lumaca in traiettoria sotto il diluvio: chi guida per {A} la sfiora senza toccarle il guscio."],
+        ferito: ["Un tuono, un sobbalzo del polso: con uno sterzo così pronto la macchina di {A} si ammacca sul muretto."],
+        perde: ["L'acqua entra nello sterzo di lusso, che diventa duro come una pentola vecchia. {A} lo cambia."],
+        male: ["Il pilota starnutisce e il volante obbedisce al millimetro: la macchina di {A} entra in ghiaia precisissima."]
+      },
+      rettilineo: {
+        ok: ["C'è un guanto perso in mezzo al dritto: un colpetto di sterzo e la macchina di {A} lo schiva.",
+          "Un'ape attraversa la pista: lo sterzo si scosta di un soffio, il pilota di {A} non perde un metro."],
+        ferito: ["Un prurito al naso, lo sterzo obbedisce pure a quello: la macchina di {A} urta un cono e si incrina."],
+        perde: ["Un bullone dello sterzo di precisione si sfila e balla: al box di {A} si rimette quello grezzo."],
+        male: ["Il volante si sfila in mano al pilota, che lo guarda con affetto: la corsa di {A} finisce nelle gomme."]
+      } },
+    "Termocoperte per le Gomme": { tag: "",
+      acquazzone: {
+        ok: ["Gomme calde di forno, e l'acqua fuma via al primo giro: la macchina di {A} frena dove le altre pattinano.",
+          "Con le gomme tiepide la macchina di {A} morde la curva allagata come se piovesse da un'altra parte."],
+        ferito: ["Troppo caldo e troppa acqua: una gomma fa la bolla e la macchina di {A} sbatte e perde lo specchietto."],
+        perde: ["Le coperte zuppe diventano due quintali: il box di {A} le lascia in un angolo e se ne dimentica."],
+        male: ["Una coperta resta attaccata alla ruota e si avvolge tutta: la macchina di {A} si impacchetta e si spegne."]
+      },
+      rettilineo: {
+        ok: ["Niente zigzag per scaldare le gomme: partono già tiepide e la macchina di {A} va subito.",
+          "Le gomme di {A} partono calde come un toast: sul dritto spingono subito e il rivale resta indietro."],
+        ferito: ["La coperta strappata si impiglia e frusta il parafango: la macchina di {A} ha un nuovo segno."],
+        perde: ["Una coperta vola in tribuna e uno spettatore se la mette sulle ginocchia: non torna più al box di {A}."],
+        male: ["La spina della coperta era ancora infilata: la macchina di {A} si tira dietro mezzo box e si arrende."]
+      } },
+    "Carburante da Gara": { tag: "",
+      acquazzone: {
+        ok: ["La benzina speciale profuma di fragola e brucia anche sotto il diluvio: il motore di {A} non perde un colpo.",
+          "Gli altri motori tossiscono per l'umido, quello di {A} canta come in doccia e passa. ¦ Stonato ma vivo."],
+        ferito: ["Con tanta spinta le ruote pattinano sul bagnato: la macchina di {A} si sbuccia il paraurti."],
+        perde: ["Il tappo resta aperto e la pioggia annacqua il carburante speciale: al box di {A} si travasa quello normale."],
+        male: ["Il motore si ubriaca di benzina speciale, va fuori giri e si spegne: {A} resta a piedi."]
+      },
+      rettilineo: {
+        ok: ["Il motore fa un verso da drago, il pilota ride e la macchina di {A} brucia l'asfalto.",
+          "Dal tubo esce una fiammella azzurra e la macchina di {A} allunga come se avesse fretta."],
+        ferito: ["La marmitta si scalda troppo e scotta la carrozzeria: la macchina di {A} porta un baffo nero."],
+        perde: ["Un sobbalzo apre il serbatoio e il carburante speciale resta in pista. {A} fa benzina normale."],
+        male: ["La miscela è così forte che il motore va in ferie in un botto di fumo: {A} torna a piedi."]
+      } },
+    "Sistema Antislittamento": { tag: "s",
+      acquazzone: {
+        ok: ["Le ruote pensano di scivolare, il sistema le corregge zitto zitto e la macchina di {A} esce pulita.",
+          "Sulle pozze il sistema tiene le ruote in riga: la macchina di {A} pare su un tappeto."],
+        ferito: ["Il sistema si confonde tra due pozze e frena di colpo: la macchina di {A} si ammacca il baule."],
+        perde: ["L'acqua entra nella scatolina dell'antislittamento, che si spegne: il box di {A} la toglie."],
+        male: ["Il sistema giudica tutto troppo bagnato, spegne il motore e non lo riaccende: la gara di {A} è finita."]
+      },
+      rettilineo: {
+        ok: ["Una macchia d'olio in mezzo al dritto: il sistema frena una ruota, la macchina di {A} non si scompone.",
+          "Polvere sul dritto: il sistema corregge una ruota e la macchina di {A} tiene la riga."],
+        ferito: ["Il sistema interviene al momento sbagliato e dà uno scossone: la macchina di {A} perde un fregio."],
+        perde: ["La centralina dell'antislittamento si brucia con un odore di popcorn. {A} la butta via."],
+        male: ["Il sistema crede di scivolare anche da fermo e blocca le ruote: la macchina di {A} diventa un soprammobile."]
+      } },
+    "Luce Posteriore da Pioggia": { tag: "",
+      acquazzone: {
+        ok: ["Nel muro d'acqua la lucina rossa si vede da lontano: nessuno tampona la macchina di {A}.",
+          "La lucina lampeggia tra la nebbia e il commissario sventola la bandiera giusta: strada libera per {A}."],
+        ferito: ["Qualcuno scambia la lucina per un faro e la segue troppo da vicino: il paraurti di {A} si ammacca."],
+        perde: ["La lampadina si riempie d'acqua, fa da acquario e si spegne. Al box di {A} non ce n'è un'altra."],
+        male: ["La lucina piena d'acqua fa corto e spegne pure il motore: la gara di {A} finisce nel buio pesto."]
+      },
+      rettilineo: {
+        ok: ["La polvere copre tutto, la lucina la buca: il commissario vede la macchina di {A} e libera la corsia.",
+          "La lucina lampeggia come un occhiolino, il rivale si distrae a ricambiare e la macchina di {A} scappa."],
+        ferito: ["La lucina si stacca e penzola dal filo, sbattendo sul paraurti: la macchina di {A} ha un bozzo."],
+        perde: ["La luce rossa parte come un bottone di cappotto e finisce in un cespuglio. {A} va senza."],
+        male: ["Il commissario vede un lampeggio strano, teme un guasto e fa fermare la macchina di {A}: fine corsa."]
+      } },
+    "Raffreddamento ad Acqua": { tag: "",
+      acquazzone: {
+        ok: ["La pioggia sul radiatore lo rinfresca gratis: il motore di {A} è contento come una granita.",
+          "Gli altri motori si ingolfano, quello di {A} beve fresco e canta. ¦ Ha sete da un mese."],
+        ferito: ["Il serbatoio trabocca e lancia uno spruzzo sul parabrezza: la macchina di {A} striscia un cono."],
+        perde: ["Il tubo gonfio d'acqua scoppia con un «ploc»: il box di {A} torna al vecchio radiatore."],
+        male: ["Il tubo si stacca nella pozza, il motore sbuffa e si spegne: la macchina di {A} torna col carro attrezzi."]
+      },
+      rettilineo: {
+        ok: ["I motori degli altri bollono e rallentano; al fresco del radiatore, la macchina di {A} allunga.",
+          "Dal radiatore esce un filo di vapore e la lancetta scende: il motore di {A} può spingere ancora."],
+        ferito: ["Una fascetta cede e l'acqua calda lava il cofano: la macchina di {A} ha il paraurti che penzola."],
+        perde: ["Il radiatore a liquido si buca su un sassolino e lascia una scia. {A} rimane col ventilatore."],
+        male: ["L'ultima goccia evapora: il motore diventa una teiera fischiante e la corsa di {A} finisce con il tè."]
+      } },
+    "Cerchi Leggeri": { tag: "s",
+      acquazzone: {
+        ok: ["Le ruote sono così leggere che sul bagnato rispondono al pensiero: la macchina di {A} schiva ogni pozza.",
+          "Sull'asfalto allagato la macchina di {A} cambia direzione al volo e schiva la pozzanghera."],
+        ferito: ["Un cerchio urta un cordolo sott'acqua e si piega: la macchina di {A} ora zoppica."],
+        perde: ["Un cerchio si crepa come un biscotto nell'acqua: il box di {A} monta quelli di ferro."],
+        male: ["Le ruote leggere slittano sulla pozza come saponette: la macchina di {A} finisce in un prato e ci resta."]
+      },
+      rettilineo: {
+        ok: ["Con quattro ruote da piuma la macchina di {A} schizza avanti appena si sfiora il gas.",
+          "Il pilota tocca appena il gas, i cerchi girano come piatti al circo e {A} guadagna mezzo giro."],
+        ferito: ["Un bullone leggero se ne va e il cerchio balla: la macchina di {A} graffia il parafango."],
+        perde: ["Un cerchio rotola via da solo, sereno, verso il parcheggio. Il box di {A} rimette quelli di ferro."],
+        male: ["Un sasso piega il cerchio come una stagnola: la macchina di {A} si accascia e non riparte più."]
+      } },
+    "Sensori della Pressione delle Gomme": { tag: "s",
+      acquazzone: {
+        ok: ["Il sensore avvisa che una gomma è fredda: il pilota va piano nella curva bagnata e {A} non sbanda.",
+          "Bip! Il sensore scopre un chiodo nella gomma, il box la cambia in un lampo e {A} non perde posizioni."],
+        ferito: ["Il sensore urla per una goccia, il pilota frena di botto: la macchina di {A} si ammacca il baule."],
+        perde: ["L'acqua entra nei sensori, che segnano 300 atmosfere. Il box di {A} li stacca per sempre."],
+        male: ["I sensori giurano che le gomme sono vuote, il pilota si arrende e la macchina di {A} non riparte."]
+      },
+      rettilineo: {
+        ok: ["Il sensore fa «pi-pi»: gomma morbida. Il box la gonfia in un lampo e la macchina di {A} resta davanti.",
+          "Il sensore segna tutto a posto: il pilota smette di pensarci e la macchina di {A} spinge."],
+        ferito: ["Il sensore si stacca dalla ruota e sbatte come un sonaglio: il cerchio di {A} si ammacca."],
+        perde: ["Un sensore salta via da una ruota e nessuno lo cerca. La macchina di {A} va a occhio."],
+        male: ["Il sensore suona così forte che il pilota va a cercare il guasto a piedi: la gara di {A} è finita."]
+      } },
+    "Scudo Termico sul Motore": { tag: "p",
+      acquazzone: {
+        ok: ["Il temporale manda grandine e lo scudo suona come una padella: il motore di {A} non sente nemmeno un chicco.",
+          "Sotto il diluvio lo scudo tiene asciutto il motore: gli altri tossiscono, quello di {A} è a posto."],
+        ferito: ["Lo scudo si solleva col vento bagnato e sbatte sul cofano: la macchina di {A} ha un bozzo."],
+        perde: ["La pioggia scolla lo scudo, che scivola giù come una sogliola. {A} continua senza."],
+        male: ["Lo scudo fa da grondaia e versa tutta l'acqua nel motore: la macchina di {A} si spegne gorgogliando."]
+      },
+      rettilineo: {
+        ok: ["Sul dritto il motore scotta ma lo scudo fa il suo: {A} può chiedere ancora gas al pilota.",
+          "Il meccanico al muretto tocca lo scudo tiepido, annuisce e la macchina di {A} spinge senza paura."],
+        ferito: ["Un pezzo di lamina si piega al vento e gratta: la macchina di {A} fa un rumore da grattugia."],
+        perde: ["Lo scudo si stacca e plana come un aquilone di stagnola. {A} lo saluta."],
+        male: ["Lo scudo trattiene il calore come un thermos: il motore di {A} bolle, si spegne e finisce lì."]
       } },
     "Tergicristalli Nuovi": { tag: "",
       acquazzone: {
@@ -1569,6 +2240,186 @@ window.SG_ASTA_SCUDERIA = {
         perde: ["La ventosa fa «plop», il telefono esce dal finestrino e {A} saluta tre anni di foto."],
         male: ["Il navigatore del telefono dice «inversione»: il pilota obbedisce, sul dritto, e {A} è fuori."]
       } },
+    "Antifurto con la Sirena": { tag: "r",
+      acquazzone: {
+        ok: ["Un tuono fa scattare la sirena: nel diluvio il commissario sente dov'è la macchina di {A} e la aiuta.",
+          "La sirena suona a ogni botta di tuono e tiene sveglio il pilota di {A}, che non sbaglia una curva."],
+        ferito: ["La sirena parte dentro l'abitacolo, il pilota sobbalza e la macchina di {A} si riga sul muretto."],
+        perde: ["L'acqua fa gorgogliare la sirena, che canta un ultimo «uiiiu» e tace. Il box di {A} la stacca."],
+        male: ["L'antifurto crede che il pilota sia un ladro e blocca il motore: la gara di {A} finisce nel fango."]
+      },
+      rettilineo: {
+        ok: ["Il rivale sente la sirena, pensa alla multa e frena a metà dritto: la macchina di {A} vola via. ¦ Onesto.",
+          "Un gabbiano si posa sul cofano, scatta l'allarme e vola via: la macchina di {A} ha la visuale sgombra."],
+        ferito: ["Il vento stacca la sirena, che dondola e sbatte sul vetro: la macchina di {A} ha una crepa."],
+        perde: ["La sirena strilla, si stacca e continua a suonare nel prato. Sulla macchina di {A} torna il silenzio."],
+        male: ["La sirena non smette più: il commissario ferma la macchina di {A} per sentire di che si tratta. Fine."]
+      } },
+    "Frigobar": { tag: "p",
+      acquazzone: {
+        ok: ["Sotto il diluvio il pilota di {A} si gusta un ghiacciolo, si calma e prende la curva come si deve.",
+          "Sotto il diluvio il frigo offre una gassosa: il pilota si rinfresca le idee e la macchina di {A} va."],
+        ferito: ["Sulla curva bagnata il frigo scivola di lato e sfonda il sedile: la macchina di {A} è ammaccata."],
+        perde: ["Il frigo si riempie di pioggia fino all'orlo e diventa una piscina. Il box di {A} lo butta via."],
+        male: ["Le lattine di gassosa esplodono e riempiono l'abitacolo di schiuma: la corsa di {A} finisce appiccicosa."]
+      },
+      rettilineo: {
+        ok: ["Il pilota stappa un succo ghiacciato e riprende vita: la macchina di {A} torna a spingere.",
+          "Il frigo pesa dietro e tiene giù la coda: la macchina di {A} è un treno sul binario."],
+        ferito: ["Il frigo si apre e una lattina ghiacciata fa un bozzo dentro al cruscotto della macchina di {A}."],
+        perde: ["Il frigo si sgancia, saluta e apre una festa nel prato. {A} resta a bocca asciutta."],
+        male: ["La spina del frigo succhia tutta la batteria: bibite gelate e la corsa di {A} è finita."]
+      } },
+    "Triangolo di Emergenza": { tag: "",
+      acquazzone: {
+        ok: ["Il triangolo riflettente spicca nella pioggia: nessuno tampona la macchina di {A}.",
+          "Il pilota usa il triangolo da paletta e raschia l'acqua dal parabrezza: la macchina di {A} ci vede."],
+        ferito: ["Il triangolo sbatte sotto il diluvio come una bandiera e rompe un fanale della macchina di {A}."],
+        perde: ["Il vento della bufera si porta via il triangolo, che vola a segnalare un ombrello. {A} non ne ha altri."],
+        male: ["Il pilota scende a piazzare il triangolo come da regolamento: tutti passano e la gara di {A} è finita."]
+      },
+      rettilineo: {
+        ok: ["Il triangolo legato dietro brilla al sole e il commissario tiene libera la strada di {A}.",
+          "Una balla di paglia rotola sul dritto: il triangolo avvisa il commissario e la macchina di {A} la schiva."],
+        ferito: ["Il triangolo si stacca, rimbalza sul tetto e lascia un solco sulla macchina di {A}."],
+        perde: ["Il triangolo decolla in tribuna e un bimbo se lo mette al collo. {A} lo regala a malincuore."],
+        male: ["Il triangolo scivola sotto le ruote e le inchioda: la gara di {A} finisce in pista, ben segnalata."]
+      } },
+    "Crick": { tag: "p",
+      acquazzone: {
+        ok: ["La macchina è incagliata in una pozza: il crick la solleva un palmo e {A} riparte a secco.",
+          "Il crick caduto di traverso blocca lo sportello che sbatteva: la macchina di {A} fila senza intoppi."],
+        ferito: ["Il crick scivola nella curva allagata e ammacca il fondo: la macchina di {A} ne esce col bernoccolo."],
+        perde: ["Il crick scivola nel fosso pieno d'acqua e non torna su. Il box di {A} si accontenta delle braccia."],
+        male: ["Il pilota monta il crick nella pozza, il crick affonda nel fango: la gara di {A} finisce a mollo."]
+      },
+      rettilineo: {
+        ok: ["Un cartello caduto sbarra la corsia: il commissario lo solleva col crick e la macchina di {A} passa.",
+          "Il crick pesa dietro al punto giusto: la coda non balla più e la macchina di {A} tiene la linea."],
+        ferito: ["Il crick si sposta nel baule, batte e ribatte, e lascia un bozzo sulla macchina di {A}."],
+        perde: ["Il crick salta fuori dal baule, rimbalza tre volte e finisce in un campo. {A} lo perde."],
+        male: ["Il crick rotola sotto le ruote, la macchina di {A} ci sale sopra e resta in bilico: gara finita."]
+      } },
+    "Telo Copriauto": { tag: "",
+      acquazzone: {
+        ok: ["Sotto il telo steso sul muretto le gomme di scorta di {A} restano asciutte e il pilota le monta al volo.",
+          "Alla sosta il telo fa da tetto ai meccanici: le gomme di {A} si cambiano all'asciutto, in un lampo."],
+        ferito: ["Un lembo del telo si impiglia nel paraurti e tira: la macchina di {A} perde un pezzo di lamiera."],
+        perde: ["Il vento gonfia il telo come una vela e se lo porta verso il mare. {A} lo guarda navigare."],
+        male: ["Il telo scivola sul muso e si avvolge alle ruote: la macchina di {A} si impacchetta e resta lì."]
+      },
+      rettilineo: {
+        ok: ["Il telo legato dietro para una raffica di sassolini: la carrozzeria di {A} non ha nemmeno un graffio.",
+          "Il telo legato sul retro sventola come un mantello: la tribuna si alza e il pilota di {A} si gasa."],
+        ferito: ["Il telo si gonfia di vento e strappa lo specchietto: la macchina di {A} ora ne ha uno solo."],
+        perde: ["Il telo si sfila e atterra sul furgone dei panini. {A} non ha il coraggio di reclamarlo."],
+        male: ["Il telo si apre a ventaglio e copre il parabrezza: la macchina di {A} va a nanna nelle gomme."]
+      } },
+    "Luci al Neon": { tag: "r",
+      acquazzone: {
+        ok: ["La pioggia riflette il verde e il viola: il box vede la macchina di {A} a un chilometro.",
+          "Un temporale spegne le luci della pista, i neon illuminano la curva e il pilota di {A} la prende bene."],
+        ferito: ["Il tubo al neon si incrina nell'acqua, frigge e lascia un segno nero sul fianco della macchina di {A}."],
+        perde: ["I neon si spengono con un «bzzz» da zanzariera. La macchina di {A} torna di un colore solo."],
+        male: ["I neon fanno saltare ogni fusibile sotto l'acqua: la macchina di {A} si spegne come un albero di Natale."]
+      },
+      rettilineo: {
+        ok: ["Sotto il ponte è buio pesto, ma i neon illuminano l'asfalto e la macchina di {A} non sbaglia linea.",
+          "I neon pulsano a ritmo di marcia, il pilota si carica come in discoteca e la macchina di {A} decolla."],
+        ferito: ["Un tubo al neon si sgancia e striscia sull'asfalto: la macchina di {A} ha il fianco graffiato."],
+        perde: ["I neon si staccano e volano via come stelle filanti. La macchina di {A} resta senza luci."],
+        male: ["I neon prosciugano la batteria a metà dritto: la macchina di {A} si spegne in una bellissima luce viola."]
+      } },
+    "Vetri Oscurati": { tag: "",
+      acquazzone: {
+        ok: ["Dietro i vetri scuri nessuno vede il pilota di {A} tremare, e piano piano si calma e guida bene.",
+          "Dietro i vetri scuri i rivali non vedono che il pilota di {A} ha paura, non lo attaccano e lui passa."],
+        ferito: ["Tra pioggia e vetri neri il pilota di {A} non vede il cordolo: la macchina ci sbatte col muso."],
+        perde: ["La pioggia stacca a strisce la pellicola scura, che vola via: alla macchina di {A} restano i vetri nudi."],
+        male: ["Con la pioggia e i vetri neri il pilota crede che sia notte, parcheggia e dorme: la gara di {A} finisce."]
+      },
+      rettilineo: {
+        ok: ["Il sole acceca i rivali, ma il pilota di {A} sta all'ombra dietro i vetri scuri e li supera.",
+          "Il sole sul dritto acceca il mondo, ma dietro il vetro scuro il pilota di {A} vede benissimo."],
+        ferito: ["Con quei vetri scuri il pilota stringe troppo al sorpasso: la macchina di {A} perde uno specchietto."],
+        perde: ["Il vento strappa la pellicola dal finestrino e se la porta via: addio vetri scuri sull'auto di {A}."],
+        male: ["I commissari, non vedendo chi c'è al volante, fermano la macchina di {A} per controllo: ciao Gran Premio."]
+      } },
+    "Poggiatesta Imbottito": { tag: "s",
+      acquazzone: {
+        ok: ["Uno scivolone sull'acqua butta indietro il collo del pilota; il cuscino lo para e {A} resta in gara.",
+          "Il pilota appoggia la testa morbida, respira piano in mezzo al diluvio e porta a casa la curva per {A}."],
+        ferito: ["Il cuscino è così soffice che il pilota socchiude gli occhi un attimo: la macchina di {A} urta un palo."],
+        perde: ["L'imbottitura fa da spugna e pesa come un cocker bagnato. Il box di {A} lo lancia via."],
+        male: ["Il pilota si addormenta sul poggiatesta col rumore della pioggia: la gara di {A} finisce con un russare."]
+      },
+      rettilineo: {
+        ok: ["Il vento fa dondolare tutte le teste tranne quella del pilota di {A}, che vede bene e passa.",
+          "Alla ripartenza il collo del pilota scatta indietro, ma il cuscino lo para: {A} non perde un metro."],
+        ferito: ["Il poggiatesta si sfila e batte sul vetro dietro: la macchina di {A} ha una ragnatela sul lunotto."],
+        perde: ["Il cuscino si sgonfia in un soffio e diventa una frittella. {A} lo butta dal finestrino."],
+        male: ["La testa è così comoda che il pilota frena per godersi il momento: la macchina di {A} resta lì."]
+      } },
+    "Cavi per la Batteria": { tag: "",
+      acquazzone: {
+        ok: ["La batteria fa i capricci sotto l'acqua: i cavi in fretta dal muretto e la macchina di {A} riparte.",
+          "I cavi arrotolati tengono chiuso il cofano che si apriva al vento: il motore di {A} resta asciutto."],
+        ferito: ["I cavi penzolano nelle pozze e si impigliano: la macchina di {A} si tira via il paraurti."],
+        perde: ["I cavi finiscono nel tombino del box e la pioggia se li porta via. Il muretto di {A} resta senza."],
+        male: ["Il pilota attacca i cavi al contrario sotto il diluvio: fumo, puzza di toast e {A} è fuori."]
+      },
+      rettilineo: {
+        ok: ["Il motore si spegne sul dritto: il commissario porge la sua batteria, i cavi fanno il resto e {A} riparte.",
+          "Il portellone sbatte e frena l'auto: un cavo lo lega stretto e la macchina di {A} torna a volare."],
+        ferito: ["Un morsetto si stacca e sbatte sulla carrozzeria: la macchina di {A} si ritrova con un bel bozzo."],
+        perde: ["I cavi scivolano fuori dal baule e un commissario se li porta a casa. {A} resta senza cavi."],
+        male: ["I cavi si attorcigliano attorno alla ruota dietro e la legano: la corsa di {A} finisce in un gomitolo."]
+      } },
+    "Cuffie Antirumore": { tag: "s",
+      acquazzone: {
+        ok: ["Il tuono fa sobbalzare tutti, tranne il pilota di {A}: con le cuffie pensa sia un moscone e va.",
+          "Grandine sul tetto, un baccano infernale: con le cuffie il pilota di {A} resta calmissimo."],
+        ferito: ["Le cuffie coprono anche l'avviso «pozza a sinistra»: la macchina di {A} ci finisce dentro col muso."],
+        perde: ["Le cuffie si riempiono d'acqua e fanno gorgoglii da acquario. Il pilota di {A} le lancia via."],
+        male: ["Il pilota non sente nemmeno il motore che muore: se ne accorge al tramonto. {A} è fuori."]
+      },
+      rettilineo: {
+        ok: ["Il motore urla, il vento urla: il pilota di {A} non sente niente, pensa solo alla pista e sorpassa.",
+          "Nel silenzio delle cuffie il pilota sente un ticchettio, avvisa {A} e il box stringe il bullone in tempo."],
+        ferito: ["Il pilota non sente lo specchietto che si stacca: la macchina di {A} lo strascica per un giro."],
+        perde: ["Il vento strappa le cuffie, che volano via come un uccello nero. {A} le saluta dal muretto."],
+        male: ["«Frena!» urla {A} alla radio. Con le cuffie il pilota non sente e la corsa finisce nel fieno."]
+      } },
+    "Bussola": { tag: "",
+      acquazzone: {
+        ok: ["Nella nebbia d'acqua tutti girano a caso: la bussola segna il box e la macchina di {A} trova la strada.",
+          "Il pilota guarda la bussola, capisce da che parte gira il circuito nella nebbia e {A} passa."],
+        ferito: ["Il pilota fissa l'ago che gira sotto la pioggia: la macchina di {A} dà un colpo al cartello."],
+        perde: ["L'acqua entra nella bussola, che ora indica sempre il pranzo. Il pilota di {A} la lancia via."],
+        male: ["La bussola, impazzita, indica il lato opposto: la macchina di {A} esce dal circuito e va in campagna."]
+      },
+      rettilineo: {
+        ok: ["Un cartellone caduto copre la curva: la bussola segnala la svolta a nord e il pilota di {A} non sbaglia.",
+          "Nel polverone la bussola dice dove va il dritto: il pilota di {A} non perde un metro."],
+        ferito: ["La bussola si stacca dal cruscotto e rimbalza sul vetro: la macchina di {A} ha una stella di crepe."],
+        perde: ["Un sobbalzo e la bussola vola dal finestrino, ancora puntata a nord. {A} si arrangia col sole."],
+        male: ["Il pilota legge la bussola a testa bassa per tutto il dritto: la macchina di {A} finisce in ghiaia."]
+      } },
+    "Panno Antiappannante": { tag: "",
+      acquazzone: {
+        ok: ["Un colpo di panno e il vetro torna trasparente: il pilota di {A} vede la curva e gli altri no. ¦ Pulitissimo.",
+          "Il pilota passa il panno anche sulla visiera del commissario fradicio, che lo ringrazia e fa strada a {A}."],
+        ferito: ["Il pilota strofina il vetro con due mani e lascia il volante: la macchina di {A} si sbuccia il fianco."],
+        perde: ["Il panno zuppo fa solo schiuma e non asciuga più niente. Il box di {A} lo butta nel cestino."],
+        male: ["Il panno lascia un alone unto che copre tutto: il pilota guida alla cieca e {A} finisce in un fosso."]
+      },
+      rettilineo: {
+        ok: ["Un moscerone si spiaccica sul vetro, il panno lo cancella in un lampo e la macchina di {A} non rallenta.",
+          "Il vetro si sporca di fango, un colpo di panno e la macchina di {A} torna a vedere la strada."],
+        ferito: ["Il panno vola sul cambio, il pilota lo cerca e la macchina di {A} striscia il guardrail."],
+        perde: ["Il panno scappa dal finestrino e si posa sul naso di un tifoso. {A} lo lascia lì."],
+        male: ["Il panno si incastra nel pedale del gas, che resta giù fino alla ghiaia: corsa di {A} chiusa."]
+      } },
     "Alberello Profumato": { tag: "",
       acquazzone: {
         ok: ["L'alberello copre l'odore del panino scordato da martedì: il pilota riapre gli occhi e {A} ringrazia il pino.",
@@ -1868,6 +2719,201 @@ window.SG_ASTA_SCUDERIA = {
         ferito: ["Il campanello si svita, rimbalza sul volante e la macchina di {A} graffia il muro col muso."],
         perde: ["Il campanello vola via suonando fino all'ultimo. La gara di {A} continua senza avvisare nessuno."],
         male: ["Il pilota suona tanto che il commissario lo ferma per disturbo: la gara di {A} finisce in silenzio."]
+      } },
+    "Fiocco Gigante sul Cofano": { tag: "r",
+      acquazzone: {
+        ok: ["Il fiocco fa da grondaia: l'acqua scorre di lato e il parabrezza della macchina di {A} resta limpido.",
+          "Nella nebbia si vede solo il fiocco rosso: il box di {A} riconosce la macchina e prepara le gomme giuste."],
+        ferito: ["Il fiocco zuppo pesa come un materasso e schiaccia il cofano: la macchina di {A} ha una conca."],
+        perde: ["Il fiocco si disfa in una pozza e diventa una tagliatella rossa. {A} lo stacca e lo butta."],
+        male: ["Il fiocco bagnato si incolla al parabrezza: la macchina di {A} si pianta nella ghiaia, impacchettata."]
+      },
+      rettilineo: {
+        ok: ["Il rivale vede il fiocco, si ricorda del regalo per la moglie e accosta: la macchina di {A} passa.",
+          "Il fiocco sventola come un saluto, la tribuna fa il tifo e la macchina di {A} accelera."],
+        ferito: ["Un capo del fiocco si attorciglia allo specchietto e lo strappa: la macchina di {A} ne ha uno solo."],
+        perde: ["Il fiocco parte a tutta velocità e finisce sulla testa di un commissario. {A} glielo lascia."],
+        male: ["Il fiocco si gonfia come un paracadute e la macchina di {A} rallenta fino a sedersi in mezzo alla pista."]
+      } },
+    "Zerbino «Benvenuti»": { tag: "",
+      acquazzone: {
+        ok: ["La ruota pattina nel fango: lo zerbino infilato sotto fa presa e la macchina di {A} esce. ¦ Benvenuti.",
+          "Con le scarpe asciugate sullo zerbino il piede non scivola sul freno: la frenata di {A} riesce."],
+        ferito: ["Lo zerbino zuppo si ripiega sotto il freno: la macchina di {A} tocca il muro col paraurti."],
+        perde: ["Lo zerbino galleggia via in una pozza come una zattera. Il box di {A} non lo ripesca."],
+        male: ["Lo zerbino finisce sul gas e lo tiene giù: la macchina di {A} dà il benvenuto alla ghiaia."]
+      },
+      rettilineo: {
+        ok: ["Il rivale legge «BENVENUTI» sul baule, rallenta educato e la macchina di {A} gli sfila accanto.",
+          "Lo zerbino sul sedile tappa lo spiffero che gelava il pilota: la macchina di {A} torna in scia."],
+        ferito: ["Lo zerbino si solleva e spazzola la vernice del tetto: la macchina di {A} resta rigata."],
+        perde: ["Lo zerbino vola in tribuna e una signora lo mette davanti alla sua tenda. {A} non ha cuore di chiederlo."],
+        male: ["Lo zerbino si attorciglia al volante e lo blocca: la corsa di {A} finisce con tanti saluti."]
+      } },
+    "Paperella di Gomma": { tag: "",
+      acquazzone: {
+        ok: ["L'abitacolo si allaga e la paperella galleggia sempre più su: il pilota di {A} apre in tempo lo scarico.",
+          "Il pilota stringe la paperella che fa «squick»: ride, si rilassa e tiene la macchina di {A} sulla pista."],
+        ferito: ["La paperella scivola sotto il piede del freno, «squick», e la macchina di {A} urta un cono."],
+        perde: ["La paperella nuota fuori dal finestrino e se ne va col torrente. {A} saluta la mascotte."],
+        male: ["La paperella tappa la presa d'aria e il motore soffoca con un lungo «squiiick»: {A} a casa."]
+      },
+      rettilineo: {
+        ok: ["Il pilota strizza la paperella dal finestrino: il rivale scoppia a ridere e la macchina di {A} lo infila.",
+          "La paperella trema quando il motore scotta: {A} fa alzare il piede e il motore si salva."],
+        ferito: ["La paperella si incastra nel volante, il pilota strattona e la macchina di {A} striscia il muretto."],
+        perde: ["La paperella spicca il volo, fa «squick» e atterra nel secchio di un altro box. {A} la lascia lì."],
+        male: ["Il pilota insegue la paperella sotto il sedile: la macchina di {A} va a pascolare nel prato."]
+      } },
+    "Fiamme Adesive": { tag: "r",
+      acquazzone: {
+        ok: ["Nella pioggia grigia le fiamme si vedono da lontano: il box di {A} trova la macchina in un secondo.",
+          "Gli adesivi tengono insieme un graffio che faceva entrare acqua: la macchina di {A} resta asciutta."],
+        ferito: ["Un adesivo si scolla, finisce sul parabrezza e copre mezza curva: la macchina di {A} striscia."],
+        perde: ["La pioggia scioglie le fiamme in una macchia arancione sulla pista. {A} resta col cofano liscio."],
+        male: ["Il commissario scambia gli adesivi per un incendio e blocca la macchina di {A} con l'estintore: addio."]
+      },
+      rettilineo: {
+        ok: ["Il pilota guarda le fiamme nello specchietto, si sente un razzo e la macchina di {A} allunga.",
+          "Le fiamme adesive coprono un buco nel paraurti: non entra aria e la macchina di {A} fila."],
+        ferito: ["Gli adesivi si staccano sventolando e tirano via la vernice: la macchina di {A} è a chiazze."],
+        perde: ["Le fiamme volano via una a una e un bambino le attacca al triciclo. {A} le regala."],
+        male: ["Un adesivo gigante si gira e tappa il radiatore: il motore di {A} fuma vero, stavolta. Si torna a casa."]
+      } },
+    "Festone di Compleanno": { tag: "r",
+      acquazzone: {
+        ok: ["Il festone si arrotola attorno al tergicristallo lento e lo aiuta: il vetro di {A} torna limpido.",
+          "Il festone luccica nella nebbia e il box di {A} prepara le gomme appena lo vede spuntare."],
+        ferito: ["La carta bagnata si aggroviglia alla ruota e strappa un pezzo del parafango di {A}."],
+        perde: ["Il festone si scioglie in coriandoli molli. La macchina di {A} smette di festeggiare."],
+        male: ["La carta colorata intasa il motore sotto l'acqua: la macchina di {A} si spegne a fine festa."]
+      },
+      rettilineo: {
+        ok: ["Il festone si attorciglia al paraurti che ballava e lo lega: la macchina di {A} non perde nulla.",
+          "Il festone sventola allegro, il pilota si sente alla festa e la macchina di {A} mette il turbo."],
+        ferito: ["Un filo del festone si impiglia al fanale e lo sradica: la macchina di {A} fa l'occhiolino."],
+        perde: ["Il festone vola sopra la tribuna, tutti cantano gli auguri a un signore. {A} lo lascia a lui."],
+        male: ["Il festone si avvolge sul volante, il pilota si impacchetta e la gara di {A} si spegne con le candeline."]
+      } },
+    "Vasetto di Basilico": { tag: "",
+      acquazzone: {
+        ok: ["Il basilico beve la pioggia che cola dal tetto: il pilota di {A} resta asciutto e la pianta è felice.",
+          "Il pilota annusa il basilico, pensa alla pasta di casa, si calma e porta a casa la curva per {A}."],
+        ferito: ["Il vaso si rovescia e il terriccio bagnato finisce sul vetro: la macchina di {A} striscia il guardrail."],
+        perde: ["Il basilico annegato si affloscia come un calzino. {A} porge le condoglianze e butta il vaso."],
+        male: ["Il fango del vaso si infila nei pedali: la macchina di {A} non frena più e finisce in un orto."]
+      },
+      rettilineo: {
+        ok: ["Il profumo di basilico arriva al rivale, che sogna il pesto mentre la macchina di {A} allunga.",
+          "Il vaso legato accanto al sedile assorbe le vibrazioni: il pilota di {A} tiene il volante senza tremare."],
+        ferito: ["Il coccio si spacca contro il montante e riga il finestrino: la macchina di {A} è sfregiata."],
+        perde: ["Il vaso vola dal finestrino e atterra intero su un balcone: la signora se lo tiene e {A} lo perde."],
+        male: ["Il pilota accosta a raccogliere le foglioline cadute: la corsa di {A} finisce in pesto."]
+      } },
+    "Girandola di Carta": { tag: "",
+      acquazzone: {
+        ok: ["La girandola gira col vento prima che piova: il pilota di {A} capisce il diluvio e frena in anticipo.",
+          "La girandola sul cofano spruzza l'acqua ai lati girando e il parabrezza di {A} resta più pulito."],
+        ferito: ["La girandola rotta finisce nel tergicristallo: la macchina di {A} ha un vetro rigato."],
+        perde: ["La carta si ammolla e la girandola diventa un fazzoletto. {A} la lascia sul muretto."],
+        male: ["Il pilota scende a raddrizzare la girandola nel diluvio, passa tutto il gruppo e la gara di {A} è andata."]
+      },
+      rettilineo: {
+        ok: ["La girandola frulla a mille e il pilota capisce che il vento è in coda: {A} ordina di spingere.",
+          "La girandola rallenta: il pilota capisce che il motore tira poco, cambia marcia e {A} recupera."],
+        ferito: ["Il bastoncino si spezza e graffia il cofano: la macchina di {A} porta un segno sottile."],
+        perde: ["La girandola si stacca e vola sopra la pista come un fiore matto. {A} la saluta."],
+        male: ["Il pilota insegue la girandola con lo sguardo fino in tribuna: la macchina di {A} finisce in ghiaia."]
+      } },
+    "Corna da Toro sul Cofano": { tag: "r",
+      acquazzone: {
+        ok: ["Le corna spaccano in due la pioggia: sul parabrezza di {A} ne arriva molto meno. ¦ Olé.",
+          "Il pilota di {A} mira l'acqua con le corna, vede dove tagliano le pozze e passa nel punto giusto."],
+        ferito: ["Le corna si impigliano in una rete di recinzione: la macchina di {A} si porta via il paraurti."],
+        perde: ["Vento e acqua staccano un corno, poi l'altro. La macchina di {A} torna senza corna."],
+        male: ["Le corna agganciano un gazebo volato in pista: la macchina di {A} finisce in campeggio, addio gara."]
+      },
+      rettilineo: {
+        ok: ["Le corna si vedono a un chilometro: il box riconosce la macchina di {A} e prepara la sosta in tempo.",
+          "Le corna prendono il vento in faccia e schiacciano il muso: la macchina di {A} non decolla mai."],
+        ferito: ["Il vento fa da leva sulle corna e strappa la vernice: la macchina di {A} ha due buchi nel cofano."],
+        perde: ["Un corno vola in tribuna e un tifoso ci soffia come in una tromba. All'auto di {A} ne resta uno."],
+        male: ["Le corna tirano su il cofano come un sipario: il pilota non vede nulla e {A} va in ghiaia."]
+      } },
+    "Carillon": { tag: "",
+      acquazzone: {
+        ok: ["Il carillon suona una ninna nanna, il pilota smette di tremare ai tuoni e la macchina di {A} va liscia.",
+          "Il commissario zuppo sente il carillon, si commuove e sposta il cono davanti alla macchina di {A}."],
+        ferito: ["Il pilota carica il carillon con due mani in mezzo alla pozza: la macchina di {A} tocca il muro."],
+        perde: ["Il carillon bagnato fa un'ultima nota stonata e si rompe. {A} lo deve buttare."],
+        male: ["La musica è così dolce che il pilota si appisola: la gara di {A} finisce in pantofole tra le gomme."]
+      },
+      rettilineo: {
+        ok: ["Il pilota segue il ritmo del carillon per cambiare marcia al momento giusto, e la macchina di {A} passa.",
+          "La melodia esce dal finestrino: il rivale rallenta per sentirla e {A} ringrazia. ¦ Romantico."],
+        ferito: ["La scatolina si apre e la molla parte sul cruscotto: la macchina di {A} ha il vetro scheggiato."],
+        perde: ["Il carillon salta dal sedile, vola e atterra ancora suonando nel prato. {A} non torna a prenderlo."],
+        male: ["La molla del carillon si infila nello sterzo e lo blocca con un «plin»: corsa di {A} finita."]
+      } },
+    "Piumino per la Polvere": { tag: "",
+      acquazzone: {
+        ok: ["Il piumino asciuga il vetro da dentro a grandi colpi: la macchina di {A} trova la curva.",
+          "L'aletta della presa d'aria vibra nel temporale: il piumino incastrato la tiene zitta e {A} gongola."],
+        ferito: ["Il piumino zuppo sbatte sullo specchietto e lo piega: sulla macchina di {A} ora guarda il cielo."],
+        perde: ["Il piumino si fa una matassa di piume bagnate e scivola in un tombino. {A} lo piange."],
+        male: ["Le piume bagnate volano nell'abitacolo, il pilota starnutisce a raffica e {A} finisce fuori."]
+      },
+      rettilineo: {
+        ok: ["Il piumino toglie la polvere dalla visiera appena prima della curva: il pilota di {A} non sbaglia.",
+          "Un piumino sul tetto fa da banderuola: il pilota capisce il vento e la macchina di {A} non sbanda."],
+        ferito: ["Il manico del piumino si incastra nello sterzo: la macchina di {A} dà una strisciata al muretto."],
+        perde: ["Il piumino vola via come un uccellino e va a posarsi su un palo. {A} gli fa ciao con la mano."],
+        male: ["Il piumino solletica il naso al pilota, che ride per un giro intero: la macchina di {A} finisce nel fieno."]
+      } },
+    "Naso Rosso sul Paraurti": { tag: "",
+      acquazzone: {
+        ok: ["Il naso rosso si vede in mezzo alla pioggia: nessuno tampona la macchina di {A}.",
+          "Il commissario zuppo vede il nasone, scoppia a ridere e apre la corsia asciutta a {A}."],
+        ferito: ["La pioggia gonfia il naso di gommapiuma, che si stacca portandosi via il paraurti di {A}."],
+        perde: ["Il naso rosso galleggia via in una pozza, con l'aria di un clown in gita. {A} non lo recupera."],
+        male: ["Il naso si infila nella presa d'aria come un tappo: il motore di {A} starnutisce e si spegne."]
+      },
+      rettilineo: {
+        ok: ["Il naso para un moscone gigante che puntava alla presa d'aria: il motore di {A} respira e tira.",
+          "Il naso copre un buco nel paraurti: l'aria non ci entra più e la macchina di {A} fila liscia."],
+        ferito: ["Il nasone si schiaccia contro il vento e spezza il supporto: il paraurti di {A} penzola."],
+        perde: ["Il naso rosso parte come una palla e uno spettatore se lo mette in faccia. {A} glielo lascia."],
+        male: ["Il naso rotola sotto la ruota davanti, la macchina di {A} salta di lato e finisce la gara nella sabbia."]
+      } },
+    "Ciglia Finte sui Fari": { tag: "r",
+      acquazzone: {
+        ok: ["Le ciglia parano le gocce dai fari e la luce resta chiara: il pilota di {A} vede il cordolo in tempo.",
+          "La macchina di {A} sbatte le ciglia al commissario zuppo, che arrossisce e le fa largo sulla pozza."],
+        ferito: ["Le ciglia bagnate si incollano sul faro, che vede storto: la macchina di {A} tocca le gomme."],
+        perde: ["La colla si scioglie e le ciglia volano via come due bruchi. I fari di {A} tornano normali."],
+        male: ["Le ciglia coprono del tutto i fari nel temporale: la macchina di {A} va a tentoni e finisce in un fosso."]
+      },
+      rettilineo: {
+        ok: ["Le ciglia al vento parano i moscerini dai fari: la luce di {A} resta pulita nel tunnel.",
+          "Le ciglia al vento fanno da alette e tengono giù il muso: la macchina di {A} non sbanda mai."],
+        ferito: ["Un ciglio si gira e gratta la lente del faro: la macchina di {A} ha l'occhio pesto."],
+        perde: ["Un ciglio parte, poi l'altro, e la macchina di {A} resta con lo sguardo da pesce."],
+        male: ["Un ciglio gigante si stacca e copre il parabrezza: la macchina di {A} frena tra i peli e lì resta."]
+      } },
+    "Sacchetto di Caramelle": { tag: "s",
+      acquazzone: {
+        ok: ["Il pilota trema per i tuoni: una caramella alla menta, torna il coraggio e la macchina di {A} passa.",
+          "Il pilota allunga una caramella al commissario fradicio, che sorride e toglie il cono per {A}."],
+        ferito: ["Il pilota scarta la caramella con due mani nella pozza: la macchina di {A} striscia un palo."],
+        perde: ["L'acqua entra nel sacchetto e le caramelle diventano un mattone. {A} le butta con un sospiro."],
+        male: ["Il pilota mastica una mou così dura che non riesce a dire «frena»: la corsa di {A} è in ghiaia."]
+      },
+      rettilineo: {
+        ok: ["La caramella frizzante scoppietta in bocca, il pilota si sveglia di colpo e la macchina di {A} vola.",
+          "Il pilota offre caramelle dal finestrino: il rivale si allunga per una e la macchina di {A} scappa."],
+        ferito: ["Una caramella finisce sul pedale e lo fa scivolare: la macchina di {A} porta un graffio sul muso."],
+        perde: ["Il sacchetto si apre e le caramelle piovono sulla tribuna. I bambini festeggiano, {A} resta a secco."],
+        male: ["Il pilota accosta per contare le caramelle rimaste e non riparte più: la gara di {A} finisce lì."]
       } },
 
     // ---------------- 🧰 AI BOX ----------------
@@ -2200,6 +3246,171 @@ window.SG_ASTA_SCUDERIA = {
         scappa: ["Per un fusibile non applaude nessuno: l'elettricista saluta {A} e parte in tour col cantante della piazza."],
         ferito: ["L'elettricista alza il volume del motore «per sentirlo meglio»: la marmitta di {A} si spacca."],
         male: ["L'elettricista stacca tutto per evitare il fischio. Il fischio smette, il motore pure: {A} va a casa."]
+      } },
+    "Specialista dei Freni": { tag: "",
+      pitstop: {
+        ok: ["Dischi roventi ai box: lo specialista ci soffia come sulla minestra e l'auto di {A} riparte sana.",
+          "Lo specialista dei freni ferma l'auto di {A} sul segno al millimetro: ruote cambiate senza fare un passo. ¦ Mira."],
+        scappa: ["Il box dice «oggi si va senza frenare»: lo specialista si offende, saluta {A} e torna alle funivie."],
+        ferito: ["Lo specialista prova i freni nuovi così bene che il cric salta: l'auto di {A} riparte col fondo graffiato."],
+        male: ["Lo specialista monta i freni al contrario: l'auto di {A} non si stacca più dal box. La gara finisce lì."]
+      },
+      guasto: {
+        ok: ["Fischio in curva: dal tono lo specialista capisce che è un sassolino nel disco. L'auto di {A} canta giusto.",
+          "Spia dei freni: «Pompa tre volte», dice lo specialista. Si spegne, e al muretto {A} conta. ¦ Uno, due, tre."],
+        scappa: ["«Frenate troppo forte, guarda che fumo!», sbuffa lo specialista, e lascia {A} per andare dai camion."],
+        ferito: ["Pedale molle: lo specialista dice di frenare strisciando sul muretto. L'auto di {A} perde uno specchietto."],
+        male: ["Per sicurezza lo specialista stringe tutto: ai box le ruote di {A} non girano più. Fine gara."]
+      } },
+    "Esperta di Aerodinamica": { tag: "",
+      pitstop: {
+        ok: ["Sosta col vento contro: l'esperta si bagna il dito, ritocca l'ala e l'auto di {A} fila via come nuova.",
+          "L'esperta dice ai meccanici di accucciarsi a freccia: l'aria li scavalca e la sosta di {A} è un soffio. ¦ Fisica."],
+        scappa: ["L'esperta vede passare un aquilone perfetto, lascia la sosta di {A} e lo segue finché sta in cielo."],
+        ferito: ["L'esperta aggiunge un'aletta all'ultimo secondo: si stacca, e l'auto di {A} riparte con l'ala che sventola."],
+        male: ["«Senza cofano è più filante!» L'esperta lo toglie, il motore si riempie di foglie e la gara di {A} finisce."]
+      },
+      guasto: {
+        ok: ["Sibilo in macchina: l'esperta capisce che è una busta impigliata nell'ala. Tolta, l'auto di {A} vola.",
+          "La macchina di {A} vibra: l'esperta disegna due frecce, sposta un peso e la vibrazione smette."],
+        scappa: ["Il rumore non c'entra con l'aria: l'esperta sbadiglia, molla il box di {A} e va a studiare i gabbiani."],
+        ferito: ["Per l'esperta il fumo fa «una bellissima scia»: intanto si scrosta mezzo cofano dell'auto di {A}."],
+        male: ["L'esperta apre tutte le alette per «dare aria» al motore: l'auto di {A} si impenna sul cordolo e si pianta."]
+      } },
+    "Controllore di Volo": { tag: "",
+      pitstop: {
+        ok: ["Con due palette arancioni il controllore parcheggia l'auto di {A} al centimetro: sosta liscia, tutto a posto.",
+          "«Autorizzati al decollo!» Il controllore aspetta il varco nel traffico ai box e l'auto di {A} esce davanti. ¦ Roger."],
+        scappa: ["Sente un aereo sopra la pista, il controllore non resiste e va ad accompagnarlo: il box di {A} resta senza."],
+        ferito: ["Il controllore agita le palette per scacciare una mosca: l'auto di {A} obbedisce e gratta il muretto."],
+        male: ["«Nebbia, si resta a terra», decide il controllore sotto il sole: l'auto di {A} non esce più dai box."]
+      },
+      guasto: {
+        ok: ["Spia accesa: con voce calmissima il controllore detta cosa premere, e la macchina di {A} è salva.",
+          "Ronzio in radio: è il microfono che sfrega sul casco. Il controllore lo sposta e {A} ci sente."],
+        scappa: ["«Fumo a bordo? Emergenza vera!» Il controllore chiama la torre e abbandona {A} per l'aeroporto."],
+        ferito: ["Il controllore ordina atterraggio d'emergenza sull'erba: l'auto di {A} rientra col musetto ammaccato."],
+        male: ["Il controllore mette l'auto di {A} in attesa e la fa girare in tondo: la benzina finisce al nono giro."]
+      } },
+    "Artificiere": { tag: "r",
+      pitstop: {
+        ok: ["Il dado non viene: l'artificiere suda, taglia il filo giusto e la ruota salta via. L'auto di {A} è pronta.",
+          "L'artificiere rifornisce col respiro trattenuto, neanche una goccia fuori: l'auto di {A} riparte perfetta. ¦ Disinnescata."],
+        scappa: ["Uno stappa una bibita accanto a lui: l'artificiere si butta a terra, poi lascia {A} per un lavoro più calmo."],
+        ferito: ["«Tutti giù!» L'artificiere fa saltare il tappo della benzina: ammaccato il fianco dell'auto di {A}."],
+        male: ["Nastro giallo attorno all'auto di {A}: l'artificiere non fa avvicinare nessuno e la gara è finita."]
+      },
+      guasto: {
+        ok: ["«Tic tac» dal cofano: l'artificiere sfila una sveglia dimenticata, e al muretto {A} riprende fiato.",
+          "Fumo dal motore: «Filo rosso! No, blu!», dice l'artificiere. La spia si spegne e al muretto {A} sorride."],
+        scappa: ["«Qui non esplode niente», sbuffa l'artificiere davanti al fumo, e si congeda da {A} per noia."],
+        ferito: ["Rumore ai box: l'artificiere lo zittisce con un petardo, e parte un pezzo di fiancata dell'auto di {A}."],
+        male: ["Per stare tranquilli l'artificiere taglia ogni filo: l'auto di {A} diventa un soprammobile."]
+      } },
+    "Meccanica dei Traghetti": { tag: "",
+      pitstop: {
+        ok: ["La meccanica dei traghetti lancia una cima, fa attraccare l'auto di {A} e cambia tutto in un batter d'occhio.",
+          "Abituata alle onde, la meccanica stringe i bulloni di {A} senza tremare: la macchina salpa come nuova. ¦ Buon viaggio."],
+        scappa: ["Sirena del porto: la meccanica saluta col fazzoletto il box di {A} e corre al traghetto delle cinque."],
+        ferito: ["La meccanica getta l'ancora per tenere ferma l'auto: quella di {A} riparte trascinando un pezzo di fondo."],
+        male: ["La meccanica ci mette olio da nave, denso come miele: il motore di {A} ci affoga dentro e la gara finisce."]
+      },
+      guasto: {
+        ok: ["Fumo nero: «È una tenuta, l'ho fatto col mare forza nove». Un panno, una fascetta, e l'auto di {A} fila.",
+          "Gorgoglio nel motore: «Svuotate la sentina!» Era acqua nel filtro, e la macchina di {A} torna in rotta."],
+        scappa: ["«Così piccolo il motore? Non mi ci diverto». La meccanica riprende la cassetta e lascia {A} per le navi."],
+        ferito: ["Spia accesa: la meccanica la martella come un bullone arrugginito e buca il cruscotto dell'auto di {A}."],
+        male: ["La meccanica ordina «macchine indietro tutta»: l'auto di {A} esce di pista in retromarcia e si incaglia."]
+      } },
+    "Tecnico delle Montagne Russe": { tag: "",
+      pitstop: {
+        ok: ["Il tecnico attacca il cric a una catena da giostra: l'auto di {A} sale in un attimo e le gomme son nuove.",
+          "«Sbarre abbassate?» Il tecnico controlla la cintura di chi guida, poi via: l'auto di {A} esce a posto. ¦ Si parte."],
+        scappa: ["Niente giro della morte in pista: il tecnico ci resta male e pianta la sosta di {A} per il luna park."],
+        ferito: ["Il tecnico spinge fuori l'auto di {A} come un vagoncino: salta sul dosso e perde un pezzo di muso."],
+        male: ["Il tecnico vuole il brivido e spinge la macchina vuota di {A} giù per la discesa: siepe, e addio gara."]
+      },
+      guasto: {
+        ok: ["Scricchiolio: il tecnico riconosce il bullone lento delle giostre, lo stringe e l'auto di {A} tace.",
+          "Il tecnico sente «cla-cla-cla» e riconosce la catena: la tende, la macchina di {A} tace e va liscia. ¦ Come in salita."],
+        scappa: ["«Fumo così solo nel castello degli orrori!» Il tecnico ci va a lavorare e il box di {A} resta orfano."],
+        ferito: ["Il tecnico dice solo «tenete le mani dentro»: in curva l'auto di {A} perde un pezzo di fiancata."],
+        male: ["Il tecnico prova sull'auto di {A} il freno d'emergenza delle giostre: resta inchiodata, gara finita."]
+      } },
+    "Programmatrice": { tag: "",
+      pitstop: {
+        ok: ["La programmatrice ha scritto la sosta in dieci righe: ognuno legge la sua e l'auto di {A} esce perfetta.",
+          "Il computer della pompa si impalla: la programmatrice lo spegne, lo riaccende e il pieno di {A} arriva. ¦ Classico."],
+        scappa: ["La programmatrice riceve un messaggio: c'è un bug in una lavatrice. Saluta {A} col portatile e va."],
+        ferito: ["La programmatrice prova «la sosta automatica»: il cric scende a metà, e {A} riparte col fondo grattato."],
+        male: ["La programmatrice aggiorna il software dell'auto di {A}: fermo al due per cento, la gara finisce prima."]
+      },
+      guasto: {
+        ok: ["Spia gialla: la programmatrice cerca il codice d'errore, digita tre parole e il motore di {A} fa le fusa.",
+          "«Spento e riacceso?» Alla sosta la programmatrice lo fa fare e la spia tace: {A} ringrazia. ¦ Sempre."],
+        scappa: ["Il rumore è di ferro, niente da programmare: lei posa il portatile, saluta {A} e va a fare videogiochi."],
+        ferito: ["La programmatrice sistema un errore e ne crea tre: l'auto di {A} va avanti coi tergicristalli impazziti."],
+        male: ["La programmatrice cancella una riga «inutile»: era quella che faceva andare il motore di {A}. Fine gara."]
+      } },
+    "Inventrice con Trenta Brevetti": { tag: "",
+      pitstop: {
+        ok: ["Col brevetto dodici, un braccio a quattro chiavi, l'inventrice cambia le gomme di {A} in un soffio.",
+          "Con il suo imbuto a molla l'inventrice versa la benzina di {A} in un istante e non ne perde una goccia. ¦ Brevetto 7."],
+        scappa: ["All'inventrice viene l'idea del secolo: un tostapane a pedali. Molla la sosta di {A} e corre a brevettarlo."],
+        ferito: ["L'inventrice prova il suo lava-casco a motore proprio in sosta: parte e riga la fiancata di {A}."],
+        male: ["L'inventrice collauda il sollevatore a razzo: l'auto di {A} finisce sul tetto dei box e ci resta."]
+      },
+      guasto: {
+        ok: ["Fumo dal cofano: l'inventrice apre il ventaglio a manovella, lo caccia via e l'auto di {A} va.",
+          "La portiera cigola: l'inventrice ci mette l'olio in penna brevettato, e sull'auto di {A} torna la pace."],
+        scappa: ["Davanti alla spia l'inventrice sospira: «Non c'è niente da inventare». Lascia {A} e va a fare un ombrello."],
+        ferito: ["L'inventrice monta il suo fischietto anti-guasto: fa paura agli uccelli e scolla il paraurti di {A}."],
+        male: ["L'inventrice monta un tubo ancora in prova: il motore di {A} fa solo bolle di sapone. Gara finita."]
+      } },
+    "Gruista del Porto": { tag: "",
+      pitstop: {
+        ok: ["Il gruista alza l'auto di {A} con un dito sulla leva, i meccanici passano sotto: gomme nuove in un lampo.",
+          "Con la gru il gruista posa le gomme giuste davanti a ognuno, senza sbagliare: la sosta di {A} è pulita. ¦ Container."],
+        scappa: ["Arriva una nave piena di banane: il gruista saluta il box di {A} e torna al molo, che non aspetta."],
+        ferito: ["Il gruista aggancia l'alettone per sollevare l'auto di {A}: l'ala si piega a metà."],
+        male: ["Il gruista deposita l'auto di {A} in mezzo ai container del porto, per errore. La gara finisce al molo."]
+      },
+      guasto: {
+        ok: ["Dalla gru il gruista vede quale tubo fuma e lo urla alla radio: la macchina di {A} è fuori dai guai.",
+          "Qualcosa sbatte sotto la macchina di {A}: il gruista la alza piano, sfila un cono arancione e la rimette giù."],
+        scappa: ["Il guasto è piccolo e il gruista non lo vede neanche: «Chiamatemi per cose grosse». Lascia {A} per il porto."],
+        ferito: ["Il gruista usa il gancio per tastare il motore: trova il rumore e strappa mezzo cofano all'auto di {A}."],
+        male: ["Il gruista appende in aria l'auto di {A} per guardarla e va in pausa pranzo. La gara è andata."]
+      } },
+    "Ex Capo dei Box": { tag: "",
+      pitstop: {
+        ok: ["L'ex capo alza un sopracciglio: i meccanici di {A} scattano tutti insieme, come ai vecchi tempi. Sosta d'oro.",
+          "L'ex capo dei box ha già pronte le gomme giuste: «Ho guardato il cielo». L'auto di {A} riparte liscia."],
+        scappa: ["L'ex capo ricorda perché aveva smesso: troppo stress. Posa le cuffie di {A} e torna alle sue rose."],
+        ferito: ["«Ai miei tempi si faceva così», e l'ex capo toglie il cric troppo presto: graffiato il fondo di {A}."],
+        male: ["L'ex capo chiama i meccanici coi nomi di dieci anni fa: nessuno risponde e l'auto di {A} non riparte."]
+      },
+      guasto: {
+        ok: ["Spia rossa: l'ex capo non guarda neanche i dati, dà un colpetto al cruscotto e il problema di {A} passa.",
+          "L'ex capo annusa l'aria: «Plastica». Un sacchetto sul radiatore, lo tolgono, e il motore di {A} respira. ¦ Naso."],
+        scappa: ["«Questo rumore mi fa venire i brividi», dice l'ex capo, e lascia {A} per andare a pescare."],
+        ferito: ["L'ex capo dice di ignorare il rumore: aveva ragione a metà, e l'auto di {A} arriva senza uno specchietto."],
+        male: ["Nessuno dà retta all'ex capo sul fumo: offeso spegne tutto, e la corsa di {A} finisce ai box."]
+      } },
+    "Liutaio": { tag: "s",
+      pitstop: {
+        ok: ["Il liutaio rimette l'ala con pennellino e colla da violino: l'auto di {A} riparte come nuova.",
+          "Il liutaio tende i bulloni uno per uno e ascolta: tutti in tono. La macchina di {A} esce accordata. ¦ Un la."],
+        scappa: ["Lo chiamano per un violoncello del Settecento: il liutaio si inchina al box di {A} e corre via."],
+        ferito: ["Il liutaio lucida la fiancata a occhi chiusi e scolla il paraurti: l'auto di {A} riparte senza."],
+        male: ["Il liutaio vuole far stagionare la benzina di {A} sei mesi, «come il legno». La gara non aspetta."]
+      },
+      guasto: {
+        ok: ["«Vite in si bemolle», dice il liutaio al motore stonato. La stringono e {A} batte il tempo.",
+          "Cruscotto che trema: il liutaio ci infila un pezzetto di sughero e la macchina di {A} smette di vibrare."],
+        scappa: ["Il liutaio ascolta il rumore: «Irrecuperabile, è stonato dalla nascita». Saluta {A} e va via."],
+        ferito: ["Il liutaio incolla il tubo col mastice da mandolino: tiene il motore ma l'auto di {A} perde un pannello."],
+        male: ["Il liutaio smonta il motore per lucidare ogni pezzo come un archetto: l'auto di {A} resta un puzzle."]
       } },
     "Cuoco del Box": { tag: "",
       pitstop: {
@@ -2561,6 +3772,156 @@ window.SG_ASTA_SCUDERIA = {
         ferito: ["Il pasticciere consiglia di montare a neve l'olio: l'auto di {A} va, ma fa schiuma e ha il cofano gonfio."],
         male: ["«Ora deve riposare un'ora in frigo». Il pasticciere non transige: per {A} niente traguardo."]
       } },
+    "Calzolaio": { tag: "s",
+      pitstop: {
+        ok: ["Il calzolaio ripara al volo la cintura di chi guida con lesina e spago: l'auto di {A} riparte sicura.",
+          "Con la sua spazzola il calzolaio lucida casco e parabrezza: chi guida per {A} ci vede benissimo."],
+        scappa: ["Il calzolaio vede le scarpe consumate dei meccanici, ci perde la testa e abbandona la sosta di {A}."],
+        ferito: ["Il calzolaio batte un chiodo nel fondo per fissarlo: l'auto di {A} riparte con un buco sotto."],
+        male: ["Il calzolaio si porta la ruota sul banchetto per risuolarla: «Torni giovedì». L'auto di {A} resta su tre."]
+      },
+      guasto: {
+        ok: ["Il sedile balla: il calzolaio gli pianta sotto un tacco, e sull'auto di {A} non si muove più niente.",
+          "Perde un tubicino: il calzolaio lo cuce con lo spago incerato e il motore di {A} smette di gocciolare. ¦ Punto doppio."],
+        scappa: ["«Se non è di cuoio non lo tocco». Il calzolaio riprende il suo sgabello e saluta il box di {A}."],
+        ferito: ["Lo specchietto trema: il calzolaio lo incolla con la colla da suole, ma ora quello di {A} guarda il cielo."],
+        male: ["Il calzolaio tappa con la colla da scarpe anche il tubo della benzina: il motore di {A} non parte più."]
+      } },
+    "Vetraio": { tag: "",
+      pitstop: {
+        ok: ["Il parabrezza è pieno di moscerini: il vetraio lo rifà lucido in tre passate e l'auto di {A} riparte chiara.",
+          "Il vetraio porta le gomme con le sue ventose, senza un graffio: sosta perfetta per la squadra di {A}. ¦ Fragile."],
+        scappa: ["Si sente un pallone rompere una finestra là fuori: il vetraio afferra il diamante e lascia {A} per il cliente."],
+        ferito: ["Il vetraio appoggia la lastra di ricambio sul cofano e scivola: l'auto di {A} riparte con un bel graffio."],
+        male: ["Il vetraio monta uno specchio al posto del parabrezza: ai box chi guida si pettina e la gara di {A} muore."]
+      },
+      guasto: {
+        ok: ["Un fischio in cabina: il vetraio riconosce lo spiffero, un filo di mastice e l'auto di {A} tace.",
+          "Specchietto appannato: col trucco della saponetta il vetraio lo rende limpido, e {A} applaude dal muretto."],
+        scappa: ["Fumo, niente vetri coinvolti: il vetraio alza le spalle, saluta {A} e torna alle vetrine del centro."],
+        ferito: ["Il vetraio, cercando il rumore, stacca lo specchietto per guardare meglio: l'auto di {A} va senza."],
+        male: ["Il vetraio soffia nel radiatore come in una bolla di vetro: scoppia, e l'auto di {A} non va più."]
+      } },
+    "Imbianchino": { tag: "",
+      pitstop: {
+        ok: ["Con due rulli l'imbianchino copre i graffi in pochi secondi: l'auto di {A} esce lucida, come appena comprata.",
+          "L'imbianchino segna col gesso dove va ogni gomma, nessuno sbaglia: la sosta di {A} fila. ¦ Misure prese."],
+        scappa: ["L'imbianchino nota il muro scrostato dei box e ci si butta: delle gomme di {A} non sa più nulla."],
+        ferito: ["Il pennello dell'imbianchino scappa: l'auto di {A} riparte con una gran pennellata bianca sul cofano."],
+        male: ["Ai box l'imbianchino ridipinge l'auto di {A}, vetri compresi: finché non asciuga non parte. Gara andata."]
+      },
+      guasto: {
+        ok: ["Puzza dal cofano: per l'imbianchino è vernice su un tubo caldo. La raschia via e il motore di {A} sta bene.",
+          "Rumore di latta: l'imbianchino trova un barattolo dimenticato sotto il sedile, lo leva e {A} riparte."],
+        scappa: ["Spia rossa: «Quel colore stona», dice l'imbianchino. Raccoglie i pennelli e saluta {A} per un cantiere."],
+        ferito: ["Spia accesa: l'imbianchino la copre di bianco, il guasto continua e il cofano di {A} si scrosta."],
+        male: ["Ai box l'imbianchino allunga l'olio col solvente: il motore di {A} starnutisce e non si accende più."]
+      } },
+    "Cassiera del Supermercato": { tag: "",
+      pitstop: {
+        ok: ["La cassiera passa le gomme una dopo l'altra come i barattoli, bip bip bip: l'auto di {A} esce in un lampo.",
+          "«Vuole una busta?» La cassiera infila bulloni e attrezzi in ordine perfetto e la sosta di {A} è pulita."],
+        scappa: ["Suona il campanello del cambio turno: la cassiera chiude la cassa, saluta {A} e va a timbrare al supermercato."],
+        ferito: ["La cassiera pesa la ruota sulla bilancia: rotola giù e ammacca il cerchio dell'auto di {A}."],
+        male: ["La cassiera chiede alla radio il codice della ruota, nessuno lo sa: «Cassa chiusa». Fine gara per {A}."]
+      },
+      guasto: {
+        ok: ["Spia accesa: la cassiera la spegne coi due tasti che usa quando la cassa si impunta, e {A} applaude.",
+          "«Bip bip» dal cruscotto: la cassiera sa che è la cintura slacciata. Chiusa, e al muretto {A} ride."],
+        scappa: ["«Il fumo non ha un codice a barre». La cassiera si toglie il grembiule e lascia {A} per il banco frigo."],
+        ferito: ["La cassiera apre il cofano come il cassetto dei resti: non si richiude più sull'auto di {A}."],
+        male: ["La cassiera mette il cartello «Cassa chiusa» sul cruscotto: chi guida obbedisce e spegne. Gara finita per {A}."]
+      } },
+    "Casellante": { tag: "",
+      pitstop: {
+        ok: ["Il casellante alza la sbarra ai box al momento giusto: l'auto di {A} esce senza aspettare un secondo.",
+          "«Buon viaggio», dice il casellante, e porge gomme e benzina a finestrino: la sosta di {A} è servita."],
+        scappa: ["Ai box nessuno paga il pedaggio: indignato, il casellante lascia {A} e torna alla sua sbarra."],
+        ferito: ["Il casellante abbassa la sbarra mentre l'auto di {A} parte: striscia il tettuccio e va avanti segnata."],
+        male: ["Senza biglietto non si passa: il casellante tiene giù la sbarra e la corsa di {A} muore ai box."]
+      },
+      guasto: {
+        ok: ["Il casellante, che di motori in coda ne sente tanti, scopre la marmitta lenta. La stringe: l'auto di {A} va.",
+          "Spia accesa: il casellante dice di rallentare al minimo, il motore si raffredda e la corsa di {A} è salva."],
+        scappa: ["«Qui non si paga il pedaggio e c'è pure rumore!» Il casellante lascia {A} e torna al casello."],
+        ferito: ["«Corsia d'emergenza!», dice il casellante: c'è un cordolo, e l'auto di {A} si ammacca un fianco."],
+        male: ["Il casellante manda l'auto di {A} all'uscita obbligatoria: il casello è chiuso e lì resta fino a domani."]
+      } },
+    "Dentista": { tag: "",
+      pitstop: {
+        ok: ["«Apra bene», dice il dentista al serbatoio: fa il pieno senza una goccia fuori e l'auto di {A} è a posto.",
+          "Il dentista conta i bulloni come i denti, trenta su trenta: la macchina di {A} esce con un sorriso. ¦ Sciacqui."],
+        scappa: ["Suona il cellulare: c'è un dente del giudizio in attesa, e il dentista posa il camice e saluta {A}."],
+        ferito: ["Il dentista toglie il paraurti «perché era guasto, come un molare»: l'auto di {A} riparte senza."],
+        male: ["Il dentista addormenta tutta la macchina di {A} con la puntura: il motore non si risveglia più. Gara chiusa."]
+      },
+      guasto: {
+        ok: ["Ronzio nel cofano: per il dentista è un trapano grosso. Stringe la vite e il motore di {A} si calma.",
+          "Fumo: col suo specchietto il dentista trova la fascetta lenta, la stringe e la macchina di {A} è sana."],
+        scappa: ["«Fumo? Non è un caso da poltrona». Il dentista ripone gli attrezzi e molla il box di {A}."],
+        ferito: ["Il dentista trapana la spia per curarla: ci fa un buco, e il cruscotto di {A} resta con la carie."],
+        male: ["Il dentista estrae un pezzo «cariato» dal motore: era il pistone. L'auto di {A} si spegne sorridendo."]
+      } },
+    "Tecnico delle Caldaie": { tag: "",
+      pitstop: {
+        ok: ["Il tecnico fa la manutenzione annuale in sei secondi, sfiata il radiatore e l'auto di {A} riparte fresca.",
+          "La macchina di {A} è bollente: il tecnico delle caldaie abbassa la temperatura come a casa. Tutto liscio."],
+        scappa: ["Il tecnico riceve la chiamata di una signora senza acqua calda: lascia {A} e corre, ha il cuore tenero."],
+        ferito: ["Il tecnico sfiata il tubo sbagliato: lo spruzzo lava il box e il cofano di {A} si scrosta."],
+        male: ["«Passo martedì tra le otto e le tredici», e il tecnico va via col pezzo in tasca: {A} chiama il taxi."]
+      },
+      guasto: {
+        ok: ["Il motore borbotta: «È aria nell'impianto», dice il tecnico, lo fa sfiatare e la corsa di {A} continua.",
+          "Spia accesa: il tecnico trova il codice sul libretto, preme «reset» e la macchina di {A} è serena. ¦ E14."],
+        scappa: ["Il tecnico sente il fumo, dice «questa è fiamma, non è di mia competenza» e lascia {A} per i termosifoni."],
+        ferito: ["Il tecnico gira la manopola a tutto caldo: la macchina di {A} va, con il paraurti che si deforma."],
+        male: ["Il tecnico chiude il gas «per sicurezza», cioè la benzina: l'auto di {A} si spegne sul rettilineo."]
+      } },
+    "Riparatore di Telefoni": { tag: "",
+      pitstop: {
+        ok: ["Il riparatore cambia le gomme come fa coi vetri rotti, viti minuscole in bocca: l'auto di {A} esce nuova.",
+          "Il riparatore ricarica la batteria con il suo caricatore da banco: l'auto di {A} riparte al cento per cento."],
+        scappa: ["Il riparatore conta tre schermi rotti tra il pubblico: fiuta l'affare, saluta {A} e apre bottega in tribuna."],
+        ferito: ["Il riparatore usa la spatolina per aprire il cofano: lo piega, e {A} riparte con un angolo alzato."],
+        male: ["Il riparatore dice che conviene comprare un'auto nuova e si rifiuta: quella di {A} resta ai box, gara finita."]
+      },
+      guasto: {
+        ok: ["Radio che gracchia: il riparatore fa soffiare nella presa, esce la polvere e la voce di {A} torna chiara.",
+          "Spia accesa: il riparatore si fa mandare la foto, indica il fusibile giusto e per {A} è fatta."],
+        scappa: ["Il rumore viene da un motore vero, troppo grosso per le sue pinzette: il riparatore lascia {A} e va."],
+        ferito: ["Motore bagnato: il riparatore ci versa il riso, come coi telefoni. I chicchi graffiano il cofano di {A}."],
+        male: ["Il riparatore resetta la macchina alle impostazioni di fabbrica: di fabbrica non parte. Fine gara per {A}."]
+      } },
+    "Allenatrice di Basket": { tag: "",
+      pitstop: {
+        ok: ["L'allenatrice chiama il time-out: tre schemi alla lavagnetta, gomme cambiate e l'auto di {A} è come nuova.",
+          "«Passa! Passa!» Le gomme volano di mano in mano in un contropiede perfetto: la sosta di {A} è un canestro."],
+        scappa: ["Stasera c'è la finale delle ragazze: l'allenatrice saluta {A}, raccoglie il fischietto e corre in palestra."],
+        ferito: ["L'allenatrice tira il dado della ruota a canestro: manca il cesto e ammacca il parafango di {A}."],
+        male: ["Per punizione l'allenatrice manda i meccanici a fare venti giri di campo: l'auto di {A} aspetta invano."]
+      },
+      guasto: {
+        ok: ["Fumo dal motore: «Difesa! Chi copre il radiatore?» C'era una foglia: {A} dà il cinque all'allenatrice.",
+          "Spia accesa: l'allenatrice fischia, fa controllare il tappo della benzina ed era aperto. {A} applaude."],
+        scappa: ["«Senza palla non ci capisco niente», dice l'allenatrice, lascia il box di {A} e torna in palestra."],
+        ferito: ["L'allenatrice dice «pressing!» e chi guida preme tutto: l'auto di {A} si trascina un parafango rotto."],
+        male: ["L'allenatrice decide la sostituzione del motore a partita in corso: non ha panchina. La gara di {A} finisce."]
+      } },
+    "Spazzacamino": { tag: "",
+      pitstop: {
+        ok: ["Lo spazzacamino ripassa lo scarico: esce una nuvola nera e la macchina di {A} riparte che vola.",
+          "Lo spazzacamino stringe il bullone col manico del suo scopone, preciso: la sosta di {A} riesce. ¦ Porta fortuna."],
+        scappa: ["Matrimonio oltre la rete: lo spazzacamino porta fortuna per mestiere e molla la sosta di {A} per gli sposi."],
+        ferito: ["Lo spazzacamino pulisce il cofano con la scopa fuligginosa: sull'auto di {A} restano righe nere."],
+        male: ["Lo spazzacamino infila il riccio nello scarico e ci resta incastrato: l'auto di {A} non si accende più."]
+      },
+      guasto: {
+        ok: ["Fumo nero dal tubo: «Roba mia!» Lo spazzacamino tira fuori un nido di carta e il motore di {A} canta.",
+          "Il motore tossisce: lo spazzacamino soffia nel condotto come in un flauto, esce la foglia e {A} ringrazia."],
+        scappa: ["Il fumo esce dal cofano, non dallo scarico: «Fuori zona», dice lo spazzacamino, e il box di {A} lo perde."],
+        ferito: ["Lo spazzacamino entra a spazzolare il motore: trova il rumore e si porta via la marmitta di {A}."],
+        male: ["Lo spazzacamino riempie il cofano di fuliggine, in pochi secondi: l'auto di {A} fa l'ultimo colpo di tosse."]
+      } },
     "Il Cugino Tuttofare": { tag: "",
       pitstop: {
         ok: ["«Ci penso io!» Stavolta il cugino ci pensa sul serio: fascette ovunque e l'auto di {A} tiene benissimo.",
@@ -2861,997 +4222,1702 @@ window.SG_ASTA_SCUDERIA = {
         ferito: ["Consiglia di aspettare e intanto appoggia la pentola sul radiatore: l'auto di {A} va, col cofano ovale."],
         male: ["«Ne parliamo dopo il dolce». È un pranzo di tre portate: la gara di {A} finisce al primo."]
       } },
+    "La Nonna con l'Uncinetto": { tag: "s",
+      pitstop: {
+        ok: ["Durante il cambio gomme la nonna rammenda la cintura sfilacciata: l'auto di {A} riparte sicura.",
+          "La nonna mette sul volante un copri-volante di lana: le mani non sudano più e {A} ringrazia. ¦ Punto basso."],
+        scappa: ["La nonna sente la sigla del suo quiz: infila il gomitolo in borsa, bacia {A} sulla fronte e va a casa."],
+        ferito: ["La lana della nonna si aggancia allo specchietto e lo strappa via: l'auto di {A} riparte senza."],
+        male: ["La nonna lavora una sciarpa attorno alla ruota, «ché ha freddo»: l'auto di {A} non fa un metro. Fine."]
+      },
+      guasto: {
+        ok: ["Il tubo di scarico penzola: la nonna lo tiene su col cotone doppio, e al muretto {A} tira il fiato.",
+          "Il sedile strappato fischia al vento: la nonna lo cuce in dieci punti e la macchina di {A} tace."],
+        scappa: ["«Con tutto questo fumo mi puzza la lana», sbuffa la nonna, e lascia {A} per il circolo del ricamo."],
+        ferito: ["La nonna riannoda un filo elettrico a catenella: scintilla, e l'auto di {A} perde un faro."],
+        male: ["Motore fumante? La nonna lo copre con lo scialle, che non prenda freddo: la gara di {A} si spegne lì."]
+      } },
+    "Il Vicino col Trapano": { tag: "r",
+      pitstop: {
+        ok: ["Col trapano della domenica il vicino svita e avvita quattro ruote in un lampo: l'auto di {A} è pronta.",
+          "Il vicino ha il tassello giusto in tasca: sistema il sedile che ballava e l'auto di {A} riparte solida."],
+        scappa: ["C'è una mensola da appendere a casa: il vicino rimette il trapano in valigetta e pianta il box di {A}."],
+        ferito: ["Il vicino sbaglia il senso di rotazione: il bullone resta, il cerchio si riga e l'auto di {A} va graffiata."],
+        male: ["Il vicino fora il serbatoio «per fargli prendere aria»: benzina a terra, {A} chiama il carro attrezzi."]
+      },
+      guasto: {
+        ok: ["Qualcosa vibra: il vicino conosce bene le vibrazioni, mette due viti e la macchina di {A} tace.",
+          "Il paraurti dondola: il vicino ci fa due fori, lo fissa al volo e la macchina di {A} è a posto."],
+        scappa: ["Il fumo non si può forare: deluso, il vicino torna al suo appartamento e il box di {A} ha finalmente pace."],
+        ferito: ["Il vicino tasta col trapano dove fa rumore: buca il cofano tre volte, ma l'auto di {A} va lo stesso."],
+        male: ["«Ora lo faccio tacere io!» Il vicino trapana dritto nel motore. Silenzio: la gara di {A} è finita."]
+      } },
+    "Il Nipote Bravo col Computer": { tag: "",
+      pitstop: {
+        ok: ["Il nipote guarda il tutorial a velocità doppia e detta i passi: gomme cambiate, l'auto di {A} è a posto.",
+          "Il nipote fa partire la canzone giusta: i meccanici vanno a tempo e la sosta di {A} è un balletto perfetto."],
+        scappa: ["Arriva l'invito alla partita online degli amici: il nipote chiude il portatile e molla {A} ai box."],
+        ferito: ["Il nipote clicca il video sbagliato su come alzare un'auto: il cric cede e il muso di {A} si striscia."],
+        male: ["Il nipote vuole fare la sosta col visore del videogioco: mette la benzina nel vuoto e {A} resta a secco."]
+      },
+      guasto: {
+        ok: ["La spia lampeggia: il nipote la cerca in rete, scopre il tappo allentato e al muretto {A} respira.",
+          "«È un aggiornamento in attesa», dice il nipote, preme «più tardi» e la spia di {A} si zittisce. ¦ Domani."],
+        scappa: ["Su internet quel rumore non c'è: il nipote sbuffa, dice che ha un esame e se ne va. {A} non lo rivedrà."],
+        ferito: ["Il nipote legge su un forum di dare un calcio al parafango: il rumore resta e l'ala di {A} si piega."],
+        male: ["Il nipote scarica un programma gratis per il motore: arriva solo pubblicità e la gara di {A} finisce."]
+      } },
+    "Il Ragazzo delle Fotocopie": { tag: "",
+      pitstop: {
+        ok: ["Il ragazzo fotocopia i passi della sosta, uno a testa: ognuno fa il suo e l'auto di {A} esce liscia.",
+          "Il ragazzo porta un foglio piegato in due e lo incastra sotto il cric traballante: la sosta di {A} riesce."],
+        scappa: ["In ufficio si è inceppata la macchina grande: il ragazzo lascia {A} e corre a salvare la carta."],
+        ferito: ["Il ragazzo passa la copia in formato minuscolo: un meccanico legge male e il parafango di {A} balla."],
+        male: ["Il ragazzo fotocopia le istruzioni, ma a tutta riduzione: nessuno le legge e l'auto di {A} non riparte."]
+      },
+      guasto: {
+        ok: ["Fischio dal motore: il ragazzo lo conosce, è il rullo che slitta. Fa stringere la cinghia, {A} applaude.",
+          "Fumo dal cofano: il ragazzo sventola cento pagine, vede il nastro bruciato e salva la corsa di {A}."],
+        scappa: ["«Questo non è un inceppamento», dice il ragazzo davanti alla spia, e lascia {A} per tornare allo sportello."],
+        ferito: ["Il ragazzo dice di aprire il cofano «come il coperchio dello scanner»: si stacca e {A} va senza."],
+        male: ["Il ragazzo preme «annulla stampa» sul cruscotto: era il tasto d'accensione. La corsa di {A} finisce qui."]
+      } },
+    "L'Astrologa": { tag: "",
+      pitstop: {
+        ok: ["L'astrologa prevede «la sinistra posteriore è nervosa»: controllano, era un chiodo, e l'auto di {A} è salva.",
+          "L'astrologa fa partire la sosta quando Marte è favorevole: il box è libero e l'auto di {A} schizza via."],
+        scappa: ["L'oroscopo dice di cambiare aria: l'astrologa rimette le carte in borsa e saluta il muretto di {A}."],
+        ferito: ["L'astrologa fa aspettare la luna giusta, il cric si stanca e cede: graffiato il musetto dell'auto di {A}."],
+        male: ["«Oggi non si parte, lo dice Saturno». L'astrologa si siede sul cofano e l'auto di {A} resta ai box."]
+      },
+      guasto: {
+        ok: ["Toc toc dalla ruota: «Segno di terra», dice l'astrologa. Era un sasso, tolto, e la macchina di {A} fila.",
+          "Spia accesa: «È Venere, manca benzina», dice l'astrologa. Era vero, e {A} ordina il pieno."],
+        scappa: ["Il fumo copre le stelle: l'astrologa si offende col cielo, saluta {A} e va a leggere in piazza."],
+        ferito: ["L'astrologa consiglia di virare verso est: c'è il muretto, e la macchina di {A} perde lo specchietto."],
+        male: ["«È un segno d'aria», dice l'astrologa e tappa il motore col foulard: l'auto di {A} si spegne per sempre."]
+      } },
+    "L'Amico Appena Svegliato": { tag: "",
+      pitstop: {
+        ok: ["L'amico in pigiama sbadiglia appoggiato alla chiave: il dado si stringe da solo sull'auto di {A}.",
+          "Con gli occhi chiusi l'amico passa la ruota giusta al primo colpo: l'auto di {A} riparte. ¦ Sognava."],
+        scappa: ["Il rumore dei motori non lo lascia dormire: l'amico prende il cuscino, saluta {A} e torna a letto."],
+        ferito: ["L'amico confonde il cric col cuscino e ci si appoggia sopra: l'auto di {A} riparte col fondo grattato."],
+        male: ["L'amico si addormenta abbracciato alla ruota di scorta e non la molla più: la gara di {A} finisce ai box."]
+      },
+      guasto: {
+        ok: ["Fumo: l'amico mezzo sveglio versa la borraccia sul radiatore nel punto giusto, e la macchina di {A} è salva.",
+          "Il motore russa: l'amico riconosce il verso, è il filtro intasato. Cambiato, e {A} tira il fiato."],
+        scappa: ["«Fate voi», mormora l'amico davanti alla spia, e lascia {A} per andare a dormire sul divano di casa."],
+        ferito: ["Spia accesa: l'amico urla in radio da un brutto sogno, chi guida sobbalza e graffia l'auto di {A}."],
+        male: ["L'amico spegne il motore di {A} pensando fosse la sveglia, poi si gira dall'altra parte. Gara finita."]
+      } },
+    "La Zia dei Rimedi Naturali": { tag: "",
+      pitstop: {
+        ok: ["La zia strofina il parabrezza con aceto e giornale: chi guida torna a vedere bene e {A} ne approfitta.",
+          "La zia sparge un goccio di olio d'oliva sui bulloni duri: girano subito e l'auto di {A} è pronta. ¦ Extravergine."],
+        scappa: ["La zia trova nell'aiuola dei box un'ortica rarissima: la raccoglie e lascia {A} per farne un decotto."],
+        ferito: ["La zia lucida la carrozzeria col limone: la vernice si scrosta, e l'auto di {A} ha una chiazza bianca."],
+        male: ["La zia versa camomilla nel serbatoio «per calmarlo»: il motore di {A} si appisola e non riparte."]
+      },
+      guasto: {
+        ok: ["Motore bollente: la zia ci mette accanto il ghiaccio che usa per le gambe, e la macchina di {A} si riprende.",
+          "Cigolio sospetto: la zia passa la cera di candela sulla portiera e l'auto di {A} non fiata più."],
+        scappa: ["La zia annusa il fumo, dichiara che «è aria cattiva» e lascia {A} per andare in montagna."],
+        ferito: ["La zia cura la spia con un impacco di patate: la spia resta accesa e il cruscotto di {A} si scolla."],
+        male: ["La zia copre il motore con foglie di cavolo, che vanno nei tubi: la corsa di {A} finisce in minestrone."]
+      } },
+    "Quello con le Istruzioni in Svedese": { tag: "",
+      pitstop: {
+        ok: ["Delle istruzioni in svedese guarda solo i disegni: copia tutto giusto e la ruota di {A} è montata.",
+          "Lui conta le viti del sacchetto: ce n'è una in più, la infila dov'è lenta e l'auto di {A} regge benissimo."],
+        scappa: ["Arriva la sua libreria da montare: «hej då», chiude il libretto e pianta {A} a metà cambio gomme."],
+        ferito: ["Gira il disegno al contrario: il paraurti finisce capovolto sul muso dell'auto di {A}."],
+        male: ["Cerca il pezzo «GLÖD numero 7» per la ruota: non esiste, l'auto di {A} resta su tre. Gara finita."]
+      },
+      guasto: {
+        ok: ["Rumore di ferraglia: nel libretto c'è la brugola in omaggio, stringe la vite e l'auto di {A} tace.",
+          "Spia accesa: il libretto ha il disegno di un tasto col punto esclamativo. Lo preme e {A} è a posto."],
+        scappa: ["Il fumo non è nei disegni: lui scuote la testa, ripone il catalogo e lascia {A} con la spia."],
+        ferito: ["Smonta mezzo cruscotto seguendo il disegno: avanza un pezzo e l'auto di {A} va con un buco."],
+        male: ["Il libretto dice «attendere 24 ore che la colla asciughi»: lui obbedisce e la gara di {A} si chiude."]
+      } },
+    "Il Campione di Briscola": { tag: "",
+      pitstop: {
+        ok: ["Il campione fa l'occhiolino: il meccanico capisce «gomma dietro» e l'auto di {A} riparte perfetta. ¦ Carico.",
+          "Il campione tiene il conto delle gomme come le carte: sa quale manca e l'auto di {A} esce completa."],
+        scappa: ["Al bar manca il quarto per la briscola: il campione mescola il mazzo e lascia il box di {A}."],
+        ferito: ["Il campione mescola sul cofano, una carta finisce nel radiatore: l'auto di {A} adesso scalda."],
+        male: ["Il campione dice «aspetto il mio turno»: ai box non si gioca a turni e la corsa di {A} finisce lì."]
+      },
+      guasto: {
+        ok: ["Il campione legge il segno di chi guida, la spalla alzata: è la gomma. La cambiano e {A} fa l'occhiolino.",
+          "Fumo dal cofano: il campione ricorda quale tubo hanno toccato in sosta, lo stringono e {A} respira."],
+        scappa: ["Davanti al fumo il campione dichiara «passo», raccoglie il mazzo e lascia {A} al suo destino."],
+        ferito: ["Il campione bluffa: «Va tutto bene». Non andava bene, e l'auto di {A} si ritrova uno spoiler penzolante."],
+        male: ["«Vado liscio!» Il campione fa proseguire con la spia rossa: il motore di {A} si fonde al primo giro."]
+      } },
+    "Il Critico d'Arte": { tag: "",
+      pitstop: {
+        ok: ["Il critico trova una gomma «fuori armonia»: era un bullone lento. L'auto di {A} è un capolavoro.",
+          "Il critico chiede «una posa plastica»: i meccanici si muovono piano e la sosta di {A} non sbaglia nulla."],
+        scappa: ["Il critico trova la sosta «priva di tensione», se ne va a una mostra di sedie e lascia {A} ai box."],
+        ferito: ["Il critico vuole lasciare una pennellata d'autore sul cofano: la vernice di {A} si rovina a righe."],
+        male: ["Il critico transenna l'auto di {A}: è un'opera, non si tocca e non si muove. La gara si chiude al museo."]
+      },
+      guasto: {
+        ok: ["Spia rossa: «Scelta audace», dice il critico, poi nota la leva a metà. La alzano e per {A} è fatta.",
+          "Rumore ritmico: è una lattina sotto il sedile di {A}. «Arte povera», dice il critico, e la toglie."],
+        scappa: ["Il fumo è «già visto in tre gallerie»: il critico annoiato lascia {A} con un gesto della sciarpa."],
+        ferito: ["Crepa nella fiancata: il critico la trova espressiva. Si allarga, e {A} corre con uno squarcio."],
+        male: ["«Non aprite il cofano, perde l'aura», dice il critico. Il motore fuma fino a spegnersi: {A} è fuori."]
+      } },
+    "Il Maestro di Yoga": { tag: "s",
+      pitstop: {
+        ok: ["Il maestro fa respirare i meccanici tre volte: mani ferme e quattro gomme perfette sull'auto di {A}.",
+          "Il maestro fa il ponte sotto la macchina di {A} e sfila un ramo incastrato. ¦ Namasté."],
+        scappa: ["Il maestro trova il box troppo rumoroso per il suo chakra: arrotola il tappetino e lascia {A}."],
+        ferito: ["Il maestro si mette in equilibrio sul cofano di {A} per la posa dell'albero: resta un'ammaccatura."],
+        male: ["Il maestro insegna ai meccanici l'immobilità: imparano subito, e le gomme di {A} non arrivano mai."]
+      },
+      guasto: {
+        ok: ["Il motore sbuffa: il maestro fa mollare un attimo il gas a chi guida e la macchina di {A} si calma.",
+          "Il maestro, in posizione del loto, sente il tappo lento nel cofano: lo chiudono e {A} fa l'inchino."],
+        scappa: ["«Lascia andare», dice il maestro davanti al fumo: arrotola il tappetino e saluta {A} senza rimpianti."],
+        ferito: ["Il maestro consiglia di «accogliere il rumore»: intanto il paraurti di {A} si stacca e resta per strada."],
+        male: ["«Spegni tutto e medita», dice il maestro alla radio. Chi guida lo fa: per {A} la corsa è finita."]
+      } },
+    "Il Cowboy del Luna Park": { tag: "r",
+      pitstop: {
+        ok: ["Il cowboy lancia il lazo, aggancia la gomma che rotolava via e la riporta: la sosta di {A} è salva.",
+          "Col fischio che usa per il toro meccanico il cowboy ferma l'auto di {A} sul segno. ¦ Yeee-ha."],
+        scappa: ["Il toro meccanico è rimasto senza cavaliere: il cowboy si tocca il cappello e lascia {A} per la giostra."],
+        ferito: ["Il cowboy fa roteare il lazo per festeggiare e acchiappa lo specchietto di {A}: se lo porta via."],
+        male: ["Il cowboy lega l'auto di {A} al palo «così non scappa» e va a mangiare lo zucchero filato. Gara finita."]
+      },
+      guasto: {
+        ok: ["Fumo: il cowboy lo scaccia col cappellone, vede il tubo staccato e al muretto {A} lo fa rimettere.",
+          "Paraurti che sbatte: il cowboy lo lega con un nodo da mandriano e la macchina di {A} galoppa."],
+        scappa: ["«Questo ronzino è malato, non lo cavalco più». Il cowboy lascia {A} e torna a tirare ai barattoli."],
+        ferito: ["Un colpo di stivale del cowboy sul cofano: il motore riparte, ma sull'auto di {A} resta l'impronta."],
+        male: ["Il cowboy consiglia di saltare la siepe come fa il suo cavallo: l'auto di {A} ci resta dentro."]
+      } },
+    "Il Giocoliere": { tag: "",
+      pitstop: {
+        ok: ["Il giocoliere fa volare i bulloni e li consegna uno per mano: la sosta di {A} non ha un secondo vuoto.",
+          "Quattro gomme in aria, poi quattro al posto giusto: il giocoliere si inchina e l'auto di {A} è già lontana."],
+        scappa: ["Il semaforo dell'incrocio lo aspetta: il giocoliere raccoglie le clave e lascia {A} per le monetine."],
+        ferito: ["Il giocoliere si distrae a metà numero: un bullone cade sul parabrezza di {A} e lo scheggia."],
+        male: ["Il giocoliere non si decide a chiudere il numero: la ruota gira in aria e l'auto di {A} aspetta invano."]
+      },
+      guasto: {
+        ok: ["Tonfi sotto il sedile: il giocoliere riconosce tre sue palline, le ripesca e l'auto di {A} tace.",
+          "Il tappo della benzina salta: il giocoliere lo prende al volo e lo riavvita. La corsa di {A} continua."],
+        scappa: ["Il fumo gli brucia gli occhi: il giocoliere lascia il box di {A} e torna a lanciare birilli in piazza."],
+        ferito: ["Il giocoliere palleggia con i fusibili per scegliere quello giusto: uno cade e {A} perde un fanale."],
+        male: ["Il giocoliere fa volare i pezzi del motore di {A}: ne riprende due su venti. La gara finisce a terra."]
+      } },
 
-    // ---------------- 📣 IL TIFO IN TRIBUNA ----------------
-    "La Curva dei Tifosi": { tag: "r",
+    // ---------------- 💰 LO SPONSOR ----------------
+    "La Banca della Città": { tag: "",
       caos: {
-        ok: ["Nebbia fitta: la curva accende i telefonini in fila e disegna la strada al pilota di {A}. ¦ Altro che fari.",
-          "La radio salta, ma la curva urla in coro «Frena! Ora!» e la macchina di {A} passa in mezzo al caos."],
-        perde: ["La curva scopre il chiosco dei panini e se ne va in massa. Del tifo di {A} rimane una bandierina per terra."],
-        ferito: ["La curva saltella così forte che cade un bandierone e strappa l'antenna alla macchina di {A}."],
-        male: ["La curva invade la pista per abbracciare il pilota di {A}: bandiera rossa, gara finita. ¦ Amore."]
+        ok: ["Ala spaccata: la banca apre la cassaforte, conta le banconote due volte e {A} ha l'ala nuova.",
+          "Serve un treno di gomme: il direttore rompe il suo salvadanaio a porcellino e le paga a {A}. ¦ Ci metteva i soldi dalla prima comunione."],
+        perde: ["Cuffie rotte al muretto: la banca le ricompra a {A}, legge il saldo e chiude il conto per sempre."],
+        ferito: ["Manca un cofano: la banca ne paga uno usato a rate. La macchina di {A} gira con un cofano verde pisello."],
+        male: ["Finita la benzina: in banca dicono di prendere il numerino. {A} ha il 94 e la gara finisce qui. ¦ Servono il 12."]
       },
       reclamo: {
-        ok: ["La curva intona «Commissario, sei bellissimo». Lui arrossisce, saluta la tribuna e archivia il caso di {A}.",
-          "I commissari entrano, la curva fa la ola e li coinvolge. Dopo sei giri di ola, {A} è a posto."],
-        perde: ["La curva si offende per l'indagine, ripiega le bandiere e va a tifare un'altra scuderia. Addio, {A}."],
-        ferito: ["Per festeggiare la curva lancia rotoli di carta: uno pieno centra la macchina di {A} e ammacca il muso."],
-        male: ["La curva fischia il commissario per quaranta secondi. Lui sorride, firma la squalifica di {A}."]
+        ok: ["Multa per scritta troppo grande: la banca la rifà piccola come le clausole dei suoi contratti. {A} esulta. ¦ Quelle non le legge nessuno.",
+          "Multa per rumore: il cassiere la paga in monetine da un centesimo. I commissari si arrendono a {A}. ¦ Contano ancora adesso."],
+        perde: ["Multa per box in disordine: la banca la paga, scrive «cliente a rischio» e toglie i soldi a {A}. ¦ Con la penna con la catenella."],
+        ferito: ["Multa per specchietto irregolare: il direttore lo pignora. La macchina di {A} corre con uno solo. ¦ Lo mette nel caveau."],
+        male: ["Multa da saldare subito, ma lo sportello della banca chiude a mezzogiorno. La gara di {A} finisce qui. ¦ Riapre lunedì."]
+      } },
+    "La Fabbrica di Gomme": { tag: "",
+      caos: {
+        ok: ["Gomma a terra: la fabbrica ne sforna una ancora tiepida col nome di {A} stampato sul fianco.",
+          "Si stacca l'ala: il gommista la riattacca con la mescola da corsa e {A} ha un'ala che rimbalza. ¦ Boing."],
+        perde: ["Gomme finite: la fabbrica ne regala quattro a {A}, poi passa a sponsorizzare i carrelli della spesa."],
+        ferito: ["Manca il paraurti: la fabbrica ci lega quattro copertoni. La macchina di {A} sembra un molo del porto."],
+        male: ["Il conto delle gomme va saldato subito e la fabbrica si riprende le quattro ruote. {A} resta a piedi."]
+      },
+      reclamo: {
+        ok: ["Multa per le sgommate in corsia: il gommista le cancella con la sua gomma gigante e {A} passa.",
+          "Indagine sulle gomme troppo calde di {A}: la fabbrica ci cuoce sopra due uova e sono appena tiepide. ¦ Sode."],
+        perde: ["Multa per stridio delle gomme: la fabbrica la paga a {A}, poi giura di produrre solo pantofole."],
+        ferito: ["Multa per gomme irregolari: la fabbrica presta quelle di un trattore. La macchina di {A} pende avanti."],
+        male: ["Multa per gomme senza timbro: il timbro è chiuso in fabbrica, che è in ferie. La gara di {A} finisce qui."]
+      } },
+    "La Compagnia Aerea": { tag: "r",
+      caos: {
+        ok: ["Si spacca l'alettone: la compagnia aerea ne manda uno per posta aerea e {A} lo monta caldo di stiva. ¦ Ha fatto scalo solo due volte.",
+          "Mancano le gomme: le hostess le portano sul carrello delle bibite e {A} le ha in un attimo. ¦ «Lisce o gassate?»"],
+        perde: ["Finita la benzina: la compagnia fa il pieno a {A}, annuncia che la rotta è soppressa e non torna più."],
+        ferito: ["Serve un'ala: la compagnia la spedisce in stiva. Arriva ammaccata come una valigia sulla macchina di {A}. ¦ Come tutte."],
+        male: ["Si spezza il volante: quello nuovo la compagnia l'ha spedito a Oslo. La gara di {A} finisce qui. ¦ Sta benissimo."]
+      },
+      reclamo: {
+        ok: ["Multa per macchina troppo pesante: la compagnia toglie un bagaglio a mano e {A} passa la pesa. ¦ Dentro c'erano solo mutande.",
+          "Multa per sosta troppo veloce: la compagnia segna tre ore di ritardo sul tabellone e {A} è in regola."],
+        perde: ["Multa per clacson: la compagnia la paga a {A} in punti miglia e poi cancella la sponsorizzazione."],
+        ferito: ["Multa per portiera che sbatte: la compagnia la sigilla col nastro dei bagagli. {A} corre col «fragile». ¦ Ora sì che la trattano bene."],
+        male: ["Multa non pagata: l'ufficio rimborsi della compagnia risponde fra sei mesi. La gara di {A} finisce qui. ¦ Il numero verde suona a vuoto."]
+      } },
+    "Il Gigante dei Computer": { tag: "",
+      caos: {
+        ok: ["Volante rotto: il gigante manda un joystick e la macchina di {A} guadagna due posti. ¦ Turbo sulla X.",
+          "Radio bruciata: l'informatico la spegne e la riaccende. Funziona, e il muretto di {A} applaude commosso."],
+        perde: ["Cuffie rotte: il gigante le ricompra a {A}, chiede di accettare i termini e, al «no», si disconnette."],
+        ferito: ["Specchietto rotto: ci montano un tablet. La macchina di {A} vede dietro con dieci secondi di ritardo."],
+        male: ["Serve benzina: il computer che la paga avvia un aggiornamento di tre ore. La gara di {A} finisce qui."]
+      },
+      reclamo: {
+        ok: ["Multa per numero illeggibile: il gigante lo proietta sul fumo dello scarico. I commissari applaudono {A}.",
+          "Indagine sul limite in corsia: l'informatico stampa trecento pagine di dati e {A} ne esce a testa alta."],
+        perde: ["Multa per antenna troppo lunga: il gigante la paga a {A} e poi annuncia che la scuderia non è più supportata."],
+        ferito: ["Multa per scarico rumoroso: ci infilano dentro un mouse col filo. La macchina di {A} ha la coda."],
+        male: ["Multa per antenna: il sito per pagarla chiede di riconoscere i semafori, all'infinito. {A} va a casa."]
+      } },
+    "La Catena di Supermercati": { tag: "",
+      caos: {
+        ok: ["Bulloni finiti: il supermercato li ha in offerta tre per due e la macchina di {A} è come nuova. ¦ Il terzo è in omaggio.",
+          "Gomme lisce: la cassiera le passa sul nastro, usa i suoi punti spesa e le regala a {A}. ¦ Addio servizio di pentole."],
+        perde: ["Si rompe un'ala: il supermercato la ricompra a {A} e poi toglie la scuderia dal volantino per sempre."],
+        ferito: ["Manca il musetto: il supermercato ci monta il davanti di un carrello. La macchina di {A} tira a sinistra. ¦ Ha pure la monetina."],
+        male: ["Serve benzina: il supermercato la dà solo con la tessera, e {A} l'ha lasciata a casa. La gara finisce qui."]
+      },
+      reclamo: {
+        ok: ["Multa per scritta troppo grande: il supermercato ci incolla sopra il bollino «meno 50%» e {A} passa. ¦ I commissari vogliono comprarla.",
+          "Multa per meccanici in ciabatte: il supermercato presta le scarpe del magazzino e la multa di {A} salta."],
+        perde: ["Multa per rumore: il supermercato la paga a {A}, ma stacca l'adesivo: cerca scuderie più silenziose."],
+        ferito: ["Fanale non a norma: il supermercato ci fissa una torcia da un reparto. La macchina di {A} è strabica."],
+        male: ["Multa altissima: la cassiera del supermercato mette il cartello «cassa chiusa». La gara di {A} finisce qui. ¦ Si accomodi alla due."]
+      } },
+    "L'Acciaieria": { tag: "p",
+      caos: {
+        ok: ["Ala spezzata: l'acciaieria ne cola una nuova, la soffia per raffreddarla e la macchina di {A} è a posto.",
+          "Bulloni finiti: gli operai ne battono dodici sull'incudine, cantando, e {A} li incassa ancora caldi."],
+        perde: ["Si piega l'alettone: l'acciaieria lo raddrizza a {A}, poi sposta i soldi su un ponte, che rende di più."],
+        ferito: ["Si stacca un cofano: saldano su un tombino. La macchina di {A} ha scritto «fognature» in fronte."],
+        male: ["Portiera rotta: ne montano una di ghisa da due quintali. La macchina di {A} si inclina e resta lì."]
+      },
+      reclamo: {
+        ok: ["Multa per carrozzeria fragile: il fabbro ci batte col martello, suona come una campana e {A} esulta.",
+          "Multa per peso sotto il minimo: l'operaio presta a {A} il suo portachiavi d'acciaio. Ora va benissimo. ¦ Due chili."],
+        perde: ["Multa per scintille sull'asfalto: l'acciaieria la paga a {A} in lingotti e spegne per sempre i forni."],
+        ferito: ["Multa per spigoli taglienti: l'operaio li smussa con la mola. La macchina di {A} è corta di mezzo muso."],
+        male: ["Multa sul peso: l'acciaieria insiste che la sua incudine nel baule non conta. La gara di {A} finisce qui."]
+      } },
+    "Il Pastificio": { tag: "",
+      caos: {
+        ok: ["Ala rotta: il pastificio vende un camion di rigatoni e la macchina di {A} ne ha una nuova.",
+          "Si allenta un bullone: il pastificio presta la sfoglina, che chiude il pezzo di {A} come un raviolo. ¦ Non si apre più."],
+        perde: ["Gomma bucata: il pastificio la paga a {A}, poi passa a sponsorizzare la gara di bocce e saluta."],
+        ferito: ["Si stacca un parafango: il pastificio lo rifà in pasta all'uovo. {A} corre col pezzo che si ammoscia. ¦ È cotto al dente, per ora."],
+        male: ["Finiti i soldi per la benzina: il pastificio offre solo farfalle. La gara di {A} finisce qui. ¦ Non volano."]
+      },
+      reclamo: {
+        ok: ["Multa per fumo dal motore: il pastificio solleva il coperchio e mostra che è vapore di pasta. {A} passa. ¦ Manca il sale.",
+          "Multa per sosta lunga: il pastificio prova che è il tempo di cottura giusto, undici minuti. {A} vince."],
+        perde: ["Multa per rumore: il pastificio la paga a {A}, conta quanti spaghetti erano e chiude la dispensa. ¦ Mancavano tre."],
+        ferito: ["Scarico fuori norma: il pastificio lo tappa con un maccherone. La macchina di {A} fischia a ogni curva. ¦ Fischia in do."],
+        male: ["Multa da pagare: il pastificio propone mille chili di stelline. I commissari fermano la gara di {A}."]
+      } },
+    "La Fabbrica di Cioccolato": { tag: "",
+      caos: {
+        ok: ["Crepa nell'ala: il cioccolatiere la stucca col fondente, che al vento si indurisce. {A} esulta.",
+          "Benzina da pagare: la fabbrica la baratta con una fontana di cioccolato e la macchina di {A} profuma."],
+        perde: ["Manca un bullone: la fabbrica lo compra a {A} e poi passa a sponsorizzare le uova di Pasqua."],
+        ferito: ["Specchietto perso: ne incollano uno di stagnola da uovo. La macchina di {A} luccica e non riflette nulla."],
+        male: ["Ala da rifare: la fabbrica la modella in cioccolato al latte. C'è il sole, e la gara di {A} si scioglie qui."]
+      },
+      reclamo: {
+        ok: ["Multa per macchie sul casco: il cioccolatiere spiega che è lo stemma e {A} la scampa. ¦ Sa di nocciola.",
+          "Multa per macchina troppo leggera: la fabbrica la zavorra con tavolette da un chilo e {A} esulta."],
+        perde: ["Multa per carta di cioccolatini in pista: la fabbrica la paga a {A}, si offende e torna ai budini."],
+        ferito: ["Multa per tubo che gocciola: lo tappano con un cremino. La macchina di {A} lascia una striscia marrone."],
+        male: ["Indagine sul serbatoio: dentro c'è cioccolata calda, errore del fattorino. La gara di {A} finisce qui."]
+      } },
+    "La Compagnia di Assicurazioni": { tag: "s",
+      caos: {
+        ok: ["Ala distrutta: il perito dell'assicurazione la guarda, piange e paga tutto. {A} esulta. ¦ Evento storico.",
+          "Benzina rovesciata ai box: a pagina 80 la polizza di {A} copre proprio quello e il pieno è gratis."],
+        perde: ["Cuffie in frantumi: l'assicurazione le rimborsa a {A} e disdice il contratto: troppi guai."],
+        ferito: ["Portiera persa: c'è la franchigia, l'assicurazione ne paga mezza. {A} corre con mezza portiera. ¦ Mezza sicurezza."],
+        male: ["Gomme finite: l'assicurazione manda il modulo, venti pagine da compilare. La gara di {A} finisce qui."]
+      },
+      reclamo: {
+        ok: ["Multa per musetto troppo lungo: l'assicuratore lo misura con la sua clausola e risulta corto. {A} passa.",
+          "Indagine sul serbatoio di {A}: l'assicuratore legge la polizza ad alta voce e i commissari si addormentano. ¦ Era solo a pagina 3."],
+        perde: ["Multa per guida spericolata: l'assicurazione paga, cambia la classe di {A} e scappa a gambe levate. ¦ Ora è in quattordicesima."],
+        ferito: ["Multa per paraurti che penzola: il perito lo toglie per prudenza. {A} corre senza paraurti."],
+        male: ["Multa salata: la polizza copre tutto tranne le multe di {A}. Lo dice in piccolo, e la gara finisce qui."]
+      } },
+    "Il Corriere Espresso": { tag: "",
+      caos: {
+        ok: ["Volante rotto: il corriere suona, fa firmare e consegna il nuovo a {A} in trenta secondi netti.",
+          "Ala volata via: il fattorino la raccoglie, la imballa e la recapita a {A} con il suo scotch marrone."],
+        perde: ["Gomme finite: il corriere le porta a {A}, legge «consegna gratuita» e disdice il contratto per sempre."],
+        ferito: ["Serve un muso nuovo: arriva nel pacco, schiacciato nell'angolo. La macchina di {A} ha il naso storto."],
+        male: ["Il serbatoio di ricambio va ritirato in deposito, orario nove-dodici. La gara di {A} finisce qui."]
+      },
+      reclamo: {
+        ok: ["Multa per box senza estintore, da pagare subito: il fattorino, sempre di corsa, ne recapita uno a {A}.",
+          "Multa per targa mancante: il corriere appiccica un'etichetta di spedizione. {A} viaggia come «fragile»."],
+        perde: ["Multa per scatole ai box: il corriere la paga a {A}, le carica sul furgone e non torna più."],
+        ferito: ["Multa per portiera aperta: il fattorino la chiude con tre giri di scotch. La macchina di {A} è imballata."],
+        male: ["La multa per rumore arriva al vicino di casa: il corriere sbaglia citofono e la gara di {A} finisce qui."]
+      } },
+    "I Distributori di Benzina": { tag: "",
+      caos: {
+        ok: ["Serbatoio a secco: il benzinaio arriva con due taniche, fa il pieno a {A} e pulisce pure il vetro. ¦ Senza mancia non se ne va.",
+          "Gomma sgonfia e niente compressore: il distributore presta il suo, a monetine, e {A} riparte liscio."],
+        perde: ["Si rompe il bocchettone: il distributore lo ricompra a {A}, chiude per turno e non riapre più."],
+        ferito: ["Manca il tappo del serbatoio: il benzinaio ci infila uno straccio. {A} corre con lo straccio al vento. ¦ Il benzinaio lo vuole indietro."],
+        male: ["Finita la benzina: il distributore è in sciopero, con tanto di cartello. La gara di {A} finisce qui."]
+      },
+      reclamo: {
+        ok: ["Multa per carburante strano: il benzinaio fa annusare la tanica ai commissari, è regolare. {A} passa.",
+          "Multa per macchina sporca di fango: il distributore la passa sotto i suoi rulloni e {A} splende. ¦ Con la cera."],
+        perde: ["Multa per odore di benzina: il distributore la paga a {A} e ritira i soldi, offeso a morte."],
+        ferito: ["Multa per vetro sporco: il benzinaio lo sfrega così forte che si porta via il tergicristallo di {A}."],
+        male: ["Multa da pagare: il self-service del distributore si mangia la banconota di {A}. La gara finisce qui."]
+      } },
+    "La Casa di Moda": { tag: "r",
+      caos: {
+        ok: ["Strappo nel telone del cofano: la sarta lo cuce al volo, a punto croce, e la macchina di {A} sfila.",
+          "Portiera staccata: lo stilista la appunta con due spilloni e la dichiara tendenza. {A} applaude."],
+        perde: ["Gomme da comprare: lo stilista le paga a {A}, poi decide che le ruote sono passate di moda."],
+        ferito: ["Si rompe l'ala: la sostituiscono con un fiocco gigante di taffetà. La macchina di {A} sembra un pacco regalo."],
+        male: ["Ala da pagare: la casa di moda ha speso tutto in piume di struzzo. La gara di {A} finisce qui. ¦ Favolose."]
+      },
+      reclamo: {
+        ok: ["Multa per meccanici in ciabatte: lo stilista le presenta come la nuova collezione e {A} ne esce da icona.",
+          "Multa per colori troppo accesi: la sarta spegne tutto con un velo di tulle. {A} passa l'esame."],
+        perde: ["Multa per tute non a norma: la casa di moda la paga a {A}, ma trova la scuderia «così scorsa stagione»."],
+        ferito: ["Multa per vernice scrostata: la coprono con toppe leopardate. La macchina di {A} è maculata."],
+        male: ["Multa per lo strascico sulla macchina: lo stilista rifiuta di tagliarlo. Bandiera nera, {A} va a casa."]
+      } },
+    "La Compagnia di Crociere": { tag: "r",
+      caos: {
+        ok: ["Si buca il serbatoio: la crociera manda il suo saldatore di scialuppe e {A} non perde più una goccia.",
+          "Senza cuffie al muretto: la crociera presta la sirena della nave e il pilota sente {A} benissimo. ¦ Anche in Grecia."],
+        perde: ["Ala spezzata: la crociera la paga a {A}, poi suona due volte e salpa coi soldi per i Caraibi."],
+        ferito: ["Finestrino rotto: la crociera monta un oblò. La macchina di {A} ha un buco tondo che fischia. ¦ Vista pista."],
+        male: ["Il camion dei ricambi è salito per errore sulla nave: la gara di {A} finisce qui. ¦ Rientra domenica."]
+      },
+      reclamo: {
+        ok: ["Multa per troppa gente al muretto: la crociera li dichiara animatori in servizio e {A} la scampa.",
+          "Multa per rumore: la crociera invita i commissari al ballo di gruppo, e non sentono più niente. {A} passa."],
+        perde: ["Multa per bandiera irregolare: la crociera la paga, ammaina la sua e salpa senza {A}."],
+        ferito: ["Multa per paraurti basso: la crociera ci lega un salvagente. La macchina di {A} corre con la ciambella. ¦ Non si sa mai."],
+        male: ["Multa enorme: il capitano dice che prima si salva la cassa e cala la scialuppa. La gara di {A} finisce qui."]
+      } },
+    "La Gioielleria del Corso": { tag: "",
+      caos: {
+        ok: ["Bullone perso: il gioielliere lo rifà con la lente all'occhio, al millimetro. {A} applaude.",
+          "Serve benzina: la gioielliera impegna un collier col benzinaio e il serbatoio di {A} è pieno."],
+        perde: ["Ala rotta: il gioielliere la paga a {A} in contanti, guarda i graffi e chiude la vetrina per sempre."],
+        ferito: ["Fanale rotto: ci incastonano un diamante finto. La macchina di {A} ha un occhio solo che brilla."],
+        male: ["Volante da ricomprare: la cassaforte della gioielleria si apre domattina alle nove. {A} torna a casa."]
+      },
+      reclamo: {
+        ok: ["Indagine sul peso: il gioielliere usa la bilancia da brillanti, dimostra tre grammi in regola e {A} esulta.",
+          "Multa per vernice opaca: la gioielliera lucida col panno finché il commissario si specchia. {A} passa."],
+        perde: ["Multa per polvere sul cofano: la gioielleria la paga a {A}, ma non può mettere il nome su una cosa così."],
+        ferito: ["Multa per targa piccola: l'orefice ne incide una d'argento, pesantissima. La macchina di {A} pende."],
+        male: ["Multa per clacson: in gioielleria accettano solo oro e i commissari solo soldi. {A} va a casa."]
+      } },
+    "Il Mobilificio": { tag: "",
+      caos: {
+        ok: ["Si smonta l'alettone: il mobilificio manda il montatore con la brugola e {A} lo riha in un minuto.",
+          "Si rompe il sedile: il mobilificio scarica una poltrona su misura e il pilota di {A} sta come un re."],
+        perde: ["Viti finite: il mobilificio le porta a {A}, presenta il conto e si ritira dalle corse per sempre."],
+        ferito: ["Ala nuova in scatola di montaggio: avanzano tre viti e sulla macchina di {A} l'ala balla. ¦ Non si sa a cosa servano."],
+        male: ["Serve un ricambio: il mobilificio consegna in otto settimane. La gara di {A} finisce qui. ¦ Salvo ritardi."]
+      },
+      reclamo: {
+        ok: ["Multa per alettone troppo alto: il montatore gli accorcia le gambe, come a un tavolino, e {A} è in regola.",
+          "Multa per officina senza sedie per i commissari: il mobilificio scarica tre divani e {A} ottiene il perdono. ¦ I commissari sono ancora lì."],
+        perde: ["Multa per volume della radio: il mobilificio la paga a {A}, carica il divano omaggio e se ne va."],
+        ferito: ["Multa per specchietto piccolo: il mobilificio monta uno specchio da armadio. La macchina di {A} pende."],
+        male: ["Indagine sul fondo della macchina: il montatore la smonta e perde le istruzioni. La gara di {A} finisce qui."]
+      } },
+    "La Fabbrica di Motorini": { tag: "",
+      caos: {
+        ok: ["Volante rotto: montano un manubrio da motorino e la macchina di {A} impenna dalla gioia.",
+          "Finita la benzina: il collaudatore arriva in sella con due taniche, a zig zag, e la macchina di {A} riparte."],
+        perde: ["Faro rotto: la fabbrica lo cambia a {A}, poi annuncia che sponsorizzerà solo mezzi a due ruote."],
+        ferito: ["Gomma a terra: c'è solo il ruotino di uno scooter. La macchina di {A} zoppica a destra."],
+        male: ["Motore da ricomprare: la fabbrica ne porta uno da cinquanta centimetri cubi. La gara di {A} si spegne qui."]
+      },
+      reclamo: {
+        ok: ["Multa per troppo rumore: il meccanico, che smarmitta da quando ha quindici anni, zittisce lo scarico di {A}.",
+          "Multa per sosta in doppia fila ai box: il collaudatore la sposta a spinta, come un motorino, e {A} passa."],
+        perde: ["Multa per impennata ai box: la fabbrica la paga a {A}, sequestra il casco e ritira il nome."],
+        ferito: ["Multa per specchietti mancanti: ne avvitano due da scooter. La macchina di {A} ha le orecchie."],
+        male: ["Multa per il bauletto sul tetto: la fabbrica non vuole toglierlo. La macchina di {A} è fuori gara."]
+      } },
+    "Lo Studio Legale": { tag: "s",
+      caos: {
+        ok: ["Ala schiacciata da un camion della pista: l'avvocato scrive due righe e la pista la ripaga a {A}.",
+          "Gomme consegnate sbagliate: lo studio legale minaccia causa al gommista e {A} ha quelle giuste, gratis."],
+        perde: ["Si spezza il volante: lo studio lo paga a {A}, manda la parcella e rescinde il contratto. ¦ La parcella è più lunga del volante."],
+        ferito: ["Faro rotto: l'avvocato vieta di toccarlo, è una prova. La macchina di {A} corre col faro penzoloni. ¦ È il reperto A."],
+        male: ["Manca la benzina: l'avvocato chiede un rinvio al mese prossimo. La gara di {A} finisce qui."]
+      },
+      reclamo: {
+        ok: ["Multa per scarico rumoroso: l'avvocato cita pagina 300 del regolamento e i commissari chiedono scusa a {A}. ¦ Nessuno era arrivato oltre la 4.",
+          "Indagine per meccanici in pigiama: l'avvocato arriva in vestaglia e sostiene che è moda. {A} vince."],
+        perde: ["Multa per numero storto: l'avvocato la fa annullare, poi chiede a {A} il saldo e chiude il fascicolo."],
+        ferito: ["Multa per alettone largo: l'avvocato patteggia, se ne sega un pezzo. {A} corre con l'ala zoppa."],
+        male: ["Multa da poco, ma l'avvocato grida «obiezione» ai commissari: squalifica, e la gara di {A} finisce qui."]
+      } },
+    "Il Canale Televisivo": { tag: "r",
+      caos: {
+        ok: ["Gomme finite: parte una televendita in diretta, chiamano in tremila e {A} ha quattro gomme nuove.",
+          "Ala rotta: il regista la fa rifare dallo scenografo, in cartone dorato, e la macchina di {A} buca lo schermo."],
+        perde: ["Radio guasta: il canale la ricompra a {A}, guarda gli ascolti e cambia programma senza salutare."],
+        ferito: ["Paraurti perso: mettono un pezzo di scenografia. La macchina di {A} ha davanti mezza finta cucina."],
+        male: ["Serve benzina: il canale manda la pubblicità proprio al pieno e non torna più in onda. {A} va a casa."]
+      },
+      reclamo: {
+        ok: ["Multa per taglio di curva: il canale manda la moviola, rallenta, ingrandisce e {A} ne esce alla grande.",
+          "Multa per parolacce via radio: il regista ci mette sopra il «bip» in diretta. Indagine chiusa per {A}. ¦ Bip."],
+        perde: ["Multa per box noioso: il canale la paga a {A}, ma preferisce seguire una gara di lumache."],
+        ferito: ["Multa per scritta spenta: ci avvitano un riflettore da studio. La macchina di {A} ha il cofano fuso."],
+        male: ["Multa per telecamere abusive sul casco: ne trovano diciannove, tutte del canale. {A} va fuori gara."]
+      } },
+    "La Torrefazione del Caffè": { tag: "",
+      caos: {
+        ok: ["Meccanici addormentati e gomma a terra: la torrefazione serve un giro di espresso e {A} riparte in un lampo.",
+          "Ala rotta: la torrefazione ne paga una nuova coi soldi delle cialde, e la macchina di {A} è perfetta."],
+        perde: ["Cuffie annegate nel cappuccino: la torrefazione le ricompra a {A} e va a sponsorizzare il tè."],
+        ferito: ["Si buca il radiatore: il barista lo tappa coi fondi di caffè. La macchina di {A} fuma come una moka. ¦ Ci legge pure il futuro."],
+        male: ["Soldi della benzina spesi in macinini: il serbatoio di {A} è vuoto e la gara finisce qui."]
+      },
+      reclamo: {
+        ok: ["Multa per odore strano: la torrefazione rovescia un sacco di chicchi e si sente solo caffè. {A} passa.",
+          "Multa per sosta irregolare: il barista l'ha vista e la racconta per un'ora. I commissari mollano {A}."],
+        perde: ["Multa per fumo nero: la torrefazione la paga a {A} in contanti e si porta via soldi e moka."],
+        ferito: ["Scarico troppo corto: il barista ci avvita una caffettiera. La macchina di {A} borbotta e sputa."],
+        male: ["Multa da pagare: la torrefazione ha solo buoni colazione. I commissari bloccano la gara di {A}. ¦ Cornetto escluso."]
+      } },
+    "Il Parco Acquatico": { tag: "r",
+      caos: {
+        ok: ["Radiatore a secco: il bagnino lo riempie col tubo dello scivolo. La macchina di {A} riparte fresca.",
+          "Alettone rotto: montano una tavola da surf del parco e la macchina di {A} cavalca il rettilineo."],
+        perde: ["Gomme da pagare: il parco le salda a {A} in monete da armadietto, chiude per fine stagione e saluta."],
+        ferito: ["Portiera persa: la sostituiscono con un salvagente a papera. La macchina di {A} starnazza in curva."],
+        male: ["Serbatoio rotto: il parco manda un canotto gonfiabile. Perde benzina e la gara di {A} finisce in pozza."]
+      },
+      reclamo: {
+        ok: ["Multa per tute inzuppate: il bagnino fischia, spiega che è il regolamento piscina e {A} è in regola.",
+          "Indagine sul casco del pilota di {A}: è la cuffia da piscina a fiori, e il bagnino la fa passare."],
+        perde: ["Multa per schizzi ai commissari: il parco la paga a {A}, asciuga il nome dalla macchina e se ne va."],
+        ferito: ["Multa per scarico bollente: ci infilano un tubo dello scivolo. La macchina di {A} fa le bolle."],
+        male: ["Multa per onda nella corsia box: il parco ha aperto la piscina lì. Il motore beve e {A} torna a casa."]
+      } },
+    "La Fabbrica di Occhiali": { tag: "",
+      caos: {
+        ok: ["Si crepa il parabrezza: la fabbrica di occhiali monta una lente gigante e {A} vede pure le formiche.",
+          "Vite persa nello specchietto: l'ottico la rimette col cacciavitino degli occhiali e {A} non perde un secondo."],
+        perde: ["Faro rotto: la fabbrica di occhiali lo rifà a {A}, poi dice che non vede un futuro e se ne va."],
+        ferito: ["Manca il parabrezza: l'ottico monta due lenti rotonde. La macchina di {A} ha un buco sul naso. ¦ Sembra un professore."],
+        male: ["Parabrezza nuovo graduato per miopi: il pilota vede due piste e sceglie il prato. La gara di {A} finisce qui. ¦ Ha scelto quella finta."]
+      },
+      reclamo: {
+        ok: ["Multa per scritta invisibile: la fabbrica presta gli occhiali al commissario, che la legge. {A} passa.",
+          "Multa per bandiera ignorata: l'ottico fa la prova della vista al commissario: sbaglia le lettere. {A} esulta."],
+        perde: ["Multa per luci accese: la fabbrica di occhiali la paga a {A} e ritira i soldi: troppi riflettori."],
+        ferito: ["Vetro fuori norma: l'ottico lo leviga con la mola delle lenti. La macchina di {A} ha il parabrezza a onde."],
+        male: ["Multa da pagare: l'ottico legge la cifra senza occhiali e versa un euro. La gara di {A} finisce qui."]
+      } },
+    "L'Impresa di Costruzioni": { tag: "r",
+      caos: {
+        ok: ["Ala crollata: il muratore la rimette su a filo di piombo e la macchina di {A} è più dritta di prima.",
+          "Serve un cric: l'impresa alza la macchina con la gru, cambiano le ruote e {A} esulta dal basso."],
+        perde: ["Cofano volato via: l'impresa lo ripaga a {A}, poi lascia i lavori a metà e va in un altro cantiere."],
+        ferito: ["Si rompe il paraurti: ci montano una transenna. La macchina di {A} ha i nastri bianchi e rossi."],
+        male: ["Ruota da ricomprare: l'impresa promette «lunedì». Lunedì di quale mese non si sa, e {A} va a casa."]
+      },
+      reclamo: {
+        ok: ["Multa per polvere in pista: il capocantiere mostra il permesso di scavo, col timbro, e {A} passa.",
+          "Multa per meccanici senza casco: l'impresa ne ha duecento gialli e li distribuisce. {A} è in regola."],
+        perde: ["Multa per betoniera parcheggiata ai box: l'impresa la paga, carica la betoniera e lascia {A}."],
+        ferito: ["Multa per altezza irregolare: il muratore spiana il tetto col frattazzo. La macchina di {A} è liscia e bassa."],
+        male: ["Multa per il muretto in mattoni costruito attorno alla macchina: non si esce più. La gara di {A} finisce qui."]
+      } },
+    "Il Marchio di Orologi": { tag: "",
+      caos: {
+        ok: ["Volante rotto: l'orologiaio lo rimonta con la lente, vite per vite, in tre secondi esatti. {A} esulta.",
+          "Macchina di sicurezza lentissima: il marchio la cronometra, lei si vergogna, esce e {A} riparte. ¦ Tic."],
+        perde: ["Ala rotta: il marchio la paga a {A}, ma per un secondo di ritardo si offende e ritira il nome."],
+        ferito: ["Manca un bullone: ci avvitano una corona da orologio. La macchina di {A} va ricaricata a mano."],
+        male: ["Serve benzina: l'orologiaio dice «torno tra un attimo», e il suo attimo dura un'ora. {A} va a casa."]
+      },
+      reclamo: {
+        ok: ["Multa per sosta troppo veloce: il marchio mostra il suo cronometro d'oro, era regolare e {A} esulta.",
+          "Multa per ritardo ai box: l'orologiaio mostra che il commissario va avanti di un'ora e {A} passa."],
+        perde: ["Multa per lancette sul cofano: il marchio la paga a {A}, ma segnavano l'ora sbagliata. Addio."],
+        ferito: ["Multa per numero poco leggibile: ci montano un quadrante enorme. La macchina di {A} fa da campanile."],
+        male: ["Multa per il ticchettio troppo forte dal box: il marchio non ferma i suoi orologi. La gara di {A} finisce qui."]
+      } },
+    "La Casa Cinematografica": { tag: "r",
+      caos: {
+        ok: ["Ala spaccata: lo scenografo della casa di cinema ne dipinge una che pare vera. Regge, e {A} esulta.",
+          "Fanale in frantumi: la casa di cinema monta un suo riflettore da set e {A} illumina tutta la pista. ¦ Ciak, si corre."],
+        perde: ["Gomma bucata: la casa di cinema la paga a {A}, poi grida «stop, buona!» e porta via i soldi."],
+        ferito: ["Portiera persa: arriva quella di un film catastrofico. {A} corre con una portiera finta bruciacchiata. ¦ Effetto speciale."],
+        male: ["Serve benzina: la casa di cinema ha taniche di scena, piene d'acqua colorata. La gara di {A} finisce qui."]
+      },
+      reclamo: {
+        ok: ["Multa per rumore: il fonico del film dimostra ai commissari che il rombo è aggiunto dopo. {A} passa. ¦ Parola di Oscar.",
+          "Multa per meccanici in ciabatte: la casa di cinema li veste da antichi romani, coi sandali, e {A} passa."],
+        perde: ["Multa per scritta troppo grande: la casa di cinema la paga a {A} e taglia la scuderia al montaggio."],
+        ferito: ["Multa per paraurti storto: il truccatore lo stucca col cerone. {A} corre col muso rosa. ¦ Viene bene in primo piano."],
+        male: ["Multa per sosta lunga: la casa di cinema paga in banconote di scena. La gara di {A} finisce qui."]
+      } },
+    "La Fabbrica di Elicotteri": { tag: "r",
+      caos: {
+        ok: ["Ala rotta: l'elicottero ne cala una nuova col verricello, dritta al suo posto. {A} applaude.",
+          "Coriandoli ovunque sulla pista: l'elicottero abbassa le pale, spazza via e {A} ci vede benissimo."],
+        perde: ["Gomme finite: la fabbrica le paracaduta a {A}, poi vola via a sponsorizzare un'isola."],
+        ferito: ["Si stacca il cofano: ci avvitano il portellone di un elicottero. La macchina di {A} ha un oblò davanti."],
+        male: ["Motore da ricomprare: l'elicottero porta quello nuovo, sbaglia tetto e atterra altrove. {A} torna a casa."]
+      },
+      reclamo: {
+        ok: ["Multa per curva tagliata: il pilota dell'elicottero mostra le foto dall'alto e {A} era in pista.",
+          "Multa per polvere ai box: le pale la soffiano via in un colpo, il commissario si ricrede e {A} passa."],
+        perde: ["Multa per rumore: la fabbrica la paga a {A}, ma dichiara la macchina troppo bassa per i suoi gusti e decolla."],
+        ferito: ["Multa per antenna troppo corta: ci piantano una pala di rotore. La macchina di {A} fa vento ai vicini."],
+        male: ["Multa per elicottero parcheggiato sulla corsia box: nessuno sa spostarlo. La gara di {A} finisce qui."]
+      } },
+    "La Catena di Hamburger": { tag: "r",
+      caos: {
+        ok: ["Serve un bullone introvabile: il fattorino degli hamburger lo porta nel sacchetto, con le patatine, a {A}.",
+          "Radio rotta al muretto: la catena di hamburger presta il microfono degli ordini e {A} si fa sentire forte. ¦ «E da bere?»"],
+        perde: ["Gomme finite: la catena di hamburger le paga a {A}, poi toglie la scuderia dal menù per sempre."],
+        ferito: ["Specchietto staccato: gli hamburger mandano un vassoio lucido. {A} corre col vassoio che traballa. ¦ C'è ancora il ketchup."],
+        male: ["Finita la benzina: alla catena di hamburger hanno solo olio delle patatine. La gara di {A} finisce qui. ¦ Profumava."]
+      },
+      reclamo: {
+        ok: ["Multa per gomme sporche: la catena di hamburger svuota le casse in monetine e {A} salda il conto. ¦ Qualcuna è unta.",
+          "Multa per cofano aperto: il cuoco degli hamburger lo chiude e lo schiaccia sulla piastra. {A} passa."],
+        perde: ["Multa per box sporco: la catena di hamburger la paga a {A} e scappa: ci tiene all'igiene."],
+        ferito: ["Multa per scritta piccola: gli hamburger piazzano sul tetto il loro panino gigante. La macchina di {A} sbanda."],
+        male: ["Multa per olio in pista: alla cassa degli hamburger c'è la fila fino in strada. La gara di {A} finisce qui. ¦ Numero 212."]
+      } },
+    "La Fabbrica di Giocattoli": { tag: "",
+      caos: {
+        ok: ["Volante rotto: la fabbrica presta quello di un'auto a pedali, col clacson che fa «pì». {A} esulta.",
+          "Bulloni finiti: il giocattolaio apre la scatola delle costruzioni e monta tutto a pezzetti. {A} applaude."],
+        perde: ["Ruota rotta: la fabbrica la paga a {A}, poi decide che da domani sponsorizza solo monopattini."],
+        ferito: ["Si stacca l'ala: ne incastrano una fatta di mattoncini gialli. La macchina di {A} perde un pezzo a curva."],
+        male: ["Serve un motore: arriva quello a molla, si scarica dopo tre metri. La gara di {A} finisce qui. ¦ Carica!"]
+      },
+      reclamo: {
+        ok: ["Multa per meccanici tristi: il giocattolaio dà loro un pupazzo che ride, ridono tutti e {A} passa.",
+          "Multa per scritta enorme: la fabbrica la copre di figurine, il commissario le colleziona e {A} passa."],
+        perde: ["Multa per biglie ai box: la fabbrica la paga a {A}, raccoglie le biglie e chiude il rubinetto."],
+        ferito: ["Multa per fanale spento: ci incollano la lucina di un robot giocattolo. La macchina di {A} lampeggia rosa."],
+        male: ["Multa per dadi in corsia: la fabbrica manda soldi del gioco da tavolo e la macchina di {A} va fuori gara."]
+      } },
+    "La Casa Editrice": { tag: "s",
+      caos: {
+        ok: ["Volante rotto: la casa editrice manda il rilegatore, che lo ricuce col filo dei libri e {A} riparte. ¦ Edizione rivista.",
+          "Si rompe un pezzo del motore: l'editore trova il manuale in magazzino e {A} ha la riparazione al primo colpo."],
+        perde: ["Ala spezzata: la casa editrice la paga a {A}, poi dice che la scuderia non vende e chiude la collana."],
+        ferito: ["Finestrino in frantumi: l'editore manda la copertina di un libro. {A} corre col finestrino di cartone. ¦ È un giallo."],
+        male: ["Serve un ricambio: la casa editrice promette che esce in primavera. La gara di {A} finisce qui."]
+      },
+      reclamo: {
+        ok: ["Multa per numero illeggibile: il correttore di bozze lo sistema con la penna rossa e {A} è in regola.",
+          "Indagine sul serbatoio: l'editore legge il regolamento facendo le voci. I commissari, rapiti, assolvono {A}."],
+        perde: ["Multa per linguaggio alla radio: la casa editrice la paga a {A}, poi manda al macero il contratto."],
+        ferito: ["Multa per alettone alto: l'editore taglia le parti di troppo, come fa coi romanzi. {A} corre con mezza ala."],
+        male: ["Multa per sosta lunga: l'editore offre diecimila copie invendute. La gara di {A} finisce qui. ¦ Sono poesie."]
+      } },
+    "La Società Elettrica": { tag: "",
+      caos: {
+        ok: ["Fari spenti nella nebbia: l'elettricista attacca una prolunga e la macchina di {A} brilla come un faro.",
+          "Semaforo rotto in pista: l'elettricista sale sulla scala, lo aggiusta e {A} riparte col verde."],
+        perde: ["Batteria scarica: la società la ricompra a {A}, poi manda la bolletta e se ne va con la luce."],
+        ferito: ["Cavo bruciato: ne tirano uno con un nastro rosso da cantiere. La macchina di {A} trascina una coda."],
+        male: ["Serve ricaricare: la società stacca tutto per lavori programmati dalle otto a sera. {A} va a casa."]
+      },
+      reclamo: {
+        ok: ["Multa per box al buio: l'elettricista accende mille lampadine, il commissario applaude e {A} passa.",
+          "Multa per scintille sotto la macchina: l'elettricista mette il salvavita e {A} ne esce in regola. ¦ Clic."],
+        perde: ["Multa per prolunga in corsia: la società la paga a {A}, stacca la spina e ritira il nome."],
+        ferito: ["Multa per luce posteriore rotta: ci avvitano una lampada da comodino. La macchina di {A} ha il paralume."],
+        male: ["Multa per consumo esagerato: salta il contatore, si spegne anche il motore. La gara di {A} finisce qui."]
+      } },
+    "La Marca di Scarpe Sportive": { tag: "",
+      caos: {
+        ok: ["Gomme consumate: la marca di scarpe ci incolla le sue suole migliori e {A} tiene la curva come un velocista.",
+          "Cavo del cofano spezzato: la marca di scarpe lo chiude coi lacci, doppio nodo, e {A} non ci pensa più."],
+        perde: ["Ala rotta: la marca di scarpe la paga a {A}, poi corre a sponsorizzare un maratoneta e non si volta."],
+        ferito: ["Paraurti perso: le scarpe mandano una suola gigante da vetrina. {A} corre con la suola sul muso. ¦ Numero 98."],
+        male: ["Finita la benzina: le scarpe mandano un paio da corsa e consigliano di spingere. La gara di {A} finisce qui."]
+      },
+      reclamo: {
+        ok: ["Multa per meccanici scalzi: la marca di scarpe li calza tutti in trenta secondi e la multa a {A} salta. ¦ Pure i calzini.",
+          "Multa per sosta troppo veloce: il campione delle scarpe mostra che correre è regolare, e {A} passa."],
+        perde: ["Multa per box in disordine: le scarpe la pagano a {A}, rimettono i soldi nella scatola e se ne vanno."],
+        ferito: ["Multa per fondo rumoroso: le scarpe lo foderano di gommapiuma. La macchina di {A} struscia e molleggia."],
+        male: ["Multa per rumore: la marca offre buoni per scarpe, numero 36. I commissari fermano la gara di {A}."]
+      } },
+    "La Compagnia Telefonica": { tag: "",
+      caos: {
+        ok: ["Radio muta: la compagnia mette tre tacche al muretto e {A} detta le curve chiare come in cucina.",
+          "Si buca il serbatoio: il centralino chiama mille clienti, uno ha il pezzo e {A} riparte."],
+        perde: ["Cuffie rotte: la compagnia le ricompra a {A}, offre un abbonamento e, al secondo «no», riattacca."],
+        ferito: ["Antenna spezzata: ne montano una di una cabina. La macchina di {A} sembra un ripetitore."],
+        male: ["Serve un volante: il numero verde risponde «resti in linea» per tutta la gara. {A} va a casa. ¦ Bip."]
+      },
+      reclamo: {
+        ok: ["Multa per radio rumorosa: la compagnia attiva il silenzioso su tutto il box. Indagine chiusa per {A}.",
+          "Multa per foto mancante sul casco: il tecnico scatta, stampa e incolla al volo. {A} passa il controllo."],
+        perde: ["Multa per chiamate dal muretto: la compagnia la paga a {A}, ma cambia piano tariffario e saluta."],
+        ferito: ["Multa per specchietto mancante: ci incollano un vecchio telefono. La macchina di {A} squilla in curva."],
+        male: ["Multa per sosta lunga, si paga online: nel box di {A} non c'è campo neppure sul tetto. Bandiera nera. ¦ Zero tacche."]
+      } },
+    "La Casa di Profumi": { tag: "",
+      caos: {
+        ok: ["Tubo della benzina bucato: i profumi mandano il loro tubetto d'oro dei flaconi e {A} non perde una goccia.",
+          "Vetro incrinato e opaco: il mastro profumiere lo lucida come una boccetta di lusso e {A} vede benissimo."],
+        perde: ["Gomma a terra: la casa di profumi la paga a {A}, annusa l'aria del box e scappa per sempre. ¦ «Che odore!»"],
+        ferito: ["Si stacca lo specchietto: ci mettono un portacipria. La macchina di {A} corre con uno specchio minuscolo."],
+        male: ["Serbatoio a secco: la casa di profumi fa il pieno di acqua di rose. La gara di {A} finisce qui. ¦ Che profumo."]
+      },
+      reclamo: {
+        ok: ["Multa per puzza di bruciato: la casa di profumi spruzza lavanda sul motore e i commissari assolvono {A}.",
+          "Multa per scritta troppo grande: la casa di profumi la riduce in corsivo da boccetta e {A} è a norma. ¦ Serve la lente."],
+        perde: ["Multa per fumo nero: la casa di profumi la paga a {A}, ma ritira il suo nome: stona con la fragranza."],
+        ferito: ["Multa per cofano graffiato: ci incollano sopra un flacone da esposizione. La macchina di {A} ha la gobba."],
+        male: ["Multa per sosta lunga: i soldi dei profumi sono in francese, a Parigi, con calma. La gara di {A} finisce qui."]
+      } },
+    "La Ditta di Videogiochi": { tag: "",
+      caos: {
+        ok: ["Volante rotto: il programmatore attacca il joystick della sala e la macchina di {A} sorpassa. ¦ Combo!",
+          "Nebbia fitta: la ditta carica la mappa della pista sul tablet e {A} guida il pilota curva dopo curva."],
+        perde: ["Ala rotta: la ditta la paga a {A}, poi passa a sponsorizzare un campionato di draghi."],
+        ferito: ["Manca il cofano: ne montano uno di cartone da fiera. La macchina di {A} ha un mostro disegnato."],
+        male: ["Serve benzina: il pagamento aspetta un aggiornamento da novanta giga. La gara di {A} finisce qui."]
+      },
+      reclamo: {
+        ok: ["Multa per taglio di curva: la ditta fa rivedere tutto al simulatore, i commissari si convincono e {A} passa.",
+          "Multa per clacson da videogioco: il programmatore lo abbassa di un livello. Indagine chiusa per {A}."],
+        perde: ["Multa per musichetta ai box: la ditta la paga a {A}, dice «game over» e spegne il contratto."],
+        ferito: ["Multa per targa mancante: ne stampano una con il punteggio record. La macchina di {A} è piena di zeri."],
+        male: ["Multa per mascotte a pixel sul tetto: per toglierla serve il livello cinquanta. {A} va fuori gara."]
+      } },
+    "Il Salumificio del Paese": { tag: "",
+      caos: {
+        ok: ["Si stacca l'alettone: il salumificio vende tre prosciutti al pubblico e {A} ne compra uno nuovo.",
+          "Si rompe la cinghia: il norcino la rifà con lo spago dei salami, a doppio nodo, e {A} riparte. ¦ Tiene da anni."],
+        perde: ["Bucata la gomma: il salumificio la paga a {A}, si riprende i salami omaggio e saluta per sempre."],
+        ferito: ["Cade lo specchietto: al suo posto il norcino lega un salame. La macchina di {A} dondola a ogni curva. ¦ Guai a chi lo tocca."],
+        male: ["Serve benzina, ma il salumificio paga solo in cotechini. Il distributore rifiuta: la gara di {A} finisce qui."]
+      },
+      reclamo: {
+        ok: ["Multa per odore di stalla: il salumificio mostra il suo salame d'annata, con tanto di timbro. {A} passa.",
+          "Multa per scritta troppo lunga: il norcino la affetta con l'affettatrice alla misura giusta. {A} è a posto."],
+        perde: ["Multa per fumo: il salumificio la paga a {A} e dice che il fumo serve a lui, per la pancetta. Via."],
+        ferito: ["Multa per paraurti che striscia: il norcino lo insacca nella rete del cotechino. {A} corre con l'arrosto."],
+        male: ["Multa per meccanici senza tuta: il salumificio li veste da salame, con lo spago. Gara di {A} finita."]
+      } },
+    "Il Bar Sport": { tag: "",
+      caos: {
+        ok: ["Benzina finita: al Bar Sport fanno il giro col cappello tra i vecchietti e {A} ha il pieno.",
+          "Manca l'alettone: il barista avvita dietro il tavolino da briscola e la macchina di {A} vola."],
+        perde: ["Ala rotta: il bar la paga a {A}, poi scopre che stasera c'è la partita e toglie i soldi per il maxischermo."],
+        ferito: ["Si perde una portiera: montano quella del frigo dei gelati. La macchina di {A} ha il cartello dei ghiaccioli."],
+        male: ["Ala rotta: il bar vuole metterla sul «segno», il ricambista no. La gara di {A} finisce qui."]
+      },
+      reclamo: {
+        ok: ["Multa per sorpasso dubbio: dieci esperti del bar lo spiegano per tre ore e {A} la scampa.",
+          "Multa per sosta lenta: il barista offre il caffè e al bar il tempo non conta mai. {A} passa."],
+        perde: ["Multa per trombetta al muretto: il bar la paga a {A}, litiga sul fuorigioco e sponsorizza le freccette."],
+        ferito: ["Multa per fanale rotto: il barista ci avvita l'insegna al neon. La macchina di {A} lampeggia «GELATI»."],
+        male: ["Multa per tifo in corsia: in cassa al bar c'è solo il biglietto «torno subito». {A} va fuori gara."]
+      } },
+    "La Pizzeria da Asporto": { tag: "",
+      caos: {
+        ok: ["Manca un pezzo di ala: il fattorino la porta in venti minuti, calda nel cartone, e {A} è a posto.",
+          "Vetro appannato e straccio perso: il pizzaiolo lo ripulisce col suo grembiule infarinato e {A} vede benissimo."],
+        perde: ["Finite le gomme: la pizzeria le paga a {A}, annuncia che il forno è rotto e chiude per ferie."],
+        ferito: ["Crepa nella fiancata: il pizzaiolo la sigilla con la mozzarella. La macchina di {A} fila come una margherita. ¦ Con il basilico sul cofano."],
+        male: ["Il fattorino con la tanica sbaglia citofono e gira mezz'ora: la gara di {A} finisce qui. ¦ Via Roma 8 o 18?"]
+      },
+      reclamo: {
+        ok: ["Multa per odore di cipolla: il fattorino mostra che è la cena del meccanico e la finisce. {A} passa.",
+          "Sosta lenta, c'è la multa: il fattorino spiega che dopo trenta minuti è gratis. Vale anche per {A}."],
+        perde: ["Multa per parcheggio storto: la pizzeria la paga a {A} come ultima mancia e ritira i soldi."],
+        ferito: ["Tetto irregolare: il pizzaiolo lo spiana con la pala del forno. {A} corre col tetto a fisarmonica."],
+        male: ["Multa da saldare: la pizzeria la paga in buoni pizza. I commissari, a dieta, fermano la gara di {A}."]
+      } },
+    "La Concessionaria dell'Usato": { tag: "",
+      caos: {
+        ok: ["Ala rotta: il venditore la stacca da un'auto in esposizione, lucida e giura «mai usata». {A} riparte.",
+          "Serve un motorino d'avviamento: ne ha uno di un'unica proprietaria, una signora, e {A} riaccende subito."],
+        perde: ["Gomme da pagare: il venditore le salda a {A}, stima la macchina trecento euro e scappa a cercare di meglio."],
+        ferito: ["Cofano volato: ne montano uno di un furgone del gelato. La macchina di {A} ha il cofano rosa."],
+        male: ["Il pezzo di ricambio «come nuovo» si sbriciola in mano: il venditore non fa resi. {A} chiama il carro."]
+      },
+      reclamo: {
+        ok: ["Multa per macchina troppo vecchia: il venditore gira il contachilometri a parole e convince tutti. {A} esulta.",
+          "Indagine sui documenti: il venditore ne ha un cassetto pieno e ne trova uno giusto per la macchina di {A}."],
+        perde: ["Multa per scarico nero: la concessionaria la paga a {A}, ritira il cartello «in vendita» e se ne va."],
+        ferito: ["Multa per specchietto mancante: ne montano uno da bagno rosa. La macchina di {A} ha l'armadietto."],
+        male: ["Indagine sul telaio: la macchina di {A} è due auto saldate, merce della concessionaria. Gara finita."]
+      } },
+    "L'Autoscuola": { tag: "",
+      caos: {
+        ok: ["Si rompe il freno: l'autoscuola monta i suoi doppi comandi e il pilota di {A} frena alla perfezione.",
+          "Paraurti a pezzi: l'istruttore ne smonta uno dalla sua vettura con la P e lo monta a {A}. ¦ Promosso."],
+        perde: ["Specchietto perso: l'autoscuola ne paga uno a {A}, poi boccia la scuderia e non torna più."],
+        ferito: ["Ala rotta: l'istruttore la rifà coi coni del parcheggio. La macchina di {A} gira con due punte arancioni. ¦ Bocciato, ma carino."],
+        male: ["Cambio rotto: l'autoscuola dice che prima servono venti lezioni di guida. La gara di {A} finisce qui. ¦ La prima è lunedì."]
+      },
+      reclamo: {
+        ok: ["Multa per precedenza mancata: l'istruttore fa il quiz ai commissari, sbagliano tutti e {A} passa.",
+          "Indagine per sorpasso strano: l'istruttore lo ridisegna coi gessetti, è da manuale. {A} esulta."],
+        perde: ["Multa per clacson: l'istruttore la paga a {A}, straccia il contratto e torna ai neopatentati."],
+        ferito: ["Numero non visibile: l'istruttore ci pianta la sua P gigante. La macchina di {A} corre col cartellone."],
+        male: ["Multa per patente scaduta: l'istruttore rispedisce il pilota di {A} a fare i quiz. La gara finisce qui."]
+      } },
+    "La Palestra": { tag: "",
+      caos: {
+        ok: ["Si rompe il cric: l'istruttore solleva di peso la macchina di {A} contando «otto, nove, dieci».",
+          "Finita la benzina: tutta la classe di spinning spinge la macchina di {A} a tempo di musica."],
+        perde: ["Cuffie rotte: la palestra le ricompra a {A}, poi vede la sua merendina e rescinde per motivi etici."],
+        ferito: ["Ala persa: ci montano il bilanciere. La macchina di {A} ha un disco da venti che striscia a sinistra."],
+        male: ["Serve un pezzo di ricambio: l'abbonamento della palestra è scaduto, niente soldi. {A} va negli spogliatoi."]
+      },
+      reclamo: {
+        ok: ["Multa per peso in eccesso: il personal trainer mette la macchina a dieta, toglie il posacenere e {A} passa.",
+          "Indagine sulla sosta fiacca: l'istruttrice fa fare venti piegamenti ai commissari, e {A} è a posto."],
+        perde: ["Multa per urla ai box: la palestra la paga a {A}, dice che la scuderia non si impegna e chiude il rubinetto."],
+        ferito: ["Multa per portiera che sbatte: il trainer la lega con un elastico. La macchina di {A} rimbalza."],
+        male: ["Multa per meccanici scalzi: il trainer vuole pagarla in flessioni, i commissari no. Gara finita per {A}."]
+      } },
+    "Il Ferramenta": { tag: "",
+      caos: {
+        ok: ["Bulloni persi in pista: il ferramenta apre il suo cassettino numero 8 e {A} li ha tutti, precisi.",
+          "Si stacca il cofano: il ferramenta lo fissa con fascette e nastro argentato. {A} riparte più forte."],
+        perde: ["Finite le candele: il ferramenta le vende a {A} a prezzo pieno, poi chiude la saracinesca per sempre."],
+        ferito: ["Manca il tappo dell'olio: il ferramenta mette un tappo da lavandino con la catenella. {A} corre così."],
+        male: ["Serve una vite speciale: il ferramenta la ordina per giovedì. La gara di {A} finisce qui. ¦ Ripassi."]
+      },
+      reclamo: {
+        ok: ["Multa per alettone allentato: il ferramenta lo stringe con la sua chiave gigante e {A} supera l'ispezione.",
+          "Multa per motore senza sigillo: il ferramenta mostra la ricevuta del lucchetto, datata. {A} è in regola."],
+        perde: ["Multa per ruggine: il ferramenta la paga a {A}, si offende per la sua vernice e ritira i soldi."],
+        ferito: ["Specchietto irregolare: il ferramenta lo rimpiazza con un catarifrangente. {A} corre guardando il nulla."],
+        male: ["Multa sulle luci: il ferramenta le collega alla spina da muro. Il filo finisce e la gara di {A} pure."]
+      } },
+    "Il Panificio": { tag: "",
+      caos: {
+        ok: ["Crepa nel paraurti: il fornaio la chiude con l'impasto, lo passa al cannello e {A} ha la crosta antiurto.",
+          "Manca benzina: il panettiere, sveglio dalle tre, baratta un sacco di focaccia col pieno per {A}."],
+        perde: ["Si rompe un'ala: il panificio la paga a {A}, poi il lievito scade e i soldi vanno tutti lì. ¦ Addio."],
+        ferito: ["Si stacca il volante: il fornaio ne impasta uno a ciambella. La macchina di {A} sterza a morsi."],
+        male: ["Il motore va ricomprato ma il fornaio dorme fino a mezzogiorno. La gara di {A} finisce qui. ¦ Zzz."]
+      },
+      reclamo: {
+        ok: ["Multa per odore di bruciato: il fornaio spiega che sono solo i panini sul motore e {A} passa.",
+          "Indagine sull'alettone irregolare: era la pala del pane. La tolgono, infornano due pizze e {A} è in regola."],
+        perde: ["Multa per farina sulla pista: il panificio la paga a {A}, ma non vuole più il suo nome tra le ruote."],
+        ferito: ["Multa per faro rotto: ci incastrano una pagnotta. La macchina di {A} guarda la pista con un occhio di pane."],
+        male: ["Multa per tettuccio di lamiera: nella cassa del forno ci sono solo briciole. {A} resta ai box."]
+      } },
+    "La Farmacia": { tag: "",
+      caos: {
+        ok: ["Radiatore che perde: il farmacista ci mette il cerotto impermeabile e la macchina di {A} tiene.",
+          "Gomma bucata e cassa vuota: la farmacia rompe il barattolo delle caramelle per la tosse e paga a {A}."],
+        perde: ["Ala crepata: la farmacia la paga a {A}, poi appende «chiuso per inventario» e non riapre più."],
+        ferito: ["Si stacca un parafango: il farmacista lo fascia con tre rotoli di garza. {A} corre con la mummia. ¦ Fa paura ai rivali per simpatia."],
+        male: ["Serve la benzina: il farmacista vuole la ricetta del medico. Nessuna ricetta, e la gara di {A} finisce qui."]
+      },
+      reclamo: {
+        ok: ["Multa per fumo dal motore: il farmacista spiega che è un suffumigio per il pilota raffreddato. {A} passa.",
+          "Multa per peso in eccesso: il farmacista pesa la macchina sulla sua bilancia, e {A} rientra al grammo."],
+        perde: ["Multa per pilota agitato: la farmacia la paga a {A}, consiglia la camomilla e ritira i soldi."],
+        ferito: ["Faro rotto: il farmacista ci mette la sua croce verde. {A} corre lampeggiando verde da un lato solo."],
+        male: ["Multa da pagare: il farmacista scrive l'assegno a modo suo, illeggibile. Respinto, e {A} va a casa."]
+      } },
+    "L'Agenzia di Viaggi": { tag: "",
+      caos: {
+        ok: ["Ala rotta: l'agente prenota un ricambio «tutto compreso», con colazione inclusa, e {A} esulta.",
+          "Finita la benzina: l'agenzia vende a {A} un pacchetto last minute col pieno incluso. ¦ Sola andata."],
+        perde: ["Cuffie rotte: l'agenzia le ricompra a {A} e poi la titolare parte per le Maldive senza biglietto di ritorno."],
+        ferito: ["Si stacca il cofano: ci legano sopra una valigia rigida. La macchina di {A} sembra in vacanza."],
+        male: ["Il pezzo di ricambio c'è, ma l'agenzia l'ha mandato a Tenerife in pensione completa. {A} torna a casa."]
+      },
+      reclamo: {
+        ok: ["Multa per scorciatoia sull'erba: l'agente la chiama «escursione facoltativa», col dépliant, e {A} passa.",
+          "Multa per ritardo alla ripartenza: l'agenzia mostra la clausola «salvo imprevisti» e {A} si salva."],
+        perde: ["Multa per rumore: l'agenzia la paga a {A}, poi scopre che le vacanze in montagna rendono di più."],
+        ferito: ["Multa per targa coperta: ci appiccicano un adesivo «I love Rimini». La macchina di {A} è una cartolina."],
+        male: ["Multa per bagagli sul tetto: l'agenzia ha solo buoni crociera per pagarla. La gara di {A} finisce qui."]
+      } },
+    "Il Vivaio": { tag: "",
+      caos: {
+        ok: ["Si sgancia il cofano: il vivaista lo lega col filo da innesto, ben stretto, e la macchina di {A} vola.",
+          "Motore che scotta e niente acqua: il vivaio arriva con l'annaffiatoio e {A} riparte fresco come un basilico."],
+        perde: ["Ala spezzata: il vivaio la ricompra a {A}, poi decide di puntare sui nani da giardino e saluta."],
+        ferito: ["Buco nella fiancata: il vivaista ci pianta un cespuglio. La macchina di {A} corre con la siepe. ¦ Fiorisce al terzo giro."],
+        male: ["Soldi delle gomme spesi in concime: il vivaio manda un sacco al posto del treno di gomme. Gara di {A} finita."]
+      },
+      reclamo: {
+        ok: ["Multa per scritta troppo vistosa: il vivaista la copre di edera finta, discretissima, e {A} passa.",
+          "Multa per box senza verde: il vivaio ci porta una foresta di cactus e {A} è in regola."],
+        perde: ["Multa per olio in pista: il vivaio la paga a {A}, si porta via le sue piantine e i soldi."],
+        ferito: ["Specchietto mancante: il vivaista ci attacca un sottovaso lucido. {A} corre riflettendo il cielo."],
+        male: ["Indagine per lumache sull'asfalto: erano nei vasi del vivaio. I commissari chiudono la gara di {A}."]
+      } },
+    "La Lavanderia": { tag: "",
+      caos: {
+        ok: ["Olio sul parabrezza: la lavandaia lo smacchia in un colpo e la macchina di {A} vede il mondo.",
+          "Telone strappato: la signora della lavanderia lo rammenda e lo stira col vapore. {A} è impeccabile."],
+        perde: ["Gomme da pagare: la lavanderia salda a {A}, poi trova i suoi calzini e rompe il contratto."],
+        ferito: ["Ala persa: montano l'asse da stiro. La macchina di {A} corre con due gambe di ferro che penzolano."],
+        male: ["Il serbatoio di ricambio è finito in lavatrice a novanta gradi: ora è da bambola. {A} è fuori gara."]
+      },
+      reclamo: {
+        ok: ["Multa per numero sporco: la lavandaia lo sbianca e il commissario si mette gli occhiali da sole. {A} esulta.",
+          "Indagine sui calzini stesi al muretto: la lavanderia prova che erano bandiere pulite. {A} è a posto."],
+        perde: ["Multa per tute macchiate: la lavanderia la paga a {A}, si arrende e torna alle tovaglie."],
+        ferito: ["Multa per scarico che sporca: ci legano un sacco di bucato. La macchina di {A} ha la pancia."],
+        male: ["Multa per schiuma in pista: la lavatrice del muretto ha traboccato. Sbanda tutto e {A} finisce fuori."]
+      } },
+    "La Gelateria": { tag: "",
+      caos: {
+        ok: ["Motore in ebollizione: la gelateria rovescia la vaschetta del ghiaccio e {A} riparte freddo come un sorbetto.",
+          "Gomma da pagare: il gelataio vende mille coni agli spalti e {A} ha il treno nuovo. ¦ Pistacchio a ruba."],
+        perde: ["Cuffie nella panna: la gelateria le ricompra a {A}, mette «chiuso per inverno» e se ne va."],
+        ferito: ["Serve un bullone: il gelataio usa la sua paletta come leva. La macchina di {A} ha un parafango a cucchiaio."],
+        male: ["Il gelataio porta al posto della benzina un secchio di limone. La gara di {A} finisce qui. ¦ Rinfrescante."]
+      },
+      reclamo: {
+        ok: ["Multa per carrozzeria appiccicosa: il gelataio assaggia il cofano, è nocciola e non colla. {A} passa.",
+          "Multa per sosta lenta: il gelataio dimostra che con quel caldo si scioglie pure la fretta. {A} passa."],
+        perde: ["Multa per musica ai box: la gelateria la paga a {A} e si porta via il carretto coi soldi."],
+        ferito: ["Fanale rotto: il gelataio ci incastra un cono di cialda. La macchina di {A} perde briciole."],
+        male: ["Multa da pagare in agosto: il gelataio offre coni, che si sciolgono in mano. La gara di {A} finisce qui."]
+      } },
+    "Il Caseificio": { tag: "",
+      caos: {
+        ok: ["Gomma persa: il casaro monta una forma di stagionato e la macchina di {A} rotola che è un piacere.",
+          "Cavo rotto: il casaro tira la mozzarella, lega tutto con un filo lungo un metro e la macchina di {A} riparte."],
+        perde: ["Ala spaccata: il caseificio la ripaga a {A}, poi le mucche si mettono in ferie e i soldi finiscono."],
+        ferito: ["Sportello volato: ci mettono l'asse di legno per stagionare. La macchina di {A} porta due caciotte."],
+        male: ["Ricambi da pagare: il casaro offre solo ricotta fresca e il magazzino dice no. La gara di {A} finisce qui."]
+      },
+      reclamo: {
+        ok: ["Indagine sulla puzza del box: il casaro fa assaggiare la causa ai commissari, che capiscono e {A} passa.",
+          "Multa per liquido sospetto in pista: è siero di latte, innocuo. Il casaro lo dimostra bevendolo. {A} esulta."],
+        perde: ["Multa per forme di formaggio ai box: il caseificio la paga a {A}, ricarica le forme e se ne va."],
+        ferito: ["Multa per paraurti allentato: il casaro lo cinge con lo spago da provolone. La macchina di {A} sembra appesa."],
+        male: ["Indagine sul serbatoio: dentro c'è il latte del mattino. Il motore fa il burro e {A} si ritira."]
+      } },
+    "La Cantina Sociale": { tag: "",
+      caos: {
+        ok: ["Si rompe l'alettone: i soci votano, vendono una damigiana e {A} ne compra uno nuovo.",
+          "Tappo del serbatoio perso: la cantina ci infila un sughero perfetto e {A} non perde una goccia."],
+        perde: ["Gomme finite: i soci della cantina le pagano a {A}, litigano sul conto e tolgono i soldi."],
+        ferito: ["Buco nella marmitta: la cantina la rifà con un imbuto. La macchina di {A} suona come un trombone. ¦ La banda lo vuole alla festa."],
+        male: ["Il trattore della cantina coi ricambi si mette di traverso in vendemmia. La gara di {A} finisce qui."]
+      },
+      reclamo: {
+        ok: ["Multa per pilota che odora di mosto: la cantina prova che è solo succo d'uva e {A} esulta.",
+          "Multa sulle misure dell'ala: il cantiniere la misura a damigiane, i commissari rinunciano e {A} passa."],
+        perde: ["Multa per chiasso: la cantina la paga a {A}, convoca i soci e delibera di andarsene."],
+        ferito: ["Paraurti staccato: il cantiniere lo regge con un cerchio da tino. La macchina di {A} pare una damigiana."],
+        male: ["La multa va approvata dall'assemblea dei soci, che si riunisce a marzo. La gara di {A} finisce qui. ¦ Manca il numero legale."]
+      } },
+    "La Falegnameria": { tag: "",
+      caos: {
+        ok: ["Ala rotta: il falegname ne pialla una di noce, la leviga a mano e la macchina di {A} profuma di bosco.",
+          "Volante perso: il falegname ne tornisce uno di ciliegio in un minuto. Il pilota di {A} non lo molla più."],
+        perde: ["Gomme da pagare: il falegname le salda a {A}, gli cade la matita dall'orecchio e va in pensione."],
+        ferito: ["Portiera staccata: ci avvitano l'anta di un armadio. La macchina di {A} si apre col pomello."],
+        male: ["Serve un motore: il falegname ne scolpisce uno in legno, bellissimo. Non parte, e {A} va a casa."]
+      },
+      reclamo: {
+        ok: ["Multa per alettone troppo alto: il falegname lo accorcia di due dita, a occhio, preciso. {A} è in regola.",
+          "Indagine sul fondo storto: il falegname ci passa la livella, la bolla è al centro e {A} passa."],
+        perde: ["Multa per trucioli in corsia: la falegnameria la paga a {A} e torna a fare sedie per le sagre."],
+        ferito: ["Multa per paraurti pericoloso: il falegname lo rifà di sughero. La macchina di {A} perde i pezzi a pizzichi."],
+        male: ["Multa per chiodi sporgenti: il falegname insiste che è a incastro, ma si smonta tutto. {A} è fuori."]
+      } },
+    "L'Impresa di Pulizie": { tag: "",
+      caos: {
+        ok: ["Vetro coperto di fango: la squadra delle pulizie lo lucida in un lampo e il pilota di {A} vede benissimo.",
+          "Olio sul sedile e tuta rovinata: la ditta delle pulizie smacchia, paga la tuta nuova e {A} brilla."],
+        perde: ["Si rompe un'ala: l'impresa la ricompra a {A}, pianta il cartello «pericolo» ai box e non torna più."],
+        ferito: ["Manca il parafango: la squadra lo rattoppa con un secchio rosso. La macchina di {A} corre col secchio."],
+        male: ["Pavimento del box lucidato a specchio: i meccanici di {A} pattinano e non montano le gomme. Gara finita."]
+      },
+      reclamo: {
+        ok: ["Multa per box sporco: la squadra lucida pure le scarpe del commissario, che ci si specchia. {A} passa.",
+          "Multa per carrozzeria opaca: passa la lucidatrice, il commissario si pettina nel riflesso e libera {A}."],
+        perde: ["Multa per rumore: la ditta delle pulizie la paga a {A}, ripiega il mocio e ritira i soldi."],
+        ferito: ["Adesivo abusivo: la squadra lo raschia così forte che la macchina di {A} resta senza vernice. ¦ Ora è tutta argento."],
+        male: ["Multa per schiuma in pista: la squadra aveva lavato la macchina di {A} in griglia. La gara finisce qui."]
+      } },
+    "Il Negozio di Animali": { tag: "",
+      caos: {
+        ok: ["Bullone caduto nella ghiaia: il criceto del negozio lo trova e lo porta in guancia a {A}. ¦ Bravo criceto.",
+          "Cavo rotto: la negoziante usa un guinzaglio allungabile, lo annoda e la macchina di {A} è come nuova."],
+        perde: ["Gomme da pagare: il negozio salda a {A}, poi un pappagallo grida «basta soldi» e il padrone ubbidisce."],
+        ferito: ["Finestrino rotto: ci montano il vetro di un acquario. La macchina di {A} ha un pesce disegnato."],
+        male: ["Serve un radiatore: i soldi sono andati in crocchette per un cucciolo goloso. La gara di {A} finisce qui."]
+      },
+      reclamo: {
+        ok: ["Multa per tartaruga ai box: il negoziante la dichiara meccanico lento, con tanto di casco. {A} passa.",
+          "Indagine sul rumore: il pappagallo imita il motore davanti ai giudici. Colpevole lui, {A} passa."],
+        perde: ["Multa per peli di coniglio in pista: il negozio la paga a {A}, riprende il coniglio e se ne va."],
+        ferito: ["Multa per specchietto pendente: lo legano con un collare antipulci. La macchina di {A} profuma di cane."],
+        male: ["Indagine sul cofano: dentro dorme un gatto del negozio e non si sveglia nessuno. {A} resta ai box."]
+      } },
+    "L'Hotel sul Mare": { tag: "",
+      caos: {
+        ok: ["Ala rotta: l'hotel affitta una camera in più vista mare e coi soldi {A} ne monta una nuova.",
+          "Il pilota di {A} crolla dal sonno: l'hotel gli porta la colazione al volante e torna pimpante. ¦ Cornetto!"],
+        perde: ["Gomma a terra: l'hotel la paga a {A}, appende «completo» e chiude fino a primavera."],
+        ferito: ["Sedile sfondato: il portiere ci piazza una sdraio. La macchina di {A} corre con lo schienale a righe. ¦ Manca solo l'ombrellone."],
+        male: ["Il conto della benzina arriva al portiere di notte, che dorme: serbatoio vuoto, gara di {A} finita."]
+      },
+      reclamo: {
+        ok: ["Multa per asciugamani sul cofano: l'hotel giura che è la divisa balneare, e {A} la spunta.",
+          "Multa per parcheggio abusivo: il portiere mostra il cartello «riservato ai clienti» e {A} non paga."],
+        perde: ["Multa per rumore dopo le due: l'hotel la paga a {A} e disdice: i clienti volevano dormire."],
+        ferito: ["Numero illeggibile: il portiere ci attacca il portachiavi della stanza 12. {A} corre con la zavorra."],
+        male: ["Multa sul peso: l'hotel ha lasciato il minibar a bordo. I commissari chiudono la gara di {A}."]
+      } },
+    "La Tipografia": { tag: "",
+      caos: {
+        ok: ["Numero strappato: il tipografo lo ristampa a tre colori, ancora fresco d'inchiostro, sulla macchina di {A}.",
+          "Ala rotta: in tipografia incollano cento volantini pressati e la macchina di {A} è più dura di prima."],
+        perde: ["Cuffie rotte: la tipografia le ricompra a {A}, ma finisce il toner e il contratto finisce con lui."],
+        ferito: ["Si stacca il cofano: ne fanno uno in cartoncino patinato. La macchina di {A} si piega al vento."],
+        male: ["Ricambio da pagare: il tipografo ha stampato i soldi solo per finta, sul volantino. {A} va a casa."]
+      },
+      reclamo: {
+        ok: ["Multa per scritta troppo grande: il tipografo la ristampa in corpo otto, col righello, e {A} passa.",
+          "Indagine sull'ala troppo larga: il tipografo, che ha stampato il regolamento, trova un refuso. {A} passa."],
+        perde: ["Multa per volantini in pista: la tipografia la paga a {A} e riporta le bozze a casa per sempre."],
+        ferito: ["Multa per targa illeggibile: ci incollano un biglietto da visita. La macchina di {A} lo perde a metà."],
+        male: ["Multa per volantini: la tipografia stampa la ricevuta con la data sbagliata, scade tutto. {A} va fuori."]
+      } },
+    "La Fabbrica di Materassi": { tag: "",
+      caos: {
+        ok: ["Sedile rotto: la fabbrica di materassi ne taglia uno di memory su misura e il pilota di {A} è comodo.",
+          "Sospensione andata: l'operaio ci infila una molla da materasso e la macchina di {A} salta i cordoli."],
+        perde: ["Ala spaccata: la fabbrica la paga a {A}, poi dice che ha perso il sonno e ritira i soldi."],
+        ferito: ["Paraurti perso: l'operaio ci lega un cuscino. La macchina di {A} corre col guanciale a penzoloni."],
+        male: ["I meccanici provano il materasso omaggio, cento notti gratis, e non si svegliano: gara di {A} finita. ¦ Sognano la vittoria."]
+      },
+      reclamo: {
+        ok: ["Multa per rimbalzo pericoloso: la fabbrica fa provare le molle al commissario, che dorme, e {A} passa.",
+          "Multa per urti alle barriere: il materassaio dimostra che le barriere erano sue, e {A} non paga."],
+        perde: ["Multa per chiasso: la fabbrica di materassi la paga a {A} e va a sponsorizzare il silenzio."],
+        ferito: ["Alettone duro: il materassaio lo imbottisce di lana. La macchina di {A} corre gonfia da un lato."],
+        male: ["Multa da pagare: la fabbrica offre dodici comode rate di doghe. I commissari stoppano la gara di {A}."]
+      } },
+    "La Scuola di Ballo": { tag: "r",
+      caos: {
+        ok: ["Gomme da cambiare: le ballerine lo fanno a ritmo di mazurka, un due tre, e {A} batte il tempo.",
+          "Ala rotta: il maestro la solleva come una dama, la riattacca col casqué e la macchina di {A} vola."],
+        perde: ["Cofano perso: la scuola lo ripaga a {A}, poi il maestro si offende per i passi dei meccanici e va."],
+        ferito: ["Sportello andato: ci appendono uno specchio della sala prove. La macchina di {A} si guarda ballare."],
+        male: ["Serve un motore: la scuola ha investito tutto in scarpette lucide. La gara di {A} finisce in un inchino."]
+      },
+      reclamo: {
+        ok: ["Multa per zig zag: il maestro dimostra che era un tango, con la rosa in bocca. {A} passa.",
+          "Indagine per urla al muretto: la maestra spiega che contava il tempo. Archiviato, e {A} batte le mani."],
+        perde: ["Multa per danze in corsia box: la scuola la paga a {A}, fa la riverenza e se ne va per sempre."],
+        ferito: ["Multa per musica alta: il maestro infila il tutù nello scarico. La macchina di {A} tossisce rosa."],
+        male: ["Multa per trenino ai box: sono in quaranta e non si fermano più. Bandiera nera e {A} va a casa."]
+      } },
+    "La Discoteca": { tag: "r",
+      caos: {
+        ok: ["Fari spenti di colpo: la discoteca presta il faro della pista da ballo e la macchina di {A} brilla.",
+          "Cuffie rotte al muretto: il deejay parla nel microfono, tutta la pista sente e {A} detta gli ordini."],
+        perde: ["Gomma bucata: la discoteca la paga a {A}, si accorge che è lunedì e se la svigna."],
+        ferito: ["Manca lo specchietto: ci attaccano un pezzo della palla a specchi. {A} corre lanciando lampi. ¦ Un faro d'autore."],
+        male: ["Motore da ricomprare, soldi nel privé: il buttafuori non fa entrare {A}. La gara finisce qui."]
+      },
+      reclamo: {
+        ok: ["Multa per volume: il deejay mette un lento, i commissari ballano abbracciati e {A} esulta.",
+          "Multa per troppa gente ai box: il buttafuori ne lascia solo tre, con timbro sulla mano. {A} passa."],
+        perde: ["Multa per fumo finto: la discoteca la paga a {A}, spegne le luci e chiude i conti."],
+        ferito: ["Numero poco leggibile: il deejay ci incolla un neon rosa. La macchina di {A} ha un tubo che pende."],
+        male: ["Multa per lucine abusive: la discoteca accende anche il fumo, il pilota di {A} non vede e va nella ghiaia."]
+      } },
+    "Lo Studio Dentistico": { tag: "",
+      caos: {
+        ok: ["Buco nel paraurti: il dentista lo ottura col trapano e la macchina di {A} non sente più niente. ¦ Sciacqui.",
+          "Bullone storto: il dentista lo estrae con la pinza, senza far male, e la macchina di {A} riparte."],
+        perde: ["Ala rotta: lo studio la paga a {A}, poi il dentista vede il conto e non manda più fattura né soldi."],
+        ferito: ["Manca il muso: ci montano una dentiera gigante da esposizione. La macchina di {A} sorride storta."],
+        male: ["Ricambio da pagare: lo studio propone il pagamento in venti rate, il magazzino no. {A} va a casa."]
+      },
+      reclamo: {
+        ok: ["Multa per linguaccia del pilota: il dentista giura che mostrava un molare cariato. {A} passa.",
+          "Indagine sul disegno di denti sul casco: il dentista dice che è prevenzione e {A} è in regola."],
+        perde: ["Multa per trapano ai box: lo studio la paga a {A}, poi annuncia che torna alle carie, più tranquille."],
+        ferito: ["Multa per cofano che balla: lo fissano con l'apparecchio. La macchina di {A} ha i ferretti."],
+        male: ["Multa per gas di scarico: il dentista ha provato l'anestesia e dorme sulla poltrona. {A} va fuori gara."]
+      } },
+    "Il Negozio di Biciclette": { tag: "",
+      caos: {
+        ok: ["Gomma a terra: il ciclista tira fuori la toppa e il mastice, la gonfia a pompa e {A} riparte.",
+          "Catena del cancello box incastrata: il meccanico di bici la sblocca con l'olio e {A} può uscire."],
+        perde: ["Cuffie rotte: il negozio le ricompra a {A}, poi torna a sponsorizzare le gare in salita."],
+        ferito: ["Fanale rotto: ci montano quello di bicicletta con la dinamo. La macchina di {A} fa luce solo in corsa."],
+        male: ["Ruota da rifare: in negozio ci sono solo ruote da bambino, con le rotelle. {A} torna a casa. ¦ Din."]
+      },
+      reclamo: {
+        ok: ["Multa per frenata lunga: il ciclista regola i freni col cacciavite, li prova e {A} ne esce in regola.",
+          "Multa per assenza di campanello: il negoziante avvita il suo, lo suona al commissario e {A} passa."],
+        perde: ["Multa per manubrio al muretto: il negozio la paga a {A}, ma chiude per la pausa pranzo, per sempre."],
+        ferito: ["Multa per specchietto rotto: avvitano uno da bici, tondo. La macchina di {A} guarda indietro da un bottone."],
+        male: ["Multa per il portapacchi sul tetto: è fissato con la brugola che non si trova. La gara di {A} finisce qui."]
+      } },
+    "Il Negozio di Dischi": { tag: "r",
+      caos: {
+        ok: ["Coprimozzo volato via: il negozio di dischi ci avvita un quarantacinque giri e la macchina di {A} fa scena.",
+          "Cuffie rotte al muretto: il negoziante presta quelle della cabina d'ascolto e {A} sente persino il respiro. ¦ Che bassi."],
+        perde: ["Ala spezzata: il negozio di dischi la paga a {A}, poi cambia lato e passa a una banda di paese."],
+        ferito: ["Fanale rotto: il negoziante ci mette la palla a specchi. {A} corre con un occhio da discoteca. ¦ Sabato sera."],
+        male: ["Serve benzina: il negozio di dischi ha l'incasso del mese, quattro euro. La gara di {A} finisce qui."]
+      },
+      reclamo: {
+        ok: ["Multa per motore rumoroso: il negoziante prova che è in perfetto si bemolle e i commissari applaudono {A}.",
+          "Multa per olio in pista: il negozio di dischi vende un vinile rarissimo e {A} paga il conto."],
+        perde: ["Multa per radio troppo alta: il negozio di dischi la paga a {A}, poi dice che il rock è finito e saluta."],
+        ferito: ["Multa per alettone tagliente: lo coprono con le custodie dei dischi. La macchina di {A} sbatacchia."],
+        male: ["Indagine per musica ai box: il negoziante mette il disco a tutto volume. La gara di {A} finisce qui. ¦ Era il suo preferito."]
+      } },
+    "La Ditta di Fuochi d'Artificio": { tag: "r",
+      caos: {
+        ok: ["Nebbia sulla pista: il fochista lancia tre razzi colorati, si vede tutto e {A} applaude.",
+          "Ala rotta: la ditta paga il pezzo nuovo con l'incasso del Capodanno e la macchina di {A} è a posto."],
+        perde: ["Gomme finite: la ditta le paga a {A}, poi se ne va a una sagra che paga di più. ¦ Col botto."],
+        ferito: ["Si stacca l'ala: ci fissano il telaio di una girandola. La macchina di {A} gira la testa a tutti."],
+        male: ["Serve benzina: la ditta ha speso tutto nel gran finale di Capodanno. {A} va a casa."]
+      },
+      reclamo: {
+        ok: ["Multa per box grigio e triste: la ditta lancia stelle d'oro, il commissario sorride e {A} passa.",
+          "Multa per scarico fumoso: il fochista mostra che il suo fumo è rosa e profumato. {A} passa l'esame."],
+        perde: ["Multa per scintille ai box: la ditta la paga a {A} e giura di lavorare solo ai matrimoni."],
+        ferito: ["Multa per numero sbiadito: lo ridipingono con vernice da festa. La macchina di {A} brilla di viola."],
+        male: ["Multa per un razzo partito dal muretto: i commissari sequestrano tutto. La gara di {A} finisce qui."]
+      } },
+    "Il Fioraio": { tag: "",
+      caos: {
+        ok: ["Ala che balla: il fioraio la fissa col filo di ferro delle corone, stretta stretta, e {A} non la perde più.",
+          "Radiatore a secco: il fioraio arriva con l'annaffiatoio, lo riempie fino all'orlo e {A} non fuma più. ¦ Ora fiorisce."],
+        perde: ["Gomma bucata: il fioraio la paga a {A}, sfoglia una margherita, esce «non ti finanzio» e se ne va."],
+        ferito: ["Manca il cofano: il fioraio lo copre con una composizione. {A} corre con un'aiuola sul muso. ¦ Arrivano le api."],
+        male: ["Finita la benzina: il fioraio ha speso tutto in tulipani. La gara di {A} finisce qui. ¦ Bellissimi, però."]
+      },
+      reclamo: {
+        ok: ["Multa per puzza di gomma: il fioraio riempie il box di gelsomini, i commissari annusano e assolvono {A}.",
+          "Multa per scritta troppo grande: il fioraio la copre con un'edera finta, quanto basta, e {A} è a norma."],
+        perde: ["Multa per rumore: il fioraio la paga a {A}, ma le sue orchidee sono sotto shock e lui si ritira."],
+        ferito: ["Multa per specchietto mancante: il fioraio ci mette un sottovaso lucido. {A} corre col sottovaso che gocciola."],
+        male: ["Multa per foglie in pista: il fioraio paga con un mazzo di cardi. La gara di {A} finisce qui. ¦ Pungevano."]
+      } },
+    "L'Apicoltura": { tag: "",
+      caos: {
+        ok: ["Crepa nell'ala: l'apicoltore la sigilla con la cera d'api, liscia come nuova. {A} esulta.",
+          "Visiera appannata dalla pioggia: l'apicoltrice presta il suo velo e la cera antigoccia. {A} applaude."],
+        perde: ["Serve un fanale: l'apicoltura lo paga a {A}, poi le api sciamano e lo sponsor le insegue lontano."],
+        ferito: ["Si stacca lo specchietto: lo incollano col miele. La macchina di {A} ha uno specchio appiccicoso e storto."],
+        male: ["Serve benzina: lo sponsor paga in barattoli di miele, il benzinaio è a dieta. {A} va a casa."]
+      },
+      reclamo: {
+        ok: ["Multa per meccanici assonnati: l'apicoltore offre cucchiaini di miele, si svegliano tutti e {A} passa.",
+          "Multa per fumo al box: l'apicoltore spiega che è il suo affumicatore, innocuo. {A} ne esce in regola."],
+        perde: ["Multa per ape in corsia box: l'apicoltura la paga a {A} e porta via l'ape, offesa, per sempre."],
+        ferito: ["Multa per vernice scrostata: la coprono a cera gialla. La macchina di {A} profuma di candela e cola."],
+        male: ["Multa per uno sciame sul cofano: il commissario non si avvicina e sventola bandiera nera per {A}."]
+      } },
+    "Il Ristorante di Sushi": { tag: "",
+      caos: {
+        ok: ["Bullone caduto in un buco stretto: il maestro del sushi lo pesca con le bacchette e {A} riparte subito.",
+          "Cavo della radio tranciato: il cuoco del sushi lo avvolge con l'alga, preciso, e {A} torna a farsi sentire. ¦ Tiene il mare."],
+        perde: ["Ala rotta: il sushi la paga a {A}, poi si inchina tre volte e chiude il conto per sempre."],
+        ferito: ["Paraurti perso: il sushi monta la sua barca da portata. La macchina di {A} ha una prua di legno sul muso."],
+        male: ["Serve benzina: il ristorante di sushi manda salsa di soia. La gara di {A} finisce qui. ¦ Era pure quella salata."]
+      },
+      reclamo: {
+        ok: ["Multa per box sporco: lo chef del sushi lo pulisce così bene che ci si potrebbe servire il pesce. {A} passa.",
+          "Multa per peso eccessivo: lo chef affetta il sedile come un sashimi e la macchina di {A} rientra nel peso."],
+        perde: ["Multa per odore di fritto: il sushi la paga a {A} e si offende: loro servono solo pesce crudo."],
+        ferito: ["Multa per vetro rotto: lo chiudono con la stuoia per arrotolare. {A} corre sbirciando tra le stecche."],
+        male: ["Multa per sosta lunga: il sushi offre abbonamenti a pranzo. I commissari fermano la gara di {A}."]
+      } },
+    "Il Campeggio": { tag: "",
+      caos: {
+        ok: ["Ala rotta: il campeggiatore la rimette con i picchetti della tenda, tirati bene. {A} esulta.",
+          "Pioggia sul muretto: il campeggio monta una veranda in un attimo e {A} salva radio e cuffie."],
+        perde: ["Gomme da comprare: il campeggio le paga a {A}, poi piega le tende e va al mare. ¦ Ferie."],
+        ferito: ["Si rompe il parabrezza: ci tendono la zanzariera di una tenda. La macchina di {A} ha la cerniera."],
+        male: ["Serve un motore: in campeggio c'è solo il fornelletto, che scalda il caffè. {A} torna a casa."]
+      },
+      reclamo: {
+        ok: ["Multa per box senza estintore: il campeggio porta il suo, da roulotte, col timbro. {A} passa.",
+          "Multa per rumore nell'ora del riposo: il direttore del campeggio impone silenzio e {A} ne esce bene."],
+        perde: ["Multa per salsicce arrosto ai box: il campeggio la paga a {A}, spegne la brace e smonta le tende."],
+        ferito: ["Multa per targa mancante: ne fanno una con un tagliere da pic-nic. La macchina di {A} sa di salame."],
+        male: ["Multa per roulotte in corsia box: non parte e non si sposta. La gara di {A} finisce qui."]
+      } },
+    "Il Centro Estetico": { tag: "",
+      caos: {
+        ok: ["Carrozzeria scrostata a chiazze: l'estetista la ripassa con lo smalto rosso e {A} splende come nuova.",
+          "Bullone piccino nel motore: l'estetista lo pesca con la pinzetta delle sopracciglia e {A} riparte."],
+        perde: ["Ala spezzata: il centro estetico la paga a {A}, poi prende appuntamento altrove e non richiama."],
+        ferito: ["Manca il parafango: l'estetista lo rifà con unghie finte incollate. {A} corre col parafango che perde pezzi."],
+        male: ["Finita la benzina: al centro estetico c'è solo acetone e tanta buona volontà. La gara di {A} finisce qui."]
+      },
+      reclamo: {
+        ok: ["Multa per macchina sporca: il centro estetico le fa uno scrub completo, con cetrioli sui fari, e {A} passa.",
+          "Multa per rumore: l'estetista mette musica zen e una candela, i commissari si rilassano e archiviano {A}. ¦ Dormono."],
+        perde: ["Multa per box disordinato: il centro estetico la paga a {A} e toglie il nome: gli fa venire le rughe."],
+        ferito: ["Multa per spigolo sporgente: l'estetista lo leviga con la lima finché resta un buco nel cofano di {A}."],
+        male: ["Multa per box in ritardo: la titolare ha la maschera sul viso e non sente. La gara di {A} finisce qui."]
+      } },
+    "L'Agriturismo": { tag: "",
+      caos: {
+        ok: ["Volante rotto: il contadino porta quello del trattore, grande e comodo, e {A} esulta.",
+          "Anatre in fila in pista: la contadina le richiama col secchio del mangime e {A} riparte."],
+        perde: ["Faro rotto: l'agriturismo lo paga a {A}, poi torna ai matrimoni con la tavolata lunga."],
+        ferito: ["Manca il paraurti: ci legano uno steccato. La macchina di {A} porta davanti il recinto dei polli."],
+        male: ["Serve benzina: l'agriturismo offre il suo olio buono, il motore non gradisce. {A} va a casa."]
+      },
+      reclamo: {
+        ok: ["Multa per meccanici a digiuno: la cuoca porta lasagne per tutti, mangiano ai box e {A} passa.",
+          "Multa per fango sulla macchina: il contadino la lava col getto dell'orto, lucida. {A} passa l'esame."],
+        perde: ["Multa per gallina al muretto: l'agriturismo la paga a {A}, si riprende la gallina e se ne va."],
+        ferito: ["Multa per tubo di scarico rotto: ne infilano uno di stufa a legna. La macchina di {A} fuma come un camino."],
+        male: ["Multa per il pagliaio nel box: per toglierlo serve tutta la mietitura. La gara di {A} finisce qui."]
+      } },
+    "Il Teatro Comunale": { tag: "r",
+      caos: {
+        ok: ["Alettone distrutto: il macchinista del teatro ne lega uno nuovo con le corde del sipario e {A} riparte.",
+          "Cuffie mute al muretto: il suggeritore del teatro si mette nella buca e sussurra le curve per {A}. ¦ Mai una battuta persa."],
+        perde: ["Gomme finite: il teatro le paga a {A}, poi cala il sipario sulla sponsorizzazione, con inchino."],
+        ferito: ["Sedile rotto: il teatro porta un trono da tragedia. La macchina di {A} corre con lo schienale fuori."],
+        male: ["Serve benzina: il teatro aspetta i fondi del Comune, forse l'anno prossimo. La gara di {A} finisce qui."]
+      },
+      reclamo: {
+        ok: ["Multa per meccanici in pigiama: il regista giura che sono costumi di scena e i commissari si scusano con {A}.",
+          "Multa per box sporco: il teatro replica in piazza, passa col cappello tra il pubblico e {A} salda il conto. ¦ Tre chiamate in scena."],
+        perde: ["Multa per rumore: il teatro la paga a {A}, ma il tenore si sente coperto e pretende che si ritirino."],
+        ferito: ["Multa per numero storto: lo scenografo inchioda un cartello di cartapesta. La macchina di {A} sventola."],
+        male: ["Indagine per trucco al motore: l'attore confessa tutto perché è una bella parte. La gara di {A} finisce qui."]
+      } },
+    "La Macelleria che Paga in Salsicce": { tag: "",
+      caos: {
+        ok: ["Gomma a terra: il macellaio baratta due chili di salsicce col gommista e {A} riparte col treno nuovo.",
+          "Si spezza il paraurti: il macellaio lo lega con lo spago degli arrosti, e a {A} tiene meglio di prima."],
+        perde: ["Ala rotta: il macellaio la paga a {A} con l'ultimo salame e dichiara la carne troppo cara per correre."],
+        ferito: ["Manca il cofano: il macellaio copre il motore con la carta oleata. La macchina di {A} crepita. ¦ Si sente il profumo da lontano."],
+        male: ["Il benzinaio non accetta salsicce, nemmeno di prima scelta. Serbatoio vuoto: la gara di {A} finisce qui."]
+      },
+      reclamo: {
+        ok: ["Multa per fumo sospetto: il macellaio mette le salsicce sul cofano, è grigliata autorizzata. {A} passa.",
+          "Multa per macchina pesante: il macellaio scarica la paga in salsicce dal baule e {A} rientra nel peso."],
+        perde: ["Multa per odore di griglia: il macellaio la paga a {A}, offeso, e si riprende le salsicce."],
+        ferito: ["Fanale rotto: il macellaio ci appende un festone di salsicce. La macchina di {A} dondola."],
+        male: ["Multa da pagare in euro: il macellaio conta salsicce. I commissari vegetariani fermano la gara di {A}."]
+      } },
+    "La Merceria": { tag: "",
+      caos: {
+        ok: ["Ala penzolante: la merciaia la ricuce col filo doppio e il ditale, e la macchina di {A} tiene.",
+          "Manca un bullone: la merciaia trova il bottone giusto nella scatola di latta e la macchina di {A} riparte. ¦ Era di un cappotto."],
+        perde: ["Cuffie rotte: la merciaia le paga a {A} coi centesimini, poi i soldi finiscono e chiude bottega."],
+        ferito: ["Sportello staccato: lo appuntano con trenta spille da balia. La macchina di {A} tintinna."],
+        male: ["Serve benzina e in merceria pagano in bottoni: il distributore non li prende. {A} va a casa."]
+      },
+      reclamo: {
+        ok: ["Multa per tuta strappata: la merciaia ci cuce una toppa a cuore in tre secondi e {A} è a posto.",
+          "Multa per numero storto: la merciaia lo raddrizza col metro da sarta, al millimetro. {A} esulta."],
+        perde: ["Multa per gomitoli in pista: la merceria la paga a {A}, raccoglie la lana e non si fa più viva."],
+        ferito: ["Multa per paraurti allentato: lo legano con un metro di elastico. La macchina di {A} lo tira e molla."],
+        male: ["Multa per nastri sull'alettone: la merciaia conta i centesimi fino a sera. {A} è fuori gara."]
+      } },
+    "Il Chiosco delle Angurie": { tag: "",
+      caos: {
+        ok: ["Gomma da pagare: il chiosco vende cento fette agli assetati e {A} ha gomme nuove di zecca.",
+          "Il pilota di {A} si scioglie dal caldo: il chiosco gli passa una fetta ghiacciata e torna un leone."],
+        perde: ["Ala rotta: l'anguriaio la paga a {A}, dice che è finita la stagione e smonta il chiosco."],
+        ferito: ["Si buca il serbatoio: l'anguriaio ci incolla una buccia. La macchina di {A} ha la toppa a strisce."],
+        male: ["Motore fuso e nella cassa del chiosco ci sono solo semi: la gara di {A} finisce qui."]
+      },
+      reclamo: {
+        ok: ["Multa per bucce in pista: l'anguriaio le raccoglie una a una, a specchio, e il commissario assolve {A}.",
+          "Multa per motore truccato: l'anguriaio fa il tassello, come coi clienti: dentro è regolare. {A} esulta."],
+        perde: ["Multa per chiasso: l'anguriaio la paga a {A}, poi copre il banco col telo e non torna più."],
+        ferito: ["Tettuccio volato: l'anguriaio monta mezza anguria svuotata. La macchina di {A} pare un cocomero. ¦ Fresco assicurato."],
+        male: ["Multa per semi in pista: l'anguriaio non la paga, e i commissari sventolano il nero a {A}."]
+      } },
+    "L'Edicola": { tag: "",
+      caos: {
+        ok: ["Parabrezza incrinato: l'edicolante lo ripara con un adesivo da figurine e il pilota di {A} ci vede.",
+          "Manca l'ala: l'edicolante arrotola venti riviste patinate, le lega e la macchina di {A} è a posto."],
+        perde: ["Gomma bucata: l'edicola la paga a {A} coi resti, poi diventa una pizzeria al taglio e saluta."],
+        ferito: ["Si rompe un faro: ci infilano un fumetto arrotolato con la torcia. La macchina di {A} legge la notte."],
+        male: ["Volante nuovo da pagare: l'edicolante ha solo bustine di figurine, nessuno le accetta. {A} va fuori."]
+      },
+      reclamo: {
+        ok: ["Indagine per curva tagliata: l'edicolante ha il giornale con la foto giusta, e {A} passa.",
+          "Multa per specchietto piegato: l'edicolante scambia figurine col commissario, che si incanta. {A} passa."],
+        perde: ["Multa per giornali volati in pista: l'edicola la paga a {A}, abbassa la serranda e basta."],
+        ferito: ["Multa per targa mancante: ci attaccano la locandina del giorno. La macchina di {A} annuncia «pioggia»."],
+        male: ["Multa per scarico: va pagata alle tredici, ma l'edicola chiude a mezzogiorno. La gara di {A} finisce qui."]
+      } },
+    "La Pro Loco": { tag: "",
+      caos: {
+        ok: ["Ala spaccata: i pensionati della Pro Loco fanno il giro col cappello e {A} ne compra una nuova.",
+          "Si rompe il tettuccio: la Pro Loco monta il telo del suo gazebo, tirato benissimo, e {A} è all'asciutto."],
+        perde: ["Gomma bucata: la Pro Loco la paga a {A}, poi il presidente sposta i fondi sulla festa del patrono."],
+        ferito: ["Fiancata squarciata: i volontari la tappano coi manifesti della festa. {A} corre con «ballo liscio»."],
+        male: ["Serve un motore nuovo, ma i soldi della Pro Loco li ha il segretario, alle terme. Gara di {A} finita."]
+      },
+      reclamo: {
+        ok: ["Multa per mancanza di permesso: la Pro Loco sfodera il timbro tondo del paese e {A} è in regola.",
+          "Multa per panche in corsia: i volontari ci fanno sedere i commissari, che dimenticano {A}."],
+        perde: ["Multa per volantini abusivi: la Pro Loco la paga a {A}, verbalizza il distacco e se ne va."],
+        ferito: ["Targa fuori misura: la Pro Loco la rifà in cartone dipinto. La macchina di {A} perde i numeri. ¦ Il nove pare una virgola."],
+        male: ["La multa va deliberata in riunione, ma nessuno ha portato le chiavi. La gara di {A} finisce qui."]
+      } },
+    "Il Barbiere": { tag: "",
+      caos: {
+        ok: ["Tergicristallo rotto: il barbiere monta il pettine grande e la macchina di {A} vede con la riga in mezzo.",
+          "Gomme lisce: il barbiere ci incide i solchi col rasoio, con sfumatura, e la macchina di {A} tiene."],
+        perde: ["Cuffie rotte: il barbiere le ripaga a {A}, chiacchiera di calcio e si fa assumere da un'altra squadra."],
+        ferito: ["Si spacca il muso: ci montano il palo a strisce della bottega. La macchina di {A} gira e rigira."],
+        male: ["Frizione rotta: il barbiere ha in cassa solo caramelle di mancia. La macchina di {A} resta lì per sempre."]
+      },
+      reclamo: {
+        ok: ["Multa per meccanico spettinato: il barbiere lo rade, lo pettina e profuma i commissari. {A} passa.",
+          "Indagine sull'alettone storto: il barbiere racconta un pettegolezzo ai commissari e {A} passa."],
+        perde: ["Multa per capelli in pista: il barbiere la paga a {A}, spazza per bene e torna in bottega per sempre."],
+        ferito: ["Multa per alettone sporgente: il barbiere lo spunta con le forbici. La macchina di {A} ha la frangetta storta."],
+        male: ["Multa per schiuma sul parabrezza: non si vede più. La macchina di {A} infila la ghiaia, fine."]
+      } },
+    "La Sala Bingo": { tag: "",
+      caos: {
+        ok: ["Si rompe il motorino: la signora del bingo fa tombola, dona il premio e {A} lo compra nuovo.",
+          "Vite persa sull'asfalto: le signore del bingo, occhi allenati, la trovano in un secondo e {A} riparte."],
+        perde: ["Gomma sgonfia: la sala bingo la paga a {A}, estrae il 17 e, per scaramanzia, si ritira."],
+        ferito: ["Specchietto rotto: la sala ci attacca un tabellone coi numeri. {A} corre con il novanta penzolante. ¦ La paura fa novanta."],
+        male: ["Motore da ricomprare: la sala gioca i soldi sulla cinquina e manca il 33. La gara di {A} finisce qui."]
+      },
+      reclamo: {
+        ok: ["Multa per numero di gara storto: il banditore del bingo lo grida così bene che è valido. {A} passa.",
+          "Multa per scritte sul casco: le signore le coprono coi fagioli delle cartelle, e {A} passa."],
+        perde: ["Multa per chiasso: la sala bingo la paga a {A} e torna al silenzio delle sue cartelle."],
+        ferito: ["Paraurti staccato: la sala lo riattacca con lo scotch delle cartelle. La macchina di {A} striscia a tratti."],
+        male: ["Multa da pagare: le signore gridano «ambo!» e non cacciano un euro. La gara di {A} finisce qui."]
+      } },
+    "Il Circolo delle Bocce": { tag: "",
+      caos: {
+        ok: ["Ruota persa: il presidente delle bocce la fa rotolare al centimetro fino ai piedi di {A}. ¦ Pallino!",
+          "Serve benzina: i soci mettono insieme le vincite delle ultime gare a bocce e il pieno di {A} è fatto."],
+        perde: ["Ala rotta: il circolo la paga a {A}, poi litiga sul metro e sponsorizza il torneo di scopone."],
+        ferito: ["Si stacca il paraurti: ci legano il listello del campo. La macchina di {A} porta segnato «punto 12»."],
+        male: ["Motore da ricomprare: il cassiere del circolo sta giocando a bocce e non risponde. {A} va a casa."]
+      },
+      reclamo: {
+        ok: ["Indagine sull'ala larga un millimetro: un socio la misura col metro da bocce, tre volte, e {A} passa.",
+          "Multa per urla: i pensionati spiegano che dal campo si grida sempre così. I commissari si arrendono a {A}."],
+        perde: ["Multa per bocce in corsia: il circolo la paga a {A}, raccoglie le sue bocce e torna al campo."],
+        ferito: ["Multa per portiera fuori sagoma: un socio la centra con una boccia e rientra. La macchina di {A} ha il bozzo."],
+        male: ["Indagine sul box: ci hanno steso il campo da bocce e la macchina non passa. La gara di {A} finisce qui."]
+      } },
+    "La Sagra della Cipolla": { tag: "r",
+      caos: {
+        ok: ["Gomma bucata: lo stand vende frittate di cipolla fino a sera e {A} compra il treno nuovo.",
+          "Vetro appannato: la nonna della sagra lo strofina con mezza cipolla e il pilota di {A} ci vede."],
+        perde: ["Ala rotta: la sagra la paga a {A} e poi annuncia che quest'anno si fa quella del fagiolo."],
+        ferito: ["Manca il paraurti: la sagra ci lega la treccia di cipolle più lunga. {A} corre a penzoloni. ¦ Piangono tutti i rivali."],
+        male: ["La cassiera della sagra piange sulle cipolle, non legge il conto e non paga: gara di {A} finita."]
+      },
+      reclamo: {
+        ok: ["Multa per occhi rossi del pilota: la sagra prova che sono le sue cipolle e {A} esulta.",
+          "Multa per traffico ai box: l'orchestra della sagra attacca il liscio, i commissari ballano e {A} passa."],
+        perde: ["Multa per puzza: la sagra la paga a {A}, si offende per le sue cipolle e leva le tende."],
+        ferito: ["Fanale spento: la sagra ci appende le lampadine dello stand. La macchina di {A} ha i fili fuori."],
+        male: ["Indagine per lacrime collettive in corsia: nessuno vede più niente e la gara di {A} finisce qui."]
+      } },
+    "La Ditta di Traslochi": { tag: "",
+      caos: {
+        ok: ["Motore fuori posto: due facchini lo sollevano con le cinghie, lo sistemano e la macchina di {A} riparte.",
+          "Ruota finita nella ghiaia: i traslocatori la recuperano col montacarichi e {A} fila."],
+        perde: ["Gomme da pagare: la ditta salda a {A}, carica il furgone e trasloca da un'altra scuderia."],
+        ferito: ["Volata una portiera: ci montano l'anta di una cucina a muro. La macchina di {A} ha un cassetto."],
+        male: ["La ruota di scorta è nello scatolone «varie», tra quaranta uguali: la gara di {A} finisce qui."]
+      },
+      reclamo: {
+        ok: ["Multa per macchina in divieto: i facchini la sollevano di peso e la spostano di due metri. {A} passa.",
+          "Indagine sul peso: la ditta toglie il divano dimenticato nel baule di {A} e i commissari chiudono il caso."],
+        perde: ["Multa per scatoloni ai box: la ditta la paga a {A}, imballa anche l'adesivo e parte."],
+        ferito: ["Multa per alettone instabile: lo fissano con le coperte da trasloco. La macchina di {A} ha il poncho."],
+        male: ["Multa per trasloco in corsia box: il pianoforte blocca l'uscita. La macchina di {A} resta dietro."]
+      } },
+    "Il Banco del Pesce": { tag: "",
+      caos: {
+        ok: ["Freni che scottano: il pescivendolo ci rovescia il ghiaccio del banco e {A} frena come un campione.",
+          "Gomme da pagare: il pescivendolo vende all'asta un tonno intero e {A} le compra, lucide."],
+        perde: ["Ala spaccata: il banco la paga a {A}, poi dice che domani è lunedì e il pesce non c'è. Addio."],
+        ferito: ["Buco nel cofano: il pescivendolo lo copre con una cassetta di polistirolo. {A} corre in confezione."],
+        male: ["Finita la benzina: i soldi del banco sanno di baccalà e il benzinaio li rifiuta. Gara di {A} finita."]
+      },
+      reclamo: {
+        ok: ["Multa per odore forte: il pescivendolo grida «freschissimo!», il commissario ci crede e {A} passa.",
+          "Multa per peso: il pescivendolo ripesa tutto sulla bilancia del banco, al netto, e {A} è in regola."],
+        perde: ["Multa per gatti in pista: il pescivendolo la paga a {A}, ritira le sarde e i soldi. ¦ I gatti la seguono."],
+        ferito: ["Specchietto perso: il pescivendolo fissa il piatto della bilancia. La macchina di {A} brilla storta."],
+        male: ["Multa da pagare: trenta gatti inseguono il furgone col cassetto dei soldi. La gara di {A} finisce qui."]
+      } },
+    "Il Negozio di Cappelli": { tag: "",
+      caos: {
+        ok: ["Ala volata: il cappellaio monta un cilindro di feltro e la macchina di {A} saluta tutti. ¦ Chapeau.",
+          "Olio che perde dal tappo: il cappellaio lo chiude con un basco, ben calzato, e la macchina di {A} è salva."],
+        perde: ["Gomme lisce: il negozio le paga a {A}, poi si offende perché nessuno si toglie il cappello e se ne va."],
+        ferito: ["Faro rotto: ci incastrano una paglietta. La macchina di {A} ha un occhio col cappello sopra."],
+        male: ["Serve un motore: in cassa ci sono solo nastri e piume. La gara di {A} finisce sotto il cappello."]
+      },
+      reclamo: {
+        ok: ["Multa per casco non in regola: il cappellaio misura la testa col nastro, il casco è perfetto e {A} passa.",
+          "Indagine per finestrino aperto: il cappellaio regala panama ai commissari, che si distraggono. {A} passa."],
+        perde: ["Multa per cappelli in pista: il negozio la paga a {A}, raccoglie le bombette e si ritira."],
+        ferito: ["Multa per tetto fuori misura: il cappellaio lo stira col vapore. La macchina di {A} è bombata."],
+        male: ["Multa per sombrero sull'abitacolo: non si vede la pista. Ghiaia, motore spento e {A} va a casa."]
+      } },
+    "La Rosticceria": { tag: "",
+      caos: {
+        ok: ["Motore che non parte per il freddo: la rosticceria presta il girarrosto caldo e {A} riparte.",
+          "Ala rotta e tasche vuote: la rosticceria vende polli a tutta la tribuna e {A} ne compra una nuova."],
+        perde: ["Si buca la gomma: la rosticceria la paga a {A} con l'incasso dei supplì e va in ferie per sempre."],
+        ferito: ["Manca il tetto: il rosticciere lo copre di vaschette d'alluminio. La macchina di {A} sfrigola. ¦ Con le patatine di contorno."],
+        male: ["Il rosticciere porta una tanica d'olio delle patatine invece della benzina: gara di {A} finita."]
+      },
+      reclamo: {
+        ok: ["Multa per fumo dal box: il rosticciere apre il girarrosto, era il pollo. {A} passa.",
+          "Multa per unto sul volante: il rosticciere lo passa con lo sgrassatore del forno. {A} se la cava."],
+        perde: ["Multa per odore di fritto: la rosticceria la paga a {A}, poi chiude la cassa e i soldi."],
+        ferito: ["Scarico rotto: il rosticciere ci infila uno spiedo. La macchina di {A} gira col ferro fuori."],
+        male: ["Multa per meccanici senza divisa: il rosticciere li veste di vaschette. Squalifica, gara di {A} finita."]
+      } },
+    "Il Fotografo delle Cerimonie": { tag: "r",
+      caos: {
+        ok: ["Alettone rotto: il fotografo ci monta il suo cavalletto, grida «fermi così» e la macchina di {A} tiene.",
+          "Radio guasta: il fotografo urla i comandi come agli sposi, «un passo a sinistra!», e {A} esulta."],
+        perde: ["Gomme da pagare: il fotografo salda a {A}, poi trova un matrimonio di sabato e non torna più."],
+        ferito: ["Sportello volato: ci appendono il pannello riflettente dorato. La macchina di {A} abbaglia di giallo."],
+        male: ["Serve un motore: il fotografo si fa pagare a confetti e l'officina rifiuta. La gara di {A} finisce qui."]
+      },
+      reclamo: {
+        ok: ["Indagine sul sorpasso: il fotografo ha lo scatto col rivale che saluta. {A} passa. ¦ «Cheese!»",
+          "Multa per meccanici in disordine: li mette in posa come parenti allo sposalizio e {A} passa l'ispezione."],
+        perde: ["Multa per flash ai box: il fotografo la paga a {A}, smonta le luci e torna ai battesimi."],
+        ferito: ["Multa per targa sporca: ci incolla la foto ricordo di un matrimonio. La macchina di {A} ha gli sposi."],
+        male: ["Multa per box disordinato: il fotografo mette in posa i commissari, l'ora passa e {A} è fuori gara."]
+      } },
+    "L'Allevamento di Lumache": { tag: "s",
+      caos: {
+        ok: ["Si stacca il parafango: l'allevatore lo incolla con la bava delle sue lumache. Tiene, e {A} esulta.",
+          "Niente soldi per l'ala: l'allevatore vende tre chili di lumache allo chef e {A} ne monta una nuova."],
+        perde: ["Gomma bucata: l'allevatore la paga a {A}, piano piano, poi striscia via coi soldi."],
+        ferito: ["Specchietto perso: l'allevatore ci incolla un guscio gigante. La macchina di {A} corre col bozzo. ¦ La casa se la porta dietro."],
+        male: ["Il pagamento dell'allevatore arriva alla velocità delle lumache: il serbatoio di {A} resta a secco."]
+      },
+      reclamo: {
+        ok: ["Multa per fretta ai box: l'allevatore ci mette i suoi aiutanti, lenti come lumache, e {A} passa. ¦ I commissari si sono arresi.",
+          "Multa per vernice scrostata: le lumache la lucidano con la scia, in fila, e il commissario premia {A}."],
+        perde: ["Multa per scie viscide: l'allevatore la paga a {A}, si offende e riporta a casa le bestiole."],
+        ferito: ["Targa storta: l'allevatore la fissa con la bava. La macchina di {A} la perde un po' alla volta."],
+        male: ["Indagine per lumache in griglia: finché non attraversano tutte si sta fermi. La gara di {A} finisce qui."]
+      } },
+    "Il Venditore di Ombrelli": { tag: "",
+      caos: {
+        ok: ["Alettone perso: l'ombrellaio apre un ombrellone a spicchi, lo fissa dietro e la macchina di {A} plana.",
+          "Telone strappato: l'ombrellaio lo rattoppa con la tela di dieci ombrelli e {A} non teme più niente."],
+        perde: ["Gomme finite: l'ombrellaio le paga a {A}, poi vede il sole, chiude il banco e va al mare."],
+        ferito: ["Manca il cofano: ne aprono sopra un ombrello fucsia. La macchina di {A} fischia in curva."],
+        male: ["Serve un radiatore: oggi non piove, l'ombrellaio non ha venduto niente e {A} resta senza. Fine."]
+      },
+      reclamo: {
+        ok: ["Multa per meccanici senza riparo: l'ombrellaio apre venti ombrelli in coro e {A} passa.",
+          "Indagine sulle gomme: l'ombrellaio ripara i commissari dalla pioggia e loro chiudono un occhio su {A}."],
+        perde: ["Multa per ombrelli in pista: la paga a {A}, poi richiude il banco e non si vede più."],
+        ferito: ["Multa per specchietto rotto: ci infilano un manico curvo di bambù. La macchina di {A} ha il bastone."],
+        male: ["Multa per scarico: un colpo di vento porta via i soldi dell'ombrellaio. {A} finisce fuori gara."]
+      } },
+    "Il Negozio Tutto a Un Euro": { tag: "",
+      caos: {
+        ok: ["Ala spaccata: il negozio porta colla e bacinella, spende un euro e {A} ha un'ala perfetta.",
+          "Fari scarichi: il negoziante apre dieci pacchi di pile a un euro e {A} li accende come a Natale."],
+        perde: ["Gomma a terra: il negozio la paga a {A}, scopre che costa più di un euro e scappa."],
+        ferito: ["Buco nella fiancata: il negoziante ci appiccica un tappetino da bagno. {A} corre con le ventose. ¦ Con scritto «benvenuti»."],
+        male: ["Lo scotch del negozio a un euro molla al primo giro: l'ala vola, e la gara di {A} finisce qui."]
+      },
+      reclamo: {
+        ok: ["Multa per targa mancante: il negoziante ne trova una a un euro, con lo stesso numero di {A}.",
+          "Multa per meccanici senza tuta: il negozio veste tutti a un euro l'uno e {A} è in regola."],
+        perde: ["Multa da cento euro: il negoziante la paga a {A}, ci resta malissimo e ritira i soldi."],
+        ferito: ["Specchietto rotto: il negozio ne dà uno da borsetta. La macchina di {A} non vede più dietro."],
+        male: ["Multa da pagare: il negoziante offre una moneta, è tutto quello che ha. La gara di {A} finisce qui."]
+      } },
+    "La Cartoleria": { tag: "",
+      caos: {
+        ok: ["Ala spezzata: la cartolaia la incolla con la colla a stick e un righello di rinforzo. {A} riparte.",
+          "Numero caduto: la cartolaia lo ridisegna con i pennarelli profumati e la macchina di {A} sa di fragola."],
+        perde: ["Cuffie rotte: la cartoleria le paga a {A}, poi comincia la scuola e non ha più tempo per le gare."],
+        ferito: ["Si perde un fanale: ci mettono un temperino d'argento. La macchina di {A} strizza un occhio."],
+        male: ["Ricambio da pagare: la cartolaia offre un astuccio pieno di gomme, ma per cancellare. {A} va a casa."]
+      },
+      reclamo: {
+        ok: ["Indagine sulle misure: la cartolaia tira fuori squadra e compasso, fa il disegnino e {A} è in regola.",
+          "Multa per assenza alle verifiche: la cartolaia scrive la giustificazione in penna rossa e {A} passa."],
+        perde: ["Multa per coriandoli di carta in pista: la cartoleria la paga a {A} e torna ai quaderni."],
+        ferito: ["Multa per sportello aperto: lo chiudono con lo scotch trasparente. La macchina di {A} è plastificata."],
+        male: ["Multa sul modulo: il commissario lo vuole in penna blu, c'è solo il verde glitter. {A} è fuori."]
+      } },
+    "Il Luna Park di Paese": { tag: "r",
+      caos: {
+        ok: ["Manca il paraurti: il luna park lo smonta da un autoscontro e la macchina di {A} è a posto.",
+          "Gomme da comprare: il giostraio mette all'asta il pupazzo gigante e {A} le ha nuove. ¦ Era l'orso."],
+        perde: ["Ala rotta: il luna park la paga a {A}, smonta le giostre nella notte e parte per un altro paese."],
+        ferito: ["Si stacca il tettuccio: il giostraio mette la cupola di una giostra. {A} corre col cappello rosa."],
+        male: ["Il giostraio paga il conto in gettoni degli autoscontri. Nessuno li accetta: gara di {A} finita. ¦ Vale un giro, però."]
+      },
+      reclamo: {
+        ok: ["Multa per musica da giostra: il giostraio prova che è quella del patrono, intoccabile. {A} passa.",
+          "Multa per urto in pista: il giostraio spiega che è normale negli autoscontri, e {A} non paga."],
+        perde: ["Multa per lucine abusive: il luna park la paga a {A}, spegne la ruota e se ne va."],
+        ferito: ["Fanale rotto: il giostraio monta una lampadina colorata. La macchina di {A} ha un occhio rosso."],
+        male: ["Indagine per zucchero nel motore: era il carretto del giostraio. Motore caramellato, gara di {A} finita."]
+      } },
+    "La Zia col Salvadanaio": { tag: "",
+      caos: {
+        ok: ["Ala rotta: la zia spacca il salvadanaio col mattarello, conta le monete e {A} ha l'ala nuova. ¦ Mangia.",
+          "Finita la benzina: la zia paga il pieno coi soldi nascosti nella zuccheriera e dà a {A} due panini."],
+        perde: ["Gomme da pagare: la zia paga a {A}, poi conta cosa resta, pensa alle vacanze e chiude il porcellino."],
+        ferito: ["Sportello andato: la zia ci lega la sua coperta all'uncinetto. La macchina di {A} è a quadratini."],
+        male: ["Serve un motore: il salvadanaio contiene solo bottoni e un gettone. La zia abbraccia {A}: gara finita."]
+      },
+      reclamo: {
+        ok: ["Multa per sorpasso brusco: la zia mostra al commissario la foto di {A} a tre anni. Lui si scioglie.",
+          "Multa per bandiera troppo grande: la zia la paga in monetine e offre la torta. {A} passa."],
+        perde: ["Multa per urla al muretto: la zia la paga a {A}, poi si offende e lascia i soldi a un altro nipote."],
+        ferito: ["Multa per specchietto rotto: la zia ci mette il suo da trucco. La macchina di {A} ha uno specchietto rosa."],
+        male: ["Multa per parcheggio: la zia ha lasciato il salvadanaio a casa, a due ore di corriera. {A} va fuori."]
+      } },
+    "La Bancarella dei Calzini": { tag: "",
+      caos: {
+        ok: ["Si buca un tubo: il calzettaio lo fascia con un calzettone di lana, stretto. {A} esulta.",
+          "Visiera sporca di fango: la bancarella regala il calzino più morbido e {A} vede il pilota sorridere."],
+        perde: ["Ala rotta: la bancarella la paga a {A} a monetine, chiude il banco e va al mercato del venerdì."],
+        ferito: ["Manca uno specchietto: ne infilano uno dentro un calzino a righe. La macchina di {A} porta la pantofola."],
+        male: ["Motore da pagare: la bancarella offre tre paia a cinque euro. Il meccanico rifiuta, {A} va a casa."]
+      },
+      reclamo: {
+        ok: ["Multa per meccanici senza calzini: la bancarella ne veste dodici piedi in un lampo e {A} esulta.",
+          "Multa per bulloni rumorosi: il calzettaio li imbottisce di lana, silenzio perfetto. {A} passa."],
+        perde: ["Multa per bucato steso ai box: la bancarella la paga a {A}, raccoglie i calzini e non torna."],
+        ferito: ["Multa per tubo che scotta: ci infilano calzini spaiati. La macchina di {A} ora ha i pois."],
+        male: ["Multa per calzini spaiati ai meccanici: la bancarella non ha il secondo, da nessuna parte. {A} va a casa."]
+      } },
+    "Il Banchetto delle Limonate": { tag: "",
+      caos: {
+        ok: ["Batteria scarica: il bambino delle limonate ci prova con trenta limoni e due fili. Si riaccende, e {A} parte.",
+          "Ala rotta: il banchetto presta il suo cartello «limonata», largo e robusto, e {A} vola in curva. ¦ Cinquanta centesimi."],
+        perde: ["Gomma bucata: il banchetto la paga a {A} col salvadanaio, poi è ora di merenda e chiude per sempre."],
+        ferito: ["Faro rotto: il banchetto ci infila un bicchiere di carta. La macchina di {A} corre col bicchiere sul muso."],
+        male: ["Finita la benzina: il banchetto versa nel serbatoio una caraffa di limonata. La gara di {A} finisce qui. ¦ Zuccherata."]
+      },
+      reclamo: {
+        ok: ["Multa per bulloni in corsia: il banchetto vende limonate a tutta la tribuna e {A} salda in monetine.",
+          "Multa per radio volgare: il bimbo delle limonate fa gli occhioni e spiega che {A} stava cantando. Archiviata."],
+        perde: ["Multa per parcheggio storto: il banchetto la paga a {A}, ma la mamma vieta altre spese. Ciao sponsor."],
+        ferito: ["Multa per specchietto rotto: ci mettono il coperchio della caraffa. La macchina di {A} si specchia in giallo."],
+        male: ["Multa per macchina sporca: il banchetto ha due euro e un limone. La gara di {A} finisce qui. ¦ Il limone lo tiene."]
+      } },
+    "Il Venditore di Castagne": { tag: "",
+      caos: {
+        ok: ["Gomme fredde e rigide: il caldarrostaio le scalda col braciere e la macchina di {A} vola.",
+          "Radio gelata: il venditore la tiene nel cartoccio caldo e {A} torna a sentire il pilota."],
+        perde: ["Volante rotto: il venditore lo paga a {A} in spiccioli, poi insegue l'inverno altrove."],
+        ferito: ["Fanale rotto: ci infilano un cartoccio di carta. La macchina di {A} ha un faro a forma di cono."],
+        male: ["Serve un pezzo di motore: l'incasso è di tre euro e mezzo. La gara di {A} finisce qui. ¦ Caldarroste?"]
+      },
+      reclamo: {
+        ok: ["Multa per box gelato: il venditore accende il braciere, i commissari si scaldano le mani e {A} passa.",
+          "Multa per fumo sospetto: il caldarrostaio spiega che è il suo braciere, profumo di ottobre. {A} passa."],
+        perde: ["Multa per bucce in corsia box: il venditore la paga a {A}, spazza per terra e sposta il carretto."],
+        ferito: ["Multa per pinze arrugginite: ne usano una delle castagne, annerita. La macchina di {A} ha il muso affumicato."],
+        male: ["Multa per braciere sotto la macchina: i commissari fermano tutto per raffreddarla. {A} va a casa."]
+      } },
+    "Il Carretto dei Popcorn": { tag: "",
+      caos: {
+        ok: ["Serve grasso per il cambio: il carretto dei popcorn dona il burro fuso e la macchina di {A} scivola liscia.",
+          "Portiera staccata: il venditore di popcorn la fissa col manico del suo mestolo, uno scatto, e {A} riparte."],
+        perde: ["Ala rotta: il carretto dei popcorn la paga a {A}, poi va dietro al circo appena arrivato."],
+        ferito: ["Cofano volato: il carretto presta il tettuccio a righe. {A} corre col cofano a tendina che sbatte."],
+        male: ["Finita la benzina: il carretto dei popcorn ha solo sacchi di mais. La gara di {A} finisce qui. ¦ Scoppiettante."]
+      },
+      reclamo: {
+        ok: ["Multa per sosta lunga: il carretto vende popcorn a tutta la tribuna e {A} salda il conto.",
+          "Multa per fumo dal motore: il venditore apre la pentola e dice che sono popcorn. Il profumo c'è: {A} passa."],
+        perde: ["Multa per rumore: il carretto la paga a {A}, poi conta i chicchi rimasti e molla la scuderia."],
+        ferito: ["Multa per scarico rotto: ci infilano il camino del carretto. La macchina di {A} corre col fumaiolo."],
+        male: ["Multa per box sporco: il carretto pulisce e scoppia altri popcorn. La gara di {A} finisce qui."]
       } },
     "La Banda del Paese": { tag: "r",
       caos: {
-        ok: ["La banda marcia dritta nel caos e apre un varco tra coriandoli e ombrelloni: la macchina di {A} dietro.",
-          "Radio muta: la banda suona due colpi di grancassa per «sorpassa». Il pilota di {A} capisce al volo."],
-        perde: ["Comincia la processione del santo patrono: la banda deve suonare, saluta {A} e se ne va."],
-        ferito: ["Il trombone sfugge di mano al maestro e ammacca il cofano della macchina di {A} su un do basso."],
-        male: ["La banda suona la marcia funebre per prova: il pilota di {A} si commuove e parcheggia. Gara finita."]
+        ok: ["Ala rotta: la banda fa una colletta col cappello al suono della marcia e {A} ha l'ala nuova.",
+          "Inno partito per sbaglio: la banda lo suona meglio, tutti in piedi rallentano e {A} recupera."],
+        perde: ["Gomme finite: la banda le paga a {A}, poi parte in corteo per la festa del patrono e non torna."],
+        ferito: ["Si stacca il cofano: ci appoggiano i piatti della banda. La macchina di {A} fa «dzing» a ogni buca."],
+        male: ["Serve benzina: la tromba ha già speso tutto in spartiti nuovi. La gara di {A} finisce qui."]
       },
       reclamo: {
-        ok: ["La banda suona l'inno: i commissari scattano in piedi e, quando finisce, di {A} non ricordano più nulla.",
-          "Il vecchio clarinettista suona la canzone del commissario di quando era piccolo. Lui piange e assolve {A}."],
-        perde: ["I commissari vietano la banda per rumore: la banda parte offesa e non tornerà più con {A}."],
-        ferito: ["Per convincerli la banda batte i piatti sul tetto della macchina di {A}: due bozzi a tempo."],
-        male: ["La banda stecca l'inno e il commissario è un maestro di musica: squalifica {A}. ¦ «Che orrore»."]
+        ok: ["Multa per rumore: la banda suona pianissimo una ninna nanna, il commissario si scioglie e {A} passa.",
+          "Multa per divisa fuori regola: la banda presta le sue, coi bottoni d'oro. {A} fa un figurone."],
+        perde: ["Multa per tamburo in corsia: la banda la paga a {A}, poi marcia via dietro il suo tamburo."],
+        ferito: ["Multa per clacson muto: ci legano la tromba del più anziano. La macchina di {A} stona in ogni curva."],
+        male: ["Multa per il bombardino nel motore: nessuno riesce a sfilarlo. Bandiera nera, {A} va a casa."]
       } },
-    "Il Telecronista Amico": { tag: "r",
+    "Il Rifugio dei Gatti": { tag: "",
       caos: {
-        ok: ["Radio muta: il telecronista urla la strategia in diretta e il pilota di {A} la sente dagli altoparlanti.",
-          "«Coriandoli a sinistra!», canta il telecronista, prima di chiunque. L'auto di {A} va a destra e passa."],
-        perde: ["Il telecronista grida così forte che perde la voce e passa a fare il mimo in piazza. {A} applaude."],
-        ferito: ["Il telecronista annuncia «via libera!» per tifo, non per vista: l'auto di {A} si riga sul muro."],
-        male: ["«Che sorpasso leggendario!», urla. Il pilota di {A} spegne il motore per godersi i complimenti. Gara finita."]
+        ok: ["Bullone rotolato sotto il box: il gatto più piccolo del rifugio lo spinge fuori con la zampa e {A} riparte.",
+          "Sedile strappato: le volontarie del rifugio portano la coperta delle fusa e il pilota di {A} non si muove più."],
+        perde: ["Ala rotta: il rifugio la paga a {A}, poi arrivano sette cuccioli e i soldi vanno tutti in pappa."],
+        ferito: ["Specchietto perso: il rifugio dona uno specchio graffiatissimo. La macchina di {A} vede il mondo a righe."],
+        male: ["Serve benzina: i fondi del rifugio sono finiti in scatolette. La gara di {A} finisce qui. ¦ Gusto tonno."]
       },
       reclamo: {
-        ok: ["Il telecronista racconta l'episodio come un'epopea: i commissari piangono e archiviano il caso di {A}.",
-          "«E il commissario sta per perdonare, incredibile!» Lui sente gli applausi e non ha cuore di deludere {A}."],
-        perde: ["Il telecronista, per difendere {A}, dice «il mio migliore amico». Viene sospeso dal microfono per sempre."],
-        ferito: ["Il telecronista salta sul cofano di {A} per spiegare il contatto al pubblico: restano due belle ammaccature."],
-        male: ["Il telecronista, in diretta: «E certo che era irregolare, che genio!» Bandiera nera per {A}. ¦ Grazie."]
+        ok: ["Multa per box sporco: un micio si addormenta sul verbale di {A} e nessuno osa sfilarlo. Caso chiuso.",
+          "Multa per meccanici in ciabatte: la gattara mostra le sue, i commissari si inteneriscono e perdonano {A}."],
+        perde: ["Multa per rumore: il rifugio la paga a {A}, ma i gatti si sono spaventati e la scuderia è bocciata."],
+        ferito: ["Multa per paraurti che pende: ci mettono il tiragraffi. La macchina di {A} corre col palo di corda sul muso."],
+        male: ["Indagine sul motore: dentro dorme un gatto del rifugio e guai a chi accende. La gara di {A} finisce qui."]
       } },
-    "La Vicina che Vede Tutto": { tag: "s",
+    "Il Mago delle Feste": { tag: "",
       caos: {
-        ok: ["La vicina, dalla tapparella: «Il cane è del fornaio, chiamate Biscotto!» Il cane accorre e {A} passa.",
-          "Nella nebbia la vicina vede tutto lo stesso, per vizio. «Ora a destra, cocco!» L'auto di {A} fila via."],
-        perde: ["La vicina vede un camion dei traslochi sotto casa sua: molla la scuderia di {A} e corre alla finestra."],
-        ferito: ["La vicina urla «attento allo scalino!» in piena curva: il pilota di {A} si volta e ammacca il muso."],
-        male: ["La vicina racconta via radio chi si è lasciato col farmacista. Il pilota di {A} si ferma ad ascoltare. Fine."]
+        ok: ["Bullone perso: il mago lo ritrova dietro l'orecchio del meccanico e {A} applaude. ¦ Ta-dà.",
+          "Cartellone caduto sulla corsia: il mago lo copre col mantello, lo fa sollevare in due e {A} passa."],
+        perde: ["Ala rotta: il mago la paga a {A} con monete vere, poi si chiude nel baule e non esce più."],
+        ferito: ["Specchietto perso: ne tira fuori uno dal cappello, piccolissimo. La macchina di {A} ha un occhio da mosca."],
+        male: ["Serve un volante: il mago estrae un coniglio, poi un altro, mai un volante. {A} va a casa."]
       },
       reclamo: {
-        ok: ["La vicina sa che il commissario è in divieto di sosta. Lui arrossisce e il caso di {A} evapora.",
-          "La vicina elenca ora, minuto e calzini di tutti: l'indagine si chiude e {A} esulta. ¦ Pure quelli spaiati."],
-        perde: ["La vicina racconta ai commissari pure i loro segreti: fuori dal circuito a vita. {A} sospira."],
-        ferito: ["La vicina mostra col mattarello dove c'è stato il contatto, a colpetti: l'auto di {A} ha un bozzo."],
-        male: ["La vicina dice sempre la verità: «Ho visto {A} che rideva mentre il pilota tagliava». Gara finita."]
+        ok: ["Multa per numero sbagliato: il mago scambia il cartello sotto il naso di tutti con quello giusto. {A} passa.",
+          "Multa per sosta lunga: il mago paga in monete che gli escono dalle maniche, contate. {A} esulta."],
+        perde: ["Multa per coniglio ai box: il mago la paga a {A}, entra nel suo cappello e saluta per sempre."],
+        ferito: ["Multa per targa mancante: lega al paraurti i foulard del trucco. La macchina di {A} è un arcobaleno."],
+        male: ["Multa per fango sulla targa: il mago agita la bacchetta e la macchina diventa una colomba. {A} va a casa."]
       } },
-    "Il Pullman dei Tifosi": { tag: "r",
+    "La Chiromante": { tag: "s",
       caos: {
-        ok: ["Nebbia fitta: l'autista punta tutti i fari del pullman sulla curva e il pilota di {A} la trova. ¦ Faro di Alessandria, ma con le ruote.",
-          "Radio muta: il pullman intero grida in coro «Ai box, ora!» e la macchina di {A} entra al momento giusto."],
-        perde: ["L'autista guarda l'ora: il noleggio scade alle cinque. Il pullman di {A} riparte con tutti sopra."],
-        ferito: ["Il clacson del pullman suona a tradimento, il pilota di {A} sobbalza e striscia il muretto."],
-        male: ["Il pullman strombazza la marcia nuziale: il pilota di {A} si ferma a fare gli auguri. Gara finita."]
+        ok: ["Chiave del box introvabile: la chiromante guarda nella sfera, indica il cestino e {A} la trova al primo colpo.",
+          "Vetro appannato: la chiromante lo lucida col suo scialle di velluto e {A} vede perfino il futuro."],
+        perde: ["Gomma bucata: la chiromante la paga a {A}, poi le carte dicono «scappa» e lei obbedisce."],
+        ferito: ["Faro rotto: la chiromante ci incastra la sfera di cristallo. La macchina di {A} ha l'occhio veggente."],
+        male: ["Finita la benzina: la chiromante lo sapeva da lunedì e non ha detto niente. La gara di {A} finisce qui."]
       },
       reclamo: {
-        ok: ["Cinquantadue testimoni per {A} scendono alla rete. Al nono racconto i commissari si arrendono.",
-          "L'autista mostra dodici foto ai commissari: il suo pollice copre sempre il punto sospetto di {A}. Caso chiuso. ¦ Pollice d'oro."],
-        perde: ["Un commissario multa il pullman per sosta vietata: i tifosi di {A} se ne vanno offesi al santuario."],
-        ferito: ["Il pullman in coro fa la ola davanti ai commissari: un cartello vola e graffia il cofano di {A}."],
-        male: ["Testimone dopo testimone, il pullman di {A} si contraddice cinquanta volte. Bandiera nera."]
+        ok: ["Multa per sosta veloce: la chiromante legge la mano al commissario, gli predice le ferie e lui archivia {A}. ¦ Parte sorridendo.",
+          "Indagine sul serbatoio: la chiromante anticipa ogni domanda dei commissari, che si spaventano e assolvono {A}."],
+        perde: ["Multa per rumore: la chiromante la paga a {A}, ma vede nelle carte solo guai e ritira il suo nome."],
+        ferito: ["Multa per numero sbiadito: lei lo ridipinge coi segni zodiacali. {A} corre col Capricorno che cola."],
+        male: ["Multa per box storto: la chiromante dice che con la luna si raddrizza. La gara di {A} finisce qui."]
       } },
-    "La Mamma del Pilota": { tag: "",
+    "Il Pollaio del Vicino": { tag: "",
       caos: {
-        ok: ["Nebbia fitta. La mamma urla «A tavola!» e il pilota di {A} trova la tribuna a occhi chiusi. ¦ Riflesso.",
-          "Radio muta. La mamma detta «piano in curva e copriti» a tutta voce: l'auto di {A} passa il caos asciutta."],
-        perde: ["La mamma vede quanto corrono là dentro, si spaventa e va a stirare. {A} resta lì con la merendina in mano."],
-        ferito: ["La mamma sventola la maglia di lana nella nebbia: il pilota di {A} guarda lei e struscia il muretto."],
-        male: ["«Vieni che hai la fronte calda!» Il pilota obbedisce, parcheggia e la gara di {A} finisce qui."]
+        ok: ["Serve un fanale: il vicino vende cento uova fresche al pubblico, compra il faro e {A} esulta.",
+          "Visiera sporca: le galline del vicino beccano le briciole una a una e la visiera di {A} brilla."],
+        perde: ["Gomme da comprare: il vicino le paga a {A}, poi le galline non fanno uova e chiude il conto."],
+        ferito: ["Si rompe il cofano: ci inchiodano il tetto del pollaio. La macchina di {A} ha le piume al vento."],
+        male: ["Serve benzina: le galline sono in sciopero e le uova zero. La gara di {A} finisce qui. ¦ Coccodè."]
       },
       reclamo: {
-        ok: ["La mamma mostra al commissario la pagella di seconda elementare: «Mai barato». La scuderia di {A} è salva.",
-          "«Lei mangia abbastanza?» La mamma passa una parmigiana oltre la rete: il caso di {A} si chiude al bis."],
-        perde: ["La mamma dà dello screanzato al commissario capo: fuori dagli spalti a vita. {A} raccoglie la borsetta."],
-        ferito: ["La mamma dimostra con l'ombrello com'è andata davvero e lascia un solco sul cofano di {A}."],
-        male: ["«Gliel'avevo detto di non tagliare quella curva!», confida la mamma. Squalifica per {A}. ¦ Sincera."]
+        ok: ["Multa per meccanici in ciabatte: il vicino presta gli stivali del pollaio, taglie varie. {A} passa.",
+          "Multa per fango in corsia: il vicino vende una frittata enorme al bar e salda tutto. {A} esulta."],
+        perde: ["Multa per piume sulla pista: il vicino la paga a {A}, ma richiama le galline e ritira il nome."],
+        ferito: ["Multa per scarico rumoroso: ci mettono paglia del pollaio. La macchina di {A} semina fieno."],
+        male: ["Multa per gallina che cova nell'abitacolo: nessuno osa spostarla. La gara di {A} finisce qui."]
       } },
-    "La Fidanzata del Pilota": { tag: "",
+    "Il Corso di Uncinetto": { tag: "s",
       caos: {
-        ok: ["La radio salta: lei mima dalla rete «piove, rallenta, ti amo». Il pilota di {A} capisce i primi due. ¦ Basta così.",
-          "Nebbia totale, ma la fidanzata sventola la sciarpa del primo appuntamento: il pilota di {A} ritrova la curva."],
-        perde: ["La fidanzata scopre che il pilota di {A} firma autografi col cuoricino. Si alza e va via per sempre."],
-        ferito: ["Il pilota di {A} si volta per mandarle un bacio e la macchina si mangia un cartello col musetto."],
-        male: ["Lei alza il cartello «Dobbiamo parlare». Il pilota di {A} accosta subito e la gara finisce lì."]
+        ok: ["Ala che traballa: le signore dell'uncinetto la fasciano a punto fitto, dura come il marmo, e {A} riparte.",
+          "Cuffie spaccate al muretto: il corso di uncinetto ne fa due con la lana, calde e morbide, e {A} sente benone."],
+        perde: ["Gomma bucata: il corso di uncinetto la paga a {A}, ma la lana è rincarata e i soldi finiscono lì."],
+        ferito: ["Portiera persa: ne sferruzzano una a quadretti. La macchina di {A} corre con la copertina al vento."],
+        male: ["Serve benzina: le signore offrono presine da vendere, ne servono mille. La gara di {A} finisce qui."]
       },
       reclamo: {
-        ok: ["La fidanzata: «Se mente, arrossisce». Il pilota dice tutto il verbale restando pallido: {A} è a posto.",
-          "La fidanzata piange sulla rete, il commissario tira fuori il fazzoletto e dimentica il verbale di {A}."],
-        perde: ["Il commissario chiede se il pilota di {A} è sincero. Lei ci pensa, scuote la testa e torna a casa."],
-        ferito: ["Lei abbraccia il commissario per ringraziarlo: lui perde il timbro, che ammacca il cofano di {A}."],
-        male: ["«Il trucco? Certo, me l'ha detto a cena!» La fidanzata confida tutto e la gara di {A} finisce qui."]
+        ok: ["Multa per scritta troppo grande: la maestra di uncinetto ci cuce sopra un centrino su misura e {A} è a norma.",
+          "Multa per rumore: il corso avvolge lo scarico in una sciarpa di sei metri e {A} passa sussurrando. ¦ Fatta in una sera."],
+        perde: ["Multa per box disordinato: l'uncinetto la paga a {A}, raccoglie i gomitoli e non torna più."],
+        ferito: ["Multa per spigoli vivi: le signore imbottiscono il muso con un puf. La macchina di {A} è un divano che corre."],
+        male: ["Indagine per un filo che pende: la maestra lo tira e si disfa il cofano di {A}. Gara finita."]
       } },
-    "Il Presidente del Fan Club": { tag: "",
+    "La Colletta della Classe": { tag: "",
       caos: {
-        ok: ["Bandiere confuse. Il presidente alza l'unico cartello del fan club, «DRITTO», e l'auto di {A} esce dal caos.",
-          "Il presidente fa l'appello: i tre soci indicano ciascuno un pericolo e il pilota di {A} li schiva tutti."],
-        perde: ["Nel caos i soci votano un nuovo idolo, due a uno. Il presidente accetta il verdetto e trasloca. Addio, {A}."],
-        ferito: ["Al presidente vola il timbro del fan club: sul parabrezza di {A} ora c'è una crepa con la data."],
-        male: ["Il presidente chiede l'autografo col cartello «FERMATI». Il pilota di {A} si ferma davvero: gara finita."]
+        ok: ["Ala rotta: i compagni di classe rompono i salvadanai, conta la rappresentante e {A} ha l'ala nuova.",
+          "Bulloni persi: la classe ne trova sei sotto il banco e la macchina di {A} è a posto."],
+        perde: ["Gomme da comprare: la classe le paga a {A}, ma poi arriva la gita e i soldi vanno tutti lì."],
+        ferito: ["Manca il paraurti: lo rifanno col cartellone di geografia. La macchina di {A} porta davanti l'Africa."],
+        male: ["Serve benzina: nel barattolo ci sono quattro bottoni e una caramella. {A} torna a casa."]
       },
       reclamo: {
-        ok: ["Il presidente nomina il commissario socio onorario, con spilla. Lui si commuove e la scuderia di {A} è salva.",
-          "Il presidente apre l'archivio: 400 foto dell'auto di {A}, tutte in regola. ¦ Ne ha altre 900."],
-        perde: ["Al commissario offrono un fan club tutto suo: il presidente molla {A} e va a fargli la tessera numero uno."],
-        ferito: ["Per mostrare le prove il presidente stende sull'auto di {A} l'album rilegato in ferro: vernice rigata."],
-        male: ["«Tutto regolare, anche il serbatoio segreto!», giura il presidente. Scuderia di {A} fuori. ¦ Troppo fan."]
+        ok: ["Multa per scritta storta: il primo della classe la misura col righello, era dritta. {A} passa.",
+          "Multa per gomme sporche: la classe la paga in monetine, contate tre volte, e {A} ne esce a testa alta."],
+        perde: ["Multa per aeroplanini di carta: la classe la paga a {A}, suona la campanella e tutti a casa."],
+        ferito: ["Multa per specchietto rotto: ne incollano uno da astuccio. Chi guida per {A} ci vede solo il naso."],
+        male: ["Multa per merenda ai box: la cassiera della colletta è in punizione fino a lunedì. La gara di {A} finisce qui."]
       } },
-    "Lo Speaker del Circuito": { tag: "r",
+    "Il Circolo degli Scacchi": { tag: "s",
       caos: {
-        ok: ["Radio saltata: lo speaker legge dagli altoparlanti «Box, {A} chiama!» e il pilota rientra preciso.",
-          "Semaforo in tilt: lo speaker urla «Verde!» con voce da ascensore. La macchina di {A} è la prima a fidarsi."],
-        perde: ["Lo speaker tifa {A} a microfono acceso, il direttore gli stacca la spina e lo manda a fare il bingo."],
-        ferito: ["Lo speaker annuncia «Pericolo, palloncino!»: il pilota di {A} sterza e la fiancata tocca il muro."],
-        male: ["Lo speaker proclama la vittoria di {A} con due giri d'anticipo: il pilota parcheggia a fare le foto. Fine."]
+        ok: ["Perde olio da un punto misterioso: lo scacchista studia mezzo minuto, mette il dito sul buco e {A} riparte.",
+          "Leva del cambio spezzata: il circolo ci avvita la sua regina di legno e {A} cambia marcia da sovrani."],
+        perde: ["Ala rotta: il circolo la paga a {A}, poi dichiara patta, stringe la mano e se ne va per sempre."],
+        ferito: ["Fanale rotto: il circolo lo copre con un pezzo di scacchiera. La macchina di {A} guarda a quadretti."],
+        male: ["Finita la benzina: lo scacchista pensa a chi pagarla per quaranta minuti. La gara di {A} finisce qui."]
       },
       reclamo: {
-        ok: ["Davanti ai commissari lo speaker rifà la cronaca con il pathos di un'opera: {A} ne esce a testa alta.",
-          "Lo speaker annuncia sul circuito «I commissari sono bravissimi!». Arrossiscono e chiudono il fascicolo di {A}."],
-        perde: ["Lo speaker difende {A} così a lungo che perde la voce. Lascia la tribuna e va a fare il mimo in piazza."],
-        ferito: ["Lo speaker dice «controllate l'alettone»: un commissario lo tira troppo e sulla macchina di {A} si piega."],
-        male: ["Al microfono scappa allo speaker: «Che furbata, {A}!». I commissari sentono e sventolano la nera."]
-      } },
-    "Le Majorette": { tag: "r",
-      caos: {
-        ok: ["Semaforo in tilt: le majorette fanno i vigili coi bastoni e l'auto di {A} infila il varco giusto.",
-          "Nella nebbia le majorette lanciano i bastoni luccicanti in alto: il pilota di {A} segue il faro umano."],
-        perde: ["Parte per sbaglio l'inno: le majorette escono in parata dal cancello e non tornano più da {A}."],
-        ferito: ["Un bastone sfugge alla capofila e piega l'antenna dell'auto di {A} come un cucchiaino."],
-        male: ["Le majorette sbagliano il segnale e il pilota di {A} gira a tempo di marcia fino alla ghiaia: finita."]
-      },
-      reclamo: {
-        ok: ["Le majorette spiegano l'accaduto con una coreografia. I commissari applaudono in piedi: {A} è fuori dai guai.",
-          "Il commissario prova a far girare il bastone, ci riesce al primo colpo e perdona tutto alla scuderia di {A}."],
-        perde: ["La banda del paese vicino offre stivali nuovi: le majorette marciano via e {A} resta senza parata."],
-        ferito: ["Per spiegare la manovra, la spaccata finale atterra sul cofano di {A}: due belle impronte."],
-        male: ["Il bastone della capofila porta via il parrucchino del commissario capo. Bandiera nera per {A}."]
-      } },
-    "La Squadra di Rugby": { tag: "",
-      caos: {
-        ok: ["Coriandoli ovunque: il rugby in fila si passa di mano in mano il cartello «CURVA» e il pilota di {A} la trova.",
-          "Vola un pallone in pista: il capitano urla «Placcalo a destra!» e la macchina di {A} lo schiva a sinistra. ¦ Meta!"],
-        perde: ["Il rugby scopre che nel parcheggio c'è un campo fangoso. Addio tribuna di {A}: si gioca."],
-        ferito: ["I rugbisti fanno mischia alla rete per esultare: la rete si piega e graffia la fiancata di {A}."],
-        male: ["La squadra intona il grido di guerra: il pilota di {A} si ferma per rispondere. Fine gara."]
-      },
-      reclamo: {
-        ok: ["Quindici omoni sorridono ai commissari e dicono «Buongiorno». Il caso di {A} si chiude per educazione.",
-          "Il capitano spiega che nel rugby l'arbitro ha sempre ragione. Il commissario piange e porta il tè a {A}."],
-        perde: ["Il capitano dà per sbaglio una pacca al commissario: fuori dagli spalti tutto il rugby di {A}."],
-        ferito: ["Il rugby solleva il commissario in trionfo: lui atterra sull'ala della macchina di {A}. Crac."],
-        male: ["Il capitano placca il tavolo dei commissari per affetto. Verbali in aria, bandiera nera per {A}."]
-      } },
-    "Il Sindaco con la Fascia": { tag: "",
-      caos: {
-        ok: ["Semaforo guasto: il sindaco taglia un nastro per dare il via e la macchina di {A} parte sulle forbici.",
-          "Salta la radio: il sindaco prende il megafono dei comizi e detta la strada al pilota di {A}. ¦ Senza pause."],
-        perde: ["Gli dicono che in paese si è rotta la fontana: il sindaco si sistema la fascia e lascia {A} per sempre."],
-        ferito: ["Per esultare il sindaco lancia in aria le forbici giganti: ricadono sul muso dell'auto di {A} e la rigano."],
-        male: ["Il sindaco sventola un nastro da tagliare. Il pilota di {A} inchioda per educazione: motore spento, fine."]
-      },
-      reclamo: {
-        ok: ["Il sindaco intitola una rotonda al commissario, seduta stante. Lui piange e la scuderia di {A} è assolta.",
-          "Il sindaco indossa la fascia e dichiara quella curva «zona festiva»: nessuna multa, {A} brinda ad aranciata."],
-        perde: ["Il commissario chiede quando asfaltano sotto casa sua. Il sindaco scappa dagli spalti e {A} resta lì."],
-        ferito: ["Il sindaco appoggia la targa di marmo sul cofano di {A} per leggere il decreto. Il cofano cede."],
-        male: ["Il discorso del sindaco dura tanto che il commissario, per dispetto, squalifica la scuderia di {A}."]
-      } },
-    "Il Vecchio Campione in Tribuna": { tag: "s",
-      caos: {
-        ok: ["Nella nebbia il vecchio campione annusa l'aria: «Destra, l'ho fatta nel '71». {A} lo ripete al pilota.",
-          "Macchina di sicurezza: lui alza due dita dalla rete. Il pilota di {A} riconosce il segnale dei vecchi."],
-        perde: ["Il vecchio campione si commuove per la sua epoca, saluta la tribuna di {A} e va al museo a viverci."],
-        ferito: ["Il campione mima la sua manovra leggendaria: il pilota di {A} la copia e raschia il fondo."],
-        male: ["Lui grida «Ai miei tempi si frenava dopo!». Il pilota di {A} frena dopo: ghiaia fino ai finestrini."]
-      },
-      reclamo: {
-        ok: ["I commissari chiedono un autografo al campione: lui firma sul verbale di {A}, proprio sopra l'accusa.",
-          "Il vecchio campione cita il regolamento del '64. Nessuno osa contraddire quei baffi: {A} passa liscio."],
-        perde: ["Il campione racconta la sua vita a un commissario: escono a braccetto e {A} non lo rivede più."],
-        ferito: ["Il campione mostra sul cofano di {A} «come si faceva»: ci appoggia il trofeo e lascia un solco."],
-        male: ["Il campione ricorda fiero: «Lo facevo anch'io, ed era vietato!». Gara di {A} finita."]
-      } },
-    "La Nonna in Prima Fila": { tag: "",
-      caos: {
-        ok: ["Vola un ombrellone in pista. La nonna, che l'aveva visto muoversi, urla «Destra!» e l'auto di {A} lo evita.",
-          "Coriandoli ovunque: la nonna sventola la sciarpa rossa di tre metri e il pilota di {A} la usa da faro."],
-        perde: ["Comincia a piovigginare: la nonna ha i panni stesi, saluta {A} e non si vedrà mai più in tribuna."],
-        ferito: ["La nonna tira una caramella al pilota di {A} per la gola: dura com'è, incrina il faro."],
-        male: ["«Fermati che sei sudato!», ordina la nonna. Il pilota si ferma a cambiarsi: finita la gara di {A}."]
-      },
-      reclamo: {
-        ok: ["La nonna fissa il commissario: «Tu sei il figlio della Pina». Lui arrossisce e la scuderia di {A} è salva.",
-          "Tre polpette nel tovagliolo passano oltre la rete. Il commissario mastica, chiude il fascicolo e {A} esulta."],
-        perde: ["La nonna sbaglia commissario, gli pizzica la guancia e finisce in tribuna d'onore con lui. Ciao, {A}."],
-        ferito: ["La nonna batte la borsetta sul cofano di {A} per giurare: dentro c'è il ferro da stiro."],
-        male: ["«Sì, ha tagliato la curva, ma per fare prima a cena», spiega la nonna. Gara di {A} finita."]
-      } },
-    "La Sezione dei Tamburi": { tag: "r",
-      caos: {
-        ok: ["Radio muta: un colpo di tamburo vuol dire freno, due vuol dire gas. Il pilota di {A} va a tempo.",
-          "Nella nebbia il pilota di {A} segue il rullo dei tamburi fino al rettilineo. ¦ Meglio di un navigatore."],
-        perde: ["Si rompe l'ultima pelle di tamburo: la sezione di {A} carica il furgone e va alla sagra del paese."],
-        ferito: ["Il rullo è così forte che alla macchina di {A} si stacca uno specchietto e penzola a tempo."],
-        male: ["I tamburi battono il ritmo lento della processione: il pilota di {A} rallenta, poi si ferma."]
-      },
-      reclamo: {
-        ok: ["Appena il commissario apre bocca, parte il rullo. Dopo venti tentativi il caso di {A} è archiviato.",
-          "I tamburi fanno il «ta-dà» alla difesa di {A} e i commissari, per non rovinare il momento, assolvono."],
-        perde: ["I commissari sequestrano le bacchette: la sezione di {A}, offesa, esce dalla tribuna in silenzio."],
-        ferito: ["Un tamburo scappa di mano, rotola davanti ai commissari e bozza il paraurti della macchina di {A}."],
-        male: ["Coi tamburi il commissario capisce «ho barato» invece di «ho frenato»: bandiera nera per {A}."]
-      } },
-    "I Pompieri in Ferie": { tag: "",
-      caos: {
-        ok: ["Fumo di salsicce sulla pista: i pompieri in ciabatte spengono la griglia e la strada di {A} torna pulita.",
-          "I pompieri riconoscono il cartellone pericolante, urlano «Cade a sinistra!» e l'auto di {A} va a destra."],
-        perde: ["Suona il cercapersone: un gatto sul tetto. I pompieri lasciano gli spalti e {A} perde il coro più grosso."],
-        ferito: ["Per abitudine i pompieri lanciano una coperta antincendio dagli spalti: porta via uno specchietto a {A}."],
-        male: ["I pompieri suonano la sirena portatile. Il pilota di {A} accosta per farli passare: ghiaia, gara finita."]
-      },
-      reclamo: {
-        ok: ["I pompieri mostrano il calendario autografato. La commissaria si distrae fino a sera: {A} è fuori dai guai.",
-          "Il commissario ha il dito incastrato nella rete. I pompieri lo liberano, lui ringrazia e grazia {A}."],
-        perde: ["I pompieri parlano di sicurezza coi commissari e scoprono gli estintori scaduti: partono subito. {A} saluta."],
-        ferito: ["Per recuperare il verbale volato via i pompieri appoggiano la scala sull'auto di {A}: tettuccio segnato."],
-        male: ["I pompieri, per onestà, dicono che dall'auto di {A} usciva fumo di costine. Esclusione. ¦ Erano squisite."]
-      } },
-    "La Maestra con Tutta la Classe": { tag: "",
-      caos: {
-        ok: ["La maestra batte le mani: ventidue bambini indicano in coro la curva. Il pilota di {A} non sbaglia.",
-          "Semaforo impazzito: i bambini alzano le palette verdi fatte in classe e il pilota di {A} parte."],
-        perde: ["Suona la campanella dal cellulare della maestra: la classe saluta {A} in fila per due e va via."],
-        ferito: ["La classe fa volare aeroplanini fatti coi compiti: il pilota di {A} ne corregge uno e sfiora il guardrail."],
-        male: ["La maestra grida «Fermi e seduti!». Il pilota di {A} obbedisce fino a sera: gara finita."]
-      },
-      reclamo: {
-        ok: ["La maestra chiede ai commissari chi ha studiato il regolamento. Silenzio. Caso di {A} rinviato a mai.",
-          "Un bambino regala al commissario un disegno con lui in trionfo. Il verbale di {A} finisce nel cestino."],
-        perde: ["La maestra sorprende un commissario a masticare la gomma, sgrida tutti e porta la classe di {A} via."],
-        ferito: ["Il lavoretto di colla e brillantini cade sul cofano di {A}: per staccarlo viene via la vernice."],
-        male: ["Un bimbo confessa felice: «{A} ci ha detto di non dire il trucco!». Gara finita all'istante."]
-      } },
-    "Il Capo della Curva": { tag: "r",
-      caos: {
-        ok: ["Nel caos il capo della curva zittisce tutti: nel silenzio il pilota di {A} sente la radio e passa.",
-          "Nebbia: il capo fa cantare «si-ni-stra» a tremila persone e l'auto di {A} infila la curva giusta."],
-        perde: ["Il capo perde la voce per sempre, consegna il tamburo al nipote e si ritira in montagna. {A} si inchina."],
-        ferito: ["Il capo lancia il rotolo di coriandoli gigante senza srotolarlo: ammacca il muso di {A}."],
-        male: ["Il capo ordina la «ola»: il pilota di {A} stacca le mani dal volante per farla. Ghiaia, fine."]
-      },
-      reclamo: {
-        ok: ["Tremila persone cantano il nome del commissario. Lui fa il giro d'onore e si scorda di {A}.",
-          "Mille tifosi mimano la manovra al rallentatore, diretti dal capo. I commissari si convincono: {A} passa."],
-        perde: ["Il commissario offre: caso chiuso se il capo tace per sempre. Lui fa sì con la testa e lascia {A}."],
-        ferito: ["Il capo si arrampica sulla rete per protestare e il tamburo rotola sul cofano di {A}."],
-        male: ["Il coro del capo ha una parola di troppo sui baffi del commissario. Bandiera nera per {A}."]
-      } },
-    "La Cantante Lirica": { tag: "r",
-      caos: {
-        ok: ["La radio tace: la soprano canta «Cooorri ai boooox» e il pilota di {A} la sente anche col casco.",
-          "Anatre in fila sulla pista: la cantante intona una ninna nanna, le anatre escono ordinate e {A} passa."],
-        perde: ["La soprano sente un do stonato dall'altoparlante, si ritira indignata e lascia la tribuna di {A}."],
-        ferito: ["Sul do di petto si incrina il parabrezza di {A}. ¦ Lei si inchina."],
-        male: ["La cantante attacca l'aria finale e il pilota di {A} parcheggia in lacrime ad ascoltarla."]
-      },
-      reclamo: {
-        ok: ["La soprano canta la difesa di {A} in tre atti. Al secondo il commissario piange e firma l'assoluzione.",
-          "Il commissario sta per dire «squalifica»: la soprano lo copre con un acuto e lui firma l'ok per {A}."],
-        perde: ["Il commissario la interrompe a metà aria: la soprano giura di non cantare mai più per {A}."],
-        ferito: ["Sull'acuto il commissario fa cadere il cronometro sul cofano di {A}: resta una bella conca."],
-        male: ["La soprano improvvisa la difesa e, per far rima con «beato», canta che {A} ha barato. Bandiera nera."]
-      } },
-    "Il Gruppo Scout": { tag: "",
-      caos: {
-        ok: ["Bandiere confuse: gli scout rifanno il segnale coi fazzolettoni e il pilota di {A}, ex lupetto, lo legge.",
-          "Nebbia e radio muta: gli scout accendono venti torce in fila sugli spalti e l'auto di {A} fila dritta."],
-        perde: ["Il caposcout vede scendere il sole: tende, marcia, bosco. Il gruppo lascia la tribuna e {A} per sempre."],
-        ferito: ["Il nodo dello striscione cede, il primo in vent'anni: il palo cade sul tettuccio dell'auto di {A}."],
-        male: ["Gli scout fanno il segnale «campo qui». Il pilota di {A} si accampa nella ghiaia: gara finita."]
-      },
-      reclamo: {
-        ok: ["Uno scout ha disegnato la mappa esatta dell'incidente, con le distanze in passi. La scuderia di {A} è salva.",
-          "Gli scout portano il commissario al di là della strada, anche se non voleva: {A} si ritrova senza indagine."],
-        perde: ["Il commissario si innamora dei nodi e porta gli scout al suo paese. A {A} restano le corde."],
-        ferito: ["Gli scout piantano la tenda per fare ombra ai commissari: un picchetto schizza e riga l'auto di {A}."],
-        male: ["Lo scout non dice bugie: «Sì, è passato sull'erba». La gara di {A} finisce qui. ¦ Parola d'onore."]
-      } },
-    "La Famiglia al Completo": { tag: "",
-      caos: {
-        ok: ["Il nonno, il cugino, la zia e il neonato puntano insieme: «Di là!». {A} si fida della famiglia e ha ragione.",
-          "Radio rotta: la famiglia litiga così forte su quando rientrare che {A} sente la risposta giusta."],
-        perde: ["Scoppia la lite per l'ultima fetta di torta: la famiglia di {A} si divide in due e lascia la pista."],
-        ferito: ["La zia apre l'ombrellone per la merenda, vola in pista e riga il tettuccio della macchina di {A}."],
-        male: ["La nonna urla «Si mangia!» a tutto il circuito: il pilota di {A}, di famiglia, frena e va a tavola."]
-      },
-      reclamo: {
-        ok: ["La famiglia offre lasagne ai commissari. Al terzo piatto il verbale di {A} serve da sottopentola.",
-          "Dal bisnonno al neonato, sono tutti testimoni: i commissari contano le firme e assolvono {A}."],
-        perde: ["Il commissario è un lontano cugino: la famiglia di {A} molla gli spalti e se lo porta a pranzo per sempre."],
-        ferito: ["Il nonno spiega il sorpasso col bastone e lascia una bella riga sulla portiera della macchina di {A}."],
-        male: ["La zia difende {A} raccontando ogni cosa, compresa quella da tacere. Bandiera nera."]
-      } },
-    "I Gemelli col Binocolo": { tag: "",
-      caos: {
-        ok: ["Un gemello guarda avanti, l'altro dietro: «libero!» dicono in coro, e l'auto di {A} attraversa la nebbia.",
-          "Un pallone rimbalza in pista: i gemelli ne calcolano il salto e il pilota di {A} ci passa sotto."],
-        perde: ["I gemelli litigano per l'unico binocolo e la mamma li riporta a casa per sempre. {A} resta alla cieca."],
-        ferito: ["I gemelli urlano insieme «destra» e «sinistra»: il pilota di {A} va in mezzo e graffia il fondo."],
-        male: ["Col binocolo al contrario il muro sembra lontanissimo, dicono i gemelli. Auto di {A} piantata: fine."]
-      },
-      reclamo: {
-        ok: ["I gemelli raccontano la scena una parola a testa: dopo tre minuti il commissario implora pietà e assolve {A}.",
-          "Il commissario vede doppio, pensa di aver preso troppo sole, va a sdraiarsi e il caso di {A} evapora."],
-        perde: ["La commissaria capo scopre di essere zia dei gemelli e se li porta a merenda per sempre. {A} li saluta."],
-        ferito: ["Un gemello appoggia il binocolo sul cofano di {A} per indicare il punto, l'altro ci si siede: che bozzo."],
-        male: ["«Lui ha visto tutto!» «No, lui!» Alla fine confessano entrambi: la gara di {A} finisce qui."]
-      } },
-    "Il Cugino che Fa il Tifo": { tag: "r",
-      caos: {
-        ok: ["La radio salta: il cugino corre alla rete e urla «A destraaaa!» con la voce da mercato. {A} lo benedice.",
-          "Un ombrellone volato in pista: il cugino scavalca, lo raccatta urlando «È mio!» e {A} passa."],
-        perde: ["Il cugino incontra la sua ex in tribuna, diventa rosso e se ne va. {A} perde il suo ultrà."],
-        ferito: ["Il cugino lancia la sciarpa per incitare: si aggancia allo specchietto di {A} e se lo porta via."],
-        male: ["Il cugino scavalca per abbracciare il pilota: bandiera rossa. La gara di {A} finisce in famiglia."]
-      },
-      reclamo: {
-        ok: ["Il cugino racconta ai commissari di quando {A} salvò un riccio. Pianto generale, fascicolo chiuso.",
-          "Il cugino scopre che il commissario è del suo stesso paese: baci, abbracci, e {A} è a posto."],
-        perde: ["Il cugino dà del «cecato» al commissario e viene accompagnato fuori. Per sempre. {A} sospira."],
-        ferito: ["Il cugino giura con una manata sul cofano di {A}: ci lascia un'impronta profonda come un cratere."],
-        male: ["Il cugino giura che {A} è innocente e «anche l'altra volta». Quale altra volta? Squalifica."]
-      } },
-    "La Mascotte Gigante": { tag: "r",
-      caos: {
-        ok: ["Il dinosauro fa attraversare la pista a una fila di anatre, con la coda alzata: {A} passa senza un graffio.",
-          "Nella nebbia il dinosauro gigante sventola la coda verde come un faro: l'auto di {A} sa dove andare."],
-        perde: ["Il dinosauro si gonfia troppo nel vento, si alza e vola oltre le tribune. {A} saluta la coda."],
-        ferito: ["La mascotte fa la ola per tifare {A} e con la coda enorme spazza via lo specchietto dell'auto."],
-        male: ["Il dinosauro firma autografi in pista: l'auto di {A} lo scansa e si pianta nella ghiaia. Gara finita."]
-      },
-      reclamo: {
-        ok: ["La mascotte abbraccia il commissario per tre minuti. Lui, soffocato ma felice, archivia il caso di {A}.",
-          "Il dinosauro fa gli occhioni e si mette in ginocchio: il commissario non sa dire di no a {A}."],
-        perde: ["Il ragazzo dentro il costume sbuffa dal caldo, sfila la testa, la consegna a {A} e se ne va per sempre."],
-        ferito: ["Il dinosauro si appoggia al cofano di {A} per fare la difesa: il cofano è diventato una conca."],
-        male: ["La mascotte pesta per sbaglio il piede al commissario capo. «Fuori!» E fuori va anche {A}."]
-      } },
-    "Il Coro del Paese": { tag: "r",
-      caos: {
-        ok: ["Nella nebbia il coro canta dalla curva tre: il pilota di {A} si orienta col soprano e passa.",
-          "Il coro intona una ninna nanna: il commissario che sbandierava a caso si appisola, e {A} sfreccia."],
-        perde: ["Il parroco chiama: c'è un matrimonio. Il coro in tunica lascia {A} e sale sul pullman."],
-        ferito: ["Il coro attacca un acuto così alto che il finestrino dell'auto di {A} si riempie di crepe."],
-        male: ["Il coro canta «rallenta, rallenta» a canone. Il pilota di {A} obbedisce fino a fermarsi. Fine."]
-      },
-      reclamo: {
-        ok: ["Il coro canta la canzone del paese sotto l'ufficio. Il commissario, nato lì, piange e assolve {A}.",
-          "Trenta coristi ripetono in armonia: «Non è stato niente». Al quinto giro il commissario ci crede: {A} esulta."],
-        perde: ["Il coro stecca davanti al commissario, litiga sul solista e si scioglie. {A} ascolta il silenzio."],
-        ferito: ["Il coro sale in piedi sull'auto di {A} per farsi vedere dai commissari: il tettuccio si incurva."],
-        male: ["Il coro canta a quattro voci la confessione completa di {A}: squalifica. ¦ Bellissima, però."]
-      } },
-    "Il Gemellaggio col Paese Vicino": { tag: "",
-      caos: {
-        ok: ["Il sindaco gemellato, con la fascia, ferma il traffico: passano le anatre, poi solo la macchina di {A}.",
-          "Nel caos i gemellati stendono uno striscione a freccia: l'auto di {A} lo segue e sbuca in testa."],
-        perde: ["Durante il brindisi con la gazzosa si litiga su chi fa la pasta migliore. Gemellaggio rotto, addio {A}."],
-        ferito: ["La delegazione gemellata sventola gli stendardi: un'asta incoccia l'ala dell'auto di {A}."],
-        male: ["La banda del paese vicino sfila in pista: l'auto di {A} resta in coda alle majorette. Gara finita."]
-      },
-      reclamo: {
-        ok: ["Il commissario è del paese vicino: «Siamo gemelli!» Abbraccia la bandiera e la scuderia di {A} è assolta.",
-          "Arriva il sindaco gemellato con la torta. I commissari mangiano, sorridono, e {A} è a posto."],
-        perde: ["Il commissario è di un terzo paese, mai invitato: scioglie il gemellaggio per dispetto. {A} resta senza."],
-        ferito: ["Per la foto ricordo dodici gemellati si appoggiano all'auto di {A}: la portiera non chiude più."],
-        male: ["La torta del gemellaggio finisce sul cofano di {A} e nel radiatore: fumo, e la gara finisce qui."]
-      } },
-    "Lo Striscione da Venti Metri": { tag: "r",
-      caos: {
-        ok: ["Nel polverone lo striscione «FORZA {A}» è l'unica cosa visibile: il pilota lo usa come bussola.",
-          "Lo striscione ripara la macchina di {A} da una pioggia di coriandoli: gli altri non vedono più niente."],
-        perde: ["Una folata porta lo striscione sul tetto del parcheggio. Venti metri di «{A}» addio, per sempre."],
-        ferito: ["Lo striscione si stacca e si avvolge sul muso della macchina di {A}: l'ala ne esce storta."],
-        male: ["Lo striscione cade in pista come un lenzuolo: la macchina di {A} ci si avvolge e la gara finisce."]
-      },
-      reclamo: {
-        ok: ["Lo striscione dice «COMMISSARI SIETE I MIGLIORI». Loro si fanno il selfie e assolvono {A}.",
-          "I commissari cercano il verbale: è finito sotto lo striscione da venti metri. {A} ringrazia il vento."],
-        perde: ["Lo striscione copre la tribuna dei commissari: lo ripiegano loro, a casa loro. {A} non lo rivede."],
-        ferito: ["Per tirare giù lo striscione i commissari ci usano la macchina di {A} come scala. Tetto ammaccato."],
-        male: ["Sullo striscione c'è un errore: «COMMISARI». Loro si offendono. La gara di {A} finisce per ortografia."]
-      } },
-    "Il Megafono": { tag: "r",
-      caos: {
-        ok: ["La radio salta: {A} urla nel megafono «SINISTRA!» e il pilota sente anche in mezzo al rombo.",
-          "Al megafono {A} fa il verso del capo commissario: la macchina di sicurezza si sposta e la strada è libera."],
-        perde: ["{A} urla così forte che il megafono fischia, gracchia e tace per sempre."],
-        ferito: ["{A} urla «GIRA!» troppo tardi e troppo forte: il pilota si spaventa e striscia la fiancata."],
-        male: ["{A} urla «fermati» per scherzo: il pilota si ferma in mezzo alla pista e la gara finisce lì."]
-      },
-      reclamo: {
-        ok: ["{A} legge la difesa al megafono: tutta la tribuna applaude e i commissari non osano dire di no.",
-          "{A} canta al megafono la canzone preferita del commissario. Lui la finisce, piange e archivia."],
-        perde: ["Il commissario ha mal di testa: confisca il megafono di {A} e lo chiude in un cassetto a chiave."],
-        ferito: ["Durante l'arringa, {A} appoggia il megafono sul cofano: vibra e lascia un bel segno tondo."],
-        male: ["{A} urla al megafono una cosa sul commissario, pensando fosse spento. Non lo era. Fuori."]
-      } },
-    "La Mamma col Panino": { tag: "",
-      caos: {
-        ok: ["Nel caos la mamma alza il panino proprio dove si passa: il pilota di {A} ci punta dritto, per fame.",
-          "Nella nebbia il pilota di {A} si orienta con l'odore di mortadella. ¦ La mamma l'ha incartata apposta male."],
-        perde: ["La mamma nota che {A} ha mangiato poco, prende il cesto e va a casa a cucinare. Per sempre."],
-        ferito: ["La mamma lancia il tovagliolo al pilota: finisce sul muso e la macchina di {A} tocca il cordolo."],
-        male: ["La mamma ordina «Ferma, che si raffredda!». Il pilota di {A} si siede a mangiare: gara finita."]
-      },
-      reclamo: {
-        ok: ["La mamma dà un panino al commissario «che è magro»: lui, a bocca piena, fa segno che {A} è a posto.",
-          "«Chi fa un panino così non bara!», dice la mamma. I commissari assaggiano: la scuderia di {A} è salva."],
-        perde: ["Il commissario rifiuta il panino. La mamma offesa lascia la tribuna di {A} e non tornerà mai più."],
-        ferito: ["La mamma appoggia il termos di brodo bollente sul tettuccio di {A}: resta un cerchio nella vernice."],
-        male: ["Per scaldare il commissario la mamma racconta che {A} alle elementari barava a tombola. Fine gara."]
-      } },
-    "Il Nonno col Cannocchiale": { tag: "",
-      caos: {
-        ok: ["Il nonno punta il cannocchiale da marinaio e grida «Anatre a tribordo!»: l'auto di {A} vira in tempo.",
-          "Nessuno vede il semaforo rotto, il nonno sì: legge il labbro dello starter e avvisa la scuderia di {A}."],
-        perde: ["Il nonno avvista il mare, si ricorda di avere una barchetta e salpa per sempre. {A} agita le cuffie."],
-        ferito: ["Il nonno allunga il cannocchiale di colpo oltre la rete: un tocco secco e il faro di {A} si crepa."],
-        male: ["Il nonno segnala un iceberg. Era la tettoia del bar: il pilota di {A} scarta nella ghiaia. Finita."]
-      },
-      reclamo: {
-        ok: ["Il nonno ha il diario di bordo: ora, vento e posizione dell'auto di {A}. Il commissario si mette sull'attenti.",
-          "Il nonno racconta della tempesta del '68 finché il commissario, stremato, firma l'assoluzione di {A}."],
-        perde: ["Il commissario era il suo mozzo di una volta: partono a braccetto per l'osteria. {A} agita la mano."],
-        ferito: ["Il nonno mostra la rotta con l'ancora portachiavi e la trascina per tutta la fiancata di {A}."],
-        male: ["Col cannocchiale il nonno giura di aver visto tutto: anche il trucco. La scuderia di {A} va a casa."]
-      } },
-    "La Suocera in Tribuna": { tag: "",
-      caos: {
-        ok: ["La suocera grida «Così non si guida!» nel momento esatto: il pilota di {A} scarta un cartellone caduto.",
-          "Nel caos la suocera non stacca gli occhi dal pilota di {A}: con quello sguardo addosso non sbaglia niente."],
-        perde: ["«Qui non si vince», sentenzia la suocera di {A}, prende la borsetta e va via per sempre. ¦ Finalmente."],
-        ferito: ["La suocera commenta la guida così forte che il pilota di {A} si volta e sbatte lo specchietto."],
-        male: ["La suocera chiama il pilota col suo nome intero. Lui si ferma, scende: la gara di {A} finisce qui."]
-      },
-      reclamo: {
-        ok: ["La suocera fissa il commissario da sopra gli occhiali. Lui balbetta, chiude la cartella e assolve {A}.",
-          "«Me ne intendo di colpevoli, ne ho uno in famiglia: {A} no.» I commissari si fidano."],
-        perde: ["La suocera difende il commissario contro {A}. Poi lo sposa e se ne va in viaggio di nozze."],
-        ferito: ["La suocera batte l'ombrellino sul cofano di {A} per farsi ascoltare: restano sei bei bozzi."],
-        male: ["La suocera, pur di avere ragione, giura: «Quel trucco l'ho visto io». Bandiera nera a {A}."]
-      } },
-    "Il Barista del Paese": { tag: "",
-      caos: {
-        ok: ["Salta la radio: il barista ripete i messaggi a voce, come le ordinazioni, e il pilota di {A} non sbaglia.",
-          "Nel caos il barista batte il cucchiaino sulla tazza, tre colpi: il pilota di {A}, cliente fisso, frena."],
-        perde: ["Il barista si ricorda la macchina del caffè rimasta accesa e corre in paese per sempre. {A} sospira."],
-        ferito: ["Il barista agita il vassoio per avvisare: parte un bicchiere d'acqua che scheggia il parabrezza di {A}."],
-        male: ["«Il solito è pronto!» Il pilota di {A} accosta per abitudine, spegne il motore e non riparte più."]
-      },
-      reclamo: {
-        ok: ["Il barista fa al commissario un cappuccino col cuore nella schiuma. Lui si scioglie e {A} è fuori dai guai.",
-          "Il barista conosce tutti: «Vuole che dica a sua moglie dei tre cornetti?» Indagine su {A} chiusa."],
-        perde: ["Il commissario gli offre il bar della direzione gara: il barista accetta e molla la tribuna di {A}."],
-        ferito: ["Il barista serve l'aranciata ai commissari sul tettuccio di {A}: cerchi appiccicosi e un bel graffio."],
-        male: ["Il barista riporta per filo e segno le chiacchiere sul trucco sentite al banco. {A} torna a casa."]
-      } },
-    "La Comitiva in Gita": { tag: "",
-      caos: {
-        ok: ["La guida alza l'ombrellino giallo in tribuna: il pilota di {A} lo segue nella nebbia come un turista.",
-          "La comitiva scatta flash tutta insieme e il pilota di {A} vede il cartello giusto nel buio della nebbia."],
-        perde: ["La guida annuncia «Alle tre si va alle grotte!». La comitiva di {A} risale in pullman e riparte."],
-        ferito: ["Un turista sventola la cartina al vento: vola sul parabrezza di {A}, che striscia il guardrail."],
-        male: ["La guida indica «a sinistra il monumento». Il pilota di {A} va a vederlo: piantato nella ghiaia, fine."]
-      },
-      reclamo: {
-        ok: ["I turisti mostrano mille foto ai commissari: in nessuna si capisce niente. Caso di {A} chiuso.",
-          "La comitiva chiede ai commissari se possono fare una foto insieme. Dopo cento scatti {A} è fuori guai."],
-        perde: ["La comitiva invita i commissari alla visita guidata, poi se li porta via e non torna più a tifare {A}."],
-        ferito: ["Un turista fa posare il commissario sul cofano di {A}: la foto viene benissimo, il cofano meno."],
-        male: ["Nel filmino delle vacanze c'è il trucco di {A}, con la musica di sottofondo. Bandiera nera."]
-      } },
-    "Il Venditore di Bandierine": { tag: "",
-      caos: {
-        ok: ["Ai commissari manca la bandiera blu: il venditore ne ha duemila, i doppiati si spostano e passa {A}.",
-          "Nella nebbia il venditore distribuisce bandierine fosforescenti: la tribuna diventa un sentiero per {A}."],
-        perde: ["Nel caos vende tutte le bandierine in un colpo, si sente ricco e va in pensione. {A} lo saluta."],
-        ferito: ["Il vento ribalta il banchetto: cento bastoncini piovono sull'auto di {A} e la vernice pare grattugiata."],
-        male: ["Ha finito le verdi e sventola quella a scacchi: il pilota di {A} crede di aver vinto e spegne. Fine."]
-      },
-      reclamo: {
-        ok: ["Il venditore regala al commissario una bandierina col suo nome. Lui la sventola felice e perdona {A}.",
-          "«Era bandiera verde, l'ho venduta io!» Mostra lo scontrino e la scuderia di {A} ne esce pulita."],
-        perde: ["Il commissario scopre il banchetto senza permesso: il venditore scappa col sacco in spalla e {A} lo saluta."],
-        ferito: ["Come prova pianta una bandierina sul cofano di {A}. Era di quelle con la punta di ferro."],
-        male: ["Il venditore ammette di aver venduto a {A} una bandierina verde da sventolare a comando. Bandiera nera."]
-      } },
-    "Il Compagno di Banco": { tag: "",
-      caos: {
-        ok: ["Radio rotta: il compagno di banco passa al pilota un bigliettino sulla rete, «gira a destra». {A} approva.",
-          "Semaforo guasto: lui copia il via dal muretto accanto e lo passa sottobanco a {A}. ¦ Scuola di vita."],
-        perde: ["Il compagno di banco si ricorda di avere un'interrogazione. Saluta {A} e va a studiare per sempre."],
-        ferito: ["Il compagno tira una gomma da cancellare: il pilota di {A} la schiva e graffia la portiera."],
-        male: ["Il compagno alza il cartello «Il prof sta arrivando!». Il pilota di {A} nasconde l'auto nella ghiaia."]
-      },
-      reclamo: {
-        ok: ["Il compagno giura di aver visto tutto: «{A} non copia mai, semmai faceva copiare me». Assoluzione.",
-          "«Non è stato nessuno», ripete il compagno per venti minuti. I commissari si arrendono e scagionano {A}."],
-        perde: ["Il compagno di banco fa la spia su un commissario, finisce in punizione e lascia la tribuna di {A}."],
-        ferito: ["Il compagno di banco fa la verticale contro l'auto di {A}: due impronte di scarpa nella portiera."],
-        male: ["Il compagno crolla: «Ha copiato dal rivale!». Note sul diario e gara di {A} finita."]
-      } },
-    "Il Vicino di Ombrellone": { tag: "",
-      caos: {
-        ok: ["Vento matto: il vicino sa dove volano gli ombrelloni, urla «Sta' largo!» e l'auto di {A} si salva.",
-          "Sole contro, non si vede niente: il vicino apre l'ombrellone a fare ombra sulla curva e {A} passa. ¦ Niente supplemento."],
-        perde: ["Il vicino si ricorda il lettino lasciato senza asciugamano e torna in spiaggia per sempre. Ciao, {A}."],
-        ferito: ["Il vicino scuote il telo per farsi vedere: la sabbia di agosto gratta il parabrezza di {A}."],
-        male: ["«Posso dirti una cosa?», urla il vicino. Il pilota di {A} si ferma a sentirla: dura fino a ottobre."]
-      },
-      reclamo: {
-        ok: ["Il vicino attacca bottone col commissario su creme solari e mutuo. Pur di fuggire, lui assolve {A}.",
-          "Il vicino presta al commissario scottato la protezione cinquanta: eterna gratitudine e caso di {A} chiuso."],
-        perde: ["Il commissario ha casa al mare accanto alla sua: se ne vanno insieme a parlare di zanzare. Addio, {A}."],
-        ferito: ["Il vicino pianta l'ombrellone per fare ombra ai giudici e centra il passaruota di {A}."],
-        male: ["«Me l'ha raccontato ieri {A}, il trucchetto!», dice il vicino, tutto contento. Squalifica."]
-      } },
-    "Il Dentista di Famiglia": { tag: "s",
-      caos: {
-        ok: ["Nebbia: il dentista accende la sua lampada e il pilota di {A} vede perfino le carie dell'asfalto.",
-          "La radio salta: il dentista mima «spalanca» e «chiudi», e il pilota di {A} capisce gas e freno."],
-        perde: ["Il dentista riceve una telefonata urgente per un molare. Lascia la tribuna di {A} e non torna."],
-        ferito: ["Il dentista grida «Sputa!» per abitudine: il pilota di {A} si volta e sfiora il muretto."],
-        male: ["Il dentista mostra il trapano dalla rete: il pilota di {A} scappa a casa. Gara finita."]
-      },
-      reclamo: {
-        ok: ["Il dentista invita il commissario a dire «aaa» e intanto parla a favore di {A}. Lui non può ribattere.",
-          "«Ha un dente che soffre, la visito gratis.» Il commissario spalanca la bocca e di {A} non parla più."],
-        perde: ["Il dentista propone al commissario un'otturazione: escono insieme, e {A} non rivede più il dottore."],
-        ferito: ["Il dentista appoggia la sua poltrona pieghevole al cofano di {A}: resta un solco lungo così."],
-        male: ["Il dentista di {A} racconta cosa gli ha detto un paziente sotto anestesia: il trucco. Bandiera nera."]
-      } },
-    "La Signora con l'Ombrello": { tag: "",
-      caos: {
-        ok: ["La signora punta l'ombrello come un vigile: il pilota di {A}, per puro rispetto, imbocca la via libera.",
-          "Coriandoli a tempesta: la signora apre l'ombrello giallo sopra la curva e il pilota di {A} si orienta."],
-        perde: ["Una raffica rovescia l'ombrello: la signora dice che è un segno e lascia la tribuna di {A} per sempre."],
-        ferito: ["La signora apre di scatto l'ombrello per esultare: il puntale vola e buca il faro di {A}."],
-        male: ["La signora chiude gli occhi e indica a caso con l'ombrello. Il pilota di {A} si fida: ghiaia, fine."]
-      },
-      reclamo: {
-        ok: ["Pioviggina sul fascicolo: la signora ripara il commissario e lui, galante, strappa il verbale di {A}.",
-          "La signora dà un colpetto d'ombrello sul tavolo: «Si vergogni!». Il commissario si vergogna: {A} è a posto."],
-        perde: ["Il commissario non le restituisce l'ombrello: lei lo insegue fino in città e lascia la tribuna di {A}."],
-        ferito: ["La signora disegna la traiettoria col puntale direttamente sul cofano di {A}. In scala."],
-        male: ["La signora, convinta di difendere la scuderia, confessa la scorciatoia. La gara di {A} finisce qui."]
-      } },
-    "Il Gruppo di Famiglia in Chat": { tag: "",
-      caos: {
-        ok: ["Radio muta: la zia in tribuna legge il gruppo: «Box subito!» in maiuscolo. {A} richiama il pilota.",
-          "Nella nebbia il cugino posta la mappa col pallino rosso: il pilota di {A} ci arriva dritto."],
-        perde: ["Lo zio scrive un messaggio di politica: tutti abbandonano il gruppo e la tribuna di {A} si svuota."],
-        ferito: ["Cinquecento notifiche insieme: il telefono della zia vibra giù dagli spalti e graffia il muso di {A}."],
-        male: ["La zia invia al pilota un audio di quattro minuti: lui accosta per ascoltarlo tutto. Gara di {A} finita."]
-      },
-      reclamo: {
-        ok: ["Il gruppo manda ai commissari centoventi buongiorni con le rose. Stremati, assolvono {A} in blocco.",
-          "La cugina trova in chat la foto del mezzo regolare di {A}, sfocata ma sacra. I commissari approvano."],
-        perde: ["Qualcuno aggiunge i commissari al gruppo: la zia abbandona chat e tribuna. {A} resta senza tifo."],
-        ferito: ["Il nonno mostra il telefono al commissario e lo fa cadere sul cofano di {A}: un bel segno."],
-        male: ["Lo zio posta in chat «Il trucco ha funzionato!». Il commissario è nel gruppo: {A} è fuori gara."]
-      } },
-    "La Pescivendola del Mercato": { tag: "r",
-      caos: {
-        ok: ["Radio muta: la pescivendola grida «Frena, bello!» più forte dei motori e il pilota di {A} frena in tempo.",
-          "Un pallone in pista: la pescivendola lo annuncia come un tonno appena arrivato e l'auto di {A} lo scansa."],
-        perde: ["Arriva il carico di vongole: la pescivendola molla gli spalti e {A} per sempre. Gli affari sono affari."],
-        ferito: ["La pescivendola sbatte la cassetta sulla rete: una grandinata di ghiaccio tritato bozza il cofano di {A}."],
-        male: ["«Tutto al fresco, subito!», strilla la pescivendola. Il pilota di {A} va all'ombra e la gara finisce lì."]
-      },
-      reclamo: {
-        ok: ["La pescivendola regala al commissario due orate già pulite: lui pensa alla cena e la scuderia di {A} è salva.",
-          "«A me non la racconti!» Il commissario, sgridato come al mercato, chiede scusa e assolve {A}."],
-        perde: ["Il commissario contesta la freschezza del pesce: lei se ne va sdegnata dal Gran Premio. {A} annusa e tace."],
-        ferito: ["Per spiegare la sbandata lancia un'anguilla sul cofano di {A} e la riprende con l'uncino: che righe."],
-        male: ["La pescivendola strilla indicando la macchina: «Trucco fresco di stamattina!». Bandiera nera per {A}."]
-      } },
-    "La Scuola di Ballo": { tag: "",
-      caos: {
-        ok: ["Nebbia: il trenino della scuola di ballo indica la curva col bacino: il pilota di {A} la imbocca.",
-          "Parte l'inno per sbaglio: i ballerini danzano a tempo il verde e il pilota di {A} scatta sul tre."],
-        perde: ["In tribuna parte un liscio dalla balera vicina. La scuola di ballo di {A} ci va e non torna più."],
-        ferito: ["Il casqué finale alla rete fa volare una scarpetta che scheggia il fanale della macchina di {A}."],
-        male: ["I ballerini chiamano «un passo indietro». Il pilota di {A} fa retromarcia fino ai box. Fine gara."]
-      },
-      reclamo: {
-        ok: ["La maestra di ballo invita il commissario a un valzer: al terzo giro di pista lui ha dimenticato {A}.",
-          "Venti ballerini fanno la riverenza insieme. Il commissario si sente re e concede la grazia a {A}."],
-        perde: ["Il commissario pesta un piede alla ballerina. La scuola di {A} si ritira per motivi di callo."],
-        ferito: ["Un salto di prova davanti ai commissari: un tacco atterra sulla portiera di {A} e lascia il timbro."],
-        male: ["La scuola rifà in coreografia la mossa vietata di {A}, passo per passo. Il commissario applaude e squalifica."]
-      } },
-    "Il Fotografo delle Cerimonie": { tag: "",
-      caos: {
-        ok: ["Nel caos il fotografo alza il cartello «SORRIDI QUI» sul lato libero: il pilota di {A} ci va, in posa.",
-          "Dal teleobiettivo il fotografo scorge la fila di anatre dietro la curva e fa segno al pilota di {A}."],
-        perde: ["Il fotografo ha un battesimo col pranzo pagato: smonta il cavalletto e saluta {A} per sempre."],
-        ferito: ["Il cavalletto si ribalta dalla tribuna sul cofano di {A}. La foto, però, è venuta benissimo."],
-        male: ["«Più indietro, ancora più indietro!», chiede il fotografo. L'auto di {A} finisce nel fosso: fine."]
-      },
-      reclamo: {
-        ok: ["Il fotografo ha lo scatto preciso: l'auto di {A} in regola, col commissario pure bello. Lui ne vuole copia.",
-          "Il fotografo ritocca la foto del commissario e gli ridà i capelli. Lui, commosso, archivia tutto per {A}."],
-        perde: ["La commissaria lo ingaggia per le sue terze nozze: partono per i sopralluoghi. {A} resta senza foto."],
-        ferito: ["Per la foto di gruppo coi commissari, tutti si siedono sull'auto di {A}: il cofano si imbarca."],
-        male: ["Il fotografo consegna l'album completo: a pagina tre si vede il trucco di {A}. Squalifica."]
-      } },
-    "La Cassiera del Supermercato": { tag: "",
-      caos: {
-        ok: ["La radio salta: la cassiera chiama «{A} alla cassa tre!» dal megafono e il pilota rientra di corsa.",
-          "Coriandoli e confusione: la cassiera fa «bip» a ogni curva giusta e il pilota di {A} va sicuro."],
-        perde: ["Il direttore la richiama: «Serve un cambio in cassa!». Addio tribuna di {A}, per sempre."],
-        ferito: ["La cassiera lancia al pilota un resto in monete: crepano il parabrezza della macchina di {A}."],
-        male: ["La cassiera annuncia «La cassa chiude!». Il pilota di {A}, obbediente, si ferma e fa la fila."]
-      },
-      reclamo: {
-        ok: ["«Ha lo scontrino? Senza non accetto reclami», dice la cassiera. I commissari non ce l'hanno: {A} passa.",
-          "La cassiera dà al commissario i bollini per la padella. Lui, felice, strappa il verbale di {A}."],
-        perde: ["Il commissario chiede due buste, non le paga: la cassiera se ne va infuriata e molla {A}."],
-        ferito: ["La cassiera sbatte il timbro «scaduto» sul cofano di {A} per far vedere come si fa."],
-        male: ["La cassiera passa al lettore il pezzo di {A}: «bip», risulta contraffatto. La gara finisce qui."]
-      } },
-    "Il Bagnino in Trasferta": { tag: "",
-      caos: {
-        ok: ["Il bagnino fischia dagli spalti e segnala l'olio come fosse uno squalo: il pilota di {A} lo schiva.",
-          "Nebbia: dal trespolo il bagnino scruta come al largo, grida «Boa a sinistra!» e l'auto di {A} ci gira attorno."],
-        perde: ["Il bagnino si accorge che è alta marea, infila le infradito e torna al mare per sempre. Addio, {A}."],
-        ferito: ["Il bagnino lancia il salvagente per indicare la direzione e porta via lo specchietto di {A}."],
-        male: ["Fischietto e bandiera rossa: vietato proseguire. Il pilota di {A} obbedisce e la gara finisce lì."]
-      },
-      reclamo: {
-        ok: ["Il bagnino si presenta abbronzato e solenne: «Ero di vedetta». Gli credono tutti e la scuderia di {A} è salva.",
-          "Il commissario ha paura dell'acqua: il bagnino gli promette lezioni di nuoto e {A} ne esce a galla."],
-        perde: ["La commissaria gli chiede di spalmarle la crema e lo assume nella sua piscina. {A} resta senza bagnino."],
-        ferito: ["Il bagnino salta giù dalla rete con le pinne, atterra male e la pinna graffia tutta la fiancata di {A}."],
-        male: ["«Ho visto bene: andava dove non si tocca», depone il bagnino. La scuderia di {A} è squalificata."]
-      } },
-    "La Squadra di Bocce": { tag: "",
-      caos: {
-        ok: ["Un pallone rotola sulla pista: il pensionato delle bocce avvisa «Si ferma a due metri». {A} passa.",
-          "La nebbia non conta: i vecchi delle bocce misurano la curva a occhio e la gridano al pilota di {A}."],
-        perde: ["Al bar del circuito c'è un campo da bocce libero. La squadra di {A} se ne va e non torna."],
-        ferito: ["Una boccia scappa dal sacchetto, rotola giù dagli spalti e bozza la portiera della macchina di {A}."],
-        male: ["I bocciofili gridano «Fermi, si misura!». Il pilota di {A} resta immobile fino a sera. Fine."]
-      },
-      reclamo: {
-        ok: ["La squadra tira fuori il metro a nastro e misura la distanza: {A} è in regola di un dito.",
-          "Il capitano delle bocce discute due ore il punto. I commissari, esausti, danno ragione a {A}."],
-        perde: ["Il commissario chiama il pallino «biglia»: la squadra di bocce si offende e lascia {A} per sempre."],
-        ferito: ["Il capitano appoggia il sacchetto di bocce sul cofano di {A}: resta una fila di tre conche."],
-        male: ["Il capitano ammette che {A} ha spostato la boccia. Nel senso di tutta la macchina. Bandiera nera."]
-      } },
-    "Il Prof di Ginnastica": { tag: "",
-      caos: {
-        ok: ["Caos totale. Il prof fischia e urla «In fila per altezza!»: perfino le anatre obbediscono e {A} passa.",
-          "Il pilota di {A} si appisola dietro la macchina di sicurezza: il prof fischia e lui scatta in tempo."],
-        perde: ["Il prof si ricorda che oggi è il suo giorno libero: intasca il fischietto e da {A} non torna più."],
-        ferito: ["Il prof lancia la palla medica per svegliare tutti: atterra sul cofano di {A} e ci resta il calco."],
-        male: ["«Dieci giri di corsa a piedi!», urla il prof. Il pilota scende a farli e la gara di {A} finisce."]
-      },
-      reclamo: {
-        ok: ["Il prof fischia e il commissario scatta sull'attenti come a scuola. Alla nota sul registro, assolve {A}.",
-          "Il prof fa toccare le punte dei piedi ai commissari. Restano piegati e firmano tutto ciò che vuole {A}."],
-        perde: ["Il commissario saltava sempre ginnastica: il prof lo porta a correre fino in montagna. Ciao, {A}."],
-        ferito: ["Il prof mostra la derapata facendo la ruota sul cofano di {A}. Voto dieci, cofano quattro."],
-        male: ["Il prof mette il voto anche alla manovra: «Fallosa, da squalifica». E i commissari copiano: {A} fuori."]
-      } },
-    "Il Fischio della Zia": { tag: "r",
-      caos: {
-        ok: ["La zia infila due dita in bocca: pubblico, anatre e rivali si immobilizzano. {A} passa. ¦ Zia.",
-          "Radio muta: la zia fischia tre volte dal tetto del box e il pilota di {A} capisce «rientra ora»."],
-        perde: ["La zia fischia troppo forte, resta senza fiato e giura: mai più corse. {A} le manda un bacio."],
-        ferito: ["Il fischio della zia incrina lo specchietto dell'auto di {A} da parte a parte. La zia dice: era vecchio."],
-        male: ["Il pilota di {A} riconosce il fischio della cena di quand'era piccolo e torna a casa. Gara finita."]
-      },
-      reclamo: {
-        ok: ["Al fischio della zia il commissario scatta in piedi, per abitudine da bambino, e assolve {A}.",
-          "La zia fischia ogni volta che il commissario apre bocca. Lui rinuncia e {A} vince il caso."],
-        perde: ["La zia viene bandita dal circuito per disturbo alla quiete. Fischia ancora dal parcheggio. Addio, {A}."],
-        ferito: ["La zia fischia dal cofano di {A}, per farsi sentire meglio: restano i segni dei tacchi."],
-        male: ["La zia fischia in faccia al commissario capo: lui, con le orecchie che ronzano, squalifica {A}."]
-      } },
-    "Il Bambino sulle Spalle": { tag: "",
-      caos: {
-        ok: ["Dalle spalle del papà il bimbo vede oltre la nebbia: «Curva! E c'è il gelataio!» {A} si fida di tutte e due.",
-          "Il bambino punta il palloncino rosso come un faro: il pilota di {A} lo segue fuori dalla confusione."],
-        perde: ["Il bambino ha sonno. Il papà lo porta via dalla tribuna e {A} perde il suo tifoso per sempre."],
-        ferito: ["Il bambino lascia cadere lo zucchero filato, che si incolla al fanale della macchina di {A}."],
-        male: ["Il bambino strilla «Pipì!». Il pilota di {A} crede a un guasto, accosta e spegne il motore."]
-      },
-      reclamo: {
-        ok: ["Il bambino offre al commissario mezzo lecca-lecca e gli dice «fai pace». Grazia subito per {A}.",
-          "Sulle spalle, il bambino domanda al commissario «Perché?» trentasette volte. Lui si arrende e assolve {A}."],
-        perde: ["Il commissario fa le boccacce al bambino, che scoppia in pianto. Famiglia via, niente tifo per {A}."],
-        ferito: ["Il bambino attacca un adesivo gigante del dinosauro sul cofano di {A} e tira via la vernice."],
-        male: ["Il bambino dice sincero: «L'ha fatto apposta, ho visto!». La gara di {A} finisce qui, tra i pianti di tutti."]
-      } },
-    "Il Tifoso di un Altro Sport": { tag: "",
-      caos: {
-        ok: ["Pallone in pista: il tifoso urla «Passa, passa!», un meccanico lo calcia via e l'auto di {A} è libera.",
-          "Il tifoso urla «Fuorigioco!» vedendo un ingorgo: il pilota di {A}, per scrupolo, gira largo e lo evita."],
-        perde: ["Il tifoso scopre che da qualche parte gioca la sua squadra di bocce, saluta {A} e se ne va per sempre."],
-        ferito: ["Il tifoso esulta per un canestro alla radiolina e scaglia il dito di gommapiuma sul tergicristallo di {A}."],
-        male: ["Il tifoso grida «Tempo!» con le mani a T. Il pilota di {A} crede sia vero, si ferma e spegne. Fine."]
-      },
-      reclamo: {
-        ok: ["Il tifoso spiega ai commissari che a pallanuoto quella è regolarissima. Ne discutono un'ora e scordano {A}.",
-          "Il commissario tifa la sua stessa squadra di curling: abbraccio tra le scope e scuderia di {A} salva."],
-        perde: ["Il commissario chiama il badminton «palla con le piume»: il tifoso se ne va offeso, e {A} lo saluta."],
-        ferito: ["Il tifoso mima l'azione con la mazza da golf che ha nello zaino e lascia una buca sul cofano di {A}."],
-        male: ["«Secondo me era fallo», dichiara convinto il tifoso, senza sapere di che. Gara di {A} finita."]
-      } },
-    "La Signora col Ventaglio": { tag: "s",
-      caos: {
-        ok: ["Nella nebbia si vede solo il ventaglio rosso che sbatte davanti alla curva: il pilota di {A} la prende bene.",
-          "Radio guasta: la signora dà gli ordini a colpi di ventaglio e il pilota di {A} li capisce al volo."],
-        perde: ["Il ventaglio si sfascia: la signora, senza aria, lascia la tribuna di {A} e va al mare."],
-        ferito: ["Il ventaglio le scappa di mano, vola in pista come un piccione e riga il tettuccio di {A}."],
-        male: ["La signora chiude il ventaglio di scatto: il pilota di {A} lo prende per bandiera rossa. Fine."]
-      },
-      reclamo: {
-        ok: ["La signora fa aria al commissario accaldato. Lui, grato, soffia via il verbale di {A} con un sorriso.",
-          "La signora bisbiglia dietro il ventaglio un pettegolezzo così bello che il commissario scorda il caso di {A}."],
-        perde: ["Il commissario le chiede di chiudere il ventaglio: offesa mortale, addio per sempre alla tribuna di {A}."],
-        ferito: ["Per protesta la signora dà una ventagliata all'ala di {A}: adesso pende come un ventaglio rotto."],
-        male: ["La signora, per difendere {A}, sventola il regolamento proprio alla pagina che condanna. Squalifica."]
-      } },
-    "Il Signore col Giornale": { tag: "s",
-      caos: {
-        ok: ["Coriandoli e sole negli occhi: il signore alza il titolone «CURVA CHIUSA» e il pilota di {A} frena in tempo.",
-          "Telone volato in pista: il signore l'aveva letto nel meteo, indica il lato libero e l'auto di {A} passa."],
-        perde: ["Finito il cruciverba, il signore non ha altri motivi per restare: piega il giornale e lascia {A}."],
-        ferito: ["Il giornale vola via e si spalma sul parabrezza di {A}: il pilota strofina il muro alla cieca."],
-        male: ["Il signore legge forte l'oroscopo: «Oggi meglio fermarsi». Il pilota di {A} ci crede e va a casa. Fine."]
-      },
-      reclamo: {
-        ok: ["Il commissario è fermo sul tre verticale: il signore gli soffia la parola e la scuderia di {A} è salva.",
-          "Abbassa il giornale, dice «Non è successo niente», lo rialza. Tanta calma convince tutti: {A} è a posto."],
-        perde: ["Il commissario gli sporca la pagina sportiva di caffè: lui si alza offeso e abbandona {A} per sempre."],
-        ferito: ["Per prendere appunti il signore usa il cofano di {A} come tavolino e calca la penna fino al ferro."],
-        male: ["Il signore ritaglia la foto di oggi per il commissario: il trucco di {A} è in prima pagina. Fuori."]
-      } },
-    "Quello col Biglietto Omaggio": { tag: "",
-      caos: {
-        ok: ["Quello dell'omaggio non doveva esserci: grida «È a destra!» perché cerca il bagno, e la macchina di {A} passa.",
-          "Quello dell'omaggio fissa il maxischermo: «C'è olio in curva!». {A} avverte il pilota in tempo."],
-        perde: ["Quello dell'omaggio scopre che al circuito accanto regalano il buffet. Saluta {A} e non torna più. ¦ Gratis è gratis."],
-        ferito: ["Per acchiappare un gadget si sporge e gli cade la borraccia omaggio: bozza il paraurti di {A}."],
-        male: ["«Omaggio!» grida, indicando l'uscita: il pilota di {A}, curioso, entra nel parcheggio e resta lì."]
-      },
-      reclamo: {
-        ok: ["Quello dell'omaggio ha visto la gara gratis, non ha motivo di mentire: il commissario gli crede e libera {A}.",
-          "Quello dell'omaggio regala un biglietto al commissario, che molla tutto per andare a sedersi. {A} è a posto."],
-        perde: ["Il commissario gli fa pagare la multa del parcheggio: se ne va per sempre, lasciando la tribuna di {A}."],
-        ferito: ["Quello dell'omaggio fa il buffet gratis sulla macchina di {A}: tre teglie roventi, tre aloni sul cofano."],
-        male: ["Pur di farsi notare racconta il trucco di {A}, e i dettagli li aggiunge in omaggio. Bandiera nera."]
-      } },
-    "Il Ragazzo delle Bibite": { tag: "",
-      caos: {
-        ok: ["Radio rotta: il ragazzo strilla il messaggio come fosse «aranciata!» e il pilota di {A} lo sente benissimo.",
-          "Nebbia: il ragazzo conosce ogni gradino, corre in cima e urla al pilota di {A} dov'è la curva."],
-        perde: ["Finite le bibite, finito il turno: il ragazzo conta gli spicci e lascia la tribuna di {A} per sempre."],
-        ferito: ["Il ragazzo inciampa e una lattina agitata decolla: centra il faro di {A} e lo innaffia."],
-        male: ["«Gratis!», grida per sbaglio. Il pilota di {A} si ferma per l'aranciata e non riparte più: finita."]
-      },
-      reclamo: {
-        ok: ["Fa caldo: il ragazzo offre al commissario l'ultima granita. Con la lingua blu, lui assolve {A}.",
-          "Il ragazzo giura: «Alle tre e cinque erano in regola, mi hanno dato pure il resto». {A} è fuori guai."],
-        perde: ["Il commissario gli chiede la licenza: il ragazzo schizza via con la cassetta. {A} resta a bocca asciutta."],
-        ferito: ["Il ragazzo posa la cassetta di bottiglie sul cofano di {A} per testimoniare a due mani. La lamiera non regge."],
-        male: ["La gazzosa agitata esplode sul verbale e sui baffi del commissario capo: {A} va a casa."]
-      } },
-    "La Coppia in Viaggio di Nozze": { tag: "",
-      caos: {
-        ok: ["Nebbia: la sposa lancia il riso avanzato solo in curva e il pilota di {A} segue la scia bianca.",
-          "Radio muta: i due gridano insieme «Sì, lo voglio!» e la macchina di {A} rientra ai box al volo."],
-        perde: ["Gli sposi ricordano che il volo per le Maldive parte fra un'ora. Ciao tribuna di {A}, per sempre."],
-        ferito: ["I barattoli della luna di miele, lanciati per festa, volano sul cofano di {A}: che bozzi."],
-        male: ["Gli sposi lanciano il bouquet: il pilota di {A} lo vuole prendere, molla il volante e finisce nel prato."]
-      },
-      reclamo: {
-        ok: ["Gli sposi si guardano così innamorati che il commissario ripensa a sua moglie e perdona {A}.",
-          "La coppia regala al commissario le bomboniere. Lui conta i confetti, perde il filo e {A} è fuori guai."],
-        perde: ["Gli sposi litigano su chi tifa di più {A}: lui parte per i monti, lei per il mare. Tribuna vuota."],
-        ferito: ["La coppia scrive «Viva gli sposi» sul cofano di {A} col rossetto: non va più via."],
-        male: ["La sposa giura solennemente la verità, tutta: il trucco di {A} compreso. Gara finita."]
-      } },
-    "Il Turista con la Cartina": { tag: "",
-      caos: {
-        ok: ["Il turista legge la cartina al contrario e urla «Chiuso di là!»: il pilota di {A} gira e schiva il mucchio.",
-          "Il turista chiede la strada agitando la mappa rossa: nella nebbia è l'unico segno, e {A} trova la curva."],
-        perde: ["Il turista scopre che il museo è in un'altra città, piega la cartina e parte. {A} non lo rivedrà."],
-        ferito: ["La cartina gigante si apre al vento e frusta l'auto di {A}: l'antenna resta a zigzag."],
-        male: ["Il turista indica «di là» col tono sicuro. Il pilota di {A} va di là: era il parcheggio. Fine."]
-      },
-      reclamo: {
-        ok: ["Il turista non capisce le domande e sorride: «Molto bello, bravo!». Lusingati, i commissari assolvono {A}.",
-          "Il turista ha filmato tutto per sbaglio mentre cercava il bagno: l'auto di {A} è in regola. ¦ Il bagno mai trovato."],
-        perde: ["Il commissario si offre di fargli da guida e partono a vedere le fontane. {A} resta senza tifoso."],
-        ferito: ["Il turista apre la cartina sul cofano di {A} e cerchia il punto col pennarello, calcando parecchio."],
-        male: ["Nel filmino delle vacanze si vede benissimo la scorciatoia. Il turista lo mostra fiero: {A} fuori."]
-      } },
-    "Il Cognato col Cappellino": { tag: "",
-      caos: {
-        ok: ["Il cognato, convinto di sapere tutto, dice «passa a sinistra». Per una volta ha ragione: {A} non ci crede.",
-          "Al cognato vola il cappellino in pista: il pilota di {A} lo evita di un filo e trova il varco. ¦ Grazie, cognato."],
-        perde: ["Il cognato trova lì un venditore di cappellini migliori, se ne va e lascia la tribuna di {A}."],
-        ferito: ["Il cognato spiega dalla rete «come si fa», il pilota di {A} si gira e striscia la fiancata."],
-        male: ["Il cognato giura che c'è una scorciatoia. Il pilota di {A} la prende: finisce nel campo di zucchine."]
-      },
-      reclamo: {
-        ok: ["Il cognato parla ai commissari di calcio, meteo e tasse: per non ascoltarlo assolvono {A}.",
-          "«Conosco uno che conosce uno», dice il cognato. Nessuno sa chi, ma i commissari lasciano stare {A}."],
-        perde: ["Il cognato scommette di stare zitto un anno: per riuscirci lascia la tribuna di {A} e si chiude in garage."],
-        ferito: ["Il cognato si siede sul cofano di {A} per «ragionare con calma»: sfondato il centro."],
-        male: ["Il cognato vuole fare lo spiritoso: «Tranquilli, barava meglio l'anno scorso!». Bandiera nera a {A}."]
-      } },
-    "La Bisnonna con l'Uncinetto": { tag: "s",
-      caos: {
-        ok: ["Un cane corre in pista: la bisnonna fa dondolare il gomitolo alla rete, lui accorre e {A} passa.",
-          "Nella nebbia la bisnonna stende la coperta a quadri fucsia sulla rete: il pilota di {A} ci si orienta."],
-        perde: ["La bisnonna finisce il centrino: missione compiuta, si fa portare a casa e da {A} non torna più."],
-        ferito: ["Il gomitolo scappa dagli spalti e il filo si porta via lo specchietto di {A}. Punto tirato."],
-        male: ["Il gomitolo rotola in pista, il filo si avvolge alla ruota e l'auto di {A} resta un centrino. Fine."]
-      },
-      reclamo: {
-        ok: ["La bisnonna regala al commissario un copriorecchie di lana. Lui non sente più accuse e {A} è a posto.",
-          "La bisnonna: «Ho contato i punti, dodici a giro, sempre uguali». La scuderia di {A} è in regola."],
-        perde: ["La bisnonna si addormenta mentre testimonia: i nipoti la portano a casa e non torna più. {A} saluta."],
-        ferito: ["La bisnonna punta l'uncinetto sul cofano di {A} per mostrare dov'era: resta un bel ricamo."],
-        male: ["«Il pezzo truccato? L'ho fasciato io di lana», si vanta la bisnonna. {A} va a casa."]
-      } },
-    "Il Pensionato con la Radiolina": { tag: "",
-      caos: {
-        ok: ["La radio della squadra muore: il pensionato presta a {A} la sua, con la molletta sull'antenna. Va meglio.",
-          "La radiolina gracchia «pioggia in curva tre»: il pensionato lo ripete e la macchina di {A} rallenta in tempo."],
-        perde: ["Finiscono le pile. Il pensionato va a comprarle al paese e la tribuna di {A} non lo rivede più."],
-        ferito: ["Il pensionato lascia la radiolina a tutto volume: il pilota di {A} sbanda e tocca il guardrail."],
-        male: ["La radiolina trasmette «rientrare subito»: era la partita. Il pilota di {A} va ai box e accende il televisore."]
-      },
-      reclamo: {
-        ok: ["Il pensionato accende la partita davanti al commissario: rigore, gol, abbracci, caso di {A} dimenticato.",
-          "Il pensionato: «Dal 1983 mai un trucco». Il commissario, nato nell'83, crede a {A} come a un nonno."],
-        perde: ["Il commissario gli spegne la radio nell'ultimo minuto: il pensionato si ritira per sempre da {A}."],
-        ferito: ["Il pensionato batte il bastone sul cofano di {A} a tempo di liscio: restano le tacche."],
-        male: ["Il pensionato alza la radiolina: c'è il cugino in diretta che racconta il trucco di {A}. Bandiera nera."]
-      } },
-    "Quello che Dorme in Tribuna": { tag: "s",
-      caos: {
-        ok: ["Il dormiglione urla «Attenzione!», ma sognava. Il pilota di {A} frena e schiva il cartellone vero.",
-          "Nel caos il dormiglione russa a ritmo regolare: il pilota di {A} si calma e ne esce senza errori."],
-        perde: ["Il dormiglione si sveglia, chiede che sport sia, ci pensa e va a dormire a casa sua. {A} non lo rivedrà."],
-        ferito: ["Il dormiglione si gira e il termos rotola giù dagli spalti: bella botta sul parafango di {A}."],
-        male: ["Il dormiglione parla nel sonno: «Spegni, è domenica». Il pilota di {A} spegne e si appisola nella ghiaia."]
-      },
-      reclamo: {
-        ok: ["Il commissario scuote il dormiglione: «Visto niente?». «Niente di niente.» Unico testimone: {A} è a posto.",
-          "Il dormiglione sbadiglia ai commissari, che crollano uno dopo l'altro. La scuderia di {A} l'ha scampata."],
-        perde: ["Il commissario urla «Sveglia!»: il dormiglione si offende, prende il cuscino e lascia {A} per sempre."],
-        ferito: ["Durante l'interrogatorio il dormiglione si sdraia sul cofano di {A}. Resta la sagoma."],
-        male: ["Mezzo addormentato risponde «sì, sì» a ogni domanda, anche «avete barato?». {A} torna a casa."]
-      } },
-    "Il Cane del Vicino": { tag: "",
-      caos: {
-        ok: ["Radio muta: il cane del vicino abbaia due volte dalla rete e il pilota di {A} capisce «rientra».",
-          "Nella nebbia il cane ulula sempre in curva: il pilota di {A} gira a orecchio e la fa perfetta."],
-        perde: ["Il cane sente la voce del padrone che apre una scatoletta e scappa a casa. Non tornerà da {A}."],
-        ferito: ["Il cane abbaia a tutto fiato dalla rete: il pilota di {A} si volta e ci lascia uno specchietto."],
-        male: ["Il cane si addormenta col muso sul cartello «STOP». Il pilota di {A} obbedisce: gara finita."]
-      },
-      reclamo: {
-        ok: ["Il cane porta al commissario la sua stessa ciabatta. Lui è così felice che assolve {A} scodinzolando.",
-          "Il cane si butta a pancia in su: il commissario lo gratta per dieci minuti e scorda il verbale di {A}."],
-        perde: ["Il commissario gli dà un biscotto e il cane cambia padrone. Addio al tifoso a quattro zampe di {A}."],
-        ferito: ["Il cane salta sul cofano di {A} per salutare il commissario: restano graffi a forma di unghie."],
-        male: ["Il cane scava davanti a tutti e disseppellisce il pezzo irregolare di {A}. Bandiera nera."]
-      } },
-    "La Bimba col Disegno": { tag: "",
-      caos: {
-        ok: ["La bimba alza il disegno: un'anatra enorme. Il pilota di {A} rallenta, ed ecco le anatre dietro la curva.",
-          "Nella nebbia il suo sole giallo fosforescente brilla sugli spalti e l'auto di {A} punta dritta lì."],
-        perde: ["La bimba scopre i cavalli, strappa il poster e passa all'ippica per sempre. {A} ci resta male."],
-        ferito: ["La bimba lancia il barattolo dei pennarelli per la gioia: il parabrezza di {A} è scheggiato."],
-        male: ["La bimba saluta col suo «STOP» a cuoricini. Il pilota di {A} non sa dirle di no e resta fermo."]
-      },
-      reclamo: {
-        ok: ["La bimba regala al commissario un ritratto con la corona. Lui si scioglie: la scuderia di {A} è salva.",
-          "Nel disegno l'auto di {A} è dentro la riga e ha pure le ali. Il commissario lo appende e chiude tutto."],
-        perde: ["La mamma vede l'ora del bagnetto: la bimba lascia gli spalti e non torna. {A} appende il disegno."],
-        ferito: ["La bimba firma l'auto di {A} per farla riconoscere ai giudici. Con un sasso appuntito."],
-        male: ["La bimba disegna tutto quello che vede: anche il trucco. Il commissario guarda e squalifica {A}."]
-      } },
-    "Il Cantautore di Paese": { tag: "",
-      caos: {
-        ok: ["La radio tace: il cantautore canta «frena a centooo» in rima baciata e il pilota di {A} obbedisce.",
-          "Il cantautore intona la sagra del carciofo: per scappare il pilota di {A} trova un varco che non c'era."],
-        perde: ["Lo ingaggiano per la sagra della castagna. Il cantautore saluta {A} con un accordo e parte."],
-        ferito: ["Si rompe la corda del mi e schizza sul fanale di {A}: scheggiato, ma con un bel suono."],
-        male: ["Il cantautore attacca un pezzo tristissimo: il pilota di {A} si ferma a piangere sul volante. Fine."]
-      },
-      reclamo: {
-        ok: ["Il cantautore compone sul momento «Il commissario dal cuore d'oro». Lui non può più smentire e assolve {A}.",
-          "Canta la difesa di {A} in 14 strofe. Alla terza il commissario firma pur di non sentire la quarta."],
-        perde: ["Il commissario gli sequestra la chitarra: il cantautore va a scriverci un disco triste e molla {A}."],
-        ferito: ["Il cantautore appoggia la chitarra sul cofano di {A} per accordarla: la fibbia scrive un lungo graffio."],
-        male: ["La sua canzone s'intitola «Il trucco di {A}». Il commissario chiede il bis, poi la bandiera nera."]
+        ok: ["Multa per curva tagliata: lo scacchista anticipa sei mosse dei commissari e {A} li vede arrendersi alla terza.",
+          "Multa per sosta irregolare: il circolo ha l'orologio da torneo e dimostra che {A} ha ragione al secondo."],
+        perde: ["Multa per tifo rumoroso: il circolo la paga a {A}, ma esige silenzio assoluto e abbandona la partita."],
+        ferito: ["Multa per alettone alto: il circolo lo abbassa a colpi di alfiere, tutto di sbieco. {A} corre in diagonale."],
+        male: ["Multa per sosta lunga: il circolo ha in cassa due pedoni e una torre. La gara di {A} finisce qui."]
       } },
     "Il Venditore di Cocco": { tag: "",
       caos: {
-        ok: ["Il venditore grida «Cocco bello, a destra!» con la sua voce da spiaggia e l'auto di {A} schiva il mucchio.",
-          "Radio muta: il venditore batte due gusci di cocco, uno per destra e due per sinistra. {A} passa."],
-        perde: ["In tribuna nessuno compra: il venditore si carica il secchio e torna in spiaggia per sempre. Ciao, {A}."],
-        ferito: ["Un cocco intero rotola giù dalla tribuna e prende in pieno il muso di {A}."],
-        male: ["Il secchio si rovescia, l'acqua del cocco cola in pista: l'auto di {A} pattina fino alla ghiaia. Fine."]
+        ok: ["Visiera incrostata di fango: il venditore la lava con acqua di cocco fresca. {A} esulta.",
+          "Caldo da sciogliere le gomme: il venditore le bagna col suo secchio gelato e la macchina di {A} tiene."],
+        perde: ["Volante rotto: il venditore lo paga a {A}, poi torna in spiaggia perché «là si vende di più»."],
+        ferito: ["Si rompe lo specchietto: ci montano mezzo guscio di cocco. La macchina di {A} ha l'orecchio peloso."],
+        male: ["Serve un pezzo di motore: l'incasso è finito in un'onda col secchio. La gara di {A} finisce qui."]
       },
       reclamo: {
-        ok: ["Una fetta di cocco al commissario accaldato: lui rinasce, dice che va tutto bene e {A} esulta.",
-          "Il venditore conta il tempo a fette: «tre cocchi a giro, sempre». La scuderia di {A} risulta in regola."],
-        perde: ["Il commissario non paga il cocco: il venditore lo insegue fino al parcheggio e lascia {A} per sempre."],
-        ferito: ["Il venditore spacca il cocco sul cofano di {A} per offrirne a tutti. Il cocco resiste, il cofano no."],
-        male: ["Nel secchio del cocco i commissari trovano il pezzo irregolare di {A}, tenuto al fresco. Fuori."]
-      } },
-    "Quello col Cappello da Cowboy": { tag: "",
-      caos: {
-        ok: ["Anatre in pista: il cowboy fischia dalla rete, le anatre si spostano come mucche e {A} passa.",
-          "Nella nebbia il suo cappellone bianco si vede a un chilometro: il pilota di {A} lo usa come bussola."],
-        perde: ["Il cowboy sente nitrire al maneggio vicino, monta a cavallo e lascia la tribuna di {A}. ¦ Yee-haw."],
-        ferito: ["Il cowboy rotea un lazo di festa, aggancia l'antenna di {A} e se la porta via."],
-        male: ["Il cowboy grida «Whoooa!»: il pilota di {A} tira le redini, cioè il freno a mano, e non riparte. Fine."]
-      },
-      reclamo: {
-        ok: ["Il cowboy entra lento alla rete, si toglie il cappello e dice «Signori». I commissari lasciano {A} in pace.",
-          "Il cowboy mostra il distintivo di carnevale: il commissario dice «agli ordini, sceriffo» e lascia {A}."],
-        perde: ["Il commissario gli dice che il cappello è finto. Il cowboy, ferito nell'orgoglio, lascia {A}."],
-        ferito: ["Il cowboy appoggia lo stivale con lo sperone sul cofano di {A}: un solco a stella."],
-        male: ["Il cowboy giura da uomo d'onore di dire il vero, e il vero è che {A} ha barato. Gara finita."]
-      } },
-    "Il Collega d'Ufficio": { tag: "",
-      caos: {
-        ok: ["Caos in pista: il collega scrive «URGENTE, GIRA A SINISTRA» su un foglio grande e l'auto di {A} esegue.",
-          "Parte l'inno per sbaglio: il collega continua a parlare di bilanci e il pilota di {A}, per scappare, vola."],
-        perde: ["Gli arriva una mail del capo: corre in ufficio di domenica e in tribuna non torna mai più. {A} capisce."],
-        ferito: ["Il collega agita il portatile per farsi notare: gli sfugge e riga il parabrezza di {A}."],
-        male: ["«Ricordati la scadenza di lunedì!», urla il collega. Il pilota si blocca dall'ansia: {A} saluta la gara."]
-      },
-      reclamo: {
-        ok: ["Il collega tira fuori un grafico a torta sull'innocenza della scuderia. Nessuno lo capisce: {A} passa.",
-          "Il collega convoca i commissari in riunione. Dopo due ore firmano qualsiasi cosa pur di uscire: {A} è a posto."],
-        perde: ["Il commissario è il suo capo in persona: il collega, in teoria malato, fugge e molla {A}."],
-        ferito: ["Il collega proietta le prove sul cofano di {A} e fissa il telo col nastro da pacchi: via la vernice."],
-        male: ["«Bara anche alle pause caffè», depone il collega per farsi una risata. Nessuno ride: {A} fuori."]
-      } },
-    "Il Vicino del Piano di Sopra": { tag: "",
-      caos: {
-        ok: ["Il vicino batte la scopa sulla ringhiera, come a casa: il pilota di {A} si riscuote e schiva l'ombrellone.",
-          "Il vicino riconosce il motore di {A} come le lavatrici di notte: «Eccolo, sta passando a sinistra!»"],
-        perde: ["Il vicino si lamenta del frastuono, va a casa a mettere i tappi e per {A} non tifa mai più."],
-        ferito: ["Il vicino scuote la tovaglia dagli spalti: briciole sul parabrezza e la macchina di {A} tocca il muro."],
-        male: ["Il vicino urla «Silenzio, si dorme!». Il pilota di {A} spegne il motore e va a letto: gara finita."]
-      },
-      reclamo: {
-        ok: ["Il vicino porta il verbale del condominio: il commissario lo legge, si appisola e {A} la fa franca.",
-          "«Conosco i rumori di {A}: mai un trucco, solo musica alta.» Il commissario ha di peggio di sopra e ci crede."],
-        perde: ["Il commissario parcheggia nel posto del vicino, che va a fare ricorso e non torna più da {A}."],
-        ferito: ["Il vicino fa cadere il vaso di gerani dalla tribuna sul cofano di {A}: ammaccato e profumato."],
-        male: ["Il vicino aspettava da anni: racconta il trucco di {A}, e pure chi lascia la bici sulle scale. Fine gara."]
+        ok: ["Multa per box bollente: il venditore porta fette fresche a tutti i meccanici, rinascono e {A} passa.",
+          "Multa per grida ai box: il cocco-man dimostra che è il suo richiamo di lavoro, regolare. {A} passa."],
+        perde: ["Multa per gusci in corsia: il venditore la paga a {A}, raccoglie i gusci e prende il treno per il mare."],
+        ferito: ["Multa per ala troppo appuntita: la coprono con gusci di cocco. La macchina di {A} sembra un'isola."],
+        male: ["Multa per carretto del cocco dentro il box: è bloccato davanti alla macchina. {A} va a casa."]
       } }
   },
 
@@ -3955,38 +6021,38 @@ window.SG_ASTA_SCUDERIA = {
         "{A} chiede al guasto di passare da solo. Il guasto non passa, il motore sì: tossisce e addio gara."]
     },
     caos: {
-      ok: ["Bandiere ovunque, nessuno capisce niente. {A} nemmeno, ma sorride: e la sua macchina passa.",
-        "Un cane si siede in pista davanti alla macchina di {A}. Si aspetta. Gli altri hanno sbagliato curva.",
-        "La nebbia copre tutto. In tribuna nessuno chiama {A}, ma la macchina è già rivolta dalla parte giusta.",
-        "Cade un divano da un camion, gli altri si fermano a provarlo: la macchina di {A} passa di lato. ¦ Comodo.",
-        "La banda attraversa la pista per sbaglio. La macchina di {A} si accoda al trombone ed esce davanti a tutti."],
-      ferito: ["Nella confusione la macchina di {A} infila una pila di coni: ne porta ancora uno sul muso ammaccato.",
-        "Una mucca in pista! La macchina di {A} la evita e tocca la staccionata: fianco rigato, mucca serena.",
-        "Salta la radio e {A} fa segnali con le braccia. Chi guida capisce «prato»: ora il fondo è graffiato.",
-        "Coriandoli ovunque: la macchina di {A} non vede niente e centra una fioriera. Ora ha i gerani sul muso.",
-        "Un ombrellone volante si infila nell'ala di {A}: si corre lo stesso, un po' storti e in versione spiaggia."],
-      male: ["Nel caos la macchina di {A} segue quella dei gelati fuori dal cancello. La gara finisce lì, al pistacchio.",
-        "Tutti fermi, tutti ripartiti. La macchina di {A} no: si è spenta e non ne vuole sapere. Gara finita.",
-        "Nella nebbia la macchina di {A} imbocca l'uscita del parcheggio, paga il biglietto e saluta la gara. ¦ Due euro e cinquanta.",
-        "Nel caos la macchina di {A} segue un corteo di nozze fino al ristorante. Gara finita all'antipasto.",
-        "Semaforo impazzito: la macchina di {A} aspetta il verde con gran rispetto. Il verde non torna: gara finita."]
+      ok: ["Si stacca uno specchietto e {A} non ha uno sponsor: monta quello del bagno di casa. Si vede pure meglio.",
+        "Finisce la benzina e nessuno la paga: {A} svuota il barattolo delle monete. Ventidue litri, giusti giusti.",
+        "Si rompe l'ala e non c'è uno sponsor: {A} vende limonata al muretto. Alla terza caraffa, ala nuova.",
+        "Manca una gomma e mancano i soldi: {A} fa una colletta col cappello. ¦ Dentro c'era pure un bottone.",
+        "Si buca il radiatore e nessuno paga il ricambio: {A} lo tappa con la gomma da masticare. Tiene benissimo."],
+      ferito: ["Vola via il cofano e senza sponsor non si ricompra: {A} ci lega sopra una tovaglia. La macchina sventola.",
+        "Si rompe un faro e nessuno lo paga: {A} attacca una torcia col nastro. Illumina soprattutto il cielo.",
+        "Salta il paraurti e non ci sono soldi: la macchina di {A} riparte con un cuscino legato davanti.",
+        "Si piega l'ala e il ricambio costa troppo: {A} la raddrizza sul ginocchio. Ora è storta dall'altra parte.",
+        "Cade la marmitta e senza sponsor resta a terra: la macchina di {A} continua, rumorosa come un trattore."],
+      male: ["Finisce la benzina e nessuno la paga: la macchina di {A} si ferma davanti al distributore. Gara finita.",
+        "Si rompe il cambio: un ricambio costa come una casa. {A} chiede se si può a rate. Non si può: gara finita.",
+        "Quattro gomme a terra e nessuno sponsor: {A} fa il preventivo, si siede, chiude il box. Gara finita.",
+        "Si fonde il motore e in cassa restano sei euro. {A} ci compra due gelati: la gara finisce lì, al limone.",
+        "Si spezza lo sterzo e senza soldi non si cambia. {A} torna a casa col pullman, sterzo in borsa."]
     },
     reclamo: {
-      ok: ["I commissari convocano {A}, che non ha scuse pronte e dice la verità. Nessuno era preparato: caso chiuso.",
-        "{A} ascolta tutte le accuse annuendo. Alla fine i commissari ringraziano per la compagnia e se ne vanno.",
-        "I commissari controllano ogni bullone della macchina di {A}. Tutto in regola: ci scappa pure un timbro.",
-        "I commissari cercano il trucco nella macchina di {A} per un'ora e trovano solo briciole. Caso chiuso.",
-        "{A} porta ai commissari scontrino, garanzia e foto del battesimo. «Per carità, basta»: caso chiuso."],
-      ferito: ["I commissari smontano mezza macchina a {A} per controllare e la rimontano come viene: ora tira a destra.",
-        "{A} non sa difendersi: la macchina resta in gara, ma i commissari si tengono un pezzo di ala. ¦ «Per le indagini.»",
-        "Per misurare tutto i commissari salgono sul cofano di {A}. In regola, sì. Ma col cofano a conca.",
-        "I commissari bussano sulla macchina di {A} come sui meloni. Tutto regolare, ma ora è piena di bozzi.",
-        "I commissari tirano forte gli specchietti di {A} per misurarli: uno è regolare, l'altro resta a loro."],
-      male: ["I commissari chiedono il modulo rosa. {A} ha quello azzurro: bandiera nera, la gara finisce qui.",
-        "{A} si difende imitando la voce di un avvocato. I commissari applaudono, poi sventolano la bandiera nera.",
-        "«Articolo quarantadue», dicono i commissari. {A} chiede cosa dice il quarantuno: bandiera nera, si va a casa.",
-        "I commissari chiedono di chi è la macchina. {A}, per modestia, risponde «mah». Bandiera nera, si va a casa.",
-        "{A} espone la difesa tutta in rima. Il verdetto arriva in rima pure lui: squalifica, e addio gara."]
+      ok: ["Multa per troppo rumore, e nessuno la paga: {A} offre di lavare la macchina dei commissari. Affare fatto.",
+        "Multa per la fiancata senza sponsor: «troppo vuota». {A} ci scrive «torno subito» e la multa sparisce.",
+        "Multa per sosta troppo lunga: {A} mostra le tasche vuote. Ai commissari fa pena la fodera: annullata.",
+        "Multa per il casco non a norma. {A} legge il regolamento fino in fondo: era a norma. ¦ Pagina trecentodue.",
+        "Multa di cento euro, nessuno sponsor: {A} paga in monetine. Alla ventesima i commissari dicono «basta»."],
+      ferito: ["Multa per l'ala troppo larga e niente soldi: i commissari ne segano un pezzo. La macchina di {A} pende.",
+        "Multa non pagata per il troppo rumore: a {A} sequestrano uno specchietto finché non salda.",
+        "Multa per eccesso di adesivi: senza sponsor {A} li gratta via con le chiavi. Fiancata tutta righe.",
+        "Multa per una vite fuori posto. {A} non può pagare e la toglie: ora lo sportello saluta a ogni curva.",
+        "Multa per il numero scolorito: {A} non ha i soldi per rifarlo e usa la vernice del cancello. Cola ancora."],
+      male: ["Multa per partenza anticipata: senza uno sponsor {A} non può pagarla. Bandiera nera, gara finita.",
+        "I commissari chiedono la tassa d'iscrizione. {A} credeva fosse gratis: la gara finisce qui.",
+        "Multa per gomme vietate: {A} non ha i soldi e lascia la macchina in pegno. Si torna a casa in autobus.",
+        "Multa per benzina sbagliata, da saldare subito. {A} propone venerdì. Bandiera nera, gara finita.",
+        "Multa per troppe multe. Senza uno sponsor {A} restituisce il pettorale e saluta il Gran Premio."]
     }
   },
 
@@ -4038,10 +6104,10 @@ window.SG_ASTA_SCUDERIA = {
           "«Da noi c'è la sedia», dice {B}. Al box di {A} si stava in piedi: trasloco immediato.",
           "{B} si complimenta per la tuta pulita e chi lavorava per {A} si commuove e cambia garage. ¦ Era ora che qualcuno lo notasse.",
           "{B} mostra a chi lavora per {A} un box con la macchinetta del caffè vera. Dimissioni in piedi."],
-        asso: ["{B} sale in tribuna con un vassoio di frittelle. Chi tifava per {A} cambia posto, bandiera e coro.",
-          "{B} passa sotto la tribuna e saluta tutti per nome. Chi tifava per {A} si scioglie: adesso urla dall'altra parte.",
-          "Dal lato di {B} c'è l'ombra. Chi tifava per {A} trasloca col cuscino, e anche il coro cambia nome.",
-          "{B} lancia magliette in tribuna, e a chi tifava per {A} ne arriva una della taglia giusta. Si cambia coro."]
+        asso: ["{B} offre un caffè allo sponsor di {A} e gli mostra una fiancata più grande. La firma cambia scuderia.",
+          "Lo sponsor di {A} vede il suo nome scritto male sulla macchina. {B} lo scrive giusto, e se lo porta via.",
+          "{B} promette allo sponsor di {A} il nome sul casco, sull'ala e sul panino. Contratto nuovo, seduta stante.",
+          "Lo sponsor di {A} chiede un posto all'ombra. {B} ce l'ha, col cuscino: i soldi cambiano muretto."]
       },
       guai: {
         pilota: ["Chi sta ai box di {A} racconta a {B} che il pilota ama la crostata. {B} torna con una crostata e se lo porta via.",
@@ -4050,8 +6116,8 @@ window.SG_ASTA_SCUDERIA = {
           "Chi sta ai box di {A} presta l'accessorio a {B} in cambio di un «poi te lo riporto». ¦ Poi non è mai arrivato."],
         box: ["Chi sta ai box di {A} sbaglia porta, si trova bene e resta a lavorare per {B}.",
           "Un meccanico di {A} va da {B} a chiedere un cacciavite. Bello il cacciavite, buono il caffè: resta a lavorare lì."],
-        asso: ["Ai box di {A} sbagliano a distribuire le magliette: chi era in tribuna adesso tifa per {B}, e con convinzione.",
-          "Chi sta ai box di {A} manda i suoi tifosi «dove si vede meglio». Si vede meglio da {B}: restano lì."]
+        asso: ["Ai box di {A} chiamano lo sponsor col nome del concorrente. {B} lo consola, e ci firma un contratto.",
+          "Chi sta ai box di {A} poggia le gomme sporche sulla giacca dello sponsor. {B} offre la tintoria e lo conquista."]
       },
       difende: {
         pilota: ["{B} fa la corte al pilota di {A}, che abbassa la visiera e alza il volume. Trattativa finita.",
@@ -4104,23 +6170,23 @@ window.SG_ASTA_SCUDERIA = {
       },
       scaletta: {
         prima: {
-          con: ["Ultima curva: dalla tribuna si alza un urlo per {A} che spettina i cartelloni. {B} non passa più.",
-            "{B} si affianca, ma dagli spalti gridano a {A} «ADESSO!». Era proprio adesso. Traguardo! ¦ Da raccontare ai nipoti.",
-            "{A} sente il proprio nome dalla tribuna e il pilota pure: ultimo metro, {B} vede solo il paraurti che scappa.",
-            "In tribuna spunta lo striscione «{A}, È PRONTA LA PASTA». La macchina vola e {B} resta dietro.",
-            "{B} si affianca, ma per {A} parte la ola: il pilota si gasa, chiude il varco e taglia il traguardo."],
-          senza: ["In tribuna nessuno fa il tifo per {A}, solo un gran batticuore. Basta quello: muso davanti a {B} per un dito.",
+          con: ["Ultima curva: lo sponsor di {A} aveva pagato le gomme buone. Tengono, e {B} scivola largo.",
+            "{B} si affianca, ma lo sponsor di {A} ha pagato il pieno fino all'orlo. A {B} manca l'ultimo goccio.",
+            "Lo sponsor promette via radio il doppio del premio: il pilota di {A} chiude ogni varco e {B} resta dietro.",
+            "{B} ci prova all'esterno: l'ala nuova, regalo dello sponsor di {A}, tiene la curva. Traguardo!",
+            "Al muretto di {A} lo sponsor sventola il contratto dell'anno prossimo. Mai vista una difesa così: {B} non passa."],
+          senza: ["{A} non ha uno sponsor, solo gomme vecchie e molta testardaggine. Bastano: muso davanti a {B} per un dito.",
             "{B} rimonta, rimonta, rimonta. Poi la pista finisce, e davanti c'è ancora {A}.",
             "{B} prende la scia, prepara il sorpasso… e starnutisce. Quando riapre gli occhi, ha vinto {A}.",
             "{B} le prova tutte: dentro, fuori, sopra il cordolo. La macchina di {A} è larga quanto basta, fino in fondo."]
         },
         dopo: {
-          con: ["{B} è davanti e già saluta il pubblico. Il pubblico però urla per {A}: sorpasso sulla linea!",
-            "Tutto perso? In tribuna non ci credono e saltano. Ci crede anche {A}: {B} viene superato a mano alzata.",
-            "{B} vede il traguardo e sente un boato: che bello, pensa. Il boato era per {A}. ¦ Dall'altro lato.",
-            "{B} è davanti, ma dalla tribuna gridano a {A}: «Se vinci offro io!». Mai visto un sorpasso così.",
-            "{B} saluta già la folla, ma in tribuna il tamburo accelera e la macchina di {A} gli va dietro. Sorpasso!"],
-          senza: ["{B} alza le braccia un metro troppo presto. {A} non ha tifosi, ma ha un metro: basta e avanza.",
+          con: ["{B} è davanti, ma con le gomme finite. {A} ha quelle nuove, pagate dallo sponsor: sorpasso sulla linea!",
+            "{B} rallenta per risparmiare benzina. Lo sponsor di {A} ha pagato il pieno: si passa a tutto gas!",
+            "«Se vinci, raddoppio!» urla lo sponsor a {A}. {B} vede passare una macchina e una calcolatrice.",
+            "{B} guida la gara, poi il suo motore vecchio tossisce. Quello di {A}, offerto dallo sponsor, canta: sorpasso!",
+            "Ultimo metro: l'ala nuova dello sponsor sporge di un dito. Con quel dito {A} batte {B}."],
+          senza: ["{B} alza le braccia un metro troppo presto. {A} non ha soldi né sponsor, ma ha un metro: basta e avanza.",
             "{B} rallenta per farsi bello nella foto. Nella foto, davanti, c'è {A}.",
             "{B} conduce e cerca {A} con lo sguardo dal lato sbagliato. Dall'altro lato {A} sta già vincendo.",
             "{B} ha la vittoria in mano e la usa per sistemarsi i capelli. La macchina di {A} passa e ringrazia."]
@@ -4150,27 +6216,27 @@ window.SG_ASTA_MONDI.scuderia = {
     rettilineo: { posto: "accessorio", nome: "Il rettilineo", e: "💨" },
     pitstop: { posto: "box", nome: "Il pit stop", e: "⏱️" },
     guasto: { posto: "box", nome: "Il guasto", e: "🔧" },
-    caos: { posto: "asso", nome: "Caos in pista", e: "🌀" },
-    reclamo: { posto: "asso", nome: "I commissari", e: "📋" }
+    caos: { posto: "asso", nome: "Il conto da pagare", e: "💸" },
+    reclamo: { posto: "asso", nome: "La multa", e: "📋" }
   },
   primo: ["partenza"], notte: ["sorpasso", "rettilineo", "guasto", "caos"], giorno: ["acquazzone", "pitstop", "reclamo", "sorpasso"], diNotte: true,
   pesante: "rettilineo", cura: "pitstop",
   inc: { arma: "pilota", comp: "box" },
   duello: { tipo: "volata", nome: "La volata", e: "🏁", corsa: "pilota", scaletta: "asso" },
-  N: {"ok":{"A":0.9,"B":0.62,"C":0.34,"":0.3},"male":{"A":0.02,"B":0.1,"C":0.22,"":0.34},"ferito":0.1,"sale":0.035,"pesante":0.08,"rumore":2,"attSceso":0.5,"pesoBase":0.5,"pesoForza":0.08,"pesoAtt":0.45,"quanti":0.85,"grazia":2,"maledetta":1,"graziaPochi":3,"quantiDopo":0.8,"libero":0.25,"folla":8,"saleFolla":0.047,"chiude":0.65,"peso":{"pochi":{"arma":0.69,"rifugio":1.1,"trasporto":1.47,"compagno":0.9,"pilota":1.208,"accessorio":1.261,"box":1.041,"asso":0.73},"medi":{"arma":0.72,"rifugio":1.3,"trasporto":1.08,"compagno":0.99,"pilota":1.111,"accessorio":1.222,"box":1.055,"asso":0.852},"tanti":{"arma":0.88,"rifugio":1.01,"trasporto":1.25,"compagno":0.9,"pilota":0.992,"accessorio":1.277,"box":1.092,"asso":0.879}},"fasi":10,"eventi":{"incontro":0.34,"incDa":1,"incGiorni":1,"allea":0.2,"ruba":0.7,"difArma":0.06,"difComp":{"A":0.12,"B":0.06,"C":-0.12},"alleaOk":0.15,"alleaMale":0.06,"elicottero":0.4,"elDa":2,"elSpan":4,"vantaggio":1}},
+  N: {"ok":{"A":0.9,"B":0.62,"C":0.34,"":0.3},"male":{"A":0.02,"B":0.1,"C":0.22,"":0.34},"ferito":0.1,"sale":0.035,"pesante":0.08,"rumore":2,"attSceso":0.5,"pesoBase":0.5,"pesoForza":0.08,"pesoAtt":0.45,"quanti":0.85,"grazia":2,"maledetta":1,"graziaPochi":3,"quantiDopo":0.8,"libero":0.25,"folla":8,"saleFolla":0.047,"chiude":0.65,"peso":{"pochi":{"arma":0.69,"rifugio":1.1,"trasporto":1.47,"compagno":0.9,"pilota":1.168,"accessorio":1.233,"box":1.057,"asso":0.782},"medi":{"arma":0.72,"rifugio":1.3,"trasporto":1.08,"compagno":0.99,"pilota":1.111,"accessorio":1.196,"box":1.08,"asso":0.853},"tanti":{"arma":0.88,"rifugio":1.01,"trasporto":1.25,"compagno":0.9,"pilota":1.025,"accessorio":1.257,"box":0.966,"asso":0.992}},"fasi":10,"eventi":{"incontro":0.34,"incDa":1,"incGiorni":1,"allea":0.2,"ruba":0.7,"difArma":0.06,"difComp":{"A":0.12,"B":0.06,"C":-0.12},"alleaOk":0.15,"alleaMale":0.06,"elicottero":0.4,"elDa":2,"elSpan":4,"vantaggio":1}},
   testi: {
     fasi: ["Giro 1", "Giro 8", "Giro 15", "Giro 22", "Giro 29", "Giro 36", "Giro 43", "Giro 50", "Giro 56", "Giro 60"], fasiDuello: "Ultimo giro",
-    posto: { pilota: "🏎️ Pilota", accessorio: "🔩 Accessorio", box: "🧰 Ai box", asso: "📣 Tifo" },
+    posto: { pilota: "🏎️ Pilota", accessorio: "🔩 Accessorio", box: "🧰 Ai box", asso: "💰 Sponsor" },
     spiega: { partenza: "Si spengono i semafori: tocca ai piloti.", sorpasso: "Ruota a ruota con un rivale: tocca ai piloti.",
       acquazzone: "Piove di colpo: tocca agli accessori.", rettilineo: "Il lungo rettilineo a tutta velocità: tocca agli accessori.",
       pitstop: "Tutti dentro per la sosta: tocca a chi sta ai box.", guasto: "Si accende una spia: tocca a chi sta ai box.",
-      caos: "In pista succede di tutto: tocca al tifo in tribuna.", reclamo: "I commissari vogliono vederci chiaro: tocca al tifo in tribuna.",
-      volata: "Due macchine e una coppa: decidono il pilota e il tifo." },
+      caos: "Si rompe qualcosa e bisogna ricomprarlo: tocca allo sponsor.", reclamo: "Arriva una multa dai commissari: tocca allo sponsor.",
+      volata: "Due macchine e una coppa: decidono il pilota e lo sponsor." },
     ok: "✅ {n} fila via", cura: "⏱️ La macchina di {n} torna nuova", male: "🏳️ {n} si ritira", ferito: "💥 Macchina ammaccata per {n}", scappa: "🏃 Ai box non c'è più nessuno",
-    perde: { pilota: "❌ {n} senza pilota: guida un volontario", accessorio: "❌ {n} resta senza accessorio", box: "❌ {n} resta senza nessuno ai box", asso: "❌ In tribuna nessuno tifa più per {n}" },
+    perde: { pilota: "❌ {n} senza pilota: guida un volontario", accessorio: "❌ {n} resta senza accessorio", box: "❌ {n} resta senza nessuno ai box", asso: "❌ {n} resta senza sponsor" },
     fuori: "🏳️", feritoIcona: "💥", vivi: ["🏎️", "in gara"], alba: "🏁 Il traguardo", vince: "🏆 {n} vince il Gran Premio!",
     att: "👀 Si fa notare: ", coppia: "🤝 Si danno la scia: con ", incontro: "🅿️ Nel paddock", allea: "🤝 Patto ai box: ci si copre le spalle",
-    sale: "🏁 {n} passa per il traguardo", senza: { pilota: "Senza pilota", asso: "Senza tifo" },
+    sale: "🏁 {n} passa per il traguardo", senza: { pilota: "Senza pilota", asso: "Senza sponsor" },
     classifica: { vince: "🏆 Vince la gara", terra: "🥈 Per un soffio", fuori: "🏳️ Ritiro · " },
     chi: "🏁 Chi taglia il traguardo?", aCheSiamo: "🏁 la gara: chi taglia il traguardo?",
     maledetta: "attira i commissari"

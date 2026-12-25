@@ -17,13 +17,13 @@
   function bott(w, sel, re) { return qa(w, sel).filter(function (b) { return re.test(b.textContent) && vis(b); })[0] || null; }
   var NOMI8 = ["Paky", "Massimiliano", "Giulia", "MariaVittoria", "Luca", "Alessandrina", "Sery", "Francescopaolo"];
   var MIS = [[360, 640], [412, 915], [390, 844], [360, 740], [375, 667], [430, 932], [393, 852], [320, 568]];
-  var TEMI = { naufraghi: { vince: /🚢 Torna a casa/, fuori: /🌴 Resta|🥈/ }, scuderia: { vince: /🏆 Vince la gara/, fuori: /🏳️ Ritiro|🥈/ } };
+  var TEMI = { superpoteri: { vince: /🦸 Salva la città/, fuori: /🧥 Mantello appeso|🥈/ }, naufraghi: { vince: /🚢 Torna a casa/, fuori: /🌴 Resta|🥈/ }, scuderia: { vince: /🏆 Vince la gara/, fuori: /🏳️ Ritiro|🥈/ } };
   function idDi(nome) { return nome === "Paky" ? "host" : A.mioId(nome); }
   function nomeDiId(C, id) { var g = (vm(C).giocatori || []).filter(function (y) { return y.id === id; })[0]; return g ? g.nome : null; }
   function passo(w) { var c = q(w, ".zb-corpo"); return c ? c.textContent.replace(/\s+/g, " ").trim() : ""; }
   async function carica(w, tema) {
     if ((w.SG_ASTA_TEMI || []).some(function (x) { return x.id === tema; })) return;   // (acceso: arriva già col gioco)
-    var fs = ["data/asta-" + tema + ".js", "data/asta-" + tema + "-frasi.js"];
+    var fs = ["data/asta-" + tema + ".js", "data/asta-" + tema + "-frasi.js"]; if ((W.__pfOpz || {}).quarto) fs.push("data/asta-" + W.__pfOpz.quarto + ".js");   // (💔 il quarto round alternativo)
     for (var i = 0; i < fs.length; i++) await new Promise(function (si) { var e = w.document.createElement("script"); e.src = "/" + fs[i] + "?" + Date.now(); e.onload = e.onerror = si; w.document.head.appendChild(e); });
     if (!w["SG_ASTA_" + tema.toUpperCase()]) no("il tema " + tema + " non si carica");
   }
@@ -46,14 +46,14 @@
     function segna(dove) { NOMI.forEach(function (n) { var w = W.finestra(n); guai(w).forEach(function (s) { var k = s + " @" + w.innerWidth; if (!G[k]) { G[k] = dove + " " + n; } }); }); }
     function mis(n) { var i = NOMI.indexOf(n), L = 0; for (var k = 0; k < i; k++) L += MIS[k][0] + 12; W.misuraTel(n, MIS[i][0], MIS[i][1], L); }
     var IMP = { formato: "temi", tema: tema, crediti: 15, round: "normali", maledetta: false };
-    var P = await W.apriTel("Paky", { x: 0, pa: true, prima: function (w) { w.__imp = IMP; w.__astaZombieSeme = seme; w.__astaTemiInProva = [tema]; } }); await carica(P, tema);
+    var P = await W.apriTel("Paky", { x: 0, pa: true, prima: function (w) { w.__imp = IMP; w.__astaZombieSeme = seme; w.__astaTemiInProva = [tema]; w.__astaQuarto = opz.quarto || null; } }); await carica(P, tema);
     var C = await W.apriStanza(P, "L'Asta"); mis("Paky");
     for (var i = 1; i < N; i++) { var w = await W.apriTel(NOMI[i], { hash: "gioco=asta&stanza=" + C, x: 185 * i, prima: function (w) { w.__astaTuttiTemi = true; } }); await carica(w, tema); mis(NOMI[i]); }
     if (!await W.aspetta(function () { return (vm(C).giocatori || []).length === N; }, 20000)) no("non sono entrati in " + N + " (" + (vm(C).giocatori || []).length + ")");
     await W.dorme(900); await foto("saletta", NOMI.slice(0, 2));
     W.clicca(P, /Comincia/);
     if (!await W.aspetta(function () { return vm(C).fase && vm(C).fase !== "lobby"; }, 8000)) no("la partita non comincia");
-    if (vm(C).temaId !== tema) no("si gioca «" + vm(C).temaId + "» invece di " + tema);
+    if (vm(C).temaId !== (opz.quarto || tema)) no("si gioca «" + vm(C).temaId + "» invece di " + tema);
     var fino = Date.now() + 600000, visto = {}, lotti = 0, tk = 0;
     while (Date.now() < fino && !/^(racconto|voto|fine)$/.test(vm(C).fase)) {
       var v = vm(C), k = v.fase + "|" + (v.asta ? v.asta.n : v.nScelta || v.round || "");
@@ -82,7 +82,7 @@
     var FAM = {}; P.SG_ASTA_TEMI.filter(function (t) { return t.id === tema; })[0].round.forEach(function (r) { ["A", "B", "C"].forEach(function (f) { r[f].forEach(function (c) { FAM[c.nome] = c.f; }); }); });
     tavoli.forEach(function (t) { var f = {}; t.forEach(function (n) { if (FAM[n] && f[FAM[n]]) x.push("⚠️ simili insieme: " + f[FAM[n]] + " / " + n); f[FAM[n]] = n; }); });
     // il racconto
-    var R = vm(C).racconto.r, mom = R.momenti.length; if (R.mondo !== tema) no("il racconto è di " + R.mondo);
+    var R = vm(C).racconto.r, mom = R.momenti.length; if (R.mondo !== (opz.quarto || tema)) no("il racconto è di " + R.mondo);
     for (var nn of NOMI) { var ww = W.finestra(nn); if (!await W.aspetta(function () { return passo(ww); }, 6000)) no(nn + " non vede il racconto («" + T(ww).slice(0, 90) + "»)"); }
     var passi = 0, ricaricato = false, diversi = 0; fino = Date.now() + 400000;
     while (Date.now() < fino && vm(C).fase === "racconto") {
@@ -92,7 +92,8 @@
       R.momenti.slice(pp + 1).forEach(function (m) { if (m.fatto && NOMI.some(function (n) { return passo(W.finestra(n)).indexOf(m.fatto.slice(0, 60)) >= 0; }) && !R.momenti.slice(0, pp + 1).some(function (y) { return y.fatto === m.fatto; })) x.push("⚠️ passo " + pp + ": si legge già «" + m.fatto.slice(0, 40) + "»"); });
       segna("racconto " + pp); var mm = R.momenti[pp] || {};
       await foto("rac" + String(pp).padStart(2, "0") + "-" + (mm.k || "x") + (mm.es ? "-" + mm.es : ""), pp < 2 || mm.k === "fine" || mm.k === "duel" ? NOMI : [NOMI[pp % N], NOMI[N - 1]]);
-      if (!ricaricato && pp >= Math.floor(mom / 2)) { ricaricato = true; await W.ricarica(NOMI[1], { prima: function (w) { w.__astaTuttiTemi = true; } }); var wr = W.finestra(NOMI[1]); await carica(wr, tema); mis(NOMI[1]);
+      if (!ricaricato && pp >= Math.floor(mom / 2)) { ricaricato = true; var testi = []; if (opz.quarto) for (var fq of ["asta-" + tema, "asta-" + tema + "-frasi", "asta-" + opz.quarto]) testi.push(await (await fetch("/data/" + fq + ".js")).text());   // (i file del tema spento pronti PRIMA dell'app, come nel gioco vero: arrivando dopo, il racconto si disegnava senza il suo mondo)
+        await W.ricarica(NOMI[1], { prima: function (w) { w.__astaTuttiTemi = true; testi.forEach(function (tx) { w.eval(tx); }); } }); var wr = W.finestra(NOMI[1]); await carica(wr, tema); mis(NOMI[1]);
         if (!await W.aspetta(function () { return passo(wr) && passo(wr) === passo(P); }, 12000)) x.push("⚠️ " + NOMI[1] + " ricarica e non torna al passo («" + T(wr).slice(0, 80) + "»)"); else x.push("la ricarica torna al passo " + pp); await foto("ricarica", [NOMI[1]]); }
       var av = qa(P, ".zb-nav")[1]; if (av) av.click(); await W.dorme(150);
     }
