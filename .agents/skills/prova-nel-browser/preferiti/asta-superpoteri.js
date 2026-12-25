@@ -1,6 +1,6 @@
 // =========================================================================================================================
 // 🦸 L'Asta · I Superpoteri (25 dic 2026), dal 25 dic 2026 IN PROVA: lo vede solo IL PAPPONE (TEMI_IN_PROVA in js/games/asta.js). Nata da preferiti/asta-superpoteri.js. Dopo preferiti/asta.js.
-// se0 Senza telefoni: le frasi dei 600 oggetti (l'attacco senza «fuori»), quelle senza oggetto, del finale e degli eventi; 3.000 racconti (2-10).
+// se0 Senza telefoni: le frasi degli oggetti (l'attacco senza «fuori»), quelle senza oggetto, del finale e degli eventi; 3.000 racconti (2-10).
 // se7 Niente spoiler in alto: 200 racconti disegnati dalla vista vera, avanti e indietro; mai una scritta degli altri temi.
 // se1 Stesso telefono in 3: l'asta, il racconto a episodi, la classifica («🧥 Mantello appeso · Episodio 4»).
 // =========================================================================================================================
@@ -40,7 +40,7 @@
   function kitCaso(tm, rnd) { var pesca = function (l) { return l[Math.floor(rnd() * l.length)]; }; return tm.round.map(function (r) { var k = pesca(["A", "B", "C"]), c = pesca(r[k]); return { nome: c.nome, emoji: c.emoji, tier: k }; }); }
 
   // ===================================================================== nf0
-  COPIONE.aggiungi("se0", { nome: "🦸 Le frasi dei 600 oggetti e 3.000 racconti col motore vero (e lo zombie uguale a prima)", fai: async function () {
+  COPIONE.aggiungi("se0", { nome: "🦸 Le frasi degli oggetti e 3.000 racconti col motore vero (e lo zombie uguale a prima)", fai: async function () {
     var X = await datiGioco(), tm = X.tema, F = X.F, MO = X.MO, x = [];
     // il mondo: i posti nell'ordine dei round, le emergenze col loro posto
     if (MO.posti.join() !== POSTI.join()) no("i posti del mondo sono " + MO.posti.join());
@@ -59,7 +59,7 @@
         }); });
       }); });
     });
-    if (n !== 600) no("gli oggetti del tema sono " + n + " (attesi 600)");
+    if (n !== 433) no("gli oggetti del tema sono " + n + " (attesi 433)");
     // senza oggetto e il finale
     var S = F.senza || {}, nS = 0;
     Object.keys(EM).forEach(function (p) { EM[p].forEach(function (e) { ["ok", "ferito", "male"].forEach(function (s) {
@@ -340,13 +340,13 @@
     var ri = q(K, ".as-rigatema"); if (!visibile(ri) || !/servono eroi/.test(ri.textContent)) no("la riga sotto il tema: «" + (ri && ri.textContent) + "»");
     ri.scrollIntoView({ block: "center" });
     var D = K.document.scrollingElement; if (D.scrollWidth > K.innerWidth + 1) no("le regole escono di lato");
-    qa(K, ".cat-chip").filter(function (c) { return /Zombie/.test(c.textContent); })[0].click(); if (visibile(ri)) no("con lo Zombie la riga resta");
+    qa(K, ".cat-chip").filter(function (c) { return /Zombie/.test(c.textContent); })[0].click(); if (!visibile(q(K, ".as-rigatema")) || /servono eroi/.test(q(K, ".as-rigatema").textContent)) no("con lo Zombie il motivo non cambia");
     x.push("IL PAPPONE: " + ck.length + " temi con la riga");
     for (var v of [["Bea", { pa: true }], ["Pino", { profilo: false }]]) {
       var B = await W.apriTel(v[0], Object.assign({ x: 555, soloVisibili: true, prima: function (w) { if (v[0] === "Pino") w.localStorage.setItem("sg-nome-ospite", "Pino"); } }, v[1])); senzaAnimazioni(B);
       if (v[0] === "Pino") { await W.aspetta(function () { return /Come ti chiami/.test(T(B)); }, 4000); W.clicca(B, /▶ Gioca/); await W.dorme(900); }
       await alleRegole(B, [v[0], "Giulia"]); var cb = chips(B);
-      if (cb.length !== 4 || /Superpoteri|supercattivo|Pirati|Gladiatori|Marte|Dinosauri|Far West|Villa del Cattivo|Caccia al Drago|Casa Stregata/i.test(T(B))) no(v[0] + " vede: " + cb.join(", ")); if (visibile(q(B, ".as-rigatema"))) no(v[0] + " vede la riga del tema");
+      if (cb.length !== 4 || /Superpoteri|supercattivo|Pirati|Gladiatori|Marte|Dinosauri|Far West|Villa del Cattivo|Caccia al Drago|Casa Stregata/i.test(T(B))) no(v[0] + " vede: " + cb.join(", ")); if (/servono eroi/.test((q(B, ".as-rigatema") || {}).textContent || "")) no(v[0] + " vede il motivo di un tema in prova");
       x.push(v[0] + (v[0] === "Pino" ? " (ospite)" : "") + ": " + cb.length + " temi");
     }
     // online: un profilo qualsiasi con la regola «superpoteri» gioca lo Zombie; ospitata da IL PAPPONE si giocano I Superpoteri

@@ -744,22 +744,6 @@ window.SG_ASTA_DINOSAURI = {
       },
       finale: ["Odore di fieno oltre il cancello: il mulo parte al galoppo e {A} vola fuori dal parco.",
         "Piano piano, sasso dopo sasso, il mulo porta {A} fino all'uscita e si fa dare una carota dal guardiano."] },
-    "Camion del Circo": { tag: "r",
-      recinti: {
-        ok: ["Parte la musica del circo: i dinosauri si siedono ordinati come pubblico e {A} se la svigna.",
-          "Dal camion rotola un cerchio, un raptor ci salta dentro per fare il numero e {A} parte."],
-        perde: ["Un triceratopo si infila sotto il tendone a righe e si porta via il camion: {A} resta col biglietto."],
-        ferito: ["Scappando, parte il cannone dei coriandoli e {A} ne sputa fino a sera."]
-      },
-      ponte: {
-        ok: ["Il ponte è giù: {A} tende la rete degli acrobati sul fiume e ci rimbalza fino all'altra riva.",
-          "Ponte a pezzi? {A} tira la corda del funambolo tra due alberi e fa il numero sul fiume."],
-        perde: ["Il camion si impantana al guado e il tendone parte con la corrente: {A} si salva sul tamburo."],
-        ferito: ["Il camion sobbalza sul guado e a {A} si incastra in testa un cilindro troppo stretto."],
-        male: ["Il camion si ferma in mezzo al fiume: {A} fa spettacoli per le rane finché arrivano i soccorsi."]
-      },
-      finale: ["Il guardiano vede i pagliacci dipinti sul camion, ride troppo e alza la sbarra: {A} è fuori.",
-        "Il camion del circo entra nel parcheggio a suon di tromba e {A} fa l'inchino. ¦ Che numero!"] },
     "Motoslitta con le Ruote": { tag: "",
       recinti: {
         ok: ["Le gabbie si aprono in pieno agosto: {A} parte in motoslitta e il T-Rex non capisce cosa vede.",
@@ -1160,22 +1144,6 @@ window.SG_ASTA_DINOSAURI = {
       },
       finale: ["Il camioncino lancia panini a tutti i raptor, che fanno la coda, e {A} supera l'uscita indisturbato.",
         "Coda all'uscita: il camioncino grida «consegna urgente», passa avanti e {A} è fuori."] },
-    "Slitta coi Cani": { tag: "",
-      recinti: {
-        ok: ["Dinosauri nel piazzale: {A} grida «Via!» e i cani tirano la slitta sull'erba come fosse neve.",
-          "I dinosauri escono: i cani abbaiano tutti insieme e il T-Rex, stupito, lascia passare {A}."],
-        perde: ["Fuga generale: i cani fiutano una pista, si slegano e corrono a giocare nel bosco. {A} lascia la slitta."],
-        ferito: ["La slitta parte di scatto: {A} casca nel fango, risale al volo e ora sa di palude."]
-      },
-      ponte: {
-        ok: ["Ponte crollato: i cani saltano di roccia in roccia e la slitta vola dietro, con {A} che grida evviva.",
-          "Senza ponte, i cani nuotano, la slitta galleggia come una zattera e {A} sta in piedi a guidare."],
-        perde: ["La slitta affonda nel fiume senza ponte: i cani arrivano a riva, si scrollano e {A} va avanti a piedi."],
-        ferito: ["I cani guadano il fiume al posto del ponte, poi si scrollano addosso a {A}: odore di cane bagnato."],
-        male: ["I cani si fermano a metà ponte crollato per annusare: {A} aspetta sulla slitta che finiscano."]
-      },
-      finale: ["I cani sentono l'odore dei biscotti all'uscita e tirano come matti: {A} è fuori in un lampo.",
-        "La slitta arriva al cancello tra gli ululati: {A} libera i cani, che fanno le feste al guardiano."] },
     "Parapendio": { tag: "",
       recinti: {
         ok: ["Cancelli aperti: {A} prende la rincorsa dalla collinetta, la vela si gonfia e il T-Rex guarda col naso in su.",
@@ -1272,22 +1240,6 @@ window.SG_ASTA_DINOSAURI = {
       },
       finale: ["Il cammello arriva al cancello camminando con calma, sputa sulla sbarra e {A} è fuori.",
         "Con passo solenne il cammello porta {A} nel parcheggio, dove tutti vogliono una foto."] },
-    "Carro del Carnevale": { tag: "r",
-      recinti: {
-        ok: ["Fuga generale: il carro lancia coriandoli, i raptor corrono ad acchiapparli e {A} passa dalla parte opposta.",
-          "Un T-Rex vede il testone di cartapesta sul carro, si spaventa e scappa: {A} ringrazia il testone."],
-        perde: ["Escono i dinosauri: un triceratopo si innamora della regina di cartapesta e si porta via il carro. {A} va."],
-        ferito: ["Recinti giù: il carro parte di botto e {A} finisce nel sacco dei coriandoli: ne sputa per un'ora."]
-      },
-      ponte: {
-        ok: ["Niente ponte: la cartapesta galleggia benone e {A} fa la sfilata sul fiume salutando le rive.",
-          "Ponte crollato: il testone del carro si inclina, fa da scivolo e {A} atterra sull'altra riva ridendo."],
-        perde: ["La cartapesta finisce nel guado senza ponte e si scioglie in poltiglia colorata: {A} va a piedi."],
-        ferito: ["Il carro passa il fiume senza ponte e la tempera cola: {A} arriva di là con la faccia blu."],
-        male: ["Il carro si ferma sul ponte rotto con la musica accesa: {A} balla in cima e aspetta i soccorsi."]
-      },
-      finale: ["Il testone del carro sfonda il portone ridendo: {A} entra nel parcheggio sotto una pioggia di coriandoli.",
-        "Il carro entra nel parcheggio sparando coriandoli: tutti applaudono {A}, che è fuori. ¦ Viva!"] },
     "Roulotte": { tag: "",
       recinti: {
         ok: ["Dinosauri nel piazzale: {A} sblocca la roulotte, salta dentro e quella fila in discesa tra le zampe. ¦ Guida lei.",
@@ -1352,38 +1304,6 @@ window.SG_ASTA_DINOSAURI = {
       },
       finale: ["La corrente porta la zattera dietro l'uscita: {A} scende sul molo del parcheggio. ¦ Tutti a terra.",
         "La zattera passa nel tubo sotto il muro del parco e riemerge fuori: {A} alza il palo e saluta."] },
-    "Auto della Banda Municipale": { tag: "r",
-      recinti: {
-        ok: ["Il caos parte: {A} batte la grancassa e i dinosauri marciano dietro, dalla parte opposta.",
-          "Fuga! Un raptor trova la bacchetta, si mette a dirigere a occhi chiusi e {A} parte con l'auto."],
-        perde: ["Un triceratopo infila il corno nel trombone e si porta via tutta l'auto della banda. {A} la saluta."],
-        ferito: ["Sul viale i piatti suonano a tradimento: a {A} fischiano le orecchie in si bemolle."]
-      },
-      ponte: {
-        ok: ["Il ponte è giù: l'auto attacca la marcia, i castori vengono al concerto e fanno una diga per {A}.",
-          "Ponte a pezzi: {A} usa la grancassa come canotto e la tromba come remo. ¦ Applausi."],
-        perde: ["Al ponte rotto l'auto della banda finisce in acqua con un lungo «pooo» di tuba: {A} si salva."],
-        ferito: ["Il guado al posto del ponte riempie i tromboni: a ogni buca {A} riceve uno schizzo nell'occhio."],
-        male: ["L'auto si ferma davanti al fiume: {A} fa un concerto di tamburo per le rane finché arrivano i ranger."]
-      },
-      finale: ["L'auto della banda entra nel parcheggio a suon di fanfara e i soccorritori fanno il trenino con {A}.",
-        "Parte la marcia trionfale: il guardiano crede che arrivi il sindaco e spalanca il cancello a {A}."] },
-    "Biga Romana": { tag: "",
-      recinti: {
-        ok: ["Le gabbie si aprono: {A} schiocca le redini della biga e saluta un triceratopo con un «Ave!».",
-          "La corona d'alloro della biga attira un cucciolo erbivoro, che si mette a fare da scorta a {A}."],
-        perde: ["Un raptor salta sulla biga, si sente imperatore e parte da solo: {A} scende al volo."],
-        ferito: ["In piedi sulla biga, {A} fa un inchino a ogni buca e si ritrova il mal di reni. ¦ Ave."]
-      },
-      ponte: {
-        ok: ["Del ponte restano due travi: la biga leggera ci scorre sopra come su binari e {A} attraversa.",
-          "{A} stacca le ruote alla biga, ne fa due galleggianti e attraversa il fiume in stile antico."],
-        perde: ["La biga perde una ruota in mezzo al fiume e affonda come una galera: {A} approda a bracciate."],
-        ferito: ["La biga guada il fiume a scossoni e l'elmo cala sul naso di {A}: gonfio da imperatore."],
-        male: ["La biga si ferma sulla riva: {A} si concede un bagno romano in attesa dei soccorsi."]
-      },
-      finale: ["La biga fa l'ultimo giro di arena e passa sotto l'arco dell'uscita: {A} è fuori. ¦ Trionfo!",
-        "Il guardiano vede arrivare la biga, crede a un film e la fa passare: {A} saluta col pollice su."] },
     "Barca a Remi": { tag: "",
       recinti: {
         ok: ["Tutti corrono, {A} no: spinge la barca nel laghetto e rema con calma fino al viale.",
@@ -1480,22 +1400,6 @@ window.SG_ASTA_DINOSAURI = {
       },
       finale: ["Il carro di fieno scende l'ultima collina, sfonda la sbarra come una nuvola e {A} starnutisce fuori.",
         "Il guardiano manda il carro di fieno alla stalla fuori dal parco e {A} esce sotto la paglia."] },
-    "Auto Elettrica Senza Prese": { tag: "",
-      recinti: {
-        ok: ["All'auto resta una tacca, ma c'è la discesa: {A} molla il freno e lascia indietro i raptor.",
-          "Un triceratopo punta l'auto scarica: {A} frena, lui spinge coi corni e la macchina parte come un treno."],
-        perde: ["La batteria si spegne proprio davanti a un raptor, che si mette al volante: {A} scende subito."],
-        ferito: ["L'auto si spegne in salita: {A} la spinge fino a sentire le braccia di gomma."]
-      },
-      ponte: {
-        ok: ["Silenziosa com'è, l'auto passa sul guado accanto a un coccodrillo che dorme e porta {A} in salvo.",
-          "Al ponte crollato c'è una discesa lunga: l'auto ci prende la rincorsa e scivola sulle assi con {A}."],
-        perde: ["L'auto si spegne a metà del guado e la corrente se la porta: {A} si mette in salvo sui sassi."],
-        ferito: ["Al guado l'auto fa una scintilla: a {A} resta il singhiozzo elettrico."],
-        male: ["Niente ponte, niente prese: {A} siede sul cofano e aspetta un ranger con la prolunga."]
-      },
-      finale: ["L'ultima goccia di batteria porta l'auto giù per la discesa: {A} passa il cancello in folle.",
-        "Davanti all'uscita l'auto si spegne: {A} scende e la spinge fuori tra gli applausi del parcheggio."] },
     "Aliante": { tag: "",
       recinti: {
         ok: ["{A} si lancia dalla torretta con l'aliante e passa in silenzio sopra un T-Rex che non capisce.",
@@ -1512,22 +1416,6 @@ window.SG_ASTA_DINOSAURI = {
       },
       finale: ["L'aliante plana oltre il muro senza un rumore: {A} atterra accanto all'autobus di casa.",
         "Ultima corrente d'aria: l'aliante scavalca l'uscita e {A} tocca terra al parcheggio. ¦ Morbido."] },
-    "Camion dei Pesci": { tag: "",
-      recinti: {
-        ok: ["Saltano i recinti: {A} lancia una trota a ogni incrocio e i dinosauri litigano per averla.",
-          "Un T-Rex blocca il viale: {A} apre la cella frigo, lui ci infila il muso al fresco e si scansa."],
-        perde: ["Uno pterodattilo goloso aggancia il camion per il portellone e se lo porta: {A} salta giù in tempo."],
-        ferito: ["Frenata d'emergenza, le acciughe volano: una finisce nel colletto e {A} si gratta a più non posso."]
-      },
-      ponte: {
-        ok: ["{A} rovescia il ghiaccio nel fiume, si forma un isolotto e lo usa come ponte al posto di quello rotto.",
-          "Il ponte è crollato: {A} lancia un pesce alle foche e loro trainano il camion dall'altra parte."],
-        perde: ["Sulla riva il camion scivola sul suo stesso ghiaccio e va in fiume: {A} si butta di lato."],
-        ferito: ["Il camion guada il fiume e un granchio si aggancia a un dito di {A}."],
-        male: ["Il camion resta nel fiume e gli aironi fanno la fila: {A} serve al banco fino a sera."]
-      },
-      finale: ["Il guardiano sente arrivare il camion dei pesci, spalanca per farlo passare in fretta: {A} saluta.",
-        "Il camion dei pesci arriva all'uscita con dietro una fila di raptor: {A} chiude il cancello in faccia a tutti."] },
     "Monociclo Elettrico": { tag: "",
       recinti: {
         ok: ["Il piazzale è pieno di zampe: il monociclo fa bip, {A} si piega avanti e parte davanti a tutti.",
@@ -1544,22 +1432,6 @@ window.SG_ASTA_DINOSAURI = {
       },
       finale: ["Con l'ultima tacca il monociclo passa la sbarra e {A} fa due giri di gioia nel parcheggio.",
         "Il guardiano non capisce come il monociclo stia in piedi, resta a bocca aperta e {A} sfila."] },
-    "Auto della Sposa": { tag: "r",
-      recinti: {
-        ok: ["Suona la sirena: {A} parte trascinando le lattine e i raptor si tappano le orecchie.",
-          "Un T-Rex vede i fiori sull'auto, si commuove, si asciuga l'occhio e lascia passare {A}."],
-        perde: ["Un triceratopo s'innamora del bouquet sul cofano e si porta via tutta l'auto. {A} lancia il riso."],
-        ferito: ["Sulla strada sterrata il riso del tettuccio piove: {A} ne ha chili nelle orecchie."]
-      },
-      ponte: {
-        ok: ["Sul fiume non c'è ponte: il velo dell'auto si tende tra due rami e {A} ci cammina in equilibrio.",
-          "Gli pterodattili afferrano i nastri e sollevano l'auto oltre il fiume: {A} lancia confetti dall'alto."],
-        perde: ["Il guado è fondo: l'auto della sposa va giù tra i petali e {A} si salva sul bouquet galleggiante."],
-        ferito: ["Sul fiume il velo si impiglia in testa a {A}, che non vede e picchia il naso sul finestrino."],
-        male: ["L'auto si ferma nell'acqua bassa: {A} mangia tutti i confetti e aspetta."]
-      },
-      finale: ["L'auto della sposa arriva al cancello suonando il clacson: tutti gridano «Viva!» e {A} passa.",
-        "Il guardiano vede il fiocco bianco, crede a un matrimonio e spalanca: {A} è fuori. ¦ Auguri."] },
     "Pullman dei Pensionati": { tag: "",
       recinti: {
         ok: ["I pensionati offrono caramelle a un T-Rex, lui mastica e il pullman riparte con {A}.",
@@ -1736,22 +1608,6 @@ window.SG_ASTA_DINOSAURI = {
       },
       finale: ["Il guardiano crede sia arrivato il circo, spalanca il cancello e {A} passa. ¦ Senza biglietto.",
         "Ultimo numero: il monociclo salta la sbarra dell'uscita e {A} ringrazia il pubblico."] },
-    "Trampoli": { tag: "",
-      recinti: {
-        ok: ["Suona l'allarme: {A} sale sui trampoli e guarda un triceratopo dall'alto. ¦ Buongiorno!",
-          "Tutti fuggono: coi trampoli {A} scavalca le transenne e il mucchio di gente in coda."],
-        perde: ["Tutti in fuga: un collo lungo scambia i trampoli per rami da sgranocchiare. {A} scende e corre."],
-        ferito: ["Coi trampoli si va alti: {A} prende in fronte un ramo di bacche."]
-      },
-      ponte: {
-        ok: ["Ponte crollato? {A} coi trampoli entra nel fiume, l'acqua arriva a metà pali e cammina di là.",
-          "Niente ponte: coi trampoli {A} fa quattro passi giganti da un masso all'altro. ¦ Molto elegante."],
-        perde: ["Un trampolo si pianta nel fango del fiume senza ponte: {A} li lascia lì e dondola di là su una liana."],
-        ferito: ["Coi trampoli nel fiume senza ponte {A} fa la spaccata, ma se la cava: pantaloni strappati."],
-        male: ["I trampoli si piantano a metà fiume, senza ponte: {A} fa il gufo lassù, in attesa."]
-      },
-      finale: ["Coi trampoli {A} scavalca il cancello dell'uscita senza chiedere permesso. ¦ Gambe lunghe.",
-        "Ultimi passi da gigante: coi trampoli {A} arriva al parcheggio e il guardiano deve alzare il collo."] },
     "Carriola": { tag: "",
       recinti: {
         ok: ["Recinti giù: un cucciolo di triceratopo zoppica, {A} lo mette in carriola e la mamma fa strada a tutti e due.",
@@ -1816,22 +1672,6 @@ window.SG_ASTA_DINOSAURI = {
       },
       finale: ["L'autoscontro urta il cancello dell'uscita, che si apre di rimbalzo, e {A} è fuori. ¦ Finalmente!",
         "Con l'ultimo rimbalzo di paraurti la macchinetta atterra nel parcheggio con {A} e le scintille."] },
-    "Bob a Due Posti": { tag: "",
-      recinti: {
-        ok: ["Fuga generale: {A} spinge il bob giù per lo scivolo dell'acquapark vuoto e sfreccia tra le zampe.",
-          "Dinosauri di qua e di là: {A} piega il bob come alle Olimpiadi e li sfiora tutti senza toccarli."],
-        perde: ["Recinti giù: un piccolo triceratopo si piazza sul posto dietro, il bob non scivola più e {A} va a piedi."],
-        ferito: ["Suona l'allarme: il bob corre sull'asfalto, senza neve: a {A} il sedere frigge per un bel pezzo."]
-      },
-      ponte: {
-        ok: ["Ponte crollato: il bob scende la riva di fango, prende il volo sull'acqua e {A} atterra di là.",
-          "Niente ponte: il bob galleggia come un canotto lungo e {A} lo guida con un bastone per timone."],
-        perde: ["Il bob vola dal ponte rotto, fa un tuffo e non riemerge: {A} si tiene a un ramo e risale."],
-        ferito: ["Il bob entra nel fiume senza ponte come da uno scivolo: {A} beve mezzo secchio e arriva di là."],
-        male: ["Il bob si ferma in bilico sull'ultima asse del ponte: {A} non si muove e aspetta i soccorsi."]
-      },
-      finale: ["Ultima discesa a testa bassa: il bob sfreccia sotto la sbarra e {A} è fuori. ¦ Tempo record.",
-        "Il bob finisce la corsa nel parcheggio contro un mucchio di peluche, da cui {A} sbuca felicemente."] },
     "Bastone a Molla per Saltare": { tag: "",
       recinti: {
         ok: ["Recinti giù: {A} saltella sul bastone a molla, boing boing, e scavalca i raptor più bassi.",
@@ -1848,86 +1688,6 @@ window.SG_ASTA_DINOSAURI = {
       },
       finale: ["Un ultimo boing e il bastone a molla scavalca il cancello dell'uscita con {A}. ¦ Olimpico.",
         "A forza di saltelli {A} arriva al parcheggio e il guardiano non sa se ridere o salutare."] },
-    "Vasca da Bagno con le Ruote": { tag: "",
-      recinti: {
-        ok: ["Tutti in fuga: {A} rotola via nella vasca piena di schiuma e i raptor, che odiano il bagno, si scansano.",
-          "Un triceratopo blocca la strada: {A} gli strofina il muso con la spugna calda e quello si scioglie."],
-        perde: ["Salta la corrente: uno stegosauro con il prurito si butta nella vasca e se la tiene. {A} continua a piedi."],
-        ferito: ["Cancelli aperti: la vasca parte di botto e a {A} finisce la saponetta in un orecchio."]
-      },
-      ponte: {
-        ok: ["Ponte crollato? Una vasca sa stare a galla: {A} rema con lo spazzolone e arriva di là.",
-          "Niente ponte: la vasca scende la cascatella con la schiuma che fa da cuscino e {A} approda ridendo."],
-        perde: ["La vasca perde il tappo in mezzo al fiume senza ponte, fa glu glu e affonda: {A} nuota."],
-        ferito: ["La vasca attraversa il guado senza ponte e {A} arriva di là con le dita a prugna secca."],
-        male: ["La vasca si incaglia tra i sassi sotto il ponte rotto: {A} tira la tendina e resta a mollo ad aspettare."]
-      },
-      finale: ["La vasca scende per lo scivolo dell'acquapark, salta il muro in un'onda di schiuma e {A} è fuori.",
-        "La vasca vola sull'ultima discesa, lascia una scia di bolle e {A} frena dentro il parcheggio."] },
-    "Ciabatte": { tag: "",
-      recinti: {
-        ok: ["Tutti in fuga: {A} parte in ciabatte, ciaf ciaf, e il rumore è così strano che i raptor si fermano.",
-          "Fuga in ciabatte: {A} le lancia avanti, le raggiunge e le rimette, e così corre in tempo record."],
-        perde: ["Salta la corrente: un T-Rex pesta le ciabatte e se le porta via attaccate alla zampa. {A} corre a piedi nudi."],
-        ferito: ["Correre in ciabatte tra i dinosauri è dura: {A} ha il segno dell'infradito fino al ginocchio."]
-      },
-      ponte: {
-        ok: ["Ponte crollato: {A} saltella sui sassi in ciabatte, che sugli scogli fanno presa. ¦ Roba da mare.",
-          "Senza ponte, {A} mette le ciabatte sulle mani e nuota come una papera fino a riva."],
-        perde: ["Attraversando senza ponte, le ciabatte partono con la corrente: {A} arriva di là a piedi nudi."],
-        ferito: ["Le ciabatte sui sassi del fiume senza ponte fanno splash: {A} ha l'acqua fino nelle orecchie."],
-        male: ["Una ciabatta si incastra tra le assi del ponte rotto: {A} non la molla e aspetta lì con lei."]
-      },
-      finale: ["Le ciabatte ci sono ancora e {A} pure: ciaf ciaf oltre il cancello dell'uscita. ¦ Che stile!",
-        "{A} lancia le ciabatte oltre il muro, per riprenderle si arrampica ed è fuori. ¦ Le ha ritrovate."] },
-    "Valigia con le Rotelle": { tag: "",
-      recinti: {
-        ok: ["Dinosauri nel piazzale: {A} monta a cavalcioni sulla valigia e scende rombando per il viale degli alberghi.",
-          "Dinosauri fuori! La valigia si apre, vola un pigiama a pois, un raptor se lo prova e {A} passa."],
-        perde: ["Nel caos un collo lungo prende la valigia per il manico, come una borsetta: {A} se la fa a piedi."],
-        ferito: ["Fuga generale: il manico scatta su nel momento peggiore: a {A} resta il segno sul mento."]
-      },
-      ponte: {
-        ok: ["Ponte crollato? La valigia è piena di maglie leggere e galleggia: {A} ci si stende sopra e rema.",
-          "Del ponte resta un'asse: {A} fa rotolare la valigia davanti, per tenere l'equilibrio, e passa."],
-        perde: ["La valigia scappa di mano sulle assi del ponte rotto e parte col fiume verso il mare: {A} va a piedi."],
-        ferito: ["{A} passa il guado senza ponte con la valigia in testa: arriva di là con il collo da gru."],
-        male: ["La valigia si ferma su un isolotto senza ponte: {A} tira fuori il costume e si gode la vacanza."]
-      },
-      finale: ["La valigia con {A} sopra prende la discesa degli arrivi, supera tutti e sbatte fuori dalla porta.",
-        "Il cancello si chiude: {A} dà l'ultima spinta, la valigia sfreccia tra le ante e finisce nel parcheggio."] },
-    "Barile che Rotola": { tag: "r",
-      recinti: {
-        ok: ["Cancelli aperti: {A} entra nel barile e rotola in discesa: i dinosauri lo scambiano per una palla.",
-          "Caos totale: {A} cammina sul barile che rotola come un giocoliere e i raptor stanno a guardare."],
-        perde: ["Fuga generale: uno stegosauro dà un colpo di coda al barile e lo manda per aria. {A} salta fuori prima."],
-        ferito: ["Il barile rotola tra le zampe e {A} esce a chiocciola: cammina storto per mezzo parco."]
-      },
-      ponte: {
-        ok: ["Ponte crollato: {A} entra nel barile, tappa il coperchio e galleggia sul fiume fino di là.",
-          "Senza ponte, il barile diventa una barca tonda e {A} lo cavalca fino alla riva."],
-        perde: ["Il barile si ribalta nel fiume senza ponte e se ne va da solo: {A} nuota fino all'altra riva."],
-        ferito: ["Il barile attraversa il fiume senza ponte girando: {A} arriva di là con la testa a trottola."],
-        male: ["Il barile si ferma contro il pilone del ponte crollato: {A} mette fuori la testa e aspetta."]
-      },
-      finale: ["Il barile rotola fino al cancello, lo apre con un tonfo e {A} ne esce tra gli applausi.",
-        "Con un ultimo giro il barile si ferma nel parcheggio: {A} sbuca dal coperchio. ¦ Sorpresa!"] },
-    "Salvagente a Paperella": { tag: "r",
-      recinti: {
-        ok: ["Escono i dinosauri: {A} stringe la paperella, che fa «qua!», e tre raptor si voltano a cercare l'anatra.",
-          "Fuga! {A} si tuffa nel canale con la paperella in vita e galleggia via sotto il naso del T-Rex."],
-        perde: ["Recinti giù: un T-Rex piccolo vuole la paperella, la morde e fa pfff. {A} continua a piedi."],
-        ferito: ["Suona l'allarme: {A} corre con la paperella in vita: arriva in fondo col segno della ciambella sulla pancia."]
-      },
-      ponte: {
-        ok: ["Il ponte è crollato? La paperella non chiede altro: {A} si lascia portare di là, gambe a mollo.",
-          "Niente ponte: {A} galleggia tra le ninfee con la paperella e un pesce grosso fa da motore."],
-        perde: ["La paperella graffia un'asse del ponte caduto e si sgonfia con un lungo «quaaa»: {A} nuota a riva."],
-        ferito: ["La paperella porta {A} oltre il ponte crollato, ma girando: a riva la testa continua a mulinello."],
-        male: ["La corrente porta la paperella in un'ansa calma sotto il ponte rotto: {A} si gode il fresco e aspetta."]
-      },
-      finale: ["Il fiume porta la paperella fino al laghetto del parcheggio: {A} esce gocciolando, fuori dal parco.",
-        "La paperella infila la chiusa del parco, l'acqua si apre e {A} galleggia fuori tra gli applausi."] },
     "Tosaerba da Giardino": { tag: "",
       recinti: {
         ok: ["Escono i dinosauri: {A} accende il tosaerba, che taglia una siepe e apre la scorciatoia verso il viale.",
@@ -1976,38 +1736,6 @@ window.SG_ASTA_DINOSAURI = {
       },
       finale: ["Le scarpe strette volano sull'ultimo rettilineo: {A} passa l'uscita e se le toglie con un sospiro.",
         "Sprint finale: con le scarpe da corsa {A} batte il cancello che si chiude. ¦ Ahi, però."] },
-    "Cassa del Banano a Traino": { tag: "",
-      recinti: {
-        ok: ["Cancelli aperti: {A} salta nella cassa e due scimmiette tirano la corda per l'ultima banana rimasta.",
-          "Caos in piazza! {A} lancia una banana dalla cassa e il triceratopo la segue, aprendo la strada."],
-        perde: ["Fuga generale: uno stegosauro sente l'odore di banana e si trascina via la cassa intera. {A} parte a piedi."],
-        ferito: ["Escono i dinosauri: la cassa sobbalza dietro la corda: {A} si ritrova con una buccia sul naso."]
-      },
-      ponte: {
-        ok: ["Ponte crollato? La cassa di legno galleggia e {A} rema con due foglie di banano.",
-          "Niente ponte: le scimmie tirano la corda da un ramo, la cassa vola sul fiume e {A} è di là."],
-        perde: ["La corda si spezza sul ponte rotto e la cassa parte per il fiume: {A} la saluta e va a nuoto."],
-        ferito: ["La cassa passa il fiume senza ponte, ma imbarca acqua: {A} ha i calzini che fanno ciac."],
-        male: ["La cassa si incastra tra le assi del ponte rotto: {A} sbuccia una banana e aspetta i soccorsi."]
-      },
-      finale: ["Le scimmie vogliono l'ultima banana: {A} la tiene davanti e la cassa arriva fino all'uscita.",
-        "Le scimmie tirano così forte che la cassa decolla e {A} atterra nel parcheggio. ¦ Frutta fresca."] },
-    "Tappeto della Reception": { tag: "",
-      recinti: {
-        ok: ["Salta la corrente: {A} si siede sul tappeto, tira l'orlo e scivola giù per le scale del piazzale.",
-          "In piazza il tappeto rosso si srotola davanti a un T-Rex, che ci si mette in posa: {A} passa."],
-        perde: ["Cancelli aperti: un triceratopo si stende sul tappeto per un pisolino e {A} se la fa a piedi."],
-        ferito: ["Scivolando sul tappeto tra i dinosauri, a {A} si drizzano tutti i capelli per la scossa."]
-      },
-      ponte: {
-        ok: ["Ponte crollato: {A} stende il tappeto sulle assi rimaste e ci cammina sopra. ¦ Accoglienza reale.",
-          "Senza ponte, {A} arrotola il tappeto, lo lancia su un ramo e si dondola di là come al circo."],
-        perde: ["{A} mette il tappeto sul buco del ponte, passa di slancio e il tappeto va giù nel fiume."],
-        ferito: ["{A} passa il fiume sul tappeto che galleggia, ma a metà va sotto: scarpe piene d'acqua."],
-        male: ["Il tappeto si aggancia al ponte rotto e fa da amaca sul fiume: {A} ci si accomoda ad aspettare."]
-      },
-      finale: ["Il tappeto scivola in discesa fino all'uscita: {A} arriva come su un red carpet, coi flash.",
-        "Il tappeto prende la discesa degli ospiti, vola sopra la sbarra e {A} atterra nel parcheggio."] },
     "Auto a Pedali": { tag: "",
       recinti: {
         ok: ["Recinti giù: {A} pedala sull'auto a pedali, fa brum brum con la bocca e un raptor si scansa.",
@@ -2072,22 +1800,6 @@ window.SG_ASTA_DINOSAURI = {
       },
       finale: ["Ultimo saltone: {A} atterra nel sacco oltre il traguardo dell'uscita. ¦ Medaglia d'oro!",
         "Il sacco non ha mai vinto niente fino a oggi: {A} passa il cancello saltellando tra gli applausi."] },
-    "Macchina del Tempo Rotta": { tag: "r",
-      recinti: {
-        ok: ["Fuga generale: la macchina del tempo fa puf, salta avanti di cinque minuti e {A} ha già lasciato il piazzale.",
-          "Dinosauri fuori! La macchina lampeggia tanto che il T-Rex la crede un meteorite e {A} passa."],
-        perde: ["Escono i dinosauri: la macchina del tempo fa puf e sparisce nel Giurassico da sola. {A} continua a piedi."],
-        ferito: ["Recinti giù: la macchina sbaglia di un secolo e {A} scende coi baffi da nonno dipinti."]
-      },
-      ponte: {
-        ok: ["Ponte crollato: la macchina torna a quando il ponte c'era, {A} lo passa in fretta e ringrazia.",
-          "Niente ponte: la macchina salta a un inverno con il fiume ghiacciato e {A} ci pattina sopra."],
-        perde: ["La macchina prova a saltare il fiume senza ponte, fa fzzz e si spegne in acqua: {A} nuota."],
-        ferito: ["La macchina salta il ponte rotto, ma sbaglia verso: {A} arriva di là e per un'ora parla al rovescio."],
-        male: ["La macchina si inceppa sul ponte rotto: {A} aspetta lì che torni l'ora dei soccorsi."]
-      },
-      finale: ["La macchina del tempo fa puf proprio oltre il cancello: {A} è fuori un'ora prima degli altri.",
-        "La macchina salta a domani mattina, quando il cancello è aperto e {A} passa senza sforzo."] },
     "Monopattino del Nipotino": { tag: "",
       recinti: {
         ok: ["Suona l'allarme: {A} monta sul monopattino del nipotino e scatta, con il campanellino a tutto volume.",
@@ -2104,38 +1816,6 @@ window.SG_ASTA_DINOSAURI = {
       },
       finale: ["Il monopattino arriva all'uscita suonando il campanellino: {A} è fuori, e il nipotino non ci crederà.",
         "Ultime spinte e il monopattino passa la sbarra: {A} batte tutti, anche i più attrezzati."] },
-    "Scala con le Ruote": { tag: "",
-      recinti: {
-        ok: ["Suona l'allarme: {A} sale sulla scala, si dà una spinta e scivola tra i dinosauri guardandoli dall'alto.",
-          "Dinosauri in piazza! La scala fa da torre di guardia: {A} vede il buco nella folla e ci si infila."],
-        perde: ["Tutti in fuga: un collo lungo prende la scala per un albero e se la porta via da sgranocchiare. {A} va."],
-        ferito: ["Salta la corrente: la scala parte per conto suo mentre {A} è in cima: scende col capogiro."]
-      },
-      ponte: {
-        ok: ["Ponte crollato: {A} stende la scala sul buco come un ponte, la attraversa e se la riprende.",
-          "Niente ponte: {A} appoggia la scala a un ramo, sale, scende di là. ¦ Fatto in casa."],
-        perde: ["{A} usa la scala come ponte, passa, ma l'ultima ruota scivola e la scala va giù col fiume."],
-        ferito: ["La scala stesa sul fiume senza ponte è corta: {A} fa l'ultimo pezzo a bagno fino al collo."],
-        male: ["La scala si ferma in piedi in mezzo al fiume senza ponte: {A} sale in cima e aspetta lassù."]
-      },
-      finale: ["{A} appoggia la scala al muro del parco, sale, scavalca e scende nel parcheggio. ¦ Ovvio.",
-        "La scala corre in discesa, sbatte contro il muro del parco e catapulta {A} dritto nel parcheggio."] },
-    "Lettino da Spiaggia": { tag: "",
-      recinti: {
-        ok: ["Salta la corrente: {A} si stende sul lettino con le rotelle e si dà la spinta, comodamente, tra le zampe.",
-          "Tutti corrono, {A} trascina il lettino come scudo: i dinosauri pensano sia un muro e si scansano."],
-        perde: ["Cancelli aperti: uno stegosauro si stende sul lettino a prendere il sole e {A} continua a piedi."],
-        ferito: ["Il lettino si chiude di scatto in piena fuga: {A} ne esce con la riga del telo stampata."]
-      },
-      ponte: {
-        ok: ["Ponte crollato: {A} apre il lettino sul buco, ci passa sopra carponi e se lo porta via.",
-          "Senza ponte, il lettino galleggia e {A} rema con le mani prendendo pure il sole. ¦ Abbronzatura!"],
-        perde: ["Il lettino fa da passerella sul ponte rotto, {A} passa, poi casca e va giù col fiume."],
-        ferito: ["Il lettino sul fiume senza ponte si piega a metà: {A} fa un tuffo e arriva di là gocciolando."],
-        male: ["Il lettino si incastra sul moncone del ponte: {A} apre gli occhiali da sole e aspetta."]
-      },
-      finale: ["Il lettino scivola fino al cancello: {A} si alza, si stira e passa l'uscita. ¦ Che vacanza.",
-        "Con l'ultima spinta il lettino entra nel parcheggio: {A} è fuori e chiede un ombrellone."] },
     "Tavola da Surf": { tag: "",
       recinti: {
         ok: ["Il piazzale è pieno di bestioni: {A} si lancia con la tavola giù per il fango fino al viale.",
@@ -2152,22 +1832,6 @@ window.SG_ASTA_DINOSAURI = {
       },
       finale: ["La tavola prende l'ultima onda del canale e scarica {A} sul piazzale del parcheggio.",
         "La tavola scivola giù dalla diga in piedi: {A} atterra davanti al cancello in posa. ¦ Dieci e lode."] },
-    "Materasso a Molle": { tag: "",
-      recinti: {
-        ok: ["Saltano i recinti: {A} rimbalza col materasso giù dalla collinetta, sopra la testa del T-Rex.",
-          "Un raptor salta sul materasso per giocare: {A} rimbalza via come da un trampolino."],
-        perde: ["Un triceratopo si sdraia sul materasso e russa di gusto: {A} lo lascia dormire."],
-        ferito: ["Le molle pizzicano a ogni balzo e {A} arriva con il sedere pieno di puntini."]
-      },
-      ponte: {
-        ok: ["Dall'argine {A} si lancia col materasso, rimbalza sull'acqua e atterra dall'altra parte.",
-          "Il materasso galleggia a meraviglia e {A} rema a pancia in su come sul divano di casa."],
-        perde: ["Il materasso si beve mezzo fiume, va a fondo come una spugna e {A} si aggrappa a una radice."],
-        ferito: ["Una molla scatta nel salto sul fiume e dà a {A} un bel pizzicotto sul sedere."],
-        male: ["Il materasso galleggia in un'ansa tranquilla sotto il ponte rotto: {A} dorme fino a domattina."]
-      },
-      finale: ["Il materasso prende la rincorsa, rimbalza sul cancello e scarica {A} dall'altra parte.",
-        "Ultimo rimbalzo sopra la sbarra: {A} atterra nel parcheggio con una faccia riposatissima."] },
     "Auto senza Volante": { tag: "",
       recinti: {
         ok: ["L'auto va solo dritto, e dritto c'è il viale: {A} accelera e lascia tutti a bocca aperta.",
@@ -2232,22 +1896,6 @@ window.SG_ASTA_DINOSAURI = {
       },
       finale: ["Il lumacone passa sotto il cancello lasciando una striscia lucida: {A} è fuori, e cola ancora bava.",
         "Il guardiano aspetta cinque ore che il lumacone arrivi, poi apre per pietà e {A} passa."] },
-    "Carrozzina delle Bambole": { tag: "",
-      recinti: {
-        ok: ["Saltano i recinti: {A} mette un piede sulla carrozzina e la spinge come un monopattino. ¦ Vroom.",
-          "Fuga! Un raptor piccolo si rannicchia tra le bambole: la mamma, riconoscente, fa la scorta a {A}."],
-        perde: ["Nel parapiglia una mamma T-Rex vuole la carrozzina per il suo piccolo e {A} gliela lascia."],
-        ferito: ["A spingerla bassa bassa, {A} si ritrova la schiena a punto interrogativo."]
-      },
-      ponte: {
-        ok: ["La carrozzina galleggia come un cestino: {A} ci appoggia lo zaino e attraversa nuotando.",
-          "La carrozzina è così leggera che sta sul tronco caduto: {A} la spinge e arriva sull'altra riva."],
-        perde: ["La carrozzina parte con le bambole in crociera: {A} le saluta e risale la riva."],
-        ferito: ["Spingendo la carrozzina tra i rovi del guado, {A} si ritrova i polsi pieni di graffi."],
-        male: ["La carrozzina si impantana a metà guado: {A} mette a nanna le bambole e aspetta."]
-      },
-      finale: ["La carrozzina arriva al cancello e il guardiano, commosso, apre: {A} è fuori con tutte le bambole.",
-        "Ultima discesa: la carrozzina scappa avanti, {A} la insegue di corsa e passa il cancello con lei."] },
     "Bici con la Ruota Sgonfia": { tag: "",
       recinti: {
         ok: ["La bici fa flap flap, un raptor si mette a ballare a tempo e {A} gli pedala davanti senza fretta.",
@@ -2296,70 +1944,6 @@ window.SG_ASTA_DINOSAURI = {
       },
       finale: ["Il pony sente «tanti auguri» al parcheggio e corre come un campione: {A} è fuori dal parco.",
         "Il guardiano chiede al pony quanti anni compie, si commuove e apre il cancello a {A}."] },
-    "Pinne da Sub": { tag: "",
-      recinti: {
-        ok: ["{A} scappa camminando all'indietro con le pinne e i raptor, confusi, seguono le orme al contrario.",
-          "Il viale si allaga: {A} si mette le pinne, nuota come un'anguilla e i raptor restano a riva."],
-        perde: ["Un raptor si infila le pinne e se ne va ciabattando: {A} resta in calzini."],
-        ferito: ["Correndo con le pinne, {A} inciampa a ogni passo e si ritrova il naso rosso."]
-      },
-      ponte: {
-        ok: ["Ponte crollato, finalmente le pinne! {A} attraversa a gambate, lasciando un'onda.",
-          "{A} nuota così veloce con le pinne che un pesce saltatore chiede un passaggio."],
-        perde: ["Le pinne si sfilano una dopo l'altra e la corrente le porta via: {A} finisce a bracciate."],
-        ferito: ["{A} riemerge dal fiume con le pinne ai piedi e un granchio che pizzica il naso."],
-        male: ["Al posto del ponte solo alghe: le pinne ci restano impigliate e {A} aspetta su un sasso, sguazzando."]
-      },
-      finale: ["L'ultimo tratto è la fontana dell'uscita: {A} la attraversa con le pinne ed è fuori. ¦ Che stile.",
-        "{A} fa il giro del canale con le pinne, riemerge al parcheggio e il guardiano chiede se è un pesce."] },
-    "Trenino di Legno": { tag: "",
-      recinti: {
-        ok: ["{A} stende i binari di legno fino al viale e il trenino passa tra le zampe.",
-          "Il trenino fa «ciuf», un cucciolo lo insegue incantato e la mamma libera la strada a {A}."],
-        perde: ["Un raptor prende il trenino per un biscotto e sgranocchia la locomotiva: {A} scende."],
-        ferito: ["Il trenino è da bambini: {A} scappa con le ginocchia in bocca e un bel crampo. ¦ Misura mini."]
-      },
-      ponte: {
-        ok: ["{A} stende le rotaie di legno sul fiume e il trenino passa dall'altra parte con tutto il carico.",
-          "Il legno galleggia: {A} fa del trenino una zattera a vagoni e attraversa."],
-        perde: ["I vagoncini si staccano uno a uno e scendono la corrente: {A} si aggrappa a una liana."],
-        ferito: ["Il trenino fa da zattera, ma {A} arriva a riva con una scheggia nel dito."],
-        male: ["I binari finiscono al fiume: {A} fischia e alza la paletta ai pesci finché arrivano i ranger."]
-      },
-      finale: ["Il trenino fa l'ultima curva del binario e passa il cancello: {A} è fuori. ¦ Ciuf!",
-        "{A} monta l'ultima rotaia sotto la sbarra, si aggrappa al trenino ed è fuori."] },
-    "Barchetta di Carta": { tag: "",
-      recinti: {
-        ok: ["Tutti corrono, {A} piega le mappe del parco in una barchetta gigante e salpa dal laghetto.",
-          "Un T-Rex soffia sulla barchetta per giocare e {A} schizza avanti lungo il canale."],
-        perde: ["Un collo lungo scambia la barchetta per un'insalata e se la mangia: {A} continua di corsa."],
-        ferito: ["La barchetta stinge e la tinta irrita il naso di {A}: starnuti a colori fino all'altra riva."]
-      },
-      ponte: {
-        ok: ["Senza ponte, la barchetta si piega ma tiene: {A} rema col biglietto d'ingresso e approda.",
-          "Le anatre scortano la barchetta di carta come in parata e {A} attraversa il fiume."],
-        perde: ["La barchetta si inzuppa fino a diventare pappa: {A} finisce la traversata a bracciate."],
-        ferito: ["La barchetta imbarca acqua: {A} la svuota a mani e adesso ha le dita a prugna."],
-        male: ["La barchetta si affloscia su un sasso: {A} se ne fa un cappello e aspetta i ranger."]
-      },
-      finale: ["La barchetta di carta, contro ogni previsione, scende il fiume e approda al parcheggio con {A}.",
-        "Un soffio di vento all'uscita: la barchetta vola oltre il muro e {A} la segue di corsa. ¦ Volano!"] },
-    "Scatolone da Scivolo": { tag: "",
-      recinti: {
-        ok: ["{A} si infila nello scatolone e scivola giù per l'erba con i raptor alle spalle.",
-          "{A} si chiude nello scatolone sul viale e un T-Rex passa oltre: pensa sia un pacco."],
-        perde: ["Un triceratopo si infila nella scatola come un gatto e non esce più: {A} gliela lascia."],
-        ferito: ["Lo scatolone si ribalta in discesa e {A} ne esce con la testa che gira come una trottola."]
-      },
-      ponte: {
-        ok: ["{A} apre lo scatolone, ne fa un tappeto sulle travi e attraversa il fiume.",
-          "Lo scatolone ha il nastro adesivo buono: galleggia e {A} rema con le mani."],
-        perde: ["Lo scatolone si ammolla nel fiume, diventa poltiglia e {A} finisce a bracciate."],
-        ferito: ["Al di là del guado lo scatolone picchia su un sasso: {A} si massaggia il sedere."],
-        male: ["Lo scatolone resta impigliato nei rami sotto il ponte: {A} si affaccia e aspetta."]
-      },
-      finale: ["Ultima discesa: lo scatolone vola sopra la sbarra con {A} dentro. ¦ Fragile!",
-        "Il guardiano crede a un pacco in arrivo, firma il modulo e porta {A} al parcheggio."] },
     "Autobus Senza Benzina": { tag: "",
       recinti: {
         ok: ["Il piazzale è un caos: {A} toglie il freno a mano e l'autobus scende in discesa, imprendibile.",
@@ -2376,38 +1960,6 @@ window.SG_ASTA_DINOSAURI = {
       },
       finale: ["Ultima discesa senza un goccio di benzina: l'autobus entra al parcheggio e {A} saluta. ¦ Risparmio.",
         "Davanti al cancello l'autobus prende un sasso, rimbalza e scarica {A} fuori dal parco."] },
-    "Pallone da Ginnastica": { tag: "",
-      recinti: {
-        ok: ["{A} salta a cavallo del pallone e rimbalza via, sopra le teste dei raptor. ¦ Boing!",
-          "Un cucciolo di collo lungo gioca a palla col pallone e lancia {A} verso il viale."],
-        perde: ["Un T-Rex prende il pallone con le zampine, stringe troppo e scoppia: {A} scatta via."],
-        ferito: ["{A} arriva in fondo a rimbalzi con il mal di schiena da prima lezione di pilates."]
-      },
-      ponte: {
-        ok: ["Il ponte è giù: {A} si lancia col pallone, rimbalza sull'acqua e tocca l'altra riva.",
-          "{A} abbraccia il pallone e galleggia sul fiume scalciando come una rana."],
-        perde: ["Il pallone scappa dalle braccia e punta verso il mare: {A} lo saluta nuotando a cagnolino."],
-        ferito: ["Oltre il fiume {A} atterra di sedere, con un tonfo che rimbomba in tutta la giungla."],
-        male: ["Il pallone si incastra tra due assi: {A} ci sta sopra in equilibrio e aspetta."]
-      },
-      finale: ["Un ultimo rimbalzo altissimo manda {A} oltre il muro, direttamente al parcheggio.",
-        "Boing dopo boing, il pallone passa sotto la sbarra con {A} in volo. ¦ Buca!"] },
-    "Scopa della Strega": { tag: "",
-      recinti: {
-        ok: ["{A} galoppa sulla scopa della casa stregata urlando, e i raptor scappano perplessi.",
-          "Un T-Rex si fa avanti: {A} spazza la sabbia con la scopa, lui starnutisce e perde di vista tutti."],
-        perde: ["Un triceratopo si gratta la schiena con la scopa e non la restituisce: {A} lascia perdere."],
-        ferito: ["Con la scopa tra le gambe {A} scappa e arriva con le cosce che pizzicano di paglia."]
-      },
-      ponte: {
-        ok: ["Il fiume senza ponte: {A} usa la scopa come palo da salto, fa un arco e atterra di là. ¦ Magia.",
-          "Con la scopa {A} tasta il fondo del fiume e guada senza sbagliare un passo."],
-        perde: ["La scopa si incastra tra i sassi e il fiume se la tiene: {A} fa il resto a nuoto."],
-        ferito: ["{A} salta il fiume con la scopa e atterra di sedere sul manico. Ahi."],
-        male: ["La scopa non vola oltre il ponte crollato: {A} si siede sopra il manico e aspetta la magia."]
-      },
-      finale: ["{A} entra nel parcheggio a cavallo della scopa e l'intero piazzale chiede un autografo.",
-        "Con un salto di scopa {A} scavalca la sbarra e atterra al parcheggio tra gli applausi. ¦ Abracadabra."] },
     // ---- 🧑‍🔬 La Guida ----
     "Il Ranger Capo": { tag: "",
       persi: {
@@ -2739,21 +2291,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["Contro il singhiozzo il cucciolo starnutisce addosso a {A}: passa, ma cola moccio dai capelli."],
         male: ["{A} ha la spina nel piede: il cucciolo si sdraia davanti, caldo e morbido, e non si riparte più."]
       } },
-    "Il Falconiere": { tag: "",
-      persi: {
-        ok: ["Persi: il falconiere lancia il suo pterodattilo, che gira sopra l'uscita come un cartello volante per {A}.",
-          "Verde dappertutto, niente uscita: il falco trova un ritaglio di mappa nel nido e lo porta in mano a {A}. ¦ Educatissimo."],
-        scappa: ["Persi, il falco scappa dietro a un topo e il falconiere dietro al falco. {A} trova la strada più in là."],
-        ferito: ["Sotto i piedi solo foglie: il falco scambia {A} per un trespolo e resta sulla spalla coi suoi artigli."],
-        male: ["Niente viale: il falconiere ospita {A} nella voliera vuota, con amaca. Ci si sta da re. ¦ Con mangime."]
-      },
-      fiato: {
-        ok: ["{A} ha caldo: il falco sbatte le ali davanti alla faccia come un ventilatore e il respiro torna. ¦ Aria condizionata con le piume.",
-          "{A} ha fame: il falco torna con un panino intero rubato a un chiosco. Ci sono pure le patatine. ¦ Scontrino non incluso."],
-        scappa: ["Passato lo spavento di {A}, il falco s'innamora di uno pterodattilo e il falconiere va a fare da testimone."],
-        ferito: ["Contro il singhiozzo il falco stride nell'orecchio di {A}. Passa, ma resta un fischio."],
-        male: ["{A} ha i crampi: il falconiere monta un trespolo gigante, e lì si resta appollaiati fino a chiusura del parco."]
-      } },
     "La Fotografa di Safari": { tag: "",
       persi: {
         ok: ["Sono le stesse foglie ovunque: la fotografa riguarda i suoi scatti di stamattina e rifà la strada con {A}.",
@@ -2859,36 +2396,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["Contro il caldo il medico appoggia il ghiaccio secco sul collo di {A}. Passa, ma resta un torcicollo."],
         male: ["{A} ha i crampi: il medico ingessa la gamba «per precauzione» e la appoggia su un bel divano. Fine."]
       } },
-    "La Bagnina": { tag: "",
-      persi: {
-        ok: ["Alberi tutti uguali: la bagnina segue il rumore del fiume fino al laghetto, e da lì {A} vede l'uscita.",
-          "Giungla senza cartelli: la bagnina soffia il fischietto e il guardiano risponde. {A} va di là."],
-        scappa: ["Senza più sentiero, la bagnina trova un cucciolo che non sa nuotare e resta a fargli lezione. {A} va avanti."],
-        ferito: ["Niente sentiero: la bagnina attraversa lo stagno e {A} esce con le alghe in testa."],
-        male: ["Qui è tutto uguale: la bagnina porta {A} sull'isoletta del laghetto e issa la bandiera rossa. Niente uscite."]
-      },
-      fiato: {
-        ok: ["{A} ha i crampi: la bagnina li scioglie in due mosse, proprio come in spiaggia. Che mani! ¦ Senza bisogno del mare.",
-          "{A} si scioglie dal caldo: la bagnina apre il suo ombrellone da spiaggia e offre il ghiacciolo."],
-        scappa: ["Passato il singhiozzo di {A}, la bagnina vede qualcuno sguazzare male in una fontana e si tuffa."],
-        ferito: ["{A} si scioglie dal caldo: la bagnina rovescia un secchio gelato. Si riparte battendo i denti."],
-        male: ["{A} ha le vesciche: la bagnina decreta riposo sul trespolo da salvataggio, a guardare il lago."]
-      } },
-    "Il Pilota di Rally": { tag: "r",
-      persi: {
-        ok: ["Il pilota di rally riconosce le curve dalle gomme nel fango e accompagna {A} sparato verso l'uscita.",
-          "Il pilota legge il terreno come un percorso di gara: «Destra stretta!», e {A} sbuca sul viale."],
-        scappa: ["Il pilota trova una jeep con le chiavi inserite: è più forte di lui, fa ciao a {A} e sgomma."],
-        ferito: ["Il pilota insegna a {A} le curve in derapata anche a piedi: si arriva con le ginocchia sbucciate."],
-        male: ["Il pilota parte col «taglio» più veloce: finisce in un fosso, e {A} aspetta lì il carro attrezzi."]
-      },
-      fiato: {
-        ok: ["{A} ha le gambe molli: il pilota fa da navigatore e dà il ritmo a voce, «uno, due!». Si vola.",
-          "{A} si scioglie: il pilota tira fuori la borraccia da gara con la cannuccia lunga. ¦ Pit stop."],
-        scappa: ["Passata la paura di {A} a suon di clacson imitato, il pilota parte di corsa: c'è il rally domani."],
-        ferito: ["Contro il singhiozzo il pilota imita il motore urlando: passa, ma {A} ha le orecchie che rombano."],
-        male: ["{A} ha i crampi: il pilota sentenzia «ritiro in gara» e accende i fumogeni per i soccorsi."]
-      } },
     "La Zoologa": { tag: "",
       persi: {
         ok: ["Strada persa: la zoologa sa che i triceratopi vanno a bere alle cinque vicino al cancello. {A} li segue.",
@@ -2964,51 +2471,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["{A} cammina a occhi chiusi: il capo suona la sirena da tasca. Sveglia, ma con le orecchie che fischiano."],
         male: ["Per sicurezza il capo transenna la panchina dove riposa {A}: nessuno entra e nessuno esce."]
       } },
-    "La Marinaia": { tag: "",
-      persi: {
-        ok: ["Giro in tondo: la marinaia annoda una liana a ogni svolta e {A} non ripassa due volte dallo stesso posto.",
-          "Persi: la marinaia bagna un dito, sente il vento che viene dal lago e porta {A} fino al molo. ¦ Rotta giusta."],
-        scappa: ["La marinaia trova sul fiume una barchetta con la vela. Il mare chiama: saluta {A} e salpa."],
-        ferito: ["La marinaia fa passare {A} su un tronco: si arriva di là, ma con un bernoccolo da scivolone."],
-        male: ["La marinaia porta {A} su un'isoletta, pianta la bandiera e grida «Terra!». Lì si resta."]
-      },
-      fiato: {
-        ok: ["{A} ha la nausea dalla corsa: la marinaia fa guardare l'orizzonte e offre una liquirizia. Passa tutto.",
-          "{A} si addormenta in piedi: la marinaia attacca un canto da rematori e i piedi vanno da soli. ¦ Issa!"],
-        scappa: ["La marinaia scioglie il crampo di {A} come un nodo, poi sente la sirena del battello e corre al molo."],
-        ferito: ["{A} ha caldo: la marinaia rovescia un secchio d'acqua salata. Che fresco, ma poi pizzica ovunque."],
-        male: ["{A} ha le vesciche: la marinaia tende un'amaca tra due palme, come sotto coperta. Non si scende più."]
-      } },
-    "Il Parkourista": { tag: "",
-      persi: {
-        ok: ["Persi: il parkourista rimbalza tra due tronchi, scorge la biglietteria e urla a {A} dove andare.",
-          "Il parkourista corre sui rami come sulle scale di casa e lascia a {A} nastri rossi per la via."],
-        scappa: ["Il parkourista vede lo scheletro di un dinosauro in mostra: mille appigli! Saluta {A} e sale."],
-        ferito: ["Il parkourista fa scavalcare a {A} un tronco «facile»: si passa, con uno stinco che canta."],
-        male: ["Il parkourista tira {A} su un tetto con un salto, ma all'indietro non lo sa fare: si resta lassù."]
-      },
-      fiato: {
-        ok: ["{A} ha le caviglie stanche: il parkourista insegna ad atterrare morbido e camminare diventa leggero.",
-          "{A} ha il morale a terra: il parkourista fa un salto mortale solo per farsi applaudire. Si riparte."],
-        scappa: ["Il parkourista sistema i piedi di {A}, poi vede un muretto bellissimo e non resiste. Ciao."],
-        ferito: ["{A} si appisola: il parkourista ordina venti salti. Addio sonno, benvenuto ginocchio che cigola."],
-        male: ["{A} non si regge: il parkourista porta l'amaca tra due rami altissimi. Senza scala, si resta su."]
-      } },
-    "La Fantina": { tag: "",
-      persi: {
-        ok: ["Persi: la fantina monta un dinosauro col becco e lo porta al trotto fino al sentiero, con {A} dietro.",
-          "La fantina riconosce l'odore delle stalle dei pony: stanno sul viale, e {A} la segue al piccolo trotto."],
-        scappa: ["La fantina vede un raptor che corre come un purosangue: lo vuole allenare. Saluta {A} e via."],
-        ferito: ["La fantina insegna a {A} a saltare i tronchi come a cavallo: la via si trova, il sedere protesta."],
-        male: ["La fantina fa salire {A} su un collo lungo, che si mette a brucare: da lassù non si scende più."]
-      },
-      fiato: {
-        ok: ["{A} ha le gambe di piombo: la fantina schiocca la lingua, «hop hop», e torna la voglia di correre.",
-          "{A} non ne può più: la fantina divide la borraccia di scuderia e una zolletta di zucchero. ¦ Premio."],
-        scappa: ["La fantina cura i piedi di {A}, poi sente nitrire i pony del luna park e corre da loro."],
-        ferito: ["La fantina asciuga {A} con la gualdrappa del cavallo: si riparte, tra starnuti da nitrito."],
-        male: ["{A} ha i crampi: la fantina grida «Ai box!» e al box si mangiano carote fino a domani."]
-      } },
     "Il Lupo di Montagna Addestrato": { tag: "",
       persi: {
         ok: ["Persi: il lupo ulula, il guardiano risponde col fischio dal viale e {A} segue la coda grigia.",
@@ -3024,36 +2486,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["{A} è giù: il lupo salta per fare le feste e dà una capocciata sul mento. Torna la voglia di correre!"],
         male: ["{A} ha i crampi: il lupo si sdraia sui piedi e non si sposta di un pelo. Si aspetta in due."]
       } },
-    "La Sommelier delle Impronte": { tag: "",
-      persi: {
-        ok: ["Persi: la sommelier annusa un'orma come un calice, «di stamattina», e porta {A} sul viale.",
-          "Un'orma «con retrogusto di zucchero filato»: di là c'è il chiosco, e la sommelier ci guida {A}."],
-        scappa: ["La sommelier trova un'impronta «d'annata leggendaria» e si inginocchia: {A} prosegue senza di lei."],
-        ferito: ["La sommelier fa annusare a {A} un'orma «decisa», da vicinissimo: il naso si tappa per un'ora."],
-        male: ["La sommelier segue un'orma «corposa» fino a una grotta accogliente: {A} ci si accomoda, e addio."]
-      },
-      fiato: {
-        ok: ["{A} ha la fiacca: la sommelier fa girare un succo di mela nel bicchiere. Il primo sorso risveglia.",
-          "{A} bolle dal caldo: la sommelier trova l'orma più grande, piena d'acqua fresca. ¦ Ottima annata."],
-        scappa: ["La sommelier rifocilla {A} con due grissini, poi sente profumo di «orma rara» e sparisce tra le felci."],
-        ferito: ["{A} tossisce: la sommelier fa bere un infuso di felce. La tosse passa e arriva la voce da baritono."],
-        male: ["{A} ha mal di schiena: la sommelier stende la tovaglia da degustazione. Gli assaggi durano fino a notte."]
-      } },
-    "Il Gemello del Ranger": { tag: "",
-      persi: {
-        ok: ["Persi: il gemello sa la strada perché il ranger la ripete ogni sera a cena. {A} arriva al viale.",
-          "Il gemello indossa il berretto del fratello, gli uccelli del parco ci cascano e guidano {A} al viale."],
-        scappa: ["Il gemello vede il fratello che discute con un raptor. La famiglia prima: saluta {A} e va."],
-        ferito: ["Il gemello non ha il senso dell'orientamento del fratello: {A} finisce nelle ortiche fino alle ginocchia."],
-        male: ["Il gemello porta {A} nella capanna del ranger e apre l'album di famiglia. Non si finisce più."]
-      },
-      fiato: {
-        ok: ["{A} ha il fiatone: il gemello ripete la respirazione che il fratello usa quando è a dieta. Funziona.",
-          "{A} ha fame: il gemello tira fuori il panino preso dal frigo del ranger. ¦ Tra fratelli si fa."],
-        scappa: ["Il gemello sfama {A} con le noccioline, poi si ricorda il compleanno della mamma e schizza via."],
-        ferito: ["Il gemello mette sulle vesciche di {A} i cerotti del fratello, al contrario: si zoppica un po'."],
-        male: ["{A} ha i crampi: il gemello propone la pausa «come fa mio fratello». Il fratello è in letargo da marzo."]
-      } },
     "La Pterodattila Ammaestrata": { tag: "",
       persi: {
         ok: ["Persi: la pterodattila decolla, fa tre giri e si posa sul pennone del chiosco. {A} la raggiunge.",
@@ -3068,36 +2500,6 @@ window.SG_ASTA_DINOSAURI = {
         scappa: ["La pterodattila scalda {A} sotto un'ala, poi sente il fischietto della pappa e vola al chiosco."],
         ferito: ["La pterodattila sveglia {A} dal torpore con una beccata sul cocuzzolo: bozzo grosso, occhi aperti."],
         male: ["La pterodattila si accovaccia su {A} come su un uovo. Impossibile alzarsi: cova finché vuole."]
-      } },
-    "L'Astronauta": { tag: "",
-      persi: {
-        ok: ["Persi: l'astronauta fa un lampo col suo specchietto, dal viale rispondono e {A} va di là.",
-          "L'astronauta guarda la prima stella, calcola la rotta sul polso e porta {A} al viale. ¦ Che precisione."],
-        scappa: ["Nella radura c'è un sasso fumante: un meteorite! L'astronauta saluta {A} e resta in ginocchio."],
-        ferito: ["L'astronauta fa camminare {A} come sulla Luna: si va a saltoni, e la testa finisce tra i rami."],
-        male: ["L'astronauta monta il campo base con la coperta argentata: «Missione in pausa». E {A} resta in pausa."]
-      },
-      fiato: {
-        ok: ["{A} ha fame: l'astronauta apre un tubetto di lasagne spaziali. Strane, ma saziano. ¦ Zero piatti.",
-          "{A} ha la testa bollente: l'astronauta presta il casco con l'aria condizionata. Freschissimo."],
-        scappa: ["Il cercapersone dell'astronauta suona, «lancio domani», e via di corsa. {A} fa ciao verso il cielo."],
-        ferito: ["L'astronauta sveglia {A} col conto alla rovescia: al «Via!» si scatta e si sbatte un ginocchio."],
-        male: ["{A} si trascina: l'astronauta prescrive «assenza di gravità», cioè l'amaca. Nessuno atterra più."]
-      } },
-    "Il Vigile del Traffico": { tag: "r",
-      persi: {
-        ok: ["Persi: il vigile si piazza al bivio, blocca due raptor col palmo alzato e fa passare {A} a destra.",
-          "Il vigile riconosce le strisce pedonali sotto le foglie: portano al viale, e {A} attraversa. ¦ Con calma."],
-        scappa: ["Il vigile vede una jeep parcheggiata in piena giungla, senza disco orario. Multa subito, e ciao {A}."],
-        ferito: ["Il vigile dirige {A} fischiando nell'orecchio: la via è giusta, l'orecchio è fuori servizio."],
-        male: ["Strada persa: il vigile alza la paletta, «STOP!». {A} ubbidisce, e quel verde non scatta più."]
-      },
-      fiato: {
-        ok: ["{A} ha le gambe molli: il vigile segna il ritmo con la paletta e si riparte in perfetto ordine.",
-          "{A} cuoce dal caldo: il vigile presta il suo casco bianco, che rimbalza il sole. ¦ Tutto in regola."],
-        scappa: ["Appena {A} riprende fiato, il vigile sente due clacson litigare al parcheggio e corre a mettere pace."],
-        ferito: ["{A} sbadiglia: il vigile fischia a bruciapelo. La stanchezza sparisce, una palpebra trema ancora."],
-        male: ["{A} ha i piedi a pezzi: il vigile scrive «sosta consentita» su un tronco. La sosta non scade mai."]
       } },
     "La Bimba Capo degli Scout": { tag: "",
       persi: {
@@ -3128,36 +2530,6 @@ window.SG_ASTA_DINOSAURI = {
         scappa: ["L'inventore sfama {A} con le noci schiacciate dalla trappola, poi torna indietro a ricaricarla."],
         ferito: ["{A} ha i crampi: l'inventore applica lo sblocca-gamba a molla. Funziona, ma scalcia per mezz'ora."],
         male: ["L'inventore fa stendere {A} sulla sdraio a scatto: si chiude a panino e non si riapre più."]
-      } },
-    "La Campionessa di Corsa Campestre": { tag: "",
-      persi: {
-        ok: ["Persi: la campionessa riconosce il fango del percorso di gara, che passa sul viale. {A} la insegue.",
-          "La campionessa trova i nastri di una vecchia gara sui tronchi e porta {A} al traguardo, cioè al viale."],
-        scappa: ["Un raptor affianca la campionessa e la guarda con aria di sfida. Scatta la gara: ciao {A}!"],
-        ferito: ["La campionessa punta dritto tra le pozzanghere: {A} scivola e si massaggia il sedere fino al sentiero."],
-        male: ["La campionessa decreta il «ritiro tattico»: porta {A} sul tetto del chiosco, stretching fino a sera."]
-      },
-      fiato: {
-        ok: ["{A} non ce la fa più: la campionessa rallenta apposta e cammina accanto chiacchierando. Gesto enorme.",
-          "{A} ha i crampi: la campionessa passa una bustina di sale da gara e la gamba si scioglie. ¦ Segreto."],
-        scappa: ["La campionessa ridà carica a {A} col suo gel, poi guarda il cronometro, sbianca e sfreccia via."],
-        ferito: ["La campionessa sveglia {A} con tre ripetute in salita: la fiacca passa, le gambe restano molli."],
-        male: ["{A} ha il fiatone: la campionessa spiega che il riposo è allenamento. Ci si allena lì fino a domani."]
-      } },
-    "Il Maestro di Arti Marziali": { tag: "",
-      persi: {
-        ok: ["Persi: il maestro chiude gli occhi, respira e indica col piede. È proprio la direzione del viale di {A}.",
-          "Il maestro abbatte con un taglio di mano il cespuglio secco davanti al cartello, e {A} legge «Viale»."],
-        scappa: ["Il maestro vede una mantide in posizione di guardia: quanta tecnica! Si inchina a {A} e resta a imparare."],
-        ferito: ["Il maestro fa avanzare {A} nella posa della gru: si arriva al sentiero con una gamba addormentata."],
-        male: ["Il maestro cerca la via meditando su un sasso, {A} accanto. L'illuminazione non arriva: si resta lì."]
-      },
-      fiato: {
-        ok: ["{A} ha il fiatone: il maestro insegna il respiro del bambù, dentro e fuori, e le forze tornano.",
-          "{A} ha la schiena a pezzi: due tocchi precisi del maestro e «Fatto». Era fatto davvero. ¦ Cintura nera."],
-        scappa: ["Il maestro rimette in sesto {A}, poi sente il gong della mensa: è l'ora del riso. Va a passo solenne."],
-        ferito: ["{A} ciondola: il maestro urla «Kiai!». Il sonno scappa e restano due occhi spalancati da gufo."],
-        male: ["{A} ha le piante dei piedi in fiamme: il maestro ordina il loto. Le gambe si annodano e lì si resta."]
       } },
     "Il Postino del Parco": { tag: "",
       persi: {
@@ -3203,21 +2575,6 @@ window.SG_ASTA_DINOSAURI = {
         scappa: ["Passata la fame di {A}, il cuoco sente che ha lasciato il forno acceso e torna indietro di corsa."],
         ferito: ["Contro i crampi il cuoco spalma la sua salsa piccante: passano, ma la gamba di {A} scotta ancora."],
         male: ["{A} ha caldo: il cuoco apre la cella dei gelati e la fuga si ferma lì, con la coppetta. ¦ Stracciatella."]
-      } },
-    "Il Pappagallo Parlante": { tag: "r",
-      persi: {
-        ok: ["Il pappagallo ripete le indicazioni della biglietteria, «a destra le giostre!», e {A} si orienta.",
-          "Nessuno sa dove andare: il pappagallo vola avanti gridando «di qua, di qua!» e {A} non si sbaglia."],
-        scappa: ["Il pappagallo sente un altro pappagallo dire «ciao bello» e vola a rispondere, piantando {A}."],
-        ferito: ["Il pappagallo guida sulla spalla di {A} beccando l'orecchio a ogni bivio."],
-        male: ["Persi: il pappagallo ripete «fermi tutti!» così bene che {A} obbedisce e si siede lì, senza più ripartire."]
-      },
-      fiato: {
-        ok: ["{A} ha il singhiozzo: il pappagallo lo imita così forte che scappa da ridere e passa.",
-          "{A} ha i crampi: il pappagallo strilla «dai che ce la fai!» all'orecchio finché le gambe ripartono."],
-        scappa: ["Il pappagallo fa aria a {A} con le ali, poi vede un chiosco di noccioline e non torna più."],
-        ferito: ["Contro i crampi il pappagallo becca il polpaccio di {A}: passano, ma resta un buchino rosso."],
-        male: ["{A} ha la spina nel piede: il pappagallo ripete «riposo!» e nessuno riesce a contraddirlo."]
       } },
     "La Guida Turistica con l'Ombrellino": { tag: "",
       persi: {
@@ -3279,51 +2636,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["Contro i crampi il prof applica una spugna con l'aceto: passano, ma {A} puzza di insalata."],
         male: ["{A} ha le vesciche: il prof apre la lezione sulla pelle, capitolo uno di dodici. Si resta seduti."]
       } },
-    "La Giocatrice di Scacchi": { tag: "",
-      persi: {
-        ok: ["Persi: la scacchista ricorda ogni bivio come una mossa. Torna indietro di tre, e {A} trova il sentiero.",
-          "Niente cartelli: la scacchista avanza «a cavallo», due avanti e uno a lato, e porta {A} sul viale."],
-        scappa: ["Persi, la scacchista trova una tartaruga gigante con la scacchiera sul guscio. Saluta {A} e gioca."],
-        ferito: ["Giungla fitta: la scacchista fa stare {A} immobile 40 minuti a riflettere. Ora ha le formiche nelle calze."],
-        male: ["Sentiero sparito: la scacchista vede tutte le mosse e conclude che conviene aspettare sulla roccia con {A}."]
-      },
-      fiato: {
-        ok: ["{A} trema di spavento: la scacchista spiega che il T-Rex è «solo un pezzo grosso e lento». Funziona. ¦ Scacco al panico.",
-          "{A} ha il fiatone: la scacchista calcola il percorso senza salite, con due pause precise."],
-        scappa: ["Passato il singhiozzo di {A}, la scacchista trova uno che la sfida a dama e non si muove più."],
-        ferito: ["Contro i crampi la scacchista fa giocare una partita in piedi: passano, ma {A} ora ha il mal di testa."],
-        male: ["{A} ha la spina nel piede: la scacchista dichiara «patta» e apre la scacchiera al chiosco. Non ci si alza più."]
-      } },
-    "Il Clown del Parco": { tag: "r",
-      persi: {
-        ok: ["Il clown gonfia un palloncino lunghissimo, lo lascia andare e vola verso il cancello: {A} corre dietro.",
-          "Non si vede più niente: il clown riconosce i coriandoli della sfilata a terra e li segue con {A}."],
-        scappa: ["Il clown trova un raptor che ride alle sue battute. Primo pubblico vero: saluta {A} e resta."],
-        ferito: ["Il clown apre la strada con le scarpe lunghe e calpesta un formicaio: ora le formiche sono su {A}."],
-        male: ["Il clown infila {A} nella sua macchinina da venti passeggeri: ci si incastra e si aspetta lì."]
-      },
-      fiato: {
-        ok: ["{A} è senza fiato dallo spavento: il clown inciampa apposta, scappa da ridere e il fiato torna.",
-          "{A} si squaglia: il clown schiaccia il fiore sul bavero e spruzza acqua fresca. ¦ Per una volta serve."],
-        scappa: ["Passata la paura di {A} con un naso rosso regalato, il clown sente un compleanno e corre."],
-        ferito: ["Contro il singhiozzo il clown suona la trombetta: passa, ma {A} fa «pe-pè» a ogni passo."],
-        male: ["{A} ha i crampi: il clown monta un tendone di tovaglie e lo spettacolo dura fino all'alba. ¦ Bis!"]
-      } },
-    "La Giornalista": { tag: "",
-      persi: {
-        ok: ["Cartelli rosicchiati: la giornalista intervista un pappagallo, che le dice «uscita a destra!». {A} ci va.",
-          "Cartelli spariti: la giornalista ha l'intervista col guardiano registrata, con la strada. {A} ascolta."],
-        scappa: ["Senza più sentiero, la giornalista vede il nido del T-Rex: è lo scoop dell'anno. Molla {A} e corre a filmare."],
-        ferito: ["La pista è svanita: la giornalista chiede a {A} di rifare la faccia spaventata, sette volte, nel fango."],
-        male: ["Persi: la giornalista manda in diretta un appello e porta {A} sull'albero con la migliore inquadratura."]
-      },
-      fiato: {
-        ok: ["{A} è senza fiato: la giornalista legge il titolo «Fuga record!» e le gambe ripartono da sole. ¦ Domani in prima pagina.",
-          "{A} ha fame: la giornalista apre la borsa stampa, piena di tramezzini della conferenza."],
-        scappa: ["Calmato lo spavento di {A}, la giornalista sente squillare la redazione e parte di corsa."],
-        ferito: ["Contro il singhiozzo la giornalista fa domande a raffica: passa, ma a {A} resta la voce roca."],
-        male: ["{A} ha i crampi: la giornalista propone un'intervista lunga sulla panchina. Dura finché non arrivano le jeep."]
-      } },
     "Il Giardiniere": { tag: "",
       persi: {
         ok: ["Il giardiniere riconosce le siepi che ha potato a forma di freccia: {A} le segue una dopo l'altra.",
@@ -3338,21 +2650,6 @@ window.SG_ASTA_DINOSAURI = {
         scappa: ["Il giardiniere spruzza acqua fresca su {A}, poi vede una siepe che pende e non resiste alle forbici."],
         ferito: ["Contro i crampi il giardiniere fa un impacco di foglie di ortica: passano, con un prurito enorme su {A}."],
         male: ["{A} ha le vesciche: il giardiniere offre l'amaca tra due meli, e da lì non scende più nessuno."]
-      } },
-    "L'Elettricista": { tag: "",
-      persi: {
-        ok: ["Freccia rosicchiata: l'elettricista segue il cavo dei lampioni e {A} ritrova il viale asfaltato.",
-          "Sotto i piedi solo foglie: l'elettricista accende un palo dimenticato e tutta la fila si illumina. {A} va."],
-        scappa: ["Tra liane tutte uguali, l'elettricista sente un interruttore che ronza. Lo vuole vedere subito: saluta {A}."],
-        ferito: ["Nessun sentiero, solo rami: l'elettricista strappa una liana scambiata per un cavo e {A} prende la doccia."],
-        male: ["Liane ovunque e zero strada: l'elettricista chiude {A} nel gabbiotto dei contatori, sicuro, fino ai soccorsi."]
-      },
-      fiato: {
-        ok: ["{A} si scioglie dal caldo: l'elettricista attacca il ventilatore alla batteria dell'auto. Vento! ¦ Tecnologia.",
-          "{A} ha il singhiozzo: l'elettricista stacca le luci di colpo e nel buio passa per lo spavento."],
-        scappa: ["Dopo la merenda di {A}, l'elettricista nota un lampione che pende e va a raddrizzarlo."],
-        ferito: ["Contro i crampi l'elettricista prova una scossetta: passano, ma i capelli di {A} fanno scintille."],
-        male: ["{A} ha le vesciche: l'elettricista monta un divano sul furgoncino rotto. Troppo comodo per scendere."]
       } },
     "Lo Scolaretto con la Mappa": { tag: "",
       persi: {
@@ -3369,21 +2666,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["Contro il caldo lo scolaretto mette in testa a {A} il suo zainetto vuoto. Un po' buffo, un po' fresco."],
         male: ["{A} ha i crampi: lo scolaretto chiede l'ora della merenda. Si aspetta, perché è tra quattro ore."]
       } },
-    "La Maratoneta": { tag: "",
-      persi: {
-        ok: ["Persi nel verde: la maratoneta corre avanti a esplorare, torna in un minuto e prende {A} per il verso giusto.",
-          "Frecce e insegne masticate: la maratoneta conta i chilometri nelle gambe e rimette {A} sul viale."],
-        scappa: ["Coi cartelli spariti, la maratoneta vede la scritta del suo cronometro: record! Non si ferma più e lascia {A}."],
-        ferito: ["Qui è tutto uguale: la maratoneta impone il passo di gara. {A} arriva sul sentiero con la milza in fiamme."],
-        male: ["Frecce finite: la maratoneta lascia {A} al punto ristoro, tra panche e aranciate. La corsa finisce lì."]
-      },
-      fiato: {
-        ok: ["{A} ha il fiatone: la maratoneta insegna il ritmo «due passi, un respiro» e il fiato torna. ¦ Due passi, un respiro, zero drammi.",
-          "{A} ha i crampi: la maratoneta tira la gamba in su con la mossa segreta della 42 chilometri."],
-        scappa: ["Passato lo spavento di {A}, la maratoneta guarda il cronometro, inorridisce e riparte a razzo."],
-        ferito: ["Contro la fame la maratoneta dà un gel al gusto sapone: passa, ma a {A} escono le bolle. ¦ Gusto: lavanderia."],
-        male: ["{A} ha le vesciche: la maratoneta consiglia il ritiro dalla gara. Si aspetta il pullmino scopa."]
-      } },
     "Il Boy Scout alle Prime Armi": { tag: "",
       persi: {
         ok: ["Il boy scout sfoglia il manuale a pagina 3, fa il nodo «trova la strada» e {A} è sul sentiero.",
@@ -3399,21 +2681,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["Contro i crampi il boy scout fa un nodo alla gamba di {A}: passano, ma poi non si scioglie."],
         male: ["{A} ha le vesciche: il boy scout accende il fuoco per la prima volta, ci vuole tutta la notte."]
       } },
-    "Il Camionista": { tag: "",
-      persi: {
-        ok: ["Alberi tutti uguali: il camionista conosce ogni strada di servizio e porta {A} al piazzale dei camion.",
-          "Viale sparito, il camionista suona il clacson di tasca, l'eco risponde dal cancello e {A} va."],
-        scappa: ["Al terzo giro in tondo, il camionista trova una trattoria per lavoratori, aperta. Saluta {A}: c'è la pasta."],
-        ferito: ["Giungla fitta: il camionista fa retromarcia facendo «bip bip» e spinge {A} nel cespuglio spinoso."],
-        male: ["Gira e rigira, il camionista offre a {A} la branda in cabina. Si russa in due fino a chissà quando."]
-      },
-      fiato: {
-        ok: ["{A} ha una fame nera: il camionista offre il suo panino con la salsiccia da un metro. ¦ Dietetico no.",
-          "{A} ha caldo: il camionista tira fuori il ventilatorino da cruscotto, pure a due velocità."],
-        scappa: ["Passato il singhiozzo di {A} con una pacca sulla schiena, il camionista va a fare il pieno."],
-        ferito: ["Contro i crampi il camionista canta a squarciagola: passano, ma a {A} resta in testa il ritornello."],
-        male: ["{A} ha la spina nel piede: il camionista offre il sedile ribaltabile. Sosta di 24 ore."]
-      } },
     "La Nonna Escursionista": { tag: "",
       persi: {
         ok: ["Persi: la nonna escursionista fiuta l'aria, «di qua c'è il bar», e con il bastoncino riporta {A} sul viale.",
@@ -3428,66 +2695,6 @@ window.SG_ASTA_DINOSAURI = {
         scappa: ["La nonna massaggia il polpaccio di {A}, poi sente la sirena del pullman del circolo e corre."],
         ferito: ["Contro il singhiozzo la nonna dà un cucchiaio di aceto: passa, ma la faccia di {A} resta strizzata."],
         male: ["{A} ha le vesciche: la nonna fa sdraiare sull'erba e racconta la sua vita da capo. Fino a domani."]
-      } },
-    "Il Suonatore di Tamburi": { tag: "r",
-      persi: {
-        ok: ["Strada persa: il tamburino batte un ritmo, il guardiano risponde col secchio e {A} segue il suono.",
-          "Nessuna indicazione: il tamburino fa scappare gli uccelli a ogni colpo e {A} vede il sentiero liberato."],
-        scappa: ["Tutto verde uguale: il tamburino sente un collo lungo che risponde a tempo. Forma una band e lascia {A}."],
-        ferito: ["Nessun sentiero, solo rami: il tamburino sbaglia bersaglio e suona sulla testa di {A} per tenere il tempo."],
-        male: ["Cartelli rosicchiati: il tamburino porta {A} sulla roccia più alta a fare segnali. Si suona fino ai soccorsi."]
-      },
-      fiato: {
-        ok: ["{A} ha i crampi: il tamburino attacca un ritmo travolgente e le gambe vanno da sole.",
-          "{A} ha il singhiozzo: il tamburino lo accompagna in un assolo, e dopo un minuto è sparito."],
-        scappa: ["Calmato lo spavento di {A} con una ninna nanna a tamburo, il suonatore si addormenta lì."],
-        ferito: ["Contro i crampi il tamburino usa le gambe di {A} come bonghi: passano, ma restano i lividi ritmati."],
-        male: ["{A} ha le vesciche: il tamburino propone un concerto da seduti. I bis non finiscono mai."]
-      } },
-    "La Sub": { tag: "",
-      persi: {
-        ok: ["Persi: la sub sente l'acqua, trova il torrente e lo segue. Lungo la riva {A} ritrova il sentiero.",
-          "La nebbia è come acqua torbida: la sub ci è abituata, tira la sagola e {A} la segue fino al viale."],
-        scappa: ["La sub vede un lago mai esplorato: mette le pinne, fa ok con le dita a {A} e sparisce."],
-        ferito: ["La sub propone la via d'acqua: {A} arriva sul sentiero con una rana in tasca."],
-        male: ["La sub porta {A} su un isolotto a remi di pinna, poi si buca il canotto. Si aspetta lì."]
-      },
-      fiato: {
-        ok: ["{A} ha il fiatone: la sub insegna a respirare lento, come a venti metri, e passa.",
-          "{A} si scioglie dal caldo: la sub offre la sua borraccia ghiacciata e una spugnata d'acqua. ¦ Immersione."],
-        scappa: ["La sub sistema il singhiozzo di {A} con l'apnea, poi vede la piscina e si tuffa con tutti gli stivali."],
-        ferito: ["Contro i crampi la sub infila a {A} una pinna: passano, ma si cammina come un'anatra."],
-        male: ["{A} ha la spina nel piede: la sub vieta di bagnarsi e di camminare. Si resta sulla sdraio."]
-      } },
-    "Il Meccanico": { tag: "",
-      persi: {
-        ok: ["La strada non c'è più: il meccanico segue le gocce d'olio delle jeep del parco fino al garage. {A} dietro.",
-          "Niente sentiero: il meccanico ripara un cartello elettrico con una forcina e si legge la strada. {A} va."],
-        scappa: ["Senza più sentiero, il meccanico trova una jeep col motore che tossisce. Non può lasciarla così: ciao {A}."],
-        ferito: ["Mappa persa: il meccanico fa strada col cric tra le foglie e {A} finisce nel grasso fino al collo."],
-        male: ["Bivio mai visto: il meccanico chiude {A} nell'officina, saracinesca giù, finché arrivano gli elicotteri."]
-      },
-      fiato: {
-        ok: ["{A} ha le vesciche: il meccanico tappa tutto col nastro da lavoro. Tiene che è una meraviglia.",
-          "{A} si squaglia dal caldo: il meccanico gonfia aria col compressore portatile. Che frescura. ¦ Pressione controllata."],
-        scappa: ["Passati i crampi di {A} con l'olio da massaggio, il meccanico va a controllare un copertone."],
-        ferito: ["Contro il singhiozzo il meccanico suona il clacson da officina: passa, ma a {A} vibrano i denti."],
-        male: ["{A} ha i crampi: il meccanico dichiara il «guasto grave» e parcheggia la fuga sul ponte sollevatore. ¦ Ricambi in arrivo."]
-      } },
-    "L'Astronoma": { tag: "",
-      persi: {
-        ok: ["Scende il buio: l'astronoma trova la Stella Polare tra le foglie e {A} va verso il parcheggio.",
-          "L'astronoma controlla l'ombra, dice «sono le quattro, ovest di là» e {A} imbocca il viale giusto."],
-        scappa: ["L'astronoma vede una cometa in pieno giorno: urla di gioia, saluta {A} e sale su una collina."],
-        ferito: ["L'astronoma guarda solo il cielo mentre guida: {A} finisce dentro un rovo. ¦ Stelle davvero."],
-        male: ["L'astronoma dice che per orientarsi serve la notte: {A} si accomoda ad aspettare sotto il telescopio."]
-      },
-      fiato: {
-        ok: ["{A} non ne può più: l'astronoma offre il gelato liofilizzato degli astronauti. ¦ Viene da Marte.",
-          "{A} trema di paura: l'astronoma indica la luna e conta i crateri finché il cuore rallenta."],
-        scappa: ["L'astronoma rinfresca {A} con l'ombrello, poi arriva l'allarme dell'eclissi e parte in bici."],
-        ferito: ["Contro il caldo l'astronoma mette a {A} il suo cappello col paraluce. Ora si vede solo dritto."],
-        male: ["{A} ha i crampi: l'astronoma propone di aspettare la pioggia di stelle cadenti. Si vede domani notte."]
       } },
     "La Scimmietta": { tag: "",
       persi: {
@@ -3534,51 +2741,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["Contro il singhiozzo il tassista racconta la sua vita: passa, ma a {A} resta un muso lungo così."],
         male: ["{A} ha le vesciche: il tassista reclina i sedili e mette la sicura. Si dorme lì, che pacchia."]
       } },
-    "La Truccatrice degli Animatroni": { tag: "",
-      persi: {
-        ok: ["La truccatrice riconosce le impronte di vernice verde sui tronchi, lasciate da lei, e porta {A} al deposito.",
-          "Senza cartelli, la truccatrice segue i cavi degli animatroni e {A} sbuca sul viale principale."],
-        scappa: ["La truccatrice vede un T-Rex vero con un graffio sul naso: «Non si presenta così!», e lascia {A}."],
-        ferito: ["La truccatrice sceglie di camuffare {A} da dinosauro: si passa, ma il verde non va via."],
-        male: ["La truccatrice chiude {A} tra i pupazzoni del magazzino: al sicuro, con la porta che si apre domani."]
-      },
-      fiato: {
-        ok: ["{A} ha la faccia stravolta dal caldo: la truccatrice spruzza il fissante fresco e si torna come nuovi.",
-          "{A} ha un buco nello stomaco: la truccatrice apre il cassetto delle barrette segrete tra i pennelli."],
-        scappa: ["La truccatrice asciuga le lacrime di {A} col piumino della cipria, poi un pupazzo perde un occhio. Va."],
-        ferito: ["Contro lo spavento la truccatrice disegna a {A} due baffi da tigre per coraggio. Non si lavano."],
-        male: ["{A} ha le vesciche: la truccatrice rifà i piedi col lattice da animatrone. Deve asciugare fino a domani."]
-      } },
-    "Il Ballerino di Tip Tap": { tag: "",
-      persi: {
-        ok: ["Felci fino al naso: il ballerino fa tip tap, sente sotto i piedi il selciato e ci porta {A}.",
-          "La pista è svanita: il ballerino sale su un tronco, piroetta, vede la biglietteria e la indica a {A}."],
-        scappa: ["Persi, il ballerino trova una pedana di legno perfetta. Non si muove più e saluta {A} con un inchino."],
-        ferito: ["Nessun sentiero, solo rami: il ballerino trascina {A} in un passo a due e si finisce nella pozzanghera."],
-        male: ["Smarrita la via d'uscita: il ballerino porta {A} sul palco del teatrino, dove si balla in attesa dei soccorsi."]
-      },
-      fiato: {
-        ok: ["{A} ha i crampi: il ballerino fa tre mossette di riscaldamento e le gambe tornano leggere. ¦ E uno, e due.",
-          "{A} ha i piedi a pezzi: il ballerino mette la musica e insegna a camminare leggeri, a passi di tip tap."],
-        scappa: ["Passata la paura di {A}, il ballerino sente un applauso di pterodattili e torna indietro per il bis."],
-        ferito: ["Contro il singhiozzo il ballerino pesta un piede a {A}: passa, ma ora cammina a saltelli."],
-        male: ["{A} ha le vesciche: il ballerino organizza un corso di ballo da seduti sulla panchina. Dura fino a sera."]
-      } },
-    "L'Apicoltore": { tag: "",
-      persi: {
-        ok: ["Dov'è il sentiero? L'apicoltore segue un'ape che torna all'alveare dietro la biglietteria, con {A} appresso.",
-          "Cartelli spolpati: l'apicoltore fiuta la lavanda delle aiuole del viale e ci porta {A}."],
-        scappa: ["Nel folto spunta un favo grosso come una valigia. L'apicoltore dà a {A} un vasetto e resta a fare miele."],
-        ferito: ["L'apicoltore chiede la strada a uno sciame: lo sciame risponde inseguendo {A} fino al sentiero. ¦ Di corsa."],
-        male: ["Si fa strada col fumo anti-api, ma è tanto: l'apicoltore ferma tutti su un masso. {A} aspetta lì l'elicottero."]
-      },
-      fiato: {
-        ok: ["Gambe molli: l'apicoltore infila a {A} un cucchiaino di miele in bocca e il passo torna allegro.",
-          "{A} trema come una foglia: l'apicoltore presta il cappello a rete. Lì dietro il mondo fa meno paura."],
-        scappa: ["Il miele rimette in piedi {A}, poi passa un'ape regina senza casa e l'apicoltore la accompagna."],
-        ferito: ["Per la sete l'apicoltore offre acqua e miele, ma ne rovescia metà: ora {A} si appiccica alle foglie."],
-        male: ["Sassolino nella scarpa, dice {A}. L'apicoltore apre il tavolino da picnic e il miele: nessuno si rialza più."]
-      } },
     "La Commessa dei Souvenir": { tag: "",
       persi: {
         ok: ["Alberi tutti uguali: la commessa ha nella borsa la cartina da 3 euro col tracciato dorato. {A} segue la linea.",
@@ -3593,21 +2755,6 @@ window.SG_ASTA_DINOSAURI = {
         scappa: ["Passato il singhiozzo di {A} con uno scontrino in faccia, la commessa torna a chiudere la cassa."],
         ferito: ["Contro lo spavento la commessa mette a {A} un cappello con corna da triceratopo. Non si toglie più."],
         male: ["{A} ha le vesciche: la commessa offre lo sgabello dietro il banco e poi chiude il negozio. Fino a domani."]
-      } },
-    "Il Fattorino delle Pizze": { tag: "",
-      persi: {
-        ok: ["Sentiero sparito? Il fattorino trova case senza civico da anni: annusa l'aria e ritrova il viale per {A}.",
-          "Nella macchia il fattorino chiama la pizzeria dell'uscita, segue il «sempre dritto» e {A} gli va dietro."],
-        scappa: ["Squilla il telefono: una margherita da consegnare entro dieci minuti. Il fattorino saluta {A} e schizza via."],
-        ferito: ["Il fattorino tiene la borsa termica a mo' di machete: a {A} arriva una fetta ai peperoni in testa."],
-        male: ["Il navigatore del fattorino dice «sei arrivato» sul tetto di un capanno. {A} ci sale e aspetta lassù."]
-      },
-      fiato: {
-        ok: ["{A} ha un buco nello stomaco: il fattorino apre la borsa e c'è una capricciosa ancora calda. ¦ Mancia esclusa.",
-          "Niente più energie: il fattorino fa il conto alla rovescia «consegna in ritardo!» e a {A} tornano le gambe."],
-        scappa: ["Una fetta e passa la fiacca di {A}. Poi un triceratopo annusa il cartone: nuovo cliente, il fattorino resta."],
-        ferito: ["Contro il singhiozzo il fattorino offre il peperoncino in bustina: passa, ma {A} ha la bocca in fiamme."],
-        male: ["Dopo tre fette {A} si sdraia sotto una palma e il fattorino, da bravo, porta pure il dolce. Si resta lì."]
       } },
     "Il Regista di Documentari": { tag: "",
       persi: {
@@ -3624,21 +2771,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["Contro il singhiozzo il regista urla «Stop!»: passa, ma a {A} resta la faccia congelata."],
         male: ["{A} ha caldo: il regista offre ombrellone, sdraio e granita. La pausa non finisce più."]
       } },
-    "La Dottoressa in Vacanza": { tag: "",
-      persi: {
-        ok: ["Persi? La dottoressa ha la piantina dell'albergo sulla chiave magnetica: la segue al contrario con {A}.",
-          "Persi: la dottoressa nota che la gente scottata arriva tutta da un lato: di là c'è il viale, e ci porta {A}."],
-        scappa: ["Dietro le felci spunta un'amaca vuota. La dottoressa è in ferie: saluta {A} e chiude gli occhi."],
-        ferito: ["La dottoressa fa strada leggendo il suo giallo: {A} finisce con un piede nella pozza delle rane."],
-        male: ["La dottoressa scambia l'isola delle tartarughe per l'uscita. {A} resta lì, tra sole e tartarughe."]
-      },
-      fiato: {
-        ok: ["{A} ha i crampi: la dottoressa sbuffa «sono in ferie», poi fa il massaggio migliore della sua carriera.",
-          "Caldo da svenire: la dottoressa passa a {A} il suo ventaglio e la granita che teneva per sé. Un gesto enorme."],
-        scappa: ["La dottoressa guarisce la tremarella di {A}, controlla l'orologio e corre all'aperitivo in piscina."],
-        ferito: ["La dottoressa cura il mal di testa di {A} con la sua crema solare: la testa sta bene, la faccia è bianca."],
-        male: ["Diagnosi per la stanchezza di {A}: una settimana di riposo. La dottoressa ne firma due, anche per sé."]
-      } },
     "Il Navigatore Satellitare": { tag: "",
       persi: {
         ok: ["Persi: il navigatore dice «a sinistra al tronco caduto» e per una volta ha ragione. {A} è sul viale.",
@@ -3653,261 +2785,6 @@ window.SG_ASTA_DINOSAURI = {
         scappa: ["Passato il singhiozzo di {A} a forza di «svolta», il navigatore si spegne per mancanza di segnale."],
         ferito: ["Contro i crampi il navigatore fa fare «inversione a U» dieci volte: passano, ma {A} ha il capogiro."],
         male: ["{A} ha le vesciche: il navigatore propone «fermata consigliata» e la durata è «fino a domani». ¦ Stelle: cinque."]
-      } },
-    "L'Oca Selvatica": { tag: "r",
-      persi: {
-        ok: ["Persi nel verde, l'oca vola, fa due giri e punta il becco: {A} la segue fino al sentiero.",
-          "L'oca conosce la strada per il chiosco dove le buttano il pane: {A} si mette in fila e ritrova il viale."],
-        scappa: ["Passa uno stormo in formazione a V. L'oca fa un saluto a {A} e va a mettersi in coda."],
-        ferito: ["L'oca ha fretta e becca le caviglie di {A} per tenere il passo. ¦ Navigatore severo."],
-        male: ["L'oca porta {A} in mezzo al canneto, sul suo isolotto. Si sta comodi, ma di lì si esce solo in barca."]
-      },
-      fiato: {
-        ok: ["{A} ha i crampi: l'oca si piazza dietro, soffia come una pentola e le gambe ripartono subito.",
-          "{A} trema di freddo dopo l'acquazzone: l'oca apre un'ala e fa da piumino finché il brivido passa."],
-        scappa: ["L'oca sveglia {A} dal torpore con uno starnazzo, poi vede un sacchetto di pane e non torna."],
-        ferito: ["L'oca scaccia la stanchezza di {A} starnazzando nell'orecchio: si riparte, ma fischia tutto."],
-        male: ["{A} si siede un attimo: l'oca ci fa il nido in grembo. Nessuno oserebbe alzarsi, si aspetta l'elicottero."]
-      } },
-    "Il Bibliotecario": { tag: "",
-      persi: {
-        ok: ["Persi: il bibliotecario ricorda a memoria la guida del parco, pagina 88, e porta {A} al viale.",
-          "Liane tutte uguali: il bibliotecario mette un segnalibro su ogni ramo passato e {A} non sbaglia più."],
-        scappa: ["Il bibliotecario trova sotto un albero il romanzo che gli mancava, si siede e non sente più {A}."],
-        ferito: ["Il bibliotecario dà indicazioni sottovoce: per sentirle {A} finisce con l'orecchio nelle ortiche."],
-        male: ["Il bibliotecario porta {A} nella biblioteca del parco: la porta si chiude e si legge fino a domani."]
-      },
-      fiato: {
-        ok: ["{A} non vuole più camminare: il bibliotecario racconta un giallo a metà e le gambe vogliono il finale.",
-          "{A} si scioglie dal caldo: il bibliotecario apre il grande atlante come ombrellone e sventola i fogli."],
-        scappa: ["Il bibliotecario sfama {A} coi biscotti segreti, poi ricorda un libro scaduto e corre a riportarlo."],
-        ferito: ["{A} si lamenta dei crampi: il bibliotecario fa «Shhh!» così severo che passano, insieme alla parola."],
-        male: ["{A} ha mal di testa: il bibliotecario propone una storia tranquilla. Sono sette volumi, tutti bellissimi."]
-      } },
-    "La Pescatrice": { tag: "",
-      persi: {
-        ok: ["Persi: la pescatrice aggancia con l'amo un cespuglio e lo strappa: dietro c'è il viale, e {A} esulta.",
-          "La pescatrice segue le anatre, che tornano sempre al laghetto del viale. {A} dietro col retino."],
-        scappa: ["La pescatrice vede bolle enormi nello stagno: è il pesce della sua vita. Si siede e saluta {A}."],
-        ferito: ["La pescatrice lancia per segnare la strada e l'amo pizzica il sedere di {A}: che scatto!"],
-        male: ["La pescatrice porta {A} sul pontile, dove si aspetta che qualcosa abbocchi. Abbocca domani."]
-      },
-      fiato: {
-        ok: ["{A} ha caldo: la pescatrice riempie il cappello d'acqua del lago e lo rovescia con delicatezza.",
-          "{A} ha il morale giù: la pescatrice racconta di un pesce lungo due metri e si ride per tutta la salita."],
-        scappa: ["La pescatrice sfama {A} coi cracker, poi il galleggiante va sotto e lei corre a tirare."],
-        ferito: ["La pescatrice apre le esche sotto il naso di {A}: il sonno scappa e arriva la nausea."],
-        male: ["{A} ha i piedi gonfi: la pescatrice apre due sgabelli in riva al lago. Chi pesca non ha fretta."]
-      } },
-    "Il Fornaio": { tag: "",
-      persi: {
-        ok: ["Persi: il fornaio si alza ogni giorno alle quattro e sa dove spunta il sole. {A} trova il viale.",
-          "Il fornaio spiana la farina su un sasso, ci disegna la strada a memoria e {A} la segue. ¦ Con le uvette."],
-        scappa: ["Al fornaio torna in mente l'impasto che lievita da stamattina. Saluta {A} e corre, le mani nei capelli."],
-        ferito: ["Il fornaio lancia farina per sentire il vento: finisce nel naso di {A}, che starnuta a nuvolette."],
-        male: ["Il fornaio trova un forno a legna spento, comodissimo: {A} ci si accomoda tra le pagnotte. Fine."]
-      },
-      fiato: {
-        ok: ["{A} ha un buco nello stomaco: il fornaio toglie il cappello e sotto c'è un panino alla cannella tiepido.",
-          "{A} ha i crampi: il fornaio impasta il polpaccio come una focaccia, due giri e si riparte. ¦ Lievitato."],
-        scappa: ["Il fornaio disseta {A} con l'acqua dell'impasto, poi si accorge che manca il sale e va a cercarlo."],
-        ferito: ["{A} trema di freddo: il fornaio mette due pagnotte bollenti sotto le ascelle. Caldo, anzi scotta!"],
-        male: ["{A} ha le gambe di legno: il fornaio propone un sonnellino «finché lievita». Lievita tre giorni."]
-      } },
-    "La Vigilessa": { tag: "",
-      persi: {
-        ok: ["Persi: la vigilessa segna col gesso ogni albero, come le auto in sosta. Niente giri, e {A} esce.",
-          "La vigilessa scorge un divieto di sosta tra le foglie: ce ne sono solo sul viale, e {A} va di là."],
-        scappa: ["La vigilessa vede un triceratopo in doppia fila. Impugna il blocchetto e lascia {A} a metà frase."],
-        ferito: ["La vigilessa fa a {A} la multa fuori dalle strisce e il blocchetto, chiuso di colpo, pizzica il naso."],
-        male: ["La vigilessa mette il fermo alla fuga di {A}: si aspetta al gabbiotto, con la radio accesa."]
-      },
-      fiato: {
-        ok: ["{A} si squaglia: la vigilessa apre il suo ombrello giallo d'ordinanza e cammina a fianco fino in fondo.",
-          "{A} ha addosso una nuvola di zanzare: la vigilessa alza la paletta, «Circolare!», e se ne vanno."],
-        scappa: ["La vigilessa rimette in moto {A} col fischietto, poi sente «Posso parcheggiare qui?» e corre."],
-        ferito: ["{A} ciondola: la vigilessa fischia a dieci centimetri. Passo svelto, con un orecchio che canta."],
-        male: ["{A} zoppica: la vigilessa pianta un «divieto di transito» proprio lì davanti. La marcia finisce qui."]
-      } },
-    "Il Rabdomante": { tag: "",
-      persi: {
-        ok: ["Persi: la bacchetta del rabdomante tira verso l'acqua. È la fontana del viale, e {A} la segue fin lì.",
-          "La bacchetta vibra sopra un tombino: la fogna del viale! Di tombino in tombino, {A} ritrova la strada."],
-        scappa: ["La bacchetta impazzisce sopra un prato: «Petrolio!». Il rabdomante si mette a scavare e saluta {A}."],
-        ferito: ["La bacchetta trova l'acqua proprio sotto {A}: splash in una buca e raffreddore istantaneo."],
-        male: ["La bacchetta porta a una sorgente in una grotta con la panca di pietra: {A} non si muove più da lì."]
-      },
-      fiato: {
-        ok: ["{A} ha la gola secca: il rabdomante sposta un sasso, sotto c'è un rivolo gelato e si beve a volontà.",
-          "{A} scoppia dal caldo: il rabdomante trova l'irrigatore delle aiuole e parte lo spruzzo. ¦ Trovato."],
-        scappa: ["Il rabdomante disseta {A}, poi la bacchetta tira forte verso il bar: la segue e non torna più."],
-        ferito: ["Il rabdomante passa la bacchetta sulla gamba di {A}: il crampo passa, resta un formicolio elettrico."],
-        male: ["{A} ha i piedi bollenti: il rabdomante li fa mettere a mollo nel ruscello. Uscirne? Neanche per idea."]
-      } },
-    "La Pittrice di Paesaggi": { tag: "",
-      persi: {
-        ok: ["Persi: la pittrice riconosce il panorama che aveva dipinto stamattina, e {A} ritrova il viale.",
-          "La pittrice dipinge frecce rosse sui tronchi già passati, e {A} non gira più in tondo. ¦ Arte utile."],
-        scappa: ["Il cielo diventa tutto rosa: la pittrice monta il cavalletto al volo e saluta {A} col pennello."],
-        ferito: ["La pittrice indica la strada agitando il pennello, che finisce in un occhio di {A}. Lacrime verdi."],
-        male: ["La pittrice mette {A} in posa «con quella faccia da avventura». È un quadro che non finirà mai."]
-      },
-      fiato: {
-        ok: ["{A} si sente uno straccio: la pittrice schizza un ritratto da eroe e si riparte di corsa.",
-          "{A} scoppia di caldo: la pittrice apre l'ombrellone del cavalletto per due. ¦ Ombra d'autore."],
-        scappa: ["La pittrice ricarica {A} con un tè freddo, poi vede un colore mai visto su una farfalla e la insegue."],
-        ferito: ["La pittrice dipinge i talloni di {A} contro le vesciche: passano, ma arriva un solletico senza fine."],
-        male: ["{A} ha i crampi: la pittrice stende il telo e comincia un affresco. Ci vorrà una settimana."]
-      } },
-    "Il Magazziniere": { tag: "",
-      persi: {
-        ok: ["Persi: il magazziniere segue le casse abbandonate dalla 9 alla 1 fino al deposito, e {A} dietro.",
-          "Il magazziniere ritrova il nastro da imballo srotolato stamattina e {A} lo segue fino al viale."],
-        scappa: ["Il magazziniere scopre un bancale non registrato: inventario subito! {A} prosegue senza disturbare."],
-        ferito: ["Il magazziniere porta {A} sul carrello a mano per fare prima: si arriva coi denti che ballano."],
-        male: ["Il magazziniere sistema {A} in una cassa morbida con scritto «fragile»: lì si aspetta il camion."]
-      },
-      fiato: {
-        ok: ["{A} ha le braccia a pezzi: il magazziniere si carica zaino, giacca e souvenir come fossero piume.",
-          "{A} ha mal di schiena: il magazziniere insegna a piegare le ginocchia e passa. ¦ Corso sicurezza."],
-        scappa: ["Il magazziniere disseta {A} con la sua gazzosa, guarda l'ora e timbra l'uscita: turno finito."],
-        ferito: ["Scarpe strette: il magazziniere le sfila a {A} con una leva, e l'alluce protesta fino a sera."],
-        male: ["{A} ha la stanchezza del lunedì: il magazziniere proclama la pausa sindacale. Non finisce più."]
-      } },
-    "La Pattinatrice": { tag: "",
-      persi: {
-        ok: ["Persi: la pattinatrice sente sotto le foglie il marmo liscio del vialetto e {A} scivola con lei.",
-          "La pattinatrice fa tre giri e si blocca col braccio teso: il dito punta al viale, e {A} applaude."],
-        scappa: ["La pattinatrice scopre la vasca gelata delle granite: bisogna pattinarci subito. Ciao {A}!"],
-        ferito: ["La pattinatrice fa scivolare {A} sul fango: si arriva al sentiero, col sedere dolorante."],
-        male: ["La pattinatrice porta {A} alla pista di ghiaccio del parco: si fanno giri fino a sera e la fuga finisce."]
-      },
-      fiato: {
-        ok: ["{A} ha le gambe rigide: la pattinatrice insegna la spaccata, e già a metà si sciolgono tutte.",
-          "{A} ha il muso lungo: la pattinatrice improvvisa una piroetta con inchino. Si riparte applaudendo."],
-        scappa: ["La pattinatrice rimette in forma {A}, poi sente la sua musica da gara e va via in punta di piedi."],
-        ferito: ["La pattinatrice fa volteggiare {A} per scacciare il sonno: passa, arriva il mal di mare."],
-        male: ["{A} ha le vesciche: la pattinatrice presta pattini strettissimi, che non si sfilano più. Si resta."]
-      } },
-    "Il Macchinista del Teatro": { tag: "",
-      persi: {
-        ok: ["Persi: il macchinista tira una liana come una corda del sipario, si alzano le foglie e {A} vede il viale.",
-          "Il macchinista punta il suo faro sul cartello rosicchiato: nell'ombra delle lettere {A} legge «Viale»."],
-        scappa: ["Il macchinista vede il teatrino senza sipario: lo spettacolo è alle cinque! Saluta {A} e corre."],
-        ferito: ["Il macchinista accende il fumo finto per studiare il vento: {A} ci tossisce dentro per mezz'ora."],
-        male: ["Il macchinista issa {A} in alto con la carrucola per guardare, poi la corda si incastra. Si resta su."]
-      },
-      fiato: {
-        ok: ["{A} ha un caldo da palco: il macchinista gira la manovella del suo vento finto, e si respira.",
-          "{A} ha il morale giù: il macchinista fa partire gli applausi registrati e ogni passo diventa uno spettacolo."],
-        scappa: ["Passato il fiatone di {A}, il macchinista si sente chiamare «Cambio scena!» e va a spostare fondali."],
-        ferito: ["{A} si appisola: il macchinista fa il tuono con una lamiera. Salto altissimo, orecchio che fischia."],
-        male: ["{A} non si regge più in piedi: il macchinista apre il camerino col divano di velluto. Sipario."]
-      } },
-    "La Traduttrice": { tag: "",
-      persi: {
-        ok: ["Persi: la traduttrice ricompone un cartello tedesco mangiato a metà. Indica il viale, e {A} va di là.",
-          "La traduttrice ascolta due turisti giapponesi: dicono che il viale è a sinistra. {A} ci va."],
-        scappa: ["Un turista chiede aiuto in norvegese: è il giorno della traduttrice! {A} la perde tra la folla."],
-        ferito: ["La traduttrice scambia «ponte» con «pantano»: {A} ci scivola dentro e si sloga l'orgoglio e un alluce."],
-        male: ["La traduttrice interpreta un ruggito: «Restate lì». {A} si fida e non muove più un passo."]
-      },
-      fiato: {
-        ok: ["{A} ha fame: la traduttrice chiede in cinque lingue a un turista francese, che porge mezza baguette.",
-          "{A} ha paura: la traduttrice spiega che quel ruggito vuol dire solo «ho sonno». Il cuore si calma."],
-        scappa: ["La traduttrice rincuora {A}, riceve una chiamata in cinese e se ne va parlando."],
-        ferito: ["La traduttrice urla a {A} «coraggio» in venti lingue: la stanchezza passa, scoppia la testa."],
-        male: ["{A} ha i crampi: la traduttrice apre il dizionario dei saluti sulla panchina. Ci si ferma lì per mesi."]
-      } },
-    "Il Golfista": { tag: "",
-      persi: {
-        ok: ["Persi: il golfista tira una pallina oltre le chiome, si sente «toc» sull'asfalto e {A} va di là.",
-          "Il golfista lancia un ciuffo d'erba, studia il vento e indica la buca 1, che sta sul viale di {A}."],
-        scappa: ["Il golfista trova un prato liscio come un biliardo, pianta la bandierina e augura a {A} buona passeggiata."],
-        ferito: ["Il golfista grida «Attenzione!» un secondo tardi: la pallina rimbalza sulla fronte di {A}. Bernoccolo."],
-        male: ["Il golfista infila {A} nella macchinina elettrica, ma le ruote affondano nella sabbia. Si resta lì."]
-      },
-      fiato: {
-        ok: ["{A} ha le gambe molli: il golfista mette zaino e giacca nel carrello delle mazze e si va leggeri.",
-          "{A} si squaglia: il golfista apre l'ombrellone da campo, largo come una tenda, e offre il tè freddo."],
-        scappa: ["Il golfista rifocilla {A} con la barretta da campo, poi vede la sua pallina rotolare via e la insegue."],
-        ferito: ["Il golfista raddrizza la postura di {A}: il mal di schiena passa, ma si cammina a gomiti larghi."],
-        male: ["{A} ha i crampi: il golfista proclama la pausa alla buca 19, cioè il chiosco. Da lì non si riparte."]
-      } },
-    "La Sarta": { tag: "",
-      persi: {
-        ok: ["Persi: la sarta trova sui rami fili delle magliette dei turisti e li segue, punto dopo punto, con {A}.",
-          "La sarta riconosce al volo il verde delle divise dei guardiani, ne insegue una e {A} dietro."],
-        scappa: ["La sarta vede la tenda del circo con uno strappo enorme. Non può guardare: ciao {A}, va a cucire."],
-        ferito: ["La sarta segna la via con gli spilli e uno finisce nello zaino: punge la schiena di {A} a ogni passo."],
-        male: ["La sarta prende le misure a {A} per un cappotto: guai a muoversi, e le prove durano tutto l'inverno."]
-      },
-      fiato: {
-        ok: ["{A} ha la suola che si apre: la sarta la ricuce col filo doppio in un minuto e si riparte.",
-          "{A} ha un caldo terribile: la sarta accorcia le maniche con due forbiciate. ¦ Moda parco."],
-        scappa: ["La sarta rammenda il morale a {A}, poi trova uno scampolo a fiori tra le felci e lo porta a casa."],
-        ferito: ["{A} ha freddo: la sarta cuce addosso un piumino di stracci. Caldo, ma le braccia non si piegano."],
-        male: ["{A} ha le vesciche: la sarta imbastisce un divano di stoffa tra due rami. Troppo morbido per alzarsi."]
-      } },
-    "Lo Spazzacamino": { tag: "",
-      persi: {
-        ok: ["Persi: lo spazzacamino sale su un albero in un lampo, vede il fumo delle patatine e porta lì {A}.",
-          "Lo spazzacamino segna di fuliggine i tronchi già passati: niente più giri, e {A} trova il viale."],
-        scappa: ["Lo spazzacamino vede il comignolo intasato della capanna del guardiano. Dovere! Saluta {A} e sale."],
-        ferito: ["Lo spazzacamino scrolla i rami: la fuliggine piomba addosso a {A}, che tossisce nero."],
-        male: ["Lo spazzacamino porta {A} sul tetto più alto, tra i comignoli: bellissimo, e da lì non si scende."]
-      },
-      fiato: {
-        ok: ["{A} ha la tosse da polvere: lo spazzacamino offre caramella al miele e fazzoletto pulitissimo.",
-          "{A} è giù di corda: lo spazzacamino fa toccare il suo bottone portafortuna. Torna la voglia di correre."],
-        scappa: ["Lo spazzacamino scioglie il crampo di {A}, poi vede una sposa e corre a portarle fortuna alle nozze."],
-        ferito: ["{A} ha le palpebre pesanti: lo spazzacamino sbatte lo scopino. Addio sonno, e tre starnuti neri."],
-        male: ["{A} ha le vesciche: lo spazzacamino stende il telo nero sotto una quercia. Si dorme fino a domani."]
-      } },
-    "Il Contrabbassista": { tag: "",
-      persi: {
-        ok: ["Persi: il contrabbassista suona una nota profonda, dal chiosco muggiscono i baristi e {A} li raggiunge.",
-          "Il contrabbassista mette lo strumento sul ruscello a mo' di zattera: {A} passa ed è sul viale."],
-        scappa: ["Un triceratopo muggisce a tempo. Il contrabbassista ha trovato la voce del gruppo: ciao {A}."],
-        ferito: ["Il contrabbassista passa tra i rami con lo strumento e ne piega uno: torna in faccia a {A}."],
-        male: ["Lo strumento non passa tra due rocce e il contrabbassista non lo molla: {A} resta lì a fare il coro."]
-      },
-      fiato: {
-        ok: ["{A} ha il fiatone: il contrabbassista pizzica un ritmo lento e i passi lo seguono da soli.",
-          "{A} non ne può più: il contrabbassista apre la custodia e dentro c'è una sdraio. Cinque minuti d'oro."],
-        scappa: ["Il contrabbassista sfama {A} con un tramezzino, poi sente un concerto al gazebo e parte col bestione."],
-        ferito: ["Contro il sonno il contrabbassista fa vibrare la corda grave sul naso di {A}: sveglia e solletico."],
-        male: ["{A} ha i crampi: il contrabbassista suona una ninna nanna così bene che si dorme fino a domani."]
-      } },
-    "La Capretta": { tag: "r",
-      persi: {
-        ok: ["Persi: la capretta si mangia le foglie davanti a un cartello e sotto spunta «Viale», che {A} legge.",
-          "La capretta salta sul sasso più alto, bela verso le giostre e trotta di là: {A} le corre dietro."],
-        scappa: ["La capretta trova un cestino da picnic aperto e ci entra con tutte le zampe. {A} le fa ciao."],
-        ferito: ["La capretta indica la strada con una cornata allegra nel sedere di {A}. ¦ Senza cattiveria."],
-        male: ["La capretta si arrampica su una roccia e {A} dietro: salire è facile, scendere no. Si resta lassù."]
-      },
-      fiato: {
-        ok: ["{A} non ci crede più: la capretta fa un salto a quattro zampe, capriola e bela. Si riparte ridendo.",
-          "{A} ha fame: la capretta torna con una pagnotta presa chissà dove e la molla ai piedi. Che tesoro."],
-        scappa: ["La capretta rimette in moto {A} a testate gentili, poi sente un'erba squisita oltre il fosso. Addio."],
-        ferito: ["La capretta sveglia {A} mordicchiando un orecchio: si riparte, ma l'orecchio resta bello rosso."],
-        male: ["{A} ha le gambe stanche: la capretta ci si sdraia sopra, calda e pesante. Nessuno la sposta più."]
-      } },
-    "Il Barista": { tag: "",
-      persi: {
-        ok: ["Persi: il barista segue le tazzine lasciate in giro dai turisti, una ogni dieci passi, con {A}.",
-          "Il barista disegna la strada sul tovagliolo: il viale è sempre dopo il suo bancone. {A} ci arriva."],
-        scappa: ["Il barista vede sei turisti assonnati e senza caffè. Il dovere chiama: saluta {A} e apre il termos."],
-        ferito: ["Il barista indica la via col cucchiaino bollente e tocca il naso di {A}: scottatura da cappuccino."],
-        male: ["Il barista trova il bar aperto e serve a {A} la colazione, poi il pranzo, poi la merenda."]
-      },
-      fiato: {
-        ok: ["{A} ha il morale giù: il barista disegna un cuore nella schiuma del cappuccino. Nessuno l'aveva mai fatto.",
-          "{A} casca dal sonno: il barista prepara una cioccolata densa sul fornellino e si riparte di slancio."],
-        scappa: ["Passata la fame di {A} con una brioche, il barista si ricorda la macchinetta accesa e corre via."],
-        ferito: ["{A} si appisola: il barista offre un caffè triplo. Il sonno sparisce, le dita tremano per tre ore."],
-        male: ["{A} ha le gambe stanche: il barista porta due tazze e dice «Si accomodi». Il conto non arriva mai."]
       } },
     "Il Turista col Marsupio": { tag: "",
       persi: {
@@ -4059,51 +2936,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["Contro la stanchezza il cugino prescrive «ginnastica tibetana»: si riparte, ma a {A} resta il collo a virgola."],
         male: ["Mal di pancia: il cugino ordina di non muoversi per dodici ore, «l'ho visto in tv». {A} ubbidisce e resta lì."]
       } },
-    "Il Cartonato del Direttore": { tag: "",
-      persi: {
-        ok: ["Mappa persa: il cartonato del direttore ha il dito puntato a destra. {A} segue il dito e trova il viale.",
-          "Nessuna indicazione: il cartonato regge in mano la mappa stampata nel suo sorriso. {A} la legge."],
-        scappa: ["Bivio mai visto: il vento solleva il cartonato come un aquilone. Il direttore vola via e {A} continua."],
-        ferito: ["Nessun sentiero, solo rami: il cartonato cade di piatto su {A} e il sorriso del direttore resta stampato."],
-        male: ["Niente più viale: il cartonato diventa un tetto e {A} decide di restare sotto ad aspettare, fino a domani."]
-      },
-      fiato: {
-        ok: ["{A} ha caldo: il cartonato fa da ventaglio gigante e anche da ombrellone. Grande direttore. ¦ Il direttore non suda.",
-          "{A} ha paura: il sorriso del cartonato è così buffo che scappa da ridere e passa tutto."],
-        scappa: ["Passata la paura di {A}, uno pterodattilo si porta via il cartonato per arredare il nido."],
-        ferito: ["Contro il singhiozzo il cartonato dà una sberla a {A}: passa, ma resta il naso rosso."],
-        male: ["{A} ha i crampi: il cartonato fa da brandina, e la fuga si ferma lì, sul direttore."]
-      } },
-    "La Bambola Parlante": { tag: "r",
-      persi: {
-        ok: ["La bambola dice «andiamo alle giostre!» e gira la testa verso l'uscita: ci azzecca, e {A} la segue.",
-          "Persi: la bambola ripete «mamma» sempre più forte, una mamma col passeggino risponde dal viale e {A} ci va."],
-        scappa: ["La bambola trova una casetta di bambole tra i souvenir persi. Dice «ciao ciao» a {A} e non parla più."],
-        ferito: ["La bambola indica la strada strillando: tre raptor curiosi riempiono di bava lo zaino di {A}."],
-        male: ["La bambola ripete «stiamo qui!» con gli occhioni fissi. {A} si arrende e si siede con lei sul masso."]
-      },
-      fiato: {
-        ok: ["{A} ha il morale sotto le scarpe: la bambola dice «ti voglio bene» al momento giusto, e si riparte.",
-          "{A} trema di paura: la bambola canta la ninna nanna un po' stonata. Fa così ridere che la tremarella passa."],
-        scappa: ["La bambola fa ridere {A} e passa la fatica, poi finisce la pila: si mette a ronfare su un sasso."],
-        ferito: ["La bambola grida «forza!» nell'orecchio di {A}: si riparte, ma la vocetta resta in testa tutto il giorno."],
-        male: ["Gambe molli: la bambola chiede il tè delle cinque. {A} apparecchia sulle foglie e la gita finisce lì."]
-      } },
-    "Il Mimo": { tag: "",
-      persi: {
-        ok: ["Alberi tutti uguali: il mimo fa una porta invisibile, un cancello, una biglietteria. {A} capisce: è di là!",
-          "Niente cartelli: il mimo imita la guida del bar mentre indica l'uscita. {A} segue il gesto."],
-        scappa: ["Nel fitto della giungla, il mimo resta chiuso in una scatola invisibile. Non ne esce più: {A} continua."],
-        ferito: ["Foglie alte e strada sparita: il mimo tira una corda invisibile e {A} finisce a gambe all'aria nelle felci."],
-        male: ["Nessun viale: il mimo costruisce una stanza invisibile attorno a {A}, e ci si resta per educazione."]
-      },
-      fiato: {
-        ok: ["{A} ha i crampi: il mimo finge di spingere un masso di spalle e la risata rimette in moto tutto.",
-          "{A} ha fame: il mimo estrae un panino vero da sotto la maglietta. Sorpresa!"],
-        scappa: ["Passati i crampi di {A}, il mimo vede il suo cappello volare e lo insegue senza parlare."],
-        ferito: ["Contro il singhiozzo il mimo fa un «bu!» silenzioso: passa, ma {A} non smette di ridere a scatti."],
-        male: ["{A} ha le vesciche: il mimo porge una sedia invisibile. Si aspetta lì, a mezz'aria, per ore."]
-      } },
     "Il Bassotto Fifone": { tag: "",
       persi: {
         ok: ["Strada persa: il bassotto ha paura di tutto, quindi scappa sempre verso casa: {A} lo segue fino al viale.",
@@ -4149,21 +2981,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["Per il singhiozzo il turista urla una parola misteriosa: passa, ma a {A} resta un tic al sopracciglio."],
         male: ["{A} dice «sono a pezzi», il turista capisce «picnic» e stende la tovaglia. Fuga finita col dessert."]
       } },
-    "Il Chitarrista da Spiaggia": { tag: "r",
-      persi: {
-        ok: ["Persi: il chitarrista canta «La strada del ritorno» e il ritornello elenca le svolte. {A} le segue.",
-          "Nessuna indicazione: il chitarrista suona, un collo lungo alza la testa e indica la via a {A}."],
-        scappa: ["Senza più sentiero, il chitarrista trova un gruppo di turisti che vogliono il falò. Saluta {A} con un accordo."],
-        ferito: ["Verde dappertutto, niente uscita: il chitarrista fa strada con la chitarra e la corda scatta sul naso di {A}."],
-        male: ["Persi: il chitarrista organizza un falò con canzoni e {A} non si muove più: il coro dura per tutta la notte."]
-      },
-      fiato: {
-        ok: ["{A} ha i crampi: il chitarrista attacca il tormentone dell'estate e le gambe ballano da sole.",
-          "{A} ha paura: il chitarrista canta piano la ninna nanna degli pterodattili. Cuore calmo."],
-        scappa: ["Passati i crampi di {A}, il chitarrista rompe una corda e torna a cercarne una di ricambio."],
-        ferito: ["Contro il singhiozzo il chitarrista suona l'assolo stonato: passa, ma {A} ha il mal di testa."],
-        male: ["{A} ha la spina nel piede: il chitarrista apre il telo da mare. Fine della fuga, inizio della serenata."]
-      } },
     "La Zia con le Vesciche": { tag: "",
       persi: {
         ok: ["Niente sentiero: la zia non vuole fare un passo in più: con quella motivazione trova la via più corta per {A}.",
@@ -4194,21 +3011,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["Contro il singhiozzo l'agente legge le clausole del contratto: passa, ma a {A} si chiudono gli occhi."],
         male: ["{A} ha i crampi: l'agente propone il relax all inclusive sulla panchina. Il ritorno è domani. ¦ Pensione completa."]
       } },
-    "Lo Spaventapasseri": { tag: "",
-      persi: {
-        ok: ["Persi? Il vento fa girare lo spaventapasseri e il braccio di paglia indica a {A} la via giusta.",
-          "{A} si mette in spalla lo spaventapasseri: da lassù i corvi volano sempre sul parcheggio. Basta seguirli."],
-        scappa: ["Giungla fitta: lo spaventapasseri incontra un campo di granturco: è casa sua, ci si pianta e {A} lo saluta."],
-        ferito: ["Lo spaventapasseri indica due strade insieme, una per braccio: {A} le prova entrambe e finisce nel pantano."],
-        male: ["Persi: lo spaventapasseri punta il dito in su: {A} sale sulla collina e la vista è tale che non scende più."]
-      },
-      fiato: {
-        ok: ["{A} crolla: lo spaventapasseri offre il suo ripieno di paglia come cuscino. Morbidissimo, si riparte.",
-          "{A} ha i brividi: lo spaventapasseri presta la sua giacca a quadri, con un bottone e tanto affetto."],
-        scappa: ["Il cappello dello spaventapasseri fa ombra a {A}, poi un corvo se lo porta via: e lui dietro."],
-        ferito: ["Contro la stanchezza lo spaventapasseri offre una spalla: {A} riparte, ma pieno di paglia nel colletto."],
-        male: ["Gambe di gelatina: {A} si appoggia allo spaventapasseri, che si pianta nel terreno. E di lì non si va."]
-      } },
     "Il Gattino": { tag: "",
       persi: {
         ok: ["Terzo giro in tondo: il gattino sente profumo di croccantini, miagola e riporta {A} sul viale del guardiano.",
@@ -4223,36 +3025,6 @@ window.SG_ASTA_DINOSAURI = {
         scappa: ["Passato il singhiozzo di {A} con una zampata, il gattino si allontana: troppo rumore, ciao."],
         ferito: ["Contro i crampi il gattino fa la pasta sulla gamba di {A}: passano, ma i pantaloni sono bucati."],
         male: ["{A} ha le vesciche: il gattino si sdraia sulle scarpe tolte. Impossibile rimetterle, fuga finita."]
-      } },
-    "Il Poeta": { tag: "",
-      persi: {
-        ok: ["Persi: il poeta cerca una rima con «cancello», la grida al vento e l'eco risponde da là. {A} la segue.",
-          "Persi: il poeta ha scritto una poesia su ogni albero: {A} le rilegge al contrario e trova il viale."],
-        scappa: ["Un tramonto sul lago: il poeta si siede a scriverlo, fa un inchino a {A} e non si alza più."],
-        ferito: ["Il poeta guida declamando a occhi chiusi: {A} lo segue fin dentro il cespuglio di more."],
-        male: ["Il poeta trova la strada «del cuore», che gira intorno al lago. {A} si siede sul molo ad aspettare."]
-      },
-      fiato: {
-        ok: ["{A} è giù: il poeta scrive due versi apposta e li legge piano. Nessuno l'aveva mai fatto: si riparte.",
-          "{A} ha il singhiozzo: il poeta recita la sua opera più lunga. Dopo venti strofe il singhiozzo si arrende."],
-        scappa: ["Il poeta passa lo spavento di {A} con una rima, poi vede la luna di giorno e corre a corteggiarla."],
-        ferito: ["Contro la stanchezza il poeta grida un'ode al coraggio: {A} si rialza col sonetto fisso in testa."],
-        male: ["Mal di gambe: il poeta propone una pausa per l'ispirazione. L'ispirazione non arriva e {A} resta lì."]
-      } },
-    "Il Bidello in Pensione": { tag: "",
-      persi: {
-        ok: ["Alberi tutti gemelli: il bidello riconosce le gomme da masticare sugli alberi e {A} le segue fino al viale.",
-          "Frecce e insegne masticate: il bidello suona la campanella, i bambini in gita rispondono e {A} li trova."],
-        scappa: ["Al terzo giro in tondo, il bidello trova una cartaccia per terra, poi un'altra. Segue le cartacce e molla {A}."],
-        ferito: ["Foglie alte e strada sparita: il bidello passa lo straccio sul sentiero bagnato e {A} fa un bel capitombolo."],
-        male: ["Nebbia fitta e nessun viale: il bidello chiude {A} nello sgabuzzino delle scope, pulitissimo, fino all'alba."]
-      },
-      fiato: {
-        ok: ["{A} si scioglie dal caldo: il bidello apre il termos di tè freddo che tiene dagli anni buoni. ¦ Ricetta della segreteria.",
-          "{A} ha fame: il bidello tira fuori dalla tasca il panino della ricreazione, ancora fragrante."],
-        scappa: ["Passata la paura di {A} con un «Silenzio!», il bidello va a sgridare due raptor chiassosi."],
-        ferito: ["Contro il singhiozzo il bidello urla «Chi è stato?»: passa, ma a {A} viene il tic all'occhio."],
-        male: ["{A} ha i crampi: il bidello sistema il banco più comodo e dichiara l'intervallo infinito. ¦ Suona la campanella tra un anno."]
       } },
     "La Coppia che Litiga": { tag: "r",
       persi: {
@@ -4269,66 +3041,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["Contro il singhiozzo la coppia urla all'unisono: passa, ma a {A} fischiano tutte e due le orecchie."],
         male: ["Mal di testa: {A} si mette i tappi e si siede al chiosco. La coppia continua: meglio aspettare lì."]
       } },
-    "Il Mago dei Compleanni": { tag: "",
-      persi: {
-        ok: ["Persi: il mago tira fuori dalla manica cento fazzoletti annodati, uno porta al cancello. {A} segue.",
-          "Nessuna indicazione: il mago lancia una moneta che ricade sempre verso l'uscita. {A} la segue."],
-        scappa: ["Persi, il mago sparisce in una nuvola di coriandoli. Il trucco riesce troppo bene: {A} continua."],
-        ferito: ["Intorno solo foglie: il mago trasforma il sentiero in coriandoli e {A} scivola sul sedere."],
-        male: ["Liane e niente strada: il mago infila {A} nel baule magico, pieno di dolci. La chiave è sparita, pazienza."]
-      },
-      fiato: {
-        ok: ["{A} ha fame: il mago tira fuori dal cappello una torta di compleanno intera, con candeline. ¦ Auguri, intanto.",
-          "{A} ha il fiatone: il mago fa uscire un coniglio che salta davanti e detta il passo."],
-        scappa: ["Passato il singhiozzo di {A} facendo sparire l'orologio, il mago va a cercarlo nel cappello."],
-        ferito: ["Contro i crampi il mago taglia il male con una bacchetta: passa, ma a {A} spuntano le bolle. ¦ Pop."],
-        male: ["{A} ha caldo: il mago fa apparire una tenda magica e ci si resta dentro fino a domattina."]
-      } },
-    "Il Vicino di Ombrellone": { tag: "",
-      persi: {
-        ok: ["Persi? Il vicino d'ombrellone sa sempre dov'è il bar, e il bar è accanto al cancello: {A} lo segue.",
-          "Il vicino ha contato i passi dal parcheggio per lamentarsi col gestore. Li rifà al contrario con {A}."],
-        scappa: ["Il vicino d'ombrellone trova un posto in prima fila sul lago. Stende l'asciugamano e saluta {A}."],
-        ferito: ["Il vicino fa strada aprendo l'ombrellone tra i rami: tutto quello che c'era sopra cade addosso a {A}."],
-        male: ["Il vicino dice che si sta benissimo qui, apre la sdraio e ne passa una a {A}. Si aspetta abbronzandosi."]
-      },
-      fiato: {
-        ok: ["{A} si scioglie dal caldo: il vicino apre la borsa frigo e offre il suo ultimo ghiacciolo. Un gesto raro.",
-          "{A} è senza forze: il vicino cede la sua pasta fredda, quella «che la mia signora fa come nessuno»."],
-        scappa: ["Il vicino rinfresca {A} con lo spruzzino, poi sente «cocco bello!» in lontananza e gli corre dietro."],
-        ferito: ["Per la sete il vicino offre l'aranciata rimasta al sole: {A} riparte con la pancia che gorgoglia."],
-        male: ["Gambe molli: il vicino propone il pisolino del dopopranzo. {A} si sdraia e si sveglia a parco chiuso."]
-      } },
-    "Il Peluche di Dinosauro": { tag: "",
-      persi: {
-        ok: ["Freccia rosicchiata: sul peluche c'è l'etichetta col disegno del negozio. {A} lo riconosce, là in fondo!",
-          "Niente cartelli: un cucciolo scambia il peluche per un fratello e lo guida al viale, con {A} dietro."],
-        scappa: ["Nel fitto della giungla, un cucciolo di dinosauro adotta il peluche e se lo porta via. {A} continua."],
-        ferito: ["Verde dappertutto: {A} usa il peluche per scostare le ortiche, ma le ortiche vincono e le gambe pizzicano."],
-        male: ["Del sentiero neanche l'ombra: {A} si accoccola col peluche sotto un albero, dorme e si risveglia coi soccorsi."]
-      },
-      fiato: {
-        ok: ["{A} ha paura: il peluche si fa abbracciare fortissimo e il cuore torna a posto. ¦ Fa il suo mestiere.",
-          "{A} ha mal di schiena: il peluche fa da cuscino per la pausa e la pausa fa miracoli."],
-        scappa: ["Passato il singhiozzo di {A} strizzando il peluche, un collo lungo lo prende per cuscino e se lo porta via."],
-        ferito: ["Contro i crampi il peluche fa da peso sulla gamba: passano, ma a {A} restano peli ovunque."],
-        male: ["{A} ha la spina nel piede: con il peluche per cuscino si fa un pisolino fino a domani."]
-      } },
-    "L'Appassionato di Selfie": { tag: "",
-      persi: {
-        ok: ["Persi: l'appassionato scorre le foto di stamattina, trova lo sfondo del cancello e rifà la strada con {A}.",
-          "L'appassionato alza il bastone lunghissimo sopra le chiome: nello schermo si vede il viale, e {A} va di là."],
-        scappa: ["Un triceratopo si mette in posa. L'appassionato non resiste: saluta {A} e resta a fare duecento scatti."],
-        ferito: ["L'appassionato guida camminando all'indietro per inquadrarsi: porta {A} proprio sotto la cascata."],
-        male: ["Ultimo 1%: l'appassionato porta {A} al punto panoramico per la foto, poi il telefono si spegne. Si resta."]
-      },
-      fiato: {
-        ok: ["{A} è giù: l'appassionato mostra la foto di stamattina, dove ride come un matto. Torna la voglia.",
-          "{A} trema di paura: l'appassionato mette il filtro con le orecchie da coniglio. Ridere scioglie tutto."],
-        scappa: ["L'appassionato passa la fatica di {A} con la sua barretta, poi insegue la luce perfetta del tramonto."],
-        ferito: ["Contro il singhiozzo l'appassionato spara il flash in faccia a {A}: passa, ma vede pallini verdi."],
-        male: ["{A} si siede: l'appassionato chiede di restare così per la foto perfetta. La luce arriva domani mattina."]
-      } },
     "La Gallina": { tag: "r",
       persi: {
         ok: ["Alberi tutti uguali: la gallina becca una patatina dopo l'altra e porta {A} fino al viale dei chioschi.",
@@ -4344,111 +3056,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["Contro il singhiozzo la gallina becca il naso di {A}: passa, ma il naso diventa un faro. ¦ Si vede da lontano."],
         male: ["{A} ha le vesciche: la gallina si accovaccia in grembo e nessuno osa muoverla. Fino a domani."]
       } },
-    "Il Tifoso con la Trombetta": { tag: "r",
-      persi: {
-        ok: ["Persi? Il tifoso suona, da lontano risponde la trombetta del venditore di bandierine: {A} la segue.",
-          "Strada persa: il tifoso ritrova il coro che cantava entrando: ogni strofa un bivio, e {A} non ne sbaglia uno."],
-        scappa: ["Il tifoso vede una maglia della squadra avversaria tra i rami. Deve discuterne: saluta {A} e va."],
-        ferito: ["Il tifoso guida a colpi di trombetta, e gli pterodattili rispondono scaricando fichi su {A}."],
-        male: ["Persi: il tifoso porta {A} sul tetto del chiosco, «la curva migliore»: la ola non finisce più e si resta."]
-      },
-      fiato: {
-        ok: ["{A} ha le gambe molli: il tifoso fa partire il coro col suo nome. Con un tifo così si riparte.",
-          "Fifa blu: il tifoso avvolge {A} nella sua sciarpa portafortuna, che non lava dai tempi della coppa."],
-        scappa: ["Il tifoso rimette in piedi {A} con un coro, poi sente alla radiolina che c'è un rigore e corre via."],
-        ferito: ["Contro il singhiozzo il tifoso suona la trombetta a un palmo da {A}: passa, resta un orecchio tappato."],
-        male: ["Gambe molli: il tifoso decide che è il quarto d'ora di intervallo. {A} mangia il panino e non riparte più."]
-      } },
-    "Il Giocatore di Videogiochi": { tag: "",
-      persi: {
-        ok: ["Qui è tutto uguale: il giocatore di videogiochi dice «qui c'è il passaggio segreto» e {A} lo trova.",
-          "Frecce e insegne masticate: il giocatore cerca il baule con la mappa e, incredibile, c'è. {A} la legge."],
-        scappa: ["Tra liane tutte uguali, il giocatore trova un angolo con il segnale pieno: riprende la partita e lascia {A}."],
-        ferito: ["Nessun sentiero, solo rami: il giocatore prova il «salto doppio» con {A} e si finisce nella buca."],
-        male: ["Cartelli rosicchiati: il giocatore annuncia «pausa» e tira fuori due console. {A} non si alza più."]
-      },
-      fiato: {
-        ok: ["{A} ha il fiatone: il giocatore fa fare «ricarica energia» e tre respiri. Barra piena. ¦ Livello superato.",
-          "{A} ha fame: il giocatore ha nello zaino una scorta di snack da maratona notturna."],
-        scappa: ["Passati i crampi di {A}, il giocatore scopre che il suo gioco ha un aggiornamento e va a casa."],
-        ferito: ["Contro il singhiozzo il giocatore fa il «combo dei colpetti»: passa, ma a {A} trema il pollice."],
-        male: ["{A} ha le vesciche: il giocatore decreta il «game over», e si aspettano gli elicotteri. ¦ Niente vite extra."]
-      } },
-    "Il Cappello da Ranger Senza Ranger": { tag: "",
-      persi: {
-        ok: ["Il vento porta via il cappello da ranger, che rotola sempre in discesa: {A} lo insegue fino al piazzale.",
-          "Niente sentiero: {A} mette il cappello da ranger e un dinosauro educato, abituato al ranger, indica la strada."],
-        scappa: ["Il cappello vola sulla testa di un collo lungo. Gli sta benissimo, e {A} gli fa ciao con la mano."],
-        ferito: ["Il cappello è largo e cala sugli occhi: {A} lo segue a tentoni e sbatte in una ragnatela gigante."],
-        male: ["Dentro il cappello c'è la mappa del ranger: porta alla sua capanna. {A} entra e aspetta che torni."]
-      },
-      fiato: {
-        ok: ["{A} si scioglie: il cappello, pieno d'acqua del ruscello, diventa una doccia. Il ranger sarebbe fiero.",
-          "{A} ha paura: con il cappello in testa si sente ranger, e i ranger non mollano mai. Si riparte."],
-        scappa: ["Il cappello fa fresco a {A}, poi un raptor lo ruba e sfila per la giungla con la fibbia al vento."],
-        ferito: ["Il cappello sudato del ranger sveglia {A} con l'odore: si scatta subito, ma con un prurito in testa."],
-        male: ["{A} si mette il cappello sugli occhi per cinque minuti. Così comodo che si dorme fino a sera."]
-      } },
-    "L'Assicuratore": { tag: "",
-      persi: {
-        ok: ["Tutto verde uguale: la polizza dell'assicuratore ha una mappa a pagina 40. {A} la segue e ritrova il viale.",
-          "Nessuna indicazione: l'assicuratore chiama il numero verde e una voce guida {A} fino al viale."],
-        scappa: ["Coi cartelli spariti, l'assicuratore vede un turista che si graffia: occasione! Lo segue e lascia {A}."],
-        ferito: ["Mappa persa: l'assicuratore fa compilare il modulo «rami in faccia» a {A}. Con un ramo in faccia."],
-        male: ["Mappa persa: l'assicuratore spiega che «fermi si è coperti» e {A} si pianta sulla panchina, felice."]
-      },
-      fiato: {
-        ok: ["{A} non ce la fa più: l'assicuratore tira fuori il kit di primo soccorso compreso nel premio. ¦ Era in pagina 12.",
-          "{A} ha paura: l'assicuratore legge che il danno da T-Rex è coperto. Calma immediata."],
-        scappa: ["Passata la spina nel piede di {A} con il cerotto, l'assicuratore va a vendere una polizza a un raptor."],
-        ferito: ["Contro il singhiozzo l'assicuratore mostra il premio annuale: passa, ma a {A} gira la testa."],
-        male: ["{A} ha caldo: l'assicuratore fa firmare il «riposo coperto» sulla panchina per tutta la notte. ¦ Franchigia zero."]
-      } },
-    "Il Pesce Rosso nella Boccia": { tag: "",
-      persi: {
-        ok: ["Persi: il pesce rosso si agita solo quando sente la fontana del viale. {A} va di là con la boccia in braccio.",
-          "{A} alza la boccia al sole: il vetro fa un arcobaleno che punta al sentiero. Il pesce approva."],
-        scappa: ["Il pesce rosso vede un laghetto pieno di pesci rossi: salta fuori e saluta {A} con la coda."],
-        ferito: ["La boccia sciaborda e {A} scivola sulle gocce: il pesce rosso sta benone, il sedere meno."],
-        male: ["Il pesce vuole vedere un acquario: {A} lo porta in un chiosco, che si chiude a chiave fino a domani."]
-      },
-      fiato: {
-        ok: ["{A} bolle dal caldo: il pesce rosso dà un colpo di coda e schizza proprio in faccia. ¦ Che gesto.",
-          "{A} trema: guarda il pesce girare piano, piano, piano, e il cuore prende lo stesso ritmo."],
-        scappa: ["Mentre {A} riprende fiato, il pesce trova un castello di sassi nella fontana e non torna in boccia."],
-        ferito: ["{A} appoggia la fronte alla boccia fresca: il caldo passa, resta un bel cerchio rosso."],
-        male: ["{A} si siede con la boccia in grembo: alzarsi vorrebbe dire rovesciarla. Si aspetta lì."]
-      } },
-    "La Statua del Fondatore": { tag: "",
-      persi: {
-        ok: ["Persi: la statua del fondatore punta il dito verso l'ingresso, come fa da sempre. {A} si fida e arriva.",
-          "{A} spinge la statua in discesa: scivola fino al viale come uno slittino e la strada è trovata."],
-        scappa: ["La statua vede il suo vecchio piedistallo vuoto, ci risale e non scende più. {A} va avanti."],
-        ferito: ["La statua indica la via col braccio teso: {A} guarda lontano e ci sbatte contro con la fronte."],
-        male: ["Sotto la statua c'è il salotto segreto del fondatore: {A} si mette in poltrona e non riparte."]
-      },
-      fiato: {
-        ok: ["{A} si scioglie: la statua è rimasta all'ombra, fresca come un frigo, e si lascia abbracciare.",
-          "{A} non ne ha più: la targa della statua dice «Avanti sempre», e tanto basta per ripartire."],
-        scappa: ["Arriva il furgone dei restauri e carica la statua per lucidarla: {A} la saluta con la mano."],
-        ferito: ["{A} si gratta la schiena sul naso della statua: il prurito passa, resta un bel graffietto."],
-        male: ["{A} si siede ai piedi della statua ad aspettare i soccorsi. In fatto di stare fermi, ha un maestro."]
-      } },
-    "Il Ragazzo dei Volantini": { tag: "",
-      persi: {
-        ok: ["Persi: il ragazzo ha seminato volantini per tutto il viale stamattina, e {A} li segue a ritroso.",
-          "Il ragazzo gira l'ultimo volantino: sul retro c'è la pizzeria con la piantina. {A} trova la strada."],
-        scappa: ["Il ragazzo vede una comitiva con le mani libere: quaranta volantini! Molla {A} e le corre incontro."],
-        ferito: ["Il ragazzo infila volantini nel colletto di {A} «per promozione»: si trova la via, ma prude tutto."],
-        male: ["Il volantino è stampato storto: {A} arriva al ristorante, ordina il menù da dodici portate e addio fuga."]
-      },
-      fiato: {
-        ok: ["{A} si scioglie: il ragazzo piega cento volantini a ventaglio e ne esce un'arietta di montagna.",
-          "{A} non ne può più: il ragazzo regala il suo buono «una granita gratis». Lo teneva per sé. ¦ Commovente."],
-        scappa: ["Il ragazzo disseta {A} e guarda l'orologio: alle sei distribuiscono la paga. Scappa via come un razzo."],
-        ferito: ["{A} sbadiglia: il ragazzo sventola i volantini in faccia. Il sonno vola via tra starnuti a raffica."],
-        male: ["{A} ha i crampi: il ragazzo fa un materasso coi volantini avanzati. Tremila pagine, comodissimo: fine."]
-      } },
     "Il Tartarugone": { tag: "",
       persi: {
         ok: ["Persi: il tartarugone ha cent'anni e ricorda la strada di quando il viale non c'era. {A} lo segue.",
@@ -4463,21 +3070,6 @@ window.SG_ASTA_DINOSAURI = {
         scappa: ["Il tartarugone rinfresca {A} con uno spruzzo di pozza, poi ricorda un appuntamento del 1950 e va."],
         ferito: ["{A} ha caldo: il tartarugone scrolla il fango, che finisce in un occhio. Fresco, ma si vede a metà."],
         male: ["{A} ha i crampi: si appoggia al guscio, il tartarugone si addormenta e non si muove per due giorni."]
-      } },
-    "La Suocera": { tag: "",
-      persi: {
-        ok: ["Persi: la suocera dice «di là no, lo so io», così si va proprio di là. {A} trova il viale.",
-          "La suocera riconosce la macchia di gelato su una panchina: «L'avevo detto!». E {A} è sul viale."],
-        scappa: ["La suocera vede sul trenino la cugina che le deve una ricetta. Molla {A} senza nemmeno salutare."],
-        ferito: ["La suocera fa strada commentando ogni passo: a {A} fischiano le orecchie per un chilometro."],
-        male: ["La suocera attacca la ricetta del brodo dalla panchina. Alzarsi è maleducazione: {A} resta."]
-      },
-      fiato: {
-        ok: ["{A} ha fame: la suocera borbotta «sei pelle e ossa» e apre tre porzioni di lasagne. ¦ Ancora calde.",
-          "{A} trema: la suocera, per la prima volta senza dire niente, mette la mano sulla fronte. Passa tutto."],
-        scappa: ["La suocera rimette in sesto {A} col brodo, poi ricorda il ferro da stiro acceso e schizza a casa."],
-        ferito: ["Contro i brividi la suocera infila a {A} la maglia di lana: caldo sì, ma prurito fino ai piedi."],
-        male: ["{A} ha le gambe molli: la suocera porta un cuscino e ordina riposo. Senza permesso non si esce."]
       } },
     "Il Navigatore del 1998": { tag: "",
       persi: {
@@ -4509,66 +3101,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["L'amico immaginario sveglia {A} con un «BU!»: il salto è tale che si sbatte un ginocchio."],
         male: ["L'amico immaginario propone a {A} il gioco delle statue. Lui non perde mai: si resta lì immobili."]
       } },
-    "Il Campione di Nascondino": { tag: "",
-      persi: {
-        ok: ["Persi: il campione infila {A} nel suo cunicolo segreto, che sbuca dritto sul viale. ¦ Mai rivelato.",
-          "Il campione grida «Tana!» a un cartello nascosto tra le liane: c'è scritto «Viale», e {A} esulta."],
-        scappa: ["Il campione vede un tronco cavo perfetto. Ci entra, fa «shh» a {A} e non si fa più trovare."],
-        ferito: ["Il campione porta {A} per la via più segreta, tra i rovi: si passa con le braccia tutte graffiate."],
-        male: ["Il campione nasconde {A} nel cassone della sabbia. Così bene che i soccorsi ci mettono due giorni."]
-      },
-      fiato: {
-        ok: ["{A} trema: il campione fa contare piano fino a cento. A cinquanta la paura è già passata.",
-          "{A} è senza fiato: il campione trova un angolo d'ombra segretissimo e lì il respiro torna."],
-        scappa: ["Appena {A} si riposa, il campione sente contare «uno, due, tre» e corre a nascondersi."],
-        ferito: ["Il campione urla «Tana libera tutti!» in faccia a {A}: il sonno scappa, fischiano le orecchie."],
-        male: ["{A} vuole fermarsi: il campione sceglie l'armadio del custode e chiude a chiave. Nascondiglio da record."]
-      } },
-    "Lo Zio col Cappellino Storto": { tag: "r",
-      persi: {
-        ok: ["Persi: lo zio gira il cappellino, «modalità seria», e fiuta il sentiero giusto per {A}. ¦ Funziona.",
-          "Lo zio ritrova la gomma da masticare attaccata all'andata: da lì {A} riconosce la strada."],
-        scappa: ["Lo zio trova dei ragazzi con lo stereo: deve spiegare loro la musica vera. Saluta {A} e va."],
-        ferito: ["Lo zio presta a {A} il cappellino portafortuna: la via si trova, ma la testa prude fino a sera."],
-        male: ["La «scorciatoia da ragazzo» dello zio porta a una grigliata: {A} si siede col piatto e addio fuga."]
-      },
-      fiato: {
-        ok: ["{A} ha i crampi: lo zio fa il massaggio «da spogliatoio», due pacche, e nessuno sa perché ma passa.",
-          "{A} ha il morale a terra: lo zio fa il trucco del pollice che si stacca. Si riparte ridendo."],
-        scappa: ["Lo zio sfama {A} col panino al salame, poi si ricorda della partita al bar e scappa di corsa."],
-        ferito: ["Lo zio apre la lattina agitata per rinfrescare {A}: il getto va nel naso, frizzante fino a sera."],
-        male: ["{A} ha il fiatone: lo zio stende due sdraio al sole e apre il cruciverba. Si resta fino a sera."]
-      } },
-    "Il Cantante da Doccia": { tag: "r",
-      persi: {
-        ok: ["Persi: il cantante lancia un acuto, l'eco risponde dalle docce del viale e {A} va di là.",
-          "Il cantante segue l'acustica fino ai bagni del parco, dove c'è la cartina appesa. {A} la legge."],
-        scappa: ["Il cantante trova una cascata con l'acustica da teatro. Si toglie le scarpe e saluta {A} con un acuto."],
-        ferito: ["Il cantante canta «a destra!» in falsetto a un centimetro da {A}: la via si trova, l'orecchio no."],
-        male: ["Il cantante sale sul tetto delle docce per cantare meglio. {A} sale ad applaudire: non si scende."]
-      },
-      fiato: {
-        ok: ["{A} non ride più: il cantante fa il tormentone dell'estate stonatissimo, e dal ridere passa tutto.",
-          "{A} ha caldo: il cantante apre una doccia tra le piante e ci canta sotto. ¦ Fresco e concerto."],
-        scappa: ["Il cantante calma {A} con un acuto dolcissimo, poi sente «karaoke» in fondo al viale e sparisce."],
-        ferito: ["{A} sbadiglia: il cantante attacca il do di petto. Addio sonno, con brividi fino alle orecchie."],
-        male: ["{A} ha i crampi: il cantante inizia l'album completo, bis compresi. Finché non finisce si sta lì."]
-      } },
-    "L'Indovina del Luna Park": { tag: "",
-      persi: {
-        ok: ["Persi: l'indovina guarda la sfera, vede «un tetto rosso», è il chiosco del viale. {A} ci va.",
-          "L'indovina pesca la carta del Sole: a sinistra c'è il sole vero, e {A} ritrova il viale."],
-        scappa: ["Nella sfera l'indovina vede la fila davanti alla sua tenda. Si scusa con {A} e corre dai clienti."],
-        ferito: ["L'indovina avvisa {A}: «Occhio al naso!», poi lascia andare un ramo. Predizione esatta."],
-        male: ["L'indovina legge nella mano di {A} «lunga pausa» e apre due sgabelli. Al destino non si scappa."]
-      },
-      fiato: {
-        ok: ["{A} ha paura: l'indovina gira la carta più bella del mazzo, «Ce la farai», e le gambe tornano.",
-          "{A} ha fame: l'indovina sorride «lo sapevo» e tira fuori il panino preparato stamattina."],
-        scappa: ["L'indovina ridà coraggio a {A}, poi prevede il suo autobus tra un minuto. Stavolta ci prende."],
-        ferito: ["{A} non ha voglia: l'indovina sventola l'incenso. Si riparte di corsa, ma tossendo nuvole viola."],
-        male: ["{A} chiede quanto manca: l'indovina dice che le stelle non vogliono altri passi. E non cambiano idea."]
-      } },
     "Il Cane Robot Scarico": { tag: "",
       persi: {
         ok: ["Persi: il cane robot si accende un minuto, abbaia «VIALE» e punta il muso. {A} fa in tempo.",
@@ -4583,21 +3115,6 @@ window.SG_ASTA_DINOSAURI = {
         scappa: ["Il cane robot consola {A}, poi entra in risparmio energetico sotto un sasso. Buonanotte."],
         ferito: ["{A} ciondola: il cane robot abbaia a tutto volume. Sveglia, ma con un orecchio tappato."],
         male: ["Il cane robot si spegne sulle ginocchia di {A}, pesante come un frigo: si aspettano i soccorsi."]
-      } },
-    "La Matita col Dinosauro": { tag: "",
-      persi: {
-        ok: ["Persi: la matita rotola dal palmo di {A} in discesa, e in fondo alla discesa c'è il viale.",
-          "{A} disegna con la matita la strada sul biglietto, e disegnando le svolte tornano in mente."],
-        scappa: ["Un piccolo raptor vede la matita col dinosauro, la crede un fratellino e la porta via a {A}."],
-        ferito: ["{A} mette la matita dietro l'orecchio per pensare: la strada si trova, la punta punge."],
-        male: ["La mappa a matita ha un errore: {A} finisce sull'isola del laghetto a colorarla fino a sera."]
-      },
-      fiato: {
-        ok: ["{A} non ne può più: con la matita scrive «quasi arrivati» sulla mano, e ci crede. ¦ Autostima.",
-          "{A} trema di paura: con la matita disegna al T-Rex due orecchie da coniglio. Il terrore passa."],
-        scappa: ["La matita scivola di mano a {A}, finisce nel fiume e se ne va galleggiando col suo dinosauro."],
-        ferito: ["{A} si gratta il prurito con la matita: troppa foga, e resta un graffio a forma di dinosauro."],
-        male: ["{A} ha le gambe molli: con la matita si mette a colorare il dépliant del parco, e non si stacca più."]
       } },
     "Il Pigro in Amaca": { tag: "",
       persi: {
@@ -4628,21 +3145,6 @@ window.SG_ASTA_DINOSAURI = {
         scappa: ["Il piccione tira su il morale a {A}, poi trova un cono gelato per terra. Arrivederci e grazie."],
         ferito: ["{A} si addormenta in piedi: il piccione becca il lobo. Sveglia immediata, lobo rosso."],
         male: ["{A} ha le gambe stanche: il piccione si addormenta sullo zaino. Svegliarlo no, quindi si aspetta."]
-      } },
-    "La Sposa in Viaggio di Nozze": { tag: "",
-      persi: {
-        ok: ["Persi: la sposa cerca il chiosco delle foto di nozze di stamattina, che sta sul viale. {A} la segue.",
-          "La sposa ha seminato riso dallo strascico fin dal mattino: {A} lo segue a ritroso. ¦ Auguri."],
-        scappa: ["La sposa sente il marito urlare dal trenino «Amore, la torta!». Alza lo strascico e ciao {A}."],
-        ferito: ["La sposa apre la strada con lo strascico che gira di colpo: {A} inciampa e finisce tra le felci."],
-        male: ["La sposa porta {A} nella suite del parco, compresa nel viaggio. Il servizio in camera non finisce."]
-      },
-      fiato: {
-        ok: ["{A} piange dalla stanchezza: la sposa presta il fazzoletto ricamato e un confetto. Si riparte.",
-          "{A} ha un caldo da forno: la sposa stende il velo tra due rami per fare ombra. Il velo di nozze!"],
-        scappa: ["La sposa rimette in forma {A} coi confetti, poi vede il fotografo del viaggio e corre in posa."],
-        ferito: ["{A} sbadiglia: la sposa lancia il bouquet in faccia. Addio sonno, buongiorno naso gonfio."],
-        male: ["{A} ha le scarpe strette: la sposa si toglie i tacchi e invita a fare lo stesso. Fuga finita, che bello."]
       } },
     "Il Cartello che Gira col Vento": { tag: "",
       persi: {
@@ -5080,21 +3582,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["I raptor corrono tutti verso il pigolio, proprio passando sopra i piedi di {A}."],
         male: ["I raptor credono che {A} nasconda il piccolo e fanno la guardia: si sta lassù in torre, con bella vista."]
       } },
-    "Specchio Gigante": { tag: "",
-      trex: {
-        ok: ["Davanti al T-Rex {A} alza lo specchio: vede un rivale, fa la faccia cattiva e litiga da solo.",
-          "Il T-Rex incontra il suo riflesso, portato da {A}: si aggiusta il ciuffo, soddisfatto, e va a spasso."],
-        perde: ["Il T-Rex manda lo specchio in mille pezzi con una testata, poi se ne va pensieroso. {A} continua."],
-        ferito: ["{A} regge lo specchio davanti al T-Rex per dieci minuti: le braccia diventano due spaghetti. ¦ Al dente."],
-        male: ["Il T-Rex si innamora nello specchio: {A} ci sta dietro, all'ombra, con un libro, e non ha più fretta."]
-      },
-      raptor: {
-        ok: ["Sei raptor attorno a {A}, che alza lo specchio: ne contano dodici, si spaventano e tornano a casa. ¦ Matematica.",
-          "I raptor vedono i loro musi nello specchio di {A} e fanno le smorfie a turno, senza più badare ad altro."],
-        perde: ["I raptor si portano via lo specchio, fermandosi ogni tre passi ad ammirarsi. {A} fila via."],
-        ferito: ["Lo specchio riflette il sole in faccia a {A} mentre i raptor guardano: macchie verdi davanti agli occhi."],
-        male: ["I raptor rompono lo specchio e cercano {A}, che dalle tribune non scende più: si vede tutto il parco."]
-      } },
     "Chilometro di Salsiccia": { tag: "",
       trex: {
         ok: ["Il T-Rex davanti: {A} lega un capo della salsiccia a un palo lontano e lui la segue morso dopo morso.",
@@ -5185,36 +3672,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["Nella calca sul cinghiale un raptor dà una culata a {A}: fianco blu e passo da granchio."],
         male: ["I raptor esigono il bis: {A} gira lo spiedo al forno del villaggio, col grembiule, e ci prende gusto."]
       } },
-    "Cannone Sparacoriandoli": { tag: "r",
-      trex: {
-        ok: ["Il T-Rex punta dritto: {A} spara il cannone e lui resta a bocca aperta sotto la nevicata colorata.",
-          "Botto in faccia al T-Rex! Il cannone di {A} lo fa sembrare una torta: corre a guardarsi nel fiume."],
-        perde: ["Il T-Rex infila il piede nel cannone di {A} e se ne va con la scarpa più rumorosa del parco."],
-        ferito: ["Il rinculo del cannone contro il T-Rex fa fare a {A} due capriole all'indietro: gira ancora tutto."],
-        male: ["Finita la salva, il T-Rex aspetta il bis: {A} sale sulla torre dei pompieri a cercare coriandoli e ci resta."]
-      },
-      raptor: {
-        ok: ["Sei raptor attorno a {A}: parte il cannone e loro saltano ad acchiappare i pezzetti uno per uno.",
-          "Cannonata di {A}: i raptor spariscono sotto un mucchio di coriandoli. Si vedono solo le code."],
-        perde: ["I raptor scoprono la leva del cannone di {A} e se lo trascinano via per sparare a turno in collina."],
-        ferito: ["{A} sbircia nel cannone tra i raptor: una raffica di coriandoli nel naso e partono dieci starnuti."],
-        male: ["Il cannone fa un botto e i raptor credono sia Capodanno: {A} brinda con loro in terrazza fino a domani."]
-      } },
-    "Orchestra Registrata": { tag: "r",
-      trex: {
-        ok: ["Il T-Rex ruggisce: {A} preme play e parte un valzer a volume altissimo. Lui fa l'inchino e balla via.",
-          "Violini a manetta davanti al T-Rex: {A} alza il volume e lui si mette a dirigere con le braccine."],
-        perde: ["Il T-Rex porta l'altoparlante di {A} all'orecchio e se ne va fino alla valle per non perdere una nota."],
-        ferito: ["Sul gran finale parte un colpo di piatti: {A} salta un metro e atterra sul sedere."],
-        male: ["Dopo il valzer, il T-Rex esige l'opera intera: {A} la ascolta accanto a lui dal palco del teatrino."]
-      },
-      raptor: {
-        ok: ["Sei raptor in agguato: {A} fa partire la marcia trionfale e loro sfilano in parata, petto in fuori.",
-          "{A} passa al brano dolcissimo: i raptor si abbracciano tra le felci e non vedono nient'altro."],
-        perde: ["I raptor si contendono la cassa di {A}, litigano per il volume e la portano nella giungla."],
-        ferito: ["{A} cambia traccia di colpo tra i raptor: acuto di soprano nell'orecchio."],
-        male: ["Il branco vuole altra musica: {A} agita la bacchetta sulla pedana e non può più scendere."]
-      } },
     "Vassoio di Lasagne per Cento": { tag: "",
       trex: {
         ok: ["Il T-Rex sbarra la strada: {A} scopre il vassoio di lasagne e lui si tuffa sul primo strato. ¦ Domenica.",
@@ -5229,21 +3686,6 @@ window.SG_ASTA_DINOSAURI = {
         perde: ["Sei raptor sollevano agli angoli il vassoio di {A} e lo portano via come una barella."],
         ferito: ["Nella ressa sulle lasagne un raptor scodella un quadrato di pasta fumante sulla testa di {A}."],
         male: ["Cento porzioni durano: {A} aspetta la fine del pranzo sul ponte del laghetto, e il ponte diventa casa."]
-      } },
-    "Fontana di Cioccolato": { tag: "",
-      trex: {
-        ok: ["Il T-Rex arriva affamato: {A} accende la fontana e lui ci mette la lingua sotto, a occhi chiusi.",
-          "C'è il T-Rex: {A} intinge un ramo nella fontana e lui se lo lecca come un gelato gigante."],
-        perde: ["Il T-Rex resta col testone incastrato nella fontana di {A} e va via così, gocciolando cioccolato."],
-        ferito: ["Il T-Rex assaggia la fontana e un fiotto caldo centra {A}: naso rosso sotto il cioccolato."],
-        male: ["Senza fonduta il T-Rex non si muove: {A} scioglie tavolette nella pasticceria del parco."]
-      },
-      raptor: {
-        ok: ["Branco in cerca di merenda: {A} accende la fontana e sei musi si mettono in coda.",
-          "I raptor si sporcano di cioccolato e scivolano l'uno sull'altro: {A} intanto passa tra le code."],
-        perde: ["I raptor trascinano la fontana di {A} in mezzo alla valle e ci fanno il bagno di fango dolce."],
-        ferito: ["Un raptor scrolla il cioccolato addosso a {A}, che ci scivola e rimedia un bernoccolo goloso."],
-        male: ["Cioccolata calda per tutto il branco: {A} sta ai fornelli del bar, mescola e mescola."]
       } },
     "Pattuglia di Droni Luminosi": { tag: "",
       trex: {
@@ -5305,21 +3747,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["Un raptor urta l'aragosta, che si vendica con la chela sul lobo dell'orecchio di {A}."],
         male: ["Ai raptor è venuta voglia di pesce: {A} getta la rete dalla banchina e ci passa la settimana."]
       } },
-    "Schermo del Cinema all'Aperto": { tag: "",
-      trex: {
-        ok: ["Passi di T-Rex: {A} accende lo schermo con un documentario sul brodo di ossa e lui si siede in prima fila.",
-          "Sullo schermo di {A} compare un T-Rex alto dieci metri: quello vero si fa piccolo e se la svigna."],
-        perde: ["Il T-Rex si butta nel film di {A} per abbracciare l'attrice: resta il telo col buco a forma di T-Rex."],
-        ferito: ["{A} guarda lo schermo da troppo vicino per controllare il T-Rex: ora vede a quadretti."],
-        male: ["Finito il film, il T-Rex pretende il secondo tempo: {A} fa girare pellicole in cabina fino a mattina."]
-      },
-      raptor: {
-        ok: ["Occhi gialli dappertutto: sullo schermo di {A} passa una farfalla enorme e i raptor le saltano dietro.",
-          "{A} mette un western: i raptor tifano per i cavalli e non si girano più nemmeno per un panino."],
-        perde: ["I raptor trovano morbido il telo di {A}, lo tirano giù e se lo portano via per farci il lettone."],
-        ferito: ["Buio in sala e raptor in platea: {A} inciampa nel cavo del cinema e zoppica fino ai titoli di coda."],
-        male: ["Maratona per raptor: {A} si stende sulle sedie a sdraio del cinema e al terzo film si appisola."]
-      } },
     "Montagna di Polpette": { tag: "",
       trex: {
         ok: ["Il T-Rex ringhia: {A} dà una spinta alla montagna di polpette e lui le segue giù come palline.",
@@ -5379,21 +3806,6 @@ window.SG_ASTA_DINOSAURI = {
         perde: ["Un raptor scambia i petardi di {A} per una collana e li porta via: il branco va ad ammirarla."],
         ferito: ["La raffica saltella tra i raptor e {A} si mette a ballare sui botti: i piedi bruciano un po'."],
         male: ["I raptor spaventati corrono ovunque: {A} si rifugia in cima alle gradinate e lì aspetta i soccorsi."]
-      } },
-    "Lampo Accecante da Fotografo": { tag: "",
-      trex: {
-        ok: ["Il T-Rex sbuca: flash! {A} scatta e lui, abbagliato, fa tre passi indietro e cambia strada.",
-          "C'è il T-Rex: {A} dice «sorridi», scatta il lampo e lui si mette in posa ad aspettare il bis."],
-        perde: ["Il T-Rex acchiappa il flash di {A} coi denti e se ne va sparando lampi dalla bocca."],
-        ferito: ["Il lampo di {A} rimbalza sul dente lucido del T-Rex e torna indietro: macchie verdi negli occhi."],
-        male: ["Il T-Rex ha scoperto le pose: {A} fa scatti su scatti nello studio del fotografo del parco."]
-      },
-      raptor: {
-        ok: ["Sei raptor in posa minacciosa: {A} scatta e restano a battere le palpebre, stralunati.",
-          "Raffica di lampi di {A}: i raptor credono a un temporale e corrono nella grotta più vicina."],
-        perde: ["Un raptor vanitoso si porta via il flash di {A} per farsi i ritratti nel bosco, mille pose."],
-        ferito: ["Un lampo al momento sbagliato tra i raptor: {A} sbatte contro un tronco."],
-        male: ["Foto di famiglia con venti cugini raptor: uno è sempre mosso e {A} resta a scattare per giorni."]
       } },
     "Kebab Intero": { tag: "",
       trex: {
@@ -5695,21 +4107,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["{A} apre il barattolo tra i raptor, che glielo tirano: burro d'arachidi fino ai gomiti."],
         male: ["I raptor annusano le mani di {A} in cerca di burro d'arachidi: sul terrazzo del bar ci si ferma, al fresco."]
       } },
-    "Palla da Discoteca": { tag: "r",
-      trex: {
-        ok: ["Il T-Rex davanti: {A} fa girare la palla al sole e lui insegue i puntini luminosi sull'erba.",
-          "La palla di {A} manda luci ovunque: il T-Rex crede di essere a una festa e si mette a ballare."],
-        perde: ["Il T-Rex dà una testata alla palla e resta a guardare i pezzetti brillare. {A} fila verso il cancello."],
-        ferito: ["{A} punta i riflessi sul T-Rex ma ne prende uno in pieno: occhi abbagliati per un'ora."],
-        male: ["Il T-Rex vuole un lento sotto la palla: {A} sale sul palco più alto e lassù balla fino a sera."]
-      },
-      raptor: {
-        ok: ["I raptor in cerchio: {A} appende la palla a un ramo e si scatena un ballo di gruppo.",
-          "Branco di raptor! La palla di {A} li specchia in mille pezzi e loro credono di essere in troppi."],
-        perde: ["I raptor fanno rotolare la palla giù per la discesa, rincorrendo ogni bagliore. {A} manda i saluti e va."],
-        ferito: ["Un raptor fa girare la palla troppo forte e {A} si ritrova con il capogiro e una scarpa in mano."],
-        male: ["Il branco non smette di ballare sotto la palla: {A} fa il deejay nella cabina e non stacca più."]
-      } },
     "Tamburo": { tag: "r",
       trex: {
         ok: ["Il T-Rex avanza pestando: {A} tiene il ritmo sul tamburo e lui si mette a marciare a tempo. ¦ Sissignore.",
@@ -5739,51 +4136,6 @@ window.SG_ASTA_DINOSAURI = {
         perde: ["Un raptor prende un calzino, gli altri l'altro, e scappano a fare la guerra dei calzini. {A} trova il varco."],
         ferito: ["Un raptor rilancia il calzino a {A}: dritto in faccia, lì resta il profumo."],
         male: ["I raptor capiscono da dove vengono i calzini e fanno la fila: {A} sale sul mulino e ci resta al fresco."]
-      } },
-    "Pupazzo a Molla": { tag: "",
-      trex: {
-        ok: ["Il T-Rex infila il naso nella scatola di {A}: salta fuori il pupazzo e lui fa un balzo e scappa.",
-          "{A} molla il pupazzo sul sentiero: il T-Rex ride fino a sdraiarsi a pancia in su. ¦ Pubblico facile."],
-        perde: ["Il T-Rex si mette il pupazzo a molla sul naso e se ne va saltellando. {A} prosegue per la sua via."],
-        ferito: ["Il pupazzo a molla scatta in anticipo davanti al T-Rex: a {A} resta un naso rosso da pagliaccio."],
-        male: ["Il T-Rex vuole rivedere il pupazzo cento volte: nel chiosco {A} carica la molla, e si diverte pure."]
-      },
-      raptor: {
-        ok: ["I raptor curiosi si avvicinano alla scatola di {A}: boing! Via di corsa, con la coda dritta.",
-          "{A} apre il pupazzo tra i raptor: loro fanno a turno per spingerlo giù e farlo saltare su."],
-        perde: ["I raptor afferrano il pupazzo per la molla e lo portano via a rimbalzi: {A} scantona."],
-        ferito: ["{A} fa saltare il pupazzo per spaventare i raptor e si spaventa pure: singhiozzo fino a sera."],
-        male: ["I raptor smontano il pupazzo a molla e fissano {A}, che dal tetto del parcheggio non ha voglia di scendere."]
-      } },
-    "Sacco di Patate": { tag: "",
-      trex: {
-        ok: ["Il T-Rex avanza: {A} rovescia le patate e lui ci scivola sopra come su biglie. ¦ Che figura.",
-          "Davanti al T-Rex {A} tira una patata alla volta: lui le prende al volo e se le porta in guancia."],
-        perde: ["Il T-Rex si butta il sacco in spalla e se ne va come un fattore. Campo libero: {A} saluta e sfila."],
-        ferito: ["{A} solleva il sacco di patate davanti al T-Rex e la schiena resta a forma di banana."],
-        male: ["Il T-Rex vuole le patate fritte: {A} si piazza in friggitoria a cuocerle, tranquillamente, fino a domani."]
-      },
-      raptor: {
-        ok: ["Raptor in cerchio: {A} fa rotolare patate tra le zampe e loro cadono uno dopo l'altro.",
-          "I raptor attaccano: {A} infila il sacco sulla testa del capo e gli altri ridono fino a sedersi."],
-        perde: ["I raptor giocano a bocce con le patate e se ne vanno tirandole sempre più in là. {A} imbuca il sottopasso."],
-        ferito: ["Nel fuggi fuggi dei raptor una patata rimbalza sul ginocchio di {A}."],
-        male: ["Finite le patate, il capo raptor vuole il bis: {A} si siede sul serbatoio dell'acqua e non ha fretta."]
-      } },
-    "Lanterna di Carta": { tag: "",
-      trex: {
-        ok: ["Il T-Rex sbuca dal buio delle felci: {A} fa dondolare la lanterna e lui la segue come una lucciola.",
-          "{A} appende la lanterna a un ramo: il T-Rex resta a guardarla e diventa tutto romantico. ¦ Cercasi fidanzata."],
-        perde: ["Il T-Rex soffia sulla lanterna e la carta vola fino al lago: lui la segue, {A} se la squaglia."],
-        ferito: ["{A} fa danzare la lanterna davanti al T-Rex e si brucia la punta del naso con la candelina."],
-        male: ["Il vento spegne la lanterna e il T-Rex brontola: {A} sale sul gazebo e ci resta a contare le lucciole."]
-      },
-      raptor: {
-        ok: ["I raptor in cerchio: {A} accende la lanterna e le ombre cinesi li fanno scappare dietro a un coniglio.",
-          "{A} lancia la lanterna in alto: i raptor la guardano volare a bocca aperta, senza più muoversi."],
-        perde: ["Un raptor indossa la lanterna e il branco lo segue come un faro: {A} va dalla parte opposta."],
-        ferito: ["{A} sventola la lanterna tra i raptor e si ritrova la cera dentro una scarpa. ¦ Calzino su misura."],
-        male: ["I raptor spengono la lanterna: {A} trova al buio un albero con l'amaca e da lì non si muove."]
       } },
     "Gelato a Cinque Palline": { tag: "",
       trex: {
@@ -5815,21 +4167,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["{A} si china sul trenino e un raptor per gioco cala il cappello fin sul mento. ¦ Buio pesto."],
         male: ["Il fischio del trenino richiama i cugini raptor: {A} sale sul tetto e ci resta a fare da capostazione."]
       } },
-    "Bolle di Sapone": { tag: "",
-      trex: {
-        ok: ["Il T-Rex sul sentiero: {A} soffia bolle e lui tenta di scoppiarle con le braccine troppo corte.",
-          "Davanti al T-Rex {A} fa una bolla enorme: lui ci si vede riflesso e si saluta."],
-        perde: ["Il T-Rex beve il flaconcino di sapone e comincia a fare bolle da solo, felice. {A} va oltre con un sorrisone."],
-        ferito: ["{A} soffia troppo forte per il T-Rex: sapone negli occhi e lacrime per un chilometro."],
-        male: ["Il T-Rex vuole bolle a non finire: {A} continua a soffiare dall'altalena, con gran piacere di tutti e due."]
-      },
-      raptor: {
-        ok: ["Raptor in cerchio: {A} li riempie di bolle e loro le inseguono beccandosi a vicenda.",
-          "I raptor attaccano: {A} fa una nuvola di bolle e loro, persi, urtano gli alberi."],
-        perde: ["I raptor rovesciano il sapone, si fanno il bagno e scivolano via in trenino. {A} alza i tacchi."],
-        ferito: ["I raptor schizzano il sapone sul sentiero e {A} fa una scivolata con la schiena."],
-        male: ["Finite le bolle, i raptor protestano: {A} si sistema nella vasca del museo, con la schiuma, e non esce."]
-      } },
     "Cassetta di Uova": { tag: "",
       trex: {
         ok: ["Il T-Rex chiude la via: {A} gli posa accanto un uovo della cassetta e lui, commosso, si siede a covarlo.",
@@ -5844,21 +4181,6 @@ window.SG_ASTA_DINOSAURI = {
         perde: ["I raptor portano via la cassetta di uova in punta di zampe, attentissimi. {A} se la svigna."],
         ferito: ["{A} tira le uova ai raptor per distrarli, ma il vento le riporta indietro: maglietta a chiazze gialle."],
         male: ["Finite le uova, i raptor prendono {A} per la chioccia: si fa la nanna nel nido, e chi si muove."]
-      } },
-    "Yo-Yo Luminoso": { tag: "",
-      trex: {
-        ok: ["Ombra di T-Rex nella penombra: {A} fa oscillare lo yo-yo acceso e a lui si incrociano gli occhi. ¦ Ipnotizzato.",
-          "{A} fa il giro del mondo con lo yo-yo luminoso davanti al T-Rex, che applaude come può, con due dita."],
-        perde: ["Il T-Rex si porta a casa lo yo-yo per allenarsi, con quelle braccine: {A} riprende il cammino."],
-        ferito: ["Lo yo-yo torna su mentre {A} guarda il T-Rex: bernoccolo luminoso in mezzo alla fronte."],
-        male: ["Il T-Rex vuole vedere tutti i trucchi: {A} apre una scuola di yo-yo in cima alla torre, felice."]
-      },
-      raptor: {
-        ok: ["Sei musi di raptor si avvicinano: lo yo-yo di {A} va su e giù e sei teste dicono sì insieme.",
-          "{A} fa roteare lo yo-yo tra i raptor: il più piccolo ride e il branco si scioglie di tenerezza."],
-        perde: ["Un raptor sfila lo yo-yo a {A} e scappa col branco dietro: la via è sgombra."],
-        ferito: ["Il filo dello yo-yo si annoda al dito di {A} mentre i raptor tirano: dito viola come una prugna."],
-        male: ["I raptor vogliono un turno a testa con lo yo-yo: sotto il gazebo {A} fa lezione e ci resta volentieri."]
       } },
     "Bidone dell'Umido": { tag: "",
       trex: {
@@ -5904,36 +4226,6 @@ window.SG_ASTA_DINOSAURI = {
         perde: ["Un raptor infila la testa nel miele e il branco lo scorta via come un principe. {A} si avvia."],
         ferito: ["{A} scivola sul miele sparso per i raptor e si rialza con le foglie incollate ovunque."],
         male: ["Finito il miele, i raptor leccano le mani di {A}, che sull'altalena più alta dondola beatamente e non scende."]
-      } },
-    "Giacca Catarifrangente": { tag: "",
-      trex: {
-        ok: ["Sera col T-Rex: {A} apre la giacca e lui inchioda per il bagliore, come a un posto di blocco.",
-          "{A} infila la giacca su un tronco al bivio: il T-Rex lo scambia per un vigile e obbedisce."],
-        perde: ["Il T-Rex infila la giacca su un dito e va a mostrarla a tutti, fierissimo: {A} continua la fuga."],
-        ferito: ["{A} si leva la giacca per agitarla al T-Rex e la cerniera pizzica il mento."],
-        male: ["La giacca fa vedere {A} da un chilometro: il T-Rex aspetta sotto il silo, e lassù si sta benone."]
-      },
-      raptor: {
-        ok: ["I raptor al buio puntano {A}: la giacca brilla, loro la credono un fantasma e filano via.",
-          "{A} dondola la giacca catarifrangente e il branco balla seguendo il luccichio, tutto a tempo."],
-        perde: ["I raptor strappano la giacca a {A}: la vince il più piccolo, ci sparisce dentro e il branco lo rincorre via."],
-        ferito: ["Tira e molla per la giacca: ai raptor resta la manica, a {A} un braccio in maniche corte."],
-        male: ["I raptor nominano capo la giacca, con {A} dentro: dal sasso più alto si comanda così bene che ci si resta."]
-      } },
-    "Batteria Completa": { tag: "r",
-      trex: {
-        ok: ["Il T-Rex ruggisce: {A} risponde con un colpo di piatti e lui ammutolisce, orecchie dritte.",
-          "{A} attacca un ritmo sulla grancassa e il T-Rex, a tempo, marcia via verso la montagna."],
-        perde: ["Il T-Rex infila un piede nella grancassa di {A} e se ne va facendo «bum» a ogni passo."],
-        ferito: ["Assolo davanti al T-Rex: la bacchetta rimbalza sul piatto e colpisce il naso di {A}."],
-        male: ["Per il T-Rex l'assolo è sempre troppo corto: {A} continua a suonare dalla buca dell'orchestra."]
-      },
-      raptor: {
-        ok: ["I raptor strisciano vicino: {A} fa un rullo e loro trattengono il fiato per un colpo che non arriva mai.",
-          "{A} mette una bacchetta in zampa al capo dei raptor: parte un baccano tale che nessuno sente altro."],
-        perde: ["I raptor si spartiscono la batteria di {A} e vanno via in banda, ognuno col suo pezzo."],
-        ferito: ["Un raptor chiude il piatto doppio sulle dita di {A}: mani piatte come due sogliole."],
-        male: ["Sei allievi con gli artigli e le bacchette: {A} apre una scuola di batteria nel garage del parco."]
       } },
     "Patatine Fritte": { tag: "",
       trex: {
@@ -6040,21 +4332,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["Un raptor rilancia il pesce in faccia a {A}: impronta di squame sulla guancia."],
         male: ["I raptor aprono una pescheria di pesci di gomma: {A} resta al banco fino ai soccorsi."]
       } },
-    "Girandola": { tag: "",
-      trex: {
-        ok: ["Il T-Rex abbassa il muso su {A}, che alza la girandola: lui ci soffia sopra e si incanta.",
-          "{A} pianta la girandola nella direzione opposta: il T-Rex ci va per controllare se gira da sola."],
-        perde: ["Il T-Rex soffia troppo forte sulla girandola di {A}: decolla sopra le palme per conto suo."],
-        ferito: ["La girandola gira col fiatone del T-Rex e pizzica il naso di {A} a ogni giro."],
-        male: ["Ora il T-Rex pretende mille girandole: {A} le pianta nel giardino e ne avrà fino a Ferragosto."]
-      },
-      raptor: {
-        ok: ["Il cerchio dei raptor si stringe: {A} fa girare la girandola e sei teste cominciano a fare i cerchi.",
-          "{A} mostra la girandola ai raptor: loro soffiano tutti insieme, a turno, per vederla correre."],
-        perde: ["Un raptor strappa a {A} la girandola e corre per farla girare: il branco lo insegue in gara."],
-        ferito: ["I raptor soffiano sulla girandola e la sabbia finisce negli occhi di {A}: fuga a tentoni."],
-        male: ["I raptor non mollano il gioco: {A} si siede sotto il mulino a vento del parco e gira le pale a mano."]
-      } },
     "Pannocchia Arrostita": { tag: "",
       trex: {
         ok: ["Il T-Rex sbuca: {A} gli porge la pannocchia arrostita e lui ci suona sopra come su un'armonica.",
@@ -6069,21 +4346,6 @@ window.SG_ASTA_DINOSAURI = {
         perde: ["I raptor spogliano la pannocchia di {A} fino al torsolo e se lo portano via per il nido."],
         ferito: ["Un chicco sparato dai raptor finisce su per il naso di {A}."],
         male: ["Scorte per l'inverno, decidono i raptor: {A} sgrana mais nel granaio davanti a sei musi."]
-      } },
-    "Cappello con l'Elica": { tag: "",
-      trex: {
-        ok: ["Ecco il T-Rex: {A} fa girare l'elica sul berretto e lui ci soffia sopra ridendo.",
-          "{A} appende il cappello con l'elica a un ramo alto: il T-Rex lo crede un uccellino e lo aspetta."],
-        perde: ["Il T-Rex si mette il cappello di {A} e va a mostrarlo alla famiglia. Gli sta piccolissimo."],
-        ferito: ["Il T-Rex soffia sull'elica, il berretto tira {A} per aria e l'atterraggio lascia un sedere viola."],
-        male: ["Il T-Rex sogna di volare col berretto: {A} resta alla pedana del bungee a fargli lezione."]
-      },
-      raptor: {
-        ok: ["Raptor tutt'intorno: {A} fa partire l'elica sul cappello e loro litigano per chi vola.",
-          "Elica che gira tra i raptor: {A} la punta a sinistra, poi a destra, e sei teste non la mollano."],
-        perde: ["I raptor si passano di testa in testa il cappello di {A} e si allontanano saltellando."],
-        ferito: ["Un raptor afferra il cappello di {A} e tira l'elastico: schiocco sotto il mento."],
-        male: ["Ordini dal branco, un cappello per testa: {A} si mette a cucire nella bottega del parco."]
       } },
     "Zuppa di Pesce": { tag: "",
       trex: {
@@ -6100,21 +4362,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["Un raptor tira il mestolo e lancia a {A} una vongola sul naso."],
         male: ["Arriva l'ora del secondo: {A} pulisce cozze sul retro della mensa con il branco in coda."]
       } },
-    "Palla da Bowling": { tag: "",
-      trex: {
-        ok: ["Il T-Rex sul viale: {A} lancia la palla da bowling tra i tronchi e lui corre a vedere i birilli.",
-          "{A} fa rotolare la palla da bowling in salita: torna indietro, il T-Rex pensa che abbia vita e scappa."],
-        perde: ["Il T-Rex prende la palla di {A} per un uovo raro e la porta a covare: nessuno gli spiega niente."],
-        ferito: ["{A} prende la rincorsa contro il T-Rex con la palla: il polso fa crac e la mano saluta tutta storta."],
-        male: ["Tronchi giù, tronchi su: il T-Rex pretende la rivincita e {A} resta nel piazzale a rialzarli."]
-      },
-      raptor: {
-        ok: ["Sbucano i raptor in fila: {A} rotola la palla da bowling e loro si scansano come birilli.",
-          "La palla di {A} passa sul sentiero con un rombo: i raptor la credono un tuono e si nascondono."],
-        perde: ["I raptor mordono la palla di {A}, ci rimettono i denti e, offesi, la spingono giù nel burrone."],
-        ferito: ["La palla da bowling scappa di mano tra i raptor e {A} saltella su un piede solo."],
-        male: ["I raptor fanno i birilli volentieri: {A} li ridispone sulla pista del luna park fino a tarda sera."]
-      } },
     "Boomerang": { tag: "",
       trex: {
         ok: ["Fauci di T-Rex all'orizzonte: {A} lancia il boomerang e lui, a guardarlo, gira su se stesso.",
@@ -6129,36 +4376,6 @@ window.SG_ASTA_DINOSAURI = {
         perde: ["Un raptor ferma il boomerang di {A} col muso e corre a mostrarlo ai cugini."],
         ferito: ["{A} si volta per tenere d'occhio i raptor e il boomerang torna sulla nuca."],
         male: ["I raptor organizzano il campionato: {A} tiene i punti dal palchetto del campo da gioco e resta là."]
-      } },
-    "Mazzo di Rose": { tag: "",
-      trex: {
-        ok: ["Il T-Rex spalanca la bocca: {A} gli porge le rose e lui la richiude, con gli occhi lucidi.",
-          "{A} lancia una rosa alla volta lontano: il T-Rex le raccoglie con le braccine e sogna il matrimonio."],
-        perde: ["Il T-Rex prende il mazzo di {A} e va a regalarlo a una T-Rex dall'altra parte della valle."],
-        ferito: ["{A} porge le rose al T-Rex stringendole troppo: spine piantate in tutte le dita."],
-        male: ["Il T-Rex, innamorato, vuole una poesia: {A} si siede nel gazebo delle nozze a cercare rime fino a notte."]
-      },
-      raptor: {
-        ok: ["I raptor si fanno sotto: {A} dà una rosa a testa e loro discutono su chi ha la più bella.",
-          "{A} offre il mazzo al capo dei raptor: quello arrossisce, si volta, e il branco si volta con lui."],
-        perde: ["I raptor si infilano le rose di {A} dietro le orecchie e se ne vanno a fare la sfilata."],
-        ferito: ["Un raptor strappa il mazzo di mano a {A}: graffi a righe fino al gomito."],
-        male: ["Rose fresche ogni ora, ordina il capo dei raptor: {A} resta a curare il roseto, panchina compresa."]
-      } },
-    "Fisarmonica": { tag: "",
-      trex: {
-        ok: ["Il T-Rex sbarra il passo: {A} attacca la tarantella e lui saltella via a tempo.",
-          "Il T-Rex ha la faccia torva: {A} suona un tango lentissimo e lui si mette la zampa sul cuore."],
-        perde: ["Il T-Rex stringe la fisarmonica di {A} tra le braccine e se ne va soffiando note stonate."],
-        ferito: ["{A} si chiude la fisarmonica sulla pancia davanti al T-Rex: pizzicotto sul fianco."],
-        male: ["Il T-Rex vuole la serenata a puntate: {A} suona dal balcone della casa vecchia e non può più smettere."]
-      },
-      raptor: {
-        ok: ["Sbucano i raptor: la fisarmonica di {A} sbuffa «ooom» e loro ballano il liscio a due a due.",
-          "{A} soffia col mantice sul muso del capo: gli si scompiglia la cresta e il branco va a sistemarla."],
-        perde: ["I raptor tirano la fisarmonica di {A} in due direzioni: il mantice si allunga e se ne va con loro."],
-        ferito: ["Un raptor infila la coda nel mantice: lo sbuffo di polvere regala a {A} una raffica di starnuti."],
-        male: ["I raptor non smettono di ballare: {A} suona alla balera del villaggio e nessuno vuole chiudere."]
       } },
     "Caramella alla Menta": { tag: "",
       trex: {
@@ -6250,21 +4467,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["Un raptor rilancia la gomma: finisce nei capelli di {A}, che dovrà tagliarsi la frangia."],
         male: ["I raptor vogliono altri palloni di gomma: {A} resta a gonfiarli sul carretto e se la gode un mondo."]
       } },
-    "Barzelletta": { tag: "",
-      trex: {
-        ok: ["Il T-Rex ruggisce e {A} racconta la barzelletta del pinguino: lui non la capisce e va a pensarci.",
-          "{A} fa la barzelletta al T-Rex, che ride così forte da non stare più in piedi: c'è il tempo di passare."],
-        perde: ["Il T-Rex impara la barzelletta e corre a raccontarla, rovinando il finale. {A} può andarsene."],
-        ferito: ["{A} racconta la barzelletta al T-Rex, che ride sputacchiando: doccia completa, senza sapone."],
-        male: ["La barzelletta non fa ridere il T-Rex: {A} si rifugia nel museo delle ossa e ci resta a fare da guida."]
-      },
-      raptor: {
-        ok: ["I raptor in cerchio: {A} racconta quella del pinguino e loro, confusi, si guardano tra loro.",
-          "{A} fa la battuta finale con tutti i gesti: i raptor la ripetono tra loro e si ammazzano di risate."],
-        perde: ["Il capo raptor ruba la barzelletta, corre a raccontarla nel nido e si porta dietro tutti. {A} riparte."],
-        ferito: ["{A} mima la barzelletta per i raptor, fa la capriola del finale e si storta la caviglia."],
-        male: ["I raptor vogliono altre barzellette: finite quelle, {A} si sistema sul tetto del bagno e ci resta a pensarne."]
-      } },
     "Biscotto della Fortuna": { tag: "",
       trex: {
         ok: ["Il T-Rex blocca il passo: {A} rompe il biscotto e legge «svolta a sinistra». Lui obbedisce subito.",
@@ -6340,36 +4542,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["Un raptor rifiuta il morso e rimette il boccone in mano a {A}: dita verdi fino a sera."],
         male: ["I raptor vogliono altre lenticchie: {A} li serve dal chiosco e ci si affeziona tanto da restare."]
       } },
-    "Ventaglio": { tag: "",
-      trex: {
-        ok: ["Il T-Rex accaldato ringhia: {A} lo sventola col ventaglio e lui chiude gli occhi, beato.",
-          "{A} apre il ventaglio con uno schiocco in faccia al T-Rex, che si incanta come davanti a un pavone."],
-        perde: ["Il T-Rex si porta via il ventaglio per farsi aria, anche se le braccine non arrivano. {A} scivola via."],
-        ferito: ["{A} sventola il T-Rex così a lungo che il polso si addormenta e non si sveglia più per oggi."],
-        male: ["Il T-Rex pretende aria dal ventaglio: {A} si rifugia in una grotta freschissima e da lì non esce più."]
-      },
-      raptor: {
-        ok: ["I raptor circondano {A}, che li sventola uno alla volta: si mettono in coda per il fresco.",
-          "Col ventaglio {A} solleva la polvere: i raptor tossiscono a catena e il cerchio si rompe."],
-        perde: ["Un raptor azzanna il ventaglio, si fa vento e sculetta via col branco dietro. {A} riparte."],
-        ferito: ["{A} si sventola nervosamente tra i raptor e si tira le stecche in un occhio: occhiolino fino a sera."],
-        male: ["Il ventaglio si rompe e i raptor vogliono aria: {A} si sistema nel mulino a vento e ci resta, al fresco."]
-      } },
-    "Ballo di Gruppo": { tag: "r",
-      trex: {
-        ok: ["Il T-Rex ruggisce: {A} attacca il ballo di gruppo, lui sbaglia un passo e va a provare in disparte.",
-          "{A} fa due passi a destra, due a sinistra: il T-Rex copia e, passo dopo passo, finisce nella giungla."],
-        perde: ["Il T-Rex si porta via il ballo di gruppo per insegnarlo a tutta la valle: {A} riprende la strada."],
-        ferito: ["Nel giro finale davanti al T-Rex {A} fa la mossa dell'anca e l'anca fa clic."],
-        male: ["Il T-Rex chiede il bis e poi il tris: {A} resta a ballare sulla pedana del chiosco, felicemente."]
-      },
-      raptor: {
-        ok: ["Sei raptor attorno a {A}, che batte le mani: in un minuto sono in fila e ballano girati di là.",
-          "{A} grida «tutti insieme!» e i raptor alzano la zampa: il branco va a destra e la strada si libera."],
-        perde: ["I raptor imparano il ballo e se ne vanno ancheggiando senza salutare: per {A} via libera."],
-        ferito: ["Nel trenino coi raptor uno pesta il piede di {A} con tutti gli artigli in fila."],
-        male: ["I raptor non smettono di ballare: {A} fa l'animazione dal palco e resta lì fino ai soccorsi."]
-      } },
     "Minestrina": { tag: "",
       trex: {
         ok: ["Il T-Rex ha il naso che cola: la minestrina calda di {A} lo guarisce in tre sorsi. Che gratitudine.",
@@ -6400,51 +4572,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["Un raptor tira la papera così forte che il becco scatta e pizzica il palmo di {A}."],
         male: ["I raptor vogliono «quack» tutta la sera: {A} fa repliche dal pedalò e ci resta, a mollo nella pace."]
       } },
-    "Volantino del Parco": { tag: "",
-      trex: {
-        ok: ["Il T-Rex davanti: {A} gli mostra il volantino, lui riconosce la sua foto e si mette in posa. ¦ Il lato migliore.",
-          "{A} fa del volantino un aereo e il T-Rex lo insegue con la bocca aperta, tutto contento."],
-        perde: ["Il T-Rex si tiene il volantino per leggere gli orari dei pasti e se ne va. {A} riprende la strada."],
-        ferito: ["{A} sventola il volantino davanti al T-Rex, che soffia: il foglio torna incollato in fronte."],
-        male: ["Il volantino porta il T-Rex al ristoro: {A} sale sul tabellone lì accanto e ci resta a salutare la gente."]
-      },
-      raptor: {
-        ok: ["I raptor circondano {A}, che legge ad alta voce le regole del parco: si annoiano e se ne vanno.",
-          "{A} apre la mappa del volantino: i raptor ci infilano il muso per cercare casa e si perdono."],
-        perde: ["I raptor si contendono il volantino e ne portano via metà per uno: {A} se la batte."],
-        ferito: ["{A} mostra il volantino ai raptor con foga e si taglia il pollice con la carta."],
-        male: ["Il volantino dice «nutrite i dinosauri» e i raptor ci credono: {A} dal muretto alto non si sposta, felice."]
-      } },
-    "Tazza di Tè": { tag: "",
-      trex: {
-        ok: ["Il T-Rex ha la voce roca dai ruggiti: {A} gli offre il tè. Sorseggia col mignolo alzato. ¦ Un lord.",
-          "{A} apparecchia il tè davanti al T-Rex: lui si siede composto e aspetta i biscotti, senza fretta."],
-        perde: ["Il T-Rex prende la tazza di tè con due artigli e la porta al nido per le visite: {A} si incammina."],
-        ferito: ["Il T-Rex soffia sul tè che scotta e lo spruzzo finisce nelle scarpe di {A}."],
-        male: ["Il T-Rex vuole chiacchierare delle sue braccine: {A} ascolta per ore sulla veranda, con i pasticcini."]
-      },
-      raptor: {
-        ok: ["I raptor stringono il cerchio: {A} serve il tè e loro litigano per chi fa la zia, con gran garbo.",
-          "{A} fa tintinnare il cucchiaino nella tazza: i raptor si mettono in ordine come a un ricevimento."],
-        perde: ["I raptor portano tazza e piattino sotto le felci per farsi il tè tra loro: {A} ringrazia e va."],
-        ferito: ["Un raptor urta la tazza e il tè tiepido fa una macchia a forma di zampa sui calzoni di {A}."],
-        male: ["I raptor vogliono un secondo giro e non c'è teiera: {A} va a farlo in cucina e ci resta a chiacchierare."]
-      } },
-    "Gomitolo di Lana": { tag: "",
-      trex: {
-        ok: ["Il T-Rex si avvicina: {A} fa rotolare il gomitolo e lui ci gioca come un micione, fino a intrecciarsi. ¦ Da sei tonnellate.",
-          "{A} lega il filo a un albero e lancia il gomitolo: il T-Rex lo rincorre tra i tronchi e ci si annoda."],
-        perde: ["Il T-Rex si porta via il gomitolo in bocca, lasciando un filo per tutto il sentiero. {A} scappa."],
-        ferito: ["{A} srotola la lana attorno al T-Rex e si ritrova le dita legate a doppio nodo."],
-        male: ["Il gomitolo si annoda alle gambe di {A} e non al T-Rex: si resta sul muretto, a sferruzzare sciarpe."]
-      },
-      raptor: {
-        ok: ["Sei raptor in cerchio: {A} lancia il gomitolo e loro, tirandolo, si legano tutti assieme.",
-          "{A} tiene il filo e fa saltellare il gomitolo: i raptor lo inseguono come sei gattini."],
-        perde: ["I raptor si tirano la lana da sei parti e il gomitolo finisce nel nido: {A} può ripartire."],
-        ferito: ["{A} si attorciglia al filo mentre i raptor tirano: capriola tra le felci e foglie nei capelli."],
-        male: ["I raptor avvolgono {A} col gomitolo come un salame: che comodità, si fa la nanna finché arrivano i soccorsi."]
-      } },
     "Cetriolo": { tag: "",
       trex: {
         ok: ["Il T-Rex ha gli occhi stanchi: {A} gli mette due fette di cetriolo sulle palpebre e passa. ¦ Spa.",
@@ -6460,81 +4587,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["Nella presa del cetriolo un raptor lo spezza in due e il rimbalzo colpisce il naso di {A}."],
         male: ["I raptor mettono il cetriolo in bacheca e {A} fa da custode: sgabello comodo, e ci si resta."]
       } },
-    "Coriandoli": { tag: "",
-      trex: {
-        ok: ["Il T-Rex ruggisce: {A} lancia una manciata di coriandoli e lui ci gioca a bocca aperta, come sotto la neve.",
-          "{A} getta i coriandoli per aria: il T-Rex crede sia la sua festa e si mette a ballare. ¦ Auguri a tutti."],
-        perde: ["Il T-Rex inghiotte i coriandoli, sbuffa un arcobaleno e va a cercare un fazzoletto. {A} se la fila."],
-        ferito: ["{A} lancia coriandoli controvento al T-Rex e se li ritrova nelle orecchie, negli occhi e nelle mutande."],
-        male: ["Il T-Rex soffia via tutti i coriandoli: {A} si sistema sotto il palco, dove c'è il buffet, e non esce più."]
-      },
-      raptor: {
-        ok: ["I raptor stringono il cerchio: {A} lancia i coriandoli e loro provano ad acchiapparli al volo.",
-          "Pioggia di coriandoli di {A}: i raptor si guardano colorati, si ammirano e dimenticano la merenda."],
-        perde: ["Un raptor strappa il sacchetto di coriandoli e il branco lo segue spargendoli. {A} va oltre."],
-        ferito: ["{A} festeggia troppo presto tra i raptor: un coriandolo su per il naso e raffiche di etciù."],
-        male: ["I raptor vogliono coriandoli fino a notte: {A} sale sulla torre dell'orologio e ci resta a battere le ore."]
-      } },
-    "Acqua Frizzante": { tag: "",
-      trex: {
-        ok: ["Il T-Rex apre la bocca: {A} scuote la bottiglia e spruzza. Lui fa un ruttone e si spaventa da solo.",
-          "{A} versa al T-Rex un sorso di bollicine: gli pizzica il naso, ride come un matto e si rotola via."],
-        perde: ["Il T-Rex ingoia la bottiglia d'acqua frizzante e va via facendo «psss» dalla pancia: {A} riparte."],
-        ferito: ["{A} apre la bottiglia scossa davanti al T-Rex: il tappo rimbalza e fa un segno tondo in fronte."],
-        male: ["Il T-Rex vuole bollicine a volontà: {A} si piazza al bancone a gasare acqua e non ha più fretta."]
-      },
-      raptor: {
-        ok: ["Raptor tutt'intorno: {A} scuote l'acqua e spara a ventaglio, loro scappano come gatti dalla doccia.",
-          "{A} fa sfrigolare il tappo: i raptor drizzano il collo, credono a un serpente enorme e girano al largo."],
-        perde: ["Un raptor scappa scuotendo la bottiglia e il branco insegue la fontana: {A} ha il campo libero."],
-        ferito: ["Il raptor capo morde la bottiglia e lo schizzo entra dritto nella manica di {A}."],
-        male: ["Finite le bollicine, i raptor mettono il broncio: {A} aspetta nella vasca vuota con un gelato."]
-      } },
-    "Dentiera a Molla": { tag: "",
-      trex: {
-        ok: ["Il T-Rex mostra i denti: {A} gli risponde con la dentiera a molla e lui arretra.",
-          "{A} fa schioccare la dentiera a molla: il T-Rex le risponde, e passano mezz'ora a parlarsi a morsi."],
-        perde: ["Il T-Rex infila la dentiera tra i denti come un apparecchio e se ne va sorridendo. {A} scivola via."],
-        ferito: ["La dentiera a molla salta, manca il T-Rex e dà un bel morso al sedere di {A}."],
-        male: ["Il T-Rex prende la dentiera per una rivale: {A} si rintana dal giardiniere e gli dà una mano, di buon umore."]
-      },
-      raptor: {
-        ok: ["I raptor in cerchio: la dentiera di {A} fa clac clac in mezzo e tutti balzano indietro.",
-          "{A} lascia la dentiera a saltellare: i raptor la seguono uno dietro l'altro a bocca spalancata."],
-        perde: ["Un raptor si becca un morso al labbro dalla dentiera e il branco lo porta via a consolarlo: {A} va."],
-        ferito: ["La dentiera presa di mira dai raptor morde per dispetto il dito di {A}."],
-        male: ["I raptor caricano la dentiera e la mandano su {A}: dal tetto della cassa non si scende, e va benissimo."]
-      } },
-    "Ombre Cinesi con le Mani": { tag: "",
-      trex: {
-        ok: ["Sole basso e T-Rex in arrivo: {A} fa con le mani un T-Rex enorme sulla roccia. Lui chiede permesso.",
-          "{A} fa l'ombra di un coniglio davanti al T-Rex: lui cerca di prenderlo sul muro e ci passa l'ora."],
-        perde: ["Il T-Rex prova a fare le ombre, si offende e va a cercarsi un altro tramonto: {A} se la fila."],
-        ferito: ["{A} intreccia le dita per fare al T-Rex l'ombra del cigno: restano annodate per un bel pezzo."],
-        male: ["Il T-Rex vuole lo zoo intero, animale per animale: {A} tiene lo spettacolo nella grotta, tra gli applausi."]
-      },
-      raptor: {
-        ok: ["Raptor in cerchio e tramonto: {A} proietta un'aquila con le mani e loro si acquattano senza fiatare.",
-          "{A} fa un cagnolino d'ombra che abbaia: i raptor vogliono accarezzarlo e frugano tutta la parete."],
-        perde: ["I raptor scoprono che sono solo mani e vanno via a fare ombre con le zampe: {A} sguscia oltre."],
-        ferito: ["{A} fa il lupo d'ombra ai raptor con troppa forza: un crampo al pollice di quelli storici."],
-        male: ["I raptor vogliono altre ombre: sotto il lampione {A} recita puntate su puntate e ci resta felicemente."]
-      } },
-    "Cruciverba": { tag: "",
-      trex: {
-        ok: ["Il T-Rex si ferma sul sentiero: {A} chiede «sei lettere, animale preistorico» e lui resta a pensare. ¦ La risposta è lui.",
-          "{A} apre il cruciverba e legge le definizioni: il T-Rex, cullato dalla voce, si mette a russare."],
-        perde: ["Il T-Rex si porta via il cruciverba, deciso a finirlo con le braccine. {A} riprende la marcia."],
-        ferito: ["{A} scrive sul cruciverba col T-Rex che sbuffa sopra il collo: la penna macchia tutta la mano."],
-        male: ["Il T-Rex vuole finire il cruciverba: {A} resta lì a suggerire le parole, e si diverte un mondo."]
-      },
-      raptor: {
-        ok: ["Sei raptor in cerchio: {A} legge il cruciverba ad alta voce e loro, curiosi, si sporgono a guardare.",
-          "{A} mostra la griglia ai raptor: la riempiono di impronte, litigando per le caselle nere."],
-        perde: ["I raptor portano al nido cruciverba e matita per la serata in famiglia: {A} ha via libera."],
-        ferito: ["Il cruciverba appassiona {A} tra i raptor: passo distratto e testata contro un palo."],
-        male: ["Nessuno sa la soluzione del cruciverba: {A} sale sul pergolato con la matita e ci resta a pensarci beatamente."]
-      } },
     "Fetta di Limone": { tag: "",
       trex: {
         ok: ["Il T-Rex ruggisce a bocca spalancata: {A} ci lancia il limone. Che faccia! Corre a bere al lago.",
@@ -6549,36 +4601,6 @@ window.SG_ASTA_DINOSAURI = {
         perde: ["I raptor portano via il limone per la gara di chi resiste senza smorfie: {A} è già oltre."],
         ferito: ["Un raptor sputa il limone e il seme finisce nell'orecchio di {A}."],
         male: ["I raptor vogliono il pesce col limone: {A} va sul pontile a pescare al sole e non torna più indietro."]
-      } },
-    "Bastoncino di Legno": { tag: "",
-      trex: {
-        ok: ["Il T-Rex avanza: {A} lancia il bastoncino e lui, con le braccine, finge di non aver capito, poi corre.",
-          "{A} usa il bastoncino per grattare la schiena al T-Rex, che ci si appoggia con un sospiro."],
-        perde: ["Il T-Rex spezza il bastoncino tra i denti, sputa i pezzi e se ne va: {A} se la svigna."],
-        ferito: ["Il T-Rex riporta un albero al posto del bastoncino e lo posa proprio sul piede di {A}."],
-        male: ["Il T-Rex torna con un tronco: {A} sale in funivia, che si ferma a metà. Che panorama: da lì non si scende più."]
-      },
-      raptor: {
-        ok: ["I raptor in cerchio: {A} traccia una riga a terra con il bastoncino e nessuno osa scavalcarla.",
-          "{A} fa finta di lanciare il bastoncino: tutto il branco parte e torna solo al tramonto."],
-        perde: ["Un raptor ruba il bastoncino e corre nel bosco, gli altri dietro a tirarselo. {A} prosegue."],
-        ferito: ["{A} dirige l'orchestra dei raptor col bastoncino e si punzecchia il naso."],
-        male: ["Il branco vuole il bastoncino per ore: {A} si arrampica sulla biglietteria e ci resta a godersi il fresco."]
-      } },
-    "Moneta Luccicante": { tag: "",
-      trex: {
-        ok: ["Il T-Rex si avvicina: {A} fa brillare la moneta al sole e la lancia. Lui la cerca per il suo tesoro.",
-          "{A} fa sparire la moneta davanti al T-Rex e la ritrova dietro la sua zampa: lui controlla l'altra."],
-        perde: ["Il T-Rex pesta la moneta, gli resta sotto il tacco e va a mostrarla in giro: {A} scantona."],
-        ferito: ["{A} lancia la moneta per il T-Rex, che la rispedisce con un soffio: cerchietto rosso sul naso."],
-        male: ["Il T-Rex vuole fare testa o croce senza fine: {A} si accomoda sulla fontana a contare i punti."]
-      },
-      raptor: {
-        ok: ["Raptor in cerchio: {A} fa girare la moneta sul sasso e loro la fissano come un quiz.",
-          "{A} mostra la moneta e indica il pozzo: i raptor corrono tutti a esprimere un desiderio."],
-        perde: ["Un raptor vanitoso si specchia nella moneta e la porta al nido col branco dietro: {A} può andare."],
-        ferito: ["Zuffa per la moneta tra i raptor: {A} la difende e si ritrova un'unghia spezzata."],
-        male: ["I raptor vogliono monete per tutti: {A} le cerca nel fondo della fontana, coi piedi a mollo, beatamente."]
       } },
     "Aeroplanino di Carta": { tag: "",
       trex: {
@@ -6610,36 +4632,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["Il raptor capo risponde al fischio dritto nell'orecchio di {A}, che ora sente una sirena."],
         male: ["I raptor vogliono fischiare in coppia: {A} si sdraia sulla panchina del belvedere e ci sta benone."]
       } },
-    "Cubetto di Ghiaccio": { tag: "",
-      trex: {
-        ok: ["Il T-Rex soffre il caldo: {A} gli mette il cubetto sulla lingua e lui fa gli occhi a cuore.",
-          "{A} fa scivolare il ghiaccio sul sentiero: il T-Rex lo insegue pattinando fino al laghetto. ¦ Voto dieci."],
-        perde: ["Il cubetto di ghiaccio si scioglie tra i denti del T-Rex, che se ne va deluso. {A} saluta."],
-        ferito: ["{A} ficca il ghiaccio nel naso del T-Rex, che starnutisce e risponde con una doccia gelata."],
-        male: ["Il ghiaccio è finito e il T-Rex vuole un frigo: {A} si chiude nel furgone dei gelati e ci resta con un cono."]
-      },
-      raptor: {
-        ok: ["I raptor stringono: {A} mette il cubetto sulla schiena del capo, che salta, e il branco lo imita.",
-          "{A} fa girare il ghiaccio a terra: i raptor lo spingono col naso come in un torneo d'inverno."],
-        perde: ["I raptor leccano il ghiaccio sciolto e se ne vanno delusi: {A} fila via."],
-        ferito: ["{A} mette il ghiaccio nel colletto per sbaglio davanti ai raptor: balletto involontario di un'ora."],
-        male: ["Un cubetto solo non basta al branco: {A} si sistema sul ponte sospeso e non ha nessuna voglia di scendere."]
-      } },
-    "Bastone da Selfie": { tag: "",
-      trex: {
-        ok: ["Il T-Rex sbuca: {A} allunga il bastone e propone una foto. Lui si mette in posa e sorride coi denti.",
-          "{A} fa vedere al T-Rex la sua faccia sullo schermo, in cima al bastone: lui va a sistemarsi la cresta."],
-        perde: ["Il T-Rex si prende il bastone da selfie, braccia lunghe finalmente, e va a fotografarsi: {A} fila."],
-        ferito: ["{A} si volta per la foto col T-Rex e il bastone rimbalza su un ramo: bernoccolo sulla nuca."],
-        male: ["Il T-Rex vuole un servizio fotografico completo: {A} scatta dall'alto della statua fino a domani."]
-      },
-      raptor: {
-        ok: ["Raptor in cerchio: {A} alza il bastone per la foto di gruppo e loro si stringono, tutti in posa.",
-          "{A} punta il bastone da selfie come un'asta e i raptor lo saltano a turno, dimenticando la merenda."],
-        perde: ["Un raptor scappa col bastone da selfie e il branco lo insegue per finire in foto: {A} se ne va."],
-        ferito: ["Il bastone si richiude di scatto tra i raptor e pizzica il dito di {A}."],
-        male: ["I raptor vogliono rifare tutte le foto: {A} scatta dalla pedana dei ricordi e ci si diverte fino a sera."]
-      } },
     "Osso per Cagnolini": { tag: "",
       trex: {
         ok: ["Il T-Rex ringhia: {A} gli porge l'ossicino per cagnolini e lui lo tiene tra due denti. ¦ Che signore.",
@@ -6670,51 +4662,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["Zuffa per l'oliva tra i raptor: il succo schizza in un occhio di {A} e brucia."],
         male: ["I raptor seppelliscono l'oliva per farne un albero: {A} innaffia e aspetta, molto a lungo, nell'uliveto."]
       } },
-    "Spillatrice": { tag: "",
-      trex: {
-        ok: ["Il T-Rex sbuca: {A} fa schioccare la spillatrice, «clac», e lui scappa temendo un granchio.",
-          "Il T-Rex cerca un vestito: {A} spilla due foglie di palma e lui se le mette per gonnellino."],
-        perde: ["Il T-Rex schiaccia la spillatrice di {A} col piede: diventa una sfoglia di ferro."],
-        ferito: ["{A} impugna la spillatrice contro il T-Rex tremando: una graffetta finisce nel pollice."],
-        male: ["Il T-Rex vuole riordinare i fogli: {A} spilla pratiche nell'ufficio del direttore, fino a domani."]
-      },
-      raptor: {
-        ok: ["Sei raptor in cerchio: la spillatrice di {A} fa clac clac e loro arretrano, convinti sia un coccodrillo.",
-          "{A} lancia le graffette a ventaglio: i raptor le raccolgono per il nido, tintinnando."],
-        perde: ["Un raptor scambia la spillatrice di {A} per un grillo di ferro e la porta via in bocca."],
-        ferito: ["Un raptor urta il braccio di {A} mentre spilla: una graffetta pizzica il gomito."],
-        male: ["I raptor fanno una mostra di disegni senza fine: {A} resta a spillare fogli fino ai soccorsi."]
-      } },
-    "Foglia Secca": { tag: "",
-      trex: {
-        ok: ["Passi di T-Rex: {A} fa scricchiolare la foglia secca a sinistra e lui va a controllare chi c'è.",
-          "{A} posa la foglia secca sul naso del T-Rex: lui trattiene il fiato per non romperla e non si muove."],
-        perde: ["Il T-Rex starnutisce sulla foglia di {A}: si sbriciola in mille coriandoli marroni."],
-        ferito: ["La foglia vola sul T-Rex, che sbuffa: le briciole finiscono nel naso di {A}, starnuti a mitraglia."],
-        male: ["Il T-Rex ha scoperto il suo hobby: {A} gli incolla foglie nel casotto delle guide finché fa notte."]
-      },
-      raptor: {
-        ok: ["Il branco si avvicina: {A} lascia cadere la foglia e i raptor la seguono mentre volteggia.",
-          "{A} fa crac con la foglia secca: i raptor saltano su, pensano a un ramo rotto e spariscono."],
-        perde: ["Un raptor fa della foglia di {A} la bandiera del branco e la porta in giro a tutti."],
-        ferito: ["Un raptor salta per acchiappare la foglia e atterra sul piede di {A}."],
-        male: ["I raptor adorano il crac delle foglie secche: {A} le pesta per loro sotto il platano e lì resta."]
-      } },
-    "Cappuccino": { tag: "",
-      trex: {
-        ok: ["Il T-Rex arriva assonnato: {A} gli offre il cappuccino, lui beve, si sveglia e corre al lavoro.",
-          "C'è il T-Rex: {A} disegna un cuore nella schiuma e lui arrossisce fino alla coda."],
-        perde: ["Il T-Rex beve il cappuccino di {A} in un sorso, tazza compresa, e va a cercare il cornetto."],
-        ferito: ["Il T-Rex soffia nel cappuccino bollente: la schiuma scotta il naso di {A}."],
-        male: ["Il T-Rex chiede il cornetto: {A} aspetta il fornaio al bar della stazione, con il giornale."]
-      },
-      raptor: {
-        ok: ["Il branco annusa: {A} passa il cappuccino e i raptor, assaggiata la schiuma, non smettono di leccarsi.",
-          "{A} offre il cappuccino al capo dei raptor: troppo caffè, si mette a correre in tondo."],
-        perde: ["I raptor si passano la tazza di {A} di zampa in zampa e se la portano al bar dietro il vulcano."],
-        ferito: ["Un raptor urta il gomito di {A}: il cappuccino bollente scotta la mano, che corre sventolando."],
-        male: ["Colazione a tutte le ore per il branco: {A} sta alla macchina del caffè dell'ingresso, senza turni."]
-      } },
     "Peperoncino": { tag: "",
       trex: {
         ok: ["Il T-Rex ringhia: {A} gli lancia il peperoncino e lui corre al lago a bocca aperta. ¦ Drago!",
@@ -6729,66 +4676,6 @@ window.SG_ASTA_DINOSAURI = {
         perde: ["Sei raptor si passano il peperoncino di {A}, un morso a testa, e si tuffano tutti nel fiume."],
         ferito: ["Un raptor col fuoco in bocca sbuffa su {A}: orecchio caldo come un termosifone."],
         male: ["Il branco scopre l'orto e vuole lezioni: {A} resta nella serra a insegnare come si coltivano."]
-      } },
-    "Discorso Motivazionale": { tag: "",
-      trex: {
-        ok: ["Il T-Rex sbarra la strada: {A} grida «credi in te!» e lui corre a iscriversi in palestra.",
-          "Il T-Rex è giù: {A} gli spiega che le braccine corte sono un pregio, e lui va via fiero."],
-        perde: ["Il T-Rex prende il discorso di {A} così sul serio che decide di diventare vegetariano e se ne va."],
-        ferito: ["{A} si infiamma parlando al T-Rex e fa un salto per enfasi: caviglia storta."],
-        male: ["Il T-Rex vuole un percorso completo: {A} apre uno studio da coach sotto il porticato, agenda piena."]
-      },
-      raptor: {
-        ok: ["Sei raptor minacciosi: {A} dice «siete unici» guardandoli negli occhi e scoppiano a piangere commossi.",
-          "{A} fa il discorso sulla squadra: i raptor si danno zampa e tornano al nido a fare le pulizie."],
-        perde: ["Il raptor più sensibile corre a ripetere il discorso di {A} a tutta la valle, parola per parola."],
-        ferito: ["Per convincere i raptor {A} urla «tu puoi!» finché la voce diventa un fischio."],
-        male: ["I raptor chiedono un corso di autostima: {A} dà lezioni in sala riunioni, agenda piena per mesi."]
-      } },
-    "Pettine": { tag: "",
-      trex: {
-        ok: ["Il T-Rex spettinato sbarra la strada: {A} gli fa la riga in mezzo, lui va a specchiarsi nel lago.",
-          "{A} gratta col pettine la pancia del T-Rex: lui agita la zampa come un cane e si rotola via."],
-        perde: ["Il T-Rex porta nel nido il pettine di {A}: non ha un capello, ma è il suo tesoro."],
-        ferito: ["Il T-Rex appena pettinato scuote il testone: il pettine vola sulla fronte di {A}, tre righe rosse."],
-        male: ["Il T-Rex si è prenotato per la messa in piega di ogni giorno: {A} apre il salone tra i souvenir."]
-      },
-      raptor: {
-        ok: ["Attorno a {A} sei raptor: un soffio nel pettine con la carta, parte un tango e loro ballano.",
-          "{A} pettina il ciuffo del capo dei raptor: gli altri lo trovano irresistibile e restano in fila."],
-        perde: ["Ogni raptor si prende un dente del pettine di {A}, come ricordo: resta solo il manico."],
-        ferito: ["Un raptor vuole fare da parrucchiere e tira i capelli di {A}: il cuoio capelluto protesta."],
-        male: ["I raptor fanno la coda per la piega: {A} si accomoda al salone della spa, tra forbici e asciugacapelli."]
-      } },
-    "Tappo di Bottiglia": { tag: "",
-      trex: {
-        ok: ["Il T-Rex ringhia: {A} fa saltare il tappo di bottiglia con due dita e lui lo insegue come un insetto.",
-          "Il T-Rex annoiato ringhia: {A} fa girare il tappo come una trottola e lui si addormenta a guardarlo."],
-        perde: ["Il T-Rex schiaccia il tappo di {A} sotto un dito e se lo tiene come medaglia al valore."],
-        ferito: ["Il tappo tirato al T-Rex rimbalza col suo fiato e centra {A} proprio sul mento."],
-        male: ["Il T-Rex vuole la collezione di tappi: {A} li ordina per colore al banco delle bibite e non si alza più."]
-      },
-      raptor: {
-        ok: ["I raptor si siedono attorno: {A} nasconde il tappo sotto tre foglie e loro si spremono a indovinare.",
-          "{A} lancia il tappo sul sasso: fa «tin» e i raptor vanno a cercare chi suona."],
-        perde: ["Il raptor più piccolo si infila il tappo di {A} sul dentino e sfila con gran orgoglio."],
-        ferito: ["Un raptor becca il tappo dalle dita di {A} e lascia un segno di denti."],
-        male: ["I raptor vogliono giocare a tappini: {A} disegna la pista nel parco giochi e le gare non finiscono."]
-      } },
-    "Lisca Disegnata su un Foglio": { tag: "",
-      trex: {
-        ok: ["Il T-Rex arriva affamato: {A} gli mostra il disegno della lisca, lui pensa «già mangiato» e passa oltre.",
-          "{A} porge il foglio al T-Rex: lui corregge la lisca con un artiglio, soddisfatto del suo ritocco."],
-        perde: ["Il T-Rex appallottola il disegno di {A} e se lo ingoia: non sa proprio di niente."],
-        ferito: ["{A} sventola il disegno al T-Rex con troppa foga e si taglia un dito col bordo del foglio."],
-        male: ["«La lisca no, il ritratto!»: {A} si mette al cavalletto nel museo e il T-Rex posa per ore."]
-      },
-      raptor: {
-        ok: ["I raptor annusano l'aria: {A} mostra il disegno e loro cercano il pesce dietro il foglio. Vuoto.",
-          "{A} appende il disegno a un tronco: i raptor lo studiano in silenzio, come in una galleria."],
-        perde: ["Un raptor strappa il disegno di {A} e scappa col pezzo della coda: gli altri prendono il resto."],
-        ferito: ["Un raptor vuole timbrare il foglio e pesta il piede di {A}: fuga a saltelli."],
-        male: ["Raptor in posa uno dopo l'altro: {A} resta al banco dell'artista di strada a fare ritratti."]
       } },
     "Zucchero Filato": { tag: "",
       trex: {
@@ -6805,66 +4692,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["Un raptor appiccicoso abbraccia {A} e per staccarsi tira: ciocca in meno e testa che brucia."],
         male: ["I raptor vogliono altri bastoncini: {A} resta alla bancarella delle feste a girare zucchero fino a notte."]
       } },
-    "Francobollo": { tag: "",
-      trex: {
-        ok: ["Il T-Rex avanza: {A} gli incolla il francobollo sul naso e lui incrocia gli occhi per guardarlo.",
-          "Il T-Rex ha il muso a un palmo: {A} gli mostra il francobollo col dinosauro e lui cerca il cugino."],
-        perde: ["Il T-Rex lecca il francobollo di {A} per attaccarlo, gli resta sulla lingua e se ne va così."],
-        ferito: ["{A} lecca il francobollo per il T-Rex e ha la lingua che sa di colla fino a domani."],
-        male: ["Il T-Rex vuole spedire una cartolina: {A} aspetta all'ufficio postale del parco, che apre lunedì."]
-      },
-      raptor: {
-        ok: ["Branco in avvicinamento: {A} timbra il francobollo e i raptor fanno la fila per farsi timbrare.",
-          "{A} incolla il francobollo al capo dei raptor: il branco pensa che parta per posta e lo saluta."],
-        perde: ["Il francobollo di {A} si attacca alla zampa di un raptor, che scappa scuotendola."],
-        ferito: ["{A} si china a raccogliere il francobollo tra i raptor: colpo della strega, schiena ad angolo."],
-        male: ["Nell'archivio del parco i raptor scoprono gli album: {A} sfoglia francobolli con loro fino a sera."]
-      } },
-    "Ninna Nanna": { tag: "",
-      trex: {
-        ok: ["Il T-Rex sbuca sbadigliando: {A} intona la ninna nanna e lui si raggomitola tra le felci.",
-          "C'è il T-Rex nervoso: {A} canta piano «stella stellina» e lui chiude un occhio, poi tutti e due."],
-        perde: ["Il T-Rex si mette a cantare con {A} e va a fare la ninna nanna ai suoi piccoli, a memoria."],
-        ferito: ["Ninna nanna al T-Rex: {A} si appisola in piedi prima di lui e dà una testata a un tronco."],
-        male: ["Il T-Rex non dorme senza voce: {A} canta sul prato accanto a lui fino a quando fa giorno."]
-      },
-      raptor: {
-        ok: ["Occhi gialli nel buio: {A} canta a bassa voce e sei teste cadono una dopo l'altra sul muschio.",
-          "La ninna nanna di {A} fa sbadigliare il capo: contagio, e tutto il branco russa in coro."],
-        perde: ["Il raptor più stonato ruba la ninna nanna di {A} e la porta al nido, sbagliando le parole."],
-        ferito: ["Per cantare piano ai raptor {A} si schiarisce la gola troppo: tosse secca."],
-        male: ["I raptor si svegliano al primo silenzio: {A} resta sul dondolo a cantare, tutta la notte."]
-      } },
-    "Bigliettino d'Amore": { tag: "",
-      trex: {
-        ok: ["Il T-Rex ringhia: {A} gli legge «ti penso sempre» e lui si sventola col braccino, poi scappa via timido.",
-          "Davanti al T-Rex {A} apre il bigliettino col cuore: lui cerca la mittente in ogni cespuglio."],
-        perde: ["Il T-Rex mette il bigliettino di {A} sotto il cuscino di foglie e va a sognarci sopra."],
-        ferito: ["Il T-Rex, commosso dal bigliettino, abbraccia {A} così forte che le costole fanno la ola."],
-        male: ["Il T-Rex detta la risposta, parola per parola: {A} scrive dalla cabina della fontana per ore."]
-      },
-      raptor: {
-        ok: ["Sei raptor con gli occhi da duro: {A} legge il bigliettino tremando e loro fanno «ooh» abbracciati.",
-          "{A} consegna il bigliettino a un raptor: gli altri lo prendono in giro e il branco si rincorre via."],
-        perde: ["Il raptor più romantico porta il bigliettino di {A} alla sua cotta, con il branco a spiare."],
-        ferito: ["Un raptor geloso soffia sul bigliettino: la busta schizza e taglia il labbro di {A}."],
-        male: ["I raptor aprono un'agenzia di cuori: {A} detta messaggi dal chiosco degli innamorati, finché c'è inchiostro."]
-      } },
-    "Guanto Spaiato": { tag: "",
-      trex: {
-        ok: ["C'è il T-Rex: {A} sventola il guanto spaiato e lui cerca l'altro per tutta la radura.",
-          "Il T-Rex chiude la via: {A} infila il guanto in un ramo e lui lo saluta come un signore per bene."],
-        perde: ["Il T-Rex infila il guanto di {A} su un artiglio e va a cercare il compagno nel bosco."],
-        ferito: ["{A} lancia il guanto al T-Rex senza guardare: colpisce un ramo che torna sul naso."],
-        male: ["Il T-Rex vuole il paio completo: {A} fruga nel magazzino degli oggetti smarriti, scatola dopo scatola."]
-      },
-      raptor: {
-        ok: ["Sei raptor affamati: {A} muove le dita del guanto come un burattino e sei musi si sciolgono.",
-          "{A} lancia il guanto spaiato e tutto il branco ci si tuffa sopra come sul bouquet della sposa."],
-        perde: ["I raptor tirano il guanto di {A} fino a farne un lunghissimo filo e se lo portano via."],
-        ferito: ["Un raptor strattona il guanto di {A}: il dito indice scrocchia come un grissino."],
-        male: ["Il teatrino dei burattini ha successo: {A} replica dietro il muretto finché c'è un raptor in platea."]
-      } },
     "Noccioline": { tag: "",
       trex: {
         ok: ["Il T-Rex sul sentiero: {A} lancia noccioline nel prato e lui, per acchiapparle, va sempre più lontano.",
@@ -6879,36 +4706,6 @@ window.SG_ASTA_DINOSAURI = {
         perde: ["I raptor si riempiono le guance con le noccioline di {A} e scappano senza dire grazie."],
         ferito: ["I raptor tirano il sacchetto e le bucce: {A} ci scivola sopra e cade di fianco."],
         male: ["I raptor vogliono il bis: {A} vende noccioline dal carretto all'ingresso del giardino, fino al buio."]
-      } },
-    "Trucco con le Carte": { tag: "",
-      trex: {
-        ok: ["Il T-Rex ringhia: {A} gli fa pescare una carta. Lui ci prova con le braccine e non pensa ad altro.",
-          "Il T-Rex sbuffa: {A} ritrova la carta dietro il suo orecchio e lui spalanca la bocca e applaude."],
-        perde: ["Il T-Rex si mangia il mazzo di {A} per scoprire il trucco, carta per carta."],
-        ferito: ["{A} si becca tutto il mazzo in faccia: il T-Rex ha soffiato a metà mescolata."],
-        male: ["Il T-Rex pretende il trucco spiegato: {A} lo ripete al tavolo del casinò del parco, senza fine."]
-      },
-      raptor: {
-        ok: ["Il branco stringe: {A} sparge le carte sul sasso e i raptor cercano la regina sotto ogni foglia.",
-          "{A} fa sparire l'asso dal muso del capo: il branco controlla le tasche che non ha, sospettoso."],
-        perde: ["I raptor si spartiscono le carte di {A} come tesori e vanno a nasconderle nei nidi."],
-        ferito: ["Per stupire i raptor {A} fa volare il mazzo e una carta taglia la punta del dito."],
-        male: ["Sei apprendisti maghi: {A} resta in cattedra nella saletta delle magie e il corso è lungo."]
-      } },
-    "Sandalo": { tag: "",
-      trex: {
-        ok: ["Il T-Rex avanza: {A} lancia il sandalo oltre gli alberi e lui parte a riportarlo, muso a terra.",
-          "Sotto il naso del T-Rex il sandalo di {A} profuma di spiaggia: lui chiude gli occhi e ricorda le vacanze."],
-        perde: ["Il T-Rex si infila su un artiglio il sandalo di {A} e va a passeggio, zoppo ed elegante."],
-        ferito: ["Per tirare il sandalo al T-Rex, {A} atterra a piede nudo sul ghiaino: ora cammina da fenicottero."],
-        male: ["Il T-Rex vuole anche l'altro sandalo: {A} aspetta i soccorsi su un molo, i piedi nell'acqua."]
-      },
-      raptor: {
-        ok: ["I raptor stringono: {A} fa ciabattare il sandalo sul sasso e loro scappano come da una mamma.",
-          "{A} tira il sandalo lontano e sei raptor lo inseguono per riportarlo per primi."],
-        perde: ["I raptor rosicchiano il sandalo di {A}, suola e fibbia: resta un cinturino solitario."],
-        ferito: ["Il sandalo rimbalza su un raptor e torna sul ginocchio di {A}."],
-        male: ["I raptor nascondono il sandalo e fanno la caccia al tesoro: {A} resta al chiosco a disegnare mappe."]
       } },
     // ---- 🏚️ Il Rifugio ----
     "Bunker dei Ranger": { tag: "",
@@ -7060,21 +4857,6 @@ window.SG_ASTA_DINOSAURI = {
         perde: ["Arriva un cucciolo a fare scorta di ossa giganti: il museo cade a pezzi, {A} trasloca."],
         ferito: ["Il cuscino di {A} è una zanna fossile: la testa resta piegata di lato per un bel po'."],
         male: ["La saracinesca del museo si blocca: {A} resta tra le ossa a chiacchierare con lo scheletro."]
-      } },
-    "Cella Frigorifera": { tag: "",
-      mandria: {
-        ok: ["Passa la mandria: {A} si chiude nella cella frigorifera e aspetta leccando un ghiacciolo.",
-          "Arrivano i triceratopi: la porta spessa della cella frigorifera regge. {A} si gusta il fresco e una fragola."],
-        perde: ["La mandria strappa i fili: la cella frigorifera diventa un forno e {A} deve cercarsi un altro fresco."],
-        ferito: ["Per la mandria {A} si chiude nella cella e lecca un tubo gelato: ora ha la lingua di un pinguino."],
-        male: ["La mandria spinge un tronco contro la porta della cella: {A} resta lì con dieci chili di gelato. ¦ Coraggio."]
-      },
-      notte: {
-        ok: ["Di notte i raptor annusano in giro, ma dalla cella frigorifera non esce odore: {A} dorme come un pinguino.",
-          "Fa buio e fa caldo afoso: {A} dorme nella cella frigorifera con due sacchi di piselli come coperta."],
-        perde: ["Di notte un cucciolo di T-Rex apre la cella, caccia fuori {A} e si accuccia tra le bistecche."],
-        ferito: ["Nottata in cella frigorifera: {A} si sveglia con il naso rosso e starnuta a raffica per tutta la mattina."],
-        male: ["Di notte la porta della cella frigorifera scatta chiusa: {A} aspetta gli elicotteri con un ghiacciolo in mano."]
       } },
     "Clinica dei Dinosauri": { tag: "",
       mandria: {
@@ -7421,21 +5203,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["Ruggito in piena notte: {A} scatta in piedi nel sommergibile e il tubo basso lascia un bel bozzo."],
         male: ["Alle due la ruota del boccaporto si incastra: {A} resta nel sommergibile con le scatolette di tonno."]
       } },
-    "Prigione del Set Western": { tag: "",
-      mandria: {
-        ok: ["Triceratopi in paese: {A} si chiude in cella e li guarda sfilare suonando l'armonica.",
-          "Zoccoli nel West: {A} appende alla porta la stella da sceriffo. Il primo triceratopo frena, per rispetto."],
-        perde: ["La mandria si porta via le sbarre sulle corna: {A} esce di prigione senza nemmeno il processo."],
-        ferito: ["Arriva il branco: {A} si butta sulla branda della cella, che si richiude a panino sul ginocchio."],
-        male: ["La mandria fa la siesta davanti alla cella: la chiave è fuori e {A} suona l'armonica fino ai soccorsi."]
-      },
-      notte: {
-        ok: ["Fa notte: {A} dorme sulla branda con la chiave sotto il cuscino. ¦ Cella con vista.",
-          "Ombre nel buio: {A} fa suonare la tazza di latta sulle sbarre. I raptor scappano dal baccano."],
-        perde: ["Di notte un T-Rex prende la prigione di cartone del set e la piega: {A} evade in mutandoni."],
-        ferito: ["Sulla branda di assi {A} passa la notte: ora cammina a gambe larghe, come dopo ore a cavallo."],
-        male: ["La serratura di scena, per sbaglio, funziona davvero: {A} aspetta in cella che torni lo sceriffo."]
-      } },
     "Castello Medievale delle Feste": { tag: "",
       mandria: {
         ok: ["Trema il prato: {A} sale sulla torre del castello con la corona di carta. La mandria sfila come in parata.",
@@ -7510,66 +5277,6 @@ window.SG_ASTA_DINOSAURI = {
         perde: ["Di notte un fulmine centra la cupola del planetario: stelle spente, e {A} va a dormire sotto quelle vere."],
         ferito: ["Sulla poltrona reclinata del planetario {A} passa la notte: ora cammina col mento verso il soffitto."],
         male: ["Il planetario si blocca sullo spettacolo completo: porte chiuse, e {A} resta a vederlo sei volte."]
-      } },
-    "Camera Blindata dei Gioielli": { tag: "",
-      mandria: {
-        ok: ["La mandria passa: nella camera blindata {A} prova la tiara allo specchio. ¦ Perfetta.",
-          "Zampe alla porta: {A} accende le vetrine della camera blindata. Il luccichio li ipnotizza e vanno."],
-        perde: ["La mandria vuole luccicare: un corno scardina la porta blindata e {A} esce con un anello al dito."],
-        ferito: ["Al passaggio della mandria una collana pesante vola dalla teca sul naso di {A}: gonfio di lusso."],
-        male: ["La mandria si appoggia alla porta spessa un metro: {A} resta tra i diamanti. ¦ C'è di peggio."]
-      },
-      notte: {
-        ok: ["Fa notte: {A} dorme tra i cuscini di velluto dei gioielli, con la corona per traverso sul naso.",
-          "Un raptor alla porta: {A} punta un diamante contro la torcia, lui vede mille stelle e se ne va."],
-        perde: ["L'allarme laser impazzisce e le vetrine crollano una dopo l'altra: {A} sguscia fuori."],
-        ferito: ["{A} dorme col bracciale d'oro alla caviglia, per prova: al mattino il piede è gonfio e si zoppica da re."],
-        male: ["La porta a orologeria si blocca: {A} fa la sfilata dei gioielli in solitaria fino a domattina."]
-      } },
-    "Igloo di Ghiaccio Artificiale": { tag: "",
-      mandria: {
-        ok: ["La mandria accaldata arriva: {A} spara il cannone della neve lontano dall'igloo e loro vanno a giocarci.",
-          "Polvere all'orizzonte: {A} striscia nell'igloo e il primo triceratopo pattina fino in fondo al viale."],
-        perde: ["La mandria, accaldata, si mette a leccare l'igloo: in due minuti resta una pozza e {A} si sposta."],
-        ferito: ["Passa il branco: {A} si stringe contro la parete dell'igloo e la guancia resta incollata al ghiaccio."],
-        male: ["Un triceratopo appoggia il sedere sull'ingresso per rinfrescarsi: {A} resta nell'igloo a fare il pinguino."]
-      },
-      notte: {
-        ok: ["Cala la notte: nell'igloo {A} dorme nella pelliccia sintetica, e il freddo tiene lontani musi e zanzare.",
-          "Ringhi fuori: {A} accende la lampada e l'igloo diventa un enorme fantasma azzurro. I raptor scappano."],
-        perde: ["Notte calda, il generatore si spegne: l'igloo si scioglie goccia a goccia e {A} si sveglia a mollo."],
-        ferito: ["Nell'igloo, di notte, il naso di {A} si congela: rosso, lucido, da renna."],
-        male: ["La porta dell'igloo si gela: {A} resta dentro a bere cioccolata finché sale il sole, forse."]
-      } },
-    "Astronave della Giostra Spaziale": { tag: "r",
-      mandria: {
-        ok: ["Arrivano tutti insieme: {A} preme «decollo» e la giostra solleva l'astronave sopra tutte le teste. Ciao!",
-          "Il suolo trema: {A} accende i fumogeni e il conto alla rovescia. I triceratopi scappano al «tre»."],
-        perde: ["La mandria dà una spallata al braccio della giostra: l'astronave vola nel lago e {A} salta prima."],
-        ferito: ["Per scappare dal branco {A} fa partire la giostra: sette giri e scende camminando da astronauta."],
-        male: ["La mandria si accampa sotto la giostra: {A} resta nell'astronave, in orbita, a guardare le nuvole."]
-      },
-      notte: {
-        ok: ["Notte: {A} dorme nel seggiolino dell'astronave, alto sul parco, tra le lucine finte e le stelle vere.",
-          "Musi sotto la giostra: l'astronave di {A} dice «invasione in corso» e accende i razzi. Raptor a casa."],
-        perde: ["Un corto circuito scuote la giostra: l'astronave si sgancia e finisce in un cespuglio senza {A}."],
-        ferito: ["Nella notte la giostra riparte da sola: {A} si sveglia con lo stomaco in orbita."],
-        male: ["Di notte la giostra si blocca con l'astronave in cima: {A} resta lassù a contare i bulloni."]
-      } },
-    "Camion Bisarca": { tag: "r",
-      mandria: {
-        ok: ["Arriva la mandria: {A} sale all'ultimo piano della bisarca e la guarda passare sotto. ¦ Posto in alto.",
-          "Ecco il branco: {A} suona insieme tutti i clacson delle auto sulla bisarca. La mandria gira al largo."],
-        perde: ["La mandria spinge la bisarca: le auto scendono in fila dalla rampa e il camion va nel fiume. {A} è già giù."],
-        ferito: ["{A} scavalca le auto della bisarca per scappare dal branco: botta allo stinco su uno specchietto."],
-        male: ["I triceratopi usano la bisarca come recinto: {A} resta in cima, al volante di un'auto senza benzina."]
-      },
-      notte: {
-        ok: ["Notte: {A} dorme sul sedile reclinato di un'auto sulla bisarca, due metri sopra ogni muso. ¦ Attico.",
-          "Musi vicini: {A} preme i telecomandi e la bisarca lampeggia come un albero di Natale. Raptor in fuga."],
-        perde: ["Di notte uno stegosauro adotta la rampa della bisarca come materasso: {A} scende e cerca un altro letto."],
-        ferito: ["Buio pesto: {A} dorme in un'auto della bisarca col freno a mano nelle costole. Al mattino è a forma di C."],
-        male: ["Alle tre il portellone dell'auto sulla bisarca si blocca: {A} aspetta lassù con i finestrini appannati."]
       } },
     "Sotterranei del Castello": { tag: "",
       mandria: {
@@ -8006,21 +5713,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["{A} passa la notte in palestra e fa cento flessioni per calmarsi: al mattino non alza il cucchiaino."],
         male: ["La porta della palestra si blocca: {A} resta a fare la sauna fino a domattina."]
       } },
-    "Cinema all'Aperto": { tag: "r",
-      mandria: {
-        ok: ["La mandria arriva: {A} accende il proiettore, sul telo appare un T-Rex enorme e scappano tutti.",
-          "Branco in corsa: {A} proietta un prato fiorito sul telo del cinema e i triceratopi si sdraiano lì."],
-        perde: ["La mandria attraversa lo schermo pensando sia una porta: cinema a brandelli, {A} esce dal retro."],
-        ferito: ["Al cinema, mentre passa il branco, un secchio di popcorn si rovescia nel colletto di {A}."],
-        male: ["La mandria prende posto per il film: {A} non può muoversi fino ai titoli di coda di domani."]
-      },
-      notte: {
-        ok: ["Fa notte: al cinema {A} dorme nella cabina del proiettore con un sacco di popcorn e la coperta.",
-          "Versi nel buio: {A} fa partire un film di draghi col volume al massimo. I raptor se la danno a gambe."],
-        perde: ["Il vento trasforma il telo in una vela e il cinema vola via: {A} resta tra le sedie."],
-        ferito: ["La sedia pieghevole si chiude nel sonno con {A} in mezzo: naso tra le ginocchia."],
-        male: ["La cabina del cinema si chiude a chiave: {A} si sorbisce lo stesso film tutta la notte e oltre."]
-      } },
     "Pollaio": { tag: "",
       mandria: {
         ok: ["La mandria arriva: {A} si accovaccia nel pollaio. Le galline fanno un chiasso che li fa sterzare.",
@@ -8065,21 +5757,6 @@ window.SG_ASTA_DINOSAURI = {
         perde: ["Di notte un T-Rex scambia l'officina per un garage: ci si infila e la sfonda, mentre {A} sguscia via."],
         ferito: ["In officina {A} dorme sul banco da lavoro: al mattino ha la guancia a forma di bullone."],
         male: ["La saracinesca elettrica resta giù: {A} passa la notte in officina ad aspettare la corrente."]
-      } },
-    "Discoteca": { tag: "r",
-      mandria: {
-        ok: ["La mandria arriva: {A} mette il disco più forte che c'è e i triceratopi si fermano a ballare sul posto.",
-          "Branco in corsa: nella discoteca {A} accende la palla a specchi, loro vanno dietro ai puntini di luce."],
-        perde: ["La mandria entra a ballare tutta insieme: crolla la pista e la discoteca, {A} esce dal bar."],
-        ferito: ["Al buio della discoteca, per la mandria, {A} scivola sui coriandoli: ora cammina a passo di danza."],
-        male: ["La mandria si piazza sulla porta e balla il trenino: {A} resta a fare il DJ a oltranza."]
-      },
-      notte: {
-        ok: ["Fa notte: {A} dorme sul divanetto della discoteca chiusa, sotto la palla a specchi che gira piano.",
-          "Versi fuori: {A} fa partire le luci stroboscopiche e i raptor non capiscono più dove mettere i piedi."],
-        perde: ["Un T-Rex con voglia di ballare salta sulla pista: sprofonda tutto e {A} si salva per un pelo."],
-        ferito: ["{A} dorme accanto alle casse e ora risponde «eh?» a tutto."],
-        male: ["La discoteca ha la serranda a orario: {A} balla da sé fino a quando riapre, alle undici di sera."]
       } },
     "Montagne Russe Ferme": { tag: "r",
       mandria: {
@@ -8156,81 +5833,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["Nel labirinto {A} dorme contro la siepe: al mattino ha i capelli pieni di rametti."],
         male: ["Di notte {A} va in cerca del bagno tra le siepi: all'alba è ancora al vicolo cieco numero sette."]
       } },
-    "Parrucchiere dell'Hotel": { tag: "",
-      mandria: {
-        ok: ["La mandria arriva: {A} accende dieci phon insieme dal parrucchiere e loro, col vento, si voltano.",
-          "Branco in corsa: {A} siede sotto il casco col giornale in faccia e la mandria non osa disturbare."],
-        perde: ["Un triceratopo entra a farsi la frangia: porta via specchi, poltrone e il salone. {A} esce."],
-        ferito: ["Al passaggio della mandria, la tinta si rovescia: {A} ha una ciocca verde pisello."],
-        male: ["La mandria si mette in fila per la piega: {A} resta a spazzolare creste fino a domani."]
-      },
-      notte: {
-        ok: ["Fa notte: dal parrucchiere {A} dorme sulla poltrona reclinabile, con asciugamani caldi addosso.",
-          "Un raptor curiosa: {A} gli punta il phon sul muso, lui si ritrova con la permanente e va via."],
-        perde: ["Di notte un cucciolo addenta la lacca: nuvola ovunque, il salone è inabitabile, {A} scappa via."],
-        ferito: ["{A} si addormenta coi bigodini: riccioli a molla impossibili da lisciare."],
-        male: ["La serranda del salone scende sulla poltrona: {A} resta in piega fino all'apertura di lunedì."]
-      } },
-    "Scuola di Cucina": { tag: "",
-      mandria: {
-        ok: ["Triceratopi affamati: {A} lancia il minestrone dal finestrone della scuola. Fanno la fila, ordinati.",
-          "Musi alla porta: {A}, col cappello da chef, sbatte i coperchi e con quel baccano vanno a pranzo altrove."],
-        perde: ["La mandria sente odore di basilico ed entra in classe: la scuola di cucina è un frullato, {A} fuori."],
-        ferito: ["Sotto il bancone, mentre passa la mandria, a {A} cade in testa il sacco della farina."],
-        male: ["La mandria non se ne va senza il dolce: {A} resta alla scuola a impastare tiramisù per giorni."]
-      },
-      notte: {
-        ok: ["Fa notte: {A} dorme su una pila di grembiuli mentre il soufflé nel forno spento profuma l'aria.",
-          "Un raptor alla finestra: {A} gli mostra il mestolo e dice «lezione uno: lavare i piatti». Sparisce."],
-        perde: ["L'arrosto dimenticato nel forno brucia: fumo, sirena, finestre rotte, e {A} dorme altrove."],
-        ferito: ["Nel buio {A} assaggia il peperoncino scambiandolo per marmellata: tutta la notte con la lingua fuori."],
-        male: ["La porta della dispensa si chiude di notte: {A} resta tra barattoli e biscotti, a catalogarli."]
-      } },
-    "Negozio di Scarpe": { tag: "",
-      mandria: {
-        ok: ["Scalpiccio sul viale: {A} butta fuori tutti gli stivali di gomma. Loro se li provano e si fermano lì.",
-          "Corna alla vetrina: {A} cammina nel negozio con scarpe che cigolano. I triceratopi scappano dal fastidio."],
-        perde: ["La mandria è in cerca del numero giusto: sfascia il negozio e {A} esce con due scarpe sinistre."],
-        ferito: ["Sotto una valanga di scatole al passaggio della mandria, {A} si ritrova un tacco stampato sul naso."],
-        male: ["La mandria blocca la porta per provarsi le ciabatte: {A} deve portare ciabatte su ciabatte fino a sera."]
-      },
-      notte: {
-        ok: ["Notte: {A} dorme su una panchina del negozio, con le pantofole più morbide del catalogo.",
-          "Passi tra gli scaffali: {A} fa lampeggiare venti scarpe con le lucine. I raptor credono sia un esercito."],
-        perde: ["Di notte uno stegosauro fiuta il cuoio e si porta via il negozio di scarpe: {A} va in calzini."],
-        ferito: ["{A} passa la notte tra le scatole: al mattino ha il collo storto come un calzascarpe."],
-        male: ["La serranda del negozio si incanta: {A} resta dentro a provare sandali fino all'estate."]
-      } },
-    "Bar dell'Aeroporto Finto": { tag: "",
-      mandria: {
-        ok: ["La mandria in pista: {A} chiama al microfono del bar «imbarco al cancello laggiù». E loro vanno laggiù.",
-          "Arriva il branco: {A} sta dietro il bancone del bar e un triceratopo, di passaggio, ordina solo un'arancia."],
-        perde: ["La mandria prende il bar per il gate: travolge sgabelli e bancone, {A} esce col menù in mano."],
-        ferito: ["Per la mandria {A} si tuffa sul nastro dei bagagli finto: fa tre giri e scende con la testa a trottola."],
-        male: ["La mandria si siede tra i tavolini del bar come in sala partenze: {A} resta lì col volo in ritardo."]
-      },
-      notte: {
-        ok: ["Notte: {A} dorme sui sedili del finto aeroporto, col cuscino da viaggio e un panino da dieci euro.",
-          "A notte fonda: {A} annuncia «ultima chiamata per i raptor». Scattano tutti verso il nulla."],
-        perde: ["Un collo lungo assonnato si appoggia al cartellone delle partenze: il bar crolla e {A} se ne va."],
-        ferito: ["Nella notte lo spremiagrumi del bar parte da solo: {A} si sveglia con la spremuta nelle orecchie."],
-        male: ["La serranda del bar scende e l'altoparlante dice «volo cancellato»: {A} resta lì tra le noccioline."]
-      } },
-    "Giostra dei Cavalli": { tag: "r",
-      mandria: {
-        ok: ["Arriva il branco: {A} avvia la giostra, i cavalli girano con la musica e loro fanno il girotondo.",
-          "Zampe dappertutto: {A} sta in groppa al cavallo più alto della giostra e saluta a ogni giro."],
-        perde: ["La mandria si aggrappa ai cavalli di legno: la giostra si sfascia in un walzer e {A} salta giù."],
-        ferito: ["Sulla giostra lanciata per la mandria, {A} fa tanti giri che ora vede doppio."],
-        male: ["La mandria si accoda per il giro: la giostra di {A} va avanti fino all'ultimo gettone, domani."]
-      },
-      notte: {
-        ok: ["Cala la notte: {A} dorme dentro la carrozza della giostra, con la ninna nanna dell'organetto.",
-          "Ombre tra i cavalli: {A} accende le mille lampadine della giostra. I raptor si coprono gli occhi e via."],
-        perde: ["Di notte un T-Rex porta via il tendone della giostra come ombrello: {A} resta sotto la pioggia."],
-        ferito: ["Sul cavallo di legno {A} dorme abbracciando il palo: al mattino ha una riga rossa sul naso."],
-        male: ["La giostra parte nel sonno e non si ferma più: {A} resta a girare finché arriva il giostraio."]
-      } },
     "Capanno degli Attrezzi": { tag: "",
       mandria: {
         ok: ["Arrivano a testa bassa: {A} apre l'irrigatore dal capanno e gira a ventaglio. Il branco fa il giro asciutto.",
@@ -8246,36 +5848,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["Notte al capanno accanto al concime: al mattino {A} ha il naso tappato e la voce da papera."],
         male: ["La scala del capanno cade davanti alla porta: {A} resta dentro a sbadigliare tra i rastrelli."]
       } },
-    "Libreria Usata": { tag: "",
-      mandria: {
-        ok: ["Un muro di corna: {A} apre in vetrina un gigantesco libro illustrato e loro si fermano a guardare.",
-          "Triceratopi in via: {A} fa una barricata di vecchi fumetti. Il primo triceratopo ne legge uno e resta lì."],
-        perde: ["La mandria passa tra gli scaffali della libreria: una nevicata di pagine e {A} ne esce con un atlante."],
-        ferito: ["Per la mandria {A} si nasconde sotto i libri: un vocabolario casca giù e lascia un bel bozzo."],
-        male: ["La mandria si ferma davanti alla libreria: {A} resta a leggere il giallo fino all'ultima pagina."]
-      },
-      notte: {
-        ok: ["Notte: {A} dorme in poltrona tra pile di libri usati, sotto un plaid che profuma di carta.",
-          "Versi fuori: {A} legge ad alta voce l'elenco del telefono. I raptor crollano a pagina due."],
-        perde: ["La pioggia entra dal tetto e la libreria diventa cartapesta: {A} cerca un altro posto."],
-        ferito: ["Sulla pila di enciclopedie {A} fa la notte: al mattino ha il segno di «A-BE» sulla guancia."],
-        male: ["Il libraio ha chiuso col lucchetto: {A} resta tra gli scaffali fino a lunedì."]
-      } },
-    "Campo da Minigolf": { tag: "",
-      mandria: {
-        ok: ["Arriva la mandria: {A} fa rotolare cento palline sul percorso e i triceratopi se le giocano col muso.",
-          "Tremano le buche: {A} si infila nella bocca del pagliaccio della buca 9. La mandria gira al largo."],
-        perde: ["La mandria passa sul minigolf come un rullo: addio castello, buche e pagliaccio. {A} scappa col bastone."],
-        ferito: ["Nel minigolf {A} scappa dalla mandria e centra la buca 3 col piede: ora cammina con la tazza."],
-        male: ["La mandria resta a giocare a palline: {A} è nel tunnel della buca 18 e non esce finché non finiscono."]
-      },
-      notte: {
-        ok: ["Cala la notte: {A} dorme nella casetta della buca 7, con le lucine del percorso come lampada.",
-          "Qualcuno annusa: {A} manda una pallina nel tubo, che fa TOC TOC per un minuto. I raptor scappano."],
-        perde: ["Piove tutta la notte, il minigolf diventa un lago e la casetta della buca 7 galleggia via senza {A}."],
-        ferito: ["Nella notte {A} dorme sul prato sintetico: in faccia resta il disegno dell'erba finta."],
-        male: ["La porta del minigolf si chiude col lucchetto: {A} resta a tirare palline fino a chissà quando."]
-      } },
     "Pozzo Asciutto": { tag: "",
       mandria: {
         ok: ["La terra trema: {A} si cala nel pozzo col secchio e li vede passare in un cerchietto di cielo.",
@@ -8290,21 +5862,6 @@ window.SG_ASTA_DINOSAURI = {
         perde: ["Il pozzo si riempie: l'acqua ritorna, e {A} risale con la corda lasciandolo alle rane."],
         ferito: ["Sul fondo di pietra {A} dorme a gomitolo: al mattino la schiena non si vuole srotolare."],
         male: ["Nella notte la scaletta del pozzo scivola giù: {A} aspetta il secchio dei soccorsi."]
-      } },
-    "Teatrino dei Burattini": { tag: "",
-      mandria: {
-        ok: ["Un polverone avanza: {A} infila un T-Rex burattino sulla mano e ruggisce dal teatrino. Dietrofront.",
-          "Branco in corsa: {A} fa lo spettacolo di Pulcinella e i triceratopi si fermano a ridere, seduti."],
-        perde: ["La mandria applaude il teatrino a zampate: lo spiana e {A} resta con un burattino su ogni mano."],
-        ferito: ["Dietro il teatrino, per la mandria, il coccodrillo burattino si chiude a scatto sul dito di {A}."],
-        male: ["La mandria vuole il bis, e il tris: {A} resta dietro il teatrino a recitare fino a nuovo ordine."]
-      },
-      notte: {
-        ok: ["Fa buio: {A} dorme dietro il teatrino, con i burattini sul bordo che fanno la guardia.",
-          "Un muso tra le tende: {A} alza il lupo di stoffa sul palco e dice «buonanotte». Il raptor saluta e va."],
-        perde: ["Di notte un raptor ruba i burattini e si porta via tutto il teatrino: {A} resta con un calzino."],
-        ferito: ["Nel teatrino {A} dorme in piedi tra i fili: al mattino cammina a scatti come un burattino."],
-        male: ["Nel sonno il teatrino si ribalta col telone sotto: {A} resta dentro a parlare coi pupazzi."]
       } },
     "Roccia a Forma di Fungo": { tag: "",
       mandria: {
@@ -8336,36 +5893,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["Nella notte un pony mastica i capelli di {A} credendoli fieno e tira forte: che male alla zucca!"],
         male: ["La porta della stalla si chiude col paletto: {A} resta a fare la guardia ai pony fino al maniscalco."]
       } },
-    "Sauna": { tag: "",
-      mandria: {
-        ok: ["Triceratopi sul sentiero: {A} butta acqua sulle pietre, la nuvola di vapore li avvolge e sbagliano strada.",
-          "Zoccoli lì fuori: {A} si chiude nella sauna e si gode il calduccio mentre loro sfilano fuori."],
-        perde: ["La mandria sfonda le assi della sauna: un gran sbuffo di vapore e {A} scappa in accappatoio."],
-        ferito: ["Al passaggio della mandria, {A} tocca le pietre calde: dito come una salsiccia."],
-        male: ["La mandria si gode il vapore che esce dalla sauna: {A} resta dentro e si scioglie con calma."]
-      },
-      notte: {
-        ok: ["Notte fredda: {A} dorme sulla panca della sauna spenta ma ancora tiepida, tra asciugamani.",
-          "Versi fuori: {A} versa un mestolo, la sauna fa «PSSS» da drago e i raptor se ne vanno."],
-        perde: ["La stufa della sauna fa fumo e la porta si spalanca: {A} lascia il riparo annerito."],
-        ferito: ["Nella sauna {A} si appisola troppo: al mattino è di un rosso da aragosta."],
-        male: ["La porta della sauna si incastra per il caldo: {A} resta lì finché si raffredda il legno."]
-      } },
-    "Panetteria": { tag: "",
-      mandria: {
-        ok: ["Branco a pancia vuota: {A} lancia baguette e i triceratopi corrono a prenderle come cani col bastone.",
-          "Branco in vista: {A} apre il forno e il profumo di pane li mette in fila, educatissimi, ad aspettare."],
-        perde: ["La mandria si porta via tutto il pane, e anche la panetteria attorno: {A} esce con una michetta."],
-        ferito: ["Sotto il banco per la mandria, {A} tuffa la faccia nell'impasto: farina nel naso e starnuti."],
-        male: ["La mandria resta in fila per il pane: {A} deve continuare a infornare, e l'uscita può aspettare."]
-      },
-      notte: {
-        ok: ["Fa notte: {A} dorme accanto al forno tiepido su sacchi di farina, col profumo di cornetti.",
-          "Un raptor bussa al vetro della panetteria: {A} gli dà una brioche e lui se la porta a letto."],
-        perde: ["L'impasto lasciato lì lievita a dismisura, riempie la panetteria e spinge fuori {A}."],
-        ferito: ["{A} si appisola sul tavolo del pane: al mattino ha un torcicollo a forma di filoncino."],
-        male: ["La serranda della panetteria si blocca: {A} resta a fare colazione coi cornetti fino a tardi."]
-      } },
     "Furgone dei Giornalisti": { tag: "",
       mandria: {
         ok: ["Ecco il branco in corsa: {A} accende la telecamera dal furgone e fa la diretta. Loro si mettono in posa.",
@@ -8380,21 +5907,6 @@ window.SG_ASTA_DINOSAURI = {
         perde: ["Di notte uno pterodattilo si porta via l'antenna col tettuccio: {A} saluta il furgone senza tetto."],
         ferito: ["{A} passa la notte con le cuffie in testa: al mattino sente solo il fruscio della radio."],
         male: ["La batteria del furgone si scarica e il portellone elettrico non si apre: {A} resta lì."]
-      } },
-    "Sala d'Attesa": { tag: "",
-      mandria: {
-        ok: ["Arriva la mandria: {A} distribuisce i numeretti della sala d'attesa e loro si mettono in coda.",
-          "Zoccoli sul vialetto: {A} si siede col giornale in sala d'attesa. Il triceratopo entra, sospira, esce."],
-        perde: ["La mandria non rispetta il turno: entra di colpo e la sala d'attesa è tutta sedie per aria. {A} fuori."],
-        ferito: ["Sotto le sedie per la mandria, {A} si rialza troppo in fretta: bernoccolo da sala d'attesa."],
-        male: ["La mandria si prende tutti i numeretti: il turno di {A} per uscire è domani mattina."]
-      },
-      notte: {
-        ok: ["Cala la notte: {A} unisce tre sedie, mette il cappotto sopra e dorme come in treno.",
-          "Ruggiti lontani: {A} chiama «numero 47!» dalla sala d'attesa. Il raptor controlla e, deluso, se ne va."],
-        perde: ["Un collo lungo con la fame si mangia la pianta finta e, per gradire, anche il muro: {A} trasloca."],
-        ferito: ["Sulle sedie di plastica {A} passa la notte: al mattino cammina a forma di sedia."],
-        male: ["Nella notte la porta automatica si spegne: {A} resta in sala d'attesa a leggere riviste di cucina."]
       } },
     "Casa delle Farfalle": { tag: "",
       mandria: {
@@ -8546,21 +6058,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["Nella statua cava {A} dorme in equilibrio sulla coda finta: al mattino ha un crampo dappertutto."],
         male: ["Di notte la statua cava diventa un nido: uno pterodattilo ci sta sopra e {A} resta dentro."]
       } },
-    "Passeggino Chiuso": { tag: "",
-      mandria: {
-        ok: ["La mandria arriva: {A} si rannicchia sotto la capote del passeggino e loro fanno piano per non svegliare.",
-          "Branco in corsa: {A} muove il sonaglino del passeggino e i triceratopi, inteneriti, si scansano."],
-        perde: ["La mandria dà un colpetto al passeggino: parte in discesa e {A} salta giù prima del lago."],
-        ferito: ["Nel passeggino, al passaggio della mandria, {A} si incastra le dita nella cerniera della capote."],
-        male: ["Il passeggino si richiude a libro con {A} dentro: servono due guardiani e tanta pazienza."]
-      },
-      notte: {
-        ok: ["Fa notte: nel passeggino {A} dorme col ciuccio di riserva e la copertina, tutto il parco fa piano.",
-          "Un raptor annusa il passeggino di {A}: parte il carillon e lui si addormenta lì accanto."],
-        perde: ["Un collo lungo aggancia il passeggino e se lo porta in spalla: {A} scende a terra."],
-        ferito: ["Il passeggino è piccolo: {A} si alza con le gambe a forma di ciambella."],
-        male: ["I freni del passeggino cedono di notte: {A} scivola fino a un isolotto di ninfee e ci resta."]
-      } },
     "Coperta sulla Testa": { tag: "",
       mandria: {
         ok: ["La mandria arriva: con la coperta sulla testa {A} si finge un masso, e i triceratopi fanno il giro.",
@@ -8605,21 +6102,6 @@ window.SG_ASTA_DINOSAURI = {
         perde: ["Di notte un cucciolo di T-Rex porta via in bocca la cuccia: {A} rotola fuori in calzini."],
         ferito: ["{A} passa la notte nella cuccia tra le pulci: al mattino si gratta dietro l'orecchio col piede."],
         male: ["Nella cuccia {A} si addormenta a ciambella e non si srotola più: servono due guardiani e un cric."]
-      } },
-    "Casetta delle Bambole": { tag: "",
-      mandria: {
-        ok: ["La mandria arriva: {A} si stringe nella casetta delle bambole, e loro pensano sia un giocattolo.",
-          "Branco in arrivo: dalla finestrella della casetta {A} offre il tè finto e un triceratopo si commuove."],
-        perde: ["Un triceratopo ci mette un piede sopra: la casetta diventa coriandoli di legno rosa, {A} è già fuori."],
-        ferito: ["Nella casetta, al passaggio della mandria, {A} si ritrova con un divanetto incollato al gomito."],
-        male: ["La mandria circonda la casetta: {A} ha testa e piedi fuori dalle finestre e non si muove più."]
-      },
-      notte: {
-        ok: ["Fa notte: {A} dorme nel lettino della casetta delle bambole, coi piedi che escono sulla veranda.",
-          "Occhi nel buio: {A} accende il lampadario minuscolo e il raptor, vedendo una casa abitata, saluta e va."],
-        perde: ["Un cucciolo si porta via la casetta nella bocca per giocarci: {A} sguscia fuori."],
-        ferito: ["La casetta è bassa: a {A} viene un collo a chiocciola."],
-        male: ["La casetta si richiude sulle cerniere di notte: {A} resta là finché qualcuno gira la chiavetta."]
       } },
     "Piscinetta delle Palline": { tag: "",
       mandria: {
@@ -8680,21 +6162,6 @@ window.SG_ASTA_DINOSAURI = {
         perde: ["Il vento stacca il cartellone, che vola via come un aquilone: {A} resta col palo."],
         ferito: ["{A} appoggia la guancia sul cartellone fresco e si porta via «SCONTO 50%»."],
         male: ["Di notte gli operai incartano il cartellone col nuovo poster: {A} resta sotto fino a domani."]
-      } },
-    "Pozzanghera": { tag: "",
-      mandria: {
-        ok: ["La mandria arriva: {A} si rotola nella pozzanghera e il branco, vedendo un sasso, tira dritto.",
-          "Passa il branco: {A} salta nella pozzanghera e un triceratopo ci sguazza accanto, da amico."],
-        perde: ["La mandria si beve tutta la pozzanghera e si porta via il riparo di {A}, che ne cerca un altro."],
-        ferito: ["Nella pozzanghera per la mandria, {A} si ritrova con le rane nei pantaloni."],
-        male: ["La mandria fa il bagno di fango nella pozza: {A} sta lì in mezzo, col fango al mento, a fare l'ippopotamo."]
-      },
-      notte: {
-        ok: ["Fa notte: {A} dorme in una pozzanghera tiepida, col naso fuori dal fango. I raptor annusano solo palude.",
-          "Occhi nel buio: {A} fa brillare la luna nella pozzanghera e i raptor, incantati, se ne vanno."],
-        perde: ["Di notte la pozzanghera si secca per il caldo: {A} si sveglia su un piatto di fango crepato."],
-        ferito: ["Nella pozzanghera {A} passa la notte: al mattino gracida e le rane rispondono."],
-        male: ["Di notte la pozzanghera diventa un lago: {A} galleggia su un tronco e saluta l'uscita in lontananza."]
       } },
     "Sacco a Pelo": { tag: "",
       mandria: {
@@ -8815,21 +6282,6 @@ window.SG_ASTA_DINOSAURI = {
         perde: ["Di notte il vento porta via il tavolino come un disco volante, e {A} resta col cucchiaino."],
         ferito: ["{A} dorme con la testa sul tavolino: al mattino ha il segno di una tazzina sulla fronte."],
         male: ["Di notte scatta l'antifurto del bar e scende la serranda: {A} resta dentro con le bustine di zucchero."]
-      } },
-    "Carretto dello Zucchero Filato": { tag: "",
-      mandria: {
-        ok: ["La mandria arriva: {A} gira la macchina del carretto e i triceratopi si fermano a mangiare nuvole rosa.",
-          "Branco in corsa: {A} si nasconde sotto il telo a righe del carretto e loro seguono solo il profumo, di là."],
-        perde: ["La mandria scambia il carretto per una caramella e se lo pappa a morsi. {A} resta col bastoncino."],
-        ferito: ["Il carretto dondola e {A} ne esce con lo zucchero filato tra i capelli."],
-        male: ["La mandria si mette in fila per lo zucchero: {A} resta a filare nuvole fino a finire il sacco."]
-      },
-      notte: {
-        ok: ["Fa notte: {A} dorme sotto il carretto con un cuscino di zucchero filato, rosa e morbidissimo.",
-          "Un raptor lecca il carretto: {A} gli infila in bocca una nuvola e lui resta con le mascelle incollate."],
-        perde: ["Di notte piove, lo zucchero diventa colla e il carretto resta appiccicato a terra: {A} lo lascia lì."],
-        ferito: ["{A} dorme col naso sul barile dello zucchero: baffi rosa duri come stecchi."],
-        male: ["Il carretto rotola di notte fino al fossato: {A} ci resta, con una nuvola rosa per cena."]
       } },
     "Tappeto Arrotolato": { tag: "",
       mandria: {
@@ -8966,36 +6418,6 @@ window.SG_ASTA_DINOSAURI = {
         ferito: ["{A} dorme con la barba finta addosso: al mattino è incollata e pizzica da matti."],
         male: ["La serratura del baule scatta nel sonno: {A} aspetta il mago che conosce la combinazione."]
       } },
-    "Paravento Giapponese": { tag: "",
-      mandria: {
-        ok: ["Mandria in arrivo: {A} apre il paravento, i triceratopi vedono la montagna dipinta e ci girano intorno.",
-          "La mandria punta dritta: dietro il paravento {A} fa «occupato!» e quelli, per educazione, cambiano strada."],
-        perde: ["Il primo triceratopo della mandria passa attraverso il paravento e se lo tiene come cornice: {A} scappa."],
-        ferito: ["Lo spostamento d'aria della mandria chiude il paravento di colpo, col naso di {A} in mezzo."],
-        male: ["La mandria si ferma ad ammirare il paravento come al museo: {A} resta dietro e fa da audioguida."]
-      },
-      notte: {
-        ok: ["Di notte {A} mette una lucina dietro il paravento e fa l'ombra di un T-Rex. I raptor chiedono scusa.",
-          "Tira vento, nella notte: {A} piega il paravento ad angolo e dorme al riparo, accanto alle gru dipinte."],
-        perde: ["Di notte un raptor si fa le unghie sul paravento: di carta ne resta poca, e {A} cerca un altro angolo."],
-        ferito: ["Nel buio il paravento cade a libro su {A}: un bernoccolo a forma di fiore di ciliegio."],
-        male: ["Di notte tre raptor si mettono in posa davanti al paravento: {A} fa foto ricordo fino ai soccorsi."]
-      } },
-    "Girasole Altissimo": { tag: "",
-      mandria: {
-        ok: ["Corna all'orizzonte: {A} si arrampica sul gambo del girasole fino alla corolla. Passano sotto i petali.",
-          "La terra balla: {A} scuote il girasole e piovono semi. I triceratopi si fermano a sgranocchiarli."],
-        perde: ["La mandria prende il girasole per un'insalata gigante: lo sgranocchia e {A} scende per il gambo."],
-        ferito: ["Aggrappandosi al gambo del girasole per la mandria, {A} si graffia le braccia a righe."],
-        male: ["La mandria resta a mangiare foglie in basso: {A} sta sulla corolla, con vista e semi."]
-      },
-      notte: {
-        ok: ["Cala la notte: {A} si fa un letto tra i petali del girasole, in alto, lontano da tutti i musi.",
-          "Luci in basso: {A} accende la torcia tra i petali e i raptor, convinti che sia giorno, vanno a dormire."],
-        perde: ["Di notte il girasole si addormenta e piega la testa: {A} scivola giù tra le zucche e cambia posto."],
-        ferito: ["{A} dorme tra i semi del girasole: al mattino uno è finito nel naso e partono starnuti."],
-        male: ["Di notte il girasole si piega sul tetto del chiosco: {A} resta lassù, senza scala."]
-      } },
     "Scivolo Coperto": { tag: "",
       mandria: {
         ok: ["Arriva la mandria: {A} si ferma a metà dello scivolo e la sente passare sotto, come un temporale.",
@@ -9010,21 +6432,6 @@ window.SG_ASTA_DINOSAURI = {
         perde: ["Di notte un collo lungo scambia lo scivolo per una cannuccia e lo porta al lago: {A} resta all'aperto."],
         ferito: ["{A} dorme in cima allo scivolo, si gira e arriva giù di sedere: per due giorni cammina a gambe larghe."],
         male: ["Di notte {A} trova nello scivolo il letto perfetto: i soccorsi possono chiamare, ma nessuno scende."]
-      } },
-    "Tetto della Casetta degli Uccelli": { tag: "",
-      mandria: {
-        ok: ["Arrivano di corsa: {A} si mette il tettuccio della casetta in testa e passa per un uccello raro.",
-          "Branco in discesa: {A} sta sotto il tettuccio, i passerotti fanno un chiasso enorme e loro sterzano."],
-        perde: ["Un triceratopo sfiora il tettuccio con una narice e lo lancia nel lago: {A} resta senza cappello."],
-        ferito: ["Sotto quel tettino, mentre passa la mandria, un uccellino becca l'orecchio di {A}."],
-        male: ["La mandria si incanta a fissare il tettuccio: {A} sta lì sotto immobile e per oggi non si riparte."]
-      },
-      notte: {
-        ok: ["Fa buio e pioviggina: il tettuccio copre almeno il naso di {A}, che dorme con i passerotti.",
-          "Ringhi nel buio: un gufo sul tettuccio fa «buu» per difendere {A}. I raptor scappano."],
-        perde: ["I passerotti si riprendono il tettuccio per i loro piccoli: {A} glielo lascia."],
-        ferito: ["{A} passa la notte sotto il tettuccio troppo piccolo: al mattino partono venti etciù."],
-        male: ["Di notte il tettuccio scende sugli occhi di {A}, che non vede la strada e aspetta i guardiani."]
       } },
     "Botte Vuota": { tag: "",
       mandria: {
@@ -9085,81 +6492,6 @@ window.SG_ASTA_DINOSAURI = {
         perde: ["Di notte il vento fa volare la sagoma via come un aquilone: {A} resta senza niente intorno."],
         ferito: ["{A} si addormenta con la testa nel buco: al mattino ha il collo a forma di ciambella."],
         male: ["La faccia di {A} non esce più dal buco: servono burro e due guardiani con pazienza."]
-      } },
-    "Pianoforte a Coda": { tag: "r",
-      mandria: {
-        ok: ["La mandria carica: {A} pesta sui tasti bassi del pianoforte. Sembra una mandria più grossa, e scappano.",
-          "Triceratopi in corsa: {A} attacca un valzer al pianoforte e la mandria passa a tempo, un-due-tre."],
-        perde: ["La mandria travolge il pianoforte, che suona tutte le note per l'ultima volta. {A} gli fa l'inchino."],
-        ferito: ["Al passaggio della mandria il coperchio del pianoforte si chiude sulle dita di {A}. Un do altissimo."],
-        male: ["La mandria si siede intorno al pianoforte e vuole il bis: {A} suona fino ai soccorsi. ¦ Tutto esaurito."]
-      },
-      notte: {
-        ok: ["Di notte {A} suona piano una ninna nanna: i raptor si accucciano sotto il pianoforte e russano in coro.",
-          "Notte fredda: {A} dorme sotto il pianoforte, con la fodera di velluto come trapunta. ¦ Da gran teatro."],
-        perde: ["Di notte un T-Rex, che ai tasti non arriva, si siede sul pianoforte: {A} cambia rifugio."],
-        ferito: ["{A} dorme dentro il pianoforte: al mattino ha le corde stampate sulla schiena, come una bistecca."],
-        male: ["Di notte {A} impara finalmente quel pezzo difficile al pianoforte. Andarsene adesso? Neanche per idea."]
-      } },
-    "Frigo dei Gelati": { tag: "",
-      mandria: {
-        ok: ["Mandria accaldata: {A} apre il frigo e lancia ghiaccioli. I triceratopi li ciucciano in fila, felici.",
-          "Zampe a tutta velocità: {A} si accuccia nel frigo dei gelati e chiude: un bel fresco, e loro tirano dritto."],
-        perde: ["La mandria accaldata trova il frigo: se lo porta via come un ghiacciolo gigante, e {A} è già fuori."],
-        ferito: ["Nel frigo, al passaggio della mandria, a {A} si attacca la lingua a un cono congelato."],
-        male: ["La mandria si siede sul coperchio del frigo: {A} resta dentro tra stracciatella e pistacchio."]
-      },
-      notte: {
-        ok: ["Notte afosa: {A} dorme nel frigo spento a coperchio aperto, fresco come un sorbetto. ¦ Che pacchia.",
-          "Versi fuori: {A} alza il coperchio con un BOM e una nuvola gelata. I raptor scappano."],
-        perde: ["Di notte il frigo scivola sull'erba bagnata e parte giù per la discesa: {A} salta fuori."],
-        ferito: ["Dopo una notte nel frigo, {A} ha il naso blu come un ghiacciolo al puffo."],
-        male: ["La mandria resta a leccare il frigo: {A} serve coni e palette, e la fila non finisce mai."]
-      } },
-    "Valigia Enorme": { tag: "",
-      mandria: {
-        ok: ["Arriva la mandria: {A} si chiude nella valigia. Un triceratopo legge «fragile» e la scavalca piano.",
-          "La mandria spinge la valigia sulle sue rotelle: {A} viaggia gratis fino al piazzale vuoto. ¦ Classe turistica."],
-        perde: ["La mandria aggancia la valigia per la maniglia e parte per le vacanze: {A} resta con l'etichetta."],
-        ferito: ["Un triceratopo si siede sulla valigia per chiuderla meglio: {A} ne esce con la schiena a fisarmonica."],
-        male: ["La mandria passa e la cerniera della valigia si blocca: {A} aspetta i soccorsi tra i costumi da bagno."]
-      },
-      notte: {
-        ok: ["Cala la notte: {A} apre la valigia, trova un pigiama della sua taglia e ci dorme dentro. ¦ Tutto incluso.",
-          "Raptor nel buio: {A} esce dalla valigia con cinque cappelli in testa. Sembra un gigante, e i raptor filano."],
-        perde: ["Di notte il nastro dei bagagli riparte e si porta via la valigia: {A} la saluta alla prima curva."],
-        ferito: ["{A} passa la notte in valigia, con le ginocchia in bocca: al mattino cammina ancora a scatti, come un robot."],
-        male: ["Di notte la valigia finisce tra gli oggetti smarriti con {A} dentro: lì si aspetta, col numerino."]
-      } },
-    "Ragnatela Finta": { tag: "",
-      mandria: {
-        ok: ["Triceratopi in marcia: {A} si arrampica sulla ragnatela elastica e rimbalza sopra le loro teste.",
-          "Branco in arrivo: {A} tende la ragnatela sul viale. Il primo ne esce fasciato come una mummia e va."],
-        perde: ["La mandria passa attraverso la ragnatela e se la porta addosso come sciarpe: {A} scende a terra."],
-        ferito: ["Arrampicandosi sulla ragnatela per la mandria, {A} fa un volo e si storce un alluce."],
-        male: ["La mandria passa sotto, la ragnatela si attorciglia: {A} resta a ciondolare, con la merenda in tasca."]
-      },
-      notte: {
-        ok: ["Fa notte: {A} si distende sulla ragnatela come su un'amaca e dorme in alto, lontano dai denti.",
-          "Sotto, nel buio, denti: {A} fa dondolare il ragno di peluche grande come una ruota. I raptor scappano."],
-        perde: ["Uno pterodattilo di passaggio si porta via la ragnatela come una rete da pesca: {A} resta per terra."],
-        ferito: ["{A} passa la notte tra i fili finti: al mattino ha il collo annodato dal torcicollo."],
-        male: ["La ragnatela avvolge {A} come un salame: servono le forbici dei guardiani, e arrivano domani."]
-      } },
-    "Sombrero Gigante": { tag: "",
-      mandria: {
-        ok: ["La mandria corre sul viale: {A} si accuccia sotto il sombrero. Sembra un'aiuola, e la aggirano tutti.",
-          "{A} agita il sombrero gigante davanti alla mandria, che prende la rincorsa e tira dritto. ¦ Olé!"],
-        perde: ["Un triceratopo della mandria si infila il sombrero su un corno e se ne va in vacanza: {A} al sole."],
-        ferito: ["La mandria pesta la tesa e il sombrero si cala di colpo fino al mento di {A}: capocciata a un palo."],
-        male: ["La mandria si mette tutta all'ombra del sombrero: {A} lo regge volentieri fino all'arrivo dei soccorsi."]
-      },
-      notte: {
-        ok: ["Scende la notte: {A} russa sotto il sombrero. I raptor lo prendono per un disco volante e scappano.",
-          "Di notte piove a dirotto: sotto il sombrero di {A} si riparano due cuccioli, uno per lato."],
-        perde: ["Di notte il vento si prende il sombrero di {A} e lo posa sulla testa di un collo lungo. ¦ Gli sta benissimo."],
-        ferito: ["Notte sotto il sombrero: la tesa è di paglia, e {A} si gratta fino a mezzogiorno."],
-        male: ["Di notte {A} si sdraia sotto il sombrero per un riposino. Un riposino serio: chi si alza più."]
       } }
   },
   senza: {
