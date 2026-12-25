@@ -19,7 +19,7 @@
   var EM = {"arma":["briganti","drago"],"cavalcatura":["partenza","palude"],"compagno":["bosco","troll"],"pozione":["gigante","fattura"]};
   var ES = {"arma":["ok","perde","ferito","male"],"cavalcatura":["ok","perde","ferito","male"],"compagno":["ok","scappa","ferito","male"],"pozione":["ok","perde","ferito","male"]};
   // le scritte dello zombie che di drago non devono mai vedersi
-  var ZOMBIE_RE = /zombie|💀|🩹/i, ZOMBIE_VISTA = /zombie|💀|🩹|🧍|\d+ in piedi|sopravvive!|A mani nude|Notte \d|🚔|\d+ in fuga/i;
+  var ZOMBIE_RE = /zombie|💀|🩹/i, ZOMBIE_VISTA = /zombie|💀|🩹|🧍|(?:^|[^a-z0-9])\d+ in piedi|sopravvive!|A mani nude|Notte \d|🚔|\d+ in fuga/i;
   function faseZ(w) { var f = q(w, ".zb-fase"); return f ? f.textContent : null; }
   function passoZ(w) { var c = q(w, ".zb-corpo"); return c ? c.textContent.replace(/\s+/g, " ").trim() : ""; }
 

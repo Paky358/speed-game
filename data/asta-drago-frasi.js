@@ -13792,28 +13792,22 @@ window.SG_ASTA_MONDI.drago = {
   "chiude": 0.65,
   "peso": {
    "pochi": {
-    "arma": 0.634,
-    "rifugio": 1.1,
-    "trasporto": 1.47,
-    "compagno": 1.382,
-    "cavalcatura": 1.051,
-    "pozione": 1.173
+    "arma": 0.629,
+    "cavalcatura": 1.053,
+    "compagno": 1.384,
+    "pozione": 1.174
    },
    "medi": {
-    "arma": 0.846,
-    "rifugio": 1.3,
-    "trasporto": 1.08,
-    "compagno": 1.237,
-    "cavalcatura": 1,
-    "pozione": 1.157
+    "arma": 0.843,
+    "cavalcatura": 0.999,
+    "compagno": 1.239,
+    "pozione": 1.158
    },
    "tanti": {
-    "arma": 0.973,
-    "rifugio": 1.01,
-    "trasporto": 1.25,
-    "compagno": 1.261,
-    "cavalcatura": 0.927,
-    "pozione": 1.079
+    "arma": 0.975,
+    "cavalcatura": 0.924,
+    "compagno": 1.269,
+    "pozione": 1.071
    }
   },
   "fasi": 10,

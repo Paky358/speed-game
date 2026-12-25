@@ -19,7 +19,7 @@
   var EM = {"auto":["cani","giardino"],"gadget":["laser","caveau"],"copertura":["festa","guardie"],"contatto":["cantina","indizio"]};
   var ES = {"auto":["ok","perde","ferito","male"],"gadget":["ok","perde","ferito","male"],"copertura":["ok","perde","ferito","male"],"contatto":["ok","scappa","ferito","male"]};
   // le scritte dello zombie che di villa non devono mai vedersi
-  var ZOMBIE_RE = /zombie|💀|🩹/i, ZOMBIE_VISTA = /zombie|💀|🩹|🧍|\d+ in piedi|sopravvive!|A mani nude|Notte \d|🚔|\d+ in fuga/i;
+  var ZOMBIE_RE = /zombie|💀|🩹/i, ZOMBIE_VISTA = /zombie|💀|🩹|🧍|(?:^|[^a-z0-9])\d+ in piedi|sopravvive!|A mani nude|Notte \d|🚔|\d+ in fuga/i;
   function faseZ(w) { var f = q(w, ".zb-fase"); return f ? f.textContent : null; }
   function passoZ(w) { var c = q(w, ".zb-corpo"); return c ? c.textContent.replace(/\s+/g, " ").trim() : ""; }
 

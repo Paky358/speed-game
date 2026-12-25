@@ -49,7 +49,7 @@
       ],
       B: [
         { nome: "Spada di Legno", emoji: "🏑", f: "lame" },
-        { nome: "Forcone", emoji: "🐖", f: "attrezzi" },
+        { nome: "Forcone", emoji: "👩‍🌾", f: "attrezzi" },
         { nome: "Fionda", emoji: "🏀", f: "tiro" },
         { nome: "Padella di Ghisa", emoji: "🍳", f: "cucina" },
         { nome: "Mattarello", emoji: "🥖", f: "cucina" },

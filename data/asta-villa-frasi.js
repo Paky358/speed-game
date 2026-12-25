@@ -13816,34 +13816,22 @@ window.SG_ASTA_MONDI.villa = {
   "chiude": 0.65,
   "peso": {
    "pochi": {
-    "arma": 0.69,
-    "rifugio": 1.1,
-    "trasporto": 1.47,
-    "compagno": 0.9,
-    "potere": 0.679,
-    "spalla": 1.081,
-    "covo": 1.465,
-    "identita": 1.016
+    "auto": 1.35,
+    "gadget": 0.63,
+    "copertura": 1.144,
+    "contatto": 1.117
    },
    "medi": {
-    "arma": 0.72,
-    "rifugio": 1.3,
-    "trasporto": 1.08,
-    "compagno": 0.99,
-    "potere": 0.836,
-    "spalla": 1.082,
-    "covo": 1.226,
-    "identita": 1.096
+    "auto": 1.319,
+    "gadget": 0.745,
+    "copertura": 1.033,
+    "contatto": 1.143
    },
    "tanti": {
-    "arma": 0.88,
-    "rifugio": 1.01,
-    "trasporto": 1.25,
-    "compagno": 0.9,
-    "potere": 0.861,
-    "spalla": 1.075,
-    "covo": 1.186,
-    "identita": 1.118
+    "auto": 1.294,
+    "gadget": 0.898,
+    "copertura": 0.956,
+    "contatto": 1.092
    }
   },
   "fasi": 10,
