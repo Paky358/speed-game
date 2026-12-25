@@ -3121,7 +3121,7 @@ window.SG_ASTA_FARWEST = {
      "Nella caverna buia {A} si sdraia e il gomito trova una sporgenza: formicolio fino a pranzo."
     ],
     "male": [
-     "{A} aggiunge un cavallino alle pitture della caverna, ci prende gusto e parte per fare il pittore in città."
+     "{A} aggiunge un cavallino alle pitture della caverna, ci prende gusto e parte a dipingere insegne in città."
     ]
    },
    "rivali": {
@@ -3169,7 +3169,7 @@ window.SG_ASTA_FARWEST = {
      "Fuggendo dai rivali {A} sfonda un'asse marcia: un piede resta dentro il pavimento per un'ora."
     ],
     "male": [
-     "I rivali nominano {A} sindaco della città fantasma, per scherzo. C'è da firmare: mandato di vent'anni."
+     "I rivali affidano a {A} il municipio della città fantasma, per scherzo. C'è da firmare: vent'anni di mandato."
     ]
    }
   },
@@ -3418,7 +3418,7 @@ window.SG_ASTA_FARWEST = {
      "Un cristallo appuntito pende sul cuscino di {A}: nel voltarsi la punta lascia un graffio sul naso."
     ],
     "male": [
-     "Un cristallo della grotta brilla così bene che {A} lo mette su un anello, si dichiara e sposa: addio miniera."
+     "Un cristallo della grotta brilla così bene che {A} lo mette su un anello, si dichiara, e sono nozze: addio miniera."
     ]
    },
    "rivali": {
@@ -3961,7 +3961,7 @@ window.SG_ASTA_FARWEST = {
      "{A} fugge dal vagone e la porta scorrevole si chiude sul piede: saltelli per tutto il binario."
     ],
     "male": [
-     "I rivali lasciano salire {A} e chiudono il vagone: fino all'oceano non si apre, e lì resta a fare il bagnino."
+     "I rivali lasciano salire {A} e chiudono il vagone: fino all'oceano non si apre, e lì si sta troppo bene."
     ]
    }
   },
@@ -3994,7 +3994,7 @@ window.SG_ASTA_FARWEST = {
      "Nascondendosi tra i gambi {A} si prende un girasole in faccia a ogni passo: naso gonfio."
     ],
     "male": [
-     "I rivali trovano {A} tra i girasoli e fanno un ritratto così bello che arriva un lavoro da modello."
+     "I rivali trovano {A} tra i girasoli e fanno un ritratto così bello che tutti i pittori vogliono il bis: addio miniera."
     ]
    }
   },
@@ -5167,7 +5167,7 @@ window.SG_ASTA_FARWEST = {
      "Il fascio di luce gira tutta la notte in faccia a {A}: all'alba vede pallini dappertutto."
     ],
     "male": [
-     "{A} resta a guardare le stelle dal faro, ne fa un mestiere di astronomo e la miniera non interessa più."
+     "{A} resta a guardare le stelle dal faro, ci compra sopra tre telescopi e la miniera non interessa più."
     ]
    },
    "rivali": {
@@ -5512,7 +5512,7 @@ window.SG_ASTA_FARWEST = {
      "{A} si nasconde dietro il fondale, che crolla col palo sulla testa: un bel bernoccolo tondo."
     ],
     "male": [
-     "I rivali fanno fare a {A} un ritratto coi baffi finti: piace tanto che nasce una carriera da attore."
+     "I rivali fanno fare a {A} un ritratto coi baffi finti: piace tanto che arriva una parte a teatro. Addio miniera."
     ]
    }
   },
@@ -5629,7 +5629,7 @@ window.SG_ASTA_FARWEST = {
      "La branda della cella si piega a metà di notte: {A} resta col sedere per terra."
     ],
     "male": [
-     "Lo sceriffo offre a {A} il posto di cuoco della cella, con latte caldo ogni sera: e la miniera chi la vuole?"
+     "Lo sceriffo offre a {A} un posto in cucina, con latte caldo ogni sera: e la miniera chi la vuole?"
     ]
    },
    "rivali": {
@@ -5860,7 +5860,7 @@ window.SG_ASTA_FARWEST = {
      "La coperta bagnata sventola in faccia a {A} tutta la notte: naso rosso e orecchie congelate."
     ],
     "male": [
-     "{A} rammenda la coperta tanto bene che arriva la fila dal paese: ora fa il sarto e la miniera si scorda."
+     "{A} rammenda la coperta tanto bene che arriva la fila dal paese: si apre una sartoria e la miniera si scorda."
     ]
    },
    "rivali": {
@@ -6124,7 +6124,7 @@ window.SG_ASTA_FARWEST = {
      "Di notte {A} si gira nell'amaca, che fa la capriola: atterraggio di fianco e un gran dolore all'anca."
     ],
     "male": [
-     "{A} dondola nell'amaca, vede le stelle e decide di fare il poeta: dell'oro non importa più."
+     "{A} dondola nell'amaca, vede le stelle e si mette a scrivere poesie: dell'oro non importa più."
     ]
    },
    "rivali": {
@@ -6451,7 +6451,7 @@ window.SG_ASTA_FARWEST = {
      "Il forestiero confessa di essersi perso: {A} gli presta la bussola e lui se ne va, senza renderla."
     ],
     "ferito": [
-     "{A} cammina fissando la bussola per fare il duro e finisce contro il palo del saloon: bernoccolo."
+     "{A} cammina fissando la bussola per fare scena e finisce contro il palo del saloon: bernoccolo."
     ],
     "male": [
      "Per avere il sole alle spalle {A} segue la bussola fino alla torta di una zia: niente duello né miniera."
@@ -7114,7 +7114,7 @@ window.SG_ASTA_FARWEST = {
      "{A} si guarda allo specchio per provare la faccia da duro e inciampa nel secchio: ginocchio ammaccato."
     ],
     "male": [
-     "Nello specchio {A} vede una faccia da attore e corre a fare il provino in città."
+     "Nello specchio {A} vede una faccia da teatro e corre a fare il provino in città."
     ]
    },
    "miniera": {
@@ -7444,7 +7444,7 @@ window.SG_ASTA_FARWEST = {
      "{A} tiene il cucchiaino in equilibrio sul naso per fare scena e inciampa: mento ammaccato."
     ],
     "male": [
-     "Con il cucchiaino {A} assaggia la torta del saloon e resta a fare il giudice delle torte. ¦ Per la gola."
+     "Con il cucchiaino {A} assaggia la torta del saloon e resta nella giuria delle torte. ¦ Per la gola."
     ]
    },
    "miniera": {
@@ -7606,7 +7606,7 @@ window.SG_ASTA_FARWEST = {
      "Una gallina arriva di corsa e becca il fagiolo di {A} in un colpo solo."
     ],
     "ferito": [
-     "{A} morde il fagiolo secco per fare il duro: un dente dà un gran dolore."
+     "{A} morde il fagiolo secco per fare scena: un dente dà un gran dolore."
     ],
     "male": [
      "Il fagiolo di {A} cade a terra e germoglia: la banda si ferma a fare l'orto per sempre."
@@ -7672,7 +7672,7 @@ window.SG_ASTA_FARWEST = {
      "Il rivale si innamora del cactus in vaso: {A} glielo lascia in cambio della resa."
     ],
     "ferito": [
-     "{A} abbraccia il cactus per fare il duro: spine nella guancia tutto il giorno."
+     "{A} abbraccia il cactus per fare scena: spine nella guancia tutto il giorno."
     ],
     "male": [
      "Il cactus di {A} fiorisce così bene che il fioraio offre un posto in bottega: addio miniera."
@@ -11371,7 +11371,7 @@ window.SG_ASTA_FARWEST = {
      "Il capo fa entrare tutti i cento nel saloon per difendere {A}: nella calca, un piede pestato forte."
     ],
     "male": [
-     "Il capo offre a {A} il posto di cowboy numero centouno: vitto, fuoco e stelle, niente più miniera."
+     "Il capo offre a {A} il posto numero centouno: vitto, fuoco e stelle, niente più miniera."
     ]
    },
    "sceriffo": {

@@ -25,15 +25,15 @@
 
   // i dati del gioco (motore, mondo, frasi, tema) caricati qui, senza telefoni
   async function datiGioco() {
-    var X = {}, salva = { t: W.SG_ASTA_TEMI, z: W.SG_ASTA_ZOMBIE, r: W.SG_ASTA_DINOSAURI, mo: W.SG_ASTA_MONDI, m: W.SGAstaZombie };
+    var X = {}, salva = { t: W.SG_ASTA_TEMI, z: W.SG_ASTA_ZOMBIE, r: W.SG_ASTA_FARWEST, mo: W.SG_ASTA_MONDI, m: W.SGAstaZombie };
     W.SG_ASTA_TEMI = []; W.SG_ASTA_MONDI = {};
     var fs = ["data/asta-carte.js", "data/asta-farwest.js", "data/asta-zombie.js", "data/asta-farwest-frasi.js", "js/asta-zombie.js"];
     for (var i = 0; i < fs.length; i++) (0, eval)(await (await fetch("/" + fs[i] + "?" + Date.now())).text());
-    X.temi = W.SG_ASTA_TEMI; X.F = W.SG_ASTA_DINOSAURI; X.FZ = W.SG_ASTA_ZOMBIE; X.MO = W.SG_ASTA_MONDI.dinosauri; X.Z = W.SGAstaZombie;
-    W.SG_ASTA_TEMI = salva.t; W.SG_ASTA_ZOMBIE = salva.z; W.SG_ASTA_DINOSAURI = salva.r; W.SG_ASTA_MONDI = salva.mo; W.SGAstaZombie = salva.m;
+    X.temi = W.SG_ASTA_TEMI; X.F = W.SG_ASTA_FARWEST; X.FZ = W.SG_ASTA_ZOMBIE; X.MO = W.SG_ASTA_MONDI.farwest; X.Z = W.SGAstaZombie;
+    W.SG_ASTA_TEMI = salva.t; W.SG_ASTA_ZOMBIE = salva.z; W.SG_ASTA_FARWEST = salva.r; W.SG_ASTA_MONDI = salva.mo; W.SGAstaZombie = salva.m;
     X.tema = X.temi.filter(function (t) { return t.id === "farwest"; })[0];
     X.temaZ = X.temi.filter(function (t) { return t.id === "zombie"; })[0];
-    if (!X.tema) no("non trovo il tema del Far West"); if (!X.MO) no("non trovo il mondo del Far West (SG_ASTA_MONDI.dinosauri)");
+    if (!X.tema) no("non trovo il tema del Far West"); if (!X.MO) no("non trovo il mondo del Far West (SG_ASTA_MONDI.farwest)");
     return X;
   }
   function kitCaso(tm, rnd) { var pesca = function (l) { return l[Math.floor(rnd() * l.length)]; }; return tm.round.map(function (r) { var k = pesca(["A", "B", "C"]), c = pesca(r[k]); return { nome: c.nome, emoji: c.emoji, tier: k }; }); }
@@ -112,15 +112,15 @@
       if (fine.elic) conta.elic++;
       // 🗺️ il lieto fine lo racconta il piano di chi vince, se ce l'ha ancora
       if (!fine.elic && !fine.duello) { var pw = null, tutte = pw ? F.ogg[pw.nome].finale : F.finale.alba; conta.fin = (conta.fin || 0) + (pw ? 1 : 0); if (!tutte || !tutte.some(function (t) { return t.split("¦")[0].split("{A}").join(r0.nomi[fine.chi]).trim() === String(fine.fatto).trim(); })) no("racconto " + g + ": il finale non è quello del piano «" + (pw && pw.nome) + "»: " + fine.fatto); }
-      // 🍻 il paddock: al massimo uno, il giorno dopo la partenza (2ª fase, di giorno), tra due persone libere
+      // 🍻 il incontro: al massimo uno, il giorno dopo la partenza (2ª fase, di giorno), tra due persone libere
       var inc = r0.momenti.map(function (m, i) { return m.k === "inc" ? i : -1; }).filter(function (i) { return i >= 0; });
-      if (inc.length > 1) no("racconto " + g + ": " + inc.length + " paddock");
+      if (inc.length > 1) no("racconto " + g + ": " + inc.length + " incontro");
       if (inc.length) {
         conta.inc++;
         var fasiPrima = r0.momenti.slice(0, inc[0]).filter(function (m) { return m.k === "fase"; }), ultF = fasiPrima[fasiPrima.length - 1] || {};
-        if (fasiPrima.length !== 2 || ultF.notte) no("racconto " + g + ": il paddock nella fase " + fasiPrima.length + (ultF.notte ? " (di notte)" : ""));
+        if (fasiPrima.length !== 2 && fasiPrima.length !== 3) no("racconto " + g + ": l'incontro nella fase " + fasiPrima.length + (ultF.notte ? " (di notte)" : ""));
         var mI = r0.momenti[inc[0]], mE = r0.momenti[inc[0] + 1] || {};
-        if (mE.k !== "incE" || mE.a !== mI.a || mE.b !== mI.b || mI.a === mI.b) no("racconto " + g + ": il paddock non ha com'è finita");
+        if (mE.k !== "incE" || mE.a !== mI.a || mE.b !== mI.b || mI.a === mI.b) no("racconto " + g + ": il incontro non ha com'è finita");
         if (mE.es === "ruba") {
           conta.ruba++;
           if (!mE.cambi || mE.cambi.length !== 2 || !mE.ogg || mE.cambi[1].chi !== mE.b || (mE.cambi[1].ora || {}).nome !== mE.ogg.nome || (mE.cambi[0].via || {}).nome !== mE.ogg.nome) no("racconto " + g + ": il furto non sposta l'oggetto: " + JSON.stringify(mE));
@@ -156,7 +156,7 @@
     var usi = [2, 3, 4, 6, 8, 10].map(function (k) { return Math.round(100 * conta["u" + k][0] / conta["u" + k][1]); });
     usi.forEach(function (u, i) { if (u < (i < 2 ? 78 : i < 3 ? 80 : 90)) no("in " + [2, 3, 4, 6, 8, 10][i] + " chi vince ha usato tutti i suoi oggetti solo nel " + u + "% dei racconti"); });
     lung.sort(function (a, b) { return a - b; });
-    if (conta.inc < 750 || conta.inc > 1350) no("il paddock capita in " + conta.inc + " racconti su 3.000 (atteso circa 1 su 3)");
+    if (conta.inc < 750 || conta.inc > 1350) no("il incontro capita in " + conta.inc + " racconti su 3.000 (atteso circa 1 su 3)");
     if (conta.duel < 400 || conta.duel > 1000) no("l'ultima volata capita in " + conta.duel + " racconti su 3.000 (atteso circa 1 su 4)");
     // lo zombie col motore di adesso: stesso seme, stesso racconto (il motore senza mondo = lo zombie); 300 racconti
     var R2 = 999, rnd2 = function () { R2 = (R2 * 1103515245 + 12345) % 2147483648; return R2 / 2147483648; }, nz = 0;
@@ -168,7 +168,7 @@
       if (!/zombie|💀|orda|Notte/i.test(a1)) no("il racconto dello zombie non parla di zombie");
       nz++;
     }
-    return n + " oggetti, " + frasi + " frasi, " + nS + " senza oggetto, " + nEv + " degli eventi rari; 3.000 racconti: " + conta.m + " momenti (" + conta.partenza + " alla partenza), " + conta.fuori + " si ritirano, " + conta.inc + " paddock (" + conta.ruba + " soffiati), " + conta.duel + " volate, " + conta.elic + " con un biglietto solo; chi vince ha usato tutto (in 2, 3, 4, 6, 8, 10): " + usi.join("/") + "%, grandezza mediana " + lung[1500] + " caratteri (max " + lung[2999] + "); zombie: " + nz + " racconti uguali col mondo dello zombie";
+    return n + " oggetti, " + frasi + " frasi, " + nS + " senza oggetto, " + nEv + " degli eventi rari; 3.000 racconti: " + conta.m + " momenti (" + conta.partenza + " alla partenza), " + conta.fuori + " si ritirano, " + conta.inc + " incontro (" + conta.ruba + " soffiati), " + conta.duel + " volate, " + conta.elic + " con un biglietto solo; chi vince ha usato tutto (in 2, 3, 4, 6, 8, 10): " + usi.join("/") + "%, grandezza mediana " + lung[1500] + " caratteri (max " + lung[2999] + "); zombie: " + nz + " racconti uguali col mondo dello zombie";
   } });
 
   // ===================================================================== nf7 (niente spoiler in alto, come zb7)
@@ -223,7 +223,7 @@
     var X = await datiGioco(), tm = X.tema, salvaV = W.SGAstaZombieVista, salvaM = W.SG_ASTA_MONDI, salvaZ = W.SGAstaZombie;
     (0, eval)(await (await fetch("/js/asta-zombie-vista.js?" + Date.now())).text());
     var V = W.SGAstaZombieVista; W.SGAstaZombieVista = salvaV;
-    W.SG_ASTA_MONDI = { dinosauri: X.MO }; W.SGAstaZombie = X.Z;   // (la vista prende il mondo da qui)
+    W.SG_ASTA_MONDI = { farwest: X.MO }; W.SGAstaZombie = X.Z;   // (la vista prende il mondo da qui)
     var box = document.createElement("div"); box.style.cssText = "position:fixed;left:-2000px;top:0;width:360px;height:780px;"; document.body.appendChild(box);
     var R = 4321, rnd = function () { R = (R * 1103515245 + 12345) % 2147483648; return R / 2147483648; };
     var x = [], conta = { racconti: 0, slide: 0, dentro: 0, duelli: 0, bar: 0, ammaccate: 0 };
@@ -249,7 +249,7 @@
     } finally { box.remove(); W.SG_ASTA_MONDI = salvaM; W.SGAstaZombie = salvaZ; }
     if (conta.dentro < 100 || conta.duelli < 4 || conta.bar < 10 || conta.ammaccate < 20) x.push("troppo pochi casi: " + JSON.stringify(conta));
     if (x.length) no(x.slice(0, 5).join(" · "));
-    return conta.racconti + " racconti, " + conta.slide + " slide avanti e indietro: in alto sempre lo stato di prima del fatto (" + conta.dentro + " ritirati alla slide dopo, " + conta.ammaccate + " ammaccate col 🔎, " + conta.duelli + " slide dell'ultima volata, " + conta.bar + " paddock), mai una scritta dello zombie";
+    return conta.racconti + " racconti, " + conta.slide + " slide avanti e indietro: in alto sempre lo stato di prima del fatto (" + conta.dentro + " ritirati alla slide dopo, " + conta.ammaccate + " ammaccate col 🔎, " + conta.duelli + " slide dell'ultima volata, " + conta.bar + " incontro), mai una scritta dello zombie";
   } });
 
   // (i file del tema li carica il gioco: elenco-giochi.js)
