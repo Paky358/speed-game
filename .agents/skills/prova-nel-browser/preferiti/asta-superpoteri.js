@@ -253,10 +253,10 @@
     return conta.racconti + " racconti, " + conta.slide + " slide avanti e indietro: in alto sempre lo stato di prima del fatto (" + conta.dentro + " ritirati alla slide dopo, " + conta.ammaccate + " ammaccate col 🔎, " + conta.duelli + " slide dell'ultima volata, " + conta.bar + " paddock), mai una scritta dello zombie";
   } });
 
-  async function caricaTema(w) {
-    var fs = ["data/asta-superpoteri.js", "data/asta-superpoteri-frasi.js", "data/asta-superpoteri-debole.js"];
-    for (var i = 0; i < fs.length; i++) await new Promise(function (si) { var e = w.document.createElement("script"); e.src = "/" + fs[i] + "?" + Date.now(); e.onload = e.onerror = si; w.document.head.appendChild(e); });
-    if (!w.SG_ASTA_SUPERPOTERI) no("il tema dei superpoteri non si carica");
+  async function caricaTema(w) {   // 📦 (25 dic 2026) la storia arriva da sola quando il tema si sceglie; solo la variante spenta si aggiunge a mano, dopo la base
+    if (!W.__seQuarto) return;
+    await w.SGCuore.caricaPezzo("asta-t-superpoteri");
+    await new Promise(function (si) { var e = w.document.createElement("script"); e.src = "/data/asta-superpoteri-debole.js?" + Date.now(); e.onload = e.onerror = si; w.document.head.appendChild(e); });
   }
 
   // ---- stesso telefono: dall'home fino all'asta ----
@@ -319,7 +319,7 @@
   // se3 Chi lo vede (solo coi file del gioco, niente ganci): IL PAPPONE sì, un profilo qualsiasi e un ospite no; ospitata da lui la giocano tutti.
   COPIONE.aggiungi("se3", { nome: "🦸 In prova: I Superpoteri lo vede solo IL PAPPONE; gli altri lo giocano se ospita lui", fai: async function () {
     var x = [], IMPS = { formato: "temi", tema: "superpoteri", crediti: 15, round: "normali", maledetta: false };
-    function chips(w) { return qa(w, ".cat-chip").filter(visibile).map(function (c) { return c.textContent.replace(/✓/g, "").trim(); }).filter(function (n) { return (w.SG_ASTA_TEMI || []).some(function (y) { return n.indexOf(y.nome) >= 0; }); }); }
+    function chips(w) { return qa(w, ".cat-chip").filter(visibile).map(function (c) { return c.textContent.replace(/✓/g, "").trim(); }).filter(function (n) { return /Superpoteri|Pirati|Gladiatori|Marte/.test(n) || (w.SG_ASTA_TEMI || []).some(function (y) { return n.indexOf(y.nome) >= 0; }); }); }   // (📦 quelli in prova hanno solo la scheda finché non si scelgono)
     async function alleRegole(w, nomi) {   // la tessera, «Su questo telefono», i nomi, «Avanti ▶»: le regole (crediti, round, tema)
       var tess = await W.aspetta(function () { return A.tessera(w, "L'Asta"); }, 6000); if (!tess) no("non trovo la tessera (" + nomi[0] + "): «" + T(w).slice(0, 200) + "»");
       tess.click(); await W.dorme(400);
@@ -377,7 +377,7 @@
     if (!/Episodio 1.*attacco/i.test(f0 + " " + p0)) no("il primo passo non è la partenza: «" + f0 + "» «" + p0.slice(0, 80) + "»");
     var sz = scritteZombie(P); if (sz) no("nel racconto dei superpoteri c'è una scritta dello zombie: «" + sz + "»");
     if (!/in azione/.test((q(P, ".zb-vivi") || {}).textContent || "")) no("in alto non c'è «🦸 N in gara»");
-    if (P.SG_ASTA_TEMI.filter(function (y) { return y.id.indexOf("superpoteri") === 0; }).length !== 2) no("la variante non è caricata");
+    if (P.SG_ASTA_TEMI.filter(function (y) { return y.id.indexOf("superpoteri") === 0; }).length !== (V[1] ? 2 : 1)) no("i temi dei superpoteri non sono quelli giusti");
     var q4 = [].concat.apply([], ["A", "B", "C"].map(function (k) { return P.SG_ASTA_TEMI.filter(function (y) { return y.id === (V[1] || "superpoteri"); })[0].round[3][k]; })).map(function (c) { return c.nome; });
     var t4 = qa(P, ".zb-z").map(function (z) { return (z.querySelectorAll(".zb-t .nm")[3] || {}).textContent; }); if (!t4.every(function (n) { return q4.indexOf(n) >= 0; })) no("il quarto round non è quello giusto: " + t4.join(", "));
     x.push("quarto round: " + t4.join(", "));

@@ -22,8 +22,8 @@
   function nomeDiId(C, id) { var g = (vm(C).giocatori || []).filter(function (y) { return y.id === id; })[0]; return g ? g.nome : null; }
   function passo(w) { var c = q(w, ".zb-corpo"); return c ? c.textContent.replace(/\s+/g, " ").trim() : ""; }
   async function carica(w, tema) {
-    if ((w.SG_ASTA_TEMI || []).some(function (x) { return x.id === tema; })) return;   // (acceso: arriva già col gioco)
-    var fs = ["data/asta-" + tema + ".js", "data/asta-" + tema + "-frasi.js"]; if ((W.__pfOpz || {}).quarto) fs.push("data/asta-" + W.__pfOpz.quarto + ".js");   // (💔 il quarto round alternativo)
+    if (!(W.__pfOpz || {}).quarto) return;   // 📦 (25 dic 2026: ogni tema arriva da solo quando si gioca, anche agli ospiti: qui si prova proprio quello)
+    var fs = ["data/asta-" + tema + ".js", "data/asta-" + tema + "-frasi.js"]; if (W.__pfOpz.quarto) fs.push("data/asta-" + W.__pfOpz.quarto + ".js");   // (💔 il quarto round alternativo)
     for (var i = 0; i < fs.length; i++) await new Promise(function (si) { var e = w.document.createElement("script"); e.src = "/" + fs[i] + "?" + Date.now(); e.onload = e.onerror = si; w.document.head.appendChild(e); });
     if (!w["SG_ASTA_" + tema.toUpperCase()]) no("il tema " + tema + " non si carica");
   }

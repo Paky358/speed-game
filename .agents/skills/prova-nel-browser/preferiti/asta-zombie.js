@@ -594,7 +594,7 @@
   COPIONE.aggiungi("zb5", { nome: "🧟 I temi per tutti: Zombie e il Colpo in Banca (la scelta nel ⚙️), la regola vecchia della pizza gioca Zombie; i temi in prova li vede solo IL PAPPONE", fai: async function () {
     var x = [], IMPP = { formato: "temi", tema: "pizza", crediti: 15, round: "normali", maledetta: false };
     function chipTemi(w) {   // i temi che si possono scegliere nel ⚙️ (le chip coi nomi dei temi)
-      var nomi = (w.SG_ASTA_TEMI || []).map(function (t) { return t.nome; });
+      var nomi = (w.SG_ASTA_TEMI || []).map(function (t) { return t.nome; }).concat("Pirati");
       return qa(w, ".cat-chip").filter(function (c) { return visibile(c) && nomi.some(function (n) { return c.textContent.indexOf(n) >= 0; }); }).map(function (c) { return c.textContent.replace(/✓/g, "").trim(); });
     }
     function dueTemi(ch) { return ch.length === 4 && /Zombie/.test(ch[0]) && /Colpo in Banca/.test(ch[1]) && /La Scuderia/.test(ch[2]) && /I Naufraghi/.test(ch[3]); }   // (lo zombie per primo: è quello di partenza)
@@ -653,12 +653,12 @@
     if (!(K.SGCuore && K.SGCuore.eProprietario && K.SGCuore.eProprietario())) no("il telefono di IL PAPPONE non lo riconosce come proprietario");
     var ch0 = chipTemi(K); if (!dueTemi(ch0)) no("IL PAPPONE vede i temi: " + ch0.join(", "));
     x.push("IL PAPPONE: " + ch0.join(" e "));
-    // 4) un tema in prova (la pizza): lo vede solo IL PAPPONE
-    K = await W.apriTel("IL PAPPONE", { x: 370, pa: true, soloVisibili: true, prima: function (w) { w.__astaTemiInProva = ["pizza"]; } });
+    // 4) un tema in prova (i Pirati): lo vede solo IL PAPPONE
+    K = await W.apriTel("IL PAPPONE", { x: 370, pa: true, soloVisibili: true, prima: function (w) { w.__astaTemiInProva = ["pirati"]; } });
     senzaAnimazioni(K);
     await alleRegole(K, ["IL PAPPONE", "Giulia"]);
     var chK = chipTemi(K); if (chK.length !== 5) no("IL PAPPONE col tema in prova vede " + chK.length + " temi: " + chK.join(", ") + " (è il proprietario: " + !!(K.SGCuore && K.SGCuore.eProprietario && K.SGCuore.eProprietario()) + ")");
-    var B = await W.apriTel("Bea", { x: 555, pa: true, soloVisibili: true, prima: function (w) { w.__astaTemiInProva = ["pizza"]; } });   // (un telefono nuovo: Paky ha una partita online da riprendere)
+    var B = await W.apriTel("Bea", { x: 555, pa: true, soloVisibili: true, prima: function (w) { w.__astaTemiInProva = ["pirati"]; } });   // (un telefono nuovo: Paky ha una partita online da riprendere)
     senzaAnimazioni(B);
     await alleRegole(B, ["Bea", "Giulia"]);
     var chB = chipTemi(B); if (!dueTemi(chB)) no("Bea col tema in prova vede: " + chB.join(", "));
