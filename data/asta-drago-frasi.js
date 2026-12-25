@@ -1229,6 +1229,635 @@ window.SG_ASTA_DRAGO = {
     "{A} rotola la roccia con la spada davanti alla grotta del drago. Chiuso dentro, il drago compra la libertà."
    ]
   },
+  "Durlindana": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "I briganti provano a spezzare Durlindana di {A} su un masso: si rompe il masso. ¦ E loro scappano.",
+     "Agguato! {A} affida Durlindana al capo brigante: si sente paladino e scorta tutti oltre il bosco."
+    ],
+    "perde": [
+     "I briganti vogliono Durlindana da appendere sul camino: {A} la lascia e prosegue senza quel peso."
+    ],
+    "ferito": [
+     "Contro i briganti {A} pianta Durlindana in una roccia: il contraccolpo fa tremare il braccio per ore."
+    ],
+    "male": [
+     "I briganti dicono che Durlindana porta sfortuna. {A} ci crede, la riporta a casa e non riparte."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago scende a graffiare la spada di {A}: si rompe un'unghia e vola via a limarsela. ¦ Permaloso.",
+     "Fiammata in arrivo: {A} pianta Durlindana a terra e la roccia si apre in un fosso dove ripararsi."
+    ],
+    "perde": [
+     "Il drago scommette di piegare Durlindana e se la porta in tana. A {A} resta il fodero, e avanti."
+    ],
+    "ferito": [
+     "La fiammata scalda l'elsa di Durlindana: {A} continua soffiando su due palmi color peperone."
+    ],
+    "male": [
+     "Il drago ha visto spade ben più famose e lo dice. {A}, di cattivo umore, fa dietrofront fino a casa."
+    ]
+   },
+   "finale": [
+    "Il drago vuole rompere Durlindana coi denti per vantarsi: resta a mordere e {A} porta via il tesoro.",
+    "{A} taglia con Durlindana il masso dietro il forziere: l'oro rotola a valle. Il drago si arrende."
+   ]
+  },
+  "Balestra a Ripetizione": {
+   "tag": "r",
+   "briganti": {
+    "ok": [
+     "«La borsa!» La balestra di {A} fa tac tac tac: i briganti si ritrovano chiusi in un recinto di frecce.",
+     "I briganti portano sette cappelli: {A} li stacca uno dopo l'altro e loro corrono a raccoglierli."
+    ],
+    "perde": [
+     "La balestra di {A} non smette di sparare: il capo brigante la porta via per cercare il tasto «basta»."
+    ],
+    "ferito": [
+     "La manovella della balestra gira a vuoto tra i briganti: a {A} resta il braccio che gira da sé."
+    ],
+    "male": [
+     "Frecce finite al primo colpo e briganti pieni di voglia: {A} fa un inchino e rientra al villaggio."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago scende: {A} scocca cento fiocchetti: la sua coda pare un pacco regalo e lui vola a scartarsi.",
+     "La balestra di {A} fa tac tac tac sul tamburo delle squame: il drago ci balla e se ne va a ritmo."
+    ],
+    "perde": [
+     "Il drago si porta via la balestra di {A} e la gira come un carillon. Si riparte a mani libere."
+    ],
+    "ferito": [
+     "Il drago rimanda con la coda una freccia smussata: a {A} resta un bernoccolo sulla testa."
+    ],
+    "male": [
+     "La balestra si inceppa sul più bello: il drago aspetta, si fa tardi, e {A} rinuncia al tesoro."
+    ]
+   },
+   "finale": [
+    "{A} pianta una fila di frecce attorno al drago che dorme: al risveglio è in un recinto e paga.",
+    "La balestra di {A} scrive sul muro «PAGA» a colpi di frecce: il drago capisce e svuota il forziere."
+   ]
+  },
+  "Doppia Ascia": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "Due bande litigano su chi può rapinare: {A} mostra le due lame e ne dà una per parte. Pace.",
+     "Briganti davanti e briganti dietro: la doppia ascia di {A} tiene a distanza tutti e due i lati."
+    ],
+    "perde": [
+     "I boscaioli della banda si litigano la doppia ascia: {A} gliela lascia e sfila alle loro spalle."
+    ],
+    "ferito": [
+     "Contro i briganti {A} fa roteare la doppia ascia e gira con lei: ora cammina storto come un granchio."
+    ],
+    "male": [
+     "La doppia ascia di {A} taglia il ponte dai due lati, davanti ai briganti. Niente strada: si rincasa."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago cala: le due lame di {A} gli mandano due soli negli occhi e lui, abbagliato, vola via.",
+     "Fiammata in due direzioni: {A} la divide con le due lame e nessuna delle due arriva a segno."
+    ],
+    "perde": [
+     "Il drago prende la doppia ascia di {A} per farsi vento e sparisce sventolando. La strada resta libera."
+    ],
+    "ferito": [
+     "La doppia ascia di {A} para il fuoco da un lato, ma dall'altro arriva il caldo: un orecchio rosso."
+    ],
+    "male": [
+     "La doppia ascia resta piantata in due alberi insieme: dopo ore di tentativi, {A} lascia perdere il drago."
+    ]
+   },
+   "finale": [
+    "La doppia ascia di {A} taglia i due lacci del sacco del drago: piovono monete e lui si arrende.",
+    "{A} taglia le gambe del letto del drago: lui ruzzola sul pavimento e cede il suo oro."
+   ]
+  },
+  "Tromba delle Mura": {
+   "tag": "r",
+   "briganti": {
+    "ok": [
+     "{A} suona la tromba delle mura: PEEE! Il villaggio corre in pigiama e i briganti si arrendono.",
+     "«La borsa!» {A} intona l'allarme: i briganti, ex guardie, scattano sull'attenti e fanno strada."
+    ],
+    "perde": [
+     "I briganti tengono la tromba di {A} per svegliare il capo, che dorme come un sasso. Via libera."
+    ],
+    "ferito": [
+     "{A} suona la tromba a due passi dai briganti: loro scappano, ma l'orecchio destro fischia fino a sera."
+    ],
+    "male": [
+     "La tromba suona l'adunata: la mamma crede che sia ora di cena e {A} corre a tavola. Fine."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago cala: {A} suona la tromba, lui crede di avere addosso un esercito intero e svolta.",
+     "La tromba di {A} suona la sveglia: il drago ricorda di dover dormire ancora un secolo e va."
+    ],
+    "perde": [
+     "Il drago ingoia la tromba di {A} e ora fa PEEE a ogni ruggito. Si prosegue a orecchie tappate."
+    ],
+    "ferito": [
+     "La fiammata arroventa la tromba: a {A} restano le labbra a ciambella."
+    ],
+    "male": [
+     "La tromba di {A} rotola giù per il monte al primo ruggito: la si insegue fino in piazza. Addio drago."
+    ]
+   },
+   "finale": [
+    "{A} suona la tromba nella grotta: il crollo di sassi spaventa il drago, che scappa dal retro senza oro.",
+    "Il drago vuole fare il trombettiere: {A} glielo concede e lui paga l'ingaggio con il forziere."
+   ]
+  },
+  "Anello del Potere": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "«O la borsa!» {A} alza l'anello del potere: i briganti consegnano le proprie borse senza capire perché.",
+     "I briganti saltano fuori, {A} ordina con l'anello «A sedere!»: restano buoni a terra come a scuola."
+    ],
+    "perde": [
+     "Il capo brigante si prende l'anello di {A} e comanda la banda intera: intanto si può filare."
+    ],
+    "ferito": [
+     "Per farsi sentire dall'anello, {A} urla gli ordini ai briganti: loro scappano e la voce pure."
+    ],
+    "male": [
+     "L'anello si mette a comandare chi lo porta: «A casa, subito!». E {A} obbedisce senza fiatare."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago scende e l'anello di {A} gli ordina di lavarsi le zampe: va al fiume di corsa.",
+     "Il drago vede brillare l'anello e si inchina: per lui chi lo porta è il capo. {A} passa in punta di piedi."
+    ],
+    "perde": [
+     "Il drago sfila l'anello a {A}, lo infila su un artiglio e va a vantarsi. Il sentiero è tutto libero."
+    ],
+    "ferito": [
+     "L'anello di {A} scotta sotto la fiammata: per tutta la strada il dito resta a salsiccia."
+    ],
+    "male": [
+     "Il drago dà ordini più forti dell'anello: «Fila!». {A} corre fino al proprio cortile."
+    ]
+   },
+   "finale": [
+    "{A} alza l'anello del potere e ordina al drago di fare le pulizie: scopa la tana e consegna l'oro.",
+    "{A} scambia l'anello con il tesoro: il drago è così felice che aiuta pure a caricare il carro."
+   ]
+  },
+  "Guanto Lancia-Saette": {
+   "tag": "r",
+   "briganti": {
+    "ok": [
+     "{A} schiocca le dita col guanto: una saetta accende il falò dei briganti, che offrono salsicce.",
+     "La saetta del guanto di {A} rizza i capelli ai briganti, che corrono a mostrarseli a casa."
+    ],
+    "perde": [
+     "Il brigante con la pipa spenta si infila il guanto di {A} e va ad accenderla in fondo al bosco."
+    ],
+    "ferito": [
+     "Il guanto scatta a vuoto davanti ai briganti: a {A} restano i capelli ritti e le dita formicolanti."
+    ],
+    "male": [
+     "La saetta va storta e brucia la borraccia di {A}. Senza acqua non si va lontano: si rincasa."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago cala col muso in aria: {A} gli fa il solletico con una saetta e lui scappa ridendo.",
+     "{A} disegna nel cielo un drago di saette più grande del vero. Lui lo guarda e se la dà a zampe levate."
+    ],
+    "perde": [
+     "Il drago si porta via il guanto di {A} per accendere il camino. Le mani restano al naturale."
+    ],
+    "ferito": [
+     "Fuoco e saette si scontrano sul guanto: a {A} resta un formicolio che fa saltare la mano."
+    ],
+    "male": [
+     "La saetta di {A} dà la scossa al drago, che diventa velocissimo: meglio lasciargli il tesoro."
+    ]
+   },
+   "finale": [
+    "{A} lancia una saetta nella serratura del forziere: si apre da solo e il drago resta a bocca aperta.",
+    "Il drago ha la gola che fa cilecca: {A} gliela accende con una saetta e lui paga con l'oro."
+   ]
+  },
+  "Lancia del Drago": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "I briganti vedono la Lancia del Drago di {A}: se punta ai draghi, figurarsi a loro. Largo!",
+     "La lancia di {A} è così solenne che il capo brigante si toglie il cappello e fa passare con un inchino."
+    ],
+    "perde": [
+     "I briganti vogliono raccontare di aver battuto un drago: la lancia resta a loro, {A} oltrepassa il bosco."
+    ],
+    "ferito": [
+     "{A} punta la lancia sui briganti, che scappano: il manico in legno antico lascia una scheggia."
+    ],
+    "male": [
+     "I briganti giurano che la lancia è maledetta. {A} la riporta di corsa al castello, e addio caccia."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago vede la sua paura più grande in mano a {A}, finge un appuntamento e vola via.",
+     "Il drago scende e riconosce la lancia di famiglia: saluta con rispetto e lascia passare {A}."
+    ],
+    "perde": [
+     "Il drago riconosce la sua lancia di quando era piccolo e se la riprende. {A} ringrazia di averla scampata."
+    ],
+    "ferito": [
+     "La Lancia del Drago scotta quando lui è vicino: {A} continua soffiando sui palmi rossi."
+    ],
+    "male": [
+     "La lancia di {A} fa il solletico al naso del drago, che si infuria. Meglio rinunciare e tornare in paese."
+    ]
+   },
+   "finale": [
+    "{A} posa la lancia tra il drago e il forziere: lui non osa nemmeno guardarla e scappa dal retro.",
+    "Il drago riconosce la lancia dei suoi incubi e si mette sotto il letto. {A} si porta via il tesoro."
+   ]
+  },
+  "Rostro della Nave": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "I briganti hanno un muro di tronchi: {A} spinge il rostro e lo apre come un sipario.",
+     "{A} avanza col rostro di una nave sulla spalla: i briganti credono che il mare sia arrivato e fuggono."
+    ],
+    "perde": [
+     "I briganti mettono il rostro di {A} sul tetto del covo, per darsi un'aria di mare. Meno peso, avanti."
+    ],
+    "ferito": [
+     "Il rostro pesa come una nave intera: davanti ai briganti {A} avanza con la schiena a gancio."
+    ],
+    "male": [
+     "I briganti fanno del rostro una panca: {A} si siede a chiacchierare e non si rialza più per la caccia."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago cala e vede la punta del rostro di {A}: pensa a una balena gigante e cambia cielo.",
+     "La fiammata arriva: {A} si ripara dietro il rostro, abituato a tempeste, e il drago si stufa."
+    ],
+    "perde": [
+     "Il drago usa il rostro di {A} come becco finto per la festa in maschera. Si prosegue senza zavorra."
+    ],
+    "ferito": [
+     "La fiammata scalda il bronzo del rostro: a {A} restano due impronte rosse sulla spalla."
+    ],
+    "male": [
+     "Il drago prende il rostro, con {A} che non lo molla, e lo appoggia sul tetto di casa. Fine."
+    ]
+   },
+   "finale": [
+    "{A} sfonda col rostro la porta del drago, che era in bagno: per farsi lasciare in pace paga tutto.",
+    "Il drago sogna il mare: {A} gli regala il rostro e lui parte per la costa lasciando lì l'oro."
+   ]
+  },
+  "Scimitarra del Sultano": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "«La borsa!» {A} lancia un fazzoletto in aria: la scimitarra lo taglia in due. Briganti muti.",
+     "I briganti vedono le gemme della scimitarra di {A}: un sultano! E si inchinano fino a terra."
+    ],
+    "perde": [
+     "Il capo brigante stacca le gemme, poi si tiene la scimitarra intera. A {A} tocca proseguire senza."
+    ],
+    "ferito": [
+     "{A} fa mulinare la scimitarra così a lungo che gira la testa: i briganti scappano dal ridere."
+    ],
+    "male": [
+     "Tra i briganti c'è il sultano in vacanza: a {A} requisisce lama e mappa. Fine dell'impresa."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago scende e {A} taglia un'anguria al volo con la scimitarra: lui si ferma a fare merenda.",
+     "La scimitarra di {A} luccica come un tramonto: il drago crede che sia il tramonto e vola a letto."
+    ],
+    "perde": [
+     "Il drago vuole restituire la scimitarra al Sultano di persona. {A} ci crede a metà e tira oltre."
+    ],
+    "ferito": [
+     "Il drago soffia e la scimitarra manda il riflesso negli occhi di {A}, che resta a strizzarne uno."
+    ],
+    "male": [
+     "Il drago si proclama Sultano e confisca cavallo e mappa: {A} se ne torna a casa a piedi."
+    ]
+   },
+   "finale": [
+    "{A} taglia in aria un velo di seta col filo della scimitarra: il drago, incantato, apre il forziere.",
+    "Il drago sogna un turbante. {A} glielo taglia su misura dalle tende: per ringraziare gli dà il tesoro."
+   ]
+  },
+  "Martello del Tuono": {
+   "tag": "r",
+   "briganti": {
+    "ok": [
+     "{A} alza il martello del tuono: comincia a piovere forte e i briganti corrono al riparo.",
+     "Un colpo a terra del martello di {A} e la borsa del capo salta in aria: lui corre a riprenderla."
+    ],
+    "perde": [
+     "Il martello di {A} chiama un tuono e vola in cielo con lui. I briganti restano a naso in su, incantati."
+    ],
+    "ferito": [
+     "Il tuono del martello scuote {A} insieme ai briganti: tremano le ginocchia per tutta la strada."
+    ],
+    "male": [
+     "Un diluvio che il martello non ferma: {A} chiede un ombrello ai briganti e se ne torna a casa."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago scende: {A} fa tuonare il martello e lui, che ha paura dei temporali, si infila in grotta.",
+     "Il martello di {A} chiama un acquazzone proprio sul drago: gli si spegne il fuoco e torna indietro."
+    ],
+    "perde": [
+     "Il drago si tiene il martello di {A} per annunciare il pranzo con un tuono. Si continua senza."
+    ],
+    "ferito": [
+     "Il tuono torna indietro a {A} come un'eco: fischio nelle orecchie e capelli dritti."
+    ],
+    "male": [
+     "Il martello attira un temporale solo sopra {A}, che torna a casa ad asciugarsi e ci resta."
+    ]
+   },
+   "finale": [
+    "{A} fa rimbombare il martello nella tana: il drago salta sul lampadario e lascia libero il forziere.",
+    "Il drago vuole un tuono tutto suo per spaventare i vicini: {A} glielo presta in cambio dell'oro."
+   ]
+  },
+  "Fischietto per Lupi": {
+   "tag": "r",
+   "briganti": {
+    "ok": [
+     "Briganti! {A} fischia e arrivano i lupi, che vogliono solo coccole: i briganti salgono sugli alberi.",
+     "Il fischietto di {A} chiama una cucciolata di lupi: il capo brigante si intenerisce e offre la strada."
+    ],
+    "perde": [
+     "Un lupo goloso ingoia il fischietto di {A} e corre via fischiando a ogni respiro. Si continua senza."
+    ],
+    "ferito": [
+     "{A} fischia troppo forte contro i briganti: fuggono, ma le guance restano gonfie come pagnotte."
+    ],
+    "male": [
+     "I lupi del fischietto vogliono giocare a riporto: {A} li porta al villaggio e il gioco non finisce mai."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago scende e {A} fischia: un branco ulula alla sua coda e lui, stonato, vola via.",
+     "Il fischio di {A} chiama i lupi che fanno la ola: il drago crede sia uno stadio e si esibisce."
+    ],
+    "perde": [
+     "Il drago si tiene il fischietto di {A} per chiamare i suoi topi domestici, e l'avventura continua in silenzio."
+    ],
+    "ferito": [
+     "Il drago ruggisce più forte del fischietto: a {A} resta un fischio in testa fino a sera."
+    ],
+    "male": [
+     "I lupi sentono il drago e scappano trascinando {A} fino alla porta di casa. Lì si resta."
+    ]
+   },
+   "finale": [
+    "{A} fischia e i lupi scavano sotto il drago che dorme: il forziere rotola fuori dalla tana.",
+    "Il drago non resiste ai lupetti che arrivano al fischio di {A}: per tenerne uno paga l'intero tesoro."
+   ]
+  },
+  "Trabucco Smontabile": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "{A} monta il trabucco davanti ai briganti: curiosi, aiutano con le viti e diventano amici.",
+     "I briganti aspettano un colpo terribile: il trabucco di {A} lancia formaggio e tutti a tavola."
+    ],
+    "perde": [
+     "I briganti si tengono il trabucco di {A} per lanciare il fieno sul tetto. Si riparte senza cento viti."
+    ],
+    "ferito": [
+     "Montando il trabucco tra i briganti, {A} si fa cadere una trave sul piede, che diventa una zucca."
+    ],
+    "male": [
+     "Il trabucco di {A} ha cento pezzi e nessuno sa dove vanno: i briganti ridono, la caccia chiude."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago scende: {A} lancia col trabucco un enorme cuscino: il drago non resiste e ci si addormenta.",
+     "La fiammata parte e {A} lancia col trabucco un lenzuolo umido: il drago resta senza fuoco."
+    ],
+    "perde": [
+     "Il drago si prende il trabucco di {A} pezzo per pezzo, per rimontarlo nella tana come un gioco."
+    ],
+    "ferito": [
+     "Il drago soffia sul legno del trabucco: a {A} scottano le mani e si va avanti soffiandoci sopra."
+    ],
+    "male": [
+     "Il drago si siede sul trabucco: {A} porta le viti a casa, una per una, e da lì non si muove più."
+    ]
+   },
+   "finale": [
+    "{A} lancia col trabucco una rete di fiori sul drago che dorme: per uscirne cede il tesoro.",
+    "Il drago vuole volare senza fatica: {A} lo lancia col trabucco oltre la montagna e si tiene l'oro."
+   ]
+  },
+  "Pugnale Avvelenato di Noia": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "{A} mostra il pugnale avvelenato di noia: i briganti sbadigliano, si sdraiano e dimenticano la rapina.",
+     "Il capo brigante tocca la lama di noia di {A} e racconta delle sue tasse finché la banda crolla dal sonno."
+    ],
+    "perde": [
+     "Un brigante insonne si tiene il pugnale di {A} e dorme beato. La strada davanti ora è deserta."
+    ],
+    "ferito": [
+     "{A} guarda troppo a lungo il pugnale della noia: resta uno sbadiglio che non finisce più."
+    ],
+    "male": [
+     "La noia del pugnale vince {A}: davanti ai briganti non ha più voglia di draghi e torna sui suoi passi."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago scende, vede il pugnale di {A} e si annoia così tanto che rinuncia alla fiammata.",
+     "Il drago annusa la lama di noia di {A}: di colpo volare gli pare faticosissimo e va a letto."
+    ],
+    "perde": [
+     "Il drago tiene il pugnale di {A} per le notti in cui non riesce a dormire. Senza, si cammina più svegli."
+    ],
+    "ferito": [
+     "Per noia {A} si siede sui propri piedi accanto al pugnale: si riparte col formicolio fino alle ginocchia."
+    ],
+    "male": [
+     "La noia colpisce {A} prima del drago: un bel pisolino, poi la strada di casa."
+    ]
+   },
+   "finale": [
+    "{A} posa il pugnale della noia accanto al drago: a lui l'oro non dice più niente e lo regala.",
+    "Il drago si annoia da matti e chiede di andare in pensione: {A} firma il modulo e tiene il tesoro."
+   ]
+  },
+  "Scudo del Leone": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "Il leone sullo scudo di {A} sbadiglia e mostra i denti: i briganti credono sia vivo e fuggono.",
+     "Lo scudo di {A} ruggisce piano: il capo brigante, che ha un gatto, gli parla e fa strada."
+    ],
+    "perde": [
+     "Il capo brigante si innamora del leone sullo scudo di {A} e lo porta a casa. Si prosegue senza."
+    ],
+    "ferito": [
+     "{A} sbatte lo scudo contro i briganti: il leone dipinto, per ripicca, gli morde un dito."
+    ],
+    "male": [
+     "Il leone dello scudo vuole tornare al castello e tira: {A} lo segue fino al portone. Caccia chiusa."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago cala e il leone sullo scudo di {A} gli fa le fusa: confuso, lui va altrove.",
+     "La fiammata arriva allo scudo di {A}: il leone soffia pfff come su una candela. Drago di stucco."
+    ],
+    "perde": [
+     "Il drago scambia il leone dello scudo per un parente e lo invita a pranzo. A {A} resta il manico."
+    ],
+    "ferito": [
+     "Il leone dello scudo si scalda troppo e ruggisce forte in faccia a {A}: orecchie tappate."
+    ],
+    "male": [
+     "Il leone vede il drago e piange a dirotto: {A} lo riporta a casa a consolarlo, e lì resta."
+    ]
+   },
+   "finale": [
+    "Il leone dello scudo ruggisce nella tana e il drago si nasconde sotto il letto: {A} prende l'oro.",
+    "{A} mostra lo scudo: il leone e il drago fanno a gara di sbadigli, e il drago crolla addormentato."
+   ]
+  },
+  "Lanciafiamme del Mago": {
+   "tag": "r",
+   "briganti": {
+    "ok": [
+     "«O la borsa!» {A} accende il lanciafiamme del mago: escono fiamme rosa e i briganti fanno l'ola.",
+     "I briganti hanno freddo: {A} accende il lanciafiamme e tosta castagne per tutti. ¦ Amici."
+    ],
+    "perde": [
+     "I briganti si prendono il lanciafiamme di {A} per il barbecue di domenica. Meno peso nello zaino."
+    ],
+    "ferito": [
+     "Davanti ai briganti il lanciafiamme fa un singhiozzo: a {A} resta il naso scottato."
+    ],
+    "male": [
+     "La fiammata magica brucia la mappa di {A} davanti ai briganti: senza strada, si rientra al villaggio."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago soffia fuoco, {A} risponde col lanciafiamme: due fiamme si incastrano e lui molla la sfida.",
+     "Il lanciafiamme di {A} spara stelline: il drago non ne ha mai viste e parte a inseguirle."
+    ],
+    "perde": [
+     "Il drago tiene il lanciafiamme di {A} per quando gli si inceppa la gola. Si prosegue senza fiamme."
+    ],
+    "ferito": [
+     "La fiamma del drago rimbalza in quella del mago: {A} continua col naso color carbone."
+    ],
+    "male": [
+     "Il lanciafiamme parte al contrario e spinge {A} fino al forno del fornaio: la caccia si ferma lì."
+    ]
+   },
+   "finale": [
+    "{A} scalda la tana col lanciafiamme finché il drago, che odia il caldo, scappa in cantina senza l'oro.",
+    "{A} fa i fuochi d'artificio col lanciafiamme del mago: il drago regala il tesoro pur di avere il bis."
+   ]
+  },
+  "Fune Magica che Si Annoda da Sola": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "La fune di {A} si annoda alle stringhe di tutti i briganti: un passo e rotolano sul prato.",
+     "«La borsa!» La fune di {A} fa un bel fiocco sul capo brigante, che va a specchiarsi."
+    ],
+    "perde": [
+     "I briganti si tengono la fune di {A} per stendere il bucato. La strada è libera."
+    ],
+    "ferito": [
+     "La fune si annoda anche alla caviglia di {A}: capitombolo tra i briganti e ginocchio sbucciato."
+    ],
+    "male": [
+     "La fune lega {A} al carretto dei briganti, che parte per il villaggio. La caccia finisce lì."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago scende: la fune di {A} gli lega la coda a un'ala e lui gira in tondo fin via.",
+     "La fune di {A} fa un fiocco sul muso del drago: niente fuoco, e lui va a sbrogliarsi."
+    ],
+    "perde": [
+     "Il drago si tiene la fune di {A} per legare i sacchi di monete. Si riparte con un nodo in meno."
+    ],
+    "ferito": [
+     "La fune si brucia e lascia sul polso di {A} un segno rosso che pizzica."
+    ],
+    "male": [
+     "La fune annoda {A} a ogni albero fino al villaggio: a sbrogliarsi ci vuole una settimana a casa."
+    ]
+   },
+   "finale": [
+    "La fune di {A} annoda tutte le zampe del drago: per liberarsi paga con ogni moneta.",
+    "La fune si infila nel forziere, lo lega e {A} lo trascina fuori mentre il drago sta ancora contando."
+   ]
+  },
+  "Pinza Gigante del Fabbro": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "I briganti sbarrano la via con un carro: {A} lo prende con la pinza gigante e lo parcheggia sul prato.",
+     "La pinza di {A} acchiappa i cappelli dei briganti uno a uno: per riaverli, lasciano passare."
+    ],
+    "perde": [
+     "Un brigante col mal di denti corre via con la pinza di {A}. Meglio: ora le mani sono libere."
+    ],
+    "ferito": [
+     "{A} fa clac clac con la pinza davanti ai briganti e si pizzica il naso, che ora è viola."
+    ],
+    "male": [
+     "La pinza si chiude sulla cintura di {A} e non si apre più: i briganti ridono, il viaggio è finito."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago scende col naso tappato da un sasso: {A} lo estrae con la pinza e lui ringrazia e vola via.",
+     "La fiammata sta per partire: {A} stringe il muso del drago con la pinza, delicatamente, e lui sbuffa via."
+    ],
+    "perde": [
+     "Il drago si porta la pinza di {A} per alzare il coperchio della lava. Un grazie, e si riparte."
+    ],
+    "ferito": [
+     "La pinza si arroventa nel fuoco del drago: a {A} restano le dita rosse come salsicce."
+    ],
+    "male": [
+     "Il drago afferra {A} con la pinza, come un ferro di cavallo, e l'appoggia sulla soglia di casa."
+    ]
+   },
+   "finale": [
+    "{A} solleva con la pinza il drago che russa e lo sposta: sotto c'era l'intero tesoro.",
+    "{A} estrae con la pinza una moneta dal dente del drago: per riconoscenza arriva il resto del tesoro."
+   ]
+  },
   "Spada di Legno": {
    "tag": "",
    "briganti": {
@@ -2487,6 +3116,598 @@ window.SG_ASTA_DRAGO = {
     "Lo specchio di {A} convince il drago che gli serve una vacanza: parte e lascia le chiavi."
    ]
   },
+  "Vanga": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "{A} finge di seppellire la borsa con la vanga: i briganti scavano tutto il giorno nel posto sbagliato.",
+     "Il sentiero è pieno di fango e briganti: {A} scava un canale e la piena se li porta via tutti."
+    ],
+    "perde": [
+     "I briganti si fissano col tesoro sepolto e scavano a caso con la vanga di {A}, che ne approfitta."
+    ],
+    "ferito": [
+     "{A} pianta la vanga davanti ai briganti con troppo slancio: scappano, ma c'era sotto il suo alluce."
+    ],
+    "male": [
+     "I briganti chiedono a {A} di vangare il loro orto. Alla decima aiuola molla tutto e va a riposare a casa."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago scende e {A} gli disegna con la vanga un letto di terra morbida: si sdraia e ci russa.",
+     "Fiammata in arrivo: {A} lancia una palata di terra umida e il fuoco si spegne con un ciuf."
+    ],
+    "perde": [
+     "Il drago usa la vanga di {A} per rimestare la brace e se la porta nel camino. Si continua senza."
+    ],
+    "ferito": [
+     "La fiamma scalda il manico della vanga: a {A} restano calli freschi e brucianti sui palmi."
+    ],
+    "male": [
+     "Il drago seppellisce la vanga di {A} per scherzo. Senza attrezzo la voglia passa: si rincasa."
+    ]
+   },
+   "finale": [
+    "{A} scava con la vanga un fossato attorno al drago che dorme: al risveglio non passa, e paga.",
+    "Il drago non sa dove tenere l'oro al sicuro: {A} glielo seppellisce con la vanga nel proprio orto."
+   ]
+  },
+  "Girarrosto": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "{A} mette il pollo sul girarrosto: i briganti, ipnotizzati, si siedono e dimenticano la rapina.",
+     "«La borsa!» {A} fa girare veloce il girarrosto: i briganti, a guardarlo, prendono il mal di mare."
+    ],
+    "perde": [
+     "I briganti volevano giusto un girarrosto per la domenica: si tengono quello di {A}. Si passa fra i profumi."
+    ],
+    "ferito": [
+     "La manovella del girarrosto scappa tra i briganti e centra il gomito di {A}: che scossa!"
+    ],
+    "male": [
+     "I briganti vogliono un banchetto intero: {A} gira lo spiedo fino a notte, poi va a dormire in paese."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago soffia: il girarrosto di {A} cuoce la cena in un attimo e lui si siede a mangiare.",
+     "{A} fa girare il girarrosto con la zucca: il drago resta a guardare fino ad addormentarsi."
+    ],
+    "perde": [
+     "Il drago si porta via il girarrosto di {A}: è stufo della carne cruda. Si continua senza."
+    ],
+    "ferito": [
+     "La fiammata scalda la manovella: a {A} resta una mano che fuma come un forno."
+    ],
+    "male": [
+     "Il drago ordina a {A} di girare la sua cena finché è cotta: ci vorrà un mese. Si getta la spugna."
+    ]
+   },
+   "finale": [
+    "{A} cucina sul girarrosto il miglior arrosto del mondo: il drago scambia un piatto con tutto l'oro.",
+    "{A} fa girare un pollo dorato sotto il naso del drago: lui lo segue fuori e il forziere è libero."
+   ]
+  },
+  "Chiave Inglese del Carpentiere": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "Il carretto dei briganti blocca la via: {A} svita le ruote con la chiave inglese. Passo libero.",
+     "I briganti hanno un cancello che cigola da mesi: {A} stringe il bullone e loro ringraziano con la strada."
+    ],
+    "perde": [
+     "Il capo brigante ha il rubinetto che perde: si prende la chiave di {A} e corre al covo con tutti."
+    ],
+    "ferito": [
+     "{A} stringe il bullone del ponte dei briganti e anche la punta del proprio dito: ora è blu."
+    ],
+    "male": [
+     "La chiave di {A} non stringe neppure un bullone: i briganti ridono fino a sera e l'impresa sfuma."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago cigola come un portone: {A} gli stringe un bullone sulla coda e lui vola liscio liscio.",
+     "{A} alza la chiave inglese e il drago crede che sia un idraulico: scappa prima di pagare il conto."
+    ],
+    "perde": [
+     "Il drago prende la chiave di {A} per la tubatura della sua vasca di lava. Saluti, e si prosegue."
+    ],
+    "ferito": [
+     "La fiammata arroventa la chiave di {A}: l'impronta del manico resta stampata sulla mano."
+    ],
+    "male": [
+     "Il drago prende la chiave di {A} e svita tutto il ponte: di là non si passa, si torna a casa."
+    ]
+   },
+   "finale": [
+    "{A} smonta la serratura del forziere con la chiave inglese, sotto il naso del drago. Lui non ci crede.",
+    "Il drago si chiude in gabbia per fare un pisolino: {A} stringe tutti i bulloni e tratta sul tesoro."
+   ]
+  },
+  "Rete da Pescatore": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "{A} lancia la rete sul bosco e pesca tutte le mele: i briganti fanno merenda e salutano.",
+     "I briganti si tuffano dal ramo per la rapina: {A} li raccoglie nella rete come sardine."
+    ],
+    "perde": [
+     "I briganti si prendono la rete di {A} e corrono al lago a imparare a pescare. Il sentiero è sgombro."
+    ],
+    "ferito": [
+     "La rete di {A} parte sui briganti, torna indietro e i piombini fanno spuntare un bernoccolo."
+    ],
+    "male": [
+     "La rete torna indietro e avvolge {A}: i briganti spediscono il pacco al villaggio, e lì si resta."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago scende: {A} finge di pescarlo dal cielo e lui, permaloso come un tonno, se ne va.",
+     "La rete di {A} raccoglie le bolle di fumo del drago: lui si mette a contarle e si distrae."
+    ],
+    "perde": [
+     "Il drago si porta via la rete di {A} per pescare nel suo laghetto privato. Si tira dritto."
+    ],
+    "ferito": [
+     "La fiammata brucia un angolo di rete: a {A} restano le dita scottate che sanno di frittura."
+    ],
+    "male": [
+     "Il drago ha voglia di frittura: {A} va al villaggio a comprare le sardine e non torna più indietro."
+    ]
+   },
+   "finale": [
+    "{A} lancia la rete sul mucchio d'oro e tira a riva tutto il tesoro: il drago resta a zampe vuote.",
+    "{A} cala la rete sul drago che dorme: avvolto come un tonno, paga la libertà con ogni moneta."
+   ]
+  },
+  "Ago da Materassaio": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "I calzoni del capo brigante si strappano: {A} li cuce con l'ago gigante, e in cambio ottiene un passaggio.",
+     "«La borsa!» Con l'ago da materassaio {A} cuce le maniche dei briganti fra loro: si tirano e cadono."
+    ],
+    "perde": [
+     "Un brigante col materasso bucato si prende l'ago di {A} e corre a rattoppare. La via è sgombra."
+    ],
+    "ferito": [
+     "{A} agita l'ago contro i briganti, che scappano: nello slancio si punge tre dita in fila."
+    ],
+    "male": [
+     "I briganti consegnano a {A} venti materassi da cucire: al terzo ci dorme sopra e la caccia finisce."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago ha un buco nell'ala: {A} lo rammenda con l'ago da materassaio e lui vola lontanissimo a collaudarlo.",
+     "Il drago scende e {A} brandisce l'ago: lui teme le punture e sparisce dietro la montagna."
+    ],
+    "perde": [
+     "Il drago tiene l'ago di {A} per ricucire il cuscino di monete. Si riparte con solo il filo in tasca."
+    ],
+    "ferito": [
+     "La fiammata brucia il filo sull'ago e a {A} rimangono i polpastrelli rosso fiamma."
+    ],
+    "male": [
+     "Il drago si fa cucire il materasso: {A} lo prova, è così morbido che ci dorme e non riparte più."
+    ]
+   },
+   "finale": [
+    "{A} cuce le coperte del drago mentre dorme: al risveglio è legato come un salame e il tesoro cambia padrone.",
+    "Il drago ha una pantofola scucita da mille anni: {A} la rammenda e lui, grato, svuota il forziere."
+   ]
+  },
+  "Cesoie da Giardino": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "I briganti si nascondono dietro una siepe: {A} la pota con le cesoie e li scopre in pigiama.",
+     "«La borsa!» Le cesoie di {A} fanno zac zac e il capo brigante trova finalmente la sua frangia."
+    ],
+    "perde": [
+     "Un brigante si tiene le cesoie di {A} per la sua barba di tre anni: la banda si ferma a guardare. Si passa."
+    ],
+    "ferito": [
+     "{A} fa tanto zac zac davanti ai briganti che il braccio si blocca in un crampo."
+    ],
+    "male": [
+     "I briganti vogliono potato tutto il bosco: {A} taglia fino a sera e poi rinuncia al drago."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago scende col pelo lungo: {A} gli fa una tosatura al volo e lui se ne va leggero.",
+     "Le cesoie di {A} fanno zac vicino alla coda: il drago crede di perderla e se la fila."
+    ],
+    "perde": [
+     "Il drago si porta via le cesoie di {A} per le sue unghie, con un grazie solenne. Si continua."
+    ],
+    "ferito": [
+     "La fiammata scalda le cesoie di {A}, che pizzicano un dito: ora è gonfio come un fagiolo."
+    ],
+    "male": [
+     "Il drago ha venti siepi da potare: {A} si arrende alla fatica e torna al villaggio."
+    ]
+   },
+   "finale": [
+    "{A} taglia la siepe intorno alla tana e scopre il forziere: il drago, scoperto, resta a zampe alzate.",
+    "{A} pota le unghie del drago con le cesoie: lui, finalmente comodo, paga con tutto il suo oro."
+   ]
+  },
+  "Mortaio e Pestello": {
+   "tag": "r",
+   "briganti": {
+    "ok": [
+     "I briganti hanno fame: {A} pesta nel mortaio un pesto da leccarsi i baffi e loro fanno largo.",
+     "«La borsa!» {A} fa TOC TOC col pestello: i briganti credono che la mamma cucini e corrono a casa."
+    ],
+    "perde": [
+     "Il cuoco dei briganti si tiene mortaio e pestello di {A}: prima pestava coi sassi, e ora fa festa."
+    ],
+    "ferito": [
+     "{A} pesta peperoncino davanti ai briganti, che scappano, e poi piange per due ore."
+    ],
+    "male": [
+     "I briganti vogliono salsa verde a secchi: {A} pesta finché le braccia dicono basta, e si va a casa."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago scende: {A} pesta menta nel mortaio e lui, col fiato fresco, va a farsi annusare.",
+     "{A} pesta nel mortaio aglio a più non posso: il drago storce il naso e cambia rotta."
+    ],
+    "perde": [
+     "Il drago adora il toc toc e si porta via il mortaio di {A} per fare musica a colazione."
+    ],
+    "ferito": [
+     "La fiammata sbuffa sul pepe del mortaio: {A} tossisce e lacrima per tutto il pomeriggio."
+    ],
+    "male": [
+     "Il drago ordina a {A} mille spezie pestate: un lavoro che non finisce più, e la caccia salta."
+    ]
+   },
+   "finale": [
+    "{A} pesta nel mortaio le erbe del sonno: il drago annusa, si appisola e il forziere cambia padrone.",
+    "Il drago mastica solo sassi: {A} gli prepara il pesto vero e lui paga con l'oro, al settimo cielo."
+   ]
+  },
+  "Trombone": {
+   "tag": "r",
+   "briganti": {
+    "ok": [
+     "{A} suona il trombone: i briganti non hanno mai ballato tanto e lasciano passare a passo di danza.",
+     "«La borsa!» Il trombone di {A} risponde con un POOOT enorme: i briganti ridono e cadono."
+    ],
+    "perde": [
+     "Il capo brigante sognava la banda: scappa col trombone di {A}. Gli altri gli vanno dietro battendo le mani."
+    ],
+    "ferito": [
+     "{A} soffia il trombone sui briganti con troppo entusiasmo: la guancia resta a palloncino."
+    ],
+    "male": [
+     "Il trombone di {A} sveglia il cane dei briganti: la corsa a perdifiato finisce nel letto di casa."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago cala: {A} soffia nel trombone, lui chiede il bis e poi vola a insegnarlo agli amici.",
+     "La nota grave del trombone di {A} fa vibrare il drago come una gelatina: se ne va traballando."
+    ],
+    "perde": [
+     "Il drago vuole suonare in bagno: si porta via il trombone di {A}. Si prosegue a orecchie felici."
+    ],
+    "ferito": [
+     "La fiammata risale tutto il trombone: a {A} restano le labbra bruciacchiate."
+    ],
+    "male": [
+     "Il drago stona più forte del trombone: {A} si tappa le orecchie e fila a casa senza voltarsi."
+    ]
+   },
+   "finale": [
+    "{A} suona il trombone nella tana: l'eco è così forte che il drago offre il tesoro per il silenzio.",
+    "Il drago vuole entrare nella banda di {A}: la quota di iscrizione è il suo tesoro. La paga tutta."
+   ]
+  },
+  "Schiaccianoci": {
+   "tag": "r",
+   "briganti": {
+    "ok": [
+     "I briganti hanno un sacco di noci e denti rotti: {A} le apre tutte e si guadagna la strada.",
+     "Il capo brigante vuole il pedaggio: {A} fa crac con lo schiaccianoci vicino al suo orecchio. Scappa."
+    ],
+    "perde": [
+     "I briganti hanno un sacco di frutta secca: si tengono lo schiaccianoci di {A}, che si rifà coi sassi."
+    ],
+    "ferito": [
+     "{A} chiude lo schiaccianoci con slancio contro i briganti e ci lascia il pollice in mezzo."
+    ],
+    "male": [
+     "I briganti portano cento sacchi di noci: {A} schiaccia fino a notte, poi saluta tutti e se ne torna a casa."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago scende con una noce incastrata tra i denti: crac, {A} la rompe e lui vola via sollevato.",
+     "Lo schiaccianoci di {A} fa crac: il drago crede di essersi rotto un dente e scappa dal dentista."
+    ],
+    "perde": [
+     "Il drago ha noci di cocco giganti da aprire: si porta via lo schiaccianoci e {A} tira avanti senza."
+    ],
+    "ferito": [
+     "La fiammata arroventa lo schiaccianoci: {A} lo passa da una mano all'altra urlando ahi."
+    ],
+    "male": [
+     "Il drago regala a {A} un sacco di noci da sgranocchiare sul divano. Offerta accettata: si rientra."
+    ]
+   },
+   "finale": [
+    "{A} rompe con lo schiaccianoci la noce dove il drago nascondeva la chiave: il forziere si apre.",
+    "Il drago adora le noci ma non sa aprirle: {A} le schiaccia una a una, lui paga in monete d'oro."
+   ]
+  },
+  "Bolas del Mandriano": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "{A} lancia le bolas: si avvolgono alle gambe del capo, che si siede di colpo e si arrende.",
+     "Le bolas di {A} fischiano sopra le teste: i briganti si buttano a terra e restano giù. Via libera."
+    ],
+    "perde": [
+     "Le bolas di {A} si attorcigliano su un ramo altissimo. I briganti le guardano rapiti: si sfila via."
+    ],
+    "ferito": [
+     "{A} fa roteare le bolas tra i briganti e una pallina torna dritta sul suo ginocchio."
+    ],
+    "male": [
+     "Le bolas legano le caviglie di {A}: i briganti fanno rotolare il pacco fino a casa. Fine."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago scende: le bolas di {A} gli legano le corna come un fiocco e lui va a toglierselo.",
+     "Le bolas di {A} girano fischiando: il drago crede a un nido di vespe e sfreccia via."
+    ],
+    "perde": [
+     "Il drago si appende le bolas di {A} al collo e vola via a vantarsi. La via resta sgombra."
+    ],
+    "ferito": [
+     "Il drago rimanda le bolas con la coda: a {A} resta una pallina di livido sul braccio."
+    ],
+    "male": [
+     "Le bolas si agganciano alla zampa del drago e trascinano {A} fino al recinto del villaggio."
+    ]
+   },
+   "finale": [
+    "Le bolas di {A} legano le zampe del drago mentre si alza: casca sul sedere e consegna l'oro.",
+    "{A} usa le bolas come yo-yo gigante: il drago, incantato, le vuole e paga con tutto il tesoro."
+   ]
+  },
+  "Pallone di Cuoio": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "«La borsa!» {A} lancia il pallone: i briganti dimenticano la rapina e fanno una partita.",
+     "Il pallone di {A} rimbalza tra i piedi dei briganti: cadono a domino, ridendo, e il passaggio è libero."
+    ],
+    "perde": [
+     "Il portiere dei briganti para il pallone di {A} e non lo molla più: scappa via esultando, banda compresa."
+    ],
+    "ferito": [
+     "{A} tira il pallone contro un albero davanti ai briganti: rimbalza in pieno naso."
+    ],
+    "male": [
+     "I briganti vincono sette a zero e in palio c'era la caccia: {A} paga il pegno e torna a casa."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago scende e {A} gli passa il pallone di testa: lui palleggia fino alla valle, felice.",
+     "Il drago prova a soffiare: {A} calcia il pallone tra le fauci e lui ci gioca come un bambino."
+    ],
+    "perde": [
+     "Il drago buca il pallone di {A} con un artiglio, si scusa e se lo porta via a ripararlo."
+    ],
+    "ferito": [
+     "Il drago rimanda il pallone con la coda: {A} si prende un bernoccolo di cuoio."
+    ],
+    "male": [
+     "Il drago calcia il pallone fino al villaggio e {A} gli corre dietro. Una volta lì, ci resta."
+    ]
+   },
+   "finale": [
+    "{A} sfida il drago ai rigori: lui prende il palo all'ultimo tiro e paga col tesoro.",
+    "Il drago non ha mai visto un pallone: per tenerlo offre a {A} tutto il tesoro. Cambio fatto."
+   ]
+  },
+  "Stivale Ferrato": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "Un formicaio blocca il capo brigante: {A} gli presta lo stivale ferrato per passarci e si fa amico.",
+     "{A} batte lo stivale ferrato su un sasso: scintille! I briganti corrono via gridando al fuoco."
+    ],
+    "perde": [
+     "Un brigante a piedi nudi si infila lo stivale di {A}: gliene mancava giusto uno. Si va in calzini."
+    ],
+    "ferito": [
+     "{A} vuole pestare i piedi ai briganti e sbaglia mira: l'alluce pulsa come un tamburo."
+    ],
+    "male": [
+     "I briganti cuociono il sugo dentro lo stivale: {A}, con un piede scalzo, rinuncia e rincasa."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago scende: {A} batte lo stivale e le scintille fanno sembrare il terreno rovente. Va via.",
+     "{A} fa la marcia con lo stivale ferrato: il drago crede a un esercito di uno solo e si spaventa."
+    ],
+    "perde": [
+     "Il drago infila lo stivale di {A} sul dito piccolo e zoppica via beato. Avanti con un piede scalzo."
+    ],
+    "ferito": [
+     "La fiammata scalda i chiodi dello stivale: {A} continua saltellando su un piede solo."
+    ],
+    "male": [
+     "Il drago si tiene lo stivale di {A}: con un piede scalzo, l'unica strada sensata è quella di casa."
+    ]
+   },
+   "finale": [
+    "{A} pesta con lo stivale sulla coda del drago che dorme: salta in aria e lascia il forziere.",
+    "{A} lancia lo stivale sul gong della tana: DONG! Il drago scappa dal rumore senza il tesoro."
+   ]
+  },
+  "Zappa": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "I briganti sbarrano la via: {A} zappa un fossato tra sé e loro e li saluta dall'altra parte.",
+     "«O la borsa!» {A} zappa due patate giganti e propone il baratto: i briganti dicono subito sì."
+    ],
+    "perde": [
+     "Un brigante con la passione dell'orto prende la zappa di {A} e molla la banda. Gli altri lo seguono."
+    ],
+    "ferito": [
+     "Minacciando i briganti {A} si dà la zappa sui piedi, proprio come nel proverbio."
+    ],
+    "male": [
+     "I briganti fanno seminare a {A} un campo intero: al primo raccolto, la caccia è un ricordo."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago scende nel campo: {A} zappa senza alzare la testa e lui, che i contadini lo annoiano, va via.",
+     "La fiammata cerca erba secca: {A} l'ha già rivoltata con la zappa e il drago si ritrova senza fiamme."
+    ],
+    "perde": [
+     "Il drago si prende la zappa di {A} per coltivare peperoncini. Il manico rimasto fa da bastone."
+    ],
+    "ferito": [
+     "La zappa di {A} devia il fuoco ma salta in alto: un bel bernoccolo al centro della fronte."
+    ],
+    "male": [
+     "Il drago prende la zappa di {A} e scava un burrone in mezzo al sentiero: si torna a casa."
+    ]
+   },
+   "finale": [
+    "{A} zappa sotto il letto del drago e trova un forziere segreto: lui si vergogna e non protesta.",
+    "Con la zappa {A} devia il ruscello nella tana: il drago, che odia i piedi bagnati, esce e cede l'oro."
+   ]
+  },
+  "Vassoio d'Argento": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "I briganti lanciano sassi: {A} li para col vassoio d'argento, TIN TIN, e loro finiscono le pietre.",
+     "{A} porge ai briganti il vassoio coi pasticcini: educati, si siedono e dimenticano la borsa."
+    ],
+    "perde": [
+     "Il capo brigante si tiene il vassoio di {A} per servire la banda con classe. Gli altri fanno un inchino."
+    ],
+    "ferito": [
+     "{A} para il bastone dei briganti col vassoio: il colpo vibra fino al gomito."
+    ],
+    "male": [
+     "I briganti assumono {A} come cameriere: dopo cento portate, di draghi non si parla più."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago cala: il vassoio di {A} manda un lampo di sole proprio negli occhi e lui si ritira.",
+     "Il drago sta per soffiare: {A} scivola sul vassoio giù per il pendio e la fiammata resta indietro."
+    ],
+    "perde": [
+     "Il drago vuole la colazione a letto e si porta via il vassoio di {A}. Si riparte a mani libere."
+    ],
+    "ferito": [
+     "Il drago scalda il vassoio come una pentola: {A} lo molla e si soffia sulle mani."
+    ],
+    "male": [
+     "Il drago si fa servire il tè da {A} e non smette più di ordinare: la caccia finisce tra le tazzine."
+    ]
+   },
+   "finale": [
+    "{A} mette sul vassoio un dolce gigante: il drago si avvicina col muso e il forziere resta libero.",
+    "{A} scivola col vassoio giù per la tana portando il forziere: il drago non riesce a fermare la corsa."
+   ]
+  },
+  "Tridente per il Fieno": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "I briganti vogliono un letto morbido: {A} fa tre mucchi di fieno col tridente e loro si addormentano.",
+     "«La borsa!» {A} fa volare paglia col tridente e i briganti spariscono in una nuvola gialla. Via."
+    ],
+    "perde": [
+     "Il brigante stalliere riconosce il suo tridente e se lo riprende. {A} non discute e passa oltre."
+    ],
+    "ferito": [
+     "{A} agita il tridente sui briganti e un mucchio di paglia finisce nel colletto: che prurito!"
+    ],
+    "male": [
+     "I briganti pagano bene chi fa il pagliaio: {A} lo fa così bene che ci dorme dentro. Caccia finita."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago scende e {A} fa col tridente uno spaventapasseri a forma di drago: lui ha paura di se stesso.",
+     "Il drago vuole un nido morbido: {A} gli ammucchia paglia col tridente e lui ci si acciambella."
+    ],
+    "perde": [
+     "Il drago si gratta tra le squame col tridente di {A} e non lo rende più: si riparte senza."
+    ],
+    "ferito": [
+     "Il fieno sul tridente prende fuoco al soffio del drago: {A} continua tossendo come un camino."
+    ],
+    "male": [
+     "La fiammata incendia il fieno e {A} corre a mollo nello stagno del villaggio. Da lì non si muove."
+    ]
+   },
+   "finale": [
+    "{A} infilza col tridente il mucchio di fieno nella tana: sotto c'è l'oro e il drago alza le zampe.",
+    "Il drago è allergico al fieno: {A} ne agita una forcata e lui starnutisce via corona e tesoro."
+   ]
+  },
+  "Chiavi del Castello": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "{A} mostra le chiavi del castello: il capo brigante crede di vedere il conte e fa strada.",
+     "I briganti hanno perso la chiave del loro forziere: {A} le prova tutte e in cambio passa."
+    ],
+    "perde": [
+     "I briganti credono che le chiavi di {A} aprano ogni porta: se le prendono e corrono a provarle."
+    ],
+    "ferito": [
+     "{A} fa tintinnare il mazzo di chiavi contro i briganti e se lo lascia cadere sul piede."
+    ],
+    "male": [
+     "I briganti rubano la mappa: senza strada, {A} torna al castello con le sue chiavi e ci resta."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago scende: {A} scuote le chiavi, lui crede sia il portinaio e se ne va per non pagare l'affitto.",
+     "Il drago ha perso la chiave di casa: {A} gliene presta una e lui corre a provarla."
+    ],
+    "perde": [
+     "Il drago vuole sapere cosa aprono le chiavi di {A} e vola via a controllare. Il sentiero è tutto libero."
+    ],
+    "ferito": [
+     "La fiammata arroventa le chiavi: a {A} resta il disegno di una chiave sul palmo."
+    ],
+    "male": [
+     "Il drago cerca la chiave di una certa porta: {A} la va a cercare al villaggio e non torna più."
+    ]
+   },
+   "finale": [
+    "Il forziere ha la stessa serratura del castello: {A} lo apre al primo giro e il drago resta muto.",
+    "{A} chiude la tana a chiave col drago dentro: per uscire, lui passa tutto l'oro dalla finestrella."
+   ]
+  },
   "Spada di Cartone": {
    "tag": "",
    "briganti": {
@@ -3708,6 +4929,635 @@ window.SG_ASTA_DRAGO = {
     "Il drago scambia lo spaventapasseri per un esattore e gli consegna il tesoro. {A} lo raccoglie sereno."
    ]
   },
+  "Libretto delle Barzellette": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "«La borsa!» {A} legge una barzelletta: i briganti ridono tanto che cadono uno sull'altro.",
+     "Il capo brigante ha la luna storta: {A} legge il libretto, lui ride fino alle lacrime e fa largo."
+    ],
+    "perde": [
+     "Il brigante più triste si tiene il libretto di {A}: ha da ridere per un anno. Si passa fra le risate."
+    ],
+    "ferito": [
+     "{A} ride della propria barzelletta davanti ai briganti e si fa venire il mal di pancia."
+    ],
+    "male": [
+     "La barzelletta di {A} è così lunga che i briganti offrono la cena: si mangia, si dorme e non si riparte."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago scende: {A} legge una barzelletta sui draghi e lui, permaloso, se ne va col muso.",
+     "{A} legge la barzelletta della pecora: il drago non la capisce e vola a pensarci su."
+    ],
+    "perde": [
+     "Il drago si porta via il libretto di {A} per fare ridere i suoi ospiti. Ne ha zero, ma ci prova."
+    ],
+    "ferito": [
+     "Il drago soffia mentre {A} legge: le pagine bruciano e le dita restano rosse."
+    ],
+    "male": [
+     "Il drago ride così forte che il vento della risata riporta {A} fin sul divano di casa."
+    ]
+   },
+   "finale": [
+    "{A} legge la barzelletta più bella: il drago rotola dal ridere e il forziere resta incustodito.",
+    "Il drago non ride da un secolo: {A} gliene legge dieci di fila e lui paga ogni risata in oro."
+   ]
+  },
+  "Guanto da Forno": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "I briganti mollano una padella bollente in mezzo alla via: {A} la sposta col guanto. Sono ammirati.",
+     "{A} sfida il capo brigante a braccio di ferro: col guanto da forno la sua stretta non fa niente. Vittoria!"
+    ],
+    "perde": [
+     "Il brigante cuoco si infila il guanto di {A}: le sue patate scottavano sempre, e corre a cucinare."
+    ],
+    "ferito": [
+     "Il guanto da forno ha un buco: {A} acchiappa il pentolino dei briganti e si scotta il mignolo."
+    ],
+    "male": [
+     "I briganti mettono in forno la cena e {A} deve sfornarla. Cena lunga, caccia finita."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago scende e sputa una palla di fuoco: {A} la afferra col guanto come una pagnotta.",
+     "{A} dà al drago il batti cinque col guanto da forno: lui, che non ha amici, se ne va raggiante."
+    ],
+    "perde": [
+     "Il drago ha le zampe fredde: si infila il guanto di {A} sul mignolo. Si riparte senza protezioni."
+    ],
+    "ferito": [
+     "Il guanto è uno solo: sotto la fiammata l'altra mano di {A} diventa rossa come un pomodoro."
+    ],
+    "male": [
+     "Il drago chiede a {A} di sorvegliare la sua torta: tre ore di forno e addio viaggio."
+    ]
+   },
+   "finale": [
+    "Il drago dorme su un lingotto rovente: {A} lo sfila col guanto da forno e si prende tutto il mucchio.",
+    "{A} tira fuori col guanto le monete dal forno del drago: ne esce una teglia intera di tesoro."
+   ]
+  },
+  "Penna d'Oca": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "«O la borsa!» Con la penna d'oca {A} fa il solletico al capo brigante, che ride e cade.",
+     "I briganti non sanno scrivere: {A} firma per loro le cartoline ai parenti, con la penna d'oca."
+    ],
+    "perde": [
+     "Il capo brigante vuole la penna di {A} per il cappello. Con la piuma in testa saluta e fa largo."
+    ],
+    "ferito": [
+     "{A} scrive un avviso ai briganti con tanta furia che la mano si blocca in un bel crampo."
+    ],
+    "male": [
+     "I briganti vogliono venti lettere d'amore: {A} scrive fino a sera e poi rinuncia per sfinimento."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago scende: {A} gli scrive per terra «sei bellissimo». Lui arrossisce e vola via.",
+     "La piuma di {A} finisce nel naso del drago: ride a singhiozzi e perde quota fino alla valle."
+    ],
+    "perde": [
+     "Il drago si tiene la penna di {A} per firmare autografi. Ne fa pochissimi, però."
+    ],
+    "ferito": [
+     "La fiammata accende la penna e il fumo pizzica: {A} continua a furia di starnuti."
+    ],
+    "male": [
+     "Il drago chiede a {A} di scrivergli la biografia: tre secoli da raccontare. Troppo, si rientra."
+    ]
+   },
+   "finale": [
+    "{A} fa il solletico sotto le squame del drago con la piuma: ride e apre il forziere con la coda.",
+    "Il drago firma senza leggere il foglio che {A} gli porge con la penna: cede tutto il tesoro."
+   ]
+  },
+  "Buccia di Banana": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "{A} lancia la buccia davanti ai briganti: il capo scivola e tutti dietro, a catena, nel fieno.",
+     "I briganti corrono all'attacco: la buccia di {A} li fa pattinare giù per il prato."
+    ],
+    "perde": [
+     "La scimmia dei briganti acchiappa la buccia di {A} e scappa sull'albero. Tutti a naso in su a chiamarla."
+    ],
+    "ferito": [
+     "{A} mette la buccia per i briganti e poi ci scivola sopra senza accorgersene: gran botta al sedere."
+    ],
+    "male": [
+     "Sulla buccia {A} scivola per tutta la discesa fino alla piazza. Per la caccia basta così."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago atterra proprio sulla buccia di {A}: fa una piroetta e scivola giù dal monte.",
+     "{A} lancia la buccia sul muso del drago: gli resta appesa sul naso e lui va a specchiarsi."
+    ],
+    "perde": [
+     "Il drago adora le banane: ingoia la buccia di {A} e vola a cercare il resto."
+    ],
+    "ferito": [
+     "La fiammata frigge la buccia in mano a {A}: il dito fuma e profuma di banana fritta."
+    ],
+    "male": [
+     "La buccia scivola giù per la strada di casa e {A} le corre dietro. A casa si resta."
+    ]
+   },
+   "finale": [
+    "{A} mette la buccia sulla soglia: il drago esce, scivola fin giù per la valle e la tana resta vuota.",
+    "Il drago scivola sulla buccia e finisce sul mucchio d'oro, che rotola fuori fino ai piedi di {A}."
+   ]
+  },
+  "Sonaglio da Neonato": {
+   "tag": "r",
+   "briganti": {
+    "ok": [
+     "Il capo brigante ha il bimbo che piange: {A} scuote il sonaglio e l'intera banda tace.",
+     "«La borsa!» {A} agita il sonaglio e i briganti, di colpo teneri, mettono via le spade."
+    ],
+    "perde": [
+     "Un brigante che diventa papà prende il sonaglio di {A} come primo regalo. Commozione e via libera."
+    ],
+    "ferito": [
+     "{A} scuote il sonaglio con slancio contro i briganti e se lo dà sul naso."
+    ],
+    "male": [
+     "I briganti affidano a {A} tre neonati da cullare: li porta al villaggio dalla nonna e non riparte più."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago scende e {A} scuote il sonaglio: lui fa gli occhioni, sbadiglia e va a nanna.",
+     "Il tintinnio del sonaglio di {A} mette al drago una gran voglia di mamma: vola a trovarla."
+    ],
+    "perde": [
+     "Il drago ci gioca con la zampina per ore e non lo ridà: {A} riparte nel silenzio più completo."
+    ],
+    "ferito": [
+     "Il drago ci soffia sopra: il sonaglio si scalda e a {A} restano le dita arrossate."
+    ],
+    "male": [
+     "Il sonaglio sveglia un cucciolo di drago: {A} gli fa da balia fino al tramonto e poi rincasa."
+    ]
+   },
+   "finale": [
+    "{A} fa tintinnare il sonaglio: il drago si addormenta col pollice in bocca e il forziere è libero.",
+    "Il drago non ha mai avuto un giocattolo: {A} gli dà il sonaglio e riceve in cambio il forziere."
+   ]
+  },
+  "Sciarpa della Nonna": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "{A} avvolge la sciarpa della nonna al collo del capo brigante: si scalda e gli torna il buonumore.",
+     "«La borsa!» La sciarpa di {A} è lunga venti metri: i briganti si impigliano e restano in un bozzolo."
+    ],
+    "perde": [
+     "Il capo brigante ha il mal di gola: si tiene la sciarpa di {A} e va a letto. La banda lo segue."
+    ],
+    "ferito": [
+     "{A} si avvolge nella sciarpa contro i briganti e ci inciampa: ginocchia sbucciate."
+    ],
+    "male": [
+     "La nonna ricama sulla sciarpa «torna a casa»: {A} la legge in mezzo ai briganti e obbedisce."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago ha la tosse: {A} gli mette la sciarpa al collo e lui, coccolato, va a curarsi.",
+     "{A} sventola la sciarpa rossa: il drago si ricorda della nonna sua e vola a chiamarla."
+    ],
+    "perde": [
+     "Il drago si avvolge la sciarpa di {A} intorno alla coda e la porta via, finalmente al caldo."
+    ],
+    "ferito": [
+     "La fiammata strina la sciarpa: a {A} resta il collo rosso che scotta fino a sera."
+    ],
+    "male": [
+     "La sciarpa prende fuoco: la nonna sente l'odore, chiama {A} dalla finestra e la caccia finisce."
+    ]
+   },
+   "finale": [
+    "{A} avvolge il drago nella sciarpa della nonna: coccolato e assonnato, cede il tesoro senza proteste.",
+    "Il drago ha freddo da mille anni: {A} gli dà la sciarpa e lui, per ringraziare, apre il forziere."
+   ]
+  },
+  "Bandierina Bianca": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "{A} sventola la bandierina bianca: i briganti, educati, si fermano a parlare e si fa amicizia.",
+     "I briganti attaccano e {A} agita la bandierina: pensano a una tregua, fanno un tè e lasciano passare."
+    ],
+    "perde": [
+     "Il capo brigante prende la bandierina di {A}: stasera si arrende con la moglie, e corre a provare."
+    ],
+    "ferito": [
+     "{A} sventola la bandierina ai briganti con tanta foga che il braccio resta molle come un budino."
+    ],
+    "male": [
+     "I briganti prendono la resa di {A} sul serio e scortano tutti fino al portone di casa."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago scende e {A} alza la bandierina: lui crede di aver vinto e vola via a festeggiare.",
+     "{A} sventola la bandierina e il drago, gentiluomo, si siede a fare pace e poi riparte."
+    ],
+    "perde": [
+     "Il drago vuole la bandierina di {A} per soffiarsi il naso. La strada davanti ora è sgombra."
+    ],
+    "ferito": [
+     "La fiammata annerisce la bandierina: {A} continua starnutendo cenere."
+    ],
+    "male": [
+     "{A} sventola bianco e il drago accetta la resa con grande sportività. Fine della spedizione."
+    ]
+   },
+   "finale": [
+    "{A} agita la bandierina: il drago, convinto di aver vinto, si addormenta accanto al forziere aperto.",
+    "Il drago firma la pace sotto la bandierina di {A} senza leggere le clausole: il tesoro cambia casa."
+   ]
+  },
+  "Uovo Sodo": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "I briganti hanno fame: {A} taglia l'uovo in sette spicchi e li mette tutti d'accordo.",
+     "{A} fa rotolare l'uovo sodo sul sentiero: i briganti lo inseguono convinti che sia un tesoro."
+    ],
+    "perde": [
+     "Il brigante più goloso si mangia l'uovo di {A} in un boccone e, sazio, dorme. La strada è libera."
+    ],
+    "ferito": [
+     "{A} batte l'uovo sulla fronte per sbucciarlo davanti ai briganti: bernoccolo a forma d'uovo."
+    ],
+    "male": [
+     "I briganti preparano una frittata per tutti: {A} mangia, sbadiglia e torna al villaggio."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago vede l'uovo di {A}, lo crede un fratellino e si mette a covarlo lontano da qui.",
+     "{A} offre l'uovo sodo al drago: lui cerca il sale, non lo trova e se ne va a comprarlo."
+    ],
+    "perde": [
+     "Il drago mette l'uovo di {A} nel nido, sperando che si schiuda. Si riparte con un pensiero in meno."
+    ],
+    "ferito": [
+     "La fiammata fa esplodere l'uovo e un pezzo di guscio centra il naso di {A}: che starnuti!"
+    ],
+    "male": [
+     "Il drago scambia l'uovo di {A} per il suo e chiama la mamma: meglio sgattaiolare a casa."
+    ]
+   },
+   "finale": [
+    "Il drago cova l'oro da secoli: {A} infila l'uovo in mezzo e lui cova quello, lasciando il resto.",
+    "{A} fa girare l'uovo sul forziere: il drago lo guarda ipnotizzato e il tesoro cambia casa."
+   ]
+  },
+  "Molla del Materasso": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "I briganti sbarrano il sentiero: {A} mette sotto i piedi la molla e li salta tutti in un boing.",
+     "La molla di {A} scatta di colpo: BOING! I briganti credono a un mostro di lamiera e scappano."
+    ],
+    "perde": [
+     "La molla di {A} scatta nel materasso dei briganti: se la tengono. Si riparte coi propri piedi."
+    ],
+    "ferito": [
+     "{A} tende la molla contro i briganti e la lascia troppo presto: scatta sulla fronte."
+    ],
+    "male": [
+     "La molla lancia {A} oltre i briganti nella direzione sbagliata: atterraggio nel proprio letto."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago scende e {A} fa dondolare la molla: lui la fissa su e giù finché gli gira la testa e sbanda via.",
+     "La fiammata arriva: {A} salta con la molla sopra le nuvole di fumo e il drago, a corto di fiato, cambia rotta."
+    ],
+    "perde": [
+     "Il drago tiene la molla di {A} per il suo letto di monete, che cigolava da anni. Si continua a piedi."
+    ],
+    "ferito": [
+     "La molla scatta per il caldo della fiammata e colpisce {A} sul mento: un bel livido."
+    ],
+    "male": [
+     "La molla lancia {A} su un covone del villaggio: il drago saluta con la zampa e il viaggio è chiuso."
+    ]
+   },
+   "finale": [
+    "{A} mette la molla sotto il sedere del drago che dorme: salta fino al soffitto e lascia tutto l'oro.",
+    "{A} fa rimbalzare il forziere fuori dalla grotta con la molla: il drago resta a guardare, muto."
+   ]
+  },
+  "Naso Finto": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "«La borsa!» {A} si mette il naso finto: il capo lo scambia per suo cugino e abbraccia tutti.",
+     "Il naso finto di {A} fa pernacchie a ogni respiro: i briganti si piegano dalle risate."
+    ],
+    "perde": [
+     "Il brigante mascherato prende il naso di {A} per andare alla festa in incognito. Si passa senza maschera."
+    ],
+    "ferito": [
+     "{A} si tira il naso finto davanti ai briganti con troppo slancio: l'elastico schiocca sulle guance."
+    ],
+    "male": [
+     "I briganti vogliono un pagliaccio per la festa: {A} fa lo spettacolo e, finito, si va a dormire a casa."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago scende: {A} mette il naso finto e lui pensa di vedere un drago bambino. Saluta e va.",
+     "{A} infila il naso finto al drago: si guarda in una pozza, scoppia a ridere e vola via."
+    ],
+    "perde": [
+     "Il drago vuole il naso finto di {A} per il carnevale dei draghi. Consegnato, si tira dritto."
+    ],
+    "ferito": [
+     "La fiammata scioglie il naso finto: a {A} resta quello vero, caldo e rosso come un pomodoro."
+    ],
+    "male": [
+     "Il drago scrittura {A} per il compleanno del nipote: si va in paese a comprare palloncini. Fine."
+    ]
+   },
+   "finale": [
+    "{A} si mette il naso finto: il drago ride fino a soffocare e, senza fiato, consegna il forziere.",
+    "Il drago vuole il naso finto più di ogni cosa al mondo: {A} glielo dà in cambio di tutto il tesoro."
+   ]
+  },
+  "Carota": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "I briganti hanno un asino testardo: {A} gli mostra la carota e l'asino porta via tutta la banda.",
+     "«La borsa!» {A} sgranocchia la carota con molta calma: i briganti si stupiscono e fanno largo."
+    ],
+    "perde": [
+     "Il coniglio del brigante ruba la carota di {A} e scappa: tutta la banda gli corre dietro."
+    ],
+    "ferito": [
+     "{A} punta la carota come una spada contro i briganti e ci morde sopra: un dente scheggiato."
+    ],
+    "male": [
+     "I briganti vegetariani offrono a {A} minestra di carote: tre ciotole dopo, dei draghi non importa più."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago scende: {A} gli infila la carota sul muso come a un pupazzo di neve. Lui ride e vola via.",
+     "Il drago, che odia la verdura, assaggia la carota di {A}, fa una smorfia e vola a sciacquarsi."
+    ],
+    "perde": [
+     "Il drago trova buonissima la carota di {A} e se la tiene per merenda. Si prosegue a pancia vuota."
+    ],
+    "ferito": [
+     "La fiammata cuoce la carota in mano a {A}: dita bollenti e un bel profumo di stufato."
+    ],
+    "male": [
+     "Il drago vuole un intero orto di carote: {A} va a seminarlo al villaggio, e la tana può aspettare."
+    ]
+   },
+   "finale": [
+    "Il drago non ha mai assaggiato una carota: {A} gliela dà e lui, incantato, scambia l'oro per un orto.",
+    "{A} lancia la carota in fondo al corridoio: il drago la insegue e il forziere è tutto libero."
+   ]
+  },
+  "Spago": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "{A} tira lo spago fra due alberi: i briganti inciampano in fila e si arrendono con garbo.",
+     "I briganti hanno i calzoni che cadono: {A} li lega con lo spago. In cambio, via libera fino al bosco."
+    ],
+    "perde": [
+     "Il brigante che incarta regali scappa con lo spago di {A}. La banda lo rincorre, ed è un bel vantaggio."
+    ],
+    "ferito": [
+     "{A} lega i briganti con lo spago e nel nodo ci finisce pure un pollice: gonfio come una prugna."
+    ],
+    "male": [
+     "Lo spago avvolge {A} come un salame: i briganti lasciano il pacco sulla porta di casa."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago scende: {A} fa volare un aquilone di spago e lui lo insegue come un bambino.",
+     "{A} lega lo spago a un dente del drago e a una roccia: lui, spaventato dal dentista, vola via."
+    ],
+    "perde": [
+     "Il drago si porta via lo spago di {A} per legarsi un promemoria al dito. Si continua senza."
+    ],
+    "ferito": [
+     "Lo spago brucia alla fiammata: a {A} resta un segno rosso intorno al polso."
+    ],
+    "male": [
+     "La coda del drago si impiglia nello spago e trascina {A} fino all'orto di casa. Basta draghi."
+    ]
+   },
+   "finale": [
+    "{A} lega con lo spago le ali del drago che russa: al risveglio non può volare e paga.",
+    "{A} tende lo spago: il drago ruzzola in un cesto di mele e, mentre fa merenda, il tesoro cambia padrone."
+   ]
+  },
+  "Cubetto di Ghiaccio": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "Caldo tremendo: {A} offre il cubetto di ghiaccio al capo brigante, che cede la strada dalla gioia.",
+     "Il ghiaccio di {A} scivola nel colletto del capo brigante: balla e strilla, e tutti ridono."
+    ],
+    "perde": [
+     "Il cubetto si scioglie in mano al capo dei briganti, che resta a fissare la pozzanghera. {A} sguscia via."
+    ],
+    "ferito": [
+     "{A} stringe il cubetto per minacciare i briganti: si passa oltre con la mano intorpidita."
+    ],
+    "male": [
+     "Sul ghiaccio sciolto {A} scivola per tutta la valle fino a casa, e di risalire non se ne parla."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago ha la gola bruciata: {A} gli lancia il cubetto e lui, rinfrescato, va a dormire.",
+     "Il cubetto di {A} finisce nella narice del drago: PSSS! Il fuoco si spegne e lui torna indietro."
+    ],
+    "perde": [
+     "Il drago scalda il cubetto di {A}, lo trasforma in tisana e se la beve. Poco male, si riparte."
+    ],
+    "ferito": [
+     "La fiammata scioglie il cubetto in faccia a {A}: resta un raffreddore di quelli buoni."
+    ],
+    "male": [
+     "Il drago scioglie il ghiaccio e {A}, senz'altra idea, segue il rivolo fino al pozzo del villaggio."
+    ]
+   },
+   "finale": [
+    "Il drago ha il singhiozzo di fuoco: {A} gli dà il cubetto, lui guarisce e paga con il tesoro.",
+    "{A} fa scivolare il cubetto sotto il drago che dorme: salta via gridando e lascia il forziere."
+   ]
+  },
+  "Mappa Arrotolata": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "I briganti si sono persi: {A} srotola la mappa, mostra la via della cena e loro lasciano passare.",
+     "«La borsa!» {A} apre la mappa e indica un tesoro finto: la banda parte di corsa nel verso opposto."
+    ],
+    "perde": [
+     "I briganti non vogliono più perdersi: {A} lascia loro la mappa e va a memoria."
+    ],
+    "ferito": [
+     "{A} srotola la mappa sui briganti, che scappano: il bordo di carta graffia il pollice."
+    ],
+    "male": [
+     "I briganti leggono la mappa di {A} al contrario e giurano che la tana è il villaggio. Ci si va."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago scende: {A} gli mostra sulla mappa una vacanza alle terme e lui prende il volo.",
+     "{A} usa la mappa arrotolata come cannocchiale: il drago si crede spiato e se la svigna."
+    ],
+    "perde": [
+     "Il drago trova sulla mappa di {A} un laghetto mai visto: la prende e parte. La via è libera."
+    ],
+    "ferito": [
+     "La mappa prende fuoco in mano a {A}: dita annerite e un naso pieno di fumo."
+    ],
+    "male": [
+     "Il drago si mangia la mappa di {A}: l'unica strada che si ricorda è quella di casa."
+    ]
+   },
+   "finale": [
+    "La mappa segna una porta segreta: {A} entra di lì e porta via l'oro mentre il drago guarda davanti.",
+    "{A} mostra al drago una mappa di tesori più grandi: lui parte a cercarli e lascia quello che ha."
+   ]
+  },
+  "Occhiali da Lettura": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "{A} si mette gli occhiali e legge ai briganti il regolamento delle rapine: hanno sbagliato tutto.",
+     "I briganti non vedono più nel buio: {A} presta gli occhiali e il capo scopre che ha rapinato la zia."
+    ],
+    "perde": [
+     "Il capo brigante prova gli occhiali di {A}, rivede le proprie monete e non li toglie più per guardarle meglio."
+    ],
+    "ferito": [
+     "{A} fa lampeggiare gli occhiali al sole: i briganti scappano, ma resta un naso bruciacchiato."
+    ],
+    "male": [
+     "Senza occhiali {A} scambia un brigante per la zia e va con lui a cena: la caccia finisce al dolce."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago scende: {A} gli prova gli occhiali: lui scorge una pecora lontanissima e corre a salutarla.",
+     "{A} legge con gli occhiali un cartello «Vietato ai draghi»: lui è molto ligio e riparte."
+    ],
+    "perde": [
+     "Il drago è presbite da secoli: si tiene gli occhiali di {A} e legge il giornale. La via resta aperta."
+    ],
+    "ferito": [
+     "La fiammata appanna gli occhiali: {A} inciampa in un sasso e si graffia il ginocchio."
+    ],
+    "male": [
+     "Il drago prende occhiali e mappa: {A} torna a casa a tentoni, tenendosi ai cespugli."
+    ]
+   },
+   "finale": [
+    "Il drago non legge da un secolo: con gli occhiali di {A} scopre di avere debiti e paga con l'oro.",
+    "{A} dà gli occhiali al drago: si scopre le squame sporche, corre a lavarsi e lascia il tesoro."
+   ]
+  },
+  "Saponetta": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "I briganti non si lavano da un mese: {A} lancia la saponetta e loro corrono al fiume a usarla.",
+     "La saponetta di {A} scivola sotto lo stivale del capo: tutti giù come birilli sul prato."
+    ],
+    "perde": [
+     "Il brigante che va al ballo si prende la saponetta di {A} e sparisce nella schiuma, profumatissimo."
+    ],
+    "ferito": [
+     "{A} lancia la saponetta ai briganti, ma scivola sulla schiuma: un bel livido sul sedere."
+    ],
+    "male": [
+     "I briganti vogliono un bagno collettivo: {A} li accompagna al lavatoio del villaggio e ci resta."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago scende: {A} fa mille bolle di sapone e lui le scoppia una ad una fino a valle.",
+     "La saponetta di {A} finisce in bocca al drago: invece del fuoco escono bolle e scappa imbarazzato."
+    ],
+    "perde": [
+     "Il drago si porta la saponetta di {A} al torrente per farsi il bagno. Si prosegue senza fretta."
+    ],
+    "ferito": [
+     "La fiammata scioglie la saponetta: a {A} brucia un occhio pieno di schiuma."
+    ],
+    "male": [
+     "La saponetta scivola di mano: {A} la insegue fino al lavatoio del paese. La caccia è finita."
+    ]
+   },
+   "finale": [
+    "{A} strofina la saponetta sul pavimento della tana: il drago scivola fuori e il forziere resta solo.",
+    "{A} fa il bagno al drago: così profumato si vergogna di tenere l'oro sporco e lo regala."
+   ]
+  },
+  "Trottola": {
+   "tag": "",
+   "briganti": {
+    "ok": [
+     "{A} fa girare la trottola in mezzo alla strada: i briganti si fermano a scommettere e non badano a nessuno.",
+     "La trottola di {A} gira e gira: i briganti la seguono con la testa finché cascano a terra."
+    ],
+    "perde": [
+     "Il figlio del capo brigante smette di piangere con la trottola di {A}: se la tiene e la banda ringrazia."
+    ],
+    "ferito": [
+     "{A} tira il filo della trottola contro i briganti: la corda sfrega il polso, che ora pizzica."
+    ],
+    "male": [
+     "{A} e i briganti organizzano il torneo di trottole: dura fino al buio, e di draghi non parla più nessuno."
+    ]
+   },
+   "drago": {
+    "ok": [
+     "Il drago scende: {A} fa girare la trottola, lui la guarda fisso, si avvita nell'aria e sparisce.",
+     "La trottola di {A} fa un fischio acuto: il drago, delicato di orecchie, scappa."
+    ],
+    "perde": [
+     "Il drago vuole farsi girare sulla pancia la trottola di {A}: si addormenta così, e la via è sgombra."
+    ],
+    "ferito": [
+     "La trottola salta nella fiammata e rimbalza su {A}: un bel segno rotondo sulla guancia."
+    ],
+    "male": [
+     "La trottola rotola giù verso il villaggio e {A} la segue: la spedizione finisce in piazza."
+    ]
+   },
+   "finale": [
+    "{A} fa girare la trottola sul naso del drago: lui incrocia gli occhi, casca e molla l'oro.",
+    "Il drago non riesce a far girare la trottola: {A} gli insegna e il prezzo della lezione è il tesoro."
+   ]
+  },
   "Cavallo da Guerra": {
    "tag": "r",
    "partenza": {
@@ -4695,6 +6545,516 @@ window.SG_ASTA_DRAGO = {
     ],
     "male": [
      "Il drago d'acqua lascia la palude per un ruscello che porta al lavatoio di casa: fine della caccia di {A}."
+    ]
+   }
+  },
+  "Destriero Nero dell'Eroe": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "Si parte! Il destriero nero scuote la criniera e la piazza giura che {A} è roba da leggenda.",
+     "La banda suona e il destriero nero si inginocchia davanti a una bimba col fiore: {A} parte tra i sospiri."
+    ],
+    "perde": [
+     "L'eroe vero torna dalle vacanze e si riprende il destriero nero in piazza. {A} si avvia con la sacca."
+    ],
+    "ferito": [
+     "Il destriero nero si impenna per il ritratto e {A} cade: si parte col sedere dolorante."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "Il destriero nero odia sporcarsi la leggenda: salta la palude in un balzo, con {A} e il mantello al vento.",
+     "Nella nebbia il destriero nero sente un gracidio d'aiuto, salva una rana e lei guida {A} fuori."
+    ],
+    "perde": [
+     "Il destriero nero trova in palude un eroe in pericolo più importante e galoppa via. {A} guada da sé."
+    ],
+    "ferito": [
+     "Il destriero nero galoppa troppo eroico tra le canne: {A} esce con la guancia piena di graffi."
+    ],
+    "male": [
+     "Il destriero nero ha un altro eroe da accompagnare alle cinque: riporta {A} a casa e saluta."
+    ]
+   }
+  },
+  "Fenice": {
+   "tag": "r",
+   "partenza": {
+    "ok": [
+     "La fenice accende la candela della torta di addio con una penna e la piazza canta per {A}.",
+     "Il vecchio sindaco ha freddo: la fenice lo scalda con l'ala e {A} parte con la sua benedizione."
+    ],
+    "perde": [
+     "La fenice è vecchia: fa puf, diventa cenere e poi uovo. {A} lo affida alla nonna e va."
+    ],
+    "ferito": [
+     "La fenice fa una vampata di saluto e {A} parte con le guance che scottano."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "La fenice asciuga la nebbia col calore delle ali: la riva appare e {A} è di là.",
+     "Il fango spegne la fenice, che rinasce subito più splendente: {A} attraversa sulla sua luce."
+    ],
+    "perde": [
+     "La fenice si bagna, fa un piccolo sfrigolio e torna uovo. {A} lo lascia al sicuro e va."
+    ],
+    "ferito": [
+     "La fenice si riaccende all'improvviso e {A} si ritrova con la schiena arrostita a righe."
+    ],
+    "male": [
+     "La fenice ha bisogno di rinascere in pace a casa: {A} la riporta lì e rinuncia alla taglia."
+    ]
+   }
+  },
+  "Leone con la Sella": {
+   "tag": "r",
+   "partenza": {
+    "ok": [
+     "Si parte! Il leone ruggisce, il trombone si spaventa e suona meglio di sempre: piazza in delirio per {A}.",
+     "La maestra porta i bambini: il leone si lascia contare i baffi e {A} parte tra «ooh» e applausi."
+    ],
+    "perde": [
+     "Il leone trova in piazza un cespuglio d'erba gatta e ci si rotola beato. {A} parte senza di lui."
+    ],
+    "ferito": [
+     "Il leone sbadiglia il suo addio con un ruggito nell'orecchio di {A}, che parte sentendo solo fischi."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "Il leone scrolla la criniera e ruggisce: la nebbia si sposta e {A} vede la riva.",
+     "Nel fango un leoncino di pezza galleggia solo: il leone lo recupera e {A} lo porta con sé."
+    ],
+    "perde": [
+     "Il leone si bagna la criniera, si vergogna di sembrare un mocio e scappa. {A} attraversa da sé."
+    ],
+    "ferito": [
+     "Il leone scuote la criniera zuppa: {A} si prende la doccia gelata e continua starnutendo."
+    ],
+    "male": [
+     "Il leone è un grosso gatto: acqua, mai. Riporta {A} in piazza e si mette a fare le fusa."
+    ]
+   }
+  },
+  "Nave Volante": {
+   "tag": "r",
+   "partenza": {
+    "ok": [
+     "La nave volante suona la sirena sopra il campanile e la piazza lancia fazzoletti a {A}.",
+     "La nave volante cala una scaletta per la zia in ritardo col pacco: {A} riceve i biscotti e parte."
+    ],
+    "perde": [
+     "Il capitano vuole la nave per una crociera di nozze. {A} si fa dare un salvagente e va avanti."
+    ],
+    "ferito": [
+     "La nave volante salpa di scatto e un colpo di albero maestro arriva sulla spalla di {A}."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "La nave sorvola la palude: {A} saluta dall'alto le rane col naso in su.",
+     "La nave suona la sirena, la nebbia si spaventa e si apre: {A} vede la riva ed è subito di là."
+    ],
+    "perde": [
+     "La nave volante si posa nel fango e diventa la capitaneria delle rane. {A} prende il salvagente e va."
+    ],
+    "ferito": [
+     "La nave vola troppo bassa tra le canne: a {A} resta il naso rosso come un peperone."
+    ],
+    "male": [
+     "La bussola della nave punta solo al porto del villaggio: {A} attracca a casa e si arrende."
+    ]
+   }
+  },
+  "Orso Polare": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "Si parte in piena estate: l'orso polare fa da frigorifero e la piazza offre i gelati a {A}.",
+     "La banda suona e l'orso polare si rotola nella farina del fornaio: {A} parte su una nuvola bianca."
+    ],
+    "perde": [
+     "L'orso polare trova la ghiacciaia del macellaio, ci si siede e non esce più. {A} lo lascia al fresco."
+    ],
+    "ferito": [
+     "L'orso polare saluta con una zampata nella fontana: {A} parte starnutendo per gli schizzi."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "Per l'orso polare la palude è un bagno tiepido: nuota a dorso e {A} sta sul pancione come su una barca.",
+     "L'orso polare soffia col fiato gelato sul fango, che diventa un lastrone: {A} passa scivolando."
+    ],
+    "perde": [
+     "L'orso polare fiuta un mare lontano e parte a nuoto. {A} agita la mano e va avanti."
+    ],
+    "ferito": [
+     "L'orso polare si scrolla a metà guado: l'acqua gela addosso a {A}, che ha il naso di ghiaccio."
+    ],
+    "male": [
+     "L'orso polare ha troppo caldo nel fango: torna in cantina a casa di {A}, e la caccia si chiude lì."
+    ]
+   }
+  },
+  "Cavallo di Fuoco": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "Il cavallo di fuoco trotta in piazza come un fuoco d'artificio e {A} parte tra gli «ooh».",
+     "Il cavallo di fuoco cuoce le caldarroste coi suoi zoccoli: {A} parte col cartoccio caldo."
+    ],
+    "perde": [
+     "Il panettiere vuole il cavallo per il forno e gli offre fieno tostato. Affare fatto: {A} va senza."
+    ],
+    "ferito": [
+     "Il cavallo di fuoco sbuffa di gioia e {A} parte col naso scottato."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "Il cavallo di fuoco asciuga il fango a ogni passo: {A} cammina su una stradina di argilla.",
+     "Nella nebbia il cavallo di fuoco fa luce come una lanterna e {A} segue il bagliore fino a riva."
+    ],
+    "perde": [
+     "Il cavallo di fuoco entra nell'acqua, fa «fsss» e resta un fumo gentile. {A} saluta e va."
+    ],
+    "ferito": [
+     "Il cavallo di fuoco sfrigola nell'acqua: {A} respira vapore e ha il naso che cola."
+    ],
+    "male": [
+     "Il cavallo di fuoco teme di spegnersi e galoppa fino al camino di {A}: la caccia finisce lì."
+    ]
+   }
+  },
+  "Tartaruga Gigante con la Torre": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "Dalla torre sulla tartaruga {A} fa ciao come dal balcone di un castello, e la piazza si inchina.",
+     "La tartaruga apre il guscio a mo' di portone: la nonna sale in torre a controllare che {A} abbia la maglia."
+    ],
+    "perde": [
+     "La tartaruga vede l'orto del sindaco e va a fare colazione con la torre. {A} si incammina."
+    ],
+    "ferito": [
+     "La tartaruga urta l'arco di fiori con la torre: {A} parte con un bernoccolo e una ghirlanda."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "La tartaruga cammina sul fondo col guscio che fa da pontile: {A} attraversa prendendo il tè in torre.",
+     "Nella nebbia la torre della tartaruga fa da faro: le rane applaudono e {A} trova la riva."
+    ],
+    "perde": [
+     "La tartaruga si ferma nel fango a riposare cent'anni. {A} scende dalla torre e va avanti."
+    ],
+    "ferito": [
+     "La torre si inclina nel fango e {A} rotola giù per la scaletta, col sedere pieno di lividi."
+    ],
+    "male": [
+     "La tartaruga fa i conti: per arrivare serve un secolo. Fa dietrofront e {A} si arrende: si cena a casa."
+    ]
+   }
+  },
+  "Aquilone da Guerra": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "L'aquilone da guerra disegna un cuore in cielo e la piazza dice «che carino» a {A}.",
+     "Un bimbo regge lo spago per un attimo, il più bello della sua vita, e poi {A} decolla."
+    ],
+    "perde": [
+     "Una folata strappa lo spago e l'aquilone parte per la guerra da solo. {A} lo guarda andare."
+    ],
+    "ferito": [
+     "Lo spago dell'aquilone si arrotola addosso a {A} e stringe: si parte col formicolio alle braccia."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "Il vento gonfia l'aquilone e lo porta sopra la palude, mentre {A} penzola e ride a più non posso.",
+     "L'aquilone sale sopra la nebbia, vede la riva e tira lo spago nella direzione giusta per {A}."
+    ],
+    "perde": [
+     "L'aquilone si impiglia in un salice e resta a sventolare. {A} gli fa il saluto militare."
+    ],
+    "ferito": [
+     "L'aquilone scende a capofitto e lo spago brucia le mani di {A}: dita rosse e bollenti."
+    ],
+    "male": [
+     "Il vento cambia e l'aquilone trascina {A} fino al bucato di casa: la caccia finisce tra le mutande."
+    ]
+   }
+  },
+  "Capo Branco dei Lupi": {
+   "tag": "r",
+   "partenza": {
+    "ok": [
+     "Il capo branco ulula l'inno del villaggio, i cani di casa fanno il coro e {A} parte tra i bis.",
+     "Il capo branco fa mettere i bambini in fila e annusa tutti: {A} parte col branco più piccolo del mondo."
+    ],
+    "perde": [
+     "Il capo branco sente gli ululati dal bosco: c'è riunione. Se ne va e {A} si arrangia."
+    ],
+    "ferito": [
+     "Il capo branco fa il passo del comando e {A} non tiene il ritmo: parte col fiatone e la milza in gola."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "Il capo branco fiuta il sentiero buono, ulula «di qua» e {A} attraversa senza una macchia.",
+     "Nella nebbia un cucciolo di volpe indica la strada al capo branco: {A} ringrazia ed è già di là."
+    ],
+    "perde": [
+     "Il capo branco nomina un rospo suo vice e si ferma a istruirlo. {A} li lascia a lezione e passa oltre."
+    ],
+    "ferito": [
+     "Il capo branco lancia il suo ululato proprio sopra {A}, che resta con le orecchie che ronzano."
+    ],
+    "male": [
+     "Il capo branco mette ai voti la palude: vince il ritorno a casa, e {A} deve accettare."
+    ]
+   }
+  },
+  "Balena di Lago": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "La balena di lago sbuffa un getto altissimo sulla piazza assolata: {A} parte tra i ringraziamenti.",
+     "La balena canta una canzone lenta, la banda la accompagna e {A} parte tra le lacrime."
+    ],
+    "perde": [
+     "La balena sente il lago che la chiama e si tuffa nella roggia. {A} resta a riva e prosegue."
+    ],
+    "ferito": [
+     "La balena sbuffa proprio sotto {A}, che vola in aria e ricade di sedere: che botta."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "La balena di lago nella palude ci sta larga: nuota beata e {A} le sta sul dorso come su un'isola.",
+     "La balena spalanca la bocca, le rane salgono a fare un giro e insieme portano {A} di là."
+    ],
+    "perde": [
+     "La balena scopre un laghetto profondo e ci si nasconde. {A} saluta la pinna e va."
+    ],
+    "ferito": [
+     "La balena dà un colpo di coda nel fango: la poltiglia tappa le orecchie di {A}, che fischiano."
+    ],
+    "male": [
+     "La balena vuole acqua pulita: riporta {A} nel lago del villaggio, dove finisce la caccia."
+    ]
+   }
+  },
+  "Troll Portatore": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "Il troll portatore chiede il pedaggio alla piazza per passare, il sindaco paga e {A} parte a spese del Comune.",
+     "Il troll carica {A} nello zaino come una pagnotta e fa ciao a tutti con un fazzolettone a quadri."
+    ],
+    "perde": [
+     "Il troll vede il ponticello del villaggio, lo dichiara suo e ci si piazza sotto. {A} va senza."
+    ],
+    "ferito": [
+     "Il troll si gira di scatto per salutare e l'insegna dell'osteria colpisce {A} in piena fronte."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "Il troll è nato nel fango: entra cantando fino al mento e tiene {A} alto sopra la testa.",
+     "Il troll chiede un indovinello alle rane, loro sbagliano e per penitenza fanno passare {A}."
+    ],
+    "perde": [
+     "Il troll trova una palude con vista e ci apre casa. {A} riceve un invito a cena e va avanti."
+    ],
+    "ferito": [
+     "Il troll perde il conto delle rane e si mette le mani nei capelli: {A} cade, e che bernoccolo."
+    ],
+    "male": [
+     "Il troll scopre che non gli pagano gli straordinari: molla {A} sulla porta di casa, e la caccia finisce."
+    ]
+   }
+  },
+  "Quadriga del Campione": {
+   "tag": "r",
+   "partenza": {
+    "ok": [
+     "La quadriga fa il giro della fontana a gran velocità e {A} si prende la corona di alloro.",
+     "Il nonno grida «ai miei tempi!», la quadriga gli concede un giro e {A} lo applaude prima di partire."
+    ],
+    "perde": [
+     "Il campione torna dal barbiere e si riprende la quadriga. {A} parte con l'alloro in tasca."
+    ],
+    "ferito": [
+     "I quattro cavalli partono insieme e le braccia di {A} si allungano di mezzo palmo."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "I quattro cavalli si buttano insieme nel fango e saltano: {A} attraversa come in una gara.",
+     "La quadriga fa un solco, le rane ci passano dentro e {A} saluta tutte dall'altra riva."
+    ],
+    "perde": [
+     "La quadriga si impantana a metà e i quattro cavalli litigano sulla strada. {A} va da sé."
+    ],
+    "ferito": [
+     "La quadriga frena di botto nel fango: {A} fa il giro del carro e sbatte il gomito."
+    ],
+    "male": [
+     "I cavalli vogliono il premio, cioè la biada di casa: riportano {A} indietro e la corsa è finita."
+    ]
+   }
+  },
+  "Cavallo a Otto Zampe": {
+   "tag": "r",
+   "partenza": {
+    "ok": [
+     "Otto zampe battono il tempo come un'intera banda: la banda vera si siede e {A} parte in musica.",
+     "Il cavallo a otto zampe fa il passo doppio e i bambini, a forza di contarle, finiscono per salutare {A}."
+    ],
+    "perde": [
+     "Il cavallo a otto zampe si annoda davanti a tutti. Ci vuole il fabbro, e {A} non può aspettarlo."
+    ],
+    "ferito": [
+     "Le otto zampe partono in otto direzioni e la schiena di {A} si piega come un arco."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "Con otto zampe il cavallo ne tiene sempre quattro sul sodo: {A} attraversa la palude senza tremare.",
+     "Il cavallo a otto zampe fa quattro passerelle con le zampe e {A} attraversa insieme a tutte le rane."
+    ],
+    "perde": [
+     "Il cavallo a otto zampe deve pulirsi ogni zampa, una per una. Intanto {A} è già in cammino."
+    ],
+    "ferito": [
+     "Otto zampe schizzano otto secchi di fango e {A} li becca tutti: ha un occhio incollato."
+    ],
+    "male": [
+     "Il cavallo a otto zampe si ingarbuglia nel fango, si scioglie tornando indietro e riporta {A} a casa."
+    ]
+   }
+  },
+  "Condor": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "Il condor apre le ali enormi e ripara la banda dal sole: la piazza ringrazia {A}.",
+     "Il condor prende il parrucchino del notaio per farci il nido, poi lo rende: la piazza saluta {A}."
+    ],
+    "perde": [
+     "Il condor trova una corrente d'aria perfetta e sparisce lassù. {A} si incammina."
+    ],
+    "ferito": [
+     "Il condor apre le ali in piazza e {A} si prende un'alata sulla nuca come da un battipanni."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "Il condor plana senza battere le ali, tranquillo: {A} attraversa la palude senza fiatone.",
+     "Il condor, dall'alto, vede un pontile nascosto e ci posa {A} con un inchino."
+    ],
+    "perde": [
+     "Il condor trova un picco da cui ammirare la palude e ci resta per giorni. {A} gli manda un saluto e prosegue."
+    ],
+    "ferito": [
+     "Il condor atterra di colpo su un ramo secco, che si spezza: botta alla schiena per {A}."
+    ],
+    "male": [
+     "Il condor non vola nella nebbia: riporta {A} a casa ad aspettare il sole, e la caccia salta."
+    ]
+   }
+  },
+  "Triceratopo": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "Sulle tre corna del triceratopo il fornaio infila ciambelle: {A} parte con la merenda.",
+     "Il sindaco non riesce ad appendere il festone: il triceratopo alza le corna e {A} parte tra i grazie."
+    ],
+    "perde": [
+     "Il triceratopo scambia la siepe del sindaco per insalata e non la molla. {A} parte senza di lui."
+    ],
+    "ferito": [
+     "Il triceratopo saluta col testone, un corno aggancia il cappello e {A} parte col torcicollo."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "Il triceratopo mette le corna avanti come un aratro: la nebbia e le canne si aprono e {A} passa.",
+     "Il triceratopo sgancia col corno una barca: il pescatore, per ringraziare, porta {A} all'altra riva."
+    ],
+    "perde": [
+     "Il triceratopo trova nel fango il posto dei suoi nonni e resta a ricordare. {A} prosegue oltre."
+    ],
+    "ferito": [
+     "Il triceratopo carica una zanzara e frena di colpo: {A} batte il mento sul suo collare."
+    ],
+    "male": [
+     "Il triceratopo dice che il fango è roba da fossili: torna all'orto di {A}, che appende la sacca al chiodo."
+    ]
+   }
+  },
+  "Bufalo d'Acqua": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "Il bufalo si fa lucidare le corna da tutta la piazza e {A} parte con un bel riflesso.",
+     "La banda suda: il bufalo scrolla acqua di stagno addosso a tutti e {A} parte al fresco."
+    ],
+    "perde": [
+     "Il bufalo trova la fontana e si mette a mollo fino alle orecchie. {A} prende la sua sacca e prosegue."
+    ],
+    "ferito": [
+     "Il bufalo si gratta contro il palo della piazza e {A}, che è lì in mezzo, ne esce con la schiena a pezzi."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "Per il bufalo la palude è un salotto: cammina con calma e sul suo dorso {A} non si bagna.",
+     "Il bufalo ara il fondo col muso e trova le pietre buone: {A} scende a camminarci sopra."
+    ],
+    "perde": [
+     "Il bufalo si immerge fino al naso e dichiara di essere in ferie. {A} va avanti a nuoto."
+    ],
+    "ferito": [
+     "Il bufalo si scuote dalle mosche e {A} parte in volo e atterra in un cespuglio di spine."
+    ],
+    "male": [
+     "Il bufalo è arrivato nel paradiso del fango: {A} aspetta un giorno intero e poi torna a casa."
+    ]
+   }
+  },
+  "Ghepardo": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "Il ghepardo fa il giro del villaggio prima che finisca il «via»: {A} saluta ogni casa due volte.",
+     "Il ghepardo recupera al volo il palloncino di un bimbo e {A} parte tra le feste."
+    ],
+    "perde": [
+     "Il ghepardo corre così forte che scappa da sotto il sedere di {A} e non si vede più."
+    ],
+    "ferito": [
+     "Il ghepardo scatta e le guance di {A} sventolano tanto che restano indolenzite."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "Il ghepardo corre sul fango più veloce del tempo di affondare: {A} è di là prima delle rane.",
+     "Un anatroccolo resta indietro nella nebbia: il ghepardo torna in un lampo e {A} lo riporta alla mamma."
+    ],
+    "perde": [
+     "Il ghepardo scatta dietro a una libellula e sparisce tra le canne. {A} continua col suo passo."
+    ],
+    "ferito": [
+     "Il ghepardo frena davanti all'acqua e {A} no: gran panciata, e la pancia resta color gambero."
+    ],
+    "male": [
+     "Il ghepardo si bagna una zampa, offeso, e in tre secondi è a casa con {A}: caccia finita."
     ]
    }
   },
@@ -5718,6 +8078,486 @@ window.SG_ASTA_DRAGO = {
     ]
    }
   },
+  "Carro del Circo": {
+   "tag": "r",
+   "partenza": {
+    "ok": [
+     "Il carro del circo si apre in piazza: coriandoli, trombette e {A} che parte come numero di punta.",
+     "Il clown del carro tira fuori un fiore di stoffa per la nonna: {A} parte tra le lacrime di risate."
+    ],
+    "perde": [
+     "Il direttore del circo rivuole il carro per lo spettacolo delle tre. {A} parte con un biglietto omaggio."
+    ],
+    "ferito": [
+     "Il cannone dei coriandoli spara al momento sbagliato: {A} parte col singhiozzo da spavento."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "Dal carro del circo si tira fuori la fune: {A} attraversa la palude camminando in equilibrio.",
+     "Le rane salgono sul carro a fare il numero e tirano le redini: {A} arriva di là tra gli applausi."
+    ],
+    "perde": [
+     "Il carro del circo affonda e le rane ci aprono un tendone tutto loro. {A} compra un biglietto e va."
+    ],
+    "ferito": [
+     "Nel fango il trampolino del carro scatta da solo: {A} vola e atterra di pancia su un ceppo."
+    ],
+    "male": [
+     "Il circo del villaggio suona la campanella delle prove: il carro fa marcia indietro e {A} torna a casa."
+    ]
+   }
+  },
+  "Mulo del Mugnaio": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "Il mulo del mugnaio sparge farina in piazza e a luglio sembrano tutti nevicati: {A} parte come sulla neve.",
+     "La vicina ha una torta da infornare: il mulo porta il sacco di farina e {A} riceve la prima fetta."
+    ],
+    "perde": [
+     "Il mulino si ferma senza il suo mulo: il mugnaio corre a riprenderselo. {A} va con la sua sacca."
+    ],
+    "ferito": [
+     "Il mulo scarica il sacco di farina sul piede di {A}, che parte zoppicando in una nuvola bianca."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "La farina sul dorso del mulo si impasta col fango e fa crosta: {A} ci cammina sopra.",
+     "Il mulo segue l'odore del forno di là dalla palude, dritto come un filo: {A} arriva al pane caldo."
+    ],
+    "perde": [
+     "Il mulo sente la macina che cigola e torna a girarla. {A} prosegue con un sacco in meno."
+    ],
+    "ferito": [
+     "Il mulo inciampa in un sasso e il sacco si apre: {A} starnutisce farina fino a sera."
+    ],
+    "male": [
+     "Il mulo sa solo la strada di andata e ritorno dal mulino: ci riporta {A}, che rinuncia alla taglia."
+    ]
+   }
+  },
+  "Emù": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "L'emù fa il suo verso da tamburo, la banda lo copia e {A} parte su un ritmo mai sentito.",
+     "L'emù ruba il cappello al sindaco, poi lo rende con un inchino: la piazza applaude {A}."
+    ],
+    "perde": [
+     "L'emù, curioso di tutto, infila la testa in una finestra e resta a cena lì. {A} si avvia col cappello."
+    ],
+    "ferito": [
+     "L'emù becca il bottone lucido sul colletto di {A}, che parte con il collo pizzicato."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "L'emù alza le zampe altissime e pesta solo ciuffi d'erba: {A} passa senza una goccia.",
+     "L'emù vede un luccichio nella nebbia, lo segue ed è la lanterna della riva: {A} è di là."
+    ],
+    "perde": [
+     "L'emù vede un bel sasso lucido e va a covarlo, convinto che sia un uovo. {A} continua."
+    ],
+    "ferito": [
+     "L'emù corre a zigzag tra le canne e {A} sbatte il gomito contro un ramo: sbucciato."
+    ],
+    "male": [
+     "L'emù cambia idea a metà fango e corre nella direzione opposta: {A} si ritrova nell'orto di casa e smette lì."
+    ]
+   }
+  },
+  "Lontra Gigante": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "La lontra fa la capriola in piazza, lancia un sassolino in aria e lo riprende: {A} parte tra gli applausi.",
+     "La lontra trova il bottone perso del sindaco nella fontana e {A} parte con la benedizione."
+    ],
+    "perde": [
+     "La lontra scopre il laghetto del mulino, si mette a galla a dormire. {A} le manda un bacio e prosegue."
+    ],
+    "ferito": [
+     "La lontra sguscia tra i piedi di {A} durante i saluti: capitombolo e tallone dolorante."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "La lontra nuota a pancia in su, {A} sta sopra come su un materassino e fa merenda.",
+     "La lontra trova un tronco che galleggia, lo spinge col muso e {A} ci attraversa la palude."
+    ],
+    "perde": [
+     "La lontra trova altre lontre e va a fare la scivolata. {A} le augura buon divertimento."
+    ],
+    "ferito": [
+     "La lontra si scrolla il pelo proprio di fianco a {A}: acqua negli occhi e mal di orecchie."
+    ],
+    "male": [
+     "La lontra non smette più di giocare: {A} la guarda finché si fa tardi, poi torna a casa per cena."
+    ]
+   }
+  },
+  "Carretto dei Gelati": {
+   "tag": "r",
+   "partenza": {
+    "ok": [
+     "Il carretto suona il suo campanello, la piazza fa la fila e {A} parte con un cono doppio in mano.",
+     "Il gelataio regala coppette ai bimbi tristi, che salutano {A} coi baffi di panna."
+    ],
+    "perde": [
+     "Il gelataio si riprende il carretto per la festa in piazza. {A} va avanti con uno stecco in mano."
+    ],
+    "ferito": [
+     "Il carretto parte di scatto e una pallina ghiacciata centra il naso di {A}: si parte starnutendo."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "Il ghiaccio del carretto si versa sul fango e lo indurisce: {A} attraversa come su una pista.",
+     "Le rane accaldate comprano il gelato e per pagare spingono il carretto di {A} fino a riva."
+    ],
+    "perde": [
+     "Il carretto si scioglie nella palude e diventa una pozza alla vaniglia. {A} lecca il dito e va."
+    ],
+    "ferito": [
+     "{A} mangia troppi gelati nella nebbia, per non farli sciogliere: mal di testa da ghiaccio."
+    ],
+    "male": [
+     "Il ghiaccio sta finendo: {A} riporta di corsa il carretto in ghiacciaia, e addio caccia."
+    ]
+   }
+  },
+  "Yak": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "Lo yak ha il pelo lungo fino a terra: la piazza ci nasconde bigliettini e {A} parte tra mille auguri.",
+     "La nonna filatrice pettina lo yak, ne fa un berretto in un attimo e {A} parte elegante."
+    ],
+    "perde": [
+     "Il sarto vuole tutta la lana dello yak e lo invita in bottega. {A} parte col berretto."
+    ],
+    "ferito": [
+     "Lo yak saluta con la coda soffice sul collo di {A}, che parte col solletico addosso fino a sera."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "Lo yak cammina nel fango col suo pelo come un tappeto e {A} non bagna neanche un laccio.",
+     "Lo yak trova una strada sicura tra i canneti come sui suoi sentieri di montagna: {A} passa."
+    ],
+    "perde": [
+     "La pelliccia dello yak si inzuppa e pesa quanto una casa: si ferma. {A} scende e va."
+    ],
+    "ferito": [
+     "Il pelo dello yak, bagnato, si attorciglia ai piedi di {A}, che cade in avanti: gomito sbucciato."
+    ],
+    "male": [
+     "Lo yak odia il caldo umido: si volta verso la montagna di casa e {A} torna indietro con lui."
+    ]
+   }
+  },
+  "Alano": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "L'alano prova a salire in groppa a {A}: la piazza ride, poi si scambiano i posti e si parte.",
+     "Il sindaco offre la mano, l'alano gli dà la zampa: la piazza si commuove e {A} parte tra i baci."
+    ],
+    "perde": [
+     "L'alano sente il padrone di una volta fischiare dalla finestra e scappa. {A} si fa una passeggiata."
+    ],
+    "ferito": [
+     "L'alano scodinzola in piazza e la coda batte sulle ginocchia di {A}, che parte zoppicando."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "L'alano annusa l'aria, sente il pane della locanda di là e tira dritto con {A} in groppa.",
+     "Nella nebbia un pastorello cerca la sua capretta: l'alano la trova e {A} riceve una forma di pane."
+    ],
+    "perde": [
+     "L'alano trova il bastone più bello del mondo e corre a casa a seppellirlo. {A} va avanti senza."
+    ],
+    "ferito": [
+     "L'alano si scrolla con la forza di un temporale: {A} finisce a terra e si rialza col naso gonfio."
+    ],
+    "male": [
+     "L'alano vede il fango, si sdraia a pancia in su per i grattini e {A} rinuncia alla taglia per grattarlo."
+    ]
+   }
+  },
+  "Tricheco": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "Il tricheco batte le pinne e i baffi fanno ridere la piazza: {A} parte tra gli evviva.",
+     "Il fornaio non ha il mattarello: il tricheco presta la zanna e {A} parte con il pane caldo."
+    ],
+    "perde": [
+     "Il tricheco scopre la vasca del sindaco e ci si installa. {A} parte con le proprie gambe."
+    ],
+    "ferito": [
+     "Il tricheco starnuta fortissimo nei baffi e {A} parte con le orecchie che fischiano."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "Il tricheco scivola sul fango come sul ghiaccio e {A} sta in sella come in carrozza.",
+     "Il tricheco aggancia una radice con le zanne, tira e spalanca un passaggio per {A}."
+    ],
+    "perde": [
+     "Il tricheco si addormenta nell'acqua tiepida e ronfa fortissimo. {A} va avanti di soppiatto."
+    ],
+    "ferito": [
+     "Il tricheco si rotola nel fango e i suoi baffi ruvidi grattano la guancia di {A}."
+    ],
+    "male": [
+     "Il tricheco dice «troppo caldo», si trascina a casa di {A} e si infila nella cantina: caccia finita."
+    ]
+   }
+  },
+  "Cavallo Miope": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "Il cavallo miope saluta con affetto la statua del fondatore: tutta la piazza ride e brinda a {A}.",
+     "Il cavallo miope annusa una bimba, la scambia per una mela e le dà un bacio: {A} parte tra gli «ooh»."
+    ],
+    "perde": [
+     "Il cavallo miope scambia il carro del fieno per la sua stalla e ci entra. {A} lo lascia dormire e prosegue."
+    ],
+    "ferito": [
+     "Il cavallo miope parte dal lato sbagliato e {A} va a sbattere con la fronte contro la porta del forno."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "Il cavallo miope non vede il pericolo, ma sente le rane cantare sul sodo: {A} segue il coro.",
+     "Il cavallo miope scambia un tronco per un cavallo e lo corteggia: fa da ponte e {A} attraversa."
+    ],
+    "perde": [
+     "Il cavallo miope segue una mucca credendola {A}. Invano chiamarlo: la caccia prosegue senza."
+    ],
+    "ferito": [
+     "Il cavallo miope va contro un salice e {A} finisce tra i rami: ne esce con un bel bernoccolo."
+    ],
+    "male": [
+     "Senza occhiali il cavallo miope gira in tondo e torna al cancello di casa: {A} si arrende."
+    ]
+   }
+  },
+  "Cinghiale Goloso": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "Il cinghiale goloso assaggia tutti i dolci dei saluti e dà il voto col grugnito: {A} parte in festa.",
+     "La pasticciera cerca un assaggiatore: il cinghiale dice «buono» e lei regala a {A} una crostata."
+    ],
+    "perde": [
+     "Il cinghiale goloso resta sotto il tavolo dei dolci e non se ne va più. {A} parte senza nemmeno un biscotto."
+    ],
+    "ferito": [
+     "Il cinghiale sfreccia verso la torta e {A} ci finisce dentro: glassa nel naso e starnuti a catena."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "Il cinghiale goloso sente profumo di funghi di là: trotta sicuro nel fango con {A} in groppa.",
+     "Il cinghiale trova tartufi nella nebbia e li vende alle rane: in cambio loro indicano la riva a {A}."
+    ],
+    "perde": [
+     "Il cinghiale trova un cespo di ghiande da record e non lo molla. {A} gliele lascia tutte."
+    ],
+    "ferito": [
+     "Il cinghiale mangia bacche strane e singhiozza: a ogni sobbalzo {A} batte il mento."
+    ],
+    "male": [
+     "Il cinghiale ha fame di casa: corre fino alla dispensa di {A} e la caccia va a monte."
+    ]
+   }
+  },
+  "Carro dei Formaggi": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "Il carro dei formaggi profuma la piazza: tutti vengono ad assaggiare e salutano {A} a bocca piena.",
+     "Una forma rotola dal carro, il sindaco la insegue e la banda lo accompagna: {A} parte in allegria."
+    ],
+    "perde": [
+     "Il casaro vende il carro a una signora, ruote comprese. {A} va avanti con una crosta di formaggio."
+    ],
+    "ferito": [
+     "Una forma di formaggio cade dal carro sul piede di {A}, che saluta tutti saltellando."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "Le forme rotonde del carro fanno da pietre di guado: {A} salta di formaggio in formaggio.",
+     "La puzza del carro scaccia le zanzare in un colpo solo: {A} passa senza un pizzico."
+    ],
+    "perde": [
+     "Le rane scoprono il banchetto e trascinano il carro sotto. {A} salva un pezzetto e va avanti."
+    ],
+    "ferito": [
+     "Il formaggio più maturo si spalma nel caldo: {A} puzza tanto che ha la nausea per un giorno."
+    ],
+    "male": [
+     "Il formaggio sta andando a male: {A} volta il carro, lo riporta in cantina e non riparte più."
+    ]
+   }
+  },
+  "Dromedario": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "Il dromedario beve la botte intera della piazza e la banda ride: {A} parte col cappello di paglia.",
+     "Il dromedario porta sulla gobba il nonno fino alla panchina: il nonno ringrazia {A} con un bacio."
+    ],
+    "perde": [
+     "Il dromedario trova il mucchio di sabbia del muratore e si sdraia lì. {A} non lo smuove."
+    ],
+    "ferito": [
+     "Il dromedario si inginocchia a scatti e {A} fa un volo in avanti: ginocchia gonfie come meloni."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "Il dromedario ha scorta d'acqua pulita: rifiuta quella del fango e porta {A} di là in fretta.",
+     "Il dromedario cammina a passi larghi e la nebbia non lo confonde: {A} arriva dall'altra parte."
+    ],
+    "perde": [
+     "Il dromedario, offeso dal fango, sogna le dune e se ne va. {A} prosegue da sé."
+    ],
+    "ferito": [
+     "Il dromedario rumina una canna e sputa foglie in faccia a {A}, che ha l'occhio gonfio."
+    ],
+    "male": [
+     "Il dromedario preferisce la sabbia del cortile di {A}: ci torna di corsa e la caccia finisce."
+    ]
+   }
+  },
+  "Oca Gigante": {
+   "tag": "r",
+   "partenza": {
+    "ok": [
+     "L'oca gigante apre le ali e fa da ombrello a tutta la banda sotto la pioggia: {A} parte applaudendo.",
+     "L'oca gigante becca il nastro del sindaco e la festa ricomincia da capo: {A} parte con doppi saluti."
+    ],
+    "perde": [
+     "L'oca gigante vede il suo riflesso nell'ottone della tromba e va a sfidarlo per ore. {A} parte da sé."
+    ],
+    "ferito": [
+     "L'oca gigante starnazza il saluto a un palmo dall'orecchio di {A}, che ci sente a metà."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "L'oca gigante gonfia il petto e fila sull'acqua come una nave: {A} attraversa col vento in faccia.",
+     "L'oca gigante fa la voce grossa e anche il serpente di palude le cede il passo, con {A} dietro."
+    ],
+    "perde": [
+     "L'oca gigante trova il suo stagno del cuore e non ne esce più. {A} raccoglie una piuma e va."
+    ],
+    "ferito": [
+     "L'oca gigante si tuffa per un pesciolino e {A} fa una capriola nel fango: schiena indolenzita."
+    ],
+    "male": [
+     "L'oca gigante decide che è ora della nanna, vola con {A} fino al pollaio di casa e la caccia finisce."
+    ]
+   }
+  },
+  "Levriero Gigante": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "Il levriero gigante rincorre il cappello del giudice, lo riporta e {A} parte tra gli applausi.",
+     "Il levriero fa tre giri della piazza in un soffio, la banda suona più in fretta e {A} parte."
+    ],
+    "perde": [
+     "Il levriero vede una lepre lontana e diventa un puntino. {A} parte con il collare in mano."
+    ],
+    "ferito": [
+     "Il levriero scatta e {A} non fa in tempo a salirci: tonfo sul coccige."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "Il levriero vola sul fango sfiorandolo appena e {A}, col vento in faccia, è subito di là.",
+     "Il levriero trova nella nebbia il pallone di un bimbo, lo riporta e {A} ne riceve un abbraccio."
+    ],
+    "perde": [
+     "Il levriero torna in paese a dormire sul divano del sindaco. {A} attraversa a grandi passi."
+    ],
+    "ferito": [
+     "Il levriero salta l'ultimo metro troppo corto e {A} fa un tuffo: acqua nel naso."
+    ],
+    "male": [
+     "Il levriero trema a zampe bagnate e riporta {A} di filato sul tappeto di casa: caccia finita."
+    ]
+   }
+  },
+  "Barroccio del Mercante": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "Il mercante regala dal barroccio un nastro a ogni zia: {A} parte tra un mare di fiocchi.",
+     "Il barroccio ha pentole e campanelli: tintinna più della banda e la piazza acclama {A}."
+    ],
+    "perde": [
+     "Il mercante offre il barroccio al sindaco per due monete. Affare fatto: {A} parte con lo zaino."
+    ],
+    "ferito": [
+     "Dal barroccio cade una padella sulla testa di {A}, che parte con il cranio che rintocca."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "Il barroccio ha gli stivali in offerta: {A} li calza e attraversa la palude fischiettando.",
+     "{A} regala alle rane gli ombrellini del barroccio: loro, contente, indicano la strada asciutta."
+    ],
+    "perde": [
+     "Il barroccio si impantana col carico e le rane ci aprono un mercato. {A} saluta i nuovi padroni."
+    ],
+    "ferito": [
+     "Il barroccio si piega nella buca e {A} si ritrova in braccio venti mestoli, più un bernoccolo."
+    ],
+    "male": [
+     "La merce del barroccio si bagna: {A} rinuncia e torna a casa a stenderla al sole."
+    ]
+   }
+  },
+  "Daino": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "Il daino ha le macchie come coriandoli: i bambini provano a contarle e {A} parte a suon di numeri.",
+     "Il daino ascolta la banda, muove le orecchie a tempo e la piazza si scioglie davanti a {A}."
+    ],
+    "perde": [
+     "Il daino vede un retino da farfalle, ha paura e scappa nel bosco. {A} raccoglie il retino e prosegue."
+    ],
+    "ferito": [
+     "Il daino si impaurisce dei piatti e salta: {A} sbatte la fronte contro le corna."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "Il daino salta di ciuffo in ciuffo come in una danza e porta {A} di là senza un goccio.",
+     "Il daino ha le orecchie a parabola: sente l'acqua corrente e {A} trova l'uscita."
+    ],
+    "perde": [
+     "Il daino si spaventa per un rospo che gracida forte e scappa nel bosco. {A} continua."
+    ],
+    "ferito": [
+     "Il daino scarta di colpo tra le canne e {A} finisce in un roveto: graffi ovunque."
+    ],
+    "male": [
+     "Il daino si sdraia davanti alla nebbia e non si muove: {A} lo riporta a casa e rinuncia."
+    ]
+   }
+  },
   "Asino Testardo": {
    "tag": "r",
    "partenza": {
@@ -6705,6 +9545,516 @@ window.SG_ASTA_DRAGO = {
     ],
     "male": [
      "Il millepiedi non entra in palude con le scarpe nuove: rigira, e {A} torna a casa con lui."
+    ]
+   }
+  },
+  "Carretto con un Bue Finto": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "Il bue finto fa «muu» grazie a una zia nascosta dentro: la piazza ride e {A} parte con la zia.",
+     "I bambini dipingono macchie nuove sul bue finto: {A} parte con il carretto più bello del paese."
+    ],
+    "perde": [
+     "La maestra ha bisogno del bue finto per la recita e si tiene bue e carretto. {A} prosegue con lo zaino."
+    ],
+    "ferito": [
+     "La testa del bue finto si stacca e cade sul piede di {A}, che parte zoppicando dietro a un muso."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "Il bue finto è di cartapesta leggera: galleggia e {A} lo usa come canotto per attraversare.",
+     "Nella nebbia il bue finto fa paura alle zanzare: scappano tutte e {A} tira il carretto in pace."
+    ],
+    "perde": [
+     "La cartapesta del bue finto si scioglie in pappa. {A} saluta le corna e va avanti."
+    ],
+    "ferito": [
+     "{A} tira il carretto al posto del bue finto e nel fango si fa un mal di schiena da record."
+    ],
+    "male": [
+     "Un toro vero si innamora del bue finto e lo insegue: {A} lascia il carretto e scappa a casa di corsa."
+    ]
+   }
+  },
+  "Piccione": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "Il piccione ha alla zampa il biglietto di una bimba: {A} lo legge alla nonna e la piazza piange.",
+     "Il piccione fa la ronda sulla banda, raccoglie un fiore dal vaso e lo porge a {A} per il viaggio."
+    ],
+    "perde": [
+     "Il nonno sparge briciole in piazza e il piccione lo sceglie. {A} parte con una piuma."
+    ],
+    "ferito": [
+     "Il piccione si posa sulla spalla di {A} davanti al sindaco e becca: orecchio rosso come un pomodoro."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "Il piccione viaggiatore ricorda la palude, becca tre briciole sulle pietre buone e {A} le segue.",
+     "Il piccione vola avanti e torna indietro con un biglietto della riva: {A} legge «di qua»."
+    ],
+    "perde": [
+     "Il piccione incontra una colomba nella nebbia e se ne va con lei. {A} continua senza."
+    ],
+    "ferito": [
+     "Il piccione si spaventa per un rospo e sbatte le ali in faccia a {A}: occhio gonfio."
+    ],
+    "male": [
+     "Il piccione sa fare una cosa sola: tornare a casa. {A} ci va dietro e rinuncia."
+    ]
+   }
+  },
+  "Formica Gigante": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "La formica gigante solleva la banda intera, tamburi compresi: la piazza esulta e {A} parte.",
+     "La formica raccoglie le briciole del banchetto di addio e ne fa un sacco: {A} parte con la scorta."
+    ],
+    "perde": [
+     "La formica sente la fanfara del formicaio e torna dalla regina per il turno. La piazza presta a {A} uno zaino."
+    ],
+    "ferito": [
+     "La formica scambia il naso di {A} per una briciola e dà un bel pizzico con le tenaglie."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "La formica costruisce un ponte di rametti in un minuto, da brava operaia: {A} cammina sul secco.",
+     "La formica chiama le sorelle, che si tengono per le zampe e fanno una catena: {A} passa sopra."
+    ],
+    "perde": [
+     "La formica trova nel fango una ghianda enorme e la trascina a casa. {A} le augura buon appetito e continua."
+    ],
+    "ferito": [
+     "La formica cammina su e giù per una canna con {A} addosso: che mal di mare, per tutto il giorno."
+    ],
+    "male": [
+     "La formica segue l'odore di casa e non sente ragioni: {A} si ritrova al villaggio e si arrende."
+    ]
+   }
+  },
+  "Granchio": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "Il granchio cammina di lato tra la banda, fa il passo doppio e {A} parte ballando.",
+     "Il granchio taglia il nastro con la chela e la piazza applaude {A} come a una grande inaugurazione."
+    ],
+    "perde": [
+     "Il granchio vede la fontana, ci si infila di lato e non riemerge. {A} parte senza."
+    ],
+    "ferito": [
+     "Il granchio saluta stringendo il dito di {A} con la chela: saluto lungo e dolorante."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "Il granchio cammina nel fango come nella sua spiaggia: {A} attraversa di sbieco senza uno schizzo.",
+     "Il granchio taglia le alghe con le chele, libera un passaggio per le rane e {A} ci passa."
+    ],
+    "perde": [
+     "Il granchio trova una conchiglia bellissima, ci trasloca e saluta con la chela. {A} va."
+    ],
+    "ferito": [
+     "Il granchio va sempre di lato e {A} sbatte contro tutti i salici: spalla piena di lividi."
+    ],
+    "male": [
+     "Il granchio va di lato fino al secchio di casa e ci salta dentro: {A} lo segue e la caccia finisce in cucina."
+    ]
+   }
+  },
+  "Slittino": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "La piazza è in discesa: lo slittino parte sul selciato e {A} fa lo slalom tra le zie.",
+     "I bambini tirano lo slittino con lo spago e suonano le pentole: {A} parte come in un corteo."
+    ],
+    "perde": [
+     "Un bimbo con gli occhioni chiede lo slittino per l'inverno. {A} glielo regala e parte leggero."
+    ],
+    "ferito": [
+     "Lo slittino si ferma di botto sull'ultimo sasso e {A} vola avanti: ginocchio a bernoccolo."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "Il fango è scivoloso come ghiaccio: {A} si spinge con un ramo e fila sullo slittino fino a riva.",
+     "Lo slittino fa da tavola tra due zolle: {A} ci passa sopra, lo recupera e ripete fino a riva."
+    ],
+    "perde": [
+     "Lo slittino affonda con un ultimo cigolio. {A} gli fa il saluto militare e va avanti."
+    ],
+    "ferito": [
+     "{A} si lancia con lo slittino nella nebbia e centra un tronco: stinco viola."
+    ],
+    "male": [
+     "Senza neve lo slittino non va: {A} lo mette in spalla e torna a casa ad aspettare l'inverno."
+    ]
+   }
+  },
+  "Letto con le Rotelle": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "Il letto con le rotelle scivola giù in piazza e {A} saluta in pigiama da sotto le coperte.",
+     "La mamma rimbocca le coperte a {A} e il letto parte con i baci della buonanotte di tutti."
+    ],
+    "perde": [
+     "L'ostello cerca un letto e offre mezza paga: il letto resta lì. {A} parte col cuscino."
+    ],
+    "ferito": [
+     "Il letto si ferma di botto e il materasso sbalza {A} sul selciato: che male al coccige."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "Il materasso galleggia, le lenzuola fanno da vela e {A} attraversa la palude russando.",
+     "Le rane salgono sul piumone, gracidano la ninna nanna e spingono il letto di {A} a riva."
+    ],
+    "perde": [
+     "Il letto si impregna come una spugna e affonda. {A} salva il cuscino e va a guado."
+    ],
+    "ferito": [
+     "Il letto sobbalza su un ceppo e {A} batte la testa sulla testiera di legno."
+    ],
+    "male": [
+     "{A} si addormenta e il letto rotola fino in camera sua, a casa: la caccia finisce russando."
+    ]
+   }
+  },
+  "Capretta": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "La capretta ha il campanellino: a ogni passo {A} tintinna come una campana e la piazza ride.",
+     "La capretta mangia il nodo dello striscione, che plana sul sindaco: la piazza saluta {A} in lacrime."
+    ],
+    "perde": [
+     "La capretta riconosce la sua padroncina, che piange di gioia. {A} saluta e parte col fiocchetto."
+    ],
+    "ferito": [
+     "La capretta saluta {A} con una testata al ginocchio: parte zoppicando e belando per il dolore."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "La capretta fa «bee» e le rane, incuriosite, fanno da guida: {A} segue il corteo fino a riva.",
+     "La capretta salta sulle radici senza mai sbagliare e, a riva, {A} le fa una carezza da campione."
+    ],
+    "perde": [
+     "La capretta si infila in un cespuglio di more e non esce più. {A} si porta una mora e va."
+    ],
+    "ferito": [
+     "La capretta bruca il laccio a {A}: uno stivale resta nel fango e partono starnuti fino a sera."
+    ],
+    "male": [
+     "La capretta si sdraia nel fango e bela triste: {A} la prende in braccio e torna a casa."
+    ]
+   }
+  },
+  "Gatto Offeso": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "Il gatto offeso sbircia la piazza da sopra la spalla e le fa un solo «miao»: ovazione per {A}.",
+     "Il gatto offeso ruba il pesce del banchetto, poi lo lascia ai piedi di {A} per fare pace."
+    ],
+    "perde": [
+     "Il gatto offeso resta a fare il muso sul davanzale della nonna. {A} si arrangia."
+    ],
+    "ferito": [
+     "Il gatto offeso non gradisce i saluti e graffia {A} sul naso, con grande calma."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "Il gatto offeso non si bagna: fiuta le pietre asciutte e {A} può imitarlo, zampa dopo zampa.",
+     "Il gatto offeso, di malumore, soffia alle rane, che corrono via: la strada è libera per {A}."
+    ],
+    "perde": [
+     "Il gatto offeso dà la colpa del fango a {A} e torna dalla nonna. Il viaggio continua senza di lui."
+    ],
+    "ferito": [
+     "Il gatto offeso si arrampica in testa a {A} per non bagnarsi: ora ha i graffi sulla nuca."
+    ],
+    "male": [
+     "Il gatto offeso pianta le unghie nel mantello e si lamenta finché {A} non rinuncia e torna indietro."
+    ]
+   }
+  },
+  "Bruco Gigante": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "Il bruco gigante fa l'onda con tutti i suoi cuscinetti e la piazza intera fa la ola a {A}.",
+     "Il bruco porta a turno i bambini fino alle porte del villaggio e {A} parte tra i loro grazie."
+    ],
+    "perde": [
+     "Il bruco si chiude nel bozzolo in mezzo alla piazza. {A} lascia un biglietto e parte."
+    ],
+    "ferito": [
+     "Il bruco si arriccia per salutare e {A} finisce nella curva: collo piegato a mezzaluna."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "Il bruco si allunga come un ponte da una riva all'altra e {A} attraversa camminando sulla sua schiena.",
+     "Il bruco trova nella nebbia una foglia gigante, ne fa una vela e {A} naviga fino di là."
+    ],
+    "perde": [
+     "Il bruco diventa farfalla in mezzo alla palude e vola via. {A} la saluta e va avanti."
+    ],
+    "ferito": [
+     "I peli del bruco, bagnati, pizzicano: {A} si gratta per tutto il resto del giorno."
+    ],
+    "male": [
+     "Il bruco si addormenta a metà fango: {A} rinuncia e lo rotola piano piano fino a casa."
+    ]
+   }
+  },
+  "Passeggino": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "La nonna mette {A} nel passeggino, ciuccio compreso: la piazza si scioglie e saluta con la manina.",
+     "Il passeggino ha le campanelle: {A} parte tintinnando e le mamme fanno ciao a più non posso."
+    ],
+    "perde": [
+     "La sorella del fornaio ha appena avuto un bimbo: il passeggino resta. {A} si avvia."
+    ],
+    "ferito": [
+     "Il passeggino si chiude di scatto con le ginocchia di {A} dentro: formicolio assicurato."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "Il passeggino ha le ruote da sterrato: li ha montati la nonna. {A} passa la palude senza uno schizzo.",
+     "{A} mette il passeggino di traverso tra due tronchi e lo usa come passerella, via di corsa."
+    ],
+    "perde": [
+     "Il passeggino si impantana e le rane ci mettono a dormire i piccoli. {A} passa in punta di piedi."
+    ],
+    "ferito": [
+     "Il passeggino sbanda e il mignolo di {A} sbatte contro un sasso con il muschio."
+    ],
+    "male": [
+     "Alle quattro il passeggino va a casa per la nanna: {A} non riesce a fermarlo e si arrende."
+    ]
+   }
+  },
+  "Scivolo Portatile": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "{A} monta lo scivolo sui gradini del municipio e parte scivolando, tra gli applausi del sindaco.",
+     "I bambini chiedono un giro sullo scivolo prima di partire: {A} dice di sì e la piazza ride."
+    ],
+    "perde": [
+     "Il maestro requisisce lo scivolo per il cortile della scuola. {A} parte con la scaletta in spalla."
+    ],
+    "ferito": [
+     "Lo scivolo si richiude a sorpresa su {A} come un libro: dito schiacciato e saluti frettolosi."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "{A} appoggia lo scivolo da un tronco all'altro e fa su e giù fino a riva, senza uno schizzo.",
+     "{A} usa lo scivolo come canoa e la scaletta come remo: la palude diventa un parco giochi."
+    ],
+    "perde": [
+     "Lo scivolo affonda e le rane ci organizzano le gare di tuffo. {A} le applaude e va avanti."
+    ],
+    "ferito": [
+     "Lo scivolo nel fango va troppo veloce: {A} finisce in uno stagno e ha le orecchie tappate."
+    ],
+    "male": [
+     "Lo scivolo va solo in discesa, e la discesa porta al villaggio: {A} ci scivola sopra e si arrende."
+    ]
+   }
+  },
+  "Topo di Campagna": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "Il topo di campagna porta un chicco di grano al sindaco, che si inchina davanti a {A}.",
+     "Il topo scopre il formaggio del banchetto, ne porta un pezzetto a {A} e la festa continua."
+    ],
+    "perde": [
+     "Il topo di campagna vede la gabbietta col formaggio della fornaia e ci si installa. {A} va."
+    ],
+    "ferito": [
+     "Il topo si infila nella manica di {A} e graffia fino al gomito: braccio a strisce."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "Il topo di campagna conosce i passaggi tra le canne: {A} lo segue e arriva dall'altra parte.",
+     "Il topo rosicchia un ramo pendente, che cade a fare da ponte: {A} attraversa."
+    ],
+    "perde": [
+     "Il topo trova una famiglia di ratti d'acqua e si fa invitare a cena. {A} ringrazia ma ha fretta."
+    ],
+    "ferito": [
+     "Il topo si spaventa per un gufo e morde il dito di {A} per paura: dito gonfio."
+    ],
+    "male": [
+     "Il topo vuole tornare al suo granaio prima dell'inverno: {A} ce lo riporta e rinuncia al tesoro."
+    ]
+   }
+  },
+  "Nonno a Cavalluccio": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "Il nonno prende {A} a cavalluccio e saluta col cappello: tutta la piazza si commuove.",
+     "Il nonno fa il nitrito meglio di un cavallo vero: la banda gli risponde a tromba e {A} parte al trotto."
+    ],
+    "perde": [
+     "La nonna chiama il nonno: è pronta la minestra. Il nonno posa {A}, che parte senza cavallo."
+    ],
+    "ferito": [
+     "Il nonno fa il galoppo di partenza e sgroppa: {A} sbatte la testa sulla trave del portone."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "Il nonno conosce la palude: ci pescava da ragazzo. Trova le pietre sicure e {A} passa.",
+     "Il nonno racconta una storia alle rane, che si addormentano: {A} e il nonno passano in silenzio."
+    ],
+    "perde": [
+     "Il nonno incontra un vecchio compagno di pesca e si mette a chiacchierare. {A} continua da sé."
+    ],
+    "ferito": [
+     "Il nonno scivola e, per non cadere, stringe le gambe di {A}: ginocchia indolenzite."
+    ],
+    "male": [
+     "Il nonno ricorda che a casa lo aspettano le pantofole: {A} rinuncia e lo accompagna."
+    ]
+   }
+  },
+  "Cassa di Mele": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "La cassa di mele ha le rotelle: {A} la cavalca e regala una mela a ogni bambino. Piazza in festa.",
+     "La banda ha fame: {A} le offre mele dalla cassa e riceve un coro d'addio a bocca piena."
+    ],
+    "perde": [
+     "Il fruttivendolo conta le mele, vede la sua cassa e se la riprende. {A} tiene una mela."
+    ],
+    "ferito": [
+     "La cassa di mele si spezza sotto {A}, che cade sulle mele e si ritrova il sedere ammaccato."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "La cassa di mele galleggia: {A} ci sta sopra e rema col torsolo fino all'altra riva.",
+     "{A} lancia mele alle rane, che fanno largo per raccoglierle: la strada si apre."
+    ],
+    "perde": [
+     "La cassa affonda nel fango e le rane fanno festa con le mele. {A} se ne tiene una."
+    ],
+    "ferito": [
+     "{A} mangia una mela dal fondo della cassa, che era marcia: mal di pancia fino a sera."
+    ],
+    "male": [
+     "Le mele si ammaccano e la nonna le vuole per la marmellata: {A} porta la cassa in cucina e rinuncia al drago."
+    ]
+   }
+  },
+  "Mongolfiera Bucata": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "La mongolfiera bucata fischia come una banda, sale a balzi e {A} saluta la piazza dal cesto.",
+     "La mongolfiera sbuffa coriandoli dal buco: la piazza crede sia una sorpresa e festeggia {A}."
+    ],
+    "perde": [
+     "La sarta vede il buco, promette di ricucirlo e si tiene la mongolfiera. {A} parte col cesto."
+    ],
+    "ferito": [
+     "La mongolfiera sbuffa e sale a scatti: {A} sbatte la testa sul cesto e ha il bernoccolo."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "Il buco soffia come un motore e spinge il cesto sul pelo dell'acqua: {A} è di là in un attimo.",
+     "La mongolfiera scende proprio sopra un isolotto, riprende fiato e porta {A} fino alla riva."
+    ],
+    "perde": [
+     "La mongolfiera si sgonfia sul fango e le rane ne fanno un tendone. {A} prosegue col cesto."
+    ],
+    "ferito": [
+     "La mongolfiera cala di colpo e {A} finisce col sedere in una pozza fredda: starnuti assicurati."
+    ],
+    "male": [
+     "Il vento sa solo una direzione: casa. La mongolfiera ci porta {A}, e la caccia si chiude."
+    ]
+   }
+  },
+  "Agnellino": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "L'agnellino bela durante il discorso del sindaco, che si commuove e abbraccia {A} davanti a tutti.",
+     "L'agnellino ha un nastro rosa: le signore lo coccolano e {A} parte con una sciarpa in regalo."
+    ],
+    "perde": [
+     "La mamma pecora bela dall'ovile e l'agnellino corre da lei. {A} non lo trattiene."
+    ],
+    "ferito": [
+     "Per non schiacciare l'agnellino, {A} si butta di lato al momento di salire: gomito sbucciato."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "L'agnellino bela nella nebbia, la mamma risponde dall'altra riva e {A} segue il suono.",
+     "L'agnellino trova l'unica zolla asciutta per un pisolino: {A} scopre che di lì si passa."
+    ],
+    "perde": [
+     "L'agnellino scova un prato nascosto in mezzo alla palude e resta a brucare. {A} va."
+    ],
+    "ferito": [
+     "L'agnellino scalcia per paura del fango e {A}, che lo tiene in braccio, ha un livido al mento."
+    ],
+    "male": [
+     "L'agnellino ha sonno e freddo: {A} lo avvolge nel mantello, torna a casa e non riparte."
+    ]
+   }
+  },
+  "Papera di Legno con le Ruote": {
+   "tag": "",
+   "partenza": {
+    "ok": [
+     "La papera di legno fa «clac clac» a ogni ruota: la piazza batte le mani a tempo e {A} parte.",
+     "Il falegname dà alla papera un colpo di vernice fresca, e {A} parte brillando come un sole."
+    ],
+    "perde": [
+     "Un piccolino reclama la papera: è il suo giocattolo. {A} gliela lascia e parte tra i baci."
+    ],
+    "ferito": [
+     "La papera di legno si ferma sul primo sasso: {A} fa la capriola e ha un livido sul fianco."
+    ]
+   },
+   "palude": {
+    "ok": [
+     "La papera di legno finalmente è in acqua: galleggia fiera e {A} la spinge coi piedi fino a riva.",
+     "Le papere vere scambiano la papera di legno per la mamma e fanno strada: {A} li segue."
+    ],
+    "perde": [
+     "La papera di legno galleggia via da sola con la corrente. {A} le fa ciao e va."
+    ],
+    "ferito": [
+     "La papera di legno si gira di colpo e il becco dà a {A} un pizzico sul naso."
+    ],
+    "male": [
+     "La papera si riempie d'acqua: {A} la riporta a casa ad asciugare e resta lì con lei."
     ]
    }
   },
@@ -7794,6 +11144,567 @@ window.SG_ASTA_DRAGO = {
     ],
     "male": [
      "Il gatto racconta che {A} ha tre castelli. Il troll chiede un pedaggio su misura: borsa vuota, si va a casa."
+    ]
+   }
+  },
+  "La Cavaliera Nera": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il bosco si fa buio pesto per spaventare {A}. La cavaliera, più nera di lui, si mette a ridere: torna giorno.",
+     "Nel bosco {A} non riesce a dormire. La cavaliera canta la ninna nanna, di spalle: crollano in due. ¦ Guai a dirlo."
+    ],
+    "scappa": [
+     "Nel bosco un cavaliere tutto bianco sfida la cavaliera. Resta a finire il duello e {A} fa da sé."
+    ],
+    "ferito": [
+     "La cavaliera spalanca il mantello nel bosco per fare paura ai lupi e l'orlo frusta il naso di {A}."
+    ],
+    "male": [
+     "La cavaliera scopre nel bosco una macchia sul mantello nero: corre a casa a lavarlo, e {A} con lei."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll vuole il pedaggio. La cavaliera solleva la visiera di un dito: lui sposta la sbarra a {A}.",
+     "Il troll del ponte fa la voce grossa. La cavaliera tace così a lungo che lui chiede scusa a {A}."
+    ],
+    "scappa": [
+     "Il troll svela di essere il vecchio maestro della cavaliera. Lei resta sul ponte, {A} la ringrazia."
+    ],
+    "ferito": [
+     "La cavaliera batte sul ponte l'elsa della spada con aria solenne, proprio sull'alluce di {A}."
+    ],
+    "male": [
+     "Il troll vuole che la cavaliera si tolga l'elmo. Lei preferisce rincasare, e {A} con lei."
+    ]
+   }
+  },
+  "Il Grifone Custode": {
+   "tag": "r",
+   "bosco": {
+    "ok": [
+     "Il bosco inghiotte i sentieri. Il grifone afferra {A} fra le zampe e atterra oltre l'ultimo albero.",
+     "Nel bosco un folletto allunga la mano sullo zaino di {A}. Il grifone alza un artiglio: restituito."
+    ],
+    "scappa": [
+     "Il grifone trova nel bosco un nido di uova abbandonate. Ci si siede sopra, e {A} non lo smuove più."
+    ],
+    "ferito": [
+     "Il grifone sbatte le ali per spaventare i lupi e la polvere fa starnutire {A} per un'ora."
+    ],
+    "male": [
+     "Il grifone decide che il bosco è troppo rischioso e custodisce {A} a casa, a chiave."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll vuole il pedaggio. Il grifone lo fissa dal parapetto senza battere ciglio: ponte libero per {A}.",
+     "Il troll fa il prepotente. Il grifone gli mette la clava in cima a un pino: lui piange, {A} sfila."
+    ],
+    "scappa": [
+     "Il troll ha un tesoro di tappi senza custode. Il grifone firma il contratto e con l'ala saluta {A}."
+    ],
+    "ferito": [
+     "Il grifone sbatte le ali per spaventare il troll e {A} vola contro il parapetto. Che botta."
+    ],
+    "male": [
+     "Il grifone ritiene che {A} vada protetto dal troll. Lo agguanta e lo riporta in volo a casa."
+    ]
+   }
+  },
+  "Il Re degli Elfi": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il bosco sbarra ogni sentiero. Il re degli elfi si schiarisce la voce e gli alberi fanno largo a {A}.",
+     "Nel bosco {A} ha fame. Il re stende una foglia d'oro per tovaglia e offre il suo pane elfico."
+    ],
+    "scappa": [
+     "Il bosco prepara al re una festa lunga trecento anni. Lui accetta, {A} ha un po' meno tempo."
+    ],
+    "ferito": [
+     "Il re insegna nel bosco il passo elfico, tutto in punta di piedi: a {A} viene un crampo per polpaccio."
+    ],
+    "male": [
+     "Il re degli elfi dice che il bosco si aprirà fra un secolo. {A} non aspetta e va a casa a cenare."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll vuole il pedaggio. Il re dice di aver cullato suo nonno: per rispetto, niente soldi da {A}.",
+     "Il troll ha i capelli pieni di nodi. Il re presta il suo pettine d'argento e il ponte si apre a {A}."
+    ],
+    "scappa": [
+     "Il troll vuole dal re il segreto dei capelli lisci. La lezione è lunga: {A} non la aspetta."
+    ],
+    "ferito": [
+     "Il re degli elfi scosta la chioma davanti al troll e la frusta negli occhi di {A}."
+    ],
+    "male": [
+     "Il troll chiama il re «orecchie a punta». Lui si offende e torna nel suo regno: {A} torna a casa."
+    ]
+   }
+  },
+  "La Maga del Ghiaccio": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "I sentieri scappano da tutte le parti. La maga li congela dove sono: {A} li segue fino fuori.",
+     "Nel bosco {A} ha un caldo da morire. La maga fa un sorbetto di mirtilli con due dita."
+    ],
+    "scappa": [
+     "La maga trova nel bosco un laghetto e ne fa una pista. Resta a pattinare, e {A} le manda un bacio."
+    ],
+    "ferito": [
+     "La maga gela le ortiche del bosco, poi il piede di {A}. Dito blu per un giorno intero."
+    ],
+    "male": [
+     "La maga si sta sciogliendo sotto il sole: {A} la scorta fino al suo palazzo e resta lì al fresco."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll sbarra il ponte. La maga ne fa uno di ghiaccio lì accanto, e {A} ci scivola oltre ridendo.",
+     "Il troll vuole il pedaggio. La maga gli ghiaccia la barba e lui corre al fuoco: nessuno ferma più {A}."
+    ],
+    "scappa": [
+     "Il troll suda d'estate e la maga fa gelati. Aprono un chiosco sul ponte, {A} ne prende uno per il viaggio."
+    ],
+    "ferito": [
+     "La maga ghiaccia il ponte per fermare il troll. Prima vittima: il sedere di {A}."
+    ],
+    "male": [
+     "Il troll tiene un fuoco acceso sul ponte. La maga non passa di lì, e {A} torna a casa con lei."
+    ]
+   }
+  },
+  "Il Tritone": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "I sentieri del bosco cambiano posto. Il tritone segue il rumore di un ruscello e {A} è fuori.",
+     "Nel bosco {A} ha una gran sete. Il tritone versa da bere dalla conchiglia delle emergenze."
+    ],
+    "scappa": [
+     "Il tritone trova nel bosco una sorgente tiepida e ci si immerge fino al mento. Lì ci resta, {A} no."
+    ],
+    "ferito": [
+     "Il tritone agita il tridente contro i rovi del bosco e punge per sbaglio il sedere di {A}."
+    ],
+    "male": [
+     "Nel bosco asciutto il tritone si secca come un fico: {A} lo riporta nella vasca di casa e ci resta."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll sbarra il ponte. Il tritone passa di sotto, a nuoto, e {A} viaggia sulla sua schiena.",
+     "Il troll vuole il pedaggio. Il tritone gli ripesca la clava persa da anni: gratis il ponte per {A}."
+    ],
+    "scappa": [
+     "Il fiume sotto il ponte porta dritto al mare. Il tritone si tuffa e con la coda dà l'addio a {A}."
+    ],
+    "ferito": [
+     "Il tritone dà un colpo di coda per bagnare il troll e prende in faccia {A}."
+    ],
+    "male": [
+     "Il troll pretende il tridente come pedaggio. Il tritone nuota verso casa e {A} lo segue fin là."
+    ]
+   }
+  },
+  "Il Samurai Errante": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il bosco chiude il passo con un muro di rami. Il samurai taglia una porta, con inchino per {A}.",
+     "Nel bosco {A} ha fame. Il samurai divide il suo ultimo chicco di riso esattamente a metà."
+    ],
+    "scappa": [
+     "Il samurai vede cadere un petalo nel bosco: è il segno. Riprende a vagare senza {A}."
+    ],
+    "ferito": [
+     "Il samurai affetta un ramo che minacciava il bosco e la fetta più grossa cade sul piede di {A}."
+    ],
+    "male": [
+     "Il samurai perde un duello di sguardi con un gufo. Disonorato, rincasa e {A} lo scorta."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll alza la clava. Il samurai taglia a metà una mosca in volo: lui posa l'arma e sorride a {A}.",
+     "Il troll vuole il pedaggio. Il samurai si inchina così bene che il troll, confuso, fa largo a {A}."
+    ],
+    "scappa": [
+     "Il troll diventa il suo allievo di spada. Il samurai resta ad allenarlo e regala a {A} un petalo."
+    ],
+    "ferito": [
+     "Il samurai si inchina al troll e {A}, che si inchina pure, prende una testata."
+    ],
+    "male": [
+     "Il samurai non combatte chi ha la clava più lunga di lui. Onore salvo, si va a casa con {A}."
+    ]
+   }
+  },
+  "L'Arciere del Bosco": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il bosco si ingarbuglia. L'arciere fischia come un merlo, i merli veri rispondono: {A} sa dove andare.",
+     "Nel bosco {A} ha fame. L'arciere stacca con una freccia la mela più alta e la divide a metà."
+    ],
+    "scappa": [
+     "L'arciere ritrova nel bosco le frecce perse da ragazzo. Ne ha per una settimana: {A} non aspetta."
+    ],
+    "ferito": [
+     "L'arciere mimetizza {A} con muschio e foglie per sfuggire ai lupi. Prurito fino a domani."
+    ],
+    "male": [
+     "L'arciere dice che è stagione di nidi: bosco chiuso. {A} appende l'elmo e va a casa."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll pretende un pedaggio. L'arciere infilza il nodo della sbarra, che si alza davanti a {A}.",
+     "Il troll ha un palloncino in cima al pino. L'arciere glielo tira giù e il ponte si apre per {A}."
+    ],
+    "scappa": [
+     "Il ponte del troll ha alberi perfetti. L'arciere ci monta l'amaca e da lì augura buona caccia a {A}."
+    ],
+    "ferito": [
+     "L'arciere tende l'arco davanti al troll, il gomito va indietro e centra il naso di {A}."
+    ],
+    "male": [
+     "Il troll usa tutte le frecce dell'arciere come stuzzicadenti. Senza scorta armata, {A} rincasa."
+    ]
+   }
+  },
+  "Il Minotauro Gentile": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il bosco è diventato un labirinto? Il minotauro ci è nato: tre curve e {A} è fuori.",
+     "Nel bosco {A} si perde e piange un poco. Il minotauro offre un fazzoletto e ritrova la curva giusta."
+    ],
+    "scappa": [
+     "Il bosco è un labirinto meraviglioso. Il minotauro vuole studiarlo tutto e {A} non ha settimane."
+    ],
+    "ferito": [
+     "Il minotauro abbassa le corna per farsi strada nei rovi e {A}, davanti, si fa punzecchiare."
+    ],
+    "male": [
+     "Il minotauro dice che questo labirinto non ha uscita, garantito. {A} si fida e torna a casa."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll vede le corna e trema, ma il minotauro chiede pure «Permesso?»: ponte aperto per {A}.",
+     "Il troll vuole il pedaggio. Il minotauro gli porge un mazzo di fiori e lui, rosso, fa largo a {A}."
+    ],
+    "scappa": [
+     "Il troll vuole un labirinto sotto il ponte. Il minotauro resta a fargliene uno, {A} non entra."
+    ],
+    "ferito": [
+     "Il minotauro fa un inchino al troll, le corna agganciano {A}: capitombolo e naso gonfio."
+    ],
+    "male": [
+     "Il troll ha un ponte di vetro. Il minotauro non osa e {A} lo riaccompagna al villaggio."
+    ]
+   }
+  },
+  "La Regina dei Nani": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il bosco non lascia uscire. La regina batte il piccone, i nani da sotto rispondono: {A} trova la via.",
+     "Nel bosco {A} non ha luce. La regina si toglie la corona: la sua gemma illumina il sentiero."
+    ],
+    "scappa": [
+     "La regina annusa oro sotto le radici del bosco. Si mette a scavare e {A} resta senza sovrana."
+    ],
+    "ferito": [
+     "La regina scava per {A} una galleria sotto il bosco, a misura di nano. Un bernoccolo a ogni trave."
+    ],
+    "male": [
+     "La regina dei nani è richiamata in miniera e senza di lei {A} non va avanti: si torna a casa."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll vuole un pedaggio. La regina gli mostra un rubino, solo da guardare: imbambolato, non vede {A}.",
+     "Il troll fa il prepotente. La regina, alta la metà, lo sgrida tanto che lui fa l'inchino a {A}."
+    ],
+    "scappa": [
+     "Il troll vuole una regina per il ponte e offre dodici sassi. Affare fatto: {A} fa l'inchino d'addio."
+    ],
+    "ferito": [
+     "La regina chiede a {A} di farle da sgabello per guardare in faccia il troll. Schiena a pezzi."
+    ],
+    "male": [
+     "La regina litiga col troll per il ponte, che dice suo. Ci vorrà un anno: {A} rimette le ciabatte."
+    ]
+   }
+  },
+  "Il Campione dei Tornei": {
+   "tag": "r",
+   "bosco": {
+    "ok": [
+     "Nel bosco i lupi ringhiano. Il campione mostra le sue dieci medaglie: abbagliati, fanno largo a {A}.",
+     "Nel bosco {A} si scoraggia. Il campione regala la coppa più piccola: «Ai migliori»."
+    ],
+    "scappa": [
+     "Il campione sente di un torneo di tiro alla fune tra gnomi. Non lo perde per nulla, nemmeno per {A}."
+    ],
+    "ferito": [
+     "Il campione saluta il pubblico del bosco, che non c'è, e il guanto di ferro colpisce {A}."
+    ],
+    "male": [
+     "Il campione ha il torneo domattina e deve dormire. {A} lo riaccompagna a casa."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll vuole il pedaggio. Il campione gli firma la clava: lui sviene dall'emozione davanti a {A}.",
+     "Il troll sfida a chi lancia il sasso più lontano. Quello del campione sta ancora volando: ponte aperto a {A}."
+    ],
+    "scappa": [
+     "Il troll vuole allenarsi per il torneo. Il campione non resiste, fa il mister e dà a {A} una medaglia."
+    ],
+    "ferito": [
+     "Il campione fa il giro d'onore sul ponte per intimorire il troll e calpesta il piede di {A}."
+    ],
+    "male": [
+     "Il troll batte il campione a braccio di ferro. Il campione va a piangere a casa e {A} lo consola là."
+    ]
+   }
+  },
+  "La Volpe Astuta": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il bosco sposta i sentieri. La volpe finge di dormire, lo becca mentre li muove e {A} esce.",
+     "Nel bosco {A} è senza merenda. La volpe torna con un cestino: era di un picnic di folletti."
+    ],
+    "scappa": [
+     "La volpe trova nel bosco un corvo con un formaggio in becco. Ha del lavoro da fare, {A} non aspetta."
+    ],
+    "ferito": [
+     "La volpe fa passare {A} dalla sua scorciatoia, larga quanto una volpe. Fianchi scorticati."
+    ],
+    "male": [
+     "La volpe fiuta un pollaio senza guardiano, vicino a casa. {A} la insegue e la caccia salta."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll vuole una moneta. La volpe propone testa o coda, mostra la coda: niente da pagare per {A}.",
+     "Il troll ha un indovinello. La volpe gli fa suggerire la risposta e {A} la ripete tale e quale."
+    ],
+    "scappa": [
+     "La volpe convince il troll di essere il nuovo socio del ponte. Si ferma a incassare senza {A}."
+    ],
+    "ferito": [
+     "La volpe dice al troll che è stato {A} a pestargli il piede. Il troll restituisce. Ahia."
+    ],
+    "male": [
+     "La volpe scommette col troll la mappa di {A} e perde. L'unica strada che si sa è quella di casa."
+    ]
+   }
+  },
+  "Il Golem di Pietra": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il bosco sposta i sentieri. Il golem si siede su quello buono per tenerlo fermo e {A} esce di lì.",
+     "Nel bosco diluvia. Il golem si piega a tettoia e neanche una goccia tocca {A}."
+    ],
+    "scappa": [
+     "Il golem trova nel bosco il suo pezzo di montagna mancante. Ci si riattacca, e a {A} resta un sassolino."
+    ],
+    "ferito": [
+     "Il golem, per aiutare, solleva {A} con due dita di pietra. Costole strizzate. ¦ Delicatissimo."
+    ],
+    "male": [
+     "Il golem affonda fino al petto. {A} va a cercare una pala a casa e lì si mette in poltrona."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll urla «Sasso per passare!». Il golem gli dà un bottone di pietra: lui lo adora e apre a {A}.",
+     "Il troll picchietta sul golem con la clava, che si spezza. Lui fa largo a {A} senza parole."
+    ],
+    "scappa": [
+     "Il golem si piazza in mezzo al ponte e il troll lo adotta come pilastro. {A} gli dà una pacca."
+    ],
+    "ferito": [
+     "Il golem saluta il troll con la mano di pietra e al ritorno becca il naso di {A}. Che peperone."
+    ],
+    "male": [
+     "Il golem è troppo pesante per il ponte e si siede ad aspettare un secolo. {A} torna a casa."
+    ]
+   }
+  },
+  "L'Orso Guardiano": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Nel bosco i lupi fanno cerchio. L'orso si alza in piedi, sbadiglia e {A} non ne vede più uno.",
+     "La notte nel bosco gela. L'orso si arrotola attorno a {A} come un piumone e russa piano."
+    ],
+    "scappa": [
+     "L'orso trova nel bosco una grotta col materasso di foglie. È letargo: {A} non aspetta primavera."
+    ],
+    "ferito": [
+     "L'orso scuote un albero del bosco per avere miele e l'alveare cade in testa a {A}."
+    ],
+    "male": [
+     "L'orso prende {A} sotto la zampa come un cucciolo e marcia fino a casa: caccia finita."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll sbarra il ponte. L'orso lo abbraccia così a lungo che {A} si fa pure una merenda oltre il fiume.",
+     "Il troll vuole il pedaggio. L'orso offre metà del suo miele e fa leccare l'altra a {A}: che festa."
+    ],
+    "scappa": [
+     "Il troll ha venti barattoli di miele. L'orso si fa assumere come assaggiatore e saluta {A}."
+    ],
+    "ferito": [
+     "L'orso dà il cinque al troll per fare pace, e la zampa di ritorno stende {A}."
+    ],
+    "male": [
+     "L'orso si siede sul ponte per un pisolino e nessuno lo smuove. {A} aspetta un po', poi rincasa."
+    ]
+   }
+  },
+  "La Veggente": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "La veggente chiude gli occhi e vede {A} fuori dal bosco, a destra. Si va a destra: era verissimo.",
+     "La veggente vede uno starnuto di {A} in arrivo e ha già pronto il fazzoletto."
+    ],
+    "scappa": [
+     "La veggente vede nel bosco il suo futuro: una casetta con le finestre tonde. Resta, e {A} non insiste."
+    ],
+    "ferito": [
+     "La veggente avverte di una radice domani, e {A} inciampa oggi. Caviglia storta."
+    ],
+    "male": [
+     "La veggente vede il drago di cattivo umore fino a primavera. {A} torna a casa ad aspettare."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll fa un indovinello. La veggente risponde prima che finisca: lui ammutolisce davanti a {A}.",
+     "Il troll vuole il pedaggio. La veggente gli predice un panino in tasca: lui fruga, {A} scivola oltre."
+    ],
+    "scappa": [
+     "La veggente sogna il troll col mantello da re. Resta a fargli da consigliera e dà a {A} un oroscopo."
+    ],
+    "ferito": [
+     "La veggente vede una clava in arrivo, grida «Giù!» e {A} si butta nelle ortiche."
+    ],
+    "male": [
+     "La veggente vede {A} a tavola a casa, stasera, con un piatto fumante. ¦ Mai sbagliato."
+    ]
+   }
+  },
+  "Il Cacciatore di Mostri": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il bosco è pieno di occhi nel buio: il cacciatore recita i loro nomi scientifici e scappano tutti da {A}.",
+     "Il cacciatore sale su un ramo per un ragnetto del bosco. Da lassù vede l'uscita e la indica a {A}."
+    ],
+    "scappa": [
+     "Il cacciatore vede nel bosco un'impronta mai catalogata. La segue di corsa e scorda {A}."
+    ],
+    "ferito": [
+     "Il cacciatore mette trappole per mostri nel bosco. La prima scatta sulla caviglia di {A}."
+    ],
+    "male": [
+     "Il cacciatore sfoglia il suo libro: il bosco è di livello troppo alto. {A} si fida e torna a casa."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll vuole il pedaggio: il cacciatore apre il libro alla voce «solletico» e {A} sfila tra le risate.",
+     "Il troll ringhia. Il cacciatore gli misura le zanne: «Nella norma». Avvilito, lui fa largo a {A}."
+    ],
+    "scappa": [
+     "Il troll è il mostro preferito del cacciatore, che vuole studiarlo per un anno. Buona fortuna, {A}!"
+    ],
+    "ferito": [
+     "Il cacciatore lancia la rete al troll, sbaglia e prende {A}: per tutto il giorno naso a quadretti."
+    ],
+    "male": [
+     "Il cacciatore scopre che i troll sono specie protetta. Caccia annullata: {A} va a casa."
+    ]
+   }
+  },
+  "La Stratega del Regno": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il bosco cambia strada. La stratega prepara il piano B prima che finisca il piano A: {A} è fuori.",
+     "Nel bosco {A} è a corto di coraggio. La stratega mostra la mappa: «Hai già vinto metà»."
+    ],
+    "scappa": [
+     "La stratega trova nel bosco un formicaio in guerra. Guida l'esercito e non torna da {A}."
+    ],
+    "ferito": [
+     "La stratega manda {A} avanti come esca per i lupi. Piano riuscito, sedere morsicato."
+    ],
+    "male": [
+     "La stratega calcola che le probabilità sono una su mille. {A} firma la resa e rincasa."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll vuole il pedaggio. La stratega grida «Al fuoco!»: lui corre via e il ponte è tutto di {A}.",
+     "Il troll gioca a dama sul ponte. La stratega vince in tre mosse: premio, il ponte libero per {A}."
+    ],
+    "scappa": [
+     "Il troll vuole un consigliere di guerra contro i castori. La stratega accetta, {A} le augura vittoria."
+    ],
+    "ferito": [
+     "La stratega usa {A} come diversivo contro il troll. Funziona, ma a furia di correre: vesciche."
+    ],
+    "male": [
+     "La stratega dice che la ritirata è la mossa migliore. {A} la trova geniale e va a casa."
+    ]
+   }
+  },
+  "L'Unicorno Parlante": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il bosco è nero come inchiostro. L'unicorno accende il corno e {A} trotta fino all'uscita.",
+     "Nel bosco {A} si sente giù. L'unicorno giura che ha visto draghi tremare per molto meno. ¦ Funziona."
+    ],
+    "scappa": [
+     "L'unicorno trova nel bosco un laghetto a specchio e si incanta sul suo muso. {A} non lo stacca più."
+    ],
+    "ferito": [
+     "L'unicorno si volta di scatto a chiacchierare nel bosco e il corno punge il sedere di {A}."
+    ],
+    "male": [
+     "L'unicorno si rifiuta di sporcarsi gli zoccoli nel bosco. {A} lo riaccompagna alla stalla di casa."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll vuole il pedaggio. L'unicorno gli fa toccare il corno portafortuna: per {A} non paga nessuno.",
+     "Il troll non crede agli unicorni e corre a farsi controllare la vista: ponte libero per {A}."
+    ],
+    "scappa": [
+     "Il troll promette cento spazzolate al giorno alla criniera. L'unicorno firma subito: addio, {A}."
+    ],
+    "ferito": [
+     "L'unicorno fa un arcobaleno per stupire il troll e il lampo abbaglia {A}: occhi a girandola."
+    ],
+    "male": [
+     "Il troll ride della criniera. L'unicorno, offeso a morte, gira la coda e {A} rientra con lui."
     ]
    }
   },
@@ -8919,6 +12830,534 @@ window.SG_ASTA_DRAGO = {
     ]
    }
   },
+  "Il Folletto": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il bosco fa i dispetti coi sentieri. Il folletto, del mestiere, riconosce lo scherzo e {A} esce.",
+     "Nel bosco {A} si scoraggia. Il folletto regala un quadrifoglio che teneva nascosto da tre secoli."
+    ],
+    "scappa": [
+     "Il folletto trova nel bosco il congresso dei dispettosi. Lo eleggono capo, e per {A} è un arrivederci."
+    ],
+    "ferito": [
+     "Il folletto tende uno spago nel bosco per far inciampare i lupi, e {A} finisce naso a terra."
+    ],
+    "male": [
+     "Il folletto nasconde la mappa per gioco e poi non ricorda dove. {A} segue la strada di casa."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll conta il pedaggio. Il folletto gli fa sparire le monete: lui ricomincia, {A} scivola oltre.",
+     "Il troll si annoia. Il folletto propone nascondino: il troll conta fino a cento e {A} attraversa."
+    ],
+    "scappa": [
+     "Il troll scopre il gioco delle tre noci. Il folletto resta a spennarlo e spedisce un bacio a {A}."
+    ],
+    "ferito": [
+     "Il folletto mette una puntina sulla sedia del troll, ma sulla sedia si siede {A}."
+    ],
+    "male": [
+     "Il folletto scambia la borsa di {A} con un sacco di ghiande. Il troll non ne vuole: si va a casa."
+    ]
+   }
+  },
+  "La Maestra del Villaggio": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il bosco mischia i sentieri. La maestra fa l'appello: quello giusto alza la mano davanti a {A}.",
+     "Nel bosco {A} si sente giù. La maestra disegna su un tronco un 10 e lode, con nome e cognome."
+    ],
+    "scappa": [
+     "La maestra trova nel bosco scoiattoli senza istruzione. Apre la scuola sull'albero e promuove {A}."
+    ],
+    "ferito": [
+     "La maestra dà un colpo di bacchetta a un ramo maleducato del bosco e becca le dita di {A}."
+    ],
+    "male": [
+     "La maestra ricorda i compiti da correggere. Sono centoventi: {A} regge la borsa fino a casa."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll urla. La maestra dice «Alzare la mano!», lui ubbidisce e {A} sfila senza fiatare.",
+     "Il troll vuole un pedaggio. La maestra gli insegna a scrivere il suo nome: lui lo mostra fiero a {A}."
+    ],
+    "scappa": [
+     "Il troll si iscrive a scuola e vuole il primo banco. La maestra resta, {A} scappa prima di un'interrogazione."
+    ],
+    "ferito": [
+     "La maestra graffia la lavagna per zittire il troll. A {A} fischiano le orecchie fino a sera."
+    ],
+    "male": [
+     "La maestra bacchetta il troll e lui pretende le scuse. Lei mai: si torna a casa con {A}."
+    ]
+   }
+  },
+  "Il Pasticciere": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il bosco nasconde l'uscita. Il pasticciere segna ogni bivio con un ciuffo di panna: {A} la trova.",
+     "Nel bosco un lupo digrigna i denti. Il pasticciere gli offre un bignè e {A} sfila piano."
+    ],
+    "scappa": [
+     "Il pasticciere trova nel bosco more enormi. Si mette a fare crostate lì, e {A} riparte a stomaco pieno."
+    ],
+    "ferito": [
+     "Il pasticciere lancia una torta contro un fuoco fatuo, ma la tortiera centra il naso di {A}."
+    ],
+    "male": [
+     "Il pasticciere ricorda la torta nuziale di stasera. {A} regge gli strati fino al villaggio."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll vuole il pedaggio. Il pasticciere scrive «Grazie» su una torta: il troll piange e apre a {A}.",
+     "Il troll compie gli anni da solo. Il pasticciere accende una candelina, e {A} canta attraversando."
+    ],
+    "scappa": [
+     "Il troll vuole un dolce al giorno e paga in oro. Il pasticciere resta e regala a {A} l'ultimo bignè."
+    ],
+    "ferito": [
+     "Il pasticciere spruzza la panna sul troll per distrarlo, ma {A} ci scivola sopra di schiena."
+    ],
+    "male": [
+     "Il troll si mangia il pasticcio di scorta, lo zaino e la voglia. {A} gira i tacchi verso casa."
+    ]
+   }
+  },
+  "Il Campanaro": {
+   "tag": "r",
+   "bosco": {
+    "ok": [
+     "Nel bosco nebbioso il campanaro suona la sua campanella. Dal paese rispondono: {A} trova la via.",
+     "Nel bosco {A} non ha più forze. Il campanaro suona mezzogiorno e la fame rimette le gambe."
+    ],
+    "scappa": [
+     "Il campanaro sente nel bosco una campana stonata. Corre ad accordarla con un dlin d'addio a {A}."
+    ],
+    "ferito": [
+     "Il campanaro suona per i lupi a un palmo da {A}, che adesso risponde «eh?» a tutto."
+    ],
+    "male": [
+     "Sono le sei: se il campanaro non suona, il villaggio non mangia. {A} torna con lui."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll vuole il pedaggio. Il campanaro suona l'ora di cena: lui corre a tavola e {A} passa.",
+     "Il troll sogna di suonare qualcosa. Il campanaro gli presta la corda: dindon felice, e {A} è già oltre."
+    ],
+    "scappa": [
+     "Il troll appende un campanone sotto il ponte. Il campanaro resta e {A} sente i rintocchi da lontano."
+    ],
+    "ferito": [
+     "Il campanaro fa un rintocco da svegliare il troll, ma il batacchio scappa e cade sul piede di {A}."
+    ],
+    "male": [
+     "Il troll ha mal di testa e vieta rumori. Senza rintocchi il campanaro non va: {A} rientra."
+    ]
+   }
+  },
+  "La Nonna del Villaggio": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il bosco mescola le strade. La nonna srotola il gomitolo dietro di sé: {A} non si perde più.",
+     "Nel bosco {A} ha le orecchie gelate. La nonna sferruzza un berretto camminando."
+    ],
+    "scappa": [
+     "La nonna trova nel bosco un lupo magrolino. Deve farlo ingrassare: resta, {A} parte con un panino."
+    ],
+    "ferito": [
+     "La nonna pizzica la guancia di {A} nel bosco per fare coraggio. La guancia è ancora rossa."
+    ],
+    "male": [
+     "La nonna dice che a quest'ora nel bosco non si va. {A} non discute con la nonna: a casa."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll vuole il pedaggio. La nonna gli pizzica la guancia: lui arrossisce e sposta la clava per {A}.",
+     "Il troll ha i piedi nudi. La nonna gli infila calzini a righe, e lui, beato, fa strada a {A}."
+    ],
+    "scappa": [
+     "Il troll non ha mai avuto una nonna. La adotta lì sul ponte e {A} saluta tutti e due."
+    ],
+    "ferito": [
+     "La nonna agita il mattarello contro il troll e al ritorno il manico becca il gomito di {A}."
+    ],
+    "male": [
+     "La nonna offre il secondo piatto, poi il terzo. A {A} non entra più l'armatura: caccia finita."
+    ]
+   }
+  },
+  "Il Marinaio d'Acqua Dolce": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "I sentieri girano in tondo. Il marinaio legge la rotta nelle pozzanghere e porta fuori {A}.",
+     "Nel bosco {A} si sente giù. Il marinaio fa un nodo a forma di cuore e lo regala."
+    ],
+    "scappa": [
+     "Il marinaio vede nel bosco una pozzanghera enorme e vara una barchetta. Non si volta più verso {A}."
+    ],
+    "ferito": [
+     "Il marinaio lega {A} con un nodo per non perdersi nel bosco, troppo stretto: polsi segnati."
+    ],
+    "male": [
+     "Al marinaio viene il mal di mare tra le foglie che ondeggiano. {A} lo riporta a casa a braccetto."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll ha le scarpe slacciate. Il marinaio gli insegna il fiocco: lui ci riprova, {A} sfila.",
+     "Il troll vuole sentire il mare. Il marinaio inventa balene giganti: occhi a palla, e {A} sfila."
+    ],
+    "scappa": [
+     "Il troll ha una vasca e voglia di navigare. Il marinaio fa il capitano e a {A} lascia la bussola."
+    ],
+    "ferito": [
+     "Il marinaio lancia la cima al troll e il nodo prende {A}: capitombolo e gomito sbucciato."
+    ],
+    "male": [
+     "Il marinaio vede l'acqua del fiume, vera, e si spaventa. Rientro immediato: {A} con lui."
+    ]
+   }
+  },
+  "Il Fachiro": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il bosco è pieno di spine. Il fachiro ci si siede sopra, ringrazia e apre la strada a {A}.",
+     "Nel bosco {A} è in ansia. Il fachiro incrocia le gambe a mezz'aria e insegna a respirare."
+    ],
+    "scappa": [
+     "Il fachiro trova nel bosco un campo di ortiche perfette, si sdraia beato e saluta {A} con la mano."
+    ],
+    "ferito": [
+     "Il fachiro invita {A} a camminare sui sassi appuntiti del bosco. «Non si sente». Si sente."
+    ],
+    "male": [
+     "Il fachiro comincia sei mesi di meditazione e vuole compagnia: {A} si siede lì e addio drago."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll minaccia con la clava. Il fachiro la usa come cuscino: sbalordito, fa passare {A}.",
+     "Il troll vuole una prova. Il fachiro mangia un peperoncino senza una smorfia: lui si inchina a {A}."
+    ],
+    "scappa": [
+     "Il troll vuole stare su una gamba come il fachiro. La lezione non finisce più e {A} non la aspetta."
+    ],
+    "ferito": [
+     "Il fachiro presta a {A} il suo letto di chiodi per aspettare il troll. Lividi a pois."
+    ],
+    "male": [
+     "Il troll toglie le assi: il ponte è una corda. Il fachiro ci riesce, {A} no e torna a casa."
+    ]
+   }
+  },
+  "Lo Scoiattolo Saputello": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il bosco sposta i sentieri. Lo scoiattolo precisa «Il nord è di là» e {A} è fuori.",
+     "Nel bosco {A} ha fame. Lo scoiattolo dona una nocciola e spiega per un'ora com'è fatta."
+    ],
+    "scappa": [
+     "Lo scoiattolo incontra un gufo che ne sa meno di lui. Resta a correggerlo e {A} non ha tutta la notte."
+    ],
+    "ferito": [
+     "Lo scoiattolo dimostra che un ramo del bosco regge. Con {A} sopra: non regge. Sedere dolente."
+    ],
+    "male": [
+     "Lo scoiattolo spiega che il bosco è statisticamente impossibile. {A} si arrende e torna a casa."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll sbaglia a recitare il suo indovinello. Lo scoiattolo lo corregge e il troll, umiliato, apre a {A}.",
+     "Il troll vuole il pedaggio. Lo scoiattolo gli prova con tre noci che non gli spetta, e {A} passa."
+    ],
+    "scappa": [
+     "Il troll vuole lezioni di tutto. Lo scoiattolo ha l'allievo dei sogni e molla {A}."
+    ],
+    "ferito": [
+     "Lo scoiattolo critica la grammatica del troll, lui lancia una ghianda e {A} la prende in testa."
+    ],
+    "male": [
+     "Lo scoiattolo insulta il ponte del troll, per precisione. Ponte chiuso: {A} torna a casa."
+    ]
+   }
+  },
+  "La Gigantessa Timida": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il bosco chiude ogni via. La gigantessa, per non farsi vedere, scosta le chiome: {A} esce.",
+     "Nel bosco {A} ha paura del buio. La gigantessa arrossisce e le sue guance fanno luce."
+    ],
+    "scappa": [
+     "La gigantessa sente un complimento da un taglialegna e fugge oltre i monti. {A} fa da sé."
+    ],
+    "ferito": [
+     "La gigantessa vede uno scoiattolo nel bosco e si nasconde dietro {A}, che finisce a frittella."
+    ],
+    "male": [
+     "La gigantessa vede tanta gente nel bosco: tre folletti. Corre a casa e {A} la accompagna."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll vuole il pedaggio. La gigantessa fa «ehm» per la timidezza: lui vola nel fiume e {A} passa.",
+     "Il troll si sente piccolo davanti alla gigantessa. Per fare il gentile apre il ponte a {A}."
+    ],
+    "scappa": [
+     "Il troll le fa un sorriso timidissimo. La gigantessa si siede con lui, e a {A} basta un cenno d'addio."
+    ],
+    "ferito": [
+     "La gigantessa per la vergogna si copre la faccia e urta {A} con il gomito: un bernoccolo."
+    ],
+    "male": [
+     "Il troll le chiede come si chiama. La gigantessa scappa fino al villaggio con {A} in tasca."
+    ]
+   }
+  },
+  "Il Mago in Pensione": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il mago è in pensione, ma il bosco lo irrita: un borbottio e il sentiero torna davanti a {A}.",
+     "Nel bosco {A} ha le gambe molli. Il mago tira fuori dalle ciabatte una caramella al limone."
+    ],
+    "scappa": [
+     "Il mago trova nel bosco un tronco comodo e il sole giusto. La pensione chiama: a {A} fa ciao dal tronco."
+    ],
+    "ferito": [
+     "Il mago prova un incantesimo arrugginito nel bosco: a {A} viene un singhiozzo da rana."
+    ],
+    "male": [
+     "Il mago fa magie solo di lunedì e oggi è festa: {A} lo segue a casa e appende la spada."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll blocca il ponte. Il mago elenca i suoi acciacchi: per non sentire, lui si tuffa e {A} avanza.",
+     "Il troll ha mal di schiena, come il mago. Si scambiano consigli sul ponte e {A} sguscia in mezzo."
+    ],
+    "scappa": [
+     "Il troll gioca a bocce tutto il giorno. Il mago ha trovato la pensione perfetta: {A} fa senza magie."
+    ],
+    "ferito": [
+     "Il mago spara una scintilla al troll, rimbalza sul ponte e a {A} formicola il sedere."
+    ],
+    "male": [
+     "Il mago si addormenta sul ponte a metà formula. {A} porta il mago in spalla e rincasa."
+    ]
+   }
+  },
+  "L'Oste Chiacchierone": {
+   "tag": "r",
+   "bosco": {
+    "ok": [
+     "Nel bosco i lupi seguono {A}. L'oste racconta la sua vita ad alta voce e i lupi cambiano strada.",
+     "L'oste nel bosco conosce tutti i gufi per nome: ognuno indica a {A} un pezzo di strada."
+    ],
+    "scappa": [
+     "L'oste trova nel bosco un sasso che ascolta benissimo. Si siede a raccontargli tutto, {A} scappa."
+    ],
+    "ferito": [
+     "L'oste gesticola nel bosco raccontando e il suo dito finisce nell'occhio di {A}."
+    ],
+    "male": [
+     "La locanda è aperta e senza oste: {A} va a dare una mano ai tavoli e non esce più."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll vuole il pedaggio. L'oste attacca una storia: dopo un'ora lui supplica {A} di andare. ¦ Via!",
+     "Il troll ha un segreto. L'oste lo indovina e promette di stare zitto: per {A} il ponte è gratis. ¦ Forse."
+    ],
+    "scappa": [
+     "Il troll è solo e adora i pettegolezzi. L'oste non va più via, e {A} si gode finalmente il silenzio."
+    ],
+    "ferito": [
+     "L'oste presenta il conto al troll, lui lancia il piatto e il bordo centra il mento di {A}."
+    ],
+    "male": [
+     "L'oste racconta al troll tutte le paure di {A}, anche quella delle oche. Troppa vergogna: si va a casa."
+    ]
+   }
+  },
+  "Il Burattinaio": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il bosco chiude la via. Il burattinaio aggancia fili ai rami e li apre come un sipario davanti a {A}.",
+     "Nel bosco {A} ha paura. Il burattinaio fa un teatrino con due calzini e la paura se ne va."
+    ],
+    "scappa": [
+     "Il burattinaio trova nel bosco folletti senza spettacoli. Monta il teatro lì, {A} batte le mani e va oltre."
+    ],
+    "ferito": [
+     "Il burattinaio fa ballare un fantoccio per i lupi, i fili prendono {A} e il mento tocca terra."
+    ],
+    "male": [
+     "Nel bosco si rompe il burattino preferito. Si torna in bottega: {A} regge la colla e lì resta."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll vuole il pedaggio. Il burattinaio muove un troll di legno che urla «Fai passare!» e {A} attraversa.",
+     "Il troll non ha mai visto burattini. Il pupazzo lo incanta, occhi fissi, e {A} gli sfila davanti."
+    ],
+    "scappa": [
+     "Il troll vuole uno spettacolo ogni sera e offre il ponte come palco. Il burattinaio resta, inchino a {A}."
+    ],
+    "ferito": [
+     "Il burattino col bastone picchietta il troll, lui ride e risponde con una manata a {A}."
+    ],
+    "male": [
+     "Il troll strappa il burattino di mano. Il burattinaio dà l'addio alle scene: a casa, con {A}."
+    ]
+   }
+  },
+  "La Contadina": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il bosco confonde le strade. La contadina pianta un seme, cresce un girasole che indica l'uscita a {A}.",
+     "Nel bosco {A} ha fame. La contadina toglie dal grembiule la carota più bella, già lavata."
+    ],
+    "scappa": [
+     "La contadina trova nel bosco una terra nera e grassa. Semina zucche e non segue più {A}."
+    ],
+    "ferito": [
+     "La contadina fa legare i rovi del bosco a {A} come i pomodori. Mani tutte graffiate."
+    ],
+    "male": [
+     "La contadina si ricorda che grandina e l'orto è scoperto. Corre, e {A} porta i teli fino a casa."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll vuole il pedaggio. La contadina gli dà una zucca enorme: ha le mani piene, {A} sfila sotto.",
+     "Il troll ha il ponte pieno di erbacce. La contadina le strappa e il troll, fiero, lo inaugura con {A}."
+    ],
+    "scappa": [
+     "Il troll ha un orticello tutto secco. La contadina resta a salvarlo e dà a {A} un cavolo per il viaggio."
+    ],
+    "ferito": [
+     "La contadina chiama il suo gallo per spaventare il troll. Il gallo sceglie le caviglie di {A}."
+    ],
+    "male": [
+     "Il troll pretende il raccolto di un anno. La contadina si offende: a casa, e {A} pure."
+    ]
+   }
+  },
+  "L'Ambasciatore": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il bosco non lascia uscire. L'ambasciatore firma un trattato con la quercia capo: via libera a {A}.",
+     "Nel bosco {A} si scoraggia. L'ambasciatore consegna un «Attestato di Gran Coraggio»."
+    ],
+    "scappa": [
+     "Gufi e lupi sono in guerra nel bosco. L'ambasciatore resta a mediare, {A} schiva l'ultima ghianda."
+    ],
+    "ferito": [
+     "L'ambasciatore fa l'inchino al re dei rovi, e la sua feluca graffia il naso di {A}."
+    ],
+    "male": [
+     "L'ambasciatore conclude che col bosco non c'è accordo. {A} firma la ritirata e va a casa."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll pretende un pedaggio. L'ambasciatore dimezza la cifra finché resta zero: {A} non paga nulla.",
+     "Il troll si sente solo. L'ambasciatore lo invita a corte e lui, gongolante, fa largo a {A}."
+    ],
+    "scappa": [
+     "Il troll lo nomina ministro del ponte. L'ambasciatore appunta una medaglia a {A} e resta."
+    ],
+    "ferito": [
+     "L'ambasciatore porge un vaso in dono al troll, lui lo rifiuta e finisce sull'alluce di {A}."
+    ],
+    "male": [
+     "L'ambasciatore offende il troll per un protocollo sbagliato. Ritirata diplomatica: {A} a casa."
+    ]
+   }
+  },
+  "Il Guardaboschi": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il bosco sposta i sentieri. Il guardaboschi ordina agli alberi di rimetterli a posto: {A} esce.",
+     "Nel bosco un lupo ringhia a {A}. Il guardaboschi mostra il cartello «Cani al guinzaglio»: quello si scusa."
+    ],
+    "scappa": [
+     "Il guardaboschi trova una cartaccia nel bosco. Indaga sul colpevole e non pensa più a {A}."
+    ],
+    "ferito": [
+     "Il guardaboschi avvisa «Attento al ramo» un attimo dopo che {A} ci ha sbattuto il naso."
+    ],
+    "male": [
+     "Il guardaboschi chiude il bosco per la riproduzione dei rospi. {A} rispetta la legge: a casa."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll vuole il pedaggio. Il guardaboschi gli chiede la licenza: non ce l'ha, e {A} passa gratis.",
+     "Il troll ha il raffreddore. Il guardaboschi prepara un infuso di pino: lui starnuta grazie e fa largo a {A}."
+    ],
+    "scappa": [
+     "Il ponte del troll è pericolante. Il guardaboschi resta a fare le carte, e {A} firma come testimone."
+    ],
+    "ferito": [
+     "Il guardaboschi fa la multa al troll e sbatte il blocchetto sul mignolo di {A}."
+    ],
+    "male": [
+     "Il troll è inserito nella lista degli animali da non disturbare. Niente ponte: {A} va a casa."
+    ]
+   }
+  },
+  "Lo Scheletro Allegro": {
+   "tag": "r",
+   "bosco": {
+    "ok": [
+     "Il bosco è tutto buio. Lo scheletro suona le costole come uno xilofono e l'eco guida {A}.",
+     "Nel bosco {A} è di cattivo umore. Lo scheletro si stacca la testa e ci gioca a palla."
+    ],
+    "scappa": [
+     "Un cane del bosco prende il femore dello scheletro. Lui gli corre dietro e saluta {A}."
+    ],
+    "ferito": [
+     "Lo scheletro fa «Buh!» per gioco dietro un albero del bosco e {A} si morde la lingua."
+    ],
+    "male": [
+     "Lo scheletro perde un piede tra le foglie. {A} raccoglie il resto e torna a casa a cercarlo."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll vede lo scheletro che balla e si infila sotto il letto. {A} attraversa ridendo.",
+     "Il troll vuole un pedaggio. Lo scheletro paga con un dito di ricambio: onorato, lui si sposta per {A}."
+    ],
+    "scappa": [
+     "Il troll ha voglia di musica e lo scheletro di un pubblico. Inizia il concerto: {A} se ne va ballando."
+    ],
+    "ferito": [
+     "Lo scheletro lancia la testa contro il troll per scherzo, ma la testa morde il naso di {A}."
+    ],
+    "male": [
+     "Il troll vuole lo scheletro come attaccapanni. {A} lo smonta, lo infila nel sacco e scappa a casa."
+    ]
+   }
+  },
   "Il Topolino": {
    "tag": "",
    "bosco": {
@@ -10008,6 +14447,567 @@ window.SG_ASTA_DRAGO = {
     ]
    }
   },
+  "Il Coccodrillo Vegetariano": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il bosco è un groviglio di foglie. Il coccodrillo se le mangia in fila e {A} ha il sentiero.",
+     "Nel bosco {A} ha il morale a terra. Il coccodrillo offre la sua unica foglia di lattuga."
+    ],
+    "scappa": [
+     "Il coccodrillo trova nel bosco un campo di cavoli e ordina il bis. {A} non aspetta il conto."
+    ],
+    "ferito": [
+     "Il coccodrillo scambia l'orecchio di {A} per una foglia di sedano e gli dà un assaggino."
+    ],
+    "male": [
+     "Il coccodrillo piange nel bosco: vuole la sua vasca. {A} lo accompagna e resta a casa."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll vede i denti del coccodrillo che addenta una carota, e si appiattisce: via libera, {A}.",
+     "Il troll vuole il pedaggio. Il coccodrillo gli intaglia un fiore in un ravanello: {A} non paga altro."
+    ],
+    "scappa": [
+     "Il troll coltiva insalata sotto il ponte. Il coccodrillo ci trova casa e offre a {A} una foglia d'addio."
+    ],
+    "ferito": [
+     "Il coccodrillo si offende se lo chiamano feroce e dà un colpo di coda alle gambe di {A}."
+    ],
+    "male": [
+     "Il troll vuole il coccodrillo come animale da compagnia: {A} lo porta in braccio di corsa fino a casa."
+    ]
+   }
+  },
+  "Il Bruco": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "I sentieri si confondono. Il bruco rosicchia la foglia che copriva il cartello: {A} legge «Uscita».",
+     "Nel bosco {A} ha freddo. Il bruco fila un minuscolo calzino di seta, per un dito solo."
+    ],
+    "scappa": [
+     "Il bruco si chiude in un bozzolo. Ne uscirà farfalla fra un mese: {A} manda un bacio e riprende."
+    ],
+    "ferito": [
+     "Il bruco striscia dentro il colletto di {A} nel bosco: un solletico che non passa."
+    ],
+    "male": [
+     "Il bruco avanza di un palmo al giorno e non accetta passaggi. {A} si arrende: tutti a casa."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll vuole un pedaggio. Il bruco gli sale sul dito e lo saluta: intenerito, lui si sposta per {A}.",
+     "Il troll ha l'insalata piena di bruchi. Il bruco li convince a traslocare: {A} passa gratis."
+    ],
+    "scappa": [
+     "Il troll offre al bruco un cavolo tutto suo. Non c'è paragone: il bruco resta e {A} gli augura buon appetito."
+    ],
+    "ferito": [
+     "Il troll cerca gli occhiali per vedere il bruco e, a tentoni, pesta il piede di {A}."
+    ],
+    "male": [
+     "Il troll vuole che il bruco attraversi da solo: ci vorrà un mese, e {A} torna a casa ad aspettare."
+    ]
+   }
+  },
+  "La Sposa Sbagliata": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il bosco chiude la via. La sposa lancia riso: gli uccelli calano a beccarlo e aprono un varco a {A}.",
+     "Nel bosco {A} si ferisce un dito. La sposa strappa un pezzo del velo e fa un fiocco."
+    ],
+    "scappa": [
+     "La sposa vede nel bosco un matrimonio di folletti. Si mette in fila per il bouquet e scorda {A}."
+    ],
+    "ferito": [
+     "La sposa lancia il bouquet a un lupo del bosco, ma centra {A}: starnuti a raffica."
+    ],
+    "male": [
+     "La sposa si accorge che il suo matrimonio era oggi, altrove. {A} le regge lo strascico fino a casa."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll vuole il pedaggio. La sposa gli dà i confetti avanzati: lui li mastica e sposta la sbarra a {A}.",
+     "Il troll piange ai matrimoni. La sposa racconta il suo, e lui fa largo a {A} soffiandosi il naso."
+    ],
+    "scappa": [
+     "Il troll è lo sposo che lei cercava da settimane. Matrimonio sul ponte: {A} lancia il riso e riparte."
+    ],
+    "ferito": [
+     "La sposa gira su se stessa per incantare il troll e lo strascico fa sbucciare un ginocchio a {A}."
+    ],
+    "male": [
+     "La sposa vuole fare subito le prove delle nozze, con {A} da testimone. Al villaggio, e addio drago."
+    ]
+   }
+  },
+  "Lo Gnomo da Giardino": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il bosco si muove. Lo gnomo resta immobile: lì la strada non cambia, e {A} la segue.",
+     "Nel bosco {A} è senza forze. Lo gnomo offre una fragola dalla sua carriola di ceramica."
+    ],
+    "scappa": [
+     "Lo gnomo trova nel bosco un giardino curatissimo. Si mette in posa tra i tulipani e scorda {A}."
+    ],
+    "ferito": [
+     "{A} inciampa nello gnomo, fermo in mezzo al sentiero del bosco. Ginocchio sbucciato. ¦ Lui, niente."
+    ],
+    "male": [
+     "Allo gnomo si scheggia il cappello nel bosco. Serve il vasaio: {A} lo porta di corsa al villaggio."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll vuole il pedaggio. Lo gnomo posa immobile sul parapetto: lui lo ammira e dimentica {A}.",
+     "Il troll è triste per il ponte spoglio. Lo gnomo posa un minuto per bellezza: {A} intanto lo oltrepassa."
+    ],
+    "scappa": [
+     "Il troll non ha mai avuto un nanetto da giardino. Lo mette fra i suoi sassi, {A} non lo recupera più."
+    ],
+    "ferito": [
+     "Il troll scambia lo gnomo per un birillo e lancia un sasso, che colpisce il piede di {A}."
+    ],
+    "male": [
+     "Il troll rivende gnomi. {A} recupera l'amico dalla bancarella e lo riporta nell'aiuola di casa."
+    ]
+   }
+  },
+  "La Bambola di Pezza": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "I sentieri girano in tondo. La bambola perde un filo dietro di sé e {A} non ripassa mai due volte.",
+     "Nel bosco {A} ha un brutto momento. La bambola allarga le braccia di stoffa e aspetta l'abbraccio."
+    ],
+    "scappa": [
+     "Una bimba folletto trova la bambola nel bosco e la porta al suo tè. {A} non osa riprenderla."
+    ],
+    "ferito": [
+     "La bambola si impiglia in un rovo del bosco e {A}, tirandola fuori, si graffia il polso."
+    ],
+    "male": [
+     "La bambola perde un occhio di bottone nel bosco. {A} torna a casa a cucirlo, con calma."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll vuole il pedaggio. Vede la bambola e gli torna in mente la sua: in silenzio, fa passare {A}.",
+     "Il troll lancia la clava per minaccia. La bambola ci finisce sotto e si rialza: lui scappa, {A} ride."
+    ],
+    "scappa": [
+     "Il troll vuole qualcuno da mettere sul cuscino. La bambola accetta e con la manina augura buon viaggio a {A}."
+    ],
+    "ferito": [
+     "La bambola sventola la mano al troll, lui risponde con entusiasmo e dà una manata a {A}."
+    ],
+    "male": [
+     "Il troll vuole la bambola come pedaggio. Non se ne parla: {A} stringe l'amica e rincasa."
+    ]
+   }
+  },
+  "Il Pulcino": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il bosco sposta i sentieri. Il pulcino cerca la chioccia, che è fuori dal bosco: {A} gli va dietro.",
+     "Nel bosco {A} ha paura. Il pulcino si arrampica sulla spalla e fa «pio» nell'orecchio."
+    ],
+    "scappa": [
+     "Il pulcino sente una chioccia nel bosco e la chiama mamma. Si accoccola sotto l'ala e scorda {A}."
+    ],
+    "ferito": [
+     "Il pulcino becca un seme sul naso di {A} nel bosco. Non era un seme."
+    ],
+    "male": [
+     "Il pulcino piange nel bosco, vuole il pollaio. {A} lo riporta a casa, e lì finisce la caccia."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll ringhia. Il pulcino fa «pio», lui sobbalza, cade in acqua e {A} attraversa senza fretta.",
+     "Il troll vuole il pedaggio. Il pulcino gli dorme sulla pancia: non osa muoversi, {A} ha via libera."
+    ],
+    "scappa": [
+     "Il troll si convince di essere sua mamma e il pulcino non obietta. {A} li lascia abbracciati."
+    ],
+    "ferito": [
+     "Il troll si tira indietro dal pulcino e pesta in pieno il piede di {A}."
+    ],
+    "male": [
+     "Il troll vuole fare il pulcino al forno. {A} lo infila nel cappuccio e corre fino a casa."
+    ]
+   }
+  },
+  "Il Cuscino Parlante": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il bosco sposta i sentieri. Il cuscino sa dov'è il letto più vicino, che sta fuori: {A} esce.",
+     "Nel bosco {A} inciampa in un fosso. Il cuscino si tuffa sotto prima: atterraggio morbido."
+    ],
+    "scappa": [
+     "Il cuscino trova nel bosco un orso stanco senza guanciale. Lo adotta e augura buonanotte a {A}."
+    ],
+    "ferito": [
+     "Il cuscino nel bosco consiglia un pisolino. {A} si appisola su una radice: collo di legno."
+    ],
+    "male": [
+     "Il cuscino racconta una fiaba a metà bosco. {A} crolla e si risveglia nel proprio letto."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll vuole il pedaggio. Il cuscino gli si infila sotto la testa: lui russa, {A} passa in punta di piedi.",
+     "Il troll è insonne e irritabile. Il cuscino gli canta la ninna nanna: {A} scavalca un troll che russa."
+    ],
+    "scappa": [
+     "Il troll non ha mai avuto un cuscino, solo un sasso. È amore: il cuscino molla {A}."
+    ],
+    "ferito": [
+     "Il troll scuote il cuscino per sprimacciarlo, piovono piume e {A} ha il naso in subbuglio."
+    ],
+    "male": [
+     "Il troll strappa la federa e il cuscino sviene. {A} corre a casa a farlo ricucire: caccia finita."
+    ]
+   }
+  },
+  "Il Barone Pigro": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il bosco non lascia uscire. Il barone va in lettiga e i portatori, che sanno la strada, guidano {A}.",
+     "Nel bosco {A} non ha cena. Il barone apre il suo cesto di salumi e divide, sospirando."
+    ],
+    "scappa": [
+     "Il barone trova nel bosco un'amaca già montata. Non si alza più, e {A} continua a piedi."
+    ],
+    "ferito": [
+     "Il barone chiede a {A} di portarlo in braccio nel bosco. La schiena presenta il conto."
+    ],
+    "male": [
+     "Il barone è stanco di camminare, anche se non cammina. {A} firma la resa e lo scorta a casa."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll vuole il pedaggio. Il barone paga con un titolo nobiliare: lusingato, lui fa passare {A}.",
+     "Il troll fa un indovinello. Il barone sbadiglia così bene che il troll si addormenta: la via è di {A}."
+    ],
+    "scappa": [
+     "Il troll offre il suo letto gigante. Il barone ci si lascia cadere e con un dito congeda {A}."
+    ],
+    "ferito": [
+     "Il barone ordina a {A} di spaventare il troll: capitombolo giù dal ponte e un bel livido."
+    ],
+    "male": [
+     "Il troll pretende che il barone scenda dalla lettiga. Mai! Retromarcia a casa, con {A}."
+    ]
+   }
+  },
+  "Il Riccio": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il bosco chiude tutte le strade. Il riccio passa a palla giù per il pendio e {A} lo segue fuori.",
+     "Nel bosco {A} ha fame. Il riccio torna coi mirtilli infilati sugli aculei, uno spiedino."
+    ],
+    "scappa": [
+     "Il riccio trova nel bosco un mucchio di foglie secche, si appallottola e {A} non lo sveglia più."
+    ],
+    "ferito": [
+     "{A} si siede sul tronco nel bosco senza guardare. Sopra c'era il riccio. ¦ Aghi ovunque."
+    ],
+    "male": [
+     "Nel bosco gelido il riccio va in letargo. {A} lo riporta a casa nel berretto e la caccia salta."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll allunga la mano per il pedaggio e afferra il riccio. La ritira urlando: per {A} è gratis.",
+     "Il troll ha la schiena che prude. Il riccio gli fa una grattata perfetta: {A} passa gratis."
+    ],
+    "scappa": [
+     "Il troll usa il riccio come spazzola e lo paga in mele. Contratto fatto, a {A} resta la mela d'addio."
+    ],
+    "ferito": [
+     "Il riccio si arrotola per paura del troll, ma in braccio a {A}. Mani a puntini."
+    ],
+    "male": [
+     "Il riccio si chiude a palla sul ponte e non si apre. {A} lo porta a casa: caccia finita."
+    ]
+   }
+  },
+  "Il Gemello Pigro del Mago": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il bosco sbarra la strada. Il gemello, troppo pigro per girare, fa sparire gli alberi davanti a {A}.",
+     "Nel bosco {A} ha sete. Il gemello evoca una brocca per sé e ne offre un bicchiere."
+    ],
+    "scappa": [
+     "Il gemello evoca un divano nel bosco e ci si sistema. {A} non lo schioda nemmeno con la leva."
+    ],
+    "ferito": [
+     "Il gemello incanta le scarpe di {A} perché camminino da sole: ballano tutta notte. Piedi lessi."
+    ],
+    "male": [
+     "Il gemello fa l'unico incantesimo che non stanca: teletrasporto a casa, {A} al seguito."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll vuole il pedaggio. Il gemello gli fa piovere un cuscino in testa: russa, {A} sfila in punta.",
+     "Il troll propone un indovinello. Il gemello dice «Boh»: era la risposta giusta, la via è di {A}."
+    ],
+    "scappa": [
+     "Il troll vuole qualcuno che faccia magie dal divano con lui. Il gemello si sdraia, {A} li lascia russare."
+    ],
+    "ferito": [
+     "Il gemello lancia un incantesimo al troll senza guardare e a {A} viene il singhiozzo."
+    ],
+    "male": [
+     "Il gemello legge che il ponte è lungo trenta passi. Troppi: {A} torna a casa con lui."
+    ]
+   }
+  },
+  "Il Pappagallo Bugiardo": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il pappagallo grida «A destra!». {A}, che ormai lo conosce, va a sinistra ed esce dal bosco.",
+     "Nel bosco {A} ha il morale a pezzi. Il pappagallo mente: «Sei la leggenda del regno!». E funziona."
+    ],
+    "scappa": [
+     "Il pappagallo dice ai gufi del bosco di essere un'aquila. Lo fanno re, e {A} continua senza guida."
+    ],
+    "ferito": [
+     "Il pappagallo strilla «Attenzione, serpente!» nel bosco: non c'era, e {A} salta contro un tronco."
+    ],
+    "male": [
+     "Il pappagallo giura che il drago se n'è andato di noia e si può tornare. {A} ci crede e rincasa."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll vuole il pedaggio. Il pappagallo dice che è già pagato: lui non si ricorda e fa largo a {A}.",
+     "Il pappagallo dice al troll che il suo ponte è il più bello del mondo. Lui lo mostra fiero a {A}."
+    ],
+    "scappa": [
+     "Il troll crede a tutto e il pappagallo trova il pubblico perfetto. Resta lì, e {A} si gode la verità."
+    ],
+    "ferito": [
+     "Il pappagallo giura al troll che {A} lo trova brutto: arriva un buffetto e che male al naso!"
+    ],
+    "male": [
+     "Il pappagallo promette al troll il tesoro intero di {A}. Meglio scappare a casa prima del conto."
+    ]
+   }
+  },
+  "Il Venditore di Tappeti": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il bosco è pieno di fango. Il venditore stende i tappeti in fila: {A} esce con le scarpe pulite.",
+     "Nel bosco {A} si scoraggia. Il venditore regala un tappetino: «Senza sconto, perché è gratis»."
+    ],
+    "scappa": [
+     "Il venditore scopre scoiattoli senza tappeti: si ferma lì a fare affari e di {A} si scorda subito."
+    ],
+    "ferito": [
+     "Il venditore arrotola nel bosco il tappeto più lungo con {A} dentro: la testa gira fino a sera."
+    ],
+    "male": [
+     "Nel bosco il venditore ricorda che oggi c'è il mercato. Si torna: {A} porta i rotoli fino a casa."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll vuole il pedaggio. Il venditore gli vende un tappeto a rate: lui fa i conti, {A} sfila.",
+     "Il troll ha i piedi gelati. Il venditore gli regala lo scendiletto e il troll, felice, apre a {A}."
+    ],
+    "scappa": [
+     "Il troll compra tutta la merce e ne vuole ogni mese. Il venditore resta, e regala a {A} un campione."
+    ],
+    "ferito": [
+     "Il venditore sbatte il tappeto per impressionare il troll: nuvola di polvere negli occhi di {A}."
+    ],
+    "male": [
+     "Il troll contratta per tre giorni sul prezzo del passaggio. {A} non ne può più e va a casa."
+    ]
+   }
+  },
+  "La Teiera Parlante": {
+   "tag": "r",
+   "bosco": {
+    "ok": [
+     "Nel bosco nebbioso la teiera fischia come una nave. L'eco dice dov'è la strada: {A} esce.",
+     "Nel bosco {A} trema dal freddo. La teiera, rossa di zelo, scalda le mani e offre la camomilla."
+    ],
+    "scappa": [
+     "La teiera incontra nel bosco una tazzina scompagnata. Che coppia: {A} non fa il terzo incomodo."
+    ],
+    "ferito": [
+     "La teiera si agita per un lupo nel bosco e il tè bollente finisce sul ginocchio di {A}."
+    ],
+    "male": [
+     "La teiera dice che senza l'acqua di casa non funziona. {A} la riporta in cucina e ci resta."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll vuole il pedaggio. La teiera gli versa il tè delle cinque: lui alza il mignolo, {A} passa.",
+     "Il troll urla. La teiera fischia più forte di lui: si tappa le orecchie e {A} attraversa."
+    ],
+    "scappa": [
+     "Il troll ha trecento tazze e nessuna teiera. Lei non resiste, resta e saluta {A}."
+    ],
+    "ferito": [
+     "La teiera sbuffa vapore contro il troll, il vento gira e {A} ha la faccia da aragosta."
+    ],
+    "male": [
+     "La teiera si incrina per le urla del troll. {A} la riporta subito a casa a cercare la colla."
+    ]
+   }
+  },
+  "Il Bambino col Moccio": {
+   "tag": "r",
+   "bosco": {
+    "ok": [
+     "Il bosco sposta i sentieri. Il bambino lascia una scia appiccicosa: {A} non si perde più.",
+     "Nel bosco {A} è triste. Il bambino offre il suo fazzoletto, il pezzo pulito."
+    ],
+    "scappa": [
+     "Il bambino trova nel bosco folletti che giocano a biglie. Si siede nel cerchio e a {A} fa solo ciao."
+    ],
+    "ferito": [
+     "Il bambino starnutisce addosso a {A} tra gli alberi: raffreddore preso, naso tappato."
+    ],
+    "male": [
+     "Nel bosco arriva la voce della mamma: minestra e raffreddore. {A} riporta il bimbo e non riparte."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll vuole il pedaggio. Vede quel naso che cola, indietreggia e fa largo a {A} da lontano.",
+     "Il troll ha il raffreddore come il bambino. Si soffiano il naso in coro e {A} sfila di lato."
+    ],
+    "scappa": [
+     "Il troll diventa il suo migliore amico di fazzoletti. Il bambino resta e {A} si tiene quello pulito."
+    ],
+    "ferito": [
+     "Il bambino starnutisce addosso al troll, che si ritrae di colpo e calpesta {A}."
+    ],
+    "male": [
+     "Il troll non vuole germi sul ponte. Chiuso per quarantena: {A} accompagna il bimbo a casa."
+    ]
+   }
+  },
+  "L'Alunno in Punizione": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il bosco sposta i sentieri. L'alunno segna col gesso «Non ci ripasso» su ogni albero: {A} esce.",
+     "Nel bosco {A} ha fame. L'alunno tira fuori la merenda nascosta per dopo la punizione."
+    ],
+    "scappa": [
+     "L'alunno trova nel bosco un nascondiglio dai compiti. Ci si barrica dentro, e {A} non lo stana."
+    ],
+    "ferito": [
+     "L'alunno fa una cerbottana nel bosco per i lupi e la pallina di carta centra l'occhio di {A}."
+    ],
+    "male": [
+     "L'alunno ricorda cento pagine di compiti. {A} lo riporta a casa e resta a fargli ripetizioni."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll chiede tre per tre. L'alunno, che l'ha scritto cento volte, urla «Nove!»: {A} ha via libera.",
+     "Il troll fa la faccia cattiva. L'alunno, che ha visto il preside, ride: stupito, fa largo a {A}."
+    ],
+    "scappa": [
+     "Il troll non sa leggere e l'alunno fa il maestro. Resta lì e a {A} mette sette in pagella."
+    ],
+    "ferito": [
+     "L'alunno sfila la sedia al troll per scherzo, ma a sedersi è {A}: che botta al sedere."
+    ],
+    "male": [
+     "Il troll dà cento righe da scrivere per passare. L'alunno scoppia a piangere e {A} lo porta a casa."
+    ]
+   }
+  },
+  "Il Tasso Ladro": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il bosco nasconde l'uscita. Il tasso, esperto in evasioni, scava una galleria: {A} sbuca fuori.",
+     "Il bosco mette tristezza. Il tasso ridà a {A} la merenda che aveva rubato. ¦ Che gesto."
+    ],
+    "scappa": [
+     "Il tasso trova nel bosco la dispensa degli scoiattoli. Lavoro di una vita: a {A} non bada più."
+    ],
+    "ferito": [
+     "Il tasso scava sotto i piedi di {A} per nascondere il bottino: caviglia storta nella buca."
+    ],
+    "male": [
+     "Il tasso ruba a {A} le chiavi di casa e scappa al villaggio. Addio caccia, si rincorre il ladro."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll vuole il pedaggio. Il tasso gli sfila una moneta di tasca e gliela ridà: pagato per {A}!",
+     "Il troll ha una clava che non molla mai. Il tasso gliela ruba: confuso, lui rincorre e {A} attraversa."
+    ],
+    "scappa": [
+     "Il troll ha tasche enormi piene di sorprese. Il tasso ci si tuffa e non riemerge più per {A}."
+    ],
+    "ferito": [
+     "Il troll rincorre il tasso, che passa fra le gambe di {A}: ruzzolone e gomito sbucciato."
+    ],
+    "male": [
+     "Il troll si accorge che gli manca un calzino. Colpa del tasso: in fuga fino a casa, {A} pure."
+    ]
+   }
+  },
+  "Il Ritratto del Bisnonno": {
+   "tag": "",
+   "bosco": {
+    "ok": [
+     "Il bosco mescola le vie. Il bisnonno riconosce la quercia del suo primo bacio: {A} sa dove andare.",
+     "Nel bosco {A} si scoraggia. Il bisnonno racconta che al primo drago scappò pure lui. ¦ Sollievo."
+    ],
+    "scappa": [
+     "Il bisnonno trova nel bosco il ritratto di una dama. Si fa appendere accanto a lei e congeda {A}."
+    ],
+    "ferito": [
+     "Il bisnonno ordina «Petto in fuori!»: {A} obbedisce così bene che viene il torcicollo."
+    ],
+    "male": [
+     "La cornice si imbarca per l'umidità del bosco. {A} rimette il bisnonno sul camino e ci resta."
+    ]
+   },
+   "troll": {
+    "ok": [
+     "Il troll vuole il pedaggio. Il bisnonno lo segue con gli occhi ovunque: agitato, cede il ponte a {A}.",
+     "Il troll ha in casa un chiodo vuoto. Il bisnonno gli spiega come arredare: lui, grato, apre a {A}."
+    ],
+    "scappa": [
+     "Il troll riconosce il bisnonno: giocavano a carte. Parte la rivincita e {A} non aspetta il risultato."
+    ],
+    "ferito": [
+     "Il bisnonno insulta il troll con parole d'epoca e la cornice, agitata, urta il mento di {A}."
+    ],
+    "male": [
+     "Il bisnonno vieta di pagare pedaggi in famiglia. Niente ponte: {A} obbedisce e torna a casa."
+    ]
+   }
+  },
   "Pozione dell'Invisibilità": {
    "tag": "",
    "gigante": {
@@ -11094,6 +16094,567 @@ window.SG_ASTA_DRAGO = {
     ],
     "male": [
      "La strega fa piovere in testa a {A}: l'acqua eterna peggiora tutto e si abbandona l'impresa."
+    ]
+   }
+  },
+  "Pozione dell'Eroe": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante sbarra il passo: {A} beve, fa un discorso da eroe e lui si alza in piedi per rispetto.",
+     "Il gigante non trova più la pecora: {A} beve, scende in un crepaccio e risale con lei in spalla. ¦ Bee."
+    ],
+    "perde": [
+     "Il gigante sogna di fare l'eroe: si infila la boccetta di {A} al collo come una medaglia e va a posare."
+    ],
+    "ferito": [
+     "Il gigante blocca il passo: {A} beve, salta eroicamente sul suo ginocchio e si storce una caviglia."
+    ],
+    "male": [
+     "Il gigante ha mille faccende: {A} beve, le promette tutte eroicamente e resta a spazzare per sempre."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega fa saltellare {A} come un coniglio: un sorso da eroe e torna il passo fiero. ¦ Addio carote.",
+     "La strega fa nascondere {A} sotto ogni tavolo: un sorso di eroismo e si esce col petto in fuori."
+    ],
+    "perde": [
+     "La strega fa piagnucolare {A}: un sorso da eroe e via le lacrime, con l'ultima goccia data a un bimbo."
+    ],
+    "ferito": [
+     "La strega fa miagolare {A}: l'eroismo scaccia il miagolio, ma resta un gran mal di schiena da posa."
+    ],
+    "male": [
+     "La strega fa tremare {A} davanti alle lucertole: l'eroismo finisce e si torna a casa per sempre."
+    ]
+   }
+  },
+  "Pozione della Luce del Sole": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante sonnecchia all'ombra sul passo: {A} fa uscire il sole, lui suda e va a fare il bagno.",
+     "Il gigante ha il bucato fradicio e blocca tutto: {A} gli dà un pezzo di sole e lui stende e ringrazia."
+    ],
+    "perde": [
+     "Il gigante vuole l'estate in casa: prende la boccetta di {A} e l'appende al soffitto."
+    ],
+    "ferito": [
+     "Il gigante sbarra il passo: abbagliato dal sole in boccetta si sbraccia e scotta il naso di {A}."
+    ],
+    "male": [
+     "Il gigante, col sole, si mette la sdraio davanti al sentiero: a {A} tocca tornare a casa."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega chiude {A} in una nuvola grigia: un raggio di sole la sfonda e l'incanto evapora.",
+     "La strega fa battere i denti a {A}: un raggio di sole in bottiglia e i denti tornano buoni."
+    ],
+    "perde": [
+     "La strega fa crescere muffa sulle scarpe di {A}: il sole la asciuga, poi la boccetta tramonta."
+    ],
+    "ferito": [
+     "La strega fa diventare {A} un'ombra pallida: il sole rimette i colori, ma spunta un naso scottato."
+    ],
+    "male": [
+     "La strega spegne il sole di {A} con un tappo: al buio si torna indietro fino alla lanterna di casa."
+    ]
+   }
+  },
+  "Pozione dell'Ombra": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante sbarra il passo: {A} beve, diventa un'ombra piatta e gli scivola via sotto il sedere.",
+     "Il gigante si annoia: con l'ombra {A} fa un coniglio d'ombra sulla roccia e lui lo rincorre oltre i monti."
+    ],
+    "perde": [
+     "Il gigante dorme sul passo: {A} striscia via come ombra, ma la boccetta, che ombra non è, resta lì."
+    ],
+    "ferito": [
+     "Il gigante fa la guardia: {A} passa da ombra, ma sulla sua schiena resta l'impronta di uno stivale."
+    ],
+    "male": [
+     "Il gigante accende una lanterna: l'ombra di {A} si stira fino a casa e non vuole più uscire."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega fa brillare {A} come una lampadina: un sorso di ombra e la luce si spegne a dovere.",
+     "La strega chiama mille corvi su {A}: un sorso di ombra, i corvi non vedono più nessuno e se ne vanno."
+    ],
+    "perde": [
+     "La strega gonfia i capelli di {A}: l'ombra li appiattisce, poi la boccetta si perde nel buio."
+    ],
+    "ferito": [
+     "La strega fa fischiare le ginocchia di {A}: nell'ombra tacciono, ma resta un freddo da cantina."
+    ],
+    "male": [
+     "La strega fa i dispetti a {A}: l'ombra scappa a casa, ci si chiude dentro e la caccia finisce."
+    ]
+   }
+  },
+  "Pozione della Tempesta": {
+   "tag": "r",
+   "gigante": {
+    "ok": [
+     "Il gigante si sdraia sul passo: {A} stappa vento e pioggia e lui corre in grotta a ripararsi.",
+     "Il gigante dorme: la tempesta di {A} gli porta via la coperta e lui la rincorre giù per la valle."
+    ],
+    "perde": [
+     "Il gigante adora i temporali: si prende la boccetta di {A} e la scuote davanti alla finestra."
+    ],
+    "ferito": [
+     "Il gigante blocca il passo: il vento di {A} lo sposta, ma un ramo vola e lascia un bozzo in fronte."
+    ],
+    "male": [
+     "La tempesta di {A} è troppo forte: ombrelli per aria e tutti a casa, pure il gigante."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega appiccica a {A} una nuvola di zanzare: un soffio di tempesta le spazza via tutte.",
+     "La strega fa crescere un cappello a cono in testa a {A}: la tempesta lo strappa e lo porta in cielo."
+    ],
+    "perde": [
+     "La strega lega fiocchi ai capelli di {A}: il vento li sfila, e sfila pure la boccetta."
+    ],
+    "ferito": [
+     "La strega fa starnazzare {A}: il tuono copre il verso, ma restano le orecchie che fischiano."
+    ],
+    "male": [
+     "La strega risponde con un temporale suo: in mezzo a due bufere {A} vola fino al camino di casa."
+    ]
+   }
+  },
+  "Pozione dell'Unicorno": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante sbarra la strada, scontroso: {A} beve, spunta un corno d'oro e lui chiede di accarezzarlo.",
+     "Il gigante ha perso la pecora: il corno da unicorno di {A} la indica come una bussola. ¦ E brilla pure."
+    ],
+    "perde": [
+     "Il gigante colleziona cose magiche: mette la boccetta di {A} sulla mensola, tra un corno e un dado."
+    ],
+    "ferito": [
+     "{A} beve e il corno spunta storto sul naso: il gigante ride e si scansa, ma che prurito!"
+    ],
+    "male": [
+     "Il gigante vuole un unicorno da giardino: {A} galoppa via fino al villaggio senza guardare indietro."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega copre {A} di verruche: un sorso di unicorno e la pelle torna liscia, con un bagliore.",
+     "La strega rende la voce di {A} un gracidio: l'unicorno ci mette la magia buona e torna un bel canto."
+    ],
+    "perde": [
+     "La strega spegne i colori a {A}: l'unicorno li riaccende, ma la boccetta vola via nitrendo."
+    ],
+    "ferito": [
+     "La strega fa starnazzare {A}: l'unicorno guarisce tutto, ma resta un singhiozzo color arcobaleno."
+    ],
+    "male": [
+     "La strega fa incrociare gli occhi a {A}: spunta pure un corno e si corre a casa a farlo vedere. Fine."
+    ]
+   }
+  },
+  "Pozione dell'Oro": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante chiede il pedaggio a manciate: {A} trasforma in oro un sasso e lui fa strada cantando.",
+     "Il gigante conta i sassi sul passo: {A} ne indora uno lontano, lui corre a lucidarlo. ¦ Din."
+    ],
+    "perde": [
+     "Il gigante vuole un dente d'oro: si versa la boccetta di {A} in bocca e sorride a tutti."
+    ],
+    "ferito": [
+     "Il gigante blocca il passo: {A} indora il suo naso, lui ringrazia con un abbraccio che stritola."
+    ],
+    "male": [
+     "Il gigante vuole tutte le pentole d'oro: {A} le indora fino a sera, poi saluta e va a cena a casa."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega fa grigi i capelli di {A}: un goccio d'oro e ritornano biondi come il grano. ¦ Molto chic.",
+     "La strega fa ragliare {A}: la pozione dell'oro dà una voce d'argento, meglio di prima."
+    ],
+    "perde": [
+     "La strega lega {A} con una catena: l'oro la rende molle come pasta, ma la strega si tiene la boccetta."
+    ],
+    "ferito": [
+     "La strega mette a {A} scarpe di piombo: l'oro le rende belle, non leggere, e spuntano vesciche."
+    ],
+    "male": [
+     "La strega fa diventare d'oro i calzoni di {A}: non si cammina più, e si torna a casa a cambiarli."
+    ]
+   }
+  },
+  "Pozione del Gufo Saggio": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante blocca il passo con un indovinello: {A} beve e risponde pure alla domanda dopo. Si passa.",
+     "Il gigante ha mal di testa a forza di pensare: {A} beve e consiglia un pisolino. Lui obbedisce. ¦ Uhu."
+    ],
+    "perde": [
+     "Il gigante vuole diventare sapiente: si scola la boccetta di {A} e va a contare le stelle."
+    ],
+    "ferito": [
+     "Il gigante fa la guardia: il gufo suggerisce la via, ma a {A} il collo continua a girare all'indietro."
+    ],
+    "male": [
+     "Il gigante chiede consiglio: {A} beve, spiega che il tesoro non serve, si convince e torna al nido di casa."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega fa dire a {A} solo sciocchezze: un sorso di saggezza e le frasi tornano sensate. ¦ Uhu.",
+     "La strega fa dimenticare a {A} le tabelline: il gufo saggio le rimette in testa, pure quella del sette."
+    ],
+    "perde": [
+     "La strega confonde la destra e la sinistra di {A}: il gufo rimedia e si porta via la boccetta."
+    ],
+    "ferito": [
+     "La strega fa camminare {A} in tondo: il gufo trova l'uscita, ma restano due occhiaie da civetta."
+    ],
+    "male": [
+     "La strega fa saltellare {A}: il gufo consiglia saggiamente di stare a casa, e l'idea vince."
+    ]
+   }
+  },
+  "Pozione del Vento": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante sbarra il passo con un cappellone: {A} stappa il vento e lui corre dietro al cappello.",
+     "Il gigante gira le girandole sul passo: {A} soffia una folata, lui ne costruisce cento e si sposta."
+    ],
+    "perde": [
+     "Il gigante vuole far volare l'aquilone: prende la boccetta di vento di {A} e corre in cima al monte."
+    ],
+    "ferito": [
+     "Il vento strappa un calzettone al gigante, che finisce sul naso di {A}: starnuti a ripetizione."
+    ],
+    "male": [
+     "Il gigante sfrutta il vento per il mulino: {A} gira con le pale fino a sera e torna a casa."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega incolla una piuma al naso di {A}: un soffio di vento e la piuma vola in un altro regno.",
+     "La strega fa girare attorno a {A} uno sciame di foglie parlanti: il vento le porta a fare due chiacchiere."
+    ],
+    "perde": [
+     "La strega posa un mantello pesante su {A}: il vento lo solleva, ma se ne va anche la boccetta."
+    ],
+    "ferito": [
+     "La strega fa prudere gli occhi di {A}: il vento li rinfresca, ma resta un bel torcicollo."
+    ],
+    "male": [
+     "La strega soffia contro il vento di {A}, che vola sul tetto del fienile di casa e ci resta."
+    ]
+   }
+  },
+  "Pozione dello Scudo": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante lancia sassi sul passo: {A} beve, i sassi rimbalzano sullo scudo magico e lui si stanca.",
+     "Il gigante starnutisce tempeste: dietro lo scudo magico {A} cammina tra le folate e saluta. ¦ Salute."
+    ],
+    "perde": [
+     "Il gigante vuole uno specchio: versa la boccetta di {A} su una roccia, la fa luccicare e si ammira."
+    ],
+    "ferito": [
+     "Il gigante dà un buffetto allo scudo di {A}: regge, ma il contraccolpo lascia il braccio molle."
+    ],
+    "male": [
+     "Lo scudo di {A} è così largo che non passa tra le rocce: non resta che rotolarlo fino a casa."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega lancia bolle stregate su {A}: lo scudo le fa rimbalzare tutte sul suo cappello. Fine fattura.",
+     "La strega punta il dito storto su {A}: con lo scudo il raggio torna indietro e il dito torna dritto."
+    ],
+    "perde": [
+     "La strega fa prudere il naso di {A}: lo scudo la respinge, ma poi la boccetta cade nel pozzo."
+    ],
+    "ferito": [
+     "La strega colpisce {A} con un raggio viola: lo scudo ne devia quasi tutto, resta un mignolo viola."
+    ],
+    "male": [
+     "La strega soffia forte su {A}: dentro lo scudo tondo si rotola a valle come una botte, fino a casa."
+    ]
+   }
+  },
+  "Pozione dell'Ipnosi": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante sbarra il passo: {A} dondola la boccetta, lui fissa e poi cammina da pecora fino al prato.",
+     "Il gigante fa il severo: con l'ipnosi {A} gli suggerisce di ridere e lui ride finché lascia la via."
+    ],
+    "perde": [
+     "Il gigante, ipnotizzato, si tiene la boccetta di {A} come orologio da taschino e va via."
+    ],
+    "ferito": [
+     "Il gigante, ipnotizzato, cammina a occhi chiusi e va a sbattere contro il naso di {A}. ¦ Toc."
+    ],
+    "male": [
+     "{A} dondola la boccetta, si ipnotizza da sé e torna al villaggio credendosi un gallo."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega fa fare a {A} la danza del pollo: l'ipnosi ricorda alle gambe che sono gambe.",
+     "La strega fa dire a {A} «miao»: allo specchio l'ipnosi ripete «niente gatto» e la voce torna."
+    ],
+    "perde": [
+     "La strega lancia un incantesimo a occhi storti: l'ipnosi lo annulla, ma alla strega resta la boccetta di {A}."
+    ],
+    "ferito": [
+     "La strega fa ballare la testa di {A}: l'ipnosi la ferma, ma resta lo sguardo un po' imbambolato."
+    ],
+    "male": [
+     "La strega fissa {A} nella boccetta che dondola e dice «casa»: ci si va canticchiando."
+    ]
+   }
+  },
+  "Pozione del Terremoto": {
+   "tag": "r",
+   "gigante": {
+    "ok": [
+     "Il gigante dorme sul passo: {A} beve, pesta un piede, la terra balla e lui rotola di lato. ¦ Ronf.",
+     "Il gigante gioca a carte e non si sposta: un terremotino di {A} mischia il mazzo e lui corre a contarlo."
+    ],
+    "perde": [
+     "Il gigante adora dondolare: si prende la boccetta di {A} per far ballare la sua montagna come una culla."
+    ],
+    "ferito": [
+     "Il gigante sbarra il passo: il terremoto lo sposta, ma un sassolino lascia a {A} un bernoccolo."
+    ],
+    "male": [
+     "Il gigante ride per il tremolio e vuole il bis: a furia di scosse {A} rotola giù fino al villaggio."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega incolla a {A} un cappello stregato: una scossa al suolo e il cappello salta in aria.",
+     "La strega fa sonnecchiare {A}: il terremoto sveglia tutto, pure la strega, che cade dalla sedia."
+    ],
+    "perde": [
+     "La strega lega {A} con fili magici: la scossa li spezza, ma la boccetta finisce in una crepa."
+    ],
+    "ferito": [
+     "La strega fa impigliare {A} in un roveto: la scossa lo scioglie, ma resta un tremolio alle gambe."
+    ],
+    "male": [
+     "La strega manda {A} a zonzo: il terremoto apre un fosso davanti, l'unica strada è verso casa."
+    ]
+   }
+  },
+  "Pozione dei Sette Desideri": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante blocca il passo: {A} desidera una torta per lui, e lui siede da un lato a mangiarla.",
+     "Il gigante ha perso il calzino fortunato: {A} lo desidera indietro, ecco il calzino, e il passo si apre."
+    ],
+    "perde": [
+     "Il gigante chiede se può provarci: {A} gli passa la boccetta e lui usa gli altri sei per i suoi."
+    ],
+    "ferito": [
+     "Il gigante si sposta come desiderato, ma lancia una ciabatta e sulla testa di {A} spunta un bozzo."
+    ],
+    "male": [
+     "{A} desidera un bel letto morbido, e lo trova subito: nella propria casa. La caccia finisce lì."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega fa crescere orecchie da coniglio a {A}: basta desiderare orecchie normali, ed eccole.",
+     "La strega fa piovere cipolle su {A}: un desiderio e diventano confetti. La strega mastica amaro."
+    ],
+    "perde": [
+     "La strega fa sbuffare {A} fumo: il primo desiderio rimedia, gli altri sei se li prende lei."
+    ],
+    "ferito": [
+     "La strega fa parlare {A} a sillabe: il desiderio aggiusta quasi tutto, resta la «ci» che fischia."
+    ],
+    "male": [
+     "La strega suggerisce di desiderare una zuppa calda di casa: {A} ci casca e si ritrova a tavola."
+    ]
+   }
+  },
+  "Pozione della Luna Piena": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante dorme di traverso: {A} stappa, spunta la luna, lui la crede formaggio e sale a cercarla.",
+     "Il gigante ha paura del buio: la luna piena nella boccetta di {A} illumina il passo e lui si sposta."
+    ],
+    "perde": [
+     "Il gigante sogna la luna: appende la boccetta di {A} sopra il suo letto e la saluta ogni sera."
+    ],
+    "ferito": [
+     "Il gigante guarda la luna a bocca aperta, indietreggia e pesta l'alluce di {A}."
+    ],
+    "male": [
+     "La luna piena fa ululare il gigante tutta la notte: {A} non resiste e torna a dormire a casa."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega spegne il sorriso di {A}: sotto la luna piena spunta una serenata e il sorriso torna.",
+     "La strega fa addormentare {A} di giorno: la luna piena porta una notte lampo e al mattino tutto è a posto."
+    ],
+    "perde": [
+     "La strega toglie a {A} il colorito: la luna lo restituisce, poi la boccetta vola in cielo."
+    ],
+    "ferito": [
+     "La strega fa parlare {A} sottovoce: la luna rimedia, ma parte un singhiozzo che ulula."
+    ],
+    "male": [
+     "La strega chiude {A} in un sogno: con la luna piena si sogna il letto di casa, e ci si va."
+    ]
+   }
+  },
+  "Pozione dell'Agilità": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante agita le braccia sul passo: {A} schiva ogni manata a saltelli e gli passa sotto il gomito.",
+     "Il gigante dorme con un piede su e uno giù: {A} attraversa saltando da dito a dito, come un gatto."
+    ],
+    "perde": [
+     "Il gigante vuole fare l'acrobata: si prende la boccetta di {A} e va a fare la verticale sulla vetta."
+    ],
+    "ferito": [
+     "Il gigante blocca il passo: {A} fa una capriola sopra il suo braccio e atterra su una caviglia."
+    ],
+    "male": [
+     "{A} salta il gigante con tanta agilità che fa un triplo salto fino a casa, applausi compresi."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega lancia lacci stregati a {A}: agile come una lontra, ci sguscia in mezzo e si libera.",
+     "La strega fa piovere bucce di banana attorno a {A}: l'agilità le evita tutte, e scivola la strega."
+    ],
+    "perde": [
+     "La strega incolla le ginocchia di {A}: l'agilità le slega, ma la boccetta sfugge tra le gambe."
+    ],
+    "ferito": [
+     "La strega annoda le braccia di {A} come spaghetti: l'agilità le scioglie, un gomito resta lento."
+    ],
+    "male": [
+     "La strega fa fare a {A} salti a molla: ci si allontana troppo e si atterra nel giardino di casa."
+    ]
+   }
+  },
+  "Pozione Sciogli-Fatture": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante è di pietra per un incantesimo e sbarra il passo: {A} lo scioglie e lui corre a sgranchirsi.",
+     "Una fattura fa ballare il gigante sul passo: {A} gli versa una goccia e lui crolla su una roccia."
+    ],
+    "perde": [
+     "Il gigante ha una fattura al naso: {A} gli versa tutta la boccetta, lui respira e saluta."
+    ],
+    "ferito": [
+     "Il gigante si scioglie di colpo e cade in avanti: la sua nasata lascia a {A} un bel bernoccolo."
+    ],
+    "male": [
+     "Liberato dalla fattura, il gigante vuole raccontare cent'anni di sonno: {A} scappa verso casa."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega lega a {A} una catena di carta stregata: una goccia e gli anelli si sfaldano tutti.",
+     "La strega mette a {A} le orecchie di coniglio: la pozione le scioglie come zucchero in un tè. ¦ Puf."
+    ],
+    "perde": [
+     "La strega fa parlare {A} al contrario: la pozione rimedia fino all'ultima goccia. Boccetta finita."
+    ],
+    "ferito": [
+     "La strega intreccia sette fatture su {A}: la pozione ne scioglie sei, resta un singhiozzino."
+    ],
+    "male": [
+     "La strega scioglie anche la pozione: senza rimedio {A} se ne torna a casa, a farsi coccolare."
+    ]
+   }
+  },
+  "Pozione del Ruggito": {
+   "tag": "r",
+   "gigante": {
+    "ok": [
+     "Il gigante gioca a fare l'orco: {A} ruggisce così forte che lui si nasconde dietro un abete.",
+     "Il gigante dorme come un sasso: un ruggito di {A} e lui corre a chiudere il gatto in casa."
+    ],
+    "perde": [
+     "Il gigante vuole ruggire ai nipotini: prende la boccetta di {A} e va a fare il leone."
+    ],
+    "ferito": [
+     "Il gigante sbarra la via: {A} ruggisce, lui fa un salto e la scossa fa battere i denti."
+    ],
+    "male": [
+     "Il ruggito di {A} sveglia un leone di pietra che vuole giocare: si va al villaggio e ci si resta."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega fa uscire squittii da {A}: un ruggito li copre e la strega scappa via sulla scopa.",
+     "La strega chiude {A} in una ragnatela magica: un ruggito e i fili si staccano da soli."
+    ],
+    "perde": [
+     "La strega fa belare {A}: il ruggito scaccia la pecora, ma la boccetta rotola giù per la collina."
+    ],
+    "ferito": [
+     "La strega mette a {A} un cappello stretto: col ruggito salta via, ma la voce resta roca."
+    ],
+    "male": [
+     "La strega tira fuori una gabbia per leoni: {A}, per non entrarci, ripara di corsa a casa."
+    ]
+   }
+  },
+  "Pozione della Calamita": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante sbarra il passo: {A} beve, diventa calamita e gli sfila l'elmo di ferro, che lui rincorre.",
+     "Il gigante ha perso le chiavi: {A}, calamita vivente, gliele ripesca tra i sassi e lui fa strada."
+    ],
+    "perde": [
+     "Il gigante vuole raccogliere i suoi chiodi: si tiene la boccetta calamitata di {A} in tasca."
+    ],
+    "ferito": [
+     "Il gigante dorme: la pozione richiama tutte le sue forchette sul sedere di {A}."
+    ],
+    "male": [
+     "La calamita di {A} attira la carriola del gigante: ci si finisce dentro e si scende filati fino a casa."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega fa volare via le scarpe di {A}: un sorso di calamita e i chiodi le richiamano ai piedi.",
+     "La strega fa sparire l'anello di {A}: la calamita lo richiama, insieme al cucchiaino della strega."
+    ],
+    "perde": [
+     "La strega attacca a {A} un campanello: la calamita lo stacca, ma ci resta appiccicata la boccetta."
+    ],
+    "ferito": [
+     "La strega nasconde i bottoni di {A}: la calamita li richiama, insieme a tre pentole sulla schiena."
+    ],
+    "male": [
+     "La strega spinge {A} avanti senza freni: la calamita tira indietro, fino al cancello di casa."
     ]
    }
   },
@@ -12219,6 +17780,534 @@ window.SG_ASTA_DRAGO = {
     ]
    }
   },
+  "Pozione del Caffè": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante russa di traverso sul passo: {A} gli versa il caffè sul labbro e lui scatta a fare ginnastica.",
+     "Il gigante sbadiglia sul sentiero: {A} gli offre il caffè, lui dice «grazie» e corre a rifare il letto."
+    ],
+    "perde": [
+     "Il gigante senza colazione annusa l'aroma, svuota la boccetta di {A} e chiede pure il cornetto."
+    ],
+    "ferito": [
+     "Il gigante dorme: {A} beve il caffè, trema tanto da inciampare nella barba di lui e si sbuccia il naso."
+    ],
+    "male": [
+     "Il gigante beve il caffè e vuole chiacchierare fino a lunedì: {A} saluta la caccia e va a casa."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega fa addormentare {A} a metà passo: un sorso di caffè e gli occhi si spalancano. ¦ Aaah.",
+     "La strega fa parlare {A} come una moviola: col caffè le parole tornano al galoppo e l'incanto si rompe."
+    ],
+    "perde": [
+     "La strega fa sognare {A} in piedi: il caffè sveglia tutto, poi la boccetta si vuota nella tazza."
+    ],
+    "ferito": [
+     "La strega fa cadere {A} dal sonno: il caffè rimedia, ma restano le ginocchia che ballano."
+    ],
+    "male": [
+     "La strega fa venire a {A} un sonno da orso: un caffè solo non basta, si va a casa sotto le coperte."
+    ]
+   }
+  },
+  "Pozione del Raffreddore Finto": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante vuole giocare a tutti i costi: {A} tossisce finto e lui scappa per non ammalarsi.",
+     "Il gigante sbarra il passo: {A} fa un finto etcì da attore e lui corre a prendere la sciarpa."
+    ],
+    "perde": [
+     "Il gigante vuole saltare il lavoro: si prende la boccetta di {A} e si mette a letto col termometro."
+    ],
+    "ferito": [
+     "Il gigante premuroso infila {A} sotto un piumone enorme: ne escono due guance che scottano."
+    ],
+    "male": [
+     "Il gigante, preoccupato, riporta {A} fino a casa in braccio, col brodino. Caccia finita."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega lancia una febbre stregata a {A}: il raffreddore finto copre tutto e la febbre si offende.",
+     "La strega fa parlare {A} con la voce di un corvo: tossendo per finta il corvo vola via dalla gola."
+    ],
+    "perde": [
+     "La strega crede al finto malanno di {A}, ruba la boccetta per curarsi e scappa. ¦ Etcì."
+    ],
+    "ferito": [
+     "La strega mette a {A} il naso a patata: col finto starnuto torna sottile, ma resta rosso."
+    ],
+    "male": [
+     "La strega ordina riposo assoluto: {A}, per non rovinare la recita, va a casa a letto davvero."
+    ]
+   }
+  },
+  "Pozione della Fame da Lupo": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante blocca il passo con una montagna di pane: {A} beve, se la sbafa a morsi e si apre la strada.",
+     "Il gigante fa la pentola gigante di polenta: {A} si offre assaggiatore e, finita quella, lui va a letto."
+    ],
+    "perde": [
+     "Il gigante si mette a tavola: trova la boccetta di {A}, la beve e va a svuotare il suo frigorifero."
+    ],
+    "ferito": [
+     "Il gigante sbarra la strada con una torta: {A} la spazzola e riparte col bruciore di stomaco."
+    ],
+    "male": [
+     "La fame da lupo porta {A} di corsa a cena al villaggio: altro che tesoro, c'è il bis. Caccia finita."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega toglie a {A} ogni voglia di cibo: un sorso e torna un appetito da lupo, pure per i cavoletti.",
+     "La strega chiude la bocca di {A} con un lucchetto di marzapane: la fame da lupo lo sgranocchia in un boccone."
+    ],
+    "perde": [
+     "La strega fa parlare {A} di dieta: la fame la zittisce e la boccetta finisce ingoiata con la mela."
+    ],
+    "ferito": [
+     "La strega fa singhiozzare {A}: mangiando come un lupo il singhiozzo passa, resta il mal di pancia."
+    ],
+    "male": [
+     "La strega prepara un arrosto a casa di {A}: con quella fame non c'è fattura che tenga, si torna."
+    ]
+   }
+  },
+  "Pozione della Risata Contagiosa": {
+   "tag": "r",
+   "gigante": {
+    "ok": [
+     "Il gigante fa il serio e non lascia passare: {A} ride, ride anche lui e si piega in due. Via!",
+     "Il gigante piange per un sasso nella scarpa: la risata di {A} lo contagia e il sasso non fa più male."
+    ],
+    "perde": [
+     "Il gigante vuole far ridere la moglie: si tiene la boccetta di {A} e corre in cima al monte."
+    ],
+    "ferito": [
+     "Il gigante ride tanto da dare una manata a terra: {A} rimbalza e si ritrova con la schiena a pezzi."
+    ],
+    "male": [
+     "La risata arriva fino al villaggio: {A} corre a ridere in piazza e della caccia non parla più."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega fa piangere {A} senza motivo: due risate a crepapelle e le lacrime si asciugano.",
+     "La strega lancia il broncio a {A}: la risata contagia pure lei e la fattura le scappa di mano."
+    ],
+    "perde": [
+     "La strega pizzica la lingua di {A}: la risata la guarisce e la strega ride con la boccetta in tasca."
+    ],
+    "ferito": [
+     "La strega fa venire a {A} un singhiozzo da asino: ridendo passa, ma le guance fanno male."
+    ],
+    "male": [
+     "La strega ride così tanto che invita {A} a cena: si mangia, si ride e si resta a dormire. Caccia chiusa."
+    ]
+   }
+  },
+  "Pozione dei Baffi": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante fa il serio e vieta il passo: {A} sfoggia baffi a manubrio e lui chiede come si fanno.",
+     "Il gigante ha il naso che cola e sta di traverso: {A} gli presta i baffi come fazzoletto. ¦ Lui ringrazia."
+    ],
+    "perde": [
+     "Il gigante vuole un'aria distinta: si spalma tutta la pozione di {A} sotto il naso e va allo specchio."
+    ],
+    "ferito": [
+     "Il gigante afferra i baffi di {A} come un manubrio: un bel giro di giostra e il labbro resta gonfio."
+    ],
+    "male": [
+     "I baffi di {A} crescono fino al villaggio: tocca seguirli per arrotolarli, e lì si resta."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega scrive «guardami il naso» sul labbro di {A}: i baffi coprono la scritta e se ne ride.",
+     "La strega fa sparire la bocca di {A}: spuntano due baffi enormi e sotto la bocca torna a sorridere."
+    ],
+    "perde": [
+     "La strega fa starnazzare {A}: i baffi fanno il solletico al becco e portano via la boccetta."
+    ],
+    "ferito": [
+     "La strega chiude il naso di {A} con una molletta magica: i baffi la sfilano, restano pizzichi."
+    ],
+    "male": [
+     "La strega fa crescere a {A} i baffi fino ai piedi: ci si inciampa e la strada di casa è la più corta."
+    ]
+   }
+  },
+  "Pozione Arcobaleno": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante dorme sul passo: {A} stappa un arcobaleno e lui lo segue a cercare la pentola d'oro.",
+     "Il gigante ha la giornata grigia: {A} gli dipinge il cielo a sette colori e lui sorride e si sposta."
+    ],
+    "perde": [
+     "Il gigante vuole un arcobaleno sopra casa: si prende la boccetta di {A} e la va a piantare."
+    ],
+    "ferito": [
+     "Il gigante insegue l'arcobaleno a occhi in su e pesta un piede di {A}. ¦ Con lo stivale."
+    ],
+    "male": [
+     "L'arcobaleno di {A} finisce in piazza al villaggio, con pentola di minestrone: ci si ferma lì."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega tinge di grigio le cose attorno a {A}: l'arcobaleno le rivernicia e la strega si nasconde.",
+     "La strega fa sbuffare {A} fumo nero: un arcobaleno dal naso e l'incanto scoppia in sette colori."
+    ],
+    "perde": [
+     "La strega spegne il buonumore di {A}: l'arcobaleno lo riaccende, poi si porta via la boccetta."
+    ],
+    "ferito": [
+     "La strega lancia a {A} macchie grigie: la pozione le colora, ma adesso prudono da matti."
+    ],
+    "male": [
+     "La strega fa piovere fino a sera: {A} insegue l'arcobaleno che porta fino alla porta di casa."
+    ]
+   }
+  },
+  "Pozione delle Api": {
+   "tag": "r",
+   "gigante": {
+    "ok": [
+     "Il gigante blocca il passo: {A} libera le api, lui fugge sul monte agitando il cappello. ¦ Bzzz.",
+     "Il gigante sogna il miele ma non ne trova: le api di {A} lo guidano all'alveare e il passo è libero."
+    ],
+    "perde": [
+     "Il gigante è apicoltore nell'anima: prende la boccetta di {A} e porta lo sciame al suo giardino."
+    ],
+    "ferito": [
+     "Il gigante sbarra la strada: le api di {A} lo cacciano, ma una torna indietro e lascia un pizzico sul naso."
+    ],
+    "male": [
+     "Le api inseguono pure chi le ha liberate: {A} si chiude in casa e di draghi non vuole più sapere."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega appiccica a {A} un campanello che suona: le api ci ronzano dentro e il campanello si stacca.",
+     "La strega fa addormentare {A}: il ronzio di cento api sveglia meglio di un gallo. La fattura scappa."
+    ],
+    "perde": [
+     "La strega fa crescere una rosa sul naso di {A}: le api la portano via, boccetta e tutto."
+    ],
+    "ferito": [
+     "La strega cosparge {A} di zucchero stregato: le api lo ripuliscono, con un solo pizzico di saluto."
+    ],
+    "male": [
+     "La strega veste {A} da fiore: lo sciame insegue il costume fino a casa e non lascia più uscire."
+    ]
+   }
+  },
+  "Pozione della Gommapiuma": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante agita il suo bastone sul passo: {A} beve, i colpi rimbalzano sulla gommapiuma e si passa.",
+     "Il gigante ha sonno e vuole un cuscino: {A} trasforma una roccia in gommapiuma e lui ci crolla."
+    ],
+    "perde": [
+     "Il gigante vuole un divano morbido: si versa la boccetta di {A} sul sasso preferito e ci si allunga."
+    ],
+    "ferito": [
+     "Il gigante abbraccia {A} di gommapiuma: la forma torna, ma resta un bozzo sul fianco."
+    ],
+    "male": [
+     "Il gigante usa {A} come cuscino per la sua siesta di un mese: poi si scappa fino a casa."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega chiude {A} dentro una statua di legno: la gommapiuma la rende molle e si esce sbadigliando.",
+     "La strega incolla pietre in tasca a {A}: con un goccio diventano cuscinetti leggeri. ¦ Puf."
+    ],
+    "perde": [
+     "La strega rende rigido il collo di {A}: la gommapiuma lo ammorbidisce e la boccetta rimbalza via."
+    ],
+    "ferito": [
+     "La strega lancia spine addosso a {A}: la gommapiuma le assorbe quasi tutte, una punge ancora."
+    ],
+    "male": [
+     "La strega fa soffiare un vento: {A}, di gommapiuma, rimbalza fino al divano di casa. Fine."
+    ]
+   }
+  },
+  "Pozione del Mal di Mare": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante sbarra il passo: {A} gli fa bere il mal di mare, lui si stende e libera la via.",
+     "Il gigante fa il dondolo sul ponte: la pozione di {A} gli rivolta lo stomaco e scende di corsa."
+    ],
+    "perde": [
+     "Il gigante vuole fare il marinaio: prende la boccetta di {A} e va a cercare una nave."
+    ],
+    "ferito": [
+     "Il gigante ha il mal di mare e barcolla: casca e una sua scarpa ammacca il piede di {A}."
+    ],
+    "male": [
+     "La pozione fa girare la testa anche a {A}: si barcolla fino al villaggio e ci si sdraia."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega fa volteggiare {A} come una trottola: il mal di mare viene a lei, e la trottola si ferma.",
+     "La strega fa dondolare {A} senza fine: col mal di mare il dondolio si vergogna e smette. ¦ Uff."
+    ],
+    "perde": [
+     "La strega fa ballare {A}: il mal di mare ferma i piedi e la boccetta rotola giù in un torrente."
+    ],
+    "ferito": [
+     "La strega mette a {A} scarpe saltellanti: la nausea le calma, ma la testa gira ancora un po'."
+    ],
+    "male": [
+     "La strega mette {A} su una sedia a dondolo stregata: tra onde finte si arriva fino al camino di casa."
+    ]
+   }
+  },
+  "Pozione del Compleanno": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante sbarra il passo tutto solo: {A} annuncia che è il suo compleanno e lui va a preparare la festa.",
+     "Il gigante mette il broncio: {A} fa apparire una torta, lui soffia sulle candeline e sorride."
+    ],
+    "perde": [
+     "Il gigante vuole un compleanno ogni giorno: si tiene la boccetta di {A} e va a comprare i palloncini."
+    ],
+    "ferito": [
+     "Il gigante sente «compleanno» e tira le orecchie a {A} cento volte: restano lunghe fino a sera."
+    ],
+    "male": [
+     "Il gigante organizza una festa infinita: {A} balla, mangia tre fette di torta e torna a casa."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega mette a {A} il muso lungo: arrivano torta e coro, e a soffiare le candeline torna il sorriso.",
+     "La strega fa parlare {A} in gracchi: tutti cantano «tanti auguri» e la voce torna, intonata."
+    ],
+    "perde": [
+     "La strega fa invecchiare {A} di dieci anni: la torta rimedia, ma la strega si mangia la boccetta."
+    ],
+    "ferito": [
+     "La strega lancia il mal di pancia a {A}: la festa lo scaccia, ma la torta lo richiama un pochino."
+    ],
+    "male": [
+     "La strega organizza la festa a casa di {A}: con la torta in tavola, chi ci pensa più al tesoro?"
+    ]
+   }
+  },
+  "Pozione della Schiuma": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante sporco di fango chiude il passo: {A} gli fa un bagno di schiuma e lui corre a profumarsi.",
+     "Il gigante dorme: {A} riempie il passo di schiuma, lui nuota nel sonno e galleggia da un'altra parte."
+    ],
+    "perde": [
+     "Il gigante vuole il bagnetto coi paperi: rovescia tutta la boccetta di {A} nel lago."
+    ],
+    "ferito": [
+     "Il gigante blocca la strada: {A} lo insapona, lui starnuta e una bolla finisce dritta in un occhio. ¦ Brucia."
+    ],
+    "male": [
+     "La schiuma di {A} cresce fino alle nuvole: galleggiando si arriva sul tetto di casa, e si resta lì."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega tinge {A} di inchiostro stregato: tre strofinate di schiuma e torna il colore di sempre.",
+     "La strega fa il prurito a {A} in testa: uno shampoo di schiuma lava via il prurito e l'incanto."
+    ],
+    "perde": [
+     "La strega unge di grasso le dita di {A}: la schiuma lava, ma la boccetta scivola nel pozzo."
+    ],
+    "ferito": [
+     "La strega mette a {A} un cappello di lana stregato: la schiuma lo lava, ma ora pizzica il collo."
+    ],
+    "male": [
+     "La strega copre {A} di melassa: serve tanta di quella schiuma che si finisce a mollo nella tinozza di casa."
+    ]
+   }
+  },
+  "Pozione del Cavolfiore": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante odia il cavolfiore: {A} ne fa spuntare uno enorme sul passo e lui scappa a gambe levate.",
+     "Il gigante ha perso la merenda: {A} gli fa crescere un cavolfiore grande come un pero e lui si siede."
+    ],
+    "perde": [
+     "Il gigante è goloso di gratin: si tiene la boccetta di {A} per il suo campo di cavoli."
+    ],
+    "ferito": [
+     "Il gigante sbarra il passo: un cavolfiore enorme rotola giù e finisce sull'alluce di {A}. ¦ Ahia."
+    ],
+    "male": [
+     "Il gigante vuole tutto il cavolfiore cucinato: {A} lo porta a casa e spignatta fino a primavera."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega fa crescere a {A} un naso di legno: un sorso, spunta un cavolfiore e il naso cade via.",
+     "La strega lancia una cantilena a {A}: un cavolfiore appare davanti alla bocca e la canzone si ferma."
+    ],
+    "perde": [
+     "La strega fa starnutire {A} petali: il cavolfiore li ferma, poi la strega si cuoce la boccetta."
+    ],
+    "ferito": [
+     "La strega fa spuntare un corno a {A}: la pozione lo trasforma in cavolfiore, ma prude da matti."
+    ],
+    "male": [
+     "La strega lancia un cavolo stregato a {A}: ora è così grosso che a mangiarlo a casa serve un anno."
+    ]
+   }
+  },
+  "Pozione delle Mani Appiccicose": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante dorme con la corda del ponte in mano: {A} la sfila senza far rumore, con le dita a ventosa.",
+     "Il gigante sbarra il passo: {A} si arrampica sulla roccia come un geco e gli passa sopra la testa. ¦ Ciao."
+    ],
+    "perde": [
+     "Il gigante gioca a fare il geco: si strofina tutta la boccetta di {A} sui palmi e scala il monte."
+    ],
+    "ferito": [
+     "Il gigante dorme: a {A} si incolla una mano alla sua barba, e a furia di tirare duole il polso."
+    ],
+    "male": [
+     "Il gigante stringe la mano a {A} e non si stacca: si va a vivere in piazza, addio drago."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega fa volare via il cappello di {A}: le dita appiccicose lo afferrano al volo. La fattura sbuffa.",
+     "La strega fa cadere tutto a {A}: con le mani a colla non scivola più nemmeno un cucchiaio. ¦ Ciac."
+    ],
+    "perde": [
+     "La strega scuote le mani di {A}: la colla magica rimedia, ma la boccetta resta appiccicata al tavolo."
+    ],
+    "ferito": [
+     "La strega fa tremare le dita di {A}: incollate tra loro si calmano, ma a staccarle bruciano."
+    ],
+    "male": [
+     "La strega fa piovere piume su {A}: le dita a colla le prendono tutte, e si va a casa nel pollaio."
+    ]
+   }
+  },
+  "Pozione dell'Imitazione": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante blocca il passo: {A} lo imita gesto per gesto, lui si spaventa di sé e si fa da parte.",
+     "Il gigante gioca a fare il pappagallo: {A} imita il suo sbadiglio finché lui si addormenta."
+    ],
+    "perde": [
+     "Il gigante vuole imitare il gallo per svegliarsi: prende la boccetta di {A} e va sul tetto."
+    ],
+    "ferito": [
+     "Il gigante fa la linguaccia: {A} la imita, il vento gela la lingua e resta la zeppola."
+    ],
+    "male": [
+     "{A} imita il gigante così bene che la gigantessa confonde i due: dopo cena si va dritti a casa."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega fa zoppicare {A}: imitando una persona che cammina bene, le gambe copiano e guariscono.",
+     "La strega attacca il singhiozzo a {A}: un'imitazione così precisa che il singhiozzo torna da lei."
+    ],
+    "perde": [
+     "La strega fa belare {A}: imitandone la voce si torna come prima, ma la strega si tiene la boccetta."
+    ],
+    "ferito": [
+     "La strega fa la vocina a {A}: imitando un tenore la voce torna, ma il collo fa un po' male."
+    ],
+    "male": [
+     "La strega grida «vai a casa!»: {A} ripete «vai a casa» così bene che si convince e ci va."
+    ]
+   }
+  },
+  "Pozione della Neve": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante sta di traverso sudando: {A} fa nevicare, lui ride e corre a fare un pupazzo di neve.",
+     "Il gigante blocca il passo: {A} fa nevicare sul sentiero, lui lo crede inverno e va in letargo."
+    ],
+    "perde": [
+     "Il gigante vuole fare la slitta: svuota tutta la boccetta di {A} sul pendio e parte urlando «iuhu»."
+    ],
+    "ferito": [
+     "Il gigante adora le palle di neve: una bella grossa lascia a {A} le orecchie ghiacciate."
+    ],
+    "male": [
+     "La neve di {A} cresce fino al ginocchio del gigante: si torna indietro fino al camino di casa."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega fa fumare le guance di {A}: una spruzzata di neve e il rosso torna fresco come il latte.",
+     "La strega fa parlare {A} a vampate: un fiocco di neve sulla lingua e le parole escono calme, a puntino."
+    ],
+    "perde": [
+     "La strega accende un fuocherello sul naso di {A}: la neve lo spegne, fino all'ultimo fiocco in boccetta."
+    ],
+    "ferito": [
+     "La strega fa sudare {A} come un fornaio: la neve rinfresca, ma resta un naso gelato che cola."
+    ],
+    "male": [
+     "La strega fa bollire {A} dal caldo: la neve esagera, e una palla gigante rotola fino al portone di casa."
+    ]
+   }
+  },
+  "Pozione dell'Equilibrio": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante dorme sul bordo del burrone: {A} cammina sul suo braccio disteso senza traballare.",
+     "Il gigante gioca a fare la bilancia: {A} resta su un piede sul suo dito e vince il passaggio."
+    ],
+    "perde": [
+     "Il gigante vuole camminare sulla fune: prende la boccetta di {A} e va al circo."
+    ],
+    "ferito": [
+     "Il gigante scuote il passo: {A} non cade, ma resta con una caviglia che fa cric."
+    ],
+    "male": [
+     "Il gigante nomina {A} equilibrista di casa: si va al villaggio a tenere pile di piatti."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega fa barcollare {A} come una barca: un sorso di equilibrio e le gambe tornano salde.",
+     "La strega fa ruotare tutto attorno a {A}: l'equilibrio tiene al centro, e la fattura casca per terra."
+    ],
+    "perde": [
+     "La strega fa piegare {A} di lato: l'equilibrio raddrizza, ma la boccetta cade di tasca nel pozzo."
+    ],
+    "ferito": [
+     "La strega fa inciampare {A} su niente: l'equilibrio rimedia, ma resta un alluce gonfio."
+    ],
+    "male": [
+     "La strega lancia una fune stregata fino al villaggio: {A} ci cammina sopra con tanta grazia e addio drago."
+    ]
+   }
+  },
   "Pozione del Singhiozzo": {
    "tag": "r",
    "gigante": {
@@ -13307,6 +19396,567 @@ window.SG_ASTA_DRAGO = {
      "La strega fa frullare le gambe di {A}: la bava esagera e a passo di lumaca si rincasa."
     ]
    }
+  },
+  "Pozione della Voce da Papera": {
+   "tag": "r",
+   "gigante": {
+    "ok": [
+     "Il gigante sbarra il passo: {A} beve e fa «qua qua», lui ride così tanto che rotola di lato.",
+     "Il gigante cerca la sua paperella di legno: con la voce da papera {A} gliela fa ritrovare. ¦ Qua."
+    ],
+    "perde": [
+     "Il gigante vuole comandare le papere: prende la boccetta di {A} e corre allo stagno a fare «qua»."
+    ],
+    "ferito": [
+     "Il gigante lancia pane alle papere: {A} fa «qua» e si prende un panino secco sul naso."
+    ],
+    "male": [
+     "Uno stormo di papere sente la voce di {A} e scatta l'adozione: si va a vivere allo stagno. Addio drago."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega fa parlare {A} con voce di gigante: il «qua» la rimpicciolisce e torna la voce di sempre.",
+     "La strega fa ragliare {A}: un bel «qua» litiga col raglio e dopo un minuto se ne vanno tutti e due."
+    ],
+    "perde": [
+     "La strega ruba le vocali di {A}: una papera le riporta e per compenso nuota via con la boccetta."
+    ],
+    "ferito": [
+     "La strega fa cantare {A} come all'opera: un «qua» ferma l'acuto, ma resta un gran mal di gola."
+    ],
+    "male": [
+     "La strega risponde «qua» a ogni «qua» di {A}: la gara dura tre giorni, poi si va a casa senza voce."
+    ]
+   }
+  },
+  "Pozione del Ricciolo": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante ha la testa lucida e piange: {A} gli regala un ricciolo e lui corre a mostrarlo alla mamma.",
+     "Il gigante blocca il passo: {A} fa arricciare la sua barba a molle e lui ci gioca. Via libera."
+    ],
+    "perde": [
+     "Il gigante vuole farsi la permanente: si rovescia la boccetta di {A} in testa e va dal barbiere."
+    ],
+    "ferito": [
+     "Il gigante tira un ricciolo di {A} come una molla: torna indietro e lascia il naso rosso."
+    ],
+    "male": [
+     "I riccioli di {A} si attorcigliano a un albero: si aspetta lì che tornino lisci, e addio drago."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega liscia i capelli di {A} con la colla: un ricciolo spunta, poi tutta la chioma rimbalza.",
+     "La strega fa parlare {A} in linea retta, noiosissimo: un ricciolo sulla lingua e le frasi ballano."
+    ],
+    "perde": [
+     "La strega fa crescere peli alle orecchie di {A}: il ricciolo li arrotola via, boccetta compresa."
+    ],
+    "ferito": [
+     "La strega mette a {A} una treccia magica: il ricciolo la scioglie, ma il collo resta storto."
+    ],
+    "male": [
+     "La strega arriccia il sentiero di {A} come un truciolo: gira e rigira, si arriva al portone di casa."
+    ]
+   }
+  },
+  "Tisana Fredda": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante ha caldo e sbarra il passo: {A} gli offre tisana gelata e lui, felice, va all'ombra.",
+     "Il gigante dorme con la bocca aperta: {A} gli versa la tisana fredda sulla lingua e lui si gira. ¦ Brr."
+    ],
+    "perde": [
+     "Il gigante scopre che la tisana fredda è il suo gusto preferito: si porta via la bottiglia di {A}."
+    ],
+    "ferito": [
+     "Il gigante beve la tisana e rabbrividisce: la sua scossa fa cadere una pigna in testa a {A}."
+    ],
+    "male": [
+     "Il gigante dice che va calda: {A} torna al villaggio a scaldarla e, col fuoco acceso, ci resta."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega fa fumare le orecchie di {A}: un sorso fresco e il fumo si spegne con un sospiro.",
+     "La strega fa agitare {A} come un coniglio: la tisana fredda calma tutto, pure il codino stregato."
+    ],
+    "perde": [
+     "La strega fa sudare {A}: la tisana rinfresca, ma la strega se la mette nel suo frigo."
+    ],
+    "ferito": [
+     "La strega mette a {A} la lingua che scotta: la tisana la spegne, ma ora si parla con la zeppola."
+    ],
+    "male": [
+     "La strega fa venire a {A} il raffreddore: la tisana fredda peggiora tutto, si torna a letto."
+    ]
+   }
+  },
+  "Pozione del Dito Luminoso": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante cerca il calzino sotto il letto: {A} accende il dito e glielo trova. Lui si scansa felice.",
+     "Il gigante sbarra il passo al buio: {A} accende il dito luminoso come un faro e lui, abbagliato, si sposta."
+    ],
+    "perde": [
+     "Il gigante vuole una lucina per leggere: tiene la boccetta di {A} nel suo libro di fiabe."
+    ],
+    "ferito": [
+     "Il gigante crede che il dito di {A} sia una lucciola e chiude la mano: resta un dito schiacciato."
+    ],
+    "male": [
+     "Il dito luminoso di {A} indica la strada di casa: è così chiara che ci si va senza pensarci."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega tinge di nero i denti di {A}: un raggio dal dito luminoso e tornano bianchissimi.",
+     "La strega chiude {A} in un armadio stregato: il dito fa luce, si trova la maniglia e si esce."
+    ],
+    "perde": [
+     "La strega spegne gli occhi di {A}: il dito rimedia, ma la boccetta, al buio, sparisce."
+    ],
+    "ferito": [
+     "La strega fa gonfiare un pollice a {A}: il dito luminoso lo sgonfia, ma resta il formicolio."
+    ],
+    "male": [
+     "La strega manda falene su quel dito acceso: sono così tante che {A} vola fino alla lampada di casa."
+    ]
+   }
+  },
+  "Pozione del Rossetto": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante fa il broncio sul passo: {A} mette il rossetto, gli stampa un bacio sul ginocchio e lui ride.",
+     "Il gigante si trucca per un appuntamento: {A} gli presta il rossetto e lui va di corsa al ballo."
+    ],
+    "perde": [
+     "La gigantessa passa di lì, si prende il rossetto di {A} e il gigante le va dietro. Passo libero."
+    ],
+    "ferito": [
+     "Il gigante ride del rossetto e dà una pacca sulla spalla: {A} resta con la spalla che scricchiola."
+    ],
+    "male": [
+     "Il gigante vuole un truccatore fisso: {A} se la svigna fino a casa, col rossetto ancora sulle labbra."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega sbianca le labbra di {A}: il rossetto le colora e torna pure il sorriso di prima.",
+     "La strega chiude la bocca di {A} col cemento magico: un velo di rossetto e si riapre con uno schiocco."
+    ],
+    "perde": [
+     "La strega fa parlare {A} a sbuffi: il rossetto ferma tutto, ma la strega se lo mette lei."
+    ],
+    "ferito": [
+     "La strega fa nascere baffi a {A}: il rossetto li scioglie, ma il labbro prude fino a sera."
+    ],
+    "male": [
+     "La strega fa baciare a {A} ogni cosa: il rossetto finisce e si va a casa a baciare il cuscino."
+    ]
+   }
+  },
+  "Pozione delle Lenticchie": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante blocca il passo affamato: {A} fa apparire un paiolo di lenticchie e lui ci si tuffa dentro.",
+     "Il gigante conta le monete: {A} gli offre lenticchie, lui le crede soldini e le porta in banca."
+    ],
+    "perde": [
+     "Il gigante fa il cenone di Capodanno: si tiene la boccetta di {A} per le lenticchie di famiglia."
+    ],
+    "ferito": [
+     "Il gigante sbarra la via: {A} gli tende un piatto, il piatto pesa e scotta un po' le dita."
+    ],
+    "male": [
+     "Le lenticchie sono tante che {A} rinuncia al tesoro: torna a casa a mangiarle con calma."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega fa parlare {A} di povertà: un cucchiaio di lenticchie e la sfortuna se ne va. ¦ Din.",
+     "La strega fa tremare di freddo {A}: un piatto caldo di lenticchie e il tremolio finisce."
+    ],
+    "perde": [
+     "La strega fa perdere l'appetito a {A}: le lenticchie lo riportano e la strega si prende la boccetta."
+    ],
+    "ferito": [
+     "La strega cambia i bottoni di {A} in sassi: le lenticchie li rifanno, ma resta il mal di pancia."
+    ],
+    "male": [
+     "La strega allunga la mano sulle lenticchie di {A}: per salvarle si corre a mangiarle a casa propria."
+    ]
+   }
+  },
+  "Pozione del Mal di Testa": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante sbarra il passo cantando a squarciagola: {A} stappa, lui tace, si tiene la testa e se ne va.",
+     "Il gigante vuole giocare a tamburi: col mal di testa di {A} dice «meglio un pisolino» e sgombera la via."
+    ],
+    "perde": [
+     "Il gigante vuole una scusa per non andare al lavoro: tiene la boccetta di {A} per ogni lunedì."
+    ],
+    "ferito": [
+     "Il gigante ha la testa che gli scoppia e si siede di colpo: la scossa fa girare la testa a {A}."
+    ],
+    "male": [
+     "Il mal di testa è contagioso: il gigante va a dormire e {A} pure, ma a casa, nel suo letto."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega fa cantare {A} a ripetizione: un mal di testa lampo, zitti tutti, e la canzone finisce.",
+     "La strega fa fare a {A} capriole: la testa gira, ci si siede e la fattura cade dal cappello."
+    ],
+    "perde": [
+     "La strega manda fischi nelle orecchie di {A}: la pozione li copre, poi la boccetta esplode. Pum."
+    ],
+    "ferito": [
+     "La strega fa suonare campanelle in testa a {A}: smettono, ma resta un bernoccolo che dondola."
+    ],
+    "male": [
+     "La strega fa parlare {A} in coro: il mal di testa è tale che si torna al silenzio di casa."
+    ]
+   }
+  },
+  "Pozione dell'Applauso": {
+   "tag": "r",
+   "gigante": {
+    "ok": [
+     "Il gigante blocca il passo: {A} fa partire un applauso, lui fa l'inchino e scivola di lato.",
+     "Il gigante canta stonato: {A} scatena un applauso, lui va a fare il bis in tutta la valle."
+    ],
+    "perde": [
+     "Il gigante vuole sentirsi amato: tiene la boccetta di {A} per applaudirsi ogni sera."
+    ],
+    "ferito": [
+     "Il gigante, emozionato, batte le mani troppo forte: l'onda d'aria sbatte {A} contro un sasso."
+    ],
+    "male": [
+     "L'applauso di {A} attira la banda del villaggio: tutti a casa in corteo, a festeggiare."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega fa nascondere {A} dietro un velo di vergogna: un applauso e il velo vola via.",
+     "La strega parla e parla su {A}: parte un applauso, lei si inchina e dimentica la fattura."
+    ],
+    "perde": [
+     "La strega spegne l'entusiasmo di {A}: l'applauso lo riaccende, ma la boccetta vola tra la folla."
+    ],
+    "ferito": [
+     "La strega fa tremare le mani di {A}: applaudendo si fermano, ma ora bruciano i palmi."
+    ],
+    "male": [
+     "La strega chiede il bis: {A}, per non fermare l'applauso, batte le mani fino a casa."
+    ]
+   }
+  },
+  "Pozione dell'Odore di Pane": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante sbarra il passo: {A} stappa odore di pane caldo e lui corre dal fornaio di là dal monte.",
+     "Il gigante dorme di traverso: {A} gli fa annusare il pane, lui rotola nel sonno verso la cucina."
+    ],
+    "perde": [
+     "Il gigante chiude gli occhi, annusa e dice «casa»: si tiene la boccetta di {A} per le sere tristi."
+    ],
+    "ferito": [
+     "Il gigante sogna un panino e, al profumo, dà un morsetto al gomito di {A}: resta lo stampo dei denti."
+    ],
+    "male": [
+     "L'odore di pane è così buono che {A} lo segue fino al forno del villaggio. E lì si ferma."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega fa puzzare di muffa {A}: un soffio di pane caldo e la muffa scappa, vergognandosi.",
+     "La strega mette a {A} il muso lungo: un profumo di pane caldo e il sorriso torna subito."
+    ],
+    "perde": [
+     "La strega fa starnazzare {A}: col pane si calma, ma le oche della strega si mangiano la boccetta."
+    ],
+    "ferito": [
+     "La strega mette a {A} il naso tappato: il profumo di pane lo apre, ma fa gorgogliare la pancia."
+    ],
+    "male": [
+     "La strega apre un forno fantasma: {A} segue il profumo fino a casa, dove la nonna aspetta."
+    ]
+   }
+  },
+  "Pozione della Statua": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante cerca i viandanti: {A} si fa statua di marmo, lui passa oltre e il sentiero resta libero.",
+     "Il gigante gioca alle belle statuine: {A} beve e non muove un sopracciglio. Lui perde e si sposta."
+    ],
+    "perde": [
+     "Il gigante vuole un giardino da re: si tiene la boccetta di {A} per farsi un monumento."
+    ],
+    "ferito": [
+     "Il gigante scambia la statua di {A} per un attaccapanni: il cappello pesa e il collo scricchiola."
+    ],
+    "male": [
+     "La statua di {A} regge troppo bene: quando si scioglie è notte e c'è solo la strada di casa."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega fa tremare {A} senza sosta: un sorso di statua ferma tutto, anche l'incantesimo.",
+     "La strega lancia il solletico a {A}: la statua non ride e la strega, delusa, si arrende."
+    ],
+    "perde": [
+     "La strega fa saltare i piedi di {A}: la statua li ferma, ma la boccetta cade dalle dita di marmo."
+    ],
+    "ferito": [
+     "La strega fa parlare {A} a raffica: la statua tace, ma una mascella resta un po' dura."
+    ],
+    "male": [
+     "La strega tiene la statua di {A} come soprammobile: quando si scioglie, la caccia è finita da un pezzo."
+    ]
+   }
+  },
+  "Latte Quasi Fresco": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante non si muove perché il suo gattino piange: {A} gli dà il latte e tutti fanno strada.",
+     "Il gigante ha il peperoncino in bocca e strilla: {A} gli versa il latte e lui, grato, lascia il passo."
+    ],
+    "perde": [
+     "Il gigante assaggia il latte di {A}, lo mette in un barattolo per fare il formaggio e se ne va."
+    ],
+    "ferito": [
+     "Il gigante sputa il latte acido: {A} vola in un cespuglio di ortiche ed esce con le bolle sul naso."
+    ],
+    "male": [
+     "Il gigante pretende il latte fresco fresco: {A} va a cercare una mucca a casa e ci resta a cena."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega brucia la lingua di {A}: un goccio di latte e il fuoco si spegne, con baffo bianco.",
+     "La strega fa arrabbiare {A} per niente: un latte tiepido dal vasetto e torna il buonumore."
+    ],
+    "perde": [
+     "La strega fa miagolare {A}: un goccio di latte e torna la voce, ma il gatto nero scappa con la bottiglia."
+    ],
+    "ferito": [
+     "La strega pizzica la gola di {A}: il latte aiuta, ma ogni tanto scappa ancora un miagolio."
+    ],
+    "male": [
+     "La strega fa cagliare il latte e la pancia di {A}: si corre al bagno di casa. La caccia è finita."
+    ]
+   }
+  },
+  "Pozione delle Guance Rosse": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante è di guardia: {A} accende due guance rosso fuoco, lui crede che scottino e si scansa.",
+     "Il gigante timido sbarra il passo: {A} arrossisce più di lui, lui ride e si sente meno solo. Passo libero."
+    ],
+    "perde": [
+     "Il gigante vuole fare colpo sulla gigantessa: si versa la boccetta di {A} sulle guance."
+    ],
+    "ferito": [
+     "Il gigante crede che le guance di {A} siano mele: un pizzicotto lascia il segno fino a domani."
+    ],
+    "male": [
+     "Il gigante vuole fare la marmellata con quelle guance di mela: {A} se la svigna fino a casa."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega sbianca {A} come un fantasma: un sorso e tornano le guance rosee e il buonumore.",
+     "La strega fa ragliare {A}: le guance si accendono per la vergogna e il raglio scappa via."
+    ],
+    "perde": [
+     "La strega spaventa {A} finché sbianca: la pozione ridà colore, poi la strega ruba il resto."
+    ],
+    "ferito": [
+     "La strega mette a {A} un velo verde in faccia: il rosso lo scaccia, ma restano le orecchie calde."
+    ],
+    "male": [
+     "La strega fa arrossire {A} così forte che per la timidezza ci si chiude in camera. A casa."
+    ]
+   }
+  },
+  "Pozione della Goccia al Naso": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante blocca il passo: {A} fa cadere una goccia enorme dal naso e lui scappa per non bagnarsi.",
+     "Il gigante ha le labbra secche come sabbia: la goccia al naso di {A} fa da pozzo e lui ringrazia."
+    ],
+    "perde": [
+     "Il gigante vuole innaffiare i fiori: si prende la boccetta di {A} e va a gocciolare sull'orto."
+    ],
+    "ferito": [
+     "Il gigante offre a {A} un fazzoletto grande come un lenzuolo: ci si inciampa e il mento paga."
+    ],
+    "male": [
+     "La goccia di {A} diventa un torrente: tocca seguirlo, e il torrente porta dritto al mulino di casa."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega chiude il naso di {A} con la cera: la goccia magica la scioglie e il naso respira.",
+     "La strega accende scintille sotto il naso di {A}: una goccia caduta al momento giusto le spegne."
+    ],
+    "perde": [
+     "La strega fa parlare {A} col naso: la goccia lava tutto e la boccetta finisce nel fazzoletto."
+    ],
+    "ferito": [
+     "La strega fa fiorire il naso di {A}: la goccia annaffia il fiore fino a farlo cadere, resta il prurito."
+    ],
+    "male": [
+     "La strega si offende per la goccia sul suo tappeto e rispedisce {A} a casa con la scopa."
+    ]
+   }
+  },
+  "Pozione dei Calzini Asciutti": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante ha i piedi nel torrente e non si muove: {A} gli asciuga i calzini e lui va a camminare.",
+     "Il gigante si lamenta dei calzini bagnati: con due gocce di {A} tornano soffici e lui fa strada. ¦ Ahh."
+    ],
+    "perde": [
+     "Il gigante ha un intero bucato fradicio: si tiene la boccetta di {A} e corre a stendere."
+    ],
+    "ferito": [
+     "Il gigante, felice, si toglie il calzino asciutto per farlo annusare a {A}. Un colpo al naso."
+    ],
+    "male": [
+     "Il gigante vuole tutti i suoi calzini asciutti: sono cento, e {A} torna a casa a stenderli."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega fa piovere nelle scarpe di {A}: con la pozione i calzini tornano secchi. La fattura sbuffa.",
+     "La strega fa starnutire {A} per i piedi freddi: calzini caldi e asciutti, lo starnuto si spegne."
+    ],
+    "perde": [
+     "La strega allaga gli stivali di {A}: la pozione li asciuga, ma la boccetta cola a picco nella pozzanghera."
+    ],
+    "ferito": [
+     "La strega mette a {A} un calzino stregato: la pozione lo calma, ma il tallone prude ancora."
+    ],
+    "male": [
+     "La strega fa bagnare tutto il bosco: l'unico posto asciutto è il camino di {A}. Ci si va."
+    ]
+   }
+  },
+  "Pozione del Ballo del Mattone": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante è fermo sul passo: {A} balla il lento su una sola mattonella, lui piange di nostalgia e va.",
+     "Il gigante ha una festa e non sa ballare: {A} gli mostra il mattone e lui va a provarlo sul monte."
+    ],
+    "perde": [
+     "Il gigante, romantico, si tiene la boccetta di {A} per invitare la gigantessa alla sagra."
+    ],
+    "ferito": [
+     "Il gigante vuole ballare con {A}: un passo sbagliato, due alluci pestati e si riparte zoppicando."
+    ],
+    "male": [
+     "Il gigante non smette più di ballare il lento: {A} volteggia fino al villaggio e lì rimane."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega fa saltare {A} come un grillo: un lento sulla mattonella e i salti si fermano. ¦ Pian pianino.",
+     "La strega fa girare {A} all'impazzata: il ballo del mattone è così lento che la fattura si annoia."
+    ],
+    "perde": [
+     "La strega agita le gambe di {A}: il mattone le calma e la strega, ballando, ruba la boccetta."
+    ],
+    "ferito": [
+     "La strega incolla i piedi di {A} a una mattonella: ballando si staccano, resta un callo."
+    ],
+    "male": [
+     "La strega vuole far correre {A} fino all'alba: col mattone si va così piano che si arriva solo a casa."
+    ]
+   }
+  },
+  "Pozione del Sussurro": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante non riesce a dormire sul passo: {A} gli sussurra una favola e lui crolla col pollice in bocca.",
+     "Il gigante fa il guardiano: {A} sussurra un segreto, lui si sporge ad ascoltare e libera il passo."
+    ],
+    "perde": [
+     "Il gigante vuole fare l'amico riservato: prende la boccetta di {A} per spettegolare a bassa voce."
+    ],
+    "ferito": [
+     "Il gigante sussurra in risposta: è un uragano, {A} ruzzola nel fosso e si sbuccia il gomito."
+    ],
+    "male": [
+     "Il gigante non sente e dice «parla più forte!»: {A} non ci riesce e se ne torna a casa."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega fa urlare {A} per ogni cosa: un sussurro e il baccano finisce. La strega ringrazia.",
+     "La strega fa dire a {A} solo «boh»: sussurrando, la parola magica arriva piano e l'incanto cade."
+    ],
+    "perde": [
+     "La strega lancia un frastuono in testa a {A}: il sussurro lo calma, ma la boccetta resta a lei."
+    ],
+    "ferito": [
+     "La strega fa gridare a {A} senza pause: il sussurro frena, ma resta la voce arrochita."
+    ],
+    "male": [
+     "La strega crede che {A} sussurri male di lei e, offesa, rispedisce tutti a casa con la scopa."
+    ]
+   }
+  },
+  "Pozione della Buona Notte": {
+   "tag": "",
+   "gigante": {
+    "ok": [
+     "Il gigante gioca a rincorrere i viandanti: {A} gli dice «buona notte» e lui si infila il pigiama.",
+     "Il gigante fa la guardia: {A} dice «buona notte» e lui chiede il bacio della mamma."
+    ],
+    "perde": [
+     "Il gigante soffre d'insonnia: si scola la boccetta di {A} e russa prima di dire grazie."
+    ],
+    "ferito": [
+     "Il gigante augura buona notte a {A} e rimbocca così stretto che al risveglio il collo è tutto storto."
+    ],
+    "male": [
+     "La buona notte funziona troppo bene anche su {A}: si sbadiglia fino a casa e lì si spegne la luce."
+    ]
+   },
+   "fattura": {
+    "ok": [
+     "La strega fa camminare da sole le gambe di {A}: un «buona notte» e si addormentano tutte e due.",
+     "La strega fa parlare {A} di notte e di giorno: la buona notte zittisce tutto e la strega sbadiglia."
+    ],
+    "perde": [
+     "La strega fa strillare {A}: la buona notte spegne gli strilli, ma la strega la usa per sé."
+    ],
+    "ferito": [
+     "La strega fa venire a {A} il singhiozzo: la pozione lo addormenta, ma adesso russa fortissimo."
+    ],
+    "male": [
+     "La strega augura la buona notte a {A}: per educazione si va a dormire a casa, caccia conclusa."
+    ]
+   }
   }
  },
  "senza": {
@@ -13792,22 +20442,28 @@ window.SG_ASTA_MONDI.drago = {
   "chiude": 0.65,
   "peso": {
    "pochi": {
-    "arma": 0.629,
-    "cavalcatura": 1.053,
-    "compagno": 1.384,
-    "pozione": 1.174
+    "arma": 0.621,
+    "rifugio": 1.1,
+    "trasporto": 1.47,
+    "compagno": 1.352,
+    "cavalcatura": 1.058,
+    "pozione": 1.209
    },
    "medi": {
-    "arma": 0.843,
-    "cavalcatura": 0.999,
-    "compagno": 1.239,
-    "pozione": 1.158
+    "arma": 0.845,
+    "rifugio": 1.3,
+    "trasporto": 1.08,
+    "compagno": 1.257,
+    "cavalcatura": 0.99,
+    "pozione": 1.148
    },
    "tanti": {
-    "arma": 0.975,
-    "cavalcatura": 0.924,
-    "compagno": 1.269,
-    "pozione": 1.071
+    "arma": 0.958,
+    "rifugio": 1.01,
+    "trasporto": 1.25,
+    "compagno": 1.261,
+    "cavalcatura": 0.891,
+    "pozione": 1.13
    }
   },
   "fasi": 10,
