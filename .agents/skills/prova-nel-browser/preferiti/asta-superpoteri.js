@@ -319,7 +319,7 @@
   // se3 Chi lo vede (solo coi file del gioco, niente ganci): IL PAPPONE sì, un profilo qualsiasi e un ospite no; ospitata da lui la giocano tutti.
   COPIONE.aggiungi("se3", { nome: "🦸 In prova: I Superpoteri lo vede solo IL PAPPONE; gli altri lo giocano se ospita lui", fai: async function () {
     var x = [], IMPS = { formato: "temi", tema: "superpoteri", crediti: 15, round: "normali", maledetta: false };
-    function chips(w) { return qa(w, ".cat-chip").filter(visibile).map(function (c) { return c.textContent.replace(/✓/g, "").trim(); }).filter(function (n) { return /Superpoteri|Pirati|Gladiatori|Marte/.test(n) || (w.SG_ASTA_TEMI || []).some(function (y) { return n.indexOf(y.nome) >= 0; }); }); }   // (📦 quelli in prova hanno solo la scheda finché non si scelgono)
+    function chips(w) { return qa(w, ".cat-chip").filter(visibile).map(function (c) { return c.textContent.replace(/✓/g, "").trim(); }).filter(function (n) { return /Superpoteri|Pirati|Gladiatori|Marte|Dinosauri/.test(n) || (w.SG_ASTA_TEMI || []).some(function (y) { return n.indexOf(y.nome) >= 0; }); }); }   // (📦 quelli in prova hanno solo la scheda finché non si scelgono)
     async function alleRegole(w, nomi) {   // la tessera, «Su questo telefono», i nomi, «Avanti ▶»: le regole (crediti, round, tema)
       var tess = await W.aspetta(function () { return A.tessera(w, "L'Asta"); }, 6000); if (!tess) no("non trovo la tessera (" + nomi[0] + "): «" + T(w).slice(0, 200) + "»");
       tess.click(); await W.dorme(400);
