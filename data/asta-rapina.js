@@ -157,7 +157,7 @@
         { nome: "Quello che Fa Foto al Cibo", emoji: "🍝" },
         { nome: "Il Tifoso Sfegatato", emoji: "📣" },
         { nome: "L'Influencer in Diretta", emoji: "🤳", f: "social" },
-        { nome: "Quello che Inciampa Sempre", emoji: "🩹" },
+        { nome: "Quello che Inciampa Sempre", emoji: "🤕" },
         { nome: "Il Nostalgico degli Anni Ottanta", emoji: "🕺" },
         { nome: "Quello che Litiga col Navigatore", emoji: "🧭" },
         { nome: "Il Superstizioso", emoji: "🧿" },

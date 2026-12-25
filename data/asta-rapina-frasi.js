@@ -5791,7 +5791,7 @@ window.SG_ASTA_RAPINA = {
       male: ["La maestra di canto riconosce in tv l'acuto stonato, dà l'indirizzo e la polizia arresta {A} a lezione."] } },
     "Costume da Pizza": { blocco: {
       ok: ["È ora di cena: davanti alla pizza gigante l'agente ha fame, fa passare {A} e va a mangiare. ¦ Margherita, per la precisione.",
-        "{A}, vestito da pizza, dà volantini agli automobilisti: l'agente, stufo, ordina di andare via subito."],
+        "Da pizza gigante {A} dà volantini agli automobilisti: l'agente, stufo, ordina di andare via subito."],
       perde: ["{A} passa il blocco, ma un cane si innamora della fetta e se ne porta via metà: il costume è da buttare."],
       ferito: ["Al blocco un peperone di stoffa si stacca da {A} e dentro c'è una mazzetta: si corre via, ma ora indagano."],
       male: ["L'agente chiede di che pizzeria è: {A} ne inventa una, ma lui in zona le conosce tutte. Cena in cella."] },
@@ -6784,7 +6784,7 @@ window.SG_ASTA_RAPINA = {
         "I cani non vogliono attraversare la strada di notte: la squadra li segue altrove e l'aiuola di {A} si salva."],
       perde: ["Il comune accende i nuovi lampioni della rotatoria: nell'aiuola ormai si vede tutto e {A} scappa via."],
       ferito: ["Fuggendo dalle torce {A} lascia tra le margherite la carta d'identità: ora gli agenti hanno il nome."],
-      male: ["I fari delle volanti girano intorno alla rotatoria e illuminano {A} in piedi fra i fiori: arresto."] } },
+      male: ["I fari delle volanti girano intorno alla rotatoria e illuminano {A} in mezzo ai fiori: arresto."] } },
     "Dietro la Lavagna": { perquisizione: {
       ok: ["Sotto la lavagna spuntano due scarpe, ma l'agente si ricorda della sua maestra e non osa guardare {A}. ¦ Trauma delle elementari.",
         "La lavagna è piena di problemi di matematica: gli agenti la evitano per paura, e {A} passa la verifica. ¦ Le frazioni fanno paura a tutti."],

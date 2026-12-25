@@ -5020,7 +5020,7 @@ window.SG_ASTA_ZOMBIE = {
       male: ["Un sospiro di {A} rimbomba nell'eco del pozzo: gli zombie si buttano giù e non c'è dove andare."] } },
     "Dietro la Tenda della Doccia": { notte: {
       ok: ["Dietro la tenda {A} dorme in piedi nella vasca, con i piedi nascosti dal bordo: nessuno zombie controlla.",
-        "Plic, plic: la doccia che perde copre il russare di {A}, nascosto dietro la tenda."],
+        "Plic, plic: la doccia che perde copre il russare di {A} dietro la tenda."],
       perde: ["{A} si appoggia alla tenda nel sonno e tira giù tutto, bastone compreso: il nascondiglio non c'è più."],
       ferito: ["Sul piatto della doccia bagnato {A} scivola nel cuore della notte e batte il gomito."],
       male: ["I piedi spuntano sotto la tenda, come nei film: uno zombie li nota e si porta via {A}. Fine."] },
