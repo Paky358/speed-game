@@ -253,10 +253,7 @@
     return conta.racconti + " racconti, " + conta.slide + " slide avanti e indietro: in alto sempre lo stato di prima del fatto (" + conta.dentro + " ritirati alla slide dopo, " + conta.ammaccate + " ammaccate col 🔎, " + conta.duelli + " slide dell'ultima volata, " + conta.bar + " paddock), mai una scritta dello zombie";
   } });
 
-  async function caricaTema(w) {
-    var fs = ["data/asta-scuderia.js", "data/asta-scuderia-frasi.js"];
-    for (var i = 0; i < fs.length; i++) await new Promise(function (si) { var e = w.document.createElement("script"); e.src = "/" + fs[i] + "?" + Date.now(); e.onload = e.onerror = si; w.document.head.appendChild(e); });
-    if (!w.SG_ASTA_SCUDERIA) no("il tema della scuderia non si carica");
+  async function caricaTema() {   // 📦 (25 dic 2026) la storia arriva da sola quando il tema si sceglie
   }
 
   // ---- stesso telefono: dall'home fino all'asta ----

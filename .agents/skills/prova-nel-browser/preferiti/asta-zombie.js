@@ -1,7 +1,7 @@
 // =========================================================================================================================
 // 🧟 L'Asta · Sopravvivenza Zombie: il racconto di sopravvivenza al posto del voto (3 dic 2026). Si carica dopo preferiti/asta.js
 // (la spia pa: le regole della prova in w.__imp).
-// zb0 Senza telefoni: le frasi di tutti i 400 oggetti del tema (ogni emergenza, ogni esito) e 3.000 racconti col motore vero
+// zb0 Senza telefoni: le frasi di tutti i 600 oggetti del tema (ogni emergenza, ogni esito) e 3.000 racconti col motore vero
 //     (dal 3 dic 2026 sera anche gli eventi rari: le loro frasi, quanto spesso capitano, mai nelle prime due fasi, l'oggetto rubato
 //     che passa davvero nello zaino dell'altro, il duello dell'elicottero che chiude il racconto)
 //     (in 2, 3, 4, 6, 8 e 10, kit a caso dal tema): nessun errore, niente {A} rimasti, sempre un vincitore, la classifica giusta.
@@ -258,7 +258,7 @@
   } });
 
   // ===================================================================== zb0
-  COPIONE.aggiungi("zb0", { nome: "🧟 Le frasi dei 400 oggetti e 3.000 racconti col motore vero", fai: async function () {
+  COPIONE.aggiungi("zb0", { nome: "🧟 Le frasi dei 600 oggetti e 3.000 racconti col motore vero", fai: async function () {
     var X = await datiGioco(), tm = X.tema, F = X.F, POSTI = ["arma", "rifugio", "trasporto", "compagno"];
     var EM = { arma: ["orda"], rifugio: ["notte", "assedio"], trasporto: ["fuga"], compagno: ["fame", "ferita", "panico"] };
     var ES = { arma: ["ok", "perde", "ferito", "male"], rifugio: ["ok", "perde", "ferito", "male"], trasporto: ["ok", "perde", "ferito", "male"], compagno: ["ok", "scappa", "ferito", "male"] };
@@ -273,7 +273,7 @@
         }); });
       }); });
     });
-    if (n !== 400) no("gli oggetti del tema sono " + n + " (attesi 400)");
+    if (n !== 600) no("gli oggetti del tema sono " + n + " (attesi 600)");
     // 🛒🚁 le frasi degli eventi rari: tutte le liste che il motore usa, con {A} e {B}, corte come le altre
     var EV = F.eventi || {}, I = EV.incontro || {}, D = EV.duello || {}, liste = [], nEv = 0;
     liste.push(["incontro.intro", I.intro], ["incontro.allea", I.allea]);
@@ -594,7 +594,7 @@
   COPIONE.aggiungi("zb5", { nome: "🧟 I temi per tutti: Zombie e il Colpo in Banca (la scelta nel ⚙️), la regola vecchia della pizza gioca Zombie; i temi in prova li vede solo IL PAPPONE", fai: async function () {
     var x = [], IMPP = { formato: "temi", tema: "pizza", crediti: 15, round: "normali", maledetta: false };
     function chipTemi(w) {   // i temi che si possono scegliere nel ⚙️ (le chip coi nomi dei temi)
-      var nomi = (w.SG_ASTA_TEMI || []).map(function (t) { return t.nome; });
+      var nomi = (w.SG_ASTA_TEMI || []).map(function (t) { return t.nome; }).concat("Pirati");
       return qa(w, ".cat-chip").filter(function (c) { return visibile(c) && nomi.some(function (n) { return c.textContent.indexOf(n) >= 0; }); }).map(function (c) { return c.textContent.replace(/✓/g, "").trim(); });
     }
     function dueTemi(ch) { return ch.length === 4 && /Zombie/.test(ch[0]) && /Colpo in Banca/.test(ch[1]) && /La Scuderia/.test(ch[2]) && /I Naufraghi/.test(ch[3]); }   // (lo zombie per primo: è quello di partenza)
@@ -653,12 +653,12 @@
     if (!(K.SGCuore && K.SGCuore.eProprietario && K.SGCuore.eProprietario())) no("il telefono di IL PAPPONE non lo riconosce come proprietario");
     var ch0 = chipTemi(K); if (!dueTemi(ch0)) no("IL PAPPONE vede i temi: " + ch0.join(", "));
     x.push("IL PAPPONE: " + ch0.join(" e "));
-    // 4) un tema in prova (la pizza): lo vede solo IL PAPPONE
-    K = await W.apriTel("IL PAPPONE", { x: 370, pa: true, soloVisibili: true, prima: function (w) { w.__astaTemiInProva = ["pizza"]; } });
+    // 4) un tema in prova (i Pirati): lo vede solo IL PAPPONE
+    K = await W.apriTel("IL PAPPONE", { x: 370, pa: true, soloVisibili: true, prima: function (w) { w.__astaTemiInProva = ["pirati"]; } });
     senzaAnimazioni(K);
     await alleRegole(K, ["IL PAPPONE", "Giulia"]);
     var chK = chipTemi(K); if (chK.length !== 5) no("IL PAPPONE col tema in prova vede " + chK.length + " temi: " + chK.join(", ") + " (è il proprietario: " + !!(K.SGCuore && K.SGCuore.eProprietario && K.SGCuore.eProprietario()) + ")");
-    var B = await W.apriTel("Bea", { x: 555, pa: true, soloVisibili: true, prima: function (w) { w.__astaTemiInProva = ["pizza"]; } });   // (un telefono nuovo: Paky ha una partita online da riprendere)
+    var B = await W.apriTel("Bea", { x: 555, pa: true, soloVisibili: true, prima: function (w) { w.__astaTemiInProva = ["pirati"]; } });   // (un telefono nuovo: Paky ha una partita online da riprendere)
     senzaAnimazioni(B);
     await alleRegole(B, ["Bea", "Giulia"]);
     var chB = chipTemi(B); if (!dueTemi(chB)) no("Bea col tema in prova vede: " + chB.join(", "));
