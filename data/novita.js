@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 807,
+    data: "25 dicembre 2026",
+    titolo: "🏦 L'Asta, Colpo in Banca: 150 carte in ogni round",
+    descrizione: [
+      "200 carte nuove con le loro storie: ora sono 600, centocinquanta tra menti, travestimenti, fughe e nascondigli.",
+      "Dalla campionessa di poker alla zia dei proverbi, dal costume da pizza alla mucca, dalla villa sul lago alla fila alle poste: ogni colpo è ancora più vario."
+    ]
+  },
+  {
     v: 806,
     data: "25 dicembre 2026",
     titolo: "🧟 L'Asta, Sopravvivenza Zombie: 150 carte in ogni round",
