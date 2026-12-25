@@ -3838,7 +3838,7 @@ window.SG_ASTA_PIRATI = {
           "{A} fa la voce del Commodoro nel megafono: i rivali nascondono le mani e si tuffano."],
         perde: ["{A} strilla così forte sui rivali che il megafono salta di mano e finisce in mare a fare glu glu."],
         ferito: ["Il megafono fa scappare i rivali, ma a {A} resta una voce da paperella fino a domani."],
-        male: ["{A} urla nel megafono «abbandonare la nave!» ai rivali, ma ci casca per primo il suo stesso piede: splash."]
+        male: ["{A} urla nel megafono «abbandonare la nave!» ai rivali, e obbediscono anche le sue gambe: splash."]
       },
       mostro: {
         ok: ["Il mostro stringe la nave: {A} gli urla «la cena è in tavola!», e lui molla e corre via.",
@@ -4173,7 +4173,7 @@ window.SG_ASTA_PIRATI = {
       mostro: {
         ok: ["Il mostro stringe la nave: {A} agita la bacchetta, lui dondola i tentacoli a tempo e molla.",
           "{A} dirige una ninna nanna con la bacchetta: il mostro sbadiglia, si addormenta e scivola via dalla nave."],
-        perde: ["Il mostro prende la bacchetta per grattarsi l'orecchio e la tiene: {A} dirige a mani nude."],
+        perde: ["Il mostro prende la bacchetta per grattarsi l'orecchio e la tiene: {A} dirige con le dita."],
         ferito: ["Il mostro molla sul gran finale, ma un tentacolo batte il tempo sulla testa di {A}."],
         male: ["Il mostro ha un coro di balene senza direttore: {A} accetta il posto. ¦ Applausi ogni sera."]
       } },
@@ -6323,7 +6323,7 @@ window.SG_ASTA_MONDI.pirati = {
   finale: "mappa",   // chi resta alla fine trova il tesoro grazie alla sua mappa (le frasi «finale» dell'oggetto)
   inc: { arma: "arma", comp: "ciurma" },
   duello: { tipo: "capitani", nome: "Il duello dei capitani", e: "🏴‍☠️", corsa: "nave", scaletta: "arma" },
-  N: {"ok":{"A":0.9,"B":0.62,"C":0.34,"":0.3},"male":{"A":0.02,"B":0.1,"C":0.22,"":0.34},"ferito":0.1,"sale":0.035,"pesante":0.08,"rumore":2,"attSceso":0.5,"pesoBase":0.5,"pesoForza":0.08,"pesoAtt":0.45,"quanti":0.85,"grazia":2,"maledetta":1,"graziaPochi":3,"quantiDopo":0.8,"libero":0.25,"folla":8,"saleFolla":0.047,"chiude":0.65,"peso":{"pochi":{"arma":0.69,"rifugio":1.1,"trasporto":1.47,"compagno":0.9},"medi":{"arma":0.72,"rifugio":1.3,"trasporto":1.08,"compagno":0.99},"tanti":{"arma":0.88,"rifugio":1.01,"trasporto":1.25,"compagno":0.9}},"fasi":10,"eventi":{"incontro":0.34,"incDa":1,"incGiorni":1,"allea":0.2,"ruba":0.7,"difArma":0.06,"difComp":{"A":0.12,"B":0.06,"C":-0.12},"alleaOk":0.15,"alleaMale":0.06,"elicottero":0.4,"elDa":2,"elSpan":4,"vantaggio":1}},
+  N: {"ok":{"A":0.9,"B":0.62,"C":0.34,"":0.3},"male":{"A":0.02,"B":0.1,"C":0.22,"":0.34},"ferito":0.1,"sale":0.035,"pesante":0.08,"rumore":2,"attSceso":0.5,"pesoBase":0.5,"pesoForza":0.08,"pesoAtt":0.45,"quanti":0.85,"grazia":2,"maledetta":1,"graziaPochi":3,"quantiDopo":0.8,"libero":0.25,"folla":8,"saleFolla":0.047,"chiude":0.65,"peso":{"pochi":{"arma":0.746,"rifugio":1.1,"trasporto":1.47,"compagno":0.9,"nave":1.07,"ciurma":1.055,"mappa":1.369},"medi":{"arma":0.82,"rifugio":1.3,"trasporto":1.08,"compagno":0.99,"nave":1.081,"ciurma":1.085,"mappa":1.254},"tanti":{"arma":0.901,"rifugio":1.01,"trasporto":1.25,"compagno":0.9,"nave":0.857,"ciurma":1.092,"mappa":1.39}},"fasi":10,"eventi":{"incontro":0.34,"incDa":1,"incGiorni":1,"allea":0.2,"ruba":0.7,"difArma":0.06,"difComp":{"A":0.12,"B":0.06,"C":-0.12},"alleaOk":0.15,"alleaMale":0.06,"elicottero":0.4,"elDa":2,"elSpan":4,"vantaggio":1}},
   testi: {
     fasi: ["Tappa 1", "Tappa 2", "Tappa 3", "Tappa 4", "Tappa 5", "Tappa 6", "Tappa 7", "Tappa 8", "Tappa 9", "Tappa 10"], fasiDuello: "L'ultima tappa", faseIcona: "🏴‍☠️",
     posto: { nave: "🚢 Nave", ciurma: "🦜 Ciurma", arma: "⚔️ Arma", mappa: "🗺️ Mappa" },
