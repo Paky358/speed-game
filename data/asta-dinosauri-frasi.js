@@ -651,7 +651,7 @@ window.SG_ASTA_DINOSAURI = {
     "Canoa": { tag: "",
       recinti: {
         ok: ["Escono i dinosauri: {A} mette la canoa nel canale del parco e rema via sotto il naso dei raptor.",
-          "Tutti per la strada, {A} no: con la canoa scende il fiumiciattolo dietro il bar, tranquillo."],
+          "Tutti per la strada, {A} no: con la canoa scende il fiumiciattolo dietro il bar, senza fretta."],
         perde: ["Fuga! Un collo lungo pesta la canoa lasciata a riva e la fa a metà: {A} continua a piedi."],
         ferito: ["Recinti giù: la canoa si rovescia al primo colpo di pagaia e {A} fa il bagno nella fontana."]
       },

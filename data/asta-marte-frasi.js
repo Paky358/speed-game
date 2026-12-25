@@ -10829,7 +10829,7 @@ window.SG_ASTA_MARTE = {
      "Nel freddo {A} infila la mano nella salamoia ghiacciata: dita blu come le olive nere."
     ],
     "male": [
-     "Al freddo {A} si mette a contare le olive per tenersi sveglio e perde il conto, e il razzo."
+     "Al freddo {A} si mette a contare le olive per non dormire e perde il conto, e il razzo."
     ]
    }
   },
