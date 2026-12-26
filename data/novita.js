@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 815,
+    data: "26 dicembre 2026",
+    titolo: "🔥 L'Asta si scalda: ecco la scia dei rilanci",
+    descrizione: [
+      "👀 Sotto il prezzo vedi le ultime offerte e chi le ha fatte: si capisce subito chi si sta sfidando.",
+      "💰 A ogni rilancio le monete volano verso la carta, e più il prezzo sale più il riquadro si infuoca.",
+      "🃏 Vale in tutte le storie de L'Asta, online e sullo stesso telefono."
+    ]
+  },
+  {
     v: 814,
     data: "26 dicembre 2026",
     titolo: "💡 Il Quiz: meno poteri, più chiari",
