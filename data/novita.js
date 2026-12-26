@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 813,
+    data: "26 dicembre 2026",
+    titolo: "🔨 L'Asta: niente più carte giganti quando siete in pochi",
+    descrizione: [
+      "🃏 In 2, 3 o 4 le carte da scegliere hanno la stessa misura della partita in 8: niente più riquadri e scritte enormi.",
+      "📋 Anche le fasce svelate alla fine e gli oggetti nel racconto restano compatti in ogni partita."
+    ]
+  },
+  {
     v: 812,
     data: "26 dicembre 2026",
     titolo: "🎡 La Ruota Fortunata: dopo ogni manche decidete voi",
