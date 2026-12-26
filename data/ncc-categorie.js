@@ -8,13 +8,15 @@
    Ogni categoria: { testo, emoji }.
    ========================================================= */
 window.SG_NCC_CATEGORIE = {
+  // (26 dic 2026, il proprietario: «Come categorie di base, non mettere sia città che nazioni. Mettiamo solo città e aggiungiamoci mestiere
+  //  al posto di nazioni. Nazioni la teniamo cliccabile»): le prime 5 sono quelle accese di partenza
   normali: [
     { emoji: "🧑", testo: "Nome di persona" },
     { emoji: "🏙️", testo: "Città" },
-    { emoji: "🌍", testo: "Nazione" },
+    { emoji: "🔧", testo: "Mestiere" },
     { emoji: "🐘", testo: "Animale" },
     { emoji: "🎨", testo: "Colore" },
-    { emoji: "🔧", testo: "Mestiere" },
+    { emoji: "🌍", testo: "Nazione" },
     { emoji: "🍕", testo: "Cibo o bevanda" },
     { emoji: "📦", testo: "Un oggetto (cosa)" },
     { emoji: "🌱", testo: "Pianta o fiore" },

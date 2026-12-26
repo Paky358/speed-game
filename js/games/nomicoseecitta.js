@@ -149,7 +149,19 @@
   }
   // ✋ STOP: si può fermare tutti solo con TUTTE le caselle piene di parole con la lettera giusta (come sulla carta)
   function quanteBuone(parole, cats, lettera) { return cats.filter(function (c, k) { return iniziaBene((parole || [])[k], c, lettera); }).length; }
+  // ⏱️ I TEMPI (26 dic 2026, il proprietario: «per ogni categoria io direi di mettere almeno 13 secondi… magari ci giocano persone che sono
+  //  anche un po' più lente a scrivere… appena uno clicca stop, scala il timer… Trova un metodo bilanciato»). Il tempo della manche è
+  //  SEC_CAT secondi per ogni categoria in gioco (di partenza 15: 5 categorie = 75 s). Online, al primo ✋ STOP agli altri restano al
+  //  massimo GRAZIA_STOP; ogni altro che consegna dopo lo STOP toglie TAGLIO a chi resta, mai sotto MIN_RESTA; finiti tutti si chiude subito.
+  var SEC_CAT = [12, 15, 20], SEC_CAT_BASE = 15;
   var GRAZIA_STOP = 10000;   // dopo lo STOP, agli altri restano 10 secondi
+  var TAGLIO = 2000, MIN_RESTA = 5000;
+  function tempoManche(imp, cats) {   // in millisecondi: secondi per categoria × categorie (le regole vecchie col tempo intero valgono ancora)
+    var sc = +((imp && imp.secCat) || 0), n = (cats && cats.length) || 5;
+    if (SEC_CAT.indexOf(sc) >= 0) return sc * n * 1000;
+    if (imp && +imp.secondi > 0) return +imp.secondi * 1000;
+    return SEC_CAT_BASE * n * 1000;
+  }
 
   SG.registra({
     id: "nomicose",
@@ -165,11 +177,12 @@
     difficolta: 2,   // Media — quanto vale vincerlo nel torneo
     modi: [{ modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: "Vi passate il telefono: scrive uno alla volta", amici: true }],
     regole: [
+      "Per scrivere ci sono <b>15 secondi per ogni categoria</b> (5 categorie = 75 secondi): nelle regole si sceglie anche 12 o 20.",
       "Ogni giro esce una <b>lettera</b> uguale per tutti (nella stessa partita non esce due volte): ognuno riempie le categorie con parole che iniziano con quella lettera.",
       "Poi si <b>vota</b> al tabellone, una categoria alla volta: il tasto <b>👍 / 👎</b> accanto a ogni parola dice se vale. Si cambia idea toccando di nuovo; con <b>⋯</b> ognuno vota per conto suo.",
       "Le parole <b>giuste</b> (con la lettera giusta e che il gioco conosce) partono già con <b>👍 da tutti</b>; quelle con la lettera sbagliata o che il gioco non conosce partono bocciate: basta un tocco per cambiare voto.",
       "Se <b>più della metà</b> approva la parola vale <b>10 punti</b>; se due hanno scritto la <b>stessa</b> parola (anche con o senza articolo) valgono <b>5</b> a testa; se è bocciata o vuota, <b>0</b>.",
-      "✋ <b>STOP</b> (se l'host lo lascia acceso): come sulla carta, chi riempie <b>tutte le caselle</b> con parole che iniziano con la lettera giusta tocca <b>STOP</b> e agli altri restano <b>10 secondi</b>. Sullo stesso telefono, chi fa STOP decide il tempo di chi scrive dopo di lui: il suo tempo più 10 secondi.",
+      "✋ <b>STOP</b> (se l'host lo lascia acceso): come sulla carta, chi riempie <b>tutte le caselle</b> con parole che iniziano con la lettera giusta tocca <b>STOP</b> e agli altri restano <b>10 secondi</b>; online, ognuno che consegna dopo toglie 2 secondi a chi scrive ancora (mai meno di 5). Sullo stesso telefono, chi fa STOP decide il tempo di chi scrive dopo di lui: il suo tempo più 10 secondi.",
       "Si gioca un certo numero di giri: alla fine vince chi ha più punti. A pari punti si vince insieme.",
       "<b>Online</b> (ognuno dal suo telefono): si scrive tutti nello stesso momento, poi al tabellone ognuno vota dal suo telefono. Una parola <b>vale</b> se non la boccia almeno metà degli altri."
     ],
@@ -179,13 +192,15 @@
       var dati = window.SG_NCC_CATEGORIE || { normali: [], black: [] };
       // le categorie dell'ultima volta (per nome); la prima volta le 5 classiche
       var scelte = [], salvate = leggiLS(K_SCELTE, null), tutte = tutteCat();
+      // (26 dic 2026) chi aveva ancora le 5 di partenza di prima (con Nazione) passa alle nuove: Mestiere al posto di Nazione
+      if (Array.isArray(salvate) && salvate.length === 5 && ["Nome di persona", "Città", "Nazione", "Animale", "Colore"].every(function (n) { return salvate.indexOf(n) >= 0; })) { salvate = salvate.map(function (n) { return n === "Nazione" ? "Mestiere" : n; }); scriviLS(K_SCELTE, salvate); }
       if (Array.isArray(salvate)) salvate.forEach(function (n) {
         var c = tutte.filter(function (x) { return x.testo === n; })[0];
         if (c && scelte.length < MAX_CAT && !isScelta(c)) scelte.push(c);
       });
       if (!scelte.length) dati.normali.slice(0, 5).forEach(function (c) { scelte.push(c); });
       dove.categorie = scelte;   // sempre lo stesso elenco: lo cambio, non lo sostituisco
-      dove.secondi = 60;
+      dove.secCat = SEC_CAT_BASE; dove.secondi = 0;   // ⏱️ (secondi per categoria; secondi = 0: il tempo intero di prima non vale più)
       dove.round = 2;
       dove.difficili = false;
       dove.modo = "telefono";
@@ -218,7 +233,7 @@
         if (isScelta(c)) { for (var i = scelte.length - 1; i >= 0; i--) if (scelte[i].testo === c.testo) scelte.splice(i, 1); }
         else if (scelte.length >= MAX_CAT) { avvisoMax(); return; }
         else scelte.push(c);
-        ridipingi(); aggiornaConta(); salvaScelte();
+        ridipingi(); aggiornaConta(); salvaScelte(); testoT();
       }
       function chipDi(c) {
         var chip = el("button", { class: "cat-chip" + (isScelta(c) ? " attiva" : ""), onclick: function () { toggle(c); } }, [
@@ -309,15 +324,17 @@
       box.appendChild(aggiungi);
 
       box.appendChild(el("div", { class: "etichetta", text: "Tempo per scrivere" }));
-      var bt = {};
-      function scegliSec(v) { dove.secondi = v; [60, 90, 120].forEach(function (x) { bt[x].className = "modo-chip" + (v === x ? " attiva" : ""); }); }
+      var bt = {}, notaT = el("p", { class: "modulo-nota" });
+      function testoT() { var n = Math.max(MIN_CAT, Math.min(MAX_CAT, scelte.length)); notaT.textContent = "Per ogni categoria: con " + n + " categorie sono " + (dove.secCat * n) + " secondi."; }
+      function scegliSec(v) { dove.secCat = v; SEC_CAT.forEach(function (x) { bt[x].className = "modo-chip" + (v === x ? " attiva" : ""); }); testoT(); }
       var gT = el("div", { class: "modo-griglia" });
-      [60, 90, 120].forEach(function (v) {
-        bt[v] = el("button", { class: "modo-chip" + (v === 60 ? " attiva" : ""), onclick: function () { scegliSec(v); } }, [
-          el("div", {}, [ el("div", { class: "mt", text: v + " sec" }) ]) ]);
+      [[12, "Svelto"], [15, "Normale"], [20, "Con calma"]].forEach(function (x) {
+        var v = x[0];
+        bt[v] = el("button", { class: "modo-chip" + (v === SEC_CAT_BASE ? " attiva" : ""), onclick: function () { scegliSec(v); } }, [
+          el("div", {}, [ el("div", { class: "mt", text: v + " sec" }), el("div", { class: "ms", text: x[1] }) ]) ]);
         gT.appendChild(bt[v]);
       });
-      box.appendChild(gT);
+      box.appendChild(gT); box.appendChild(notaT); testoT();
 
       box.appendChild(el("div", { class: "etichetta", text: "Quanti giri" }));
       var br = {};
@@ -345,7 +362,7 @@
       bS[0] = el("button", { class: "modo-chip attiva", onclick: function () { scegliStop(true); } }, [ el("div", {}, [ el("div", { class: "mt", text: "Sì" }) ]) ]);
       bS[1] = el("button", { class: "modo-chip", onclick: function () { scegliStop(false); } }, [ el("div", {}, [ el("div", { class: "mt", text: "No" }) ]) ]);
       box.appendChild(el("div", { class: "modo-griglia" }, [bS[0], bS[1]]));
-      box.appendChild(el("p", { class: "modulo-nota", text: "Come sulla carta: chi riempie tutte le caselle con la lettera giusta tocca ✋ STOP e agli altri restano 10 secondi. Sullo stesso telefono, chi fa STOP decide il tempo di chi scrive dopo: il suo tempo più 10 secondi." }));
+      box.appendChild(el("p", { class: "modulo-nota", text: "Come sulla carta: chi riempie tutte le caselle con la lettera giusta tocca ✋ STOP e agli altri restano 10 secondi. Ognuno dal suo telefono: chi consegna dopo lo STOP toglie 2 secondi agli altri (mai meno di 5). Sullo stesso telefono, chi fa STOP decide il tempo di chi scrive dopo: il suo tempo più 10 secondi." }));
 
       aggiornaConta();
     },
@@ -359,7 +376,7 @@
       var st = {
         sessioneTrofei: sessioneNcc(),
         g: t.giocatori.map(function (n, i) { var PR = window.SGCuore && SGCuore.prepara; return { nome: n, omino: (PR && PR.gettoneScelto && PR.gettoneScelto(n, i)) || null, punti: 0, _trofei: nuovoProgresso() }; }),
-        cats: cats, secondi: imp.secondi || 60, giri: imp.round || 2, usate: [], difficili: !!imp.difficili, stop: imp.stop !== false,
+        cats: cats, secondi: tempoManche(imp, cats) / 1000, giri: imp.round || 2, usate: [], difficili: !!imp.difficili, stop: imp.stop !== false,
         giro: 0, lettera: null, risposte: [], voti: []
       };
       // si gioca nello studio del game show: sigla, poi il primo giro
@@ -439,10 +456,10 @@
       ".nc-tab-su .fac{width:34px;height:34px}",
       ".nc-tab-su .chi{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15}",
       ".nc-tab-su .nm{font-size:12px;font-weight:800;color:var(--o-tenue);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".nc-tab-su .parola{font-family:" + MANO + ";font-size:21px;font-weight:700;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".nc-tab-su .parola{font-family:inherit;font-style:normal;font-size:19px;font-weight:800;letter-spacing:.01em;color:var(--o-testo,#fff);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",   // ✍️ (26 dic 2026, il proprietario: la scritta a mano «lasciamola solamente come sfondo prima di scrivere»: qui si legge, carattere dell'app)
       // con tanti giocatori le righe si stringono (si vede tutto senza scorrere)
       ".nc-tab-righe.tanti{gap:4px;padding-bottom:2px}.nc-tab-righe.tanti .nc-tab-riga{padding:3px 8px}.nc-tab-righe.tanti .nc-tab-su .fac{width:28px;height:28px}.nc-tab-righe.tanti .chi{line-height:1.08}.nc-tab-righe.tanti .nm{font-size:11px}",
-      ".nc-tab-righe.tanti .parola{font-size:17px}.nc-tab-righe.tanti .nc-tg,.nc-tab-righe.tanti .nc-piu,.nc-tab-righe.tanti .nc-mio{height:30px}",
+      ".nc-tab-righe.tanti .parola{font-size:16px}.nc-tab-righe.tanti .nc-tg,.nc-tab-righe.tanti .nc-piu,.nc-tab-righe.tanti .nc-mio{height:30px}",
       ".nc-tab-su .parola.vuota{color:var(--o-tenue);font-family:inherit;font-size:14px}",
       ".nc-esito{flex:0 0 auto;font-size:12px;font-weight:900;padding:3px 8px;border-radius:99px;background:rgba(214,60,74,.2);color:var(--o-rosso-testo)}",
       ".nc-esito.si{background:rgba(52,209,122,.2);color:var(--o-verde)}",
@@ -458,6 +475,7 @@
       ".nc-cl.primo{background:color-mix(in srgb,var(--n-monete) 18%,transparent);border:1px solid color-mix(in srgb,var(--n-monete) 50%,transparent)}",
       ".nc-cl .pos{width:28px;text-align:center;font-weight:900}",
       ".nc-cl .fac{width:40px;height:40px}",
+      ".nc-clas.tanti{gap:5px}", ".nc-clas.tanti h2{font-size:22px;margin-bottom:2px}", ".nc-clas.tanti .nc-cl{padding:3px 12px 3px 6px}", ".nc-clas.tanti .nc-cl .fac{width:32px;height:32px}",
       ".nc-cl .nm{flex:1;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       ".nc-cl .pt{font-weight:900;color:var(--n-monete)}",
       ".nc-cl .pi{font-size:12px;font-weight:800;color:var(--o-verde);margin-left:4px}",
@@ -506,6 +524,9 @@
       ".nc-stop-t{font-weight:900;font-size:19px;line-height:1.15}",
       ".nc-stop-n{flex:0 0 auto;min-width:54px;height:54px;border-radius:50%;background:var(--o-rosso);color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900}",
       ".nc-stop-n:empty{display:none}",
+      ".nc-stop-meno{position:absolute;right:6px;bottom:-14px;font-style:normal;font-weight:900;font-size:15px;color:#fff;background:var(--o-rosso);border-radius:99px;padding:1px 8px;opacity:0;pointer-events:none}",
+      ".nc-stop-meno.on{animation:ncMeno 1.6s ease-out both}",
+      "@keyframes ncMeno{0%{opacity:0;transform:translateY(-6px)}15%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(6px)}}",
       "@keyframes ncStopEntra{from{transform:translateX(-50%) scale(.4);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}",
       ".nc-con-stop .nc-foglio{padding-top:calc(84px + env(safe-area-inset-top))}",
       ".nc-con-stop .nc-conto{display:none}",
@@ -548,7 +569,7 @@
   function cartelloStop(S, el, testo, scade, conta) {
     if (!S || !S.vivo()) return null;
     var vecchio = S.vista.querySelector(".nc-stop"); if (vecchio) vecchio.parentNode.removeChild(vecchio);
-    var num = el("b", { class: "nc-stop-n" }), box = el("div", { class: "nc-stop", role: "status" }, [ el("span", { class: "nc-stop-t", text: testo }), conta === false ? null : num ]);
+    var num = el("b", { class: "nc-stop-n" }), meno = el("i", { class: "nc-stop-meno" }), box = el("div", { class: "nc-stop", role: "status" }, [ el("span", { class: "nc-stop-t", text: testo }), conta === false ? null : num, conta === false ? null : meno ]);
     S.vista.appendChild(box); S.vista.classList.add("nc-con-stop");
     var ultimo = -1, tic = null, finito = false;
     function via() { clearInterval(tic); if (box.parentNode) box.parentNode.removeChild(box); if (!S.vista.querySelector(".nc-stop")) S.vista.classList.remove("nc-con-stop"); }
@@ -560,7 +581,14 @@
       if (r <= 0 && !finito) { finito = true; setTimeout(via, 600); }
     }
     passo(); tic = setInterval(passo, 200);
-    return { via: via };
+    // ⏱️ qualcuno ha consegnato dopo lo STOP: il conto scende di colpo e accanto compare «−2» (solo opacità e spostamento: niente lampeggio)
+    function taglia(nuovaScade, quanto) {
+      if (!box.parentNode || nuovaScade >= scade - 300) return;
+      scade = nuovaScade; ultimo = -1; passo();
+      meno.textContent = "−" + Math.max(1, Math.round(quanto / 1000));
+      meno.classList.remove("on"); void meno.offsetWidth; meno.classList.add("on");
+    }
+    return { via: via, taglia: taglia };
   }
 
   // la fine della puntata: un vincitore, oppure il pareggio con tutti i primi accesi insieme
@@ -925,6 +953,7 @@
       r.style.animationDelay = (k * 0.1) + "s";
       box.appendChild(r);
     });
+    if (box.children.length > 7) box.classList.add("tanti");
     S.sch.appendChild(box);
     await ST.aspettaTasto(S, "Prossimo giro ▶");
     st.giro += 1;
@@ -959,7 +988,7 @@
     if (!(window.SGNet && SGNet.disponibile())) return senzaReteN(t);
     var nomeHost = (t.giocatori && t.giocatori[0]) || "Host";
     var IO = t.mioId || "host";   // io che tengo la partita ("host", o l'amico che ha preso il posto dell'host)
-    var H = { sessioneTrofei: sessioneNcc(), fase: "lobby", codice: "…", pronta: false, cats: cats, secondi: imp.secondi || 60, giri: imp.round || 2, difficili: !!imp.difficili,
+    var H = { sessioneTrofei: sessioneNcc(), fase: "lobby", codice: "…", pronta: false, cats: cats, secondi: imp.secondi || 0, secCat: imp.secCat || 0, giri: imp.round || 2, difficili: !!imp.difficili,
       giro: 0, lettera: null, usate: [], giriFatti: 0, interrotta: false, sigla: false, risultatoDato: false,
       players: [{ id: IO, nome: nomeHost, omino: ST.mioAvatar(nomeHost), punti: 0, _trofei: nuovoProgresso() }],
       risposte: {}, bozze: {}, fatti: {}, voti: {}, ci: 0, pronti: {}, scadenza: 0, tabT0: 0, votoScade: 0, corto: false, ultimo: null, to: null,
@@ -991,7 +1020,7 @@
     t.onRegole = function (im) {
       if (H.fase !== "lobby") return;
       if (im.categorie && im.categorie.length) H.cats = completaCat(im.categorie);
-      H.secondi = im.secondi || 60; H.giri = im.round || 2; H.difficili = !!im.difficili; H.stop = im.stop !== false;
+      H.secondi = im.secondi || 0; H.secCat = im.secCat || 0; H.giri = im.round || 2; H.difficili = !!im.difficili; H.stop = im.stop !== false;
       bd();
     };
     var cb = { sonoHost: true, myId: IO,
@@ -1054,7 +1083,7 @@
     function vm() {
       var o = { sessioneTrofei: H.sessioneTrofei, fase: H.fase, codice: H.codice, pronta: H.pronta, giro: H.giro, giri: H.giri, lettera: H.lettera, secondi: H.secondi, cats: H.cats, rip: H.rip || 0,
         difficili: H.difficili, interrotta: H.interrotta, giriFatti: H.giriFatti, stopAcceso: H.stop, stopDi: H.stopDi,
-        players: H.players.map(function (p) { return { id: p.id, nome: p.nome, omino: p.omino || null, punti: p.punti, via: !!p.via, trofei: p._trofei || null }; }),
+        taglio: H.taglio || 0, players: H.players.map(function (p) { return { id: p.id, nome: p.nome, omino: p.omino || null, punti: p.punti, via: !!p.via, trofei: p._trofei || null }; }),
         fatti: Object.keys(H.fatti), guarda: H.guarda.slice() };
       if (H.prossimi.length) o.prossimi = H.prossimi.map(function (x) { return x.id; });   // chi gioca dal giro dopo
       if (H.fase === "scrittura" || H.fase === "punti") o.rimMs = Math.max(0, H.scadenza - Date.now());
@@ -1087,7 +1116,7 @@
       if (f === "lettera") { bd(); H.to = setTimeout(scrittura, DURATA_LETTERA); return; }
       if (f === "scrittura") {
         H.rip = (H.rip || 0) + 1;
-        var ms = H.stopDi ? GRAZIA_STOP + 5000 : H.secondi * 1000 + ANTICIPO_FOGLIO;   // (dopo uno STOP: i suoi 10 secondi, più un po')
+        var ms = H.stopDi ? GRAZIA_STOP + 5000 : tempoManche(H, H.cats) + ANTICIPO_FOGLIO;   // (dopo uno STOP: i suoi 10 secondi, più un po')
         H.scadenza = Date.now() + ms; bd();
         H.to = setTimeout(tabellone, ms + GRAZIA); return;
       }
@@ -1120,8 +1149,9 @@
     }
     function scrittura() {
       clearTo();
-      H.fase = "scrittura"; H.scadenza = Date.now() + H.secondi * 1000 + ANTICIPO_FOGLIO; bd();
-      H.to = setTimeout(tabellone, H.secondi * 1000 + ANTICIPO_FOGLIO + GRAZIA);
+      var ms = tempoManche(H, H.cats);
+      H.fase = "scrittura"; H.taglio = 0; H.scadenza = Date.now() + ms + ANTICIPO_FOGLIO; bd();
+      H.to = setTimeout(tabellone, ms + ANTICIPO_FOGLIO + GRAZIA);
     }
     // mentre si scrive ognuno manda ogni tanto il suo foglio a metà: se il foglio vero arriva tardi valgono queste parole
     function bozza(id, r) {
@@ -1130,7 +1160,7 @@
     }
     function risposte(id, r) {
       var p = pById(id); if (!p || p.via || H.fatti[id]) return;
-      if (H.fase === "scrittura") { H.risposte[id] = pulisciR(r); H.fatti[id] = true; controlla(); bd(); return; }
+      if (H.fase === "scrittura") { H.risposte[id] = pulisciR(r); H.fatti[id] = true; accorcia(); controlla(); bd(); return; }
       if (H.fase !== "tabellone" || H.ci !== 0) return;
       if (Date.now() - H.tabT0 < RITARDO_OK) {   // arrivato appena dopo il taglio: vale ancora (il tabellone sui telefoni non è ancora apparso)
         H.risposte[id] = pulisciR(r); H.fatti[id] = true; delete H.voti[id]; votiPartenzaDi(p); bd(); return;
@@ -1148,6 +1178,13 @@
       var nuova = Date.now() + GRAZIA_STOP;
       if (nuova < H.scadenza) { H.scadenza = nuova; clearTo(); H.to = setTimeout(tabellone, GRAZIA_STOP + GRAZIA); }
       controlla(); bd();
+    }
+    // ⏱️ dopo lo STOP ogni foglio consegnato toglie TAGLIO a chi scrive ancora (mai sotto MIN_RESTA): H.taglio = quante volte, per la scritta
+    function accorcia() {
+      if (H.fase !== "scrittura" || !H.stopDi) return;
+      var ora = Date.now(), nuova = Math.max(ora + MIN_RESTA, H.scadenza - TAGLIO);
+      if (nuova >= H.scadenza - 300) return;
+      H.scadenza = nuova; H.taglio = (H.taglio || 0) + 1; clearTo(); H.to = setTimeout(tabellone, nuova - ora + GRAZIA);
     }
     function tabellone() {
       clearTo();
@@ -1374,8 +1411,9 @@
   // ✋ qualcuno ha fatto STOP: a chi scrive il tempo si accorcia a 10 secondi, su tutti i telefoni la scritta grande col conto
   function mostraStop(R, vm) {
     var k = vm.sessioneTrofei + "|" + vm.giro;
-    if (R.kStop === k || !R.S.vivo()) return;
-    R.kStop = k;
+    if (R.kStop === k) return tagliStop(R, vm);
+    if (!R.S.vivo()) return;
+    R.kStop = k; R.kTaglio = vm.taglio || 0;
     var S = R.S, i = idxN(vm, vm.stopDi), chi = vm.players[i], io = vm.stopDi === R.cb.myId;
     var resta = Math.max(0, (vm.rimMs || 0) - (Date.now() - R.vmTs));
     if (S._tempoFoglio) S._tempoFoglio(resta);
@@ -1385,6 +1423,14 @@
     if (i >= 0) { ST.testoLeggio(S, i, "✋ STOP!"); ST.faccia(S, i, "esulta"); setTimeout(function () { if (S.vivo()) ST.faccia(S, i, null); }, 1800); }
     if (R.chiNodo) R.chiNodo.textContent = io ? "✋ Hai fatto STOP!" : "✋ STOP di " + (chi ? chi.nome : "…") + "!";
     R.kFatti = null; aggiornaFatti(R, vm);
+  }
+  // ⏱️ chi ha consegnato dopo lo STOP ha tolto secondi: il foglio e il cartello si accorciano (il tempo lo dice chi tiene la partita)
+  function tagliStop(R, vm) {
+    var n = vm.taglio || 0; if (n <= (R.kTaglio || 0) || !R.S.vivo()) return;
+    var quanti = n - (R.kTaglio || 0); R.kTaglio = n;
+    var resta = Math.max(0, (vm.rimMs || 0) - (Date.now() - R.vmTs)), S = R.S;
+    if (S._tempoFoglio) S._tempoFoglio(resta);
+    if (R.cartStop && R.cartStop.taglia) R.cartStop.taglia(Date.now() + resta, quanti * TAGLIO);
   }
   async function regiaTickN(R) {
     if (R.corre) { R.ancora = true; return; }
@@ -1636,6 +1682,7 @@
       r.style.animationDelay = (k * 0.1) + "s";
       box.appendChild(r);
     });
+    if (box.children.length > 7) box.classList.add("tanti");   // in 7-10 righe più strette: tutte sopra il tasto «Avanti»
     S.sch.appendChild(box);
     R.kAvanti = null; aggiornaAvanti(R, R.vm);
   }
