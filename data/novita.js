@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 811,
+    data: "26 dicembre 2026",
+    titolo: "📜 La Linea del Tempo: tra amici si gioca a turno",
+    descrizione: [
+      "Anche in tanti uno mette la carta e gli altri giudicano: se pensi che sia sbagliata, «✋ Rubala»!",
+      "Prima, online da 5 in su, partiva da solo «⚡ Tutti insieme». Adesso si parte sempre a turno.",
+      "«⚡ Tutti insieme» c'è ancora: si sceglie nelle regole, prima di cominciare."
+    ]
+  },
+  {
     v: 810,
     data: "25 dicembre 2026",
     titolo: "🧹 L'Asta: via le carte che non c'entravano",

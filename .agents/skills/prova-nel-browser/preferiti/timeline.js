@@ -1,6 +1,6 @@
 // PROVE della Linea del tempo "preferita" (16 ott 2026): anno svelato quando si sbaglia («Sbagliato di 12 anni!» e
-// «📍 Andava qui»), posti con gli anni («Tra il 1982 e il 1994»), carte già viste che non tornano, «✨ Decide il gioco»
-// (da 5 in su ⚡ tutti insieme), risultato più corto e «⏩ Avanti» di tutti, 🔥 ultima carta doppia anche a turno,
+// «📍 Andava qui»), posti con gli anni («Tra il 1982 e il 1994»), carte già viste che non tornano, di partenza sempre a turno
+// (26 dic 2026: «⚡ Tutti insieme» solo se scelto), risultato più corto e «⏩ Avanti» di tutti, 🔥 ultima carta doppia anche a turno,
 // «📅 Dimmi l'anno», «📸 I nostri ricordi», e dal 26 ott 2026 «✋ Rubala» come in Hitster al posto dei voti 👍/👎 (chi pensa
 // che chi gioca sbagli tocca il posto giusto, in segreto e anche in tanti sullo stesso posto: presa +100, sbagliata −50,
 // «👍 Passo» 0).
@@ -16,7 +16,7 @@
 //      (non conta); l'ultima carta di ognuno vale doppio anche per chi ruba; nella foto mai l'anno della carta, mai gli
 //      anni detti, mai chi ruba e dove prima del risultato; misure 360x640 e 412x915 col selettore dell'anno e rubando;
 //      classifica finale = conto a parte.
-// tp2: Sala in 5 senza toccare le regole: si parte «⚡ Tutti insieme» con 10 carte (5 a testa → 10 in tutto). «📸 I nostri
+// tp2: Sala in 5: di partenza a turno; Paky sceglie a mano «⚡ Tutti insieme» (10 carte in tutto). «📸 I nostri
 //      ricordi»: 2 di Giulia dal profilo, 1 scritto da Luca nel foglio della saletta (anche a 360x640); nella foto solo
 //      quanti e di chi; i ricordi escono tutti nelle 10 carte, chi l'ha scritto non lo gioca («È un tuo ricordo»); il bonus
 //      dell'anno va solo al più vicino; «⏩ Avanti» parte subito solo quando lo toccano tutti; senza tocchi il risultato
@@ -42,6 +42,7 @@
 //      hanno (e mai per quelle senza), si caricano da Wikimedia, misure, la foto che non arriva si toglie.
 // tp11: online a turno in 2, Nino arriva a metà del primo giro: aspetta in «prossimi» («✋ Entri al prossimo giro»), entra
 //      all'inizio del giro dopo con 0 punti e le carte che restano agli altri, gioca i suoi turni, è nella classifica.
+// tp18, tp19 (26 dic 2026): Sala in 5 e in 8 senza toccare le regole: si parte a turno e si gioca un giro intero.
 // tp12: lo stesso con «⚡ Tutti insieme»: Nino arriva alla carta 2 ed entra dalla carta 3 con 8 carte.
 // tp13-tp16 (26 ott 2026): «🧍 Ognuno la sua linea» (ognuno la sua linea, vince chi arriva prima a N carte, spareggio, chi ha
 //      finito guarda le linee degli altri): tp13 partita intera in 3, tp14 spareggio a due (tp14b in 4: gli altri continuano;
@@ -220,11 +221,12 @@
     var Z = await sala("La Linea del Tempo", ["Giulia", "Luca"]);
     var C = await A.lanciaDallaSala("Paky", Z.S, "La Linea del Tempo"), P = W.finestra("Paky"), G = W.finestra("Giulia");
     if (!await W.aspetta(function () { return (vm(C).giocatori || []).length === 3; }, 10000)) no("nella saletta non arrivano in 3");
-    if (!await W.aspetta(function () { return /da 5 in su ⚡ tutti insieme/.test(A.regoleDi(G)); }, 6000)) no("di partenza Giulia legge «" + A.regoleDi(G) + "» (manca «da 5 in su ⚡ tutti insieme»)");
+    if (!await W.aspetta(function () { return /5 carte a testa/.test(A.regoleDi(G)) && !/tutti insieme/i.test(A.regoleDi(G)); }, 6000)) no("di partenza Giulia legge «" + A.regoleDi(G) + "» (voluto «5 carte a testa»)");
     if (vm(C).insieme) no("in 3 la saletta dice «insieme»");
     await regola(P, async function (f) {
-      var att = [].filter.call(f.querySelectorAll(".modo-chip.attiva"), function (x) { return /Decide il gioco/.test(x.textContent); });
-      if (!att.length) no("nel ⚙️ «✨ Decide il gioco» non è la scelta di partenza");
+      var att = [].filter.call(f.querySelectorAll(".modo-chip.attiva"), function (x) { return /A turno/.test(x.textContent); });
+      if (!att.length) no("nel ⚙️ «🎯 A turno» non è la scelta di partenza");
+      if (/Decide il gioco/.test(f.textContent)) no("nel ⚙️ c'è ancora «✨ Decide il gioco»");
       if (/Rubala con l'anno/.test(f.textContent)) no("nel ⚙️ c'è ancora «✋ Rubala con l'anno»");
       var meno = f.querySelector(".stepper button"); meno.click(); meno.click();
     });
@@ -385,14 +387,16 @@
   } });
 
   // =================== tp2: tutti insieme da 5, ricordi, anno al più vicino ===================
-  COPIONE.aggiungi("tp2", { nome: "Linea del tempo nella Sala in 5: si parte ⚡ tutti insieme, 📸 I nostri ricordi, 🎯 il più vicino, Avanti di tutti", fai: async function () {
+  COPIONE.aggiungi("tp2", { nome: "Linea del tempo nella Sala in 5: ⚡ Tutti insieme scelto a mano, 📸 I nostri ricordi, 🎯 il più vicino, Avanti di tutti", fai: async function () {
     var amici = ["Giulia", "Luca", "Marco", "Bea"];
     var Z = await sala("La Linea del Tempo", amici);
     RIC = { "Il viaggio a Ibiza dei cugini": 2019, "La prima asta del fanta di Marco": 2021, "Luca rompe la Panda": 2016 };
     W.BR.nube["finto-Giulia"] = { liste: { "timeline-ricordi": ["2019|Il viaggio a Ibiza dei cugini", "2021|La prima asta del fanta di Marco"] } };
     var C = await A.lanciaDallaSala("Paky", Z.S, "La Linea del Tempo"), P = W.finestra("Paky"), L = W.finestra("Luca"), B = W.finestra("Bea");
     if (!await W.aspetta(function () { return (vm(C).giocatori || []).length === 5; }, 12000)) no("nella saletta non arrivano in 5");
-    if (!vm(C).insieme) no("in 5 la saletta non dice «insieme»");
+    if (vm(C).insieme) no("in 5 la saletta parte già «insieme»");
+    await regola(P, async function (f) { chipIn(f, /La stessa carta per tutti/); });
+    if (!await W.aspetta(function () { return vm(C).insieme; }, 6000)) no("scelto «⚡ Tutti insieme» la saletta non lo dice");
     if (vm(C).carte !== 10) no("in 5 le carte sono " + vm(C).carte + " invece di 10");
     if (!await W.aspetta(function () { return vm(C).nRic === 2; }, 6000)) no("l'host non ha i 2 ricordi di Giulia (nRic " + vm(C).nRic + ")");
     if (JSON.stringify(vm(C)).indexOf("Ibiza") >= 0) no("nella foto della saletta c'è il testo di un ricordo");
@@ -413,7 +417,7 @@
     // (7 nov 2026: «📸 I nostri ricordi» sta dentro «📜 Regole» della saletta)
     if (!await W.aspetta(function () { if (!B.document.querySelector(".sl-velo")) W.clicca(B, /Regole/, ".sl-tasti .sl-regole"); return /I nostri ricordi: 3/.test(T(B)); }, 5000)) no("Bea non legge «📸 I nostri ricordi: 3» in saletta");
     W.clicca(B, /Ho capito/, ".sl-foglio button"); await W.dorme(200);
-    if (!await W.aspetta(function () { return /da 5 in su ⚡ tutti insieme/.test(A.regoleDi(B)); }, 6000)) no("Bea legge «" + A.regoleDi(B) + "»");
+    if (!await W.aspetta(function () { return /⚡ Tutti insieme · 10 carte/.test(A.regoleDi(B)); }, 6000)) no("Bea legge «" + A.regoleDi(B) + "»");
     if (!await W.aspetta(function () { return W.clicca(P, /Comincia/, ".sl-go"); }, 5000)) no("Paky non trova «Comincia»");
     if (!await W.aspetta(function () { return vm(C).fase === "tutti"; }, 40000)) no("la prima carta non arriva");
     if (vm(C).carte !== 10 || !vm(C).insieme) no("la partita non è «insieme» con 10 carte");
@@ -1172,6 +1176,53 @@
     if (r.entrato.restano !== 10 - 2) no("Nino entra con " + r.entrato.restano + " carte invece di 8");
     return r.note.join("; ") + "; Nino ha messo giuste " + r.giusteNino + " carte; classifica " + r.cl.map(function (x) { return x.nome + " " + x.punti; }).join(", ");
   } });
+
+  // =================== tp18, tp19: in tanti si parte a turno (26 dic 2026) ===================
+  // Sala senza toccare le regole: a turno; un giro intero, ognuno mette la sua carta una volta e tutti gli altri decidono (uno ruba)
+  async function giroInTanti(amici) {
+    var Z = await sala("La Linea del Tempo", amici), N = amici.length + 1;
+    var C = await A.lanciaDallaSala("Paky", Z.S, "La Linea del Tempo"), P = W.finestra("Paky"), G = W.finestra("Giulia");
+    if (!await W.aspetta(function () { return (vm(C).giocatori || []).length === N; }, 20000)) no("nella saletta non arrivano in " + N + " (" + (vm(C).giocatori || []).length + ")");
+    if (vm(C).insieme) no("in " + N + " la saletta dice «insieme»");
+    if (vm(C).carte !== 5) no("in " + N + " le carte a testa sono " + vm(C).carte + " invece di 5");
+    if (!await W.aspetta(function () { return /5 carte a testa/.test(A.regoleDi(G)) && !/tutti insieme/i.test(A.regoleDi(G)); }, 6000)) no("Giulia legge «" + A.regoleDi(G) + "»");
+    if (!await W.aspetta(function () { return W.clicca(P, /Comincia/, ".sl-go"); }, 5000)) no("Paky non trova «Comincia»");
+    var chi = [], prese = 0, kV = "", fino = Date.now() + 420000;
+    while (Date.now() < fino) {
+      var v = vm(C), k = v.fase + "|" + v.n;
+      if (v.insieme || v.fase === "tutti") no("la partita in " + N + " è «Tutti insieme»");
+      if (k === kV) { await W.dorme(150); continue; }
+      kV = k;
+      if (v.fase === "turno") {
+        if (chi.length === N) break;
+        var Y = annoDi(P, v.carta.titolo), sbaglia = chi.length % 2 === 1, g = sbaglia ? gapKo(v.linea, Y) : gapOk(v.linea, Y), tocca = v.turnoNome;
+        if (chi.indexOf(tocca) >= 0) no(tocca + " gioca due volte nel primo giro");
+        chi.push(tocca);
+        if (tocca === "Paky") {
+          if (!await W.aspetta(function () { return P.document.querySelectorAll(".tl-slot").length === v.linea.length + 1; }, 12000)) no("Paky non vede i posti");
+          P.document.querySelectorAll(".tl-slot")[g].click(); await W.dorme(150); W.clicca(P, /Mettila qui/, ".tl-conferma");
+        } else manda(tocca, C, { t: "scelta", gap: g });
+      } else if (v.fase === "votazione") {
+        var Yv = annoDi(P, v.carta.titolo), okv = gapOk(v.linea, Yv), ladro = null;
+        (v.giocatori || []).forEach(function (x) {
+          if (x.id === v.turnoId || x.nome === "Paky") return;
+          if (!ladro) ladro = x.nome;
+          manda(x.nome, C, { t: "ruba", gap: x.nome === ladro && chi.length % 2 === 0 ? okv : null });
+        });
+        if (v.turnoNome !== "Paky" && !await W.aspetta(function () { return W.clicca(P, /👍 Passo/); }, 12000)) no("Paky non trova «👍 Passo» mentre gioca " + v.turnoNome);
+      } else if (v.fase === "esito") {
+        if (chi.length % 2 === 0) { if (v.esito && !v.esito.giusto) prese++; else no("la carta sbagliata di " + v.turnoNome + " risulta giusta"); }
+        await W.aspetta(function () { return W.clicca(P, /Avanti/, ".st-barra button"); }, 25000);
+      }
+    }
+    if (chi.length !== N) no("in " + N + " hanno giocato solo in " + chi.length + " (" + chi.join(", ") + ")");
+    if (!(vm(C).giocatori || []).every(function (x) { return x.restano === 4 || x.restano === 5; })) no("carte che restano: " + JSON.stringify(vm(C).giocatori.map(function (x) { return x.restano; })));
+    var m = await misura(P, "Paky", 360, 640); rimetti(P, "Paky"); if (m) no("in " + N + " a turno: " + m);
+    senzaErrori();
+    return "giro intero a turno: " + chi.join(", ") + "; carte sbagliate " + prese + "; punti " + vm(C).giocatori.map(function (x) { return x.nome + " " + x.punti; }).join(", ");
+  }
+  COPIONE.aggiungi("tp18", { nome: "Linea del tempo nella Sala in 5 senza toccare le regole: si parte a turno, un giro intero", fai: function () { return giroInTanti(["Giulia", "Luca", "Marco", "Bea"]); } });
+  COPIONE.aggiungi("tp19", { nome: "Linea del tempo nella Sala in 8 senza toccare le regole: si parte a turno, un giro intero", fai: function () { return giroInTanti(["Giulia", "Luca", "Marco", "Bea", "Nino", "Sara", "Teo"]); } });
 
   // =================== tp13-tp16: «🧍 Ognuno la sua linea» (26 ott 2026) ===================
   // Ognuno ha la sua linea (una carta di partenza a testa), esce una carta per tutti e ognuno la mette nella SUA linea: vince chi
