@@ -17,7 +17,7 @@
   function bott(w, sel, re) { return qa(w, sel).filter(function (b) { return re.test(b.textContent) && vis(b); })[0] || null; }
   var NOMI8 = ["Paky", "Massimiliano", "Giulia", "MariaVittoria", "Luca", "Alessandrina", "Sery", "Francescopaolo"];
   var MIS = [[360, 640], [412, 915], [390, 844], [360, 740], [375, 667], [430, 932], [393, 852], [320, 568]];
-  var TEMI = { casastregata: { vince: /🌅 Vince la scommessa/, fuori: /🏡 Scommessa persa|🥈/ }, drago: { vince: /💰 Ha battuto il drago/, fuori: /🏘️ Al villaggio|🥈/ }, villa: { vince: /💼 Esce col segreto/, fuori: /🚪 Al cancello|🥈/ }, farwest: { vince: /⛏️ Miniera conquistata/, fuori: /🛁 Rinuncia all'oro|🥈/ }, dinosauri: { vince: /🚪 Fuori dal parco/, fuori: /🌳 Aspetta i soccorsi|🥈/ }, marte: { vince: /🌍 Torna sulla Terra/, fuori: /☕ Prossima missione|🥈/ }, gladiatori: { vince: /👑 Campione dell.arena/, fuori: /🧹 Alle stalle|🥈/ }, pirati: { vince: /💰 Trova il tesoro/, fuori: /🏝️ Fuori dalla caccia|🥈/ }, superpoteri: { vince: /🦸 Salva la città/, fuori: /🧥 Mantello appeso|🥈/ }, naufraghi: { vince: /🚢 Torna a casa/, fuori: /🌴 Resta|🥈/ }, scuderia: { vince: /🏆 Vince la gara/, fuori: /🏳️ Ritiro|🥈/ } };
+  var TEMI = { casastregata: { vince: /🌅 Vince la scommessa/, fuori: /🏡 Scommessa persa|🥈/ }, drago: { vince: /💰 Ha battuto il drago/, fuori: /🏘️ Al villaggio|🥈/ }, villa: { vince: /💼 Esce col segreto/, fuori: /🚪 Al cancello|🥈/ }, farwest: { vince: /⛏️ Miniera conquistata/, fuori: /🛁 Rinuncia all'oro|🥈/ }, dinosauri: { vince: /🚪 Fuori dal parco/, fuori: /🌳 Aspetta i soccorsi|🥈/ }, marte: { vince: /🌍 Torna sulla Terra/, fuori: /☕ Prossima missione|🥈/ }, gladiatori: { vince: /👑 Campione dell.arena/, fuori: /🧹 Alle stalle|🥈/ }, pirati: { vince: /💰 Trova il tesoro/, fuori: /🏝️ Fuori dalla caccia|🥈/ }, superpoteri: { vince: /🦸 Salva la città/, fuori: /💀 Fuori|🥈/ }, naufraghi: { vince: /🚢 Torna a casa/, fuori: /🌴 Resta|🥈/ }, scuderia: { vince: /🏆 Vince la gara/, fuori: /🏳️ Ritiro|🥈/ } };
   function idDi(nome) { return nome === "Paky" ? "host" : A.mioId(nome); }
   function nomeDiId(C, id) { var g = (vm(C).giocatori || []).filter(function (y) { return y.id === id; })[0]; return g ? g.nome : null; }
   function passo(w) { var c = q(w, ".zb-corpo"); return c ? c.textContent.replace(/\s+/g, " ").trim() : ""; }
@@ -67,7 +67,7 @@
       }
       if (v.fase === "asta" && v.asta) {
         var nA = v.asta.n; lotti++; await W.dorme(500);
-        if (lotti % 3 === 1 && v.asta.leaderId !== idDi(NOMI[1])) { W.reteDi(NOMI[1]).invia({ t: "rilancia", n: nA, prezzo: v.asta.offerta + 1, vista: v.asta.offerta, tk: ++tk }); await W.dorme(700); }
+        if (lotti % 3 === 1 && v.asta.leaderId !== idDi(NOMI[1])) { W.reteDi(NOMI[1]).invia({ t: "rilancia", n: nA, prezzo: v.asta.offerta + 1, vista: v.asta.offerta, vl: String(v.asta.leaderId || ""), tk: ++tk }); await W.dorme(700); }
         segna("asta"); await foto("asta", lotti <= 2 || lotti % 5 === 0 ? NOMI : [NOMI[lotti % N]]);
         v = vm(C); if (!v.asta || v.asta.n !== nA) continue; var capo = v.asta.leaderId;
         NOMI.forEach(function (n) { if (idDi(n) === capo) return; if (n === "Paky") { var bp = bott(P, ".sa-piede .btn", /^Passo$/); if (bp) bp.click(); } else W.reteDi(n).invia({ t: "passa", n: nA }); });
@@ -106,5 +106,5 @@
     var brutti = x.filter(function (s) { return /⚠️|ERRORI/.test(s); }); if (brutti.length) no(brutti.slice(0, 6).join(" · ") + " · guai " + kg.length);
     return tema + " in " + N + ": " + lotti + " lotti, " + mom + " momenti, " + passi + " passi uguali per tutti; " + x.join(" · ") + "; scritte da guardare " + kg.length + (kg.length ? ": " + kg.slice(0, 8).join(" | ") : "") + "; " + cl.map(function (r) { return r.pos + "° " + r.nome + " " + r.punti; }).join(" | ");
   }
-  [2, 4, 8].forEach(function (n) { COPIONE.aggiungi("to" + n, { nome: "📱 L'Asta coi temi spenti online in " + n + ", telefoni e nomi di tutte le misure", fai: function () { return partita(n); } }); });
+  [2, 3, 4, 8].forEach(function (n) { COPIONE.aggiungi("to" + n, { nome: "📱 L'Asta coi temi spenti online in " + n + ", telefoni e nomi di tutte le misure", fai: function () { return partita(n); } }); });
 })();

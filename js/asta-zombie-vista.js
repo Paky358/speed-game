@@ -457,7 +457,7 @@
         return true;
       }
       // (24 dic 2026, la regola «niente scritte ingrandite quando si è in pochi») sul telefono la misura è al massimo quella della partita piena: le due più grandi solo sul computer
-      (window.SG && SG.computer && SG.computer() ? ["lx", "l0", "l1", "l2", "l3"] : ["l1", "l2", "l3"]).some(function (l) { zaini.className = base + l; return zaini.scrollHeight <= zaini.clientHeight + 1 && paroleIntere(); }) || (zaini.className = base + "l3");
+      (window.SG && SG.computer && SG.computer() ? ["lx", "l0", "l1", "l2", "l3"] : ["l2", "l3"]).some(function (l) { zaini.className = base + l; return zaini.scrollHeight <= zaini.clientHeight + 1 && paroleIntere(); }) || (zaini.className = base + "l3");
     }
     if (window.ResizeObserver) new ResizeObserver(function () { if (root.isConnected) requestAnimationFrame(misura); }).observe(root);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { NV.misura = ""; misura(); });

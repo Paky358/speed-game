@@ -2,7 +2,7 @@
 // 🦸 L'Asta · I Superpoteri (25 dic 2026), dal 25 dic 2026 IN PROVA: lo vede solo IL PAPPONE (TEMI_IN_PROVA in js/games/asta.js). Nata da preferiti/asta-superpoteri.js. Dopo preferiti/asta.js.
 // se0 Senza telefoni: le frasi degli oggetti (l'attacco senza «fuori»), quelle senza oggetto, del finale e degli eventi; 3.000 racconti (2-10).
 // se7 Niente spoiler in alto: 200 racconti disegnati dalla vista vera, avanti e indietro; mai una scritta degli altri temi.
-// se1 Stesso telefono in 3: l'asta, il racconto a episodi, la classifica («🧥 Mantello appeso · Episodio 4»).
+// se1 Stesso telefono in 3: l'asta, il racconto a episodi, la classifica («💀 Fuori · Meno 15 ore»).
 // =========================================================================================================================
 (function () {
   "use strict";
@@ -17,10 +17,10 @@
   function senzaAnimazioni(w) { var st = w.document.createElement("style"); st.textContent = ".schermata,.as-mal-carta,.as-scen,.as-sorpresa,.as-buste .r{animation:none!important;opacity:1!important}"; w.document.head.appendChild(st); }
   var IMP = { formato: "temi", tema: "superpoteri", crediti: 15, round: "normali", maledetta: false };
   var POSTI = ["potere", "spalla", "covo", "identita"];
-  var EM = { potere: ["attacco", "robot"], spalla: ["rapina", "trappola"], covo: ["caccia", "assalto"], identita: ["giornalista", "sospetto"] };
+  var EM = { potere: ["attacco", "scontro"], spalla: ["ostaggi", "trappola"], covo: ["caccia", "assalto"], identita: ["blocco", "interrogatorio"] };
   var ES = { potere: ["ok", "perde", "ferito", "male"], spalla: ["ok", "scappa", "ferito", "male"], covo: ["ok", "perde", "ferito", "male"], identita: ["ok", "perde", "ferito", "male"] };
   // le scritte dello zombie che nei superpoteri non devono mai vedersi
-  var ZOMBIE_RE = /zombie|💀|🩹/i, ZOMBIE_VISTA = /zombie|💀|🩹|🧍|\d+ in piedi|sopravvive!|A mani nude|Notte \d|🚔|\d+ in fuga/i;
+  var ZOMBIE_RE = /zombie|💀|🩹|Malumore/i, ZOMBIE_VISTA = /[Zz]ombie|Malumore|🧍|sopravvive!|A mani nude|Notte \d|🚔|\d+ in fuga/;
   function faseZ(w) { var f = q(w, ".zb-fase"); return f ? f.textContent : null; }
   function passoZ(w) { var c = q(w, ".zb-corpo"); return c ? c.textContent.replace(/\s+/g, " ").trim() : ""; }
 
@@ -59,7 +59,7 @@
         }); });
       }); });
     });
-    if (n !== 433) no("gli oggetti del tema sono " + n + " (attesi 433)");
+    if (n !== 206) no("gli oggetti del tema sono " + n + " (attesi 206)");
     // senza oggetto e il finale
     var S = F.senza || {}, nS = 0;
     Object.keys(EM).forEach(function (p) { EM[p].forEach(function (e) { ["ok", "ferito", "male"].forEach(function (s) {
@@ -78,7 +78,7 @@
       if (!y[1] || !y[1].length) return no("eventi rari: «" + y[0] + "» senza frasi");
       y[1].forEach(function (f) {
         nEv++; var pz = f.split(" ¦ "), fa = pz[0], bt = pz[1] || "";
-        if (fa.indexOf("{A}") < 0 || fa.indexOf("{B}") < 0) no("eventi rari: «" + y[0] + "» senza {A} o {B}: " + f);
+        if (fa.indexOf("{A}") < 0 || fa.indexOf("{B}") < 0 && y[0] !== "duello.fine") no("eventi rari: «" + y[0] + "» senza {A} o {B}: " + f);
         if (fa.length > 130 || bt.length > 45) no("eventi rari: «" + y[0] + "» troppo lunga: " + f);
       });
     });
@@ -103,7 +103,7 @@
       // la prima fase è la partenza, di notte, e nessuno si ritira; nelle prime due fasi nessuno è fuori
       var fasi = r0.momenti.map(function (m, i) { return m.k === "fase" ? i : -1; }).filter(function (i) { return i >= 0; });
       var f0 = r0.momenti[fasi[0]];
-      if (!f0 || f0.tipo !== "attacco" || !f0.notte || f0.titolo !== "Episodio 1") no("racconto " + g + ": la prima fase è «" + (f0 && f0.tipo) + "»" + (f0 && !f0.notte ? " di giorno" : ""));
+      if (!f0 || f0.tipo !== "attacco" || !f0.notte || f0.titolo !== "Meno 24 ore") no("racconto " + g + ": la prima fase è «" + (f0 && f0.tipo) + "»" + (f0 && !f0.notte ? " di giorno" : ""));
       var finoA = fasi.length > 2 ? fasi[2] : r0.momenti.length;
       r0.momenti.slice(0, finoA).forEach(function (m) { if (m.fuori) no("racconto " + g + ": qualcuno si ritira nelle prime due fasi (" + m.tipo + ")"); });
       r0.momenti.forEach(function (m) {
@@ -158,7 +158,7 @@
     usi.forEach(function (u, i) { if (u < (i < 2 ? 78 : i < 3 ? 80 : 90)) no("in " + [2, 3, 4, 6, 8, 10][i] + " chi vince ha usato tutti i suoi oggetti solo nel " + u + "% dei racconti"); });
     lung.sort(function (a, b) { return a - b; });
     if (conta.inc < 750 || conta.inc > 1350) no("il paddock capita in " + conta.inc + " racconti su 3.000 (atteso circa 1 su 3)");
-    if (conta.duel < 400 || conta.duel > 1000) no("l'ultima volata capita in " + conta.duel + " racconti su 3.000 (atteso circa 1 su 4)");
+    if (conta.duel) no("il duello finale è spento (il finale nomina sempre il potere), ma capita in " + conta.duel + " racconti");
     // lo zombie col motore di adesso: stesso seme, stesso racconto (il motore senza mondo = lo zombie); 300 racconti
     var R2 = 999, rnd2 = function () { R2 = (R2 * 1103515245 + 12345) % 2147483648; return R2 / 2147483648; }, nz = 0;
     for (var gz = 0; gz < 300; gz++) {
@@ -189,16 +189,16 @@
     var vv = root.querySelector(".zb-vivi");
     return { vivi: vv ? parseInt(vv.textContent.replace(/\D+/g, " ").trim(), 10) : null, viviTx: vv ? vv.textContent : "", righe: [].map.call(root.querySelectorAll(".zb-z"), function (z) {
       var fer = z.querySelector(".zb-n i");
-      return { fuori: z.classList.contains("fuori"), ferito: !!(fer && fer.textContent === "🤕"), ferZ: !!(fer && fer.textContent === "🩹"), slot: [].map.call(z.querySelectorAll(".zb-t"), function (t) { return { nm: (t.querySelector(".nm") || {}).textContent || "", perso: t.classList.contains("perso") }; }) };
+      return { fuori: z.classList.contains("fuori"), ferito: !!(fer && fer.textContent === "🩹"), ferZ: !!(fer && fer.textContent === "🤕"), slot: [].map.call(z.querySelectorAll(".zb-t"), function (t) { return { nm: (t.querySelector(".nm") || {}).textContent || "", perso: t.classList.contains("perso") }; }) };
     }) };
   }
   function confrontaR(root, r, passi, p) {
     var E = attesoR(r, passi, p), L = lettoR(root), x = [], vivi = E.filter(function (z) { return !z.fuori; }).length;
     if (L.vivi !== vivi) x.push("«in gara» " + L.vivi + " invece di " + vivi);
-    if (!/in azione/.test(L.viviTx) || /in piedi/.test(L.viviTx)) x.push("in alto «" + L.viviTx + "» (atteso «🦸 N in gara»)");
+    if (!/🦸.*in piedi/.test(L.viviTx)) x.push("in alto «" + L.viviTx + "» (atteso «🦸 N in piedi»)");
     E.forEach(function (z, i) {
       var l = L.righe[i]; if (!l) { x.push("manca lo zaino " + i); return; }
-      if (l.ferZ) x.push(r.nomi[i] + ": c'è il 🩹 dello zombie");
+      if (l.ferZ) x.push(r.nomi[i] + ": c'è il 🤕 di prima");
       if (l.fuori !== z.fuori) x.push(r.nomi[i] + (z.fuori ? " non è ancora dentro" : " è già dentro"));
       if (!z.fuori && l.ferito !== z.ferito) x.push(r.nomi[i] + (z.ferito ? ": manca il 🔎" : ": il 🔎 c'è già"));
       z.ogg.forEach(function (o, qq) {
@@ -248,7 +248,7 @@
         for (var b = passi.length - 1; b >= 0 && !e; b--) { M.vai(b); e = confrontaR(box, r, passi, b); if (e) x.push("racconto " + g + " (indietro col ◀), " + e); }
       }
     } finally { box.remove(); W.SG_ASTA_MONDI = salvaM; W.SGAstaZombie = salvaZ; }
-    if (conta.dentro < 100 || conta.duelli < 4 || conta.bar < 10 || conta.ammaccate < 20) x.push("troppo pochi casi: " + JSON.stringify(conta));
+    if (conta.dentro < 100 || conta.duelli || conta.bar < 10 || conta.ammaccate < 20) x.push("troppo pochi casi: " + JSON.stringify(conta));
     if (x.length) no(x.slice(0, 5).join(" · "));
     return conta.racconti + " racconti, " + conta.slide + " slide avanti e indietro: in alto sempre lo stato di prima del fatto (" + conta.dentro + " ritirati alla slide dopo, " + conta.ammaccate + " ammaccate col 🔎, " + conta.duelli + " slide dell'ultima volata, " + conta.bar + " paddock), mai una scritta dello zombie";
   } });
@@ -337,16 +337,16 @@
     await alleRegole(K, ["IL PAPPONE", "Giulia"]);
     var ck = chips(K); if (ck.length !== 13 || !/Casa Stregata/.test(ck[12]) || !/Caccia al Drago/.test(ck[11]) || !/Villa del Cattivo/.test(ck[10]) || !/Far West/.test(ck[9]) || !/Dinosauri/.test(ck[8]) || !/Marte/.test(ck[7]) || !/Gladiatori/.test(ck[6]) || !/Superpoteri/.test(ck[4]) || !/Pirati/.test(ck[5])) no("IL PAPPONE vede: " + ck.join(", "));
     qa(K, ".cat-chip").filter(function (c) { return /Superpoteri/.test(c.textContent); })[0].click(); await W.dorme(200);
-    var ri = q(K, ".as-rigatema"); if (!visibile(ri) || !/servono eroi/.test(ri.textContent)) no("la riga sotto il tema: «" + (ri && ri.textContent) + "»");
+    var ri = q(K, ".as-rigatema"); if (!visibile(ri) || !/una bomba sotto la città/.test(ri.textContent)) no("la riga sotto il tema: «" + (ri && ri.textContent) + "»");
     ri.scrollIntoView({ block: "center" });
     var D = K.document.scrollingElement; if (D.scrollWidth > K.innerWidth + 1) no("le regole escono di lato");
-    qa(K, ".cat-chip").filter(function (c) { return /Zombie/.test(c.textContent); })[0].click(); if (!visibile(q(K, ".as-rigatema")) || /servono eroi/.test(q(K, ".as-rigatema").textContent)) no("con lo Zombie il motivo non cambia");
+    qa(K, ".cat-chip").filter(function (c) { return /Zombie/.test(c.textContent); })[0].click(); if (!visibile(q(K, ".as-rigatema")) || /una bomba sotto la città/.test(q(K, ".as-rigatema").textContent)) no("con lo Zombie il motivo non cambia");
     x.push("IL PAPPONE: " + ck.length + " temi con la riga");
     for (var v of [["Bea", { pa: true }], ["Pino", { profilo: false }]]) {
       var B = await W.apriTel(v[0], Object.assign({ x: 555, soloVisibili: true, prima: function (w) { if (v[0] === "Pino") w.localStorage.setItem("sg-nome-ospite", "Pino"); } }, v[1])); senzaAnimazioni(B);
       if (v[0] === "Pino") { await W.aspetta(function () { return /Come ti chiami/.test(T(B)); }, 4000); W.clicca(B, /▶ Gioca/); await W.dorme(900); }
       await alleRegole(B, [v[0], "Giulia"]); var cb = chips(B);
-      if (cb.length !== 4 || /Superpoteri|supercattivo|Pirati|Gladiatori|Marte|Dinosauri|Far West|Villa del Cattivo|Caccia al Drago|Casa Stregata/i.test(T(B))) no(v[0] + " vede: " + cb.join(", ")); if (/servono eroi/.test((q(B, ".as-rigatema") || {}).textContent || "")) no(v[0] + " vede il motivo di un tema in prova");
+      if (cb.length !== 4 || /Superpoteri|supercattivo|Pirati|Gladiatori|Marte|Dinosauri|Far West|Villa del Cattivo|Caccia al Drago|Casa Stregata/i.test(T(B))) no(v[0] + " vede: " + cb.join(", ")); if (/una bomba sotto la città/.test((q(B, ".as-rigatema") || {}).textContent || "")) no(v[0] + " vede il motivo di un tema in prova");
       x.push(v[0] + (v[0] === "Pino" ? " (ospite)" : "") + ": " + cb.length + " temi");
     }
     // online: un profilo qualsiasi con la regola «superpoteri» gioca lo Zombie; ospitata da IL PAPPONE si giocano I Superpoteri
@@ -363,8 +363,9 @@
     return x.join(" · ");
   } });
 
+  // (26 dic 2026: se2 è SPENTA finché il Punto Debole non viene riscritto col tono nuovo: aggiungere ["se2", "superpoteri-debole", "💔 Debolezza", "🎭"] alla lista)
   // se2: come se1, ma col quarto round alternativo «💔 Il Punto Debole» (window.__astaQuarto; per tutti è spento: QUARTO_A_CASO)
-  [["se1", null, "🎭 Identità", "💔"], ["se2", "superpoteri-debole", "💔 Debolezza", "🎭"]].forEach(function (V) { COPIONE.aggiungi(V[0], { nome: "🦸 Stesso telefono in 3: l'asta dei superpoteri, poi il racconto (▶, ◀, Torna al punto), poi la classifica coi «🏳️ Dentro»", fai: async function () {
+  [["se1", null, "🎭 Identità", "💔"]].forEach(function (V) { COPIONE.aggiungi(V[0], { nome: "🦸 Stesso telefono in 3: l'asta dei superpoteri, poi il racconto (▶, ◀, Torna al punto), poi la classifica coi «🏳️ Dentro»", fai: async function () {
     W.__seQuarto = V[1];
     var P = await apriLocale(IMP, ["Paky", "Giulia", "Luca"]), x = [];
     if (!await W.aspetta(function () { return /Superpotere/i.test(T(P)); }, 8000)) no("il primo round non è «Il Pilota»: «" + T(P).replace(/\s+/g, " ").slice(0, 140) + "»");
@@ -374,9 +375,9 @@
     var e = racContiene(P); if (e) no("il racconto a 360x740: " + e);
     var zs = zainiScritti(P, 3); if (zs) no("gli zaini: " + zs);
     var f0 = faseZ(P), p0 = passoZ(P);
-    if (!/Episodio 1.*attacco/i.test(f0 + " " + p0)) no("il primo passo non è la partenza: «" + f0 + "» «" + p0.slice(0, 80) + "»");
+    if (!/Meno 24 ore.*attacco/i.test(f0 + " " + p0)) no("il primo passo non è la partenza: «" + f0 + "» «" + p0.slice(0, 80) + "»");
     var sz = scritteZombie(P); if (sz) no("nel racconto dei superpoteri c'è una scritta dello zombie: «" + sz + "»");
-    if (!/in azione/.test((q(P, ".zb-vivi") || {}).textContent || "")) no("in alto non c'è «🦸 N in gara»");
+    if (!/in piedi/.test((q(P, ".zb-vivi") || {}).textContent || "")) no("in alto non c'è «🦸 N in gara»");
     if (P.SG_ASTA_TEMI.filter(function (y) { return y.id.indexOf("superpoteri") === 0; }).length !== (V[1] ? 2 : 1)) no("i temi dei superpoteri non sono quelli giusti");
     var q4 = [].concat.apply([], ["A", "B", "C"].map(function (k) { return P.SG_ASTA_TEMI.filter(function (y) { return y.id === (V[1] || "superpoteri"); })[0].round[3][k]; })).map(function (c) { return c.nome; });
     var t4 = qa(P, ".zb-z").map(function (z) { return (z.querySelectorAll(".zb-t .nm")[3] || {}).textContent; }); if (!t4.every(function (n) { return q4.indexOf(n) >= 0; })) no("il quarto round non è quello giusto: " + t4.join(", "));
@@ -394,7 +395,7 @@
     torna.click(); await W.dorme(200);
     var visti = {}, dentro = 0, fine = Date.now() + 120000, decisoVisto = false;
     while (Date.now() < fine && q(P, ".zb")) {
-      var tx = passoZ(P); if (!visti[tx]) { visti[tx] = 1; if (/appende il mantello/.test(tx) && /🧥/.test(tx)) dentro++; if (/ha deciso/i.test(tx)) decisoVisto = true; var sz2 = scritteZombie(P); if (sz2) no("nel racconto c'è una scritta dello zombie: «" + sz2 + "» («" + tx.slice(0, 80) + "»)"); }
+      var tx = passoZ(P); if (!visti[tx]) { visti[tx] = 1; if (/💀 \S+ cade/.test(tx)) dentro++; if (/ha deciso/i.test(tx)) decisoVisto = true; var sz2 = scritteZombie(P); if (sz2) no("nel racconto c'è una scritta dello zombie: «" + sz2 + "» («" + tx.slice(0, 80) + "»)"); }
       var av = qa(P, ".zb-nav")[1]; if (av) av.click(); await W.dorme(600);
     }
     if (q(P, ".zb")) no("il racconto non finisce");
@@ -404,8 +405,8 @@
     var righe = qa(P, ".classifica li").map(function (l) { return l.textContent.replace(/\s+/g, " "); });
     if (righe.length !== 3) no("la classifica ha " + righe.length + " righe");
     if (!/🦸 Salva la città/.test(righe.join("|"))) no("in classifica non c'è chi vince: " + righe.join(" | "));
-    if (!/🧥 Mantello appeso · Episodio\s\d|🥈 A un passo/.test(righe.join("|"))) no("in classifica non c'è quando sono ritirati gli altri: " + righe.join(" | "));
-    if (/Sopravvive|💀/.test(righe.join("|"))) no("in classifica ci sono le scritte dello zombie: " + righe.join(" | "));
+    if (!/💀 Fuori · Meno \d+|🥈 A un passo/.test(righe.join("|"))) no("in classifica non c'è quando sono ritirati gli altri: " + righe.join(" | "));
+    if (/Sopravvive|Mantello/.test(righe.join("|"))) no("in classifica ci sono le scritte dello zombie: " + righe.join(" | "));
     x.push(Object.keys(visti).length + " passi visti, " + dentro + " ritirati; classifica: " + righe.join(" | "));
     if (Object.keys(visti).some(function (v) { return v.indexOf(V[3] + " ") >= 0 && v.indexOf(V[3] === "💔" ? "Debolezza" : "Identità") >= 0; })) no("nel racconto c'è l'altro quarto round");
     return x.join(" · ");

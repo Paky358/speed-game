@@ -9,13 +9,22 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 813,
+    v: 814,
     data: "26 dicembre 2026",
     titolo: "💡 Il Quiz: meno poteri, più chiari",
     descrizione: [
       "🖐️ Non hai più tutti e 8 i poteri: te ne escono 4 a caso, e a ognuno escono i suoi. Sono 3 nella Corta e 5 nella Lunga.",
       "⚡ Ognuno si usa una volta sola, e resta la regola di uno per categoria: scegli bene quando e a chi.",
       "👀 La schermata dei poteri si legge subito: uno per riga, con una spiegazione corta. Quelli usati spariscono."
+    ]
+  },
+  {
+    v: 813,
+    data: "26 dicembre 2026",
+    titolo: "🔨 L'Asta: niente più carte giganti quando siete in pochi",
+    descrizione: [
+      "🃏 In 2, 3 o 4 le carte da scegliere hanno la stessa misura della partita in 8: niente più riquadri e scritte enormi.",
+      "📋 Anche le fasce svelate alla fine e gli oggetti nel racconto restano compatti in ogni partita."
     ]
   },
   {
