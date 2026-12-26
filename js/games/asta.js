@@ -5316,6 +5316,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       if (FX_EMO[e] || FX_RE.test(e) || e === "📤" || e === "🔗") return; var n = F.MAPPA[e];
       FX_EMO[e] = n; FX_NUOVE[e] = 1; l.push(e + "\uFE0F?"); if (!FX_FORMA[n]) FX_FORMA[n] = F.FORMA[n];
     });
+    FX_EMO["😮"] = "sollievo"; FX_NUOVE["😮"] = 1; if (!FX_FORMA.sollievo) FX_FORMA.sollievo = F.FORMA.sollievo;   // 😮‍💨 (27 dic 2026) «SI SALVA!»: nella ricerca c'è solo l'emoji intera, mai 😮 da sola
     FX_EMO["🦵"] = "piede"; FX_NUOVE["🦵"] = 1; l.push("🦵\uFE0F?");   // 🦵 (23 dic 2026) la gamba gialla del telefono nei salvataggi sulla linea: lo scarpino che calcia
     FX_RE = new RegExp(FX_RE.source.replace(/\)$/, "|" + l.join("|") + ")"));
   })();
