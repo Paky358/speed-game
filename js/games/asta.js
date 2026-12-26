@@ -1919,9 +1919,19 @@
     ".schermata.sa-sala.ab .sa-pers.guida .ab-tondo{box-shadow:0 0 0 3px var(--n-monete),0 0 22px 3px rgba(255,194,71,.55);}",
     ".schermata.sa-sala.ab .sa-pers.guida .ab-tondo::after{content:'👑';position:absolute;right:-8%;top:-14%;font-size:calc(var(--ab-gt)*.34);line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));}",
     ".schermata.sa-sala.ab .sa-pers.salta .ab-tondo{animation:saSalta .45s ease-out;}",
-    ".schermata.sa-sala.ab .sa-pers b{margin-top:6px;font-size:.8rem;}",
+    ".schermata.sa-sala.ab .sa-pers b{margin-top:6px;padding-top:1px;padding-bottom:1px;font-size:.8rem;}",
     ".schermata.sa-sala.ab .sa-pers b.lungo{white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.08;padding:1px 2px;border-radius:9px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;}",   // (23 dic 2026: il nome lungo intero su due righe; il posto è lo stesso anche per chi guida: niente si sposta)
     ".schermata.sa-sala.ab .sa-pers small{max-width:100%;white-space:normal;text-align:center;line-height:1.12;margin-top:1px;}",
+    // 🔥 LA SCIA DEI RILANCI (26 dic 2026, il proprietario: «l'asta è un po' piatta», tra due proposte in foto «secondo me la strada A»): sotto il prezzo le
+    // ultime 4 offerte con chi le ha fatte, le monete che volano dal gettone al prezzo, il riquadro che si scalda quando il prezzo sale.
+    // Il posto della scia c'è sempre (niente si sposta); si muove tutto solo con transform e opacity
+    ".schermata.sa-sala.ab .ab-pannello{position:relative;}.schermata.sa-sala.ab .ab-pannello>.sa-lotto,.schermata.sa-sala.ab .ab-pannello>.sa-prezzo,.ab-scia{position:relative;z-index:1;}",
+    ".ab-caldo{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .45s;background:radial-gradient(110% 80% at 50% 100%,rgba(255,90,40,.36),rgba(255,90,40,0) 72%);box-shadow:inset 0 0 0 1.5px rgba(255,122,60,.8),0 0 40px rgba(255,90,50,.42);}",
+    ".ab-scia{flex:none;width:248px;height:28px;margin:-2px auto 0;}",
+    ".ab-scia>div{position:absolute;left:0;top:0;width:56px;height:28px;box-sizing:border-box;padding:2px 0 2px 2px;border-radius:99px;display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.09);color:#fff;font-weight:800;font-size:.84rem;line-height:1;transition:transform .22s ease-out,opacity .22s;}",
+    ".ab-scia>div img{width:24px;height:24px;border-radius:50%;flex:none;}.ab-scia>div.ora{background:rgba(255,194,71,.2);box-shadow:inset 0 0 0 1.5px var(--n-monete);color:var(--n-monete);}",
+    ".ab-monete{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden;}.ab-monete i{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;opacity:0;background:radial-gradient(circle at 35% 30%,#fff1b8,#ffc247 45%,#c98512);box-shadow:inset 0 0 0 2px rgba(150,90,0,.45);}",
+    ".schermata.sa-sala.ab.s2 .ab-scia,.schermata.sa-sala.ab.s3 .ab-scia{height:24px;margin-top:-6px;}.schermata.sa-sala.ab.s2 .ab-scia>div,.schermata.sa-sala.ab.s3 .ab-scia>div{height:24px;}.schermata.sa-sala.ab.s2 .ab-scia img,.schermata.sa-sala.ab.s3 .ab-scia img{width:20px;height:20px;}",
     ".schermata.sa-sala.ab .sa-manca:empty{display:none;}",
     ".schermata.sa-sala.ab .sa-nuvola{top:-4%;}",
     ".schermata.sa-sala.ab .sa-basso{margin-top:8px;}",
@@ -1929,7 +1939,7 @@
     // se non ci sta (telefono basso, tanti giocatori) tutto si stringe un poco: mai niente sopra un'altra cosa, mai si scorre (adattaBanco)
     ".schermata.sa-sala.ab.s1{--ab-em:clamp(52px,calc(var(--alt,100dvh)*.13),116px);}.schermata.sa-sala.ab.s1 .ab-pannello{padding:12px 12px 10px;gap:8px;}.schermata.sa-sala.ab.s1 .sa-carta-in .nm{font-size:1.2rem;}",
     ".schermata.sa-sala.ab.s2{--ab-em:clamp(44px,calc(var(--alt,100dvh)*.085),84px);--ab-gt:clamp(36px,calc(var(--alt,100dvh)*.066),56px);}.schermata.sa-sala.ab.s2 .sa-prezzo b{font-size:2.1rem;}.schermata.sa-sala.ab.s2 .ab-voce-riga{height:34px;}.schermata.sa-sala.ab.s2 .ab-gente{gap:6px 6px;padding-top:8px;}",
-    ".schermata.sa-sala.ab.s3 .sa-sotto{display:none;}.schermata.sa-sala.ab.s3 .sa-carta-in .em{margin-bottom:6px;}.schermata.sa-sala.ab.s3 .sa-carta-in .nm{font-size:1.08rem;}.schermata.sa-sala.ab.s3 .sa-prezzo{padding-top:6px;}.schermata.sa-sala.ab.s3 .sa-prezzo small{display:none;}.schermata.sa-sala.ab.s3 .sa-tempo{margin-top:4px;}",
+    ".schermata.sa-sala.ab.s3 .sa-sotto{display:none;}.schermata.sa-sala.ab.s3 .sa-carta-in .em{margin-bottom:6px;}.schermata.sa-sala.ab.s3 .sa-carta-in .nm{font-size:1.08rem;}.schermata.sa-sala.ab.s3 .sa-prezzo{padding-top:6px;}.schermata.sa-sala.ab.s3 .sa-prezzo small{display:none;}.schermata.sa-sala.ab.s3 .sa-tempo{margin-top:4px;}.schermata.sa-sala.ab.s4 .sa-carta-in{flex-direction:row;display:flex;align-items:center;justify-content:center;gap:12px;}.schermata.sa-sala.ab.s4 .sa-carta-in .em{margin:0;flex:none;}.schermata.sa-sala.ab.s5 .ab-scia{display:none;}",   // (un telefono minuscolo in 8: s4 l'oggetto accanto al nome, s5 senza la scia)
     // 🖥️ lo stadio largo del computer (vedi PC_LARGO): il contenuto in una fascia larga quanto la colonna larga, lo stadio dietro a tutto schermo
     pcLargoAcceso() ? "@media (hover:hover) and (pointer:fine) and (min-width:900px) and (min-aspect-ratio:5/4){.schermata.sa-sala.st-stadio:not(.gio){padding-left:max(0px,calc((100vw - var(--col-largo,1320px)) / 2));padding-right:max(0px,calc((100vw - var(--col-largo,1320px)) / 2))}.st-stadio .sa-aggiudicato{left:calc(50% + min(var(--col-largo,1320px),100vw)*.15)}.st-sq-campo .st-slot{width:max(calc(var(--mg,52px)*1.9),84px)}.st-contatore b{font-size:clamp(1.6rem,calc(var(--alt,100dvh)*.17 - 85px),2.9rem)}.st-pag{left:max(8px,calc(50% - 580px));right:max(8px,calc(50% - 580px));gap:12px;padding:14px 18px}.st-pag-tit{font-size:1.35rem}.st-pag-testa{font-size:1.3rem;gap:10px}.st-pag-testa img{width:42px;height:42px}.st-pag-testa b{font-size:1.45rem}.st-pag-voti{gap:8px}.st-pv{padding:10px 6px 8px;border-radius:10px}.st-pv>i{height:4px}.st-pv span{font-size:.95rem}.st-pv{--pvn:.95rem}.st-pv small{font-size:.8rem}.st-pv-ic{font-size:1.15rem}}" : "",   // (24 dic 2026: il timbro «AGGIUDICATO!» a destra, prima copriva il nome del calciatore; il numero della classifica più basso se la finestra è bassa, se no «CLASSIFICA» si tagliava; in 8 le targhette erano larghe 40 punti («Man…» per Mandas) con mezzo campetto vuoto: ora almeno 84)
     // 🖥️ (8 dic 2026) sul computer: lo stadio intorno all'asta (non nella giornata, che resta larga) e le pagelle al centro, più grandi
@@ -3982,8 +3992,11 @@
     S.voce = el("div", { class: "ab-voce" });
     S.pannello = el("div", { class: "sa-pannello ab-pannello" }, [
       el("div", { class: "sa-lotto" }, [ d.carta, el("div", { class: "sa-sotto", text: d.sotto || "" }) ]),
-      el("div", { class: "sa-prezzo" }, [ el("small", { text: "Offerta" }), S.prezzoN = el("b"), S.chi = el("span") ])
+      el("div", { class: "sa-prezzo" }, [ el("small", { text: "Offerta" }), S.prezzoN = el("b"), S.chi = el("span") ]),
+      S.scia = el("div", { class: "ab-scia", "aria-hidden": "true" })
     ]);
+    S.pannello.insertBefore(S.caldo = el("div", { class: "ab-caldo" }), S.pannello.firstChild);
+    S.monete = el("div", { class: "ab-monete", "aria-hidden": "true" }); S.sciaN = {};
     S.centro = el("div", { class: "ab-centro" }, [ S.pannello, el("div", { class: "ab-voce-riga" }, [ S.voce ]) ]);
     S.avviso = el("div", { class: "sa-avviso" });
     S.tempo = el("i");
@@ -3992,7 +4005,7 @@
     S.gente = el("div", { class: "ab-gente", style: "--c:" + Math.max(1, col) });
     d.persone.forEach(function (p) { S.gente.appendChild(gettoneAsta(el, S, p)); });
     S.radice = el("div", { class: "schermata sa-sala ab" + (t.guarda ? " as-targa" : "") }, [ sfondo, testaAsta(el, S, d), S.centro, S.avviso, el("div", { class: "sa-tempo" }, [ S.tempo ]),
-      S.gente, el("div", { class: "sa-basso" }, [ S.piede ]) ]);
+      S.gente, el("div", { class: "sa-basso" }, [ S.piede ]), S.monete ]);
     S.ultimiDati = d; SALA = S;
     t.mostra(S.radice);
     aggiornaSala(d);
@@ -4022,15 +4035,59 @@
   function adattaBanco(S) {
     var r = S && S.radice; if (!r || !document.body.contains(r)) return;
     nomiGettoni(S);
-    r.classList.remove("s1", "s2", "s3");
+    r.classList.remove("s1", "s2", "s3", "s4", "s5");
     var troppo = function () { return S.centro.scrollHeight > S.centro.clientHeight + 1 || r.scrollHeight > r.clientHeight + 1; };
-    for (var i = 1; i <= 3 && troppo(); i++) r.classList.add("s" + i);
+    for (var i = 1; i <= 5 && troppo(); i++) r.classList.add("s" + i);
+    misuraMonete(S);
+  }
+  // 🔥 la scia dei rilanci (vedi lo stile .ab-scia). Chi tiene la partita scrive nella foto le ultime offerte ({ i: chi, p: quanto }): la scia è la stessa
+  // per tutti; i miei tocchi ancora per strada si vedono subito, come il prezzo
+  var SCIA_N = 4, SCIA_L = 64;
+  function sciaDi(a) { return a.scia && a.scia.length ? a.scia : [{ i: a.leader != null ? a.leader : a.leaderId, p: a.offerta }]; }
+  function segnaScia(a, i, p) { a.scia = sciaDi(a).concat([{ i: i, p: p }]).slice(-SCIA_N); }   // (prima di cambiare offerta e leader)
+  function aggiornaScia(S, d) {   // solo le offerte che cambiano: quelle di prima scorrono, la nuova entra da destra
+    var l = (d.scia || []).filter(function (x) { return x && S.pers[x.i]; }).slice(-SCIA_N), vive = {}, n = l.length;
+    l.forEach(function (x, k) {
+      var c = S.sciaN[x.p], nuova = !c || c.i !== x.i; vive[x.p] = 1;
+      if (nuova) {
+        if (c) S.scia.removeChild(c.nodo);
+        c = S.sciaN[x.p] = { i: x.i, nodo: document.createElement("div") };
+        var im = document.createElement("img"); im.alt = ""; im.src = S.pers[x.i].nodo.querySelector(".ab-av").src;
+        c.nodo.appendChild(im); c.nodo.appendChild(document.createTextNode(String(+x.p || 0)));
+        S.scia.appendChild(c.nodo);
+      }
+      var tr = "translateX(" + ((SCIA_N - n) / 2 + k) * SCIA_L + "px)", op = [1, 0.8, 0.6, 0.42][n - 1 - k], cl = k === n - 1 ? "ora" : "";
+      if (c.tr !== tr) c.nodo.style.transform = c.tr = tr;
+      if (c.op !== op) c.nodo.style.opacity = c.op = op;
+      if (c.nodo.className !== cl) c.nodo.className = cl;
+      if (nuova && S.prezzo !== undefined && c.nodo.animate) c.nodo.animate([{ transform: tr + " translateX(22px) scale(.6)", opacity: 0 }, { transform: tr, opacity: op }], { duration: 220, easing: "ease-out" });
+    });
+    Object.keys(S.sciaN).forEach(function (p) { if (!vive[p]) { S.scia.removeChild(S.sciaN[p].nodo); delete S.sciaN[p]; } });
+    var caldo = Math.round(100 * Math.max(0, Math.min(1, (d.prezzo - 1) / Math.max(4, (d.budget || 15) * 0.55)))) / 100;   // (freddo a 1, tutto acceso oltre metà dei crediti)
+    if (S.kCaldo !== caldo) S.caldo.style.opacity = S.kCaldo = caldo;
+  }
+  // le monete dal gettone al prezzo: i posti si misurano solo quando la schermata si sistema (adattaBanco), mai a ogni rilancio
+  function misuraMonete(S) {
+    if (!S.monete) return;
+    var r = S.radice.getBoundingClientRect(), p = S.prezzoN.getBoundingClientRect(); S.geo = { x: p.left + p.width / 2 - r.left, y: p.top + p.height / 2 - r.top, da: {} };
+    for (var id in S.pers) { var g = S.pers[id].nodo.querySelector(".ab-tondo").getBoundingClientRect(); S.geo.da[id] = { x: g.left + g.width / 2 - r.left, y: g.top + g.height / 2 - r.top }; }
+  }
+  function lanciaMonete(S, id) {
+    var g = S.geo, da = g && g.da[id]; if (!da || !S.monete.animate) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    if (!S.monN) { S.monN = []; for (var i = 0; i < 6; i++) { var m = document.createElement("i"); S.monete.appendChild(m); S.monN.push(m); } S.monK = 0; }   // (6 monete in tutto: due voli insieme)
+    for (var k = 0; k < 3; k++) {
+      var n = S.monN[S.monK++ % 6], b = (k - 1) * 22, pos = function (x, y, s) { return "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) scale(" + s + ")"; };
+      if (n._an) n._an.cancel();
+      n._an = n.animate([{ transform: pos(da.x, da.y, 0.7), opacity: 0 }, { transform: pos(da.x + (g.x - da.x) * 0.2 + b * 0.6, da.y + (g.y - da.y) * 0.25, 1), opacity: 1, offset: 0.25 },
+        { transform: pos(da.x + (g.x - da.x) * 0.65 + b, da.y + (g.y - da.y) * 0.72, 1), opacity: 1, offset: 0.7 }, { transform: pos(g.x, g.y, 0.55), opacity: 0 }], { duration: 480, delay: k * 60, easing: "ease-in-out" });
+    }
   }
   function offertaBanco(S, d) {   // chi ha appena rilanciato salta con la nuvoletta, l'offerta pulsa; la battuta solo quando c'è (rialzo da solo, salto grosso, follia)
     if (S.prezzo !== undefined && d.leader != null && (d.leader !== S.leader || d.prezzo !== S.prezzo)) {
       var q = S.pers[d.leader], capo = trova(d.persone, d.leader);
       if (q) { rianima(q.nuvola, "via", (S.prezzo != null && d.prezzo - S.prezzo > 1 ? "+" + (d.prezzo - S.prezzo) + " → " : "") + d.prezzo + "!"); rianima(q.nodo, "salta"); }
-      rianima(S.prezzoN, "su");
+      rianima(S.prezzoN, "su"); lanciaMonete(S, d.leader);
       var b = S.leader != null && capo ? battutaOfferta(capo.nome, d.prezzo, S.prezzo, d.leader === S.leader, d.budget, d.grosso || 3) : null;
       if (b) parlaBanco(S, b);
       else if (S.voce.classList.contains("conta")) S.voce.classList.remove("conta", "fisso");   // (il conto alla rovescia riparte: «5 e due…» va via)
@@ -4054,7 +4111,7 @@
     aggiornaPubblico(S, d);
     if (S.banco) {
       S.chi.classList.toggle("vuoto", !capo);
-      offertaBanco(S, d); tempoDa(S, d, S.dice); piedeAsta(S, d);
+      aggiornaScia(S, d); offertaBanco(S, d); tempoDa(S, d, S.dice); piedeAsta(S, d);
       var k = [d.avviso ? 1 : 0, d.kPiede, d.nota || ""].join("|");
       if (S.kAdatta !== undefined && S.kAdatta !== k) adattaBanco(S);
       S.kAdatta = k;
@@ -5015,7 +5072,7 @@
     salaAsta(t, {
       chiave: chiaveVM(vm, a.carta), compra: compraRound({ icona: vm.roundIcona, nome: vm.roundNome }), info: "Round " + (vm.roundIdx + 1) + " di " + vm.totRound + " · stanza " + (vm.codice || ""),
       carta: cartaLotto(el, a.carta), sotto: sottoLotto(a.carta), budget: vm.budget, grosso: 3, tema: vm.temaId,
-      prezzo: v.offerta, leader: v.leader, persone: persone, io: myId || "—", mie: mie,
+      prezzo: v.offerta, leader: v.leader, scia: v.inArrivo ? sciaDi(a).concat(cb._coda.tocchi.map(function (x) { return { i: myId, p: x.prezzo }; })) : sciaDi(a), persone: persone, io: myId || "—", mie: mie,
       kPiede: [a.n, hoPassato ? 1 : 0, inGara ? 1 : 0, max].join("|"),   // (prezzi e «Passo» cambiano al loro posto, anche quando divento io il capo: vedi tastiOfferta)
       giro: a.giro, resta: a.resta, durata: SECONDI * 1000,
       nota: !io ? GUARDI_TX : !inGara ? "Hai già la tua carta di questo round" : hoPassato ? "Hai passato: aspetti il risultato" : guido ? (max >= prezzo ? "👑 L'offerta più alta è tua: tocca ancora per rialzare" : "👑 L'offerta più alta è tua")
@@ -12700,7 +12757,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         puo: inGara && !pass && max >= a.offerta + 1 };
     });
     salaAsta(t, { chiave: "t|" + st.sessione + "|" + st.roundIdx + "|" + a.idxCarta + "|" + a.carta.nome, info: "Round " + (st.roundIdx + 1) + " di " + TOT_ROUND, compra: compraRound(st.tema.round[st.roundIdx]),
-      carta: cartaLotto(el, vc), sotto: sottoLotto(vc), prezzo: a.offerta, base: false, leader: a.leader, budget: st.crediti, grosso: 3, tema: st.tema && st.tema.id,
+      carta: cartaLotto(el, vc), sotto: sottoLotto(vc), prezzo: a.offerta, scia: sciaDi(a), base: false, leader: a.leader, budget: st.crediti, grosso: 3, tema: st.tema && st.tema.id,
       persone: persone, io: null, giro: a.giro, resta: a.scadenza - Date.now(), durata: SECONDI * 1000,
       nota: "Scegli il salto e tocca il tuo gettone per rilanciare (chi ha l'offerta può rialzare). Allo scadere la carta va a chi offre di più.",
       sel: selettoreSalti(el, st, SALTI_TEMI), kPiede: "sel",
@@ -12733,7 +12790,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var prezzo = Math.min(a.offerta + (st.salto || 1), max);   // il salto scelto (se non ci arriva, fin dove può)
     segnaRilancio(st.giocatori[i], prezzo - a.offerta, 3);
     a.ultimoSec = a.scadenza && a.scadenza - Date.now() < 2000 ? i : null;   // 🎯 all'ultimo secondo
-    a.offerta = prezzo; a.leader = i;
+    segnaScia(a, i, prezzo); a.offerta = prezzo; a.leader = i;
     delete a.passati[i];
     st.salto = 1; aggSel(st);
     FX.rilancio();
@@ -13492,7 +13549,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       restaVoto: st.fase === "voto" && st.fineVoto ? Math.max(0, st.fineVoto - ora) : 0, durataVoto: st.durataVoto || 0,   // (il voto si chiude da solo)
       scenario: st.fase === "voto" || st.fase === "fine" ? st.scenario : null,
       asta: st.asta ? {
-        n: st.nAsta, carta: vistaCarta(st.asta.carta), offerta: st.asta.offerta,
+        n: st.nAsta, carta: vistaCarta(st.asta.carta), offerta: st.asta.offerta, scia: sciaDi(st.asta),   // 🔥 le ultime offerte
         leaderId: st.asta.leader, leaderNome: nomeDi(st, st.asta.leader),
         passati: Object.keys(st.asta.passati), tk: st.asta.tk || {}, giro: st.giro, resta: st.scadenza ? st.scadenza - ora : 0   // il tempo che resta (non l'ora: gli orologi dei telefoni non sono uguali)
       } : null,
@@ -13859,7 +13916,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       if (p == null || maxPuntataG(st, g) < p) { if (m.tk != null) bd(); return; }   // (la foto dice al suo telefono che il tocco è arrivato)
       segnaRilancio(g, p - a.offerta, 3);
       a.ultimoSec = st.scadenza && st.scadenza - Date.now() < 2000 ? id : null;   // 🎯 all'ultimo secondo
-      a.offerta = p; a.leader = id;
+      segnaScia(a, id, p); a.offerta = p; a.leader = id;
       delete a.passati[id];
       FX.rilancio(id === IO);
       if (!verificaPassati()) riparti();   // se nessun altro può più offrire, è subito sua
