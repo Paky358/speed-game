@@ -9,6 +9,26 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 819,
+    data: "27 dicembre 2026",
+    titolo: "✍️ Nomi, Cose e Città: più tempo per scrivere e risposte più facili da leggere",
+    descrizione: [
+      "⏱️ Per scrivere ci sono 15 secondi per ogni categoria: con 5 categorie fanno 75 secondi. Nelle regole puoi scegliere anche 12 o 20.",
+      "✋ Online, quando uno fa STOP agli altri restano 10 secondi, e ognuno che finisce toglie altri 2 secondi a chi sta ancora scrivendo (mai meno di 5). Sulla scritta dello STOP compare «−2».",
+      "👀 Al tabellone le risposte si leggono col carattere dell’app, dritto e chiaro: la scrittura a mano resta solo sul foglio dove scrivi.",
+      "🔧 Tra le categorie di partenza c’è Mestiere al posto di Nazione (Nazione si può sempre aggiungere). In tanti, la classifica del giro ci sta tutta."
+    ]
+  },
+  {
+    v: 818,
+    data: "26 dicembre 2026",
+    titolo: "✏️ Disegna e Indovina: chi disegna firma il foglio",
+    descrizione: [
+      "✏️ A ogni turno il nome di chi disegna compare sul foglio bianco e la matita lo sottolinea, come una firma. Il cartellone scuro di prima non c'è più.",
+      "🎨 Se tocca a te leggi «Tocca a te!» con la tua parola, e puoi cominciare subito a disegnare."
+    ]
+  },
+  {
     v: 817,
     data: "26 dicembre 2026",
     titolo: "💰 L'Asta: adesso si parte da 20 crediti",

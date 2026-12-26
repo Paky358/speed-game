@@ -28,6 +28,7 @@
     W.preparaFinestra = function (w, nome, opz) {
       W.__prepMigSN(w, nome, opz);
       if (!opz || !opz.fintiM) return;
+      w.__lancio = false;   // (dal 22 dic 2026 col lancio Nomi, Cose e Città è «in arrivo»: nelle prove si gioca come prima)
       var d = Object.getOwnPropertyDescriptor(w, "SG");
       Object.defineProperty(w, "SG", { configurable: true, get: d.get, set: function (v) {
         d.set(v);
@@ -561,4 +562,70 @@
     var vv = sent.stop(); if (vv.length) no("schermate viste: " + vv.join("; "));
     return N.join(" · ");
   } });
+// ⏱️ (26 dic 2026) i tempi nuovi: 15 secondi per categoria; dopo lo STOP ogni foglio consegnato toglie 2 secondi a chi scrive (mai sotto 5)
+  COPIONE.aggiungi("nc6", { nome: "Nomi Cose Città online in 5: 15 s per categoria; dopo lo STOP ogni consegna toglie 2 s (mai sotto 5), «−2» sulla scritta, finiti tutti si chiude", fai: async function () {
+    var N = [], sent = sentinella(["Paky", "Luca", "Giulia", "Marco", "Sara"]);
+    var X = await stanzaNcc({ round: 1 }, ["Luca", "Giulia", "Marco", "Sara"]), P = X.P, C = X.C, L = W.finestra("Luca"), S2 = W.finestra("Sara");
+    W.clicca(P, /Via ▶|Comincia/);
+    var campi = await aspettaFoglio("Luca", 45000); if (!campi) no("a Luca non si apre il foglio");
+    var v0 = vm(C), cats = v0.cats.length, lett = v0.lettera, atteso = 15000 * cats;
+    if (!(v0.rimMs > atteso - 4000 && v0.rimMs <= atteso + 1700)) no("il tempo della manche è " + v0.rimMs + " ms invece di 15 s × " + cats + " categorie");
+    nota(N, cats + " categorie → " + Math.round(v0.rimMs / 1000) + " s");
+    campi.forEach(function (inp, k) { scrivi(L, inp, lett + "ondra" + k); }); await W.dorme(200);
+    tocca(L, tastoStop(L));
+    if (!await W.aspetta(function () { return vm(C).stopDi === idDi("Luca"); }, 4000)) no("l'host non sa dello STOP di Luca");
+    var r1 = vm(C).rimMs; if (!(r1 <= 10500 && r1 > 8000)) no("dopo lo STOP restano " + r1 + " ms");
+    await aspettaFoglio("Sara", 8000);
+    function consegna(nome) { var r = []; for (var i = 0; i < cats; i++) r.push(lett + nome.toLowerCase() + i); if (nome === "Paky") X.P.__cbH.nomicose.onMsg("host", { t: "risposte", r: r }); else W.reteDi(nome).invia({ t: "risposte", r: r }); }
+    function numSara() { var n = S2.document.querySelector(".nc-stop .nc-stop-n"); return n ? +n.textContent : null; }
+    var n0 = numSara();
+    consegna("Giulia");
+    if (!await W.aspetta(function () { return vm(C).taglio === 1; }, 3000)) no("dopo la consegna di Giulia il tempo non si accorcia (taglio " + vm(C).taglio + ")");
+    var r2 = vm(C).rimMs; if (!(r2 < r1 - 1500)) no("dopo Giulia restano " + r2 + " ms (prima " + r1 + ")");
+    var meno = await W.aspetta(function () { var m = S2.document.querySelector(".nc-stop .nc-stop-meno.on"); return m && m.textContent === "−2" ? m : null; }, 3000);
+    if (!meno) no("a Sara non compare «−2» sulla scritta dello STOP");
+    var n1 = numSara(); if (!(n1 != null && n0 != null && n1 <= n0 - 2)) no("il conto di Sara non scende di 2 (" + n0 + " → " + n1 + ")");
+    nota(N, "STOP di Luca: " + Math.round(r1 / 1000) + " s; Giulia consegna: " + Math.round(r2 / 1000) + " s, a Sara «−2» (" + n0 + "→" + n1 + ")");
+    consegna("Paky"); await W.aspetta(function () { return vm(C).taglio === 2; }, 3000);
+    consegna("Marco"); await W.aspetta(function () { return vm(C).taglio >= 2 && (vm(C).fatti || []).length === 4; }, 3000);
+    var r3 = vm(C).rimMs; if (!(r3 >= 4000 && r3 <= 5600)) no("dopo tre consegne restano " + r3 + " ms invece di 5 s (mai meno)");
+    var fSara = foglio(S2); if (!fSara.length) no("il foglio di Sara si è chiuso prima del tempo");
+    nota(N, "dopo Paky e Marco: " + Math.round(r3 / 1000) + " s (il minimo)");
+    var t0 = Date.now(); consegna("Sara");
+    if (!await W.aspetta(function () { return vm(C).fase === "tabellone"; }, 4000)) no("finiti tutti non si va subito al tabellone");
+    nota(N, "finiti tutti: tabellone dopo " + ((Date.now() - t0) / 1000).toFixed(1) + " s");
+    await votaTutto(X, function (v) { return v.fase === "fine"; });
+    if (vm(C).fase !== "fine") no("la partita non arriva alla fine");
+    var vv = sent.stop(); if (vv.length) no("schermate viste: " + vv.join("; "));
+    return N.join(" · ");
+  } });
+
+  // le regole: «Tempo per scrivere» a categoria (12 / 15 / 20, di partenza 15), le 5 di partenza con Mestiere e senza Nazione,
+  // chi aveva salvato le 5 di partenza di prima passa a Mestiere; Nazione si può ancora scegliere
+  COPIONE.aggiungi("nc7", { nome: "Nomi Cose Città: le regole (15 s a categoria, Mestiere al posto di Nazione tra le 5 di partenza, le scelte vecchie)", fai: async function () {
+    var N = [], P = await W.apriTel("Paky", { x: 0 });
+    var g = await W.aspetta(function () { return P.SGCuore && P.SGCuore.giocoDa && P.SGCuore.giocoDa("nomicose"); }, 8000); if (!g) no("il gioco non c'è");
+    await new Promise(function (ok) { P.SGCuore.aspettaGioco(g, ok); });
+    function regole() { var box = P.document.createElement("div"), dove = {}; g.impostazioni(box, dove, { el: P.SGCuore.el, modo: "locale" }); return { box: box, dove: dove }; }
+    P.localStorage.removeItem("sg_ncc_scelte");
+    var a = regole(), nomi = a.dove.categorie.map(function (c) { return c.testo; });
+    if (nomi.join("|") !== "Nome di persona|Città|Mestiere|Animale|Colore") no("le 5 di partenza sono: " + nomi.join(", "));
+    if (a.dove.secCat !== 15) no("il tempo di partenza è " + a.dove.secCat + " s a categoria");
+    var att = [].filter.call(a.box.querySelectorAll(".modo-chip.attiva .mt"), function (x) { return /sec/.test(x.textContent); }).map(function (x) { return x.textContent; });
+    if (att.join() !== "15 sec") no("il tasto acceso del tempo è «" + att.join() + "»");
+    if (!/con 5 categorie sono 75 secondi/.test(a.box.textContent)) no("manca «con 5 categorie sono 75 secondi»");
+    var naz = [].filter.call(a.box.querySelectorAll(".cat-chip"), function (b) { return /Nazione/.test(b.textContent); })[0];
+    if (!naz || /attiva/.test(naz.className)) no("Nazione non c'è o è accesa"); naz.click();
+    if (!/con 6 categorie sono 90 secondi/.test(a.box.textContent)) no("scegliendo Nazione il tempo scritto non cambia («" + (a.box.textContent.match(/con \d+ categorie[^.]*/) || [""])[0] + "»)");
+    nota(N, "di partenza " + nomi.join(", ") + " · 15 s → 75 s, con Nazione 90 s");
+    P.localStorage.setItem("sg_ncc_scelte", JSON.stringify(["Nome di persona", "Città", "Nazione", "Animale", "Colore"]));
+    var b = regole(), n2 = b.dove.categorie.map(function (c) { return c.testo; });
+    if (n2.indexOf("Mestiere") < 0 || n2.indexOf("Nazione") >= 0) no("le 5 di prima salvate non passano a Mestiere: " + n2.join(", "));
+    P.localStorage.setItem("sg_ncc_scelte", JSON.stringify(["Nazione", "Cibo o bevanda", "Marca"]));
+    var c = regole(), n3 = c.dove.categorie.map(function (x) { return x.testo; });
+    if (n3.join("|") !== "Nazione|Cibo o bevanda|Marca") no("le scelte di qualcuno con Nazione sono cambiate: " + n3.join(", "));
+    nota(N, "le 5 vecchie salvate → " + n2.join(", ") + "; le altre scelte restano");
+    return N.join(" · ");
+  } });
 })();
+
