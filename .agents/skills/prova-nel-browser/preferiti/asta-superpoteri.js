@@ -330,7 +330,7 @@
       await W.dorme(150);
       var av = qa(w, ".schermata .piede button").filter(function (x) { return /Avanti/.test(x.textContent) && !x.disabled; })[0];
       if (!av) no("nella sala non c'è «Avanti ▶»"); av.click();
-      if (!await W.aspetta(function () { return /Crediti a testa/i.test(T(w)); }, 4000)) no("le regole dell'Asta non si aprono: «" + T(w).replace(/\s+/g, " ").slice(0, 160) + "»");
+      if (!await W.aspetta(function () { return q(w, ".as-rigatema"); }, 4000)) no("le regole dell'Asta non si aprono: «" + T(w).replace(/\s+/g, " ").slice(0, 160) + "»");
       await W.dorme(200);
     }
     var K = await W.apriTel("IL PAPPONE", { x: 0, pa: true, soloVisibili: true }); senzaAnimazioni(K);

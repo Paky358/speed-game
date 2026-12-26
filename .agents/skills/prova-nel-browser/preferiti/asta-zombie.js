@@ -608,7 +608,7 @@
       await W.dorme(150);
       var av = qa(w, ".schermata .piede button").filter(function (x) { return /Avanti/.test(x.textContent) && !x.disabled; })[0];
       if (!av) no("nella sala non c'è «Avanti ▶»"); av.click();
-      if (!await W.aspetta(function () { return /Crediti a testa/i.test(T(w)); }, 4000)) no("le regole dell'Asta non si aprono: «" + T(w).replace(/\s+/g, " ").slice(0, 160) + "»");
+      if (!await W.aspetta(function () { return q(w, ".as-rigatema"); }, 4000)) no("le regole dell'Asta non si aprono: «" + T(w).replace(/\s+/g, " ").slice(0, 160) + "»");
       await W.dorme(200);
     }
     // 1) Paky (non è IL PAPPONE), stesso telefono, con la regola ricordata della pizza
@@ -621,7 +621,7 @@
     if (!/\bTema\b/i.test(T(P))) no("nel ⚙️ di Paky non c'è la riga del tema: «" + T(P).replace(/\s+/g, " ").slice(0, 200) + "»");
     var att = qa(P, ".cat-chip.attiva").map(function (c) { return c.textContent; }).join(" "); if (!/Zombie/.test(att)) no("di partenza non è scelto lo Zombie: «" + att + "»");
     var ga = P.__giochiAsta && P.__giochiAsta.asta; if (!ga) no("non trovo la registrazione dell'Asta sul telefono");
-    var ri = ga.riassunto(IMPP); if (!/^🧟 Sopravvivenza Zombie · 15 crediti/.test(ri) || /Temi classici/.test(ri)) no("il riassunto con la regola vecchia della pizza: «" + ri + "»");
+    var ri = ga.riassunto(IMPP); if (!/^🧟 Sopravvivenza Zombie · 20 crediti/.test(ri) || /Temi classici/.test(ri)) no("il riassunto con la regola vecchia della pizza: «" + ri + "»");
     if (!/zombie/i.test(ga.descrizione) || !/in banca/i.test(ga.descrizione) || !/Gran Premio/.test(ga.descrizione) || /voteranno/.test(ga.descrizione)) no("la descrizione non parla dei due temi: «" + ga.descrizione + "»");
     var reg = ga.regole.join(" "); if (/passerella|da 1 a 5 ⭐|Nel tema Sopravvivenza/.test(reg) || !/racconto/.test(reg) || !/Colpo in Banca/.test(reg) || !/La Scuderia/.test(reg) || !/I Naufraghi/.test(reg) || !/Sopravvivenza Zombie/.test(reg)) no("le regole non parlano dei due temi col racconto");
     x.push("⚙️ con " + ch.join(" e ") + " (Zombie scelto); «" + ri.slice(0, 50) + "…»");

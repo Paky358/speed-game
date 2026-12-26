@@ -32,7 +32,7 @@
       while (qa(P, ".sala-riga input").length < 2) { if (!W.clicca(P, /Aggiungi giocatore/)) break; await W.dorme(80); }
       qa(P, ".sala-riga input").forEach(function (c, k) { c.value = [V[0], "Giulia"][k] || ""; c.dispatchEvent(new P.Event("input", { bubbles: true })); });
       await W.dorme(150); qa(P, ".schermata .piede button").filter(function (b) { return /Avanti/.test(b.textContent) && !b.disabled; })[0].click();
-      if (!await W.aspetta(function () { return /Crediti a testa/i.test(T(P)); }, 4000)) no("le regole non si aprono"); await W.dorme(400);
+      if (!await W.aspetta(function () { return q(P, ".as-rigatema"); }, 4000)) no("le regole non si aprono"); await W.dorme(400);
       solo(P, /^zombie$/, "aperte le regole"); reteTemi(P);
       qa(P, ".cat-chip").filter(function (c) { return V[1].test(c.textContent); })[0].click(); await W.dorme(200);
       if (P.__chiesti !== 1) no("toccando il tema la storia non è stata chiesta");

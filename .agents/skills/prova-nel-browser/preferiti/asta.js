@@ -823,7 +823,7 @@
     new Function("SG", src)({ registra: function (q) { if (q.id === "asta") Object.assign(g, q); if (q.id === "astafanta") Object.assign(gf, q); }, bot: W.SG && SG.bot });
     var r0 = g.riassunto({ crediti: 15, round: "misti" }), r1 = g.riassunto({ crediti: 15, round: "normali" }), r2 = g.riassunto({ crediti: 15, tema: "zombie" });
     if (/round|✉️|📦|🎭/.test(r0 + r1 + r2)) no("il riassunto parla ancora dei round: «" + r0 + "» / «" + r1 + "»");
-    if (!/^(🧟 Sopravvivenza Zombie|🎁 Temi classici) · 15 crediti$/.test(r2)) no("il riassunto dello Zombie: «" + r2 + "»");
+    if (!/^(🧟 Sopravvivenza Zombie|🎁 Temi classici) · 20 crediti$/.test(r2)) no("il riassunto dello Zombie: «" + r2 + "»");
     var reg = g.regole.join(" ");
     [/busta chiusa/, /lotto doppio/, /pacco a sorpresa/, /Quattro round diversi/].forEach(function (re) { if (re.test(reg)) no("le regole dicono ancora " + re); });
     [/<b>\+1<\/b> o <b>\+3<\/b>/, /rialzare da solo/, /Alla fine il racconto/, /Il Colpo in Banca/].forEach(function (re) { if (!re.test(reg)) no("le regole non dicono più " + re); });

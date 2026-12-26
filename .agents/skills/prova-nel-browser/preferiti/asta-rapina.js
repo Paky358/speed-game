@@ -534,7 +534,7 @@
       await W.dorme(150);
       var av = qa(w, ".schermata .piede button").filter(function (y) { return /Avanti/.test(y.textContent) && !y.disabled; })[0];
       if (!av) no("nella sala non c'è «Avanti ▶»"); av.click();
-      if (!await W.aspetta(function () { return /Crediti a testa/i.test(T(w)); }, 4000)) no("le regole dell'Asta non si aprono");
+      if (!await W.aspetta(function () { return q(w, ".as-rigatema"); }, 4000)) no("le regole dell'Asta non si aprono");
       await W.dorme(200);
     }
     async function parte(w) {
@@ -556,7 +556,7 @@
     if (!/attiva/.test(cc.className)) no("toccato il Colpo in Banca non si accende");
     var gb = B.__giochiAsta && B.__giochiAsta.asta; if (!gb) no("non trovo la registrazione dell'Asta");
     var IMP0 = { formato: "temi", tema: "rapina", crediti: 15, round: "normali", maledetta: false };
-    var rb = gb.riassunto(IMP0); if (!/^🏦 Il Colpo in Banca · 15 crediti/.test(rb)) no("il riassunto della rapina: «" + rb + "»");
+    var rb = gb.riassunto(IMP0); if (!/^🏦 Il Colpo in Banca · 20 crediti/.test(rb)) no("il riassunto della rapina: «" + rb + "»");
     x.push("Bea: " + chB.join(" e ") + ", Zombie di partenza; «" + rb.slice(0, 40) + "…»");
     await parte(B);
     if (B.__t.impostazioni.tema !== "rapina") no("Bea ha toccato il Colpo in Banca ma gioca «" + B.__t.impostazioni.tema + "»");

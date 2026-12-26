@@ -2741,6 +2741,10 @@
       "<b>🧨 La carta maledetta</b> (se chi tiene la partita la accende): una volta a partita, nel 2° o nel 3° round, esce una carta che <b>nessuno vuole</b>. A turno ognuno sceglie: <b>💸 paga</b> 1 credito in più dell'ultimo per scansarla, oppure <b>😩 se la prende</b>. Chi non decide in tempo se la prende. <b>Chi se la prende</b> la mette nel kit e non paga niente; <b>tutti gli altri pagano</b> quello che hanno offerto. Nel racconto chi ce l'ha <b>attira gli zombie</b> (o <b>la polizia</b>, <b>i commissari</b>, <b>le scimmie</b>).",
       "A fine partita i <b>titoli scherzosi</b> (non sono trofei): 💸 mani bucate, 🧊 il braccino corto, 🎯 mira da ultimo secondo… e con <b>📸</b> mandi la foto del tuo kit nel gruppo."
   ];
+  // 💰 (26 dic 2026, il proprietario: «mettiamo anche lì 20 crediti di base, perché 15 è brutto… 15 crediti cancelliamola proprio come opzione») L'Asta coi temi si
+  // gioca con 20 crediti e non si sceglie. Un 15 ricordato (regole salvate, Sala) vale 20; una partita già cominciata finisce coi suoi (ripristina)
+  var CREDITI_TEMI = 20;
+  function creditiTemi(imp) { var c = +(imp && imp.crediti) || 0; return c > 0 && c !== 15 ? c : CREDITI_TEMI; }
   function regoleTemi() { return roundSpeciali() ? REGOLE_TEMI : REGOLE_TEMI.filter(function (x) { return x.indexOf("🎭 Quattro round diversi") < 0; }); }   // 🔨 (3 dic 2026 notte) senza i round speciali
   function ovrAcceso() { try { return localStorage.getItem("sg-fanta-overall") === "1"; } catch (e) { return false; } }   // (⭐ l'overall si vede solo con «sg-fanta-overall» = "1": dal 13 nov sera si vedono le quotazioni)
   var REGOLE_FANTA = [
@@ -2889,7 +2893,7 @@
     ritardatari: "partita",   // chi arriva ad asta cominciata la guarda ed entra alla prossima partita
     riprende: true,   // se l'host ricarica a metà partita, la partita riprende (il lotto all'asta riparte da capo, nessuno paga niente)
     riserva: true,   // online: se l'host sparisce del tutto (telefono spento), un amico porta avanti la partita
-    // le regole in una riga, per la saletta: "🎁 Temi classici · Vacanze · 15 crediti" o "⚽ Mini asta Fantacalcio · 20 crediti" (di partenza: quello della tessera)
+    // le regole in una riga, per la saletta: "🎁 Temi classici · Vacanze · 20 crediti" o "⚽ Mini asta Fantacalcio · 20 crediti" (di partenza: quello della tessera)
     riassunto: function (imp) {
       imp = imp || {};
       // (ripasso del 12 nov 2026: la saletta taglia oltre 90 lettere, e si perdeva proprio quello che cambia da una sera all'altra: niente nome del gioco, prima le scelte)
@@ -2904,7 +2908,7 @@
         return rr;
       }
       var tm = temaVisibile(imp.tema);   // (🧟 un tema alla volta: il nome del tema al posto di «Temi classici»)
-      return (tm ? tm.icona + " " + tm.nome : "🎁 Temi classici") + " · " + (imp.crediti || 15) + " crediti" +
+      return (tm ? tm.icona + " " + tm.nome : "🎁 Temi classici") + " · " + creditiTemi(imp) + " crediti" +
         (!roundSpeciali() ? "" : imp.round === "normali" ? " · 🔨 round tutti normali" : " · 🎭 round ✉️ 📦 🎁") + (imp.maledetta ? " · 🧨 carta maledetta" : "");
     },
     difficolta: 3,   // Difficile — vale di più nel torneo (1 facile, 2 media, 3 difficile)
@@ -2916,8 +2920,7 @@
       var el = aiuti.el;
       dove.modo = "telefono";
       dove.formato = f;
-      dove.crediti = f === "fanta" ? FANTA_BUDGET : 15;
-      dove._creditiTemi = 15;
+      dove.crediti = f === "fanta" ? FANTA_BUDGET : CREDITI_TEMI;
 
       dove.maledetta = dove.maledetta === true;   // (riaprendo «⚙️ Regole» resta com'era; di base No)
       dove.round = dove.round === "normali" ? "normali" : "misti";   // (di base i 4 round diversi)
@@ -2928,11 +2931,10 @@
       dove.compra = compraDi(dove);   // 💰 come si compra (2 nov 2026): di base l'asta normale
       dove.stagione = stagioneNuova(dove);   // 📅 la stagione (16 nov 2026): di base oggi (null)
       // contenitori che compaiono/spariscono in base alla modalità scelta
-      var wrapCrediti = el("div", {}), wrapTema = el("div", {}), wrapFanta = el("div", { hidden: "hidden" }), wrapMal = el("div", {}), wrapRound = el("div", {});
+      var wrapTema = el("div", {}), wrapFanta = el("div", { hidden: "hidden" }), wrapMal = el("div", {}), wrapRound = el("div", {});
 
       // --- 🔨 L'Asta e ⚽ la Mini Asta Fantacalcio sono due giochi (29 ott 2026): qui si vede solo quello che serve al gioco della tessera ---
       function scegliFormato(f) {
-        wrapCrediti.hidden = (f !== "temi");
         wrapTema.hidden = (f !== "temi");
         wrapMal.hidden = (f !== "temi");
         wrapRound.hidden = (f !== "temi") || !roundSpeciali();   // 🔨 (3 dic 2026 notte) niente round speciali: niente scelta
@@ -2963,24 +2965,6 @@
       box.appendChild(el("div", { class: "modo-griglia" }, [bTel, bOnl]));
       box.appendChild(notaOn);
       }
-
-      // --- Crediti a testa (solo Temi classici) ---
-      wrapCrediti.appendChild(el("div", { class: "etichetta", text: "Crediti a testa" }));
-      var b15, b20;
-      function scegli(v) {
-        dove._creditiTemi = v;
-        if (f === "temi") dove.crediti = v;
-        b15.className = "modo-chip" + (v === 15 ? " attiva" : "");
-        b20.className = "modo-chip" + (v === 20 ? " attiva" : "");
-      }
-      b15 = el("button", { class: "modo-chip attiva", onclick: function () { scegli(15); } }, [
-        el("span", { class: "mi", text: "💰" }), el("div", {}, [
-          el("div", { class: "mt", text: "15 crediti" }), el("div", { class: "ms", text: "Partita tirata" })])]);
-      b20 = el("button", { class: "modo-chip", onclick: function () { scegli(20); } }, [
-        el("span", { class: "mi", text: "💰" }), el("div", {}, [
-          el("div", { class: "mt", text: "20 crediti" }), el("div", { class: "ms", text: "Più margine per i rilanci" })])]);
-      wrapCrediti.appendChild(el("div", { class: "modo-griglia" }, [b15, b20]));
-      box.appendChild(wrapCrediti);
 
       // --- Tema (solo Temi classici) ---
       var temi = temiVisibili();   // (🧟 un tema alla volta: con un tema solo niente scelta, si gioca quello)
@@ -3300,7 +3284,7 @@
       }
       var tema = temaVisibile(t.impostazioni && t.impostazioni.tema);   // (🧟 un tema nascosto, da una regola ricordata o da un link vecchio: il primo visibile)
       if (!tema) return niente(t, "Mancano le carte del gioco.");
-      var crediti = (t.impostazioni && t.impostazioni.crediti) || 15;
+      var crediti = creditiTemi(t.impostazioni);
       if (t.impostazioni && t.impostazioni.modo === "online") {
         if (rs && rs.formato === "temi" && rs.fase !== "lobby" && rs.temaId) return conTema(t, rs.temaId, function () { hostAsta(t, tema, crediti); });   // 📦 (la partita ripresa: prima la storia del SUO tema)
         return hostAsta(t, tema, crediti);   // (in saletta non si aspetta: la storia arriva intanto, vedi comincia)
@@ -4063,7 +4047,7 @@
       if (nuova && S.prezzo !== undefined && c.nodo.animate) c.nodo.animate([{ transform: tr + " translateX(22px) scale(.6)", opacity: 0 }, { transform: tr, opacity: op }], { duration: 220, easing: "ease-out" });
     });
     Object.keys(S.sciaN).forEach(function (p) { if (!vive[p]) { S.scia.removeChild(S.sciaN[p].nodo); delete S.sciaN[p]; } });
-    var caldo = Math.round(100 * Math.max(0, Math.min(1, (d.prezzo - 1) / Math.max(4, (d.budget || 15) * 0.55)))) / 100;   // (freddo a 1, tutto acceso oltre metà dei crediti)
+    var caldo = Math.round(100 * Math.max(0, Math.min(1, (d.prezzo - 1) / Math.max(4, (d.budget || CREDITI_TEMI) * 0.55)))) / 100;   // (freddo a 1, tutto acceso oltre metà dei crediti)
     if (S.kCaldo !== caldo) S.caldo.style.opacity = S.kCaldo = caldo;
   }
   // le monete dal gettone al prezzo: i posti si misurano solo quando la schermata si sistema (adattaBanco), mai a ogni rilancio
@@ -13747,7 +13731,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       if (st.iniziata) return;
       if (formatoDi(t, im) === "fanta") { st.morto = true; TM.smetti(); return avviaAsta(t); }
       st.tema = temaVisibile(im.tema) || st.tema; caricaTema(st.tema.id);   // 📦
-      st.crediti = im.crediti || 15;
+      st.crediti = creditiTemi(im);
       st.maledetta = !!im.maledetta;
       st.tipi = tipiPartita(im);
       st.giocatori.forEach(function (g) { g.crediti = st.crediti; });
@@ -14165,7 +14149,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     }
     function nuovaInLobby() {   // "Nuova partita": tutti tornano in lobby, stessi giocatori
       stopTo();
-      st.iniziata = false; st.fase = "lobby"; st.sessione = null; st.roundIdx = 0; st.chooserPtr = 0;
+      st.iniziata = false; st.fase = "lobby"; st.sessione = null; st.roundIdx = 0; st.chooserPtr = 0; st.crediti = creditiTemi(st);   // (una partita coi 15 di prima: la rivincita è a 20)
       st.tavolo = []; st.senzaCarta = []; st.asta = null; st.esito = null; st.classifica = null; st.voti = {}; st.scadenza = null;
       st.fineScelta = null; st.fineAuto = null; st.fineVoto = null; st.busta = null; st.scenario = null; st.titoli = null;
       st.mal = null; st.malEsito = null; st.malPiano = null; st.zombie = null; st.zp = 0; st.zFine = null;
