@@ -67,7 +67,7 @@
       }
       if (v.fase === "asta" && v.asta) {
         var nA = v.asta.n; lotti++; await W.dorme(500);
-        if (lotti % 3 === 1 && v.asta.leaderId !== idDi(NOMI[1])) { W.reteDi(NOMI[1]).invia({ t: "rilancia", n: nA, prezzo: v.asta.offerta + 1, vista: v.asta.offerta, tk: ++tk }); await W.dorme(700); }
+        if (lotti % 3 === 1 && v.asta.leaderId !== idDi(NOMI[1])) { W.reteDi(NOMI[1]).invia({ t: "rilancia", n: nA, prezzo: v.asta.offerta + 1, vista: v.asta.offerta, vl: String(v.asta.leaderId || ""), tk: ++tk }); await W.dorme(700); }
         segna("asta"); await foto("asta", lotti <= 2 || lotti % 5 === 0 ? NOMI : [NOMI[lotti % N]]);
         v = vm(C); if (!v.asta || v.asta.n !== nA) continue; var capo = v.asta.leaderId;
         NOMI.forEach(function (n) { if (idDi(n) === capo) return; if (n === "Paky") { var bp = bott(P, ".sa-piede .btn", /^Passo$/); if (bp) bp.click(); } else W.reteDi(n).invia({ t: "passa", n: nA }); });
@@ -106,5 +106,5 @@
     var brutti = x.filter(function (s) { return /⚠️|ERRORI/.test(s); }); if (brutti.length) no(brutti.slice(0, 6).join(" · ") + " · guai " + kg.length);
     return tema + " in " + N + ": " + lotti + " lotti, " + mom + " momenti, " + passi + " passi uguali per tutti; " + x.join(" · ") + "; scritte da guardare " + kg.length + (kg.length ? ": " + kg.slice(0, 8).join(" | ") : "") + "; " + cl.map(function (r) { return r.pos + "° " + r.nome + " " + r.punti; }).join(" | ");
   }
-  [2, 4, 8].forEach(function (n) { COPIONE.aggiungi("to" + n, { nome: "📱 L'Asta coi temi spenti online in " + n + ", telefoni e nomi di tutte le misure", fai: function () { return partita(n); } }); });
+  [2, 3, 4, 8].forEach(function (n) { COPIONE.aggiungi("to" + n, { nome: "📱 L'Asta coi temi spenti online in " + n + ", telefoni e nomi di tutte le misure", fai: function () { return partita(n); } }); });
 })();

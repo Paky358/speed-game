@@ -1785,6 +1785,11 @@
     ".as-notte .as-griglia{flex:1 1 auto;display:grid;grid-template-columns:1fr;grid-template-rows:repeat(var(--righe,1),minmax(min-content,1fr));gap:10px;max-height:calc(var(--righe,1) * 128px);min-height:0;align-content:start;}",
     ".as-notte .as-griglia.tante{grid-template-columns:1fr 1fr;max-height:calc(var(--righe,1) * 190px);gap:9px;}",
     ".as-notte .as-griglia.molte{grid-template-columns:1fr 1fr 1fr;max-height:calc(var(--righe,1) * 168px);gap:7px;}",
+    // 🔠 (26 dic 2026, il proprietario dopo un'asta in 2: «le scritte, come al solito, sono enormi, sembra un gioco per novantenni») fino a 6 carte: la stessa carta della
+    // partita piena (un terzo dello schermo, stessa figura e stesse lettere), al centro; il resto resta vuoto
+    ".as-notte .as-griglia.tante.poche{--gc:min(190px,calc((100% - 14px) / 3));grid-template-columns:repeat(var(--col,3),var(--gc));justify-content:center;align-content:center;grid-template-rows:repeat(var(--righe,1),minmax(min-content,136px));max-height:none;gap:7px;}",
+    ".as-notte .as-griglia.tante.poche .as-carta{padding:6px 4px;gap:5px;border-radius:14px;}.as-notte .as-griglia.tante.poche .as-carta .em{width:44px;height:44px;font-size:1.55rem;}.as-notte .as-griglia.tante.poche .as-carta .nm{font-size:.78rem;line-height:1.15;}",
+    "@media (min-height:780px){.as-notte .as-griglia.tante.poche{grid-template-rows:repeat(var(--righe,1),minmax(min-content,156px));}.as-notte .as-griglia.tante.poche .as-carta .em{width:56px;height:56px;font-size:2rem;}.as-notte .as-griglia.tante.poche .as-carta .nm{font-size:.86rem;}}",
     ".as-notte .as-griglia .as-carta{height:100%;min-height:0;}.as-notte .as-griglia .as-carta .em{border-radius:50%;}",
     ".as-notte .as-griglia.tante .as-carta .em{width:58px;height:58px;font-size:2.05rem;}",
     ".as-notte .as-griglia.molte .as-carta .em{width:44px;height:44px;font-size:1.55rem;}",
@@ -2511,10 +2516,10 @@
     var chiavi = [], conta = {};
     tavolo.forEach(function (c) { var x = (c.pacco ? "🎁" : "") + c.nome + "|" + (c.bonus ? c.bonus.nome : ""); conta[x] = (conta[x] || 0) + 1; chiavi.push(x + "#" + conta[x]); });
     if (!GRIGLIA || GRIGLIA.k !== k || chiavi.some(function (x) { return GRIGLIA.posti.indexOf(x) < 0; })) GRIGLIA = { k: k, posti: chiavi.slice(), carte: {}, via: {} };
-    var G = GRIGLIA, n = G.posti.length, col = n > 6 ? 3 : n > 3 ? 2 : 1;
+    var G = GRIGLIA, n = G.posti.length, col = n > 4 ? 3 : n > 3 ? 2 : n;   // 🔠 (26 dic 2026) la carta è grande come nella partita in 8 anche in 2 o 3: lo spazio che avanza resta vuoto
     tavolo.forEach(function (c, i) { G.carte[chiavi[i]] = c; });
-    var g = el("div", { class: "as-griglia" + (n > 6 ? " tante molte" : n > 3 ? " tante" : "") });
-    g.style.setProperty("--righe", Math.ceil(n / col));
+    var g = el("div", { class: "as-griglia tante " + (n > 6 ? "molte" : "poche") });
+    g.style.setProperty("--righe", Math.ceil(n / col)); g.style.setProperty("--col", col);
     G.posti.forEach(function (key) {
       var i = chiavi.indexOf(key), c = i >= 0 ? tavolo[i] : G.carte[key];
       var b = bottoneCarta(el, c, i >= 0 && fai ? function () { fai(i, c); } : null);
@@ -13149,7 +13154,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     s.classList.add("as-fissa");
     var tit = nodoTitoli(el, st.titoli);
     if (tit) s._contenuto.appendChild(tit);
-    var kits = el("div", { class: st.giocatori.length > 2 ? "as-kits" : "" });
+    var kits = el("div", { class: "as-kits" });
     st.giocatori.forEach(function (g) { kits.appendChild(nodoKit(el, g, st, true)); });
     s._contenuto.appendChild(kits);
     s._piede.appendChild(el("div", { class: "as-foto" }, [ el("button", { class: "btn btn-fantasma", text: "📸 Foto dei kit", onclick: function () { fotoKit(st.giocatori, st.tema, null); } }) ]));
@@ -14652,7 +14657,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     // Fasce svelate: ora che si è votato, si scopre il vero valore delle carte (e chi ha votato chi)
     if (vm.formato !== "fanta" && vm.giocatori && vm.giocatori.some(function (g) { return g.kit && g.kit.length; })) {
       s._contenuto.appendChild(el("div", { class: "etichetta", style: "margin-top:14px", text: "🃏 Fasce svelate" }));
-      var kits = el("div", { class: vm.giocatori.length > 2 ? "as-kits" : "" });
+      var kits = el("div", { class: "as-kits" });
       vm.giocatori.forEach(function (g) { kits.appendChild(nodoKitVm(el, g, true)); });
       s._contenuto.appendChild(kits);
     }
