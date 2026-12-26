@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 817,
+    data: "26 dicembre 2026",
+    titolo: "💰 L'Asta: adesso si parte da 20 crediti",
+    descrizione: [
+      "🔨 Cinque crediti in più a testa, in tutte le storie: più rilanci e più sfide fino all'ultimo.",
+      "⚙️ La scelta tra 15 e 20 non c'è più: 20 per tutti, online e sullo stesso telefono."
+    ]
+  },
+  {
     v: 816,
     data: "26 dicembre 2026",
     titolo: "⚽ Mini Asta: il pallone si vede meglio",
