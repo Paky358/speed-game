@@ -9,6 +9,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 812,
+    data: "26 dicembre 2026",
+    titolo: "🎡 La Ruota Fortunata: dopo ogni manche decidete voi",
+    descrizione: [
+      "🏁 A fine manche ci sono due tasti: «Un'altra manche» e «Fine partita». Potete giocarne una sola, o andare avanti quanto volete: i soldi vinti restano.",
+      "🏆 La classifica esce solo quando toccate «Fine partita», e la partita vale come tutte le altre: XP e trofei compresi.",
+      "🌐 Online sceglie chi ospita. Se non tocca niente si continua da soli, e dopo la quarta manche la partita finisce.",
+      "📖 «Quante manche» non c'è più nelle regole: non serve deciderlo prima."
+    ]
+  },
+  {
     v: 811,
     data: "26 dicembre 2026",
     titolo: "📜 La Linea del Tempo: tra amici si gioca a turno",
