@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 820,
+    data: "27 dicembre 2026",
+    titolo: "🤸 Mini Asta: la giornata è tutta disegnata da noi",
+    descrizione: [
+      "⚽ Rovesciate, tuffi, fughe, spintoni, tiri a giro e tiki-taka hanno la loro immagine, e così pioggia, nebbia e neve.",
+      "🏔️ Immagini nuove anche in Indovina il Prezzo: la montagna dell'Alpinista, il minigolf, i gettoni della Cascata, lo scontrino."
+    ]
+  },
+  {
     v: 819,
     data: "27 dicembre 2026",
     titolo: "✍️ Nomi, Cose e Città: più tempo per scrivere e risposte più facili da leggere",
