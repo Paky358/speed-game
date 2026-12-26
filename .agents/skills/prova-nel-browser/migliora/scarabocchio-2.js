@@ -28,9 +28,10 @@
     b.click();
   }
   // la parola è da qualche parte nella schermata, anche nascosta? (non in tutta la pagina: i commenti di index.html hanno «ruota», «carta»…)
+  // (il tasto «Gomma» no: «gomma» è anche una parola da disegnare)
   function legge(w, parola) {
     var p = parola.toLowerCase().replace(/[^a-zà-ù ]/g, "."), re = new RegExp("(^|[^a-zà-ù])" + p + "($|[^a-zà-ù])", "i");
-    return [].some.call(w.document.querySelectorAll(".sb-scena, .schermata"), function (s) { return re.test(s.textContent) || re.test([].map.call(s.querySelectorAll("[data-w],[aria-label],[title]"), function (e) { return (e.dataset.w || "") + "|" + (e.getAttribute("aria-label") || "") + "|" + (e.title || ""); }).join("|")); });
+    return [].some.call(w.document.querySelectorAll(".sb-scena, .schermata"), function (s) { return re.test(s.textContent) || re.test([].map.call(s.querySelectorAll("[data-w],[aria-label]:not(.sb-gomma),[title]"), function (e) { return (e.dataset.w || "") + "|" + (e.getAttribute("aria-label") || "") + "|" + (e.title || ""); }).join("|")); });
   }
   async function stanza(amici, prima) {
     var P = await W.apriTel("Paky", { x: 0, prima: prima });
@@ -60,6 +61,8 @@
     if (!parola) no("chi disegna non vede la parola");
     return { chi: chi, w: w, parola: parola };
   }
+  // le scritte dell'annuncio senza il gettone (finché la sua faccina 3D arriva, dentro c'è l'emoji scritta)
+  function detto(c) { return [".sb-chi-nome", ".sb-chi-sotto", ".sb-chi-fuo"].map(function (z) { return c.querySelector(z).textContent; }).join("").replace(/\s+/g, " "); }
   function prova(X, n, x) {
     if (n === "Paky") { var w = W.finestra(n), inp = w.document.querySelector(".sb-inp"), f = w.document.querySelector(".sb-scrivi"); inp.value = x; f.dispatchEvent(new w.Event("submit", { cancelable: true, bubbles: true })); }
     else W.reteDi(n).invia({ t: "prova", x: x });
@@ -129,7 +132,7 @@
     return N.join(" · ");
   } });
 
-  // sb10 (23 dic 2026): a inizio turno «Alessio disegna» in mezzo al foglio di tutti, «Disegni tu!» con la parola a chi tocca; due turni
+  // sb10 (23 dic 2026): a inizio turno «Alessio disegna» in mezzo al foglio di tutti, «Tocca a te!» con la parola a chi tocca; due turni
   //      di fila, un nome di 16 lettere; il tempo parte dopo; al primo tratto va via prima; chi arriva a turno avviato non la vede.
   //      window.__misureSb = { nome: [largo, alto] } cambia le misure dei telefoni, window.__fotoSb(nome) scatta (foto-chi.js)
   COPIONE.aggiungi("sb10", { nome: "Scarabocchio: «Alessio disegna» sul foglio di tutti a inizio turno (tre turni, nome lungo, chi arriva dopo)", fai: async function () {
@@ -150,13 +153,13 @@
       if (!disegnaSubito) await W.dorme(350);   // (finita l'entrata)
       X.nomi.forEach(function (n) {
         var c = cart(n); if (!c) return no("turno " + k + ": la scritta è già sparita a " + n);
-        var tx = c.textContent.replace(/\s+/g, " "), r = c.getBoundingClientRect(), q = W.finestra(n).document.querySelector(".sb-cv").getBoundingClientRect();
-        if (n === chi ? !/Disegni tu!/.test(tx) : tx !== chi + "disegna") no("turno " + k + ", " + n + " legge «" + tx + "»");
+        var tx = detto(c), r = c.getBoundingClientRect(), q = W.finestra(n).document.querySelector(".sb-cv").getBoundingClientRect();
+        if (n === chi ? !/Tocca a te!/.test(tx) : tx !== chi + "disegna") no("turno " + k + ", " + n + " legge «" + tx + "»");
         if (n !== chi && legge(W.finestra(n), parola)) no("turno " + k + ": " + n + " può leggere la parola");
         if (!c.querySelector("svg")) no("nella scritta manca il gettone");
         if (!disegnaSubito && (r.left < q.left - 1 || r.right > q.right + 1 || r.top < q.top - 1 || r.bottom > q.bottom + 1)) no("turno " + k + ", " + n + ": la scritta esce dal foglio");
         if (tempo(n) !== sec) no("turno " + k + ", " + n + ": durante la scritta il tempo segna " + tempo(n) + " e non " + sec);
-        N.push(n.slice(0, 6) + " " + parseFloat(c.style.fontSize) + "px");
+        N.push(n.slice(0, 6) + " " + parseFloat(c.querySelector(".sb-chi-nome").style.fontSize) + "px");
       });
       await scatta("turno" + k);
       if (disegnaSubito) gesto(wd, [[300, 300], [500, 500], [700, 300]]);
@@ -187,6 +190,49 @@
     return N.join(" · ");
   } });
 
+  // sb13 (26 dic 2026): la firma in 8: parola difficile, nome e parola lunghi, chi ricarica a metà annuncio (chi guarda e chi disegna)
+  COPIONE.aggiungi("sb13", { nome: "Disegna e Indovina: la firma di chi disegna in 8 (nome lungo, parola lunga, difficile, chi ricarica a metà annuncio)", fai: async function () {
+    var LUNGO = "Massimiliano Ros", X = await stanza([LUNGO, "Giulia", "Luca", "Sara", "Marco", "Rita", "Teo"]), C = X.C, N = [], par = {}, visti = [], fatto = {}, x0 = 0;
+    X.nomi.forEach(function (n, i) { var m = i % 2 ? [360, 640] : [390, 844]; document.getElementById("tel-" + n).style.cssText = "position:absolute;top:0;left:" + x0 + "px;width:" + m[0] + "px;height:" + m[1] + "px;border:0;background:#000"; x0 += m[0] + 8; });
+    function cart(n) { var w = W.finestra(n); return w && w.document.querySelector(".sb-chi-dis:not(.via)"); }
+    if (!await W.aspetta(function () { return W.clicca(X.P, /Comincia/); }, 6000)) no("non trovo «Comincia» nella saletta");
+    if (!await W.aspetta(function () { return vm(C).fase === "scelte" && X.nomi.every(function (n) { return W.finestra(n).document.querySelectorAll(".sb-scelte button").length === 3; }); }, 12000)) no("non si arriva alla scelta");
+    X.nomi.forEach(function (n) { var w = W.finestra(n), bb = [].slice.call(w.document.querySelectorAll(".sb-scelte button")), b = bb.filter(function (q) { return q.querySelector(".sb-fuoco"); })[0]; if (!b) no("a " + n + " manca la parola difficile"); par[n] = b.dataset.w; tocca(w, b); });
+    for (var k = 1; k <= 8 && !(fatto.lungo && fatto.guarda && fatto.disegna); k++) {
+      if (!await W.aspetta(function () { return vm(C).fase === "disegno" && visti.indexOf(vm(C).disegnatore) < 0; }, 14000)) no("turno " + k + ": non si disegna (" + vm(C).fase + ")");
+      var turno = vm(C).turno, chi = nomeDiId(vm(C).disegnatore, X.nomi), altri = X.nomi.filter(function (n) { return n !== chi; }); visti.push(vm(C).disegnatore);
+      if (!await W.aspetta(function () { return X.nomi.every(cart) && /\+50%/.test(cart(chi).textContent); }, 1300)) no("turno " + k + ": annuncio mancante a " + X.nomi.filter(function (n) { return !cart(n); }).join(", ") + " o senza «+50%»");
+      X.nomi.forEach(function (n) {
+        var c = cart(n), w = W.finestra(n), q = w.document.querySelector(".sb-cv").getBoundingClientRect(), im = c.querySelector(".sb-chi-riga img");
+        if (n === chi) c.querySelector(".sb-chi-par").textContent = "Gallina dalle uova d'oro";
+        c.getAnimations({ subtree: true }).forEach(function (a) { a.finish(); });
+        var tx = detto(c);
+        if (n === chi ? !/^Tocca a te!Disegna /.test(tx) : tx !== chi + "disegna") no(n + " legge «" + tx + "»");
+        if (n !== chi && legge(w, par[chi])) no(n + " può leggere la parola «" + par[chi] + "» di " + chi + " al turno " + k + ": " + w.document.querySelector(".sb-scena").innerText.replace(/\s+/g, " ").slice(0, 700));
+        if (!im.complete || !im.naturalWidth) no("a " + n + " manca la matita");
+        [".sb-chip-fig", ".sb-chi-nome", ".sb-chi-riga img", ".sb-chi-sotto", ".sb-chi-fuo"].forEach(function (z) { var e = c.querySelector(z), r = e.getBoundingClientRect(); if (r.width && (r.left < q.left - 1 || r.right > q.right + 1 || r.top < q.top || r.bottom > q.bottom)) no("turno " + k + ", " + n + ": " + z + " esce dal foglio"); });
+        if (parseFloat(c.querySelector(".sb-chi-nome").style.fontSize) > 34) no("scritta troppo grande");
+      });
+      if (chi === LUNGO) { fatto.lungo = 1; N.push("nome lungo " + cart("Giulia").querySelector(".sb-chi-nome").style.fontSize); }
+      var chiR = chi === "Paky" ? null : !fatto.guarda ? altri.filter(function (n) { return n !== "Paky"; })[0] : !fatto.disegna ? chi : null;
+      if (chiR) {
+        fatto[chiR === chi ? "disegna" : "guarda"] = 1; await W.ricarica(chiR);
+        if (!await W.aspetta(function () { var w = W.finestra(chiR), cv = w && w.document.querySelector(".sb-cv"); return cv && cv.offsetParent; }, 9000)) no(chiR + " ricarica a metà annuncio e non rientra");
+        await W.dorme(600); var c2 = cart(chiR), v2 = vm(C);
+        if (v2.fase !== "disegno" || v2.turno !== turno) no("dopo la ricarica il turno è cambiato (" + v2.fase + ")");
+        if (c2) { await W.dorme(2200); if (cart(chiR)) no("a chi ricarica l'annuncio resta sul foglio"); }
+        if (chiR !== chi && legge(W.finestra(chiR), par[chi])) no("chi ricarica può leggere la parola");
+        if (chiR === chi) { if (!legge(W.finestra(chi), par[chi])) no("chi disegna ricarica e non ritrova la parola"); await gesto(W.finestra(chi), [[150, 500], [500, 500], [850, 500]]); if (!await W.aspetta(function () { return scuro(X.P, 500, 500); }, 4000)) no("chi disegna ricarica e il suo tratto non arriva"); }
+        N.push("ricarica " + (chiR === chi ? "chi disegna" : "chi indovina") + " a metà annuncio: rientra nello stesso turno" + (c2 ? "" : ", niente annuncio"));
+      }
+      if (!await W.aspetta(function () { return !X.nomi.some(cart); }, 4000)) no("turno " + k + ": l'annuncio non sparisce");
+      for (var i = 0; i < altri.length; i++) { prova(X, altri[i], par[chi]); await W.dorme(250); }
+      if (!await W.aspetta(function () { return vm(C).fase !== "disegno" || vm(C).turno !== turno; }, 6000)) no("il turno " + k + " non finisce");
+    }
+    if (!fatto.lungo || !fatto.guarda || !fatto.disegna) no("casi non provati: " + JSON.stringify(fatto));
+    return N.join(" · ");
+  } });
+
   COPIONE.aggiungi("sb11", { nome: "Scarabocchio: chi guarda vede chi disegna; chi ospita ricarica a metà turno e disegno, tempo e turno restano", fai: async function () {
     var X = await stanza(["Luca", "Giulia"]), C = X.C, N = [], fatti = {}, tutti = ["Paky", "Luca", "Giulia", "Dina"];
     if (!await W.aspetta(function () { return W.clicca(X.P, /Comincia/); }, 6000)) no("non trovo «Comincia» nella saletta");
@@ -200,7 +246,7 @@
       var chi = nomeDiId(vm(C).disegnatore, X.nomi), parola = off[chi][0], turno = vm(C).turno, altri = X.nomi.filter(function (n) { return n !== chi; }); visti.push(vm(C).disegnatore);
       if (k > 1) {   // (al primo turno Dina sta ancora entrando)
         if (!await W.aspetta(function () { return cart("Dina"); }, 1200)) no("turno " + k + ": chi guarda non vede la scritta");
-        var tx = cart("Dina").textContent; if (tx !== chi + "disegna") no("chi guarda legge «" + tx + "»");
+        var tx = detto(cart("Dina")); if (tx !== chi + "disegna") no("chi guarda legge «" + tx + "»");
         if (legge(W.finestra("Dina"), parola)) no("chi guarda può leggere la parola");
         N.push("Dina legge «" + chi + " disegna»");
       }

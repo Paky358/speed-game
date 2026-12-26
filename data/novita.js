@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 818,
+    data: "26 dicembre 2026",
+    titolo: "✏️ Disegna e Indovina: chi disegna firma il foglio",
+    descrizione: [
+      "✏️ A ogni turno il nome di chi disegna compare sul foglio bianco e la matita lo sottolinea, come una firma. Il cartellone scuro di prima non c'è più.",
+      "🎨 Se tocca a te leggi «Tocca a te!» con la tua parola, e puoi cominciare subito a disegnare."
+    ]
+  },
+  {
     v: 817,
     data: "26 dicembre 2026",
     titolo: "💰 L'Asta: adesso si parte da 20 crediti",
