@@ -501,10 +501,7 @@
   var BONUS_DIS_MOLTI = 1.5;                                   // da 6 giocatori in su chi disegna prende una volta e mezza la sua parte
   var MEM_USCITE = "sg-scara-uscite", MEM_GIORNI = 30;         // le parole uscite (anche solo proposte) si ricordano 30 giorni sul telefono di chi tiene la partita
   var BONUS_PRIMO = 10;                                        // a chi indovina per primo
-  // (26 dic 2026) come esce chi disegna: "" = il cartello di oggi, "firma" = il nome firmato dalla matita sul foglio, "fascia" = la fascia di vetro.
-  // Le due nuove sono SPENTE finché il proprietario non sceglie (per le foto: window.__sbChi)
-  var CHI_STILE = "";
-  function stileChi() { return window.__sbChi == null ? CHI_STILE : window.__sbChi; }
+  var MATITA = "carte/asta-faccine/matita.webp?v=2";   // la matita che firma il nome di chi disegna
   var INIZIO_MS = 1800;   // (23 dic 2026) «Alessio disegna» sul foglio a inizio turno: il tempo del turno parte dopo
   var SCELTA_MS = 12000, PUNTI_MS = 4000, MAX_CHAT = 40;   // (13 dic 2026: i punti del turno 4 secondi, prima 6; le parole si scelgono tutti insieme a inizio giro)
   var FUOCO = 1.5;                                             // 🔥 la parola difficile vale la metà in più, a chi indovina e a chi disegna (13 dic 2026)
@@ -1001,34 +998,19 @@
       ".sb-chi{font-size:.84rem;line-height:1.5;opacity:.9;max-width:94%}",
       ".sb-fuoco-bar{font-size:.8em;margin-left:6px;white-space:nowrap}",
       // quando tocca a te: la tua parola in grande per un attimo (solo sul tuo telefono)
-      // «Alessio disegna» in mezzo al foglio, su tutti i telefoni, a inizio turno (non si tocca: ci si può già disegnare sopra)
-      ".sb-chi-dis{position:absolute;left:50%;top:50%;z-index:7;pointer-events:none;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center;padding:.5em .8em .6em;border-radius:22px;background:rgba(21,26,46,.94);color:#fff;",
-        "box-shadow:0 12px 30px rgba(0,0,0,.45);font-weight:900;line-height:1.12;white-space:nowrap;transform:translate(-50%,-50%);animation:sbChiDis .3s ease-out;transition:opacity .22s}",
+      // «Alessio disegna» in mezzo al foglio, su tutti i telefoni, a inizio turno (non si tocca: ci si può già disegnare sopra). LA FIRMA (26 dic
+      // 2026, scelta dal proprietario al posto del cartellone scuro): gettone e nome sul foglio bianco, la matita corre e lascia la riga lampone.
+      // Si muovono solo posizione e trasparenza; il nome mai sopra i 34 punti
+      ".sb-chi-dis{position:absolute;left:50%;top:50%;z-index:7;pointer-events:none;display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.15;white-space:nowrap;color:#151a2e;transform:translate(-50%,-50%);transition:opacity .22s}",
       ".sb-chi-dis.via{opacity:0}",
-      ".sb-chi-dis .sb-chip-fig{width:2.1em;height:2.1em;margin-bottom:.15em}.sb-chi-dis b{display:block;color:#ffe066}.sb-chi-dis span{display:block}",
-      ".sb-chi-dis small{display:block;font-size:.5em;font-weight:800;opacity:.85;margin-top:.35em}.sb-chi-dis small:empty,.sb-chi-dis b:empty{display:none}",
-      "@keyframes sbChiDis{0%{transform:translate(-50%,-50%) scale(.6);opacity:0}70%{transform:translate(-50%,-50%) scale(1.05);opacity:1}100%{transform:translate(-50%,-50%) scale(1)}}",
-      // le due proposte del 26 dic 2026 (CHI_STILE): si muovono solo posizione e trasparenza; durano quanto il cartello di oggi
-      ".sb-chi-dis.nuovo{padding:0;background:none;box-shadow:none;border-radius:0;transform:none;animation:none;line-height:1.15}",
-      ".sb-chi-dis.nuovo .sb-chip-fig{margin:0;flex:0 0 auto}.sb-chi-dis.nuovo small{margin:0;opacity:1;font-weight:700}.sb-chi-dis.nuovo b{font-weight:800}",
-      ".sb-chi-dis.nuovo .sb-chi-par{display:inline;font-weight:800}.sb-chi-dis.nuovo .sb-chi-fuo{font-size:13px}",
-      ".sb-chi-mat{display:block;width:40px;height:40px}",
-      // A, la firma: gettone, nome in blu notte sul foglio bianco, la matita che corre e lascia la riga lampone
-      ".sb-chi-dis.firma{transform:translate(-50%,-50%);color:#151a2e}",
-      ".sb-chi-dis.firma .sb-chip-fig{width:84px;height:84px;margin-bottom:10px;animation:sbChiSu .28s ease-out both}",
-      ".sb-chi-dis.firma b.sb-chi-nome{color:#151a2e;padding:0 34px;animation:sbChiSu .28s .06s ease-out both}",
+      ".sb-chi-dis .sb-chip-fig{width:84px;height:84px;margin-bottom:10px;animation:sbChiSu .28s ease-out both}",
+      ".sb-chi-nome{display:block;font-weight:800;padding:0 34px;animation:sbChiSu .28s .06s ease-out both}",
       ".sb-chi-riga{position:relative;height:12px;margin:3px 34px 9px;align-self:stretch}",
       ".sb-chi-riga>div{position:absolute;inset:0;overflow:hidden;animation:sbChiVia .55s .3s cubic-bezier(.45,.05,.35,1) both}.sb-chi-riga svg{display:block;width:100%;height:100%;animation:sbChiVieni .55s .3s cubic-bezier(.45,.05,.35,1) both}",
-      ".sb-chi-riga>span.corsa{position:absolute;left:0;top:0;width:100%;height:100%;animation:sbChiVia .55s .3s cubic-bezier(.45,.05,.35,1) both}.sb-chi-riga .sb-chi-mat{position:absolute;left:100%;bottom:4px;margin-left:-3px}",
-      ".sb-chi-dis.firma .sb-chi-sotto{font-size:17px;font-weight:700;color:#4d5470;animation:sbChiSu .28s .12s ease-out both}.sb-chi-dis.firma .sb-chi-par{color:#c8174f}.sb-chi-dis.firma .sb-chi-fuo{color:#4d5470;margin-top:5px}",
-      // B, la fascia: vetro scuro da un bordo all'altro, il gettone che sporge, il nome, la matita in fondo
-      ".sb-chi-dis.fascia{left:0;right:0;top:42%;height:112px;margin-top:-56px;overflow:hidden;align-items:stretch;display:block}",
-      ".sb-chi-vetro{position:absolute;left:0;right:0;top:14px;bottom:14px;background:rgba(21,26,46,.93);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -2px 0 var(--o-oro,#ff4f86);animation:sbChiDaSx .34s cubic-bezier(.2,.75,.3,1) both}",
-      ".sb-chi-dentro{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 14px;animation:sbChiDaDx .42s .08s cubic-bezier(.2,.75,.3,1) both}",
-      ".sb-chi-dis.fascia .sb-chip-fig{width:92px;height:92px}.sb-chi-testi{text-align:left;min-width:0}.sb-chi-dis.fascia b.sb-chi-nome{color:#f4f5fb}",
-      ".sb-chi-dis.fascia .sb-chi-sotto{white-space:normal;font-size:16px;font-weight:700;color:#c3c8de;margin-top:2px}.sb-chi-dis.fascia .sb-chi-par{color:#ff6d97}.sb-chi-dis.fascia .sb-chi-fuo{display:none}.sb-chi-dis.fascia .sb-chi-mat{flex:0 0 auto}",
+      ".sb-chi-riga>span{position:absolute;inset:0;animation:sbChiVia .55s .3s cubic-bezier(.45,.05,.35,1) both}.sb-chi-riga img{display:block;position:absolute;left:100%;bottom:4px;margin-left:-3px;width:40px;height:40px;max-width:none}",
+      ".sb-chi-sotto{font-size:17px;font-weight:700;color:#4d5470;animation:sbChiSu .28s .12s ease-out both}.sb-chi-par{font-weight:800;color:#c8174f}",
+      ".sb-chi-fuo{font-size:13px;font-weight:700;color:#4d5470;margin-top:5px}.sb-chi-fuo:empty{display:none}",
       "@keyframes sbChiSu{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}@keyframes sbChiVia{from{transform:translateX(-100%)}to{transform:none}}@keyframes sbChiVieni{from{transform:translateX(100%)}to{transform:none}}",
-      "@keyframes sbChiDaSx{from{transform:translateX(-100%)}to{transform:none}}@keyframes sbChiDaDx{from{transform:translateX(70%);opacity:0}to{transform:none;opacity:1}}",
       ".oro.g-scarabocchio .sb-righe{color:var(--o-testo)}",
       ".oro.g-scarabocchio .sb-righe b{color:var(--o-verde)}",
       ".oro.g-scarabocchio .sb-fig,.oro.g-scarabocchio .sb-chip-fig{background:var(--o-carta-2);box-shadow:inset 0 0 0 1px var(--o-filo)}",
@@ -1425,43 +1407,32 @@
       setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 2300);
       if (io1) try { navigator.vibrate && navigator.vibrate([30, 60, 50]); } catch (e) {}
     }
-    // a inizio turno, in mezzo al foglio di tutti: «Alessio disegna»; a chi tocca «Disegni tu!» con la sua parola (23 dic 2026, il
+    // a inizio turno, in mezzo al foglio di tutti: «Alessio disegna»; a chi tocca «Tocca a te!» con la sua parola (23 dic 2026, il
     // proprietario: «appena è il turno di Alessio esca sullo schermo di tutti "Alessio disegna" proprio dove è il foglio bianco»).
     // Quanto resta lo dice chi tiene la partita (vm.avvio); va via prima se chi disegna comincia
     var cartChi = null;
+    try { new Image().src = MATITA; } catch (e) {}   // (già pronta quando comincia il primo turno)
     function chiDisegna(vm, dis, ms) {
       togliChi(true);
       var id = vm.disegnatore, cfg = omini[id] || (window.SGOmino ? SGOmino.casuale(nomeDi(vm, id)) : null), fig = el("div", { class: "sb-chip-fig" });
       if (cfg && window.SGOmino) fig.innerHTML = SGOmino.svg(cfg, { quadrato: true });
-      var st = stileChi(), n = st ? cartelloNuovo(st, fig, dis, nomeDi(vm, id)) : el("div", { class: "sb-chi-dis" }, dis ? [fig, el("span", { text: "Disegni tu!" }), el("b", { class: "sb-chi-par" }), el("small", { class: "sb-chi-fuo" })]
-        : [fig, el("b", { text: nomeDi(vm, id) }), el("span", { text: "disegna" })]);
+      // (le parole di prima, col vestito nuovo: gettone, nome, la riga della matita e sotto «disegna»)
+      var n = el("div", { class: "sb-chi-dis" }, [fig, el("b", { class: "sb-chi-nome", text: dis ? "Tocca a te!" : nomeDi(vm, id) }),
+        el("div", { class: "sb-chi-riga" }, [el("div", { html: "<svg viewBox='0 0 200 12' preserveAspectRatio='none' aria-hidden='true'><path d='M7 8C42 3 70 4 104 7S168 9 198 5' fill='none' stroke='#e0225a' stroke-width='4' stroke-linecap='round' vector-effect='non-scaling-stroke'/></svg>" }),
+          el("span", {}, [el("img", { src: MATITA, alt: "" })])]),
+        el("div", { class: "sb-chi-sotto" }, dis ? [document.createTextNode("Disegna "), el("b", { class: "sb-chi-par" })] : [document.createTextNode("disegna")]),
+        el("small", { class: "sb-chi-fuo" })]);
       cartChi = { n: n, nato: Date.now(), to: setTimeout(function () { togliChi(); }, ms) };
       lav.appendChild(n); fittaChi();
-    }
-    // le due proposte nuove («firma» e «fascia»): stesse parole, stessa durata, il disegno sotto si può già cominciare
-    function cartelloNuovo(st, fig, dis, nome) {
-      var mat = function () { return el("img", { class: "sb-chi-mat", src: "carte/asta-faccine/matita.webp?v=2", alt: "" }); };
-      var b = el("b", { class: "sb-chi-nome", text: dis ? "Tocca a te!" : nome });
-      var sotto = el("div", { class: "sb-chi-sotto" }, dis ? [document.createTextNode("Disegna "), el("b", { class: "sb-chi-par" })] : [document.createTextNode("disegna")]);
-      var fuo = el("small", { class: "sb-chi-fuo" });
-      if (st === "fascia") return el("div", { class: "sb-chi-dis nuovo fascia" }, [el("div", { class: "sb-chi-vetro" }), el("div", { class: "sb-chi-dentro" }, [fig, el("div", { class: "sb-chi-testi" }, [b, sotto, fuo]), mat()])]);
-      var riga = el("div", { class: "sb-chi-riga" }, [el("div", { html: "<svg viewBox='0 0 200 12' preserveAspectRatio='none' aria-hidden='true'><path d='M7 8C42 3 70 4 104 7S168 9 198 5' fill='none' stroke='#e0225a' stroke-width='4' stroke-linecap='round' vector-effect='non-scaling-stroke'/></svg>" }), el("span", { class: "corsa" }, [mat()])]);
-      return el("div", { class: "sb-chi-dis nuovo firma" }, [fig, b, riga, sotto, fuo]);
     }
     function parolaChi(w, f) {   // (la parola la sa solo chi disegna: arriva nel suo messaggio privato, un attimo dopo)
       var b = cartChi && cartChi.n.querySelector(".sb-chi-par"); if (!b || b.textContent === bella(w)) return;
       b.textContent = bella(w); cartChi.n.querySelector(".sb-chi-fuo").textContent = f ? "🔥 Parola difficile: +50%" : ""; fittaChi();
     }
-    // la scritta più grande che sta nel foglio, su una riga (anche coi nomi di 16 lettere)
+    // il nome su una riga, anche di 16 lettere (34 punti al massimo)
     function fittaChi() {
-      var W = parseFloat(cv.style.width) || lav.clientWidth || 300, H1 = parseFloat(cv.style.height) || W, f = Math.min(52, W * 0.13, H1 * 0.15);
-      var nn = cartChi.n.querySelector(".sb-chi-nome");
-      if (nn) {   // (le proposte nuove: il nome sta su una riga, mai più grande di 34 punti; gettone e scritta sotto restano uguali)
-        var fascia = cartChi.n.classList.contains("fascia"), posto = fascia ? cartChi.n.clientWidth - 28 - 92 - 40 - 28 : W * 0.96 - 68;
-        for (f = 34; f > 15; f--) { nn.style.fontSize = f + "px"; var r = document.createRange(); r.selectNodeContents(nn); if (r.getBoundingClientRect().width <= posto) break; }
-        return;
-      }
-      for (; f > 13; f -= 1) { cartChi.n.style.fontSize = f + "px"; if (cartChi.n.offsetWidth <= W * 0.94 && cartChi.n.offsetHeight <= H1 * 0.94) break; }
+      var nn = cartChi.n.querySelector(".sb-chi-nome"), W = (parseFloat(cv.style.width) || lav.clientWidth || 300) * 0.96;
+      for (var f = 34; f > 15; f--) { nn.style.fontSize = f + "px"; if (nn.offsetWidth <= W) break; }
     }
     function togliChi(subito) {
       var c = cartChi; if (!c) return;
