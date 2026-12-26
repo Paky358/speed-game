@@ -40,6 +40,7 @@
 // quiz-b19 💣🔦👻 (13 dic 2026) le bombe che corrono e scoppiano (fumo 1,5 s), il Buio col tocco secco, Una alla volta, tre poteri insieme (sotto).
 // quiz-b22 📐 (22 dic 2026) a 360 px niente scritte montate, spezzate o fuori dalla riga (sotto, accanto alla prova).
 // quiz-b21 🗳️ (21 dic 2026) il voto della categoria in 10 con nomi lunghi: niente esce dalle schede, che non cambiano mai altezza (sotto, accanto alla prova).
+// quiz-b23 🖐️ (26 dic 2026) la mano piccola: 3, 4 o 5 poteri, chi arriva tardi, la ripresa e chi porta avanti la partita (sotto, accanto alla prova).
 // quiz-b16 👥 (8 dic 2026) le domande già viste da tutti: ospita Paky, poi Giulia: nessuna domanda ripetuta.
 // ⚡ Dal 5 dic 2026 sera i malus si chiamano «poteri» e si mandano nella LORO schermata, prima di ogni domanda tranne la prima della
 //    partita: le prove li tirano lì (X.tira: il potere, poi la persona) e X.gioca tocca «Non tiro» per chi non ha un compito (opz.poteri
@@ -109,7 +110,7 @@
   };
   // ⚡ mandare un potere col dito, nella schermata dei poteri: il potere, poi la persona (bersaglio = il nome scritto sotto il gettone)
   var NOMI_M = { melma: "Melma", bombe: "Bombe", ghiaccio: "Ghiaccio", giostra: "Giostra", tarlo: "Tarlo", fretta: "Fretta", buio: "Buio", fantasma: "Una alla volta" };   // (🔦👻 dal 13 dic 2026)   // (🪞 lo Specchio non c'è più dal 5 dic 2026 sera)
-  var BOMBE = 4, TUTTI_P = 8;   // 💣 quante bombe (13 dic 2026: 4 piccole e velocissime; 5 dic 2026 sera: 5, prima 3); ⚡ TUTTI_P: i poteri in mano a testa dal 13 dic 2026, uno per categoria
+  var BOMBE = 4, TUTTI_P = 4;   // 💣 quante bombe (13 dic 2026: 4 piccole e velocissime; 5 dic 2026 sera: 5, prima 3); 🖐️ TUTTI_P: i poteri in mano a testa nella Normale (dal 26 dic 2026 4, a caso; dal 13 dic tutti e 8)
   function potDi(w) { return w && w.document.querySelector(".quiz-vpot.on"); }
   function testoPot(w) { var p = potDi(w); return p ? p.textContent.replace(/\s+/g, " ") : "(niente schermata dei poteri: «" + T(w).slice(0, 100) + "»)"; }
   X.tira = async function (w, tipo, bersaglio) {
@@ -125,7 +126,7 @@
     return "";
   };
   // «Non tiro» (torna false se il tasto non c'è: chi ha già deciso, chi non ha poteri, chi guarda)
-  X.nonTiro = function (w) { var b = w && (w.document.querySelector(".quiz-vpot.on .quiz-pno:not(.via)") || w.document.querySelector(".quiz-vpot.on .quiz-pcarta.quiz-pnon:not(:disabled)")); if (!b || !b.offsetParent) return false; b.click(); return true; };   // (⚡ dal 13 dic 2026 «Non tiro» è il 9° riquadro)
+  X.nonTiro = function (w) { var b = w && (w.document.querySelector(".quiz-vpot.on .quiz-pno:not(.via)") || w.document.querySelector(".quiz-vpot.on .quiz-pcarta.quiz-pnon:not(:disabled)")); if (!b || !b.offsetParent) return false; b.click(); return true; };   // (⚡ dal 13 dic 2026 «Non tiro» è l'ultimo riquadro)
   // un'immagine dei poteri che si vede: la foto arrivata, o l'emoji del telefono al suo posto (mai un riquadro vuoto)
   function piena(im) { if (!im || !(im.offsetWidth > 0)) return false; return im.tagName === "IMG" ? !!(im.complete && im.naturalWidth > 0) : !!im.textContent.trim(); }
   // le tesserine dei poteri all'annuncio della 1ª categoria: tutte con la loro immagine o emoji (prima Giostra, Melma e Fretta restavano vuote)
@@ -351,7 +352,8 @@
     await X.comincia(C, P);
     if (!await W.aspetta(function () { return tutti.every(function (n) { return F(n).document.querySelectorAll(".quiz-vvoto.on .quiz-opz").length === 3; }); }, 8000)) no("non tutti vedono le 3 categorie da votare");
     var h0 = H(C);
-    Object.keys(h0.mani).forEach(function (id) { var m = h0.mani[id]; if (m.length !== TUTTI_P || new Set(m).size !== TUTTI_P) no(nomeDi(C, id) + " non ha tutti e " + TUTTI_P + " i poteri (" + m.join(",") + ")"); });   // (⚡ dal 13 dic 2026 tutti, uno per categoria)
+    Object.keys(h0.mani).forEach(function (id) { var m = h0.mani[id]; if (m.length !== TUTTI_P || new Set(m).size !== TUTTI_P) no(nomeDi(C, id) + " non ha " + TUTTI_P + " poteri diversi (" + m.join(",") + ")"); });   // (🖐️ dal 26 dic 2026 4 a caso)
+    if (new Set(Object.keys(h0.mani).map(function (id) { return h0.mani[id].slice().sort().join(","); })).size !== Object.keys(h0.mani).length) no("due hanno gli stessi 4 poteri");
     var idL = chi(C, "Luca").id, idG = chi(C, "Giulia").id, idP = chi(C, "Paky").id, cat1 = null, opz1 = null, cat2 = null;
     var luceVista = false, tre = null, giaColpito = "", nuovaCat = "", ugoMani = null, tiriDina = "", okDina = false;
     // Dina guarda col link
@@ -401,7 +403,7 @@
           // chi ha mandato cosa a chi si vede: Dina sotto la classifica (🏆 13 dic 2026 sera), Luca nella riga sotto
           var vD = await W.aspetta(function () { var t = (D.document.querySelector(".quiz-vpot.on .quiz-ptiri") || {}).textContent || ""; return /IL PAPPONE → Luca/.test(t) && /Giulia → Luca/.test(t) && /Marco → Luca/.test(t) ? t : null; }, 2500);
           if (!vD) no("Dina che guarda non vede chi manda i poteri a chi («" + testoPot(D).slice(0, 160) + "»)");
-          var vL = await W.aspetta(function () { var t = (F("Luca").document.querySelector(".quiz-vpot.on .quiz-ptiri") || {}).textContent || ""; return /IL PAPPONE → te/.test(t) && /Marco → te/.test(t) ? t : null; }, 2500);
+          var vL = await W.aspetta(function () { var t = (F("Luca").document.querySelector(".quiz-vpot.on .quiz-ptiri") || {}).textContent || ""; return /a te da /.test(t) && /IL PAPPONE/.test(t) && /Marco/.test(t) ? t : null; }, 2500);
           if (!vL) no("Luca non vede chi gli manda i poteri («" + testoPot(F("Luca")).slice(0, 160) + "»)");
           var eL = await X.tira(F("Luca"), "tarlo", "Giulia"); if (eL) no("Luca non manda il tarlo a Giulia: " + eL);
         }
@@ -653,12 +655,13 @@
     function info(w) { return ((w.document.querySelector(".quiz-info") || {}).textContent || ""); }
     // la bolla dei punti dentro il suo riquadro, mai sulla riga in alto: guardata ogni 60 ms per tutta l'animazione
     async function bolle() {
-      var fine = Date.now() + 2200, n = 0;
+      var fine = Date.now() + 6000, n = 0;   // (26 dic 2026: in 7 la rivelazione dura di più e i punti salgono dopo: 2,2 s dal primo «+500», che si aspetta al massimo 6 s)
       while (Date.now() < fine) {
         tutti.concat(["Dina"]).forEach(function (nm) {
           var w = F(nm), ri = w.document.querySelector(".quiz-info"), rI = ri && ri.getBoundingClientRect();
           [].forEach.call(w.document.querySelectorAll(".quiz-bolla.su"), function (b) {
             if (+w.getComputedStyle(b).opacity < 0.05) return;
+            if (!n) fine = Date.now() + 2200;
             var c = b.closest(".quiz-chip"), rb = b.getBoundingClientRect(), rc = c.getBoundingClientRect(), rp = c.querySelector("b").getBoundingClientRect(); n++;
             if (rb.top < rc.top - 1.5 || rb.bottom > rc.bottom + 1.5 || rb.right > rc.right + 1.5) viste["fuori dal riquadro (" + nm + ", " + b.textContent + ")"] = 1;
             if (rI && rb.bottom > rI.top && rb.top < rI.bottom && rb.left < rI.right && rb.right > rI.left) viste["sopra la riga in alto (" + nm + ")"] = 1;
@@ -693,7 +696,7 @@
         if (v.nq !== 1) return;
         // i poteri di Paky non si rifanno quando li mandano gli altri; dopo il suo tiro niente avviso «Tirato a…»
         P.__quizMani(chi(C, "Giulia").id, ["bombe", "tarlo"]); P.__quizMani(chi(C, "Marco").id, ["ghiaccio", "tarlo"]); P.__quizMani(chi(C, "Paky").id, ["melma", "tarlo"]);
-        await W.aspetta(function () { return P.document.querySelectorAll(".quiz-vpot.on .quiz-pcarta").length === 2; }, 3000);
+        await W.aspetta(function () { return P.document.querySelectorAll(".quiz-vpot.on .quiz-pcarta").length === 3; }, 3000);
         await W.dorme(200);
         cartePrima = P.document.querySelector(".quiz-vpot.on .quiz-pcarta");
         var e1 = await X.tira(F("Giulia"), "bombe", "Luca"), e2 = await X.tira(F("Marco"), "ghiaccio", "Luca");
@@ -946,22 +949,24 @@
     out.push(td1.max + " fermo (" + "⭐⭐⭐".slice(0, td1.d) + "), poi giù fino a " + preso + " (presi " + presi + ")");
     // 2) la schermata dei poteri prima della 2ª domanda
     if (!await W.aspetta(function () { return vm(C).passo === "poteri"; }, 9000)) return no("dopo la 1ª domanda non arriva la schermata dei poteri");
-    // ⚡ (13 dic 2026) i 9 riquadri uguali: gli 8 poteri e «Non tiro», 3 per riga, tutti interi, con l'immagine e la riga corta
-    P.__quizMani(idP, ["melma", "bombe", "ghiaccio", "giostra", "tarlo", "fretta", "buio", "fantasma"]); P.__quizMani(idG, ["melma", "fretta"]); P.__quizMani(idL, ["tarlo"]);
-    var pc = await W.aspetta(function () { var cc = P.document.querySelectorAll(".quiz-vpot.on .quiz-pcarta"); return cc.length === 9 && [].every.call(cc, function (c) { return c.offsetParent && piena(c.querySelector(".quiz-pimg")); }) ? cc : null; }, 3000);
-    if (!pc) no("Paky non vede i suoi 8 poteri e «Non tiro» con l'immagine («" + testoPot(P).slice(0, 160) + "»)");
+    // 🖐️ (26 dic 2026) la fila: i 4 poteri e «Non tiro», uno per riga, tutti uguali e interi, con l'immagine e la spiegazione su UNA riga
+    P.__quizMani(idP, ["melma", "bombe", "fretta", "fantasma"]); P.__quizMani(idG, ["melma", "fretta"]); P.__quizMani(idL, ["tarlo"]);
+    var pc = await W.aspetta(function () { var cc = P.document.querySelectorAll(".quiz-vpot.on .quiz-pcarta"); return cc.length === 5 && [].every.call(cc, function (c) { return c.offsetParent && piena(c.querySelector(".quiz-pimg")); }) ? cc : null; }, 3000);
+    if (!pc) no("Paky non vede i suoi 4 poteri e «Non tiro» con l'immagine («" + testoPot(P).slice(0, 160) + "»)");
     else {
       var r0 = pc[0].getBoundingClientRect(), colonne = {};
       [].forEach.call(pc, function (c) {
         var nm = (c.querySelector("b") || {}).textContent, d = (c.querySelector(".d") || {}).textContent || "", im = c.querySelector(".quiz-pimg"), r = c.getBoundingClientRect();
+        var dd = c.querySelector(".d"); if (dd.getBoundingClientRect().height > parseFloat(P.getComputedStyle(dd).lineHeight) * 1.5) no("la spiegazione di «" + nm + "» va su due righe");
+        if (parseFloat(P.getComputedStyle(dd).fontSize) < 12.5) no("la spiegazione di «" + nm + "» è piccola (" + P.getComputedStyle(dd).fontSize + ")");
         if (d.length < 8) no("il riquadro «" + nm + "» non dice cosa fa («" + d + "»)");
         if (!(im.offsetWidth >= 30)) no("l'immagine del riquadro «" + nm + "» è piccola (" + im.offsetWidth + " px)");
         if (c.scrollHeight > c.clientHeight + 1) no("il riquadro «" + nm + "» è tagliato");
         if (Math.abs(r.width - r0.width) > 1 || Math.abs(r.height - r0.height) > 1) no("i riquadri non sono tutti uguali («" + nm + "» " + Math.round(r.width) + "x" + Math.round(r.height) + ")");
         colonne[Math.round(r.left)] = 1;
       });
-      if (Object.keys(colonne).length !== 3) no("i riquadri non sono 3 per riga (" + Object.keys(colonne).length + " colonne)");
-      if ((pc[8].querySelector("b") || {}).textContent !== "Non tiro") no("l'ultimo riquadro non è «Non tiro»");
+      if (Object.keys(colonne).length !== 1) no("i riquadri non sono uno per riga (" + Object.keys(colonne).length + " colonne)");
+      if ((pc[4].querySelector("b") || {}).textContent !== "Non tiro") no("l'ultimo riquadro non è «Non tiro»");
       var box7 = P.document.querySelector(".quiz-vpot.on"), sc7 = "";
       if (!await W.aspetta(function () { sc7 = box7.scrollHeight + " > " + box7.clientHeight + " (" + box7.className + ", " + P.innerWidth + "x" + P.innerHeight + ")"; return box7.scrollHeight <= box7.clientHeight + 2; }, 1200)) no("la schermata dei poteri scorre: " + sc7);
     }
@@ -996,7 +1001,7 @@
     if (pcs && pcs.offsetParent && P.getComputedStyle(pcs).visibility !== "hidden") no("mentre sceglie a chi mandarlo Paky vede ancora tutti i poteri");
     var ind = P.document.querySelector(".quiz-vpot.on .quiz-pindietro"); if (ind) ind.click(); else no("niente «‹ Indietro»");
     await W.dorme(150);
-    if (vis(P, ".quiz-vpot.on .quiz-ptok") || P.document.querySelectorAll(".quiz-vpot.on .quiz-pcarta").length !== 9) no("«‹ Indietro» non torna ai 9 riquadri");
+    if (vis(P, ".quiz-vpot.on .quiz-ptok") || P.document.querySelectorAll(".quiz-vpot.on .quiz-pcarta").length !== 5) no("«‹ Indietro» non torna ai 5 riquadri");
     if (H(C).colpi.length) no("«‹ Indietro» ha mandato un potere");
     var e1 = await X.tira(P, "melma", "Luca"); if (e1) no("Paky non manda la melma a Luca: " + e1);
     var stP = (P.document.querySelector(".quiz-vpot.on .quiz-pstato") || {}).textContent || "";
@@ -1471,7 +1476,7 @@
       argomento: async function () {
         await W.dorme(500);
         TEL.forEach(function (n) {
-          var c = [].slice.call(F(n).document.querySelectorAll(".quiz-vassoio .quiz-carta")); if (c.length !== 8) no("su " + n + " all'annuncio " + c.length + " poteri invece di 8");
+          var c = [].slice.call(F(n).document.querySelectorAll(".quiz-vassoio .quiz-carta")); if (c.length !== 4) no("su " + n + " all'annuncio " + c.length + " poteri invece di 4");
           c.forEach(function (x) { var s = x.lastChild, g = F(n).document.createRange(); g.selectNodeContents(s); if (fuori(g.getBoundingClientRect(), x.getBoundingClientRect())) no("su " + n + " «" + s.textContent + "» esce dal riquadro del potere"); });
           visti.poteri = 1;
         });
@@ -1502,6 +1507,62 @@
     if (!visti.poteri || !visti.chi) no("non ho visto l'annuncio o la scelta della persona");
     errori();
     return "nome lungo a " + visti.chi + " px, esito «" + visti.esito + "»";
+  } });
+  // 🖐️ quiz-b23 (26 dic 2026, il proprietario: «tu hai solo 4 poteri da lanciare per 5 round»): nella Corta 3 e nella Lunga 5 a testa; nella Normale
+  //   online in 4: 4 a testa, tutti diversi tra loro e mai la stessa mano di un altro. Paky ne usa uno: alla categoria dopo ne vede 3 (quello usato
+  //   non c'è più) coi riquadri alti uguale. Ugo arriva tardi: 4 anche lui. Paky ricarica: le mani restano quelle; una partita con 8 poteri in mano
+  //   (l'app di prima) ne tiene 4 meno quelli già usati. Poi Paky si spegne: un amico porta avanti con le stesse mani.
+  COPIONE.aggiungi(ID + "-b23", { nome: NOME + ": 🖐️ la mano piccola (4 a caso; Corta 3, Lunga 5), chi arriva tardi, la ripresa, chi porta avanti", fai: async function () {
+    function firma(m) { return (m || []).slice().sort().join(","); }
+    function buone(h, n, dove) {
+      var k = {}; h.players.forEach(function (p) { var m = h.mani0[p.id] || []; if (m.length !== n || new Set(m).size !== n) no(dove + ": " + p.nome + " ha «" + m.join(",") + "», non " + n + " poteri diversi"); if (k[firma(m)]) no(dove + ": due hanno la stessa mano"); k[firma(m)] = 1; });
+    }
+    for (var lu of [["corta", 3], ["lunga", 5]]) {
+      var Z0 = await X.stanza(["Giulia"], 1); Z0.P.__quizH().lung = lu[0]; await X.comincia(Z0.C, Z0.P); buone(H(Z0.C), lu[1], lu[0]);
+      if (vm(Z0.C).mano !== lu[1]) no(lu[0] + ": la foto dice " + vm(Z0.C).mano + " poteri"); A.pulisci();
+    }
+    var amici = ["Giulia", "Luca", "Marco"], Z = await X.stanza(amici, 4), C = Z.C, P = Z.P, idP, alto = 0, maniPrima = null, fatto = {}, mie = null;
+    await X.comincia(C, P); idP = chi(C, "Paky").id; buone(H(C), 4, "normale"); mie = H(C).mani[idP].slice();
+    function riquadri(w) { return [].slice.call(w.document.querySelectorAll(".quiz-vpot.on .quiz-pcarta")).filter(function (x) { return x.offsetParent; }); }
+    function tutteNon() { ["Paky"].concat(amici, ["Ugo"]).forEach(function (n) { if (F(n)) X.nonTiro(F(n)); }); }
+    function tuttiVotano() { ["Paky"].concat(amici, ["Ugo"]).forEach(function (n) { if (F(n)) X.vota(F(n), 0); }); }
+    async function fino(cond, ms, chi0) { return await W.aspetta(function () { var v = vm(C); if (v.passo === "voto") tuttiVotano(); if (cond(v)) return true; if (v.passo === "poteri") tutteNon(); return false; }, ms); }
+    if (!await fino(function (v) { return v.passo === "poteri" && v.nq === 1; }, 40000)) return no("non arriva la prima schermata dei poteri");
+    await W.dorme(300);
+    var r1 = riquadri(P); if (r1.length !== 5) no("Paky vede " + r1.length + " riquadri, non 4 poteri e «Non tiro»");
+    alto = r1[0] ? r1[0].getBoundingClientRect().height : 0;
+    var NM = { melma: "Melma", bombe: "Bombe", ghiaccio: "Ghiaccio", giostra: "Giostra", tarlo: "Tarlo", fretta: "Fretta", buio: "Buio", fantasma: "Una alla volta" };
+    var e = await X.tira(P, mie[0], "Luca"); if (e) no("Paky non manda " + mie[0] + ": " + e);
+    // Ugo arriva tardi, mentre si gioca la 1ª categoria
+    await W.apriTel("Ugo", { hash: "gioco=" + ID + "&stanza=" + C, x: 740, prima: prima(4) });
+    if (!await fino(function (v) { return v.passo === "poteri" && v.giro === 2; }, 60000)) return no("non arriva la schermata dei poteri della 2ª categoria");
+    await W.dorme(300);
+    var r2 = riquadri(P), nomi2 = r2.map(function (x) { return x.querySelector("b").textContent; });
+    if (r2.length !== 4 || nomi2.indexOf(NM[mie[0]]) >= 0) no("dopo un tiro Paky vede «" + nomi2.join(", ") + "» (dovevano essere gli altri 3 e «Non tiro»)");
+    if (r2[0] && Math.abs(r2[0].getBoundingClientRect().height - alto) > 1.5) no("con 3 poteri i riquadri cambiano misura (da " + Math.round(alto) + " a " + Math.round(r2[0].getBoundingClientRect().height) + ")");
+    var u = chi(C, "Ugo"); if (!u) return no("Ugo non è entrato alla 2ª categoria"); buone(H(C), 4, "con Ugo arrivato tardi");
+    if (!await W.aspetta(function () { return riquadri(F("Ugo")).length === 5; }, 3000)) no("Ugo vede " + riquadri(F("Ugo")).length + " riquadri, non 5");
+    // Marco ha la mano di un'app di prima: 8 poteri, 2 già usati → alla ripresa gliene restano 2
+    var idM = chi(C, "Marco").id, h = H(C); h.mani0[idM] = Object.keys(NM); h.mani[idM] = Object.keys(NM).slice(2);
+    tutteNon();
+    if (!await fino(function (v) { return v.passo === "domanda" && v.giro === 2; }, 15000)) no("la domanda non arriva");
+    await W.dorme(900);
+    h = H(C); maniPrima = {}; h.players.forEach(function (p) { maniPrima[p.id] = firma(h.mani[p.id]); });
+    var s0 = (W.statoStanza(C) || {})._s; await W.ricarica("Paky");
+    if (!await W.aspetta(function () { var s = W.statoStanza(C) || {}; return s._s && s._s !== s0 && s._r && vm(C).fase === "gioco"; }, 12000)) return no("dopo la ricarica la partita non riprende");
+    if (!await W.aspetta(function () { return vm(C).passo === "domanda"; }, 30000)) no("dopo la ripresa non torna la domanda");
+    h = H(C);
+    h.players.forEach(function (p) { if (p.id !== idM && firma(h.mani[p.id]) !== maniPrima[p.id]) no("dopo la ripresa " + p.nome + " ha «" + firma(h.mani[p.id]) + "», prima «" + maniPrima[p.id] + "»"); });
+    if (h.mani[idM].length !== 2) no("la mano di 8 (2 usati) alla ripresa diventa di " + h.mani[idM].length + ", non 2");
+    maniPrima[idM] = firma(h.mani[idM]);
+    await W.dorme(700); W.spegni("Paky");
+    if (!await W.aspetta(function () { var v = vm(C); return v.tiene && v.tiene !== "host" && v.fase === "gioco"; }, 45000)) return no("Paky si è spento e nessuno porta avanti la partita");
+    h = H(C); var vice = nomeDi(C, vm(C).tiene);
+    if (!h) no("non trovo la partita di " + vice); else h.players.forEach(function (p) { if (p.id !== idP && firma(h.mani[p.id]) !== maniPrima[p.id]) no("con " + vice + " che porta avanti " + p.nome + " ha «" + firma(h.mani[p.id]) + "», prima «" + maniPrima[p.id] + "»"); });
+    if (!await fino(function (v) { return v.passo === "poteri" && v.giro === 3; }, 90000)) no("con " + vice + " non arriva la schermata dei poteri della 3ª categoria");
+    else { await W.dorme(500); amici.concat(["Ugo"]).forEach(function (n) { var c = chi(C, n), q = riquadri(F(n)).length, m = H(C).mani[c.id].length; if (q !== m + 1) no(n + " vede " + q + " riquadri con " + m + " poteri in mano"); }); }
+    errori();
+    return "Corta 3, Normale 4, Lunga 5 · dopo un tiro «" + nomi2.join(", ") + "», alti sempre " + Math.round(alto) + " px · Ugo arrivato tardi 4 · dopo la ricarica e con " + vice + " le stesse mani";
   } });
   COPIONE.aggiungi(ID + "-b21", { nome: NOME + ": 🗳️ il voto della categoria in tanti: nomi e categoria sempre dentro la scheda, che non cambia altezza", fai: async function () {
     var AMICI = ["Mariantonietta B", "Luca 🦊", "Marco Antonio 🎸", "Francescopaolo77", "Giovannibattista", "Sara", "Teo", "Ugo 🍕🍕", "Elisabetta"], alte = {}, piu = 0;

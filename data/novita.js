@@ -9,6 +9,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 813,
+    data: "26 dicembre 2026",
+    titolo: "💡 Il Quiz: meno poteri, più chiari",
+    descrizione: [
+      "🖐️ Non hai più tutti e 8 i poteri: te ne escono 4 a caso, e a ognuno escono i suoi. Sono 3 nella Corta e 5 nella Lunga.",
+      "⚡ Ognuno si usa una volta sola, e resta la regola di uno per categoria: scegli bene quando e a chi.",
+      "👀 La schermata dei poteri si legge subito: uno per riga, con una spiegazione corta. Quelli usati spariscono."
+    ]
+  },
+  {
     v: 812,
     data: "26 dicembre 2026",
     titolo: "🎡 La Ruota Fortunata: dopo ogni manche decidete voi",
