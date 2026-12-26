@@ -123,7 +123,12 @@
   // la stessa quota calcolata dal tabellone della foto (sul telefono): lettere scoperte / lettere della frase
   function quotaTab(tab) { var noti = solo(tab).length, buchi = (String(tab || "").match(/_/g) || []).length; return noti + buchi ? noti / (noti + buchi) : 0; }
   var FASI_SEG = ["gira", "girando", "consonante", "vocale", "risolvi", "sceltaexp", "express", "mistero", "mapre", "mrivela", "vgiro", "vlettera", "vdecidi"];
-  var T_RIEPILOGO = 10000;                         // online: il riepilogo di fine manche (o subito, se più di metà tocca «⏩ Avanti»)
+  // 🏁 (26 dic 2026, il proprietario: «ogni round puoi scegliere se continuare o no… non voglio una fine vera, finché non si clicca»)
+  // a fine manche due tasti: «Un'altra manche» e «Fine partita». Online li tocca chi tiene la partita e c'è un tempo: senza tocchi
+  // parte un'altra manche fino a mancheTot (la partita di prima, 4), poi finisce da sola. Sullo stesso telefono e coi Bot si aspetta il tocco
+  var T_SCELTA = 15000;      // online: il tempo per scegliere
+  var T_SCELTO = 1300;       // online: per quanto gli altri leggono cosa ha scelto
+  var SCELTA_DOPO = 2200;    // i due tasti compaiono quando il «+N» è già finito nel totale
   // mist: null (niente Mistero), "on" (da aprire), "aperto" (già aperto: vale 1.000)
   function spicchiDi(express, mist) {
     return SPICCHI.map(function (s, i) {
@@ -208,7 +213,7 @@
         if (modo === "bot" && liv === "difficile") {
           incrs.push(["vittorieDifficile", 1]);
           if (!s.bancarotte) incrs.push(["vittorieDifficileSenzaBancarotta", 1]);
-          if (s.mancheVinte === vm.mancheTot && vm.mancheTot >= 3) incrs.push(["vittorieDifficileTutteLeManche", 1]);
+          if (s.mancheVinte === vm.manche && vm.manche >= 3) incrs.push(["vittorieDifficileTutteLeManche", 1]);
         }
       }
       PARTITE_SALVATE[chiave] = 1;
@@ -522,7 +527,7 @@
     function iniziaManche() {
       P.lampo = null;
       if (P.giocatori[P.turno].via) avantiTurno();
-      if (P.veloce) { P.fase = "vgiro"; P.msg = "⚡ Ultimo round, veloce! La ruota gira una volta sola…"; }
+      if (P.veloce) { P.fase = "vgiro"; P.msg = "⚡ Giro veloce! La ruota gira una volta sola…"; }
       else { P.fase = "gira"; P.msg = ""; }   // (27 nov 2026: manche, categoria e Mistero li dice la finestra che spiega e il titolo in alto)
       spiega(P.veloce ? "veloce" : P.cruci ? "cruci" : "manche", P.fase);
     }
@@ -848,9 +853,10 @@
         return s.b ? " · 🔒 " + trova(s.id).nome + " l'aveva capita: +" + fmtN(s.b) : " · 🔒 " + trova(s.id).nome + " ha sbagliato" + (s.m ? ": −" + fmtN(s.m) : "");
       }).join("");
     }
-    P.dopoManche = function () {
+    // scelta: "altra" (un'altra manche), "fine" (basta così); niente = tempo scaduto, si va avanti da soli fino a mancheTot
+    P.dopoManche = function (scelta) {
       if (P.fase !== "finemanche") return;
-      if (P.manche >= P.mancheTot) {
+      if (scelta === "fine" || scelta !== "altra" && P.manche >= P.mancheTot) {
         // 🏆 la finale per tutti (online e contro i Bot): i suoi punti vanno nel totale, poi la classifica e la busta
         if (RG.finale && attivi().length) iniziaFinale();
         else chiudiPartita();
@@ -1454,7 +1460,10 @@
       v.gameId = H.gameId; v.modo = modo; v.difficolta = liv;
       // il riepilogo di fine manche: quanto manca (in millisecondi) e chi ha toccato «⏩ Avanti»
       if (H.fase === "gioco" && P.fase === "spiega") { v.kAv = kAv(); v.pronti = prontiVeri(); v.servono = online ? servono() : 1; v.restaFase = Math.max(0, H.fineFase - Date.now()); }
-      if (online && H.fase === "gioco" && P.fase === "finemanche") { v.kAv = kAv(); v.pronti = prontiVeri(); v.servono = servono(); v.restaFase = Math.max(0, H.fineFase - Date.now()); }
+      if (H.fase === "gioco" && P.fase === "finemanche") {   // 🏁 un'altra manche o fine partita? (online: chi decide, quanto manca e cosa ha scelto)
+        v.kAv = kAv(); if (H.scelta && H.scelta.k === v.kAv) v.scelta = H.scelta.c;
+        if (online) { v.decide = nome; v.restaFase = Math.max(0, H.fineFase - Date.now()); }
+      }
       if (reg.frasi === "nostre") v.coda = H.coda.map(function (x) { return x.id; });   // (solo CHI ha una frase in coda, mai la frase)
       // il tempo che resta a chi deve toccare (in millisecondi: gli orologi dei telefoni non sono uguali) e quanto era in tutto
       if (H.scade && H.fase === "gioco") { v.resta = Math.max(0, H.scade - Date.now()); v.tempoTot = H.tempoTot; v.kTempo = H.kTempo; }
@@ -1488,7 +1497,7 @@
     function bd() {
       segSegna(); finSua();
       var v = vm(); if (rete) { rete.invia({ t: "vm", vm: v }); ricordaPosti(); ricorda(); vici(); }
-      if (rete && t.aCheSiamo && H.fase === "gioco" && P) t.aCheSiamo(P.fin ? "la finale" : "manche " + Math.max(1, P.manche || 0) + " di " + mancheTot);   // (nella Sala: a che punto è, per chi è fuori)
+      if (rete && t.aCheSiamo && H.fase === "gioco" && P) t.aCheSiamo(P.fin ? "la finale" : "manche " + Math.max(1, P.manche || 0));   // (nella Sala: a che punto è, per chi è fuori)
       disegna(t, v, cb);
     }
     // (host di riserva) chi porta avanti la partita se sparisco: prima chi guarda (non gioca: non ha niente da perdere)
@@ -1593,7 +1602,8 @@
         fermaTempo();
         var kf = f + ":" + P.manche + ":" + P.giroN + (f === "spiega" && P.spg ? ":" + P.spg.n : "");
         if (H.kFase === kf && tFase) return;   // già in corso
-        clearTimeout(tFase); H.kFase = kf;
+        clearTimeout(tFase); tFase = null; H.kFase = kf;
+        if (f === "finemanche" && !online) return;   // 🏁 (qui non c'è fretta: si aspetta il tocco su uno dei due tasti)
         var dur = durata(f); H.fineFase = Date.now() + dur;
         tFase = setTimeout(function () { tFase = null; H.kFase = ""; avanza(f); }, dur);
         return;
@@ -1619,9 +1629,18 @@
       H.tempoTot = ms; H.scade = Date.now() + ms;
       tTempo = setTimeout(function () { tTempo = null; H.scade = 0; if (scaduto()) { H.mosse++; dopo(); } }, ms);
     }
-    // online il riepilogo di fine manche dura di più: si legge la frase e i totali (o si va avanti a maggioranza)
-    function durata(f) { return online && f === "finemanche" ? T_RIEPILOGO : f === "spiega" && P && P.spg ? P.spg.ms : f === "girando" && P && P.giroMs ? P.giroMs : DURATE[f]; }
-    // ---- «⏩ Avanti» sul riepilogo di fine manche: si parte subito se lo tocca più di metà di chi gioca ed è presente ----
+    function durata(f) { return f === "finemanche" ? T_SCELTA : f === "spiega" && P && P.spg ? P.spg.ms : f === "girando" && P && P.giroMs ? P.giroMs : DURATE[f]; }
+    // 🏁 a fine manche: un'altra manche o la classifica. Decide solo chi tiene la partita (anche se guarda soltanto)
+    function scegli(id, c) {
+      if (!P || P.fase !== "finemanche" || id !== IO || !c || c.k !== kAv() || c.c !== "altra" && c.c !== "fine") return;
+      if (H.scelta && H.scelta.k === c.k) return;   // (ha già scelto: un secondo tocco non cambia niente)
+      H.scelta = { k: c.k, c: c.c };
+      clearTimeout(tFase); tFase = null;
+      if (!online) { H.kFase = ""; return avanza("finemanche"); }
+      tFase = setTimeout(function () { tFase = null; H.kFase = ""; avanza("finemanche"); }, T_SCELTO);   // (il tempo di leggerlo sugli altri telefoni)
+      bd();
+    }
+    // ---- «⏩ Ho capito» sulla finestra che spiega: si parte subito se lo tocca più di metà di chi gioca ed è presente ----
     function kAv() { return P.fase === "spiega" && P.spg ? "sp:" + String(H.gameId).slice(-6) + ":" + P.spg.n : "fm:" + String(H.gameId).slice(-6) + ":" + P.manche; }   // (📖 anche la finestra che spiega: «⏩ Ho capito»)
     function umaniPresenti() { return P.giocatori.filter(function (x) { return !x.bot && !x.via; }); }
     function servono() { return Math.floor(umaniPresenti().length / 2) + 1; }
@@ -1629,9 +1648,9 @@
       if (!P || H.pronti.k !== kAv()) return [];
       return H.pronti.ids.filter(function (id) { var p = P.trova(id); return p && !p.bot && !p.via; });
     }
-    function maggioranza() { return online && P && (P.fase === "finemanche" || P.fase === "spiega") && prontiVeri().length > 0 && prontiVeri().length >= servono(); }
+    function maggioranza() { return online && P && P.fase === "spiega" && prontiVeri().length > 0 && prontiVeri().length >= servono(); }
     function avantiDa(id, k) {
-      if (!P || (P.fase !== "finemanche" && P.fase !== "spiega") || k !== kAv()) return;   // un tocco vecchio (di un'altra manche) non vale
+      if (!P || P.fase !== "spiega" || k !== kAv()) return;   // un tocco vecchio (di un'altra finestra) non vale
       if (!online && P.fase === "spiega") { var pu = P.trova(id); if (modo === "telefono" || pu && !pu.bot) { clearTimeout(tFase); tFase = null; H.kFase = ""; return avanza("spiega"); } return; }   // (📖 contro i Bot e sullo stesso telefono basta un tocco)
       if (!online) return;
       var p = P.trova(id); if (!p || p.bot || p.via) return;                    // chi guarda e i Bot non contano
@@ -1643,7 +1662,7 @@
     function avanza(f) {
       if (f === "spiega") P.dopoSpiega();
       else if (f === "girando") P.dopoGiro();
-      else if (f === "finemanche") P.dopoManche();
+      else if (f === "finemanche") P.dopoManche(H.scelta && H.scelta.k === kAv() ? H.scelta.c : null);
       else if (f === "lampofine") P.dopoLampo();
       else if (f === "vgiro") P.giraVeloce();
       else if (f === "fintro") P.finInizia();
@@ -1732,7 +1751,7 @@
     }
     function dopo() {
       segreteBot();
-      // (qualcuno è uscito durante il riepilogo: se ora più di metà ha toccato «⏩ Avanti», si va avanti)
+      // (qualcuno è uscito durante la finestra che spiega: se ora più di metà ha toccato «⏩ Ho capito», si va avanti)
       if (H.fase === "gioco" && !H.sigla && maggioranza()) { clearTimeout(tFase); tFase = null; H.kFase = ""; return avanza(P.fase); }
       if (P && P.classifica && !H.risultato) { H.risultato = true; risultato(); }
       if (P && P.fase === "fesito" && (+H.pagato || 0) < (P.buste || []).length) { H.pagato = (P.buste || []).length; pagaQui(); }
@@ -1866,7 +1885,8 @@
     function azione(id, a, x) {
       if (!P || H.fase !== "gioco" || H.sigla) return;
       var f = P.fase, ok = false, L = P.lampo;
-      if (a === "avanti") return avantiDa(id, x);   // «⏩ Avanti» sul riepilogo (online)
+      if (a === "avanti") return avantiDa(id, x);   // «⏩ Ho capito»
+      if (a === "scelta") return scegli(id, x);     // 🏁 «Un'altra manche» o «Fine partita»
       if (a === "segreta") {   // 🔒 «La so!»: chi aspetta blocca in segreto la soluzione (non sullo stesso telefono: lì si vede tutto)
         if (modo === "telefono") return;
         var ps = P.trova(id); if (!ps || ps.bot) return;
@@ -2203,7 +2223,7 @@
   }
   function lobby(t, vm, cb) {
     var el = t.el, sp = nomiRound(vm.regole);
-    var extra = [el("p", { class: "modulo-nota", text: "Da 2 a 4 alla ruota · " + vm.mancheTot + " manche" + (sp ? " · round speciali " + sp : "") + (vm.regole && vm.regole.frasi === "nostre" ? " · ✍️ anche le vostre frasi" : "") + "." })];
+    var extra = [el("p", { class: "modulo-nota", text: "Da 2 a 4 alla ruota · " + "dopo ogni manche scegliete se continuare" + (sp ? " · round speciali " + sp : "") + (vm.regole && vm.regole.frasi === "nostre" ? " · ✍️ anche le vostre frasi" : "") + "." })];
     var dentro = vm.giocatori.some(function (p) { return p.id === cb.myId; });
     if (cb.sonoHost) {
       var nb = vm.giocatori.filter(function (p) { return p.bot; }).length;
@@ -2959,13 +2979,13 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
     var firma = vm.firma != null ? "  " + firmaTesto(vm.firma) : "";   // ✍️ la frase degli amici: la firma accanto alla categoria
     var fT = f === "spiega" && vm.spg ? vm.spg.poi : f;   // (la finestra che spiega: il titolo di quello che viene dopo)
     var tc = fT === "lampo" || f === "lampofine" ? titoloLampo(L, cat) : FASI_BUSTA.indexOf(fT) >= 0 && vm.busta ? "✉️ LA BUSTA DI " + String(vm.busta.nome || "").toUpperCase() : FASI_FIN.indexOf(f) >= 0 ? (F && F.b ? "🏆 FINALE " + F.b + "/3 · " + FIN_NOMI[F.b - 1].toUpperCase() + " · " + cat : "🏆 FINALE · TRE TABELLONI PER TUTTI") :
-      vm.veloce ? "⚡ " + cat + firma + " · ultimo round" : cat + firma + "  ·  " + (firma ? "" : "manche ") + vm.manche + "/" + vm.mancheTot;
+      vm.veloce ? "⚡ " + cat + firma + " · giro veloce" : cat + firma + "  ·  manche " + vm.manche;
     if (!ui.flat) { if (ui.cat.textContent !== tc) ui.cat.textContent = tc; }
     else {
       // 🎡 senza studio (19 nov 2026, il proprietario): «manche 1/4» è una pastiglia sulla stessa riga della categoria, mai spezzata;
       // se la categoria è lunga va a capo lei (e se non ci sta in due righe si rimpicciolisce)
       var normaleC = !(fT === "lampo" || f === "lampofine" || FASI_BUSTA.indexOf(fT) >= 0 && vm.busta || FASI_FIN.indexOf(f) >= 0 || vm.veloce);
-      var tcT = normaleC ? cat + firma : tc, tcM = normaleC ? (firma ? "" : "manche ") + vm.manche + "/" + vm.mancheTot : "";
+      var tcT = normaleC ? cat + firma : tc, tcM = normaleC ? "manche " + vm.manche : "";
       var kc = tcT + "|" + tcM;
       if (ui.kCat !== kc) {
         ui.kCat = kc; ui.cat.textContent = "";
@@ -3102,6 +3122,7 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
         });
       }
       if (f === "finemanche" && prec.fase !== "finemanche") {   // qualcuno ha risolto
+        if (!cb.guarda && (cb.telefono || trovaG(vm, cb.myId))) try { SGCuore.numeriManche(ID, vm.manche); } catch (e) {}   // 📊 (i conti anonimi: a che manche arriva la gente)
         var iv = ids.indexOf(vm.vince && vm.vince.id);
         fermaRegia(ui); ST.FX.applauso("forte"); ST.coriandoli(); suonoVinto();
         if (iv >= 0) { ST.lampo(S); ST.accendiSolo(S, iv); ST.faccia(S, iv, "esulta"); inquadra(ui, "leggio", iv, 800); }
@@ -3124,7 +3145,7 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
       }
       if (f === "vgiro" && prec.fase !== "vgiro") {
         suonoCampanella(); suonoVeloce(); ST.lampo(S); rianima(ui.oro, "on");
-        if (!ui.flat) { ST.terzo(S, null, "🔔 Giro finale!", "La ruota gira una volta sola: ogni consonante vale la cifra + " + fmtN(BONUS_VELOCE), "⚡"); dopo(ui, 2800, function () { ST.viaTerzo(S); }); }
+        if (!ui.flat) { ST.terzo(S, null, "⚡ Giro veloce!", "La ruota gira una volta sola: ogni consonante vale la cifra + " + fmtN(BONUS_VELOCE), "⚡"); dopo(ui, 2800, function () { ST.viaTerzo(S); }); }
       }
       if (f === "fintro" && prec.fase !== "fintro" && F) showFinale(ui, vm);
       if (f === "fcambio" && prec.fase !== "fcambio" && F && F.g) {   // 🏆 un tabellone finito: chi l'ha risolta e in quanto (3 secondi), poi il prossimo
@@ -3399,23 +3420,30 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
     else ui.notaFrase = "⚠️ " + msg;
     if (ui.vm) scriviRiga(ui, ui.vm);
   }
-  // «⏩ Avanti» sul riepilogo: il mio tocco resta «✅ Avanti», cambia solo il numero
-  function tastoAvanti(ui, vm) {
-    var el = ui.el, k = vm.kAv, tx = el("span", { class: "tx" }), q = el("span", { class: "quanti" });
-    var b = el("button", { class: "ru-btn avanti", type: "button", onclick: function () {
-      if (b.disabled) return;
-      ui.mioAv = k; agg(ui.vm || vm); ui.cb.onAzione("avanti", k);
-    } }, [ tx, q ]);
-    function setTx(n, s) { if (n.textContent !== s) n.textContent = s; }
-    function agg(v) {
-      if (!v || v.kAv !== k) return;
-      var l = v.pronti || [], io = ui.cb.myId, mio = ui.mioAv === k || l.indexOf(io) >= 0, n = l.length + (mio && l.indexOf(io) < 0 ? 1 : 0), s = v.servono || 1;
-      setTx(tx, mio ? "✅ Avanti" : "⏩ Avanti");
-      setTx(q, " · " + Math.min(n, s) + " su " + s);
-      b.disabled = mio;
+  // 🏁 a fine manche: «Un'altra manche» (lampone) e «Fine partita» (a linea). Compaiono quando il «+N» è finito nel totale; il loro posto
+  // c'è già da prima, così niente salta. Online li ha chi tiene la partita; gli altri leggono chi decide, poi cosa ha scelto
+  function tastiScelta(ui, vm) {
+    var el = ui.el, cb = ui.cb, k = vm.kAv, decide = !cb.online || cb.telefono || cb.sonoHost, ultima = vm.manche >= vm.mancheTot;
+    if (ui.scK !== k) { ui.scK = k; ui.scDa = Date.now(); }
+    var box = el("div", { class: "ru-scelta" }), manca = SCELTA_DOPO - (Date.now() - ui.scDa);
+    if (manca > 0) { box.style.visibility = "hidden"; setTimeout(function () { box.style.visibility = ""; }, manca); }
+    function tasto(cls, tx, c) {
+      return el("button", { class: "ru-btn " + cls, type: "button", text: tx, onclick: function () {
+        [].forEach.call(box.querySelectorAll("button"), function (b) { b.disabled = true; });
+        cb.onAzione("scelta", { k: k, c: c });
+      } });
     }
-    agg(vm); ui.avAgg = agg;
-    ui.azioni.appendChild(el("div", { class: "ru-riga" }, [ b ]));
+    if (vm.scelta) box.appendChild(el("div", { class: "ru-stato", text: vm.scelta === "fine" ? "🏁 Fine partita: ecco la classifica!" : "🎡 Si gioca un'altra manche!" }));
+    else {
+      if (cb.online && !cb.telefono) {
+        if (!decide) box.appendChild(el("div", { class: "ru-stato piccolo", text: (vm.decide || "Chi ospita") + " sceglie: un'altra manche o fine partita?" }));
+        var conto = el("div", { class: "ru-conto" }); box.appendChild(conto);
+        if (ui.t.contoAvanti) ui.t.contoAvanti(conto, Math.max(1, Math.ceil((vm.restaFase != null ? vm.restaFase : T_SCELTA) / 1000)), null, "ruota-sc|" + k, ultima ? "La partita finisce tra " : "Un'altra manche tra ");
+      }
+      if (decide) box.appendChild(el("div", { class: "ru-riga" }, [ tasto("annulla", "🏁 Fine partita", "fine"), tasto("avanti", "🎡 Un'altra manche", "altra") ]));
+    }
+    ui.azioni.appendChild(box);
+    if (ui.facc) ui.azioni.appendChild(ui.facc);
   }
   // 🏆 la finale per tutti: si presenta (tutti i concorrenti, il rullo, la scritta), poi i tabelloni
   function showFinale(ui, vm) {
@@ -3781,7 +3809,7 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
     var me = trovaG(vm, cb.myId);
     var chiave = [f, att, vm.turno, vm.chiamate.join(""), mioTurno, JSON.stringify(vm.puo), f === "lampo" ? "" : vm.tab, me ? (me.via ? "via" : "in") : "no", vm.kTempo || "", vm.cons,
       L ? [L.chi, L.fuori.join(","), L.prove, L.k].join("/") : "", ui.segreto || "", (vm.lock || []).join(","), F ? [F.b, vm.miaFin ? [vm.miaFin.ok, vm.miaFin.passo, vm.miaFin.scad, vm.miaFin.scelto, vm.miaFin.ch, vm.miaFin.voc].join(",") : "-", ui.finScrivi || ""].join("/") : "",
-      vm.busta ? vm.busta.id + "/" + vm.busta.scelta + "/" + (ui.bustaAperta ? 1 : 0) : "", ui.premuto || "", vm.kAv || "", vm.mres ? vm.mres.vinto : "", ui.segNota === segK(vm) ? "tardi" : "", sl || "", !mioTurno && vm.sel && vm.sel.id === att ? vm.sel.L : ""].join("|");
+      vm.busta ? vm.busta.id + "/" + vm.busta.scelta + "/" + (ui.bustaAperta ? 1 : 0) : "", ui.premuto || "", vm.kAv || "", vm.scelta || "", vm.mres ? vm.mres.vinto : "", ui.segNota === segK(vm) ? "tardi" : "", sl || "", !mioTurno && vm.sel && vm.sel.id === att ? vm.sel.L : ""].join("|");
     ui.scrivi = mioTurno && (f === "risolvi" || f === "ftempo" || (f === "lampo" && !!(L && L.chi))) || !!ui.segreto;
     if (chiave === ui.kTast) { if (ui.scrivi) statoScritto(ui); if (ui.avAgg) ui.avAgg(vm); if (ui.finAgg) ui.finAgg(vm); return; }   // (cambia solo il numero di «⏩ Avanti», o chi ha risolto la finale)
     ui.kTast = chiave; svuota(ui.azioni); ui.okBtn = null; ui.annBtn = null; ui.rsStato = null; ui.avAgg = null; ui.finAgg = null;
@@ -3796,19 +3824,11 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
     if (!mioTurno && ui.segreto) return tastiSegreto(ui, vm);   // 🔒 si scrive in segreto anche mentre la ruota gira
     if (f === "spiega") { if (ui.facc && !ui.flat) ui.azioni.appendChild(ui.facc); return; }   // 📖 la finestra che spiega ha già tutto (anche «⏩ Ho capito»)
     if (f === "girando" && (mioTurno || !segStato(ui, vm))) { if (ui.facc) ui.azioni.appendChild(ui.facc); return; }   // (27 nov 2026: mentre gira niente scritte: si vede; «La so!» resta)
-    if (f === "vgiro") return aspetta("🔔 Giro finale: la ruota gira una volta sola!");
+    if (f === "vgiro") return aspetta("⚡ Giro veloce: la ruota gira una volta sola!");
     if (f === "mapre") return aspetta("❓ " + nAtt + " apre il Mistero… +" + fmtN(MIST_PREMIO) + " o Bancarotta?");
     if (f === "mrivela") return aspetta(vm.mres && vm.mres.vinto ? "💰 Mistero: +" + fmtN(MIST_PREMIO) + " per " + nAtt + "!" : "💥 Mistero: Bancarotta per " + nAtt + "!");
     if (f === "finemanche") {
-      if (!cb.online || cb.telefono || !vm.kAv) return aspetta(vm.manche >= vm.mancheTot ? "Ultima manche finita!" : "Tra poco la manche " + (vm.manche + 1) + "…" + (ui.flat ? "" : " (sui leggii i totali)"));
-      // online: il riepilogo col conto alla rovescia (lo tiene l'host) e «⏩ Avanti» per chi gioca
-      var vv = vm.vince;
-      stato(ui.flat ? (vm.manche >= vm.mancheTot ? "Ultima manche finita!" : "Poi la manche " + (vm.manche + 1)) : (vv ? "🎉 " + nomeDi(vm, cb, vv.id, true) + " risolve: +" + fmtN(vv.vincita) + " · " : "") + (vm.manche >= vm.mancheTot ? "ultima manche finita!" : "poi la manche " + (vm.manche + 1)), "piccolo");
-      var conto = el("div", { class: "ru-conto" }); ui.azioni.appendChild(conto);
-      if (ui.t.contoAvanti) ui.t.contoAvanti(conto, Math.max(1, Math.ceil((vm.restaFase != null ? vm.restaFase : T_RIEPILOGO) / 1000)), null, "ruota-fm|" + vm.kAv);
-      if (me && !me.via) tastoAvanti(ui, vm);
-      if (ui.facc) ui.azioni.appendChild(ui.facc);
-      return;
+      return tastiScelta(ui, vm);
     }
     if (f === "lampofine" && L && L.tri && L.tri.n < L.tri.di) return aspetta((L.vince ? "🎉 " + nomeDi(vm, cb, L.vince, true) + " la indovina! " : "Nessuno l'ha indovinata. ") + "Ora la frase " + (L.tri.n + 1) + " di " + L.tri.di + " del Triplete…");
     if (f === "lampofine" && ui.flat) { if (ui.facc) ui.azioni.appendChild(ui.facc); return; }   // (27 nov 2026: lo dice già la riga sopra)
@@ -4081,13 +4101,13 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
       var r = [ "Categoria: " + String(vm.cat || "").toUpperCase() + (S0.firma != null ? " · " + firmaTesto(S0.firma) : ""), (tu ? "Cominci tu" : "Comincia " + chi) + ": gira la ruota col dito." ];
       if (S0.prima) r.push("Chiami una consonante: prendi lo spicchio per ogni volta che c'è. Le vocali costano " + fmtN(COSTO_VOCALE) + ".", "💥 Bancarotta: perdi i soldi della manche. Quando la sai, 💡 Risolvi.");
       if (S0.mist) r.push("❓ C'è il Mistero: se la consonante c'è puoi aprirlo. +" + fmtN(MIST_PREMIO) + " o Bancarotta!");
-      return { ico: "🎡", tit: "Manche " + vm.manche + " di " + vm.mancheTot, righe: r };
+      return { ico: "🎡", tit: "Manche " + vm.manche, righe: r };
     }
-    if (t === "cruci") return { ico: "🧩", tit: "Manche " + vm.manche + " di " + vm.mancheTot + ": CruciRuota!", righe: [
+    if (t === "cruci") return { ico: "🧩", tit: "Manche " + vm.manche + ": CruciRuota!", righe: [
       "Un cruciverba sul tema «" + String(vm.cat || "").toUpperCase() + "»: 4 parole che si incrociano. Una lettera in un incrocio aiuta due parole.",
       "Si gioca come sempre: " + (tu ? "cominci tu" : "comincia " + chi) + ", gira la ruota e chiama le consonanti; le vocali si comprano.",
       "Per risolvere scrivi TUTTE le parole: chi ci riesce si tiene i soldi della manche." ] };
-    if (t === "veloce") return { ico: "⚡", tit: "Ultimo round, veloce!", righe: [ "La ruota gira una volta sola: ogni consonante vale quella cifra + " + fmtN(BONUS_VELOCE) + ".", "Una lettera a testa (le vocali sono gratis), poi 5 secondi per risolvere." ] };
+    if (t === "veloce") return { ico: "⚡", tit: "Giro veloce!", righe: [ "La ruota gira una volta sola: ogni consonante vale quella cifra + " + fmtN(BONUS_VELOCE) + ".", "Una lettera a testa (le vocali sono gratis), poi 5 secondi per risolvere." ] };
     if (t === "express") return { ico: "🚂", tit: "Express!", righe: [ chi + " sceglie: prenderlo o giocare " + fmtN(EXPRESS_V) + " a lettera.", "Sull'Express si chiamano consonanti senza girare: " + fmtN(EXPRESS_V) + " l'una.", "Una lettera sbagliata e si scende: perdi il turno, ma i soldi restano." ] };
     if (t === "buste") return { ico: "✉️", tit: "La busta!", righe: [ (S0.busta || chi) + " ha vinto e sceglie una busta tra 5.", "Dentro ci sono Speed Coins: da " + fmtN(vm.decimo ? 50 : 500) + " a " + fmtN(vm.decimo ? PREMIO_MAX / 10 : PREMIO_MAX) + "." ] };
     if (t === "finale") return { ico: "🏆", tit: "La finale!", righe: [ "Tutti insieme, ognuno sul suo telefono: 3 tabelloni con la stessa frase.", "Chi risolve prima prende più punti: la classifica può ancora cambiare." ] };
@@ -4496,7 +4516,7 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
       "@keyframes ruRivela{from{transform:translate(-50%,-50%) scale(.6)}to{transform:translate(-50%,-50%) scale(1)}}",
       ".ru-btn.mistero{background:linear-gradient(135deg,#3b3f9e,#1b1f5e);box-shadow:0 0 0 2px #ffd43b inset;color:#ffd43b}",
       // «⏩ Avanti» sul riepilogo (il mio tocco resta «✅ Avanti») e il conto
-      ".ru-btn.avanti{background:var(--o-tasto)}.ru-btn.avanti:disabled{opacity:.85;background:var(--o-tasto)}.ru-btn.avanti .quanti{font-weight:800;opacity:.9}",
+      ".ru-btn.avanti{background:var(--o-tasto);color:var(--o-tasto-testo)}.ru-scelta{display:flex;flex-direction:column;gap:6px}",
       ".ru-conto{text-align:center;font-size:.8rem;font-weight:800;opacity:.85;min-height:1.2em}",
       // ✍️ chi guarda: scrivere una frase
       ".ru-scrivi-riga{display:flex;align-items:center;gap:8px;margin-top:2px}.ru-scrivi-riga[hidden]{display:none}",
@@ -4737,7 +4757,7 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
 
   SG.registra({
     id: ID, nome: "La Ruota Fortunata", icona: "🎡",
-    descrizione: "Gira la ruota, chiama le consonanti, compra le vocali e indovina la frase! Come in TV: si comincia con la frase lampo, prima di ogni manche due giochi veloci (uno a tema: GiraMondo, animali, canzoni, feste, libri; poi la frase lampo), la manche del CruciRuota, Raddoppia, 3 spicchi Express, Mistero, e il giro finale: vince chi alla fine ha più soldi. Più di 3.000 frasi, e potete metterci le vostre!",
+    descrizione: "Gira la ruota, chiama le consonanti, compra le vocali e indovina la frase! Come in TV: si comincia con la frase lampo, prima di ogni manche due giochi veloci (uno a tema: GiraMondo, animali, canzoni, feste, libri; poi la frase lampo), la manche del CruciRuota, Raddoppia, 3 spicchi Express, Mistero e il giro veloce. Dopo ogni manche scegliete voi se continuare o finire: vince chi ha più soldi. Più di 7.000 frasi, e potete metterci le vostre!",
     giocatoriMin: 1, giocatoriMax: MAX, difficolta: 2, etichettaGiocatori: "👥 1–4 giocatori",
     postiOnline: MAX,   // 4 alla ruota: nella Sala, se siete di più, gioca chi sceglie l'host e gli altri guardano
     riprende: true,     // online: se l'host ricarica a metà partita, la partita riprende (stessa frase, tocca a chi toccava)
@@ -4753,32 +4773,25 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
       "<b>Bancarotta</b>: perdi i soldi della manche. <b>Passa</b>: perdi il turno. <b>Raddoppia</b>: i soldi della manche diventano il doppio e giri ancora. <b>Jolly</b>: lo tieni (lo vedi sul tuo leggio); se chiami una lettera che non c'è, sbagli la soluzione o esce Passa, ti fa giocare ancora.",
       "Con almeno " + COSTO_VOCALE + " puoi <b>comprare una vocale</b>. Quando pensi di saperla, <b>risolvi</b>: scrivi le lettere che mancano (tocca una casella per scriverci).",
       "Chi risolve si tiene i soldi della manche (almeno " + fmtN(MINIMO_RISOLVI) + "). Vince chi alla fine ne ha di più.",
+      "🏁 <b>Quanto dura? Decidete voi</b>: dopo ogni manche si sceglie «Un'altra manche» (i soldi vinti restano) o «Fine partita», e lì esce la classifica. Online sceglie chi ospita: se non tocca niente si va avanti da soli, e dopo la quarta manche la partita finisce. Dalla quinta in poi le manche sono normali.",
       "🔔 <b>Giochi veloci</b>: la partita comincia con la frase lampo (chi la vince prende " + fmtN(PREMIO_LAMPO) + " e gira per primo); poi prima di ogni manche ci sono due giochi senza ruota: uno a tema e la frase lampo. Le lettere compaiono da sole: chi la sa tocca <b>Prenoto!</b> e la scrive; chi sbaglia è fuori da quel gioco. Online vince chi ha i riflessi più pronti, non chi ha internet più veloce.",
       "I giochi veloci valgono " + fmtN(PREMIO_LAMPO) + " l'uno. 🔔 <b>Frase lampo</b>: chi la vince comincia la manche. Quelli a tema, a turno: 🌍 <b>GiraMondo</b> (una parola straniera curiosa: cosa vuol dire?), 🐾 <b>Il Regno degli Animali</b>, 🎵 <b>Il round musicale</b> (il titolo di una canzone italiana), 🎄 <b>La Ruota delle feste</b>, 📚 <b>La biblioteca</b> (il titolo di un libro famoso). Nelle manche la categoria può essere anche un anno («ANNO 79»): cosa è successo quell'anno?",
-      "🧩 <b>CruciRuota</b>: come in TV, l'ultima manche prima del giro finale è un cruciverba. 4 parole sul tema che si incrociano in orizzontale e in verticale, ognuna col suo numero. Si gioca come una manche normale: giri, chiami le consonanti, compri le vocali. Per risolvere scrivi TUTTE le parole (il cursore va una parola alla volta); online hai più tempo, secondo quante caselle mancano.",
+      "🧩 <b>CruciRuota</b>: la terza manche è un cruciverba. 4 parole sul tema che si incrociano in orizzontale e in verticale, ognuna col suo numero. Si gioca come una manche normale: giri, chiami le consonanti, compri le vocali. Per risolvere scrivi TUTTE le parole (il cursore va una parola alla volta); online hai più tempo, secondo quante caselle mancano.",
       LA_SO && "🔒 <b>La so!</b> Mentre gioca un altro puoi scrivere la soluzione in segreto e bloccarla (una volta per manche), ma solo all'inizio: finché è scoperto meno del 40% delle lettere. Il tasto ti dice quanto vale adesso: " + fmtN(SEG_MAX) + " a tabellone vuoto, poi sempre meno. Nessuno la vede: a fine manche, se era giusta prendi quei punti, se era sbagliata ne perdi metà. Si può solo se hai almeno i punti che perderesti. Online e contro i Bot, non sullo stesso telefono.",
       "🚂 <b>Express</b>: sulla ruota ci sono 3 spicchi Express. Se la ruota si ferma lì, puoi salire: chiami consonanti senza girare (" + fmtN(EXPRESS_V) + " l'una), compri vocali e quando vuoi ti fermi e risolvi. Se sbagli una lettera o la soluzione l'Express finisce: perdi il turno, ma i soldi restano. Oppure giochi lo spicchio come uno normale.",
-      "🔔 <b>Giro finale</b>: nell'ultima manche la ruota gira una volta sola. Ogni consonante vale quella cifra più " + fmtN(BONUS_VELOCE) + ", le vocali sono gratis ma non valgono niente. A turno si chiama una lettera e, se c'è, hai 5 secondi per decidere se risolvere.",
+      "⚡ <b>Giro veloce</b>: nella quarta manche la ruota gira una volta sola. Ogni consonante vale quella cifra più " + fmtN(BONUS_VELOCE) + ", le vocali sono gratis ma non valgono niente. A turno si chiama una lettera e, se c'è, hai 5 secondi per decidere se risolvere.",
       FINALE && "🏆 <b>Finale</b>: dopo l'ultima manche giocano tutti insieme, ognuno sul suo telefono, Bot compresi: 3 tabelloni con la stessa frase per tutti. 1) <b>Le tue lettere</b>: vedi R S T L N E e scegli in segreto 3 consonanti e una vocale (10 secondi), poi hai 30 secondi; 2) <b>Testacoda</b>: vedi la prima e l'ultima lettera di ogni parola, 30 secondi; 3) <b>Rubasecondi</b>: chiami le lettere che vuoi (una vocale sola), ma ogni lettera che non c'è ti toglie 3 secondi, 40 secondi. Ogni tabellone risolto vale da " + fmtN(FIN_BASE) + " a " + fmtN(FIN_BASE + FIN_BONUS) + ": più tempo ti restava, più prendi. Se sbagli riprovi; puoi anche passare. I punti vanno nel totale e possono cambiare chi vince. Online e contro i Bot (sullo stesso telefono non c'è).",
       BUSTA && "✉️ <b>La busta</b>: alla fine chi vince la partita (se non è un Bot) sceglie una busta tra cinque: da 500 a 5.000 Speed Coins. A pari merito al primo posto, una busta a testa (uno dopo l'altro). Le Speed Coins vanno a chi ha un profilo; contro i Bot e sullo stesso telefono le buste valgono un decimo.",
-      "❓ <b>Mistero</b>: verso la fine (mai nel giro finale né nel CruciRuota) uno spicchio è il Mistero. Ci cadi e chiami una consonante da " + fmtN(MIST_V) + ": se c'è, scegli se tenerti i soldi o <b>aprire il Mistero</b>. Metà delle volte vale " + fmtN(MIST_PREMIO) + " in più, metà delle volte è <b>Bancarotta</b>! Aperto una volta, torna uno spicchio da " + fmtN(MIST_V) + ".",
+      "❓ <b>Mistero</b>: nella seconda manche uno spicchio è il Mistero. Ci cadi e chiami una consonante da " + fmtN(MIST_V) + ": se c'è, scegli se tenerti i soldi o <b>aprire il Mistero</b>. Metà delle volte vale " + fmtN(MIST_PREMIO) + " in più, metà delle volte è <b>Bancarotta</b>! Aperto una volta, torna uno spicchio da " + fmtN(MIST_V) + ".",
       "✍️ <b>Le vostre frasi</b>: con «Frasi: Anche le nostre» chi ospita scrive nelle impostazioni fino a 5 frasi della compagnia (restano sul suo telefono). Online anche chi guarda può mandarne una con «✍️ Scrivi una frase»: nessuno la vede prima e, se gioca, chi l'ha scritta non la riceve. Escono al massimo una manche su due, con la firma accanto alla categoria.",
-      "Online hai " + (T_MOSSA / 1000) + " secondi per ogni mossa e " + (T_RISOLVI / 1000) + " per risolvere (nel giro finale 12 e 35): la barretta sopra i tasti ti dice quanto tempo resta. A fine manche si riparte da soli dopo 10 secondi, o subito se più di metà di chi gioca tocca «⏩ Avanti». I round speciali si accendono e si spengono nelle impostazioni."
+      "Online hai " + (T_MOSSA / 1000) + " secondi per ogni mossa e " + (T_RISOLVI / 1000) + " per risolvere (nel giro veloce 12 e 35): la barretta sopra i tasti ti dice quanto tempo resta. I round speciali si accendono e si spengono nelle impostazioni."
     ].filter(Boolean),   // (🚫 la finale e la busta, spente: FINALE, BUSTA)
     impostazioni: function (box, dove, aiuti) {
       var el = aiuti.el;
       // torneo sullo stesso telefono: giocano tutti quelli del torneo (niente bot che prendono il posto degli amici)
       if (aiuti.torneo) { aiuti = Object.assign({}, aiuti, { modo: "telefono" }); dove.modo = "telefono"; }
       dove.manche = 4; dove.difficolta = "medio"; dove.avversari = 2;
-      box.appendChild(el("div", { class: "etichetta", text: "Quante manche" }));
-      var gm = el("div", { style: "display:flex;gap:8px" });
-      [3, 4, 5].forEach(function (n) {
-        var b = el("button", { class: "modo-chip" + (n === 4 ? " attiva" : ""), style: "flex:1;justify-content:center;min-width:0;padding-left:6px;padding-right:6px", onclick: function () {
-          dove.manche = n; [].forEach.call(gm.children, function (c) { c.className = "modo-chip"; c.style.flex = "1"; }); b.className = "modo-chip attiva";
-        } }, [ el("div", { class: "mt", text: n + " manche" }) ]);
-        b.style.flex = "1"; gm.appendChild(b);
-      });
-      box.appendChild(gm);
+      // (26 dic 2026: «Quante manche» non c'è più: si sceglie dopo ogni manche. Il 4 è la scaletta — normale, Mistero, CruciRuota, giro veloce — e, online, dove finisce da sola)
       if (aiuti.modo === "bot" || !aiuti.modo) {
         box.appendChild(el("div", { class: "etichetta", style: "margin-top:10px", text: "Quanti avversari" }));
         var ga = el("div", { style: "display:flex;gap:8px" });
@@ -4804,7 +4817,7 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
       // i round speciali del programma vero: si accendono e si spengono uno per uno (accesi di base)
       box.appendChild(el("div", { class: "etichetta", style: "margin-top:10px", text: "Round speciali, come in TV" }));
       var gs = el("div", { "data-pp": "multi", style: "display:grid;grid-template-columns:1fr 1fr;gap:8px" });   // (data-pp: per «Prepariamo la partita» si accendono una per una, come le categorie)
-      [["prenota", "🔔 Giochi veloci"], ["express", "🚂 Express"], ["veloce", "⚡ Giro finale"], ["finale", "🏆 Finale"], ["mistero", "❓ Mistero"], ["cruci", "🧩 CruciRuota"]].forEach(function (r) {
+      [["prenota", "🔔 Giochi veloci"], ["express", "🚂 Express"], ["veloce", "⚡ Giro veloce"], ["finale", "🏆 Finale"], ["mistero", "❓ Mistero"], ["cruci", "🧩 CruciRuota"]].forEach(function (r) {
         dove[r[0]] = true;
         if (r[0] === "finale" && (!FINALE || aiuti.modo === "telefono")) return;   // (🚫 spenta dall'8 dic 2026)   // (la finale per tutti si gioca ognuno sul suo telefono: sullo stesso telefono non c'è)
         var b = el("button", { class: "modo-chip attiva", style: "justify-content:center;text-align:center", onclick: function () {
@@ -4819,7 +4832,7 @@ ST.inquadra(ui.S, cosa === "ruota" || cosa === "lancetta" ? function () { return
     riassunto: function (imp) {
       imp = imp || {};
       var r = regoleDa(imp), sp = nomiRound(r);
-      return Math.max(1, Math.min(6, Math.floor(+imp.manche || 4))) + " manche" + (sp ? " · " + sp : "") + (r.frasi === "nostre" ? " · ✍️ anche le vostre frasi" : "");
+      return "Dopo ogni manche scegliete se continuare" + (sp ? " · " + sp : "") + (r.frasi === "nostre" ? " · ✍️ anche le vostre frasi" : "");
     },
     avvia: function (t) {
       if (t.linkParams && t.linkParams.stanza) return ospite(t, t.linkParams.stanza);   // entrato da un invito

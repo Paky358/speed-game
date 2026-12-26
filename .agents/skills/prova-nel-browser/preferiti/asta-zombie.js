@@ -1,7 +1,7 @@
 // =========================================================================================================================
 // 🧟 L'Asta · Sopravvivenza Zombie: il racconto di sopravvivenza al posto del voto (3 dic 2026). Si carica dopo preferiti/asta.js
 // (la spia pa: le regole della prova in w.__imp).
-// zb0 Senza telefoni: le frasi di tutti i 600 oggetti del tema (ogni emergenza, ogni esito) e 3.000 racconti col motore vero
+// zb0 Senza telefoni: le frasi di tutti gli oggetti del tema (ogni emergenza, ogni esito) e 3.000 racconti col motore vero
 //     (dal 3 dic 2026 sera anche gli eventi rari: le loro frasi, quanto spesso capitano, mai nelle prime due fasi, l'oggetto rubato
 //     che passa davvero nello zaino dell'altro, il duello dell'elicottero che chiude il racconto)
 //     (in 2, 3, 4, 6, 8 e 10, kit a caso dal tema): nessun errore, niente {A} rimasti, sempre un vincitore, la classifica giusta.
@@ -258,7 +258,7 @@
   } });
 
   // ===================================================================== zb0
-  COPIONE.aggiungi("zb0", { nome: "🧟 Le frasi dei 600 oggetti e 3.000 racconti col motore vero", fai: async function () {
+  COPIONE.aggiungi("zb0", { nome: "🧟 Le frasi degli oggetti e 3.000 racconti col motore vero", fai: async function () {
     var X = await datiGioco(), tm = X.tema, F = X.F, POSTI = ["arma", "rifugio", "trasporto", "compagno"];
     var EM = { arma: ["orda"], rifugio: ["notte", "assedio"], trasporto: ["fuga"], compagno: ["fame", "ferita", "panico"] };
     var ES = { arma: ["ok", "perde", "ferito", "male"], rifugio: ["ok", "perde", "ferito", "male"], trasporto: ["ok", "perde", "ferito", "male"], compagno: ["ok", "scappa", "ferito", "male"] };
@@ -273,7 +273,7 @@
         }); });
       }); });
     });
-    if (n !== 600) no("gli oggetti del tema sono " + n + " (attesi 600)");
+    if (n !== 519) no("gli oggetti del tema sono " + n + " (attesi 519)");
     // 🛒🚁 le frasi degli eventi rari: tutte le liste che il motore usa, con {A} e {B}, corte come le altre
     var EV = F.eventi || {}, I = EV.incontro || {}, D = EV.duello || {}, liste = [], nEv = 0;
     liste.push(["incontro.intro", I.intro], ["incontro.allea", I.allea]);

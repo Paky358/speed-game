@@ -926,40 +926,6 @@ window.SG_ASTA_GLADIATORI = {
     "{A} alza la lancia di Achille: l'ultimo rivale si copre i talloni, arretra ed esce dal campo."
    ]
   },
-  "Lo Specchio Ustorio di Archimede": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} inclina lo specchio e il sole scalda gli elmi dei gladiatori, che li buttano via saltellando.",
-     "Lo specchio abbaglia la prima fila: i gladiatori corrono in tondo con le mani sugli occhi. {A} passa."
-    ],
-    "perde": [
-     "Passa una nuvola e {A} aspetta col suo specchio. Un passante se lo porta via per il bagno di casa."
-    ],
-    "ferito": [
-     "{A} si guarda nello specchio per controllare i capelli e si abbronza solo mezza faccia."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "Lo specchio di {A} scalda l'armatura del campione, che si tuffa nella fontana e non esce più.",
-     "Il campione si vede nello specchio di {A}, si trova bellissimo e passa il pomeriggio a sorridersi."
-    ],
-    "perde": [
-     "Il campione fa una smorfia così brutta che lo specchio di {A} va in mille pezzi dallo spavento."
-    ],
-    "ferito": [
-     "Il sole rimbalza sullo specchio e finisce negli occhi di {A}: ora vede tutto a pallini verdi."
-    ],
-    "male": [
-     "Arriva una nuvola e lo specchio non brilla più: il campione manda {A} a lucidare le stalle."
-    ]
-   },
-   "finale": [
-    "Un raggio dello specchio scalda i sandali dell'ultimo rivale, che balla fino all'uscita. {A} vince!",
-    "{A} alza lo specchio: l'ultimo rivale si vede spettinatissimo, corre dal barbiere e non torna più."
-   ]
-  },
   "La Balista a Ripetizione": {
    "tag": "r",
    "ingresso": {
@@ -1062,40 +1028,6 @@ window.SG_ASTA_GLADIATORI = {
     "{A} alza il gladio: l'ultimo rivale conta le tacche, non vuole essere la prossima e se ne va."
    ]
   },
-  "Il Barile d'Olio Scivoloso": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} rovescia il barile: i gladiatori pattinano in tondo cantando e finiscono in un cumulo di paglia.",
-     "L'olio porta la squadra di casa fino alle cucine: {A} passa sul tappeto senza una goccia."
-    ],
-    "perde": [
-     "Il barile si rompe per terra: {A} raccoglie le doghe, ma l'olio se lo sono bevuti i sandali."
-    ],
-    "ferito": [
-     "{A} scivola sul proprio olio e resta col sedere che pattina: ora ha i pantaloni lucidissimi."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "Il campione entra da eroe, pesta l'olio di {A} e va in spaccata fino al cancello d'uscita.",
-     "{A} rotola il barile: il campione ci salta sopra, pattina e sparisce in fondo all'arena."
-    ],
-    "perde": [
-     "Il campione chiede l'olio di {A} per friggere le polpette e si porta via il barile intero."
-    ],
-    "ferito": [
-     "Un passo falso sull'olio: {A} fa tre giri su se stesso e resta con la testa che gira."
-    ],
-    "male": [
-     "Il campione ha i chiodi sotto i sandali, {A} no: pattinando sull'olio si arriva dritti alle stalle."
-    ]
-   },
-   "finale": [
-    "L'ultimo rivale scivola fino sotto il palco: firma la resa da sdraiato. {A} alza il barile.",
-    "L'ultimo rivale pattina fino all'uscita, {A} fa una piroetta da campionato: i giudici alzano dieci."
-   ]
-  },
   "Il Guanto di Ferro del Colosso": {
    "tag": "",
    "ingresso": {
@@ -1128,6 +1060,482 @@ window.SG_ASTA_GLADIATORI = {
    "finale": [
     "Una stretta di mano sancisce la resa dell'ultimo rivale: l'arbitro alza il guanto di {A}.",
     "Col guanto {A} blocca l'ultimo colpo e, con un dito, fa rotolare il rivale fuori dal cerchio."
+   ]
+  },
+  "Lo Scettro di Giove": {
+   "tag": "r",
+   "ingresso": {
+    "ok": [
+     "Si aprono i cancelli, lo scettro di {A} comincia a tuonare: i gladiatori corrono a ritirare il bucato.",
+     "{A} alza lo scettro: ai rivali si rizzano i capelli e si mettono a litigare per l'unico pettine."
+    ],
+    "perde": [
+     "Lo scettro di {A} fa piovere: un contadino con l'orto secco lo acchiappa e scappa tra i pomodori."
+    ],
+    "ferito": [
+     "Lo scettro tuona proprio accanto all'orecchio di {A}: ora sente un fischio e risponde «prego?»."
+    ]
+   },
+   "campione": {
+    "ok": [
+     "Lo scettro di {A} tuona: il campione, che ha paura dei temporali, corre a nascondersi sotto il letto.",
+     "Lo scettro elettrizza la sabbia: il campione ha i capelli a palla, si vergogna e rimanda la sfida con {A}."
+    ],
+    "perde": [
+     "Lo scettro di {A} tira al campione un fulmine così grosso che si squaglia: in mano resta il manico."
+    ],
+    "ferito": [
+     "Lo scettro dà la scossa a {A} davanti al campione: ora tutto quello che tocca fa le scintille."
+    ],
+    "male": [
+     "Il fulmine dello scettro brucia il tendone del campione: {A} paga il danno spazzando le stalle."
+    ]
+   },
+   "finale": [
+    "Lo scettro tuona sopra l'ultimo rivale, che saluta e torna dalla mamma. I Giochi sono di {A}!",
+    "Cielo nero sopra l'ultimo rivale: piove solo su quella testa. Si arrende bagnato fradicio, vince {A}!"
+   ]
+  },
+  "La Frusta di Fuoco": {
+   "tag": "r",
+   "ingresso": {
+    "ok": [
+     "Si aprono i cancelli, {A} scrive «VIA!» in aria con la frusta di fuoco: i rivali obbediscono.",
+     "Con la frusta di fuoco {A} accende le candeline sulla torta dei rivali: si fermano a cantare."
+    ],
+    "perde": [
+     "Un panettiere in tribuna ha il forno spento e si porta via la frusta di fuoco di {A}."
+    ],
+    "ferito": [
+     "Un ricciolo della frusta di fuoco passa vicino a {A}: ora le sopracciglia sono arricciate."
+    ]
+   },
+   "campione": {
+    "ok": [
+     "La frusta di {A} scrive in cielo il nome della mamma del campione, che corre a casa a salutarla.",
+     "{A} fa un cerchio di fuoco nell'aria: il campione crede al circo, fa il salto e resta a fare inchini."
+    ],
+    "perde": [
+     "Il campione getta un secchio d'acqua sulla frusta di fuoco di {A}: resta una corda fumante."
+    ],
+    "ferito": [
+     "La frusta di fuoco scoppietta, {A} fa un balzo di spavento e ora ha un colpo della strega."
+    ],
+    "male": [
+     "La frusta di fuoco accende il tappeto dell'imperatore: {A} va a portare secchi d'acqua alle stalle."
+    ]
+   },
+   "finale": [
+    "La frusta di fuoco scrive «FINE» in cielo: l'ultimo rivale legge, saluta ed esce. Vince {A}!",
+    "Un cerchio di fiamme intorno all'ultimo rivale: chiede il permesso di uscire. Trionfo di {A}!"
+   ]
+  },
+  "La Spada di Luce": {
+   "tag": "",
+   "ingresso": {
+    "ok": [
+     "{A} accende la spada di luce: i rivali, incantati, posano le armi e fanno la fila per provarla.",
+     "Nel buio del cancello {A} accende la spada di luce: i rivali credono sia un fulmine e tornano a casa."
+    ],
+    "perde": [
+     "Un tifoso in tribuna scambia la spada di luce di {A} per una lampada e la porta in salotto."
+    ],
+    "ferito": [
+     "{A} fa «vum vum» con la spada di luce tutta la mattina: ora ha la voce da ventilatore."
+    ]
+   },
+   "campione": {
+    "ok": [
+     "{A} muove la spada di luce, il campione imita il rumore e si distrae a fare «vum vum» per ore.",
+     "{A} illumina il campione da sotto il mento: lui si vede nello scudo, sembra un fantasma e scappa."
+    ],
+    "perde": [
+     "Le pile finiscono a metà duello: la spada di luce di {A} diventa un tubo spento, da buttare."
+    ],
+    "ferito": [
+     "La spada di luce abbaglia {A} prima ancora del campione: ora vede puntini verdi ovunque."
+    ],
+    "male": [
+     "La spada di luce sveglia l'imperatore dal pisolino: {A} passerà la notte a fare luce nelle stalle."
+    ]
+   },
+   "finale": [
+    "La spada di luce fa tanto chiaro che l'ultimo rivale crede sia l'alba e va a fare colazione. Vince {A}!",
+    "Cala il buio, si vede solo la spada di luce di {A}: l'ultimo rivale esce a tentoni. Vittoria!"
+   ]
+  },
+  "L'Artiglio del Drago": {
+   "tag": "",
+   "ingresso": {
+    "ok": [
+     "Al primo assalto l'artiglio di {A} sfila le mutande a tre rivali, che scappano coprendosi.",
+     "Da venti passi l'artiglio di {A} ruba il pranzo ai rivali, che se ne vanno a farsi un panino."
+    ],
+    "perde": [
+     "L'artiglio di {A} afferra la colonna dell'arena e non molla più: ora è parte dell'architettura."
+    ],
+    "ferito": [
+     "{A} si gratta l'orecchio con l'artiglio: ora è rosso e gonfio come un fico."
+    ]
+   },
+   "campione": {
+    "ok": [
+     "Mentre si pavoneggia, al campione l'artiglio di {A} sfila la parrucca: scappa a cercarne un'altra.",
+     "Il campione alza lo scudo, l'artiglio di {A} se lo porta via: senza, non ha il coraggio e rimanda."
+    ],
+    "perde": [
+     "Il campione stringe la mano all'artiglio di {A} così forte che lo accartoccia come una lattina."
+    ],
+    "ferito": [
+     "L'artiglio manca il campione e pizzica il sedere di {A}: per oggi niente sedie."
+    ],
+    "male": [
+     "L'artiglio di {A} sfila le mutande all'arbitro invece che al campione: squalifica e secchio in stalla."
+    ]
+   },
+   "finale": [
+    "L'artiglio si prende cintura, elmo e sandali all'ultimo rivale, che scappa in calzini. Vince {A}!",
+    "Con l'artiglio {A} solleva l'ultimo rivale per il mantello e lo posa fuori dal cancello. Vittoria!"
+   ]
+  },
+  "L'Ascia del Vichingo": {
+   "tag": "",
+   "ingresso": {
+    "ok": [
+     "{A} solleva l'ascia del vichingo: i rivali ricordano tutti un appuntamento e se ne vanno.",
+     "{A} con l'ascia fa un bel mucchio di legna: i gladiatori di casa si fermano a scaldarsi."
+    ],
+    "perde": [
+     "Un falegname in tribuna riconosce l'ascia di {A}: è la sua, con le iniziali, e la riprende."
+    ],
+    "ferito": [
+     "L'ascia del vichingo è enorme: {A} la porta a spalla e ora ha la spalla più bassa dell'altra."
+    ]
+   },
+   "campione": {
+    "ok": [
+     "{A} taglia in due il tavolo del campione con l'ascia: lui corre a salvare il suo pranzo.",
+     "L'ascia di {A} scava un solco per terra: il campione ci inciampa e chiede di rimandare."
+    ],
+    "perde": [
+     "L'ascia di {A} si pianta in un ceppo davanti al campione e non esce più, nemmeno in tre."
+    ],
+    "ferito": [
+     "A furia di far legna con l'ascia, {A} ha le mani piene di schegge: serata con le pinzette."
+    ],
+    "male": [
+     "Un colpo d'ascia e cade l'albero dell'imperatore: {A} va a portare la legna alle stalle."
+    ]
+   },
+   "finale": [
+    "{A} spacca un tronco con un colpo d'ascia: l'ultimo rivale applaude e scappa a casa. Vittoria!",
+    "L'ultimo rivale si ripara dietro una palizzata: {A} ne fa legna con l'ascia. Resa immediata!"
+   ]
+  },
+  "Il Martello di Thor": {
+   "tag": "",
+   "ingresso": {
+    "ok": [
+     "I gladiatori di casa provano a rubare il martello di {A} e restano piegati in due: non si alza!",
+     "{A} lancia il martello: fa il giro dell'arena, fa cadere tutti gli elmi e torna in mano."
+    ],
+    "perde": [
+     "Il martello di {A} vola in alto e non torna: un fabbro di passaggio lo acchiappa e se lo tiene in bottega."
+    ],
+    "ferito": [
+     "Il martello torna un po' troppo forte: {A} fa tre giri su se stesso e ora ha il capogiro."
+    ]
+   },
+   "campione": {
+    "ok": [
+     "Il campione posa il piede sul martello di {A}, che torna in mano e lo manda gambe all'aria.",
+     "Il campione vuole sollevare il martello di {A} per farsi bello: ci prova fino a sera e rinuncia."
+    ],
+    "perde": [
+     "Il martello di {A} manca il campione, sfonda il pavimento e sparisce nelle cantine dell'arena."
+    ],
+    "ferito": [
+     "{A} acchiappa al volo il martello con troppo slancio: ora il braccio resta su e sembra salutare tutti."
+    ],
+    "male": [
+     "Il martello torna indietro e butta giù il palco dell'imperatore: {A} finisce a pulire le stalle."
+    ]
+   },
+   "finale": [
+    "L'ultimo rivale vede il martello tornare indietro da solo e scappa oltre il cancello. Vince {A}!",
+    "{A} appoggia il martello sul mantello dell'ultimo rivale: il rivale non riesce più a muoversi e si arrende."
+   ]
+  },
+  "La Lancia con la Molla": {
+   "tag": "",
+   "ingresso": {
+    "ok": [
+     "Parte la corsa dei rivali, la lancia di {A} fa boing e sfila gli elmi a tutta la prima fila.",
+     "La lancia con la molla rimbalza per terra: {A} salta come un canguro sopra le teste dei rivali."
+    ],
+    "perde": [
+     "La molla della lancia di {A} parte per conto suo, vola sul tetto e la lancia resta un bastone."
+    ],
+    "ferito": [
+     "La molla della lancia spara in aria anche {A}, che atterra di sedere e oggi si siede di lato."
+    ]
+   },
+   "campione": {
+    "ok": [
+     "La lancia di {A} fa boing e appende l'elmo del campione in cima a un palo: lui va a riprenderlo.",
+     "La lancia di {A} fa boing proprio sotto il campione: salta per lo spavento e chiede una pausa."
+    ],
+    "perde": [
+     "La lancia di {A} si allunga, si incastra nel cancello e resta lì a fare da stanga."
+    ],
+    "ferito": [
+     "La molla scatta mentre {A} la carica: ora il braccio continua a tremare come una gelatina."
+    ],
+    "male": [
+     "La lancia fa boing sulla coppa dell'imperatore: {A} va a saltellare tra le mucche, col secchio."
+    ]
+   },
+   "finale": [
+    "Un boing della lancia e l'ultimo rivale rimbalza fino al cancello. Trionfo di {A}!",
+    "La lancia scatta, l'ultimo rivale salta dallo spavento oltre il muro: vince {A}!"
+   ]
+  },
+  "Il Lanciareti a Ripetizione": {
+   "tag": "",
+   "ingresso": {
+    "ok": [
+     "Tre gladiatori caricano, {A} li impacchetta con tre reti come salami e passa nel mezzo.",
+     "Il lanciareti di {A} prende i rivali tutti insieme: litigano nella rete per chi ha pestato chi."
+    ],
+    "perde": [
+     "Il lanciareti di {A} si inceppa: un pescatore in tribuna giura di ripararlo e se lo porta al mare."
+    ],
+    "ferito": [
+     "Il lanciareti parte al contrario: {A} si libera, ma ha i quadretti della rete stampati in faccia."
+    ]
+   },
+   "campione": {
+    "ok": [
+     "La rete di {A} avvolge il campione in corsa come un arrosto: resta lì a chiedere forbici.",
+     "Tre reti di fila dal lanciareti: il campione ci mette un'ora a uscirne e rimanda la sfida a {A}."
+    ],
+    "perde": [
+     "Il campione è troppo grosso per la rete: il lanciareti di {A} fa «crac» e sputa tutte le molle."
+    ],
+    "ferito": [
+     "Una rete torna indietro e si annoda ai piedi di {A}, che ora va avanti a saltelli come un canguro."
+    ],
+    "male": [
+     "La rete manca il campione e pesca l'imperatore: {A} passa dall'arena direttamente alle stalle."
+    ]
+   },
+   "finale": [
+    "Ultimo colpo di rete: l'ultimo rivale dondola appeso al cancello e dice «basta». Vince {A}!",
+    "L'ultimo rivale, infagottato nella rete, chiede di arrendersi: l'arena porta {A} in trionfo."
+   ]
+  },
+  "La Sciabola del Pirata": {
+   "tag": "",
+   "ingresso": {
+    "ok": [
+     "{A} taglia la corda del tendone: cala giù sui rivali, che si azzuffano sotto il telo.",
+     "Con la sciabola del pirata {A} affetta mele al volo: i rivali, affamati, si fermano a mangiarle."
+    ],
+    "perde": [
+     "Un vecchio pirata in tribuna grida «la mia sciabola!» e scende a riprendersela da {A}."
+    ],
+    "ferito": [
+     "{A} si mette la sciabola del pirata tra i denti: ora ha le labbra che non si chiudono."
+    ]
+   },
+   "campione": {
+    "ok": [
+     "La sciabola di {A} taglia i lacci dei sandali del campione: lui inciampa e va a cercarne nuovi.",
+     "{A} incide con la sciabola il segno dei pirati sullo scudo del campione, che corre a riverniciarlo."
+    ],
+    "perde": [
+     "La sciabola di {A} si pianta in cima a un palo altissimo: in tutta l'arena non c'è una scala."
+    ],
+    "ferito": [
+     "La sciabola taglia la tunica di {A} per sbaglio: tutto il giorno con un fianco al fresco."
+    ],
+    "male": [
+     "La sciabola taglia la tenda dell'imperatore che faceva la siesta: {A} va a spazzare le stalle."
+    ]
+   },
+   "finale": [
+    "Con la sciabola {A} fa camminare l'ultimo rivale sull'asse fin fuori dall'arena. Vittoria!",
+    "La sciabola fa cadere la tunica all'ultimo rivale, che corre via rosso di vergogna. Vince {A}!"
+   ]
+  },
+  "Il Bastone che si Allunga": {
+   "tag": "",
+   "ingresso": {
+    "ok": [
+     "I rivali non fanno in tempo ad arrivare: il bastone di {A} si allunga e fa il solletico a tutti.",
+     "{A} usa il bastone per il salto con l'asta e scavalca tutti i gladiatori di casa, salutando."
+    ],
+    "perde": [
+     "Il bastone di {A} cresce fino in tribuna e una signora ci stende il bucato. Non torna più."
+    ],
+    "ferito": [
+     "Il bastone si richiude di colpo sul mignolo di {A}, che ora sta alzato come per bere il tè."
+    ]
+   },
+   "campione": {
+    "ok": [
+     "Il bastone di {A} tiene il campione a venti passi: mena colpi a vuoto, si stufa e rimanda.",
+     "{A} tocca il campione sulla spalla col bastone lunghissimo: lui si gira a cercare chi è per mezz'ora."
+    ],
+    "perde": [
+     "Il bastone di {A} si allunga fino alle nuvole: nessuno riesce più a richiuderlo, resta lassù."
+    ],
+    "ferito": [
+     "Salto col bastone sopra il campione: {A} atterra di sedere e oggi si siede solo in punta."
+    ],
+    "male": [
+     "Il bastone di {A} si allunga dritto nel piatto dell'imperatore: punizione, spazzare le stalle."
+    ]
+   },
+   "finale": [
+    "{A} allunga il bastone e accompagna l'ultimo rivale, passo dopo passo, fuori dal cancello!",
+    "L'ultimo rivale scappa in fondo all'arena, ma il bastone lo solletica finché si arrende. Vince {A}!"
+   ]
+  },
+  "Il Trabucco da Viaggio": {
+   "tag": "",
+   "ingresso": {
+    "ok": [
+     "{A} apre la valigia: è un trabucco. Il primo rivale ci si siede e finisce in tribuna.",
+     "Il trabucco di {A} lancia il secchio di sabbia sui rivali, che si fermano a ripulirsi."
+    ],
+    "perde": [
+     "Un facchino scambia il trabucco di {A} per un bagaglio e lo carica sul carro di un turista."
+    ],
+    "ferito": [
+     "{A} prova di persona il trabucco: atterraggio in piedi, ma ora le gambe sono di ricotta."
+    ]
+   },
+   "campione": {
+    "ok": [
+     "Il campione si siede sulla valigia di {A}, che è un trabucco: parte e atterra nell'orto.",
+     "{A} carica il trabucco con un sacco di farina: il campione diventa bianco come un fantasma."
+    ],
+    "perde": [
+     "Il campione, pesante come un bue, si siede sul trabucco di {A}: la molla esplode in pezzi."
+    ],
+    "ferito": [
+     "{A} si siede per sbaglio sulla leva del trabucco: volo breve, e ora un ginocchio fa cilecca."
+    ],
+    "male": [
+     "Il trabucco lancia il campione sul palco dell'imperatore: {A} finisce a pulire le stalle."
+    ]
+   },
+   "finale": [
+    "L'ultimo rivale si siede sulla valigia di {A} per riposare: clic, e vola fino a casa. Vittoria!",
+    "{A} carica il trabucco e prende la mira: l'ultimo rivale si arrende prima del lancio. Vittoria!"
+   ]
+  },
+  "La Mazza d'Oro Massiccio": {
+   "tag": "",
+   "ingresso": {
+    "ok": [
+     "Il sole batte sulla mazza d'oro di {A}: i rivali, abbagliati, sbattono uno contro l'altro.",
+     "{A} posa a terra la mazza d'oro: i rivali si azzuffano per decidere chi se la porta a casa."
+    ],
+    "perde": [
+     "Il museo dell'arena vede la mazza d'oro di {A} e la chiude in una teca con due guardie."
+    ],
+    "ferito": [
+     "La mazza d'oro pesa una tonnellata: {A} la solleva una volta e ora ha il braccio di pasta."
+    ]
+   },
+   "campione": {
+    "ok": [
+     "Il campione vede il riflesso della mazza d'oro di {A} e si incanta a fare facce: rimanda.",
+     "Il campione prova a sollevare la mazza d'oro di {A}: gli parte la schiena e va dal massaggiatore."
+    ],
+    "perde": [
+     "La mazza d'oro di {A} affonda nella sabbia come un sasso: servirà una squadra di minatori."
+    ],
+    "ferito": [
+     "{A} rotea la mazza d'oro davanti al campione e gira con lei: la testa non si è ancora fermata."
+    ],
+    "male": [
+     "La mazza d'oro abbaglia pure l'imperatore, che rovescia la coppa: {A} va a lucidare le stalle."
+    ]
+   },
+   "finale": [
+    "Un bagliore della mazza d'oro e l'ultimo rivale, accecato, cammina dritto fuori. Vince {A}!",
+    "L'ultimo rivale si arrende, pur di toccare una volta la mazza d'oro di {A}. Vittoria!"
+   ]
+  },
+  "La Katana del Samurai": {
+   "tag": "",
+   "ingresso": {
+    "ok": [
+     "Un colpo della katana di {A} e gli scudi dei rivali si aprono a spicchi come arance.",
+     "La katana di {A} fischia una volta: i rivali si guardano, hanno i sandali slacciati e inciampano."
+    ],
+    "perde": [
+     "Inchino troppo profondo: la katana di {A} si pianta nel suolo e nessuno la tira più fuori."
+    ],
+    "ferito": [
+     "{A} si inchina con la katana per tre minuti di fila: ora la schiena non si raddrizza."
+    ]
+   },
+   "campione": {
+    "ok": [
+     "{A} fa un inchino, il campione ricambia: la katana intanto taglia il suo cinturone. Braghe a terra!",
+     "La katana di {A} taglia il pennacchio del campione, che se ne va offeso a comprarne uno nuovo."
+    ],
+    "perde": [
+     "Il campione fa l'inchino per primo e calpesta la katana di {A}, che si spezza in due."
+    ],
+    "ferito": [
+     "La katana taglia il cordino dell'elmo di {A}, che casca giù: naso schiacciato come una patata."
+    ],
+    "male": [
+     "La katana slaccia la tenda dell'imperatore, che resta al sole: {A} va a strigliare i cavalli."
+    ]
+   },
+   "finale": [
+    "Un colpo di katana e l'ultimo rivale resta in mutande: scappa dalla vergogna. Vince {A}!",
+    "La katana affetta la spada dell'ultimo rivale come un salame: resta solo da arrendersi. Vince {A}!"
+   ]
+  },
+  "La Palla di Ferro Gigante": {
+   "tag": "r",
+   "ingresso": {
+    "ok": [
+     "{A} spinge la palla di ferro: fa strike e i rivali restano per terra come birilli.",
+     "La palla di ferro di {A} rotola piano: i rivali saltellano per non farsela finire sui piedi."
+    ],
+    "perde": [
+     "La palla di ferro di {A} imbocca la discesa, esce dal cancello e va a visitare la città."
+    ],
+    "ferito": [
+     "La palla di ferro rotola indietro: {A} scappa fin sulle gradinate e ora ha il fiatone."
+    ]
+   },
+   "campione": {
+    "ok": [
+     "Il campione prova a fermare la palla di {A} col piede: ci sale sopra e fa tre giri dell'arena.",
+     "{A} lancia la palla di ferro verso il campione, che si ricorda di un appuntamento dal dentista."
+    ],
+    "perde": [
+     "La palla di ferro di {A} sfonda un tombino e sparisce nelle fogne con un gran «plof»."
+    ],
+    "ferito": [
+     "{A} spinge la palla di ferro per tutto il duello: ora le braccia sono lunghe fino ai piedi."
+    ],
+    "male": [
+     "{A} rincorre la palla di ferro fin dentro le stalle: visto che è lì, ecco il forcone."
+    ]
+   },
+   "finale": [
+    "La palla di ferro insegue l'ultimo rivale fuori dalle mura e resta lì di guardia. Vince {A}!",
+    "Strike finale: la palla di ferro sfiora l'ultimo rivale, che scappa sul muro. Vince {A}!"
    ]
   },
   "Il Forcone del Contadino": {
@@ -1504,108 +1912,6 @@ window.SG_ASTA_GLADIATORI = {
     "{A} apre il cancello con un giro di catena: l'ultimo rivale ne approfitta e se ne va. Vittoria!"
    ]
   },
-  "Il Compasso dell'Architetto": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} disegna un cerchio perfetto sulla sabbia: nessun gladiatore osa entrare senza permesso.",
-     "I gladiatori guardano il cerchio di {A} e litigano su quanto è tondo: passa l'intera mattina."
-    ],
-    "perde": [
-     "L'architetto di corte toglie il compasso a {A}: ha un tempio da disegnare."
-    ],
-    "ferito": [
-     "{A} si punge il tallone con la punta del compasso: ora cammina in punta di piedi."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "{A} si mette dentro al cerchio e il campione, rispettoso delle regole, resta fuori fino a buio.",
-     "{A} traccia un cerchio intorno ai piedi del campione, che teme un incantesimo e non si muove."
-    ],
-    "perde": [
-     "Il campione prende il compasso di {A} per giocare a biglie e non lo ridà."
-    ],
-    "ferito": [
-     "Girando col compasso, {A} fa la trottola e si ritrova con la testa piena di stelline."
-    ],
-    "male": [
-     "Il cerchio viene un uovo storto: l'architetto manda {A} a misurare a passi le stalle."
-    ]
-   },
-   "finale": [
-    "Il cerchio si stringe e l'ultimo rivale, per non pestarlo, esce dal campo. Vince {A}!",
-    "L'ultimo rivale sfida {A} a fare un cerchio perfetto: a mano libera gli viene una patata. Vittoria!"
-   ]
-  },
-  "Il Sacco di Farina": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} rovescia la farina: nuvola bianca, i gladiatori si credono fantasmi a vicenda e scappano.",
-     "Il sacco di {A} scoppia: i gladiatori paiono statue di gesso, e l'imperatore ne compra due."
-    ],
-    "perde": [
-     "Un fornaio grida «La mia farina!», toglie il sacco a {A} e corre a fare le pagnotte."
-    ],
-    "ferito": [
-     "La farina torna indietro col vento: {A} ha le ciglia bianche e starnutisce a ripetizione."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "Nella nuvola di farina il campione abbraccia una colonna, convinto che sia {A}. La stringe e si commuove.",
-     "La farina di {A} imbianca il campione: si vede allo specchio, urla «un fantasma!» E scappa."
-    ],
-    "perde": [
-     "Il campione prende il sacco di {A}, ci impasta una pizza gigante e usa la tela come grembiule."
-    ],
-    "ferito": [
-     "La farina e il sudore fanno una crosta su {A}: per muoversi bisogna spaccarla a pezzetti."
-    ],
-    "male": [
-     "La farina fa una gran nebbia: {A} sbuca nelle stalle, e i cavalli chiedono se c'è anche la torta."
-    ]
-   },
-   "finale": [
-    "Nuvola bianca: quando si posa, l'ultimo rivale è sugli spalti a tossire. L'arena acclama {A} campione.",
-    "{A} infarina l'ultimo rivale da capo a piedi: il fornaio lo crede un impasto e se lo porta via."
-   ]
-  },
-  "Il Secchio di Pece": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} versa la pece davanti al cancello: i gladiatori escono e restano incollati a metà passo.",
-     "La pece di {A} incolla i sandali alla prima fila, che corre scalza a comprarne di nuovi."
-    ],
-    "perde": [
-     "Il secchio si incolla alla sabbia e non si stacca più: {A} lo saluta come monumento."
-    ],
-    "ferito": [
-     "{A} pesta la propria pece e lascia un sandalo: un piede calzato, l'altro no."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "Il campione mette un piede nella pece e resta piantato come un albero: {A} gli gira intorno.",
-     "La pece di {A} cattura il mantello del campione: per non strapparlo si siede ad aspettare."
-    ],
-    "perde": [
-     "Il campione si porta a casa il secchio di {A} per calafatare la sua barchetta."
-    ],
-    "ferito": [
-     "Uno schizzo di pece finisce tra le dita di {A}: tutto quello che tocca resta attaccato."
-    ],
-    "male": [
-     "{A} si incolla al secchio di pece: il campione solleva tutto quanto e lo deposita nelle stalle."
-    ]
-   },
-   "finale": [
-    "L'ultimo rivale resta incollato davanti al palco: {A} sale sul podio passandogli accanto.",
-    "Per salvare i sandali nuovi l'ultimo rivale si arrende: la pece di {A} non perdona."
-   ]
-  },
   "Il Candelabro d'Argento": {
    "tag": "",
    "ingresso": {
@@ -1638,108 +1944,6 @@ window.SG_ASTA_GLADIATORI = {
    "finale": [
     "L'ultimo rivale lascia la spada tra i bracci e si siede a cena: la corona va a {A}.",
     "{A} avanza tra le candele: il rivale si commuove, piange e si arrende. L'arena sospira."
-   ]
-  },
-  "Lo Stendardo della Legione": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} alza lo stendardo: i gladiatori si mettono tutti sull'attenti e non si muovono più.",
-     "{A} sventola lo stendardo in faccia a tre gladiatori: non vedono più nulla e si scontrano."
-    ],
-    "perde": [
-     "Arriva la Decima in persona e pretende il suo stendardo: {A} lo consegna con un saluto militare."
-    ],
-    "ferito": [
-     "Il vento gonfia lo stendardo come una vela: {A} viene trascinato e perde un sandalo per strada."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "Il campione legge sullo stendardo di {A} il nome della sua vecchia caserma e va a scrivere a casa.",
-     "{A} avvolge il campione nello stendardo come una piadina: deve uscire a piccoli passi."
-    ],
-    "perde": [
-     "Il campione si soffia il naso nello stendardo di {A}: va in lavanderia per un mese intero."
-    ],
-    "ferito": [
-     "Sventolando lo stendardo senza sosta, {A} si ritrova col polso che gira da solo."
-    ],
-    "male": [
-     "Il vento passa dall'altra parte e lo stendardo avvolge {A}. Il campione accompagna il fagotto alle stalle."
-    ]
-   },
-   "finale": [
-    "{A} pianta lo stendardo davanti all'ultimo rivale, che si inchina e se ne va. Vittoria!",
-    "{A} fa cadere lo stendardo sull'ultimo rivale, che cerca l'uscita sotto la stoffa e la trova."
-   ]
-  },
-  "La Tromba di Bronzo": {
-   "tag": "r",
-   "ingresso": {
-    "ok": [
-     "{A} suona la tromba nell'orecchio del primo gladiatore: molla lancia, scudo e panino in un colpo.",
-     "Allo squillo di {A} il pubblico scatta in piedi e copre la vista ai rivali con i cappelli."
-    ],
-    "perde": [
-     "La banda di corte ha perso la tromba del capo e si prende quella di {A}."
-    ],
-    "ferito": [
-     "{A} soffia così forte che le guance restano gonfie tutto il giorno, come due palloncini."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "Squillo di {A}! Il campione crede sia passato l'imperatore e si inchina per mezz'ora.",
-     "La tromba di {A} fa volare i piccioni sulla testa del campione, che scappa agitando le braccia."
-    ],
-    "perde": [
-     "Il campione strappa la tromba a {A} per suonare alla fidanzata sotto il balcone."
-    ],
-    "ferito": [
-     "Il campione urla nella tromba mentre {A} la suona: per un bel po' si sente solo il rimbombo."
-    ],
-    "male": [
-     "La tromba sveglia anche gli asini: scappano tutti e tocca a {A} riportarli, box per box."
-    ]
-   },
-   "finale": [
-    "Lo squillo finale fa cadere lo scudo all'ultimo rivale, che si arrende: l'araldo grida {A}!",
-    "{A} suona la carica nell'orecchio dell'ultimo rivale, che carica da solo verso l'uscita. Vittoria!"
-   ]
-  },
-  "Il Tamburo da Guerra": {
-   "tag": "r",
-   "ingresso": {
-    "ok": [
-     "{A} batte il tamburo a tempo di marcia sbagliato: i gladiatori escono marciando dai cancelli.",
-     "Bum bum: i rivali, per abitudine, si mettono in colonna e girano dietro a {A}."
-    ],
-    "perde": [
-     "La pelle del tamburo si sfonda con un colpo solo: {A} resta col mazzuolo in mano."
-    ],
-    "ferito": [
-     "Il tamburo di {A} rimbomba tanto che per ore si parla urlando."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "{A} suona un ballo in tondo: il campione non resiste e si mette a saltellare fino all'uscita.",
-     "Bum! Il campione crede che {A} suoni il rompete le righe e se ne va con la squadra."
-    ],
-    "perde": [
-     "Il campione prende il tamburo di {A} per la festa del rione e promette di ridarlo l'anno prossimo."
-    ],
-    "ferito": [
-     "Picchiando troppo forte, a {A} si addormenta il braccio: ciondola come una salsiccia."
-    ],
-    "male": [
-     "Il rimbombo fa scappare i cavalli dalle stalle: {A} passa il resto dei Giochi a riprenderli."
-    ]
-   },
-   "finale": [
-    "Il tamburo trascina l'ultimo rivale fuori dall'arena a passo di danza, e {A} fa ciao con la mano.",
-    "{A} fa rullare il tamburo: il rivale crede sia la sua condanna e scappa senza voltarsi."
    ]
   },
   "La Leva di Ferro": {
@@ -1878,74 +2082,6 @@ window.SG_ASTA_GLADIATORI = {
     "L'ultimo rivale scopre di aver perso contro una spada di legno e si ritira per la vergogna: vince {A}!"
    ]
   },
-  "Il Giogo dei Buoi": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} infila il giogo al collo di due gladiatori: tirano da parti opposte e girano in tondo.",
-     "Aggiogati da {A}, due rivali sono costretti a camminare insieme e scoprono di odiarsi."
-    ],
-    "perde": [
-     "Due buoi veri vedono il giogo, se lo infilano e se ne vanno a lavorare. {A} li saluta."
-    ],
-    "ferito": [
-     "{A} si mette il giogo per sbaglio: per tutto il giorno passa le porte di traverso."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "Il giogo di {A} prende campione e scudiero insieme: litigano su chi deve andare a destra.",
-     "{A} posa il giogo sulle spalle del campione, che si sente utile e va ad arare il campo vicino."
-    ],
-    "perde": [
-     "Il campione rompe il giogo di {A} a metà e tiene la parte buona come collana da allenamento."
-    ],
-    "ferito": [
-     "Il giogo pesa sul collo di {A}: ne esce con la testa piegata, a guardare i sandali."
-    ],
-    "male": [
-     "Il campione mette {A} al giogo con un bue: oggi si ara il prato, domani si spala la stalla."
-    ]
-   },
-   "finale": [
-    "L'ultimo rivale finisce nel giogo con un caprone testardo: trascinato via, saluta. {A} trionfa.",
-    "L'ultimo rivale, stanco di girare in tondo nel giogo di {A}, si siede e si arrende. L'arena esplode."
-   ]
-  },
-  "Le Tre Palle con la Corda": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} lancia le tre palle: tre gladiatori si ritrovano con le gambe in un solo nodo.",
-     "Le palle volano in tondo e acchiappano un elmo, un sandalo e una brocca: {A} fa il giocoliere."
-    ],
-    "perde": [
-     "Un saltimbanco dice che le palle sono sue, le strappa a {A} e corre in piazza."
-    ],
-    "ferito": [
-     "Le palle si attorcigliano alle gambe di {A}: per liberarsi serve un'ora e due amici."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "La corda di {A} si avvolge alle ginocchia del campione, che saltella come un coniglio.",
-     "{A} fa vorticare le tre palle: il campione le segue con gli occhi e gli gira la testa."
-    ],
-    "perde": [
-     "Il campione taglia coi denti la corda di {A} e si tiene le palle per giocare a bocce."
-    ],
-    "ferito": [
-     "Una palla torna indietro e rimbalza sul piede di {A}: ora si balla su una gamba sola."
-    ],
-    "male": [
-     "Tre palle, tre nodi e tutti sulle gambe di {A}: il campione spinge il pacchetto verso le stalle."
-    ]
-   },
-   "finale": [
-    "Le palle girano tre volte e il rivale si trova a terra, legato. {A} passeggia a braccia alzate.",
-    "Le tre palle di {A} legano in un solo pacco spada, scudo e rivale: l'arbitro porta via tutto."
-   ]
-  },
   "Il Palo della Vigna": {
    "tag": "",
    "ingresso": {
@@ -1978,176 +2114,6 @@ window.SG_ASTA_GLADIATORI = {
    "finale": [
     "L'ultimo rivale scivola sugli acini e finisce nella tinozza da pigiare. L'arena acclama {A}.",
     "{A} fa dondolare il grappolo oltre il cancello: l'ultimo rivale lo insegue fino a uscire. Boato!"
-   ]
-  },
-  "La Rete per Farfalle Gigante": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} infila la rete sulla testa del primo gladiatore: cammina alla cieca e travolge gli altri.",
-     "La rete di {A} acchiappa un elmo dopo l'altro: in un attimo ha una collezione da museo."
-    ],
-    "perde": [
-     "Un naturalista si fa dare la rete da {A} per una farfalla rara e scappa nei campi."
-    ],
-    "ferito": [
-     "{A} rincorre una farfalla con la rete per due giri: ora ha il fiatone e le gambe di budino."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "La rete cala sulle spalle del campione: {A} lo porta in giro come la farfalla più grossa del mondo.",
-     "Dentro la rete di {A} il campione vede una farfalla vera, si intenerisce e la insegue fuori."
-    ],
-    "perde": [
-     "Il campione strappa la rete di {A} come un collant e ne fa degli stracci."
-    ],
-    "ferito": [
-     "Una vespa entra nella rete insieme a {A}: ne esce con il naso gonfio come un pomodoro."
-    ],
-    "male": [
-     "Il campione non ci entra, la rete gli sta come un cappellino. {A} finisce a cambiare la paglia."
-    ]
-   },
-   "finale": [
-    "L'ultimo rivale con la rete fino alle ginocchia saltella fino all'uscita. {A} ha il trofeo.",
-    "La rete pesca al volo la corona che l'imperatore lancia: {A} la infila e fa l'inchino."
-   ]
-  },
-  "Il Cesto di Ricci di Mare": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} sparge i ricci a terra: i gladiatori di casa saltellano come capre fino ai cancelli.",
-     "Il primo gladiatore si siede per riposare sul cesto di {A}: scatta in piedi e non torna più."
-    ],
-    "perde": [
-     "I ricci, stufi del caldo, rotolano in fila verso il mare e {A} li vede partire."
-    ],
-    "ferito": [
-     "{A} inciampa nel cesto e si trova uno spillo di riccio nel sandalo: passo zoppo."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "{A} apre il cesto: il campione, allergico ai ricci, scappa in tribuna a gambe lunghe.",
-     "Un riccio di {A} rotola sotto il sandalo del campione, che fa un balzo e rimanda la sfida."
-    ],
-    "perde": [
-     "Il campione mangia i ricci uno a uno con il limone e restituisce a {A} solo il cesto."
-    ],
-    "ferito": [
-     "Sistemando i ricci, {A} si punge il pollice e lo succhia per tutta la prova."
-    ],
-    "male": [
-     "L'arbitro dice che i ricci sono vietati: per multa {A} lava tutte le mangiatoie delle stalle."
-    ]
-   },
-   "finale": [
-    "L'ultimo rivale resta su un piede tra i ricci, chiede pietà e la ottiene. Vince {A}.",
-    "{A} posa il cesto ai piedi dell'imperatore, che assaggia un riccio e dà la corona."
-   ]
-  },
-  "Il Gong dell'Arena": {
-   "tag": "r",
-   "ingresso": {
-    "ok": [
-     "Il primo gladiatore carica: {A} suona il gong, pausa! Lui torna indietro a bere e scivola.",
-     "{A} suona il gong: i gladiatori di casa credono sia ora di pranzo e corrono tutti alle cucine."
-    ],
-    "perde": [
-     "Il presentatore toglie il gong a {A} per annunciare la merenda e non lo riporta più."
-    ],
-    "ferito": [
-     "{A} si appoggia al gong mentre qualcuno lo suona: tutto il corpo vibra e balbetta."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "Il campione alza il braccione: DONG! «Fine ripresa» dice {A}. Lui, ligio, va a riposarsi.",
-     "DONG! {A} suona il gong nell'orecchio del campione che dormiva: salta dritto in tribuna."
-    ],
-    "perde": [
-     "Il campione usa il gong di {A} come campanello di casa e se lo porta via."
-    ],
-    "ferito": [
-     "A furia di battere il gong contro il campione, {A} ha un fischio nelle orecchie che non smette."
-    ],
-    "male": [
-     "{A} suona il gong per chiedere pausa: l'arbitro capisce «mi ritiro» e consegna subito la scopa."
-    ]
-   },
-   "finale": [
-    "DONG! «Fine dei Giochi», dice {A}. L'ultimo rivale si arrende per rispetto del gong. Vittoria!",
-    "{A} suona il gong mentre l'ultimo rivale dorme: al risveglio la festa per chi ha vinto è già iniziata."
-   ]
-  },
-  "L'Anfora Piena": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} rovescia l'anfora: un fiume porta via i gladiatori di casa, che galleggiano sugli scudi.",
-     "Nel caldo {A} offre un sorso dall'anfora ai rivali: fanno la fila e lasciano le armi a terra."
-    ],
-    "perde": [
-     "L'anfora scivola e si rompe in mille cocci: {A} raccoglie un manico come ricordo."
-    ],
-    "ferito": [
-     "{A} porta l'anfora sulla testa per farsi vedere: ora ha il collo tre dita più corto."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "Il campione accaldato scola l'anfora di {A}, gli viene il singhiozzo e rimanda la sfida.",
-     "{A} allaga il terreno: il campione pesta il fango, perde un sandalo e va a cercarlo a quattro zampe."
-    ],
-    "perde": [
-     "Il campione si fa la doccia con l'anfora di {A}, ringrazia e la tiene per l'estate."
-    ],
-    "ferito": [
-     "L'anfora si rovescia sulla tunica di {A}: al sole si asciuga e si restringe addosso."
-    ],
-    "male": [
-     "L'anfora finisce nell'abbeveratoio dei buoi e il padrone assume {A} per riempirlo ogni mattina."
-    ]
-   },
-   "finale": [
-    "L'ultimo rivale scivola sull'acqua fino ai piedi del palco: {A} brinda alzando l'anfora.",
-    "Con l'ultima goccia l'anfora spegne la sete dell'imperatore, che si alza e incorona {A}."
-   ]
-  },
-  "Il Carretto a Mano": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} spinge il carretto sotto il primo gladiatore: ci casca dentro e si fa un giretto.",
-     "Il carretto di {A} carica tre gladiatori stanchi, che chiedono di essere portati a pranzo."
-    ],
-    "perde": [
-     "La ruota del carretto salta e il resto si sfascia: {A} raccoglie una maniglia."
-    ],
-    "ferito": [
-     "Il carretto di {A} in salita torna indietro e passa sui sandali: ora si cammina da pinguino."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "{A} infila il campione nel carretto e lo spinge fino ai cancelli: lui urla «più piano!».",
-     "Il carretto di {A} passa sul mantello del campione, che resta a tirare e brontolare."
-    ],
-    "perde": [
-     "Il campione monta sul carretto di {A} e si fa spingere da un bambino fino a casa."
-    ],
-    "ferito": [
-     "Il carretto rincula e schiaccia il mignolo di {A}: si fischietta per il dolore."
-    ],
-    "male": [
-     "Il carretto va benissimo per il letame: il campione lo indica e {A} parte per le stalle."
-    ]
-   },
-   "finale": [
-    "L'ultimo rivale finisce a ruzzoloni nel carretto: {A} lo porta fuori e chiude il cancello.",
-    "{A} si lancia in discesa col carretto e arriva al palco mentre il rivale sale ancora le scale."
    ]
   },
   "La Corda con l'Uncino": {
@@ -2184,40 +2150,6 @@ window.SG_ASTA_GLADIATORI = {
     "L'uncino di {A} aggancia l'ultimo rivale per la cintura e lo lascia a dondolare dal palco. Boato!"
    ]
   },
-  "Gli Stivali Chiodati": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} pesta forte accanto al primo gladiatore: i chiodi fanno scintille e tutta la fila scappa.",
-     "Con gli stivali chiodati {A} scala la palizzata e passa sopra i rivali senza guardare giù."
-    ],
-    "perde": [
-     "I chiodi degli stivali si piantano nella trave: {A} esce dalle scarpe e le lascia lì."
-    ],
-    "ferito": [
-     "Gli stivali sono di due numeri diversi: {A} cammina con il passo di un'anatra."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "{A} pesta coi chiodi il mantello del campione: lui tira, lo perde e corre a cercarne un altro.",
-     "{A} fa tintinnare i chiodi sul marmo: il campione sente un branco in arrivo e sale su una colonna."
-    ],
-    "perde": [
-     "Il campione prova gli stivali di {A}, non riesce più a toglierli e se li porta a casa."
-    ],
-    "ferito": [
-     "Uno stivale scivola sul marmo: {A} finisce con le gambe all'aria e il bacino dolente."
-    ],
-    "male": [
-     "I chiodi bucano il cesto della merenda del campione: {A} paga in turni alla stalla dei muli."
-    ]
-   },
-   "finale": [
-    "Con gli stivali chiodati {A} scala il palo della vittoria: il rivale scivola giù e si arrende.",
-    "Uno sguardo agli stivali e l'ultimo rivale ritira i piedi e la sfida. {A} è in cima al mondo."
-   ]
-  },
   "Il Bastone col Pomo d'Avorio": {
    "tag": "",
    "ingresso": {
@@ -2252,38 +2184,174 @@ window.SG_ASTA_GLADIATORI = {
     "{A} alza il pomo d'avorio da gran signore: il rivale si sente un servitore e va a preparare la cena."
    ]
   },
-  "Il Barattolo di Pepe": {
-   "tag": "r",
+  "Il Piccone del Minatore": {
+   "tag": "",
    "ingresso": {
     "ok": [
-     "{A} svita il barattolo: una nuvola di pepe, i gladiatori starnutiscono e gli elmi partono come tappi.",
-     "Il primo gladiatore starnutisce per il pepe e soffia via il secondo, che soffia via il terzo. {A} passa."
+     "{A} scava una galleria col piccone e spunta dietro ai rivali facendo «cucù»: scappano urlando.",
+     "Il piccone di {A} scava una buca: tre gladiatori ci cadono dentro e chiedono una scala."
     ],
     "perde": [
-     "Il cuoco dell'imperatore vede il pepe, lo prende per la cena e {A} non lo rivede più."
+     "Il piccone di {A} trova una pentola di monete: un tifoso si prende le monete e anche il piccone."
     ],
     "ferito": [
-     "Il vento rimanda il pepe indietro: {A} ha il naso rosso e starnuti a raffica."
+     "{A} scava col piccone tutta la mattina: ora ha la terra fin nelle orecchie e tossisce polvere."
     ]
    },
    "campione": {
     "ok": [
-     "Il pepe di {A} fa starnutire il campione così forte che vola in bagno e si chiude dentro.",
-     "Pepe di {A} in faccia: il campione starnutisce, perde il pennacchio, piange e rimanda."
+     "Il campione fa il bullo, il piccone di {A} scava sotto di lui: sparisce fino al collo e rimanda.",
+     "{A} trova sottoterra col piccone il vecchio elmo del campione: lui si commuove e se ne va."
     ],
     "perde": [
-     "Il campione ama il piccante: si beve tutto il pepe di {A}, ringrazia e butta il barattolo."
+     "Il piccone di {A} urta la tubatura della fontana: l'idraulico lo trattiene come prova."
     ],
     "ferito": [
-     "Un granello di pepe va negli occhi di {A}: per tutta la gara si vede a fessure."
+     "La galleria del piccone crolla a metà: {A} ne esce con la sabbia perfino nei denti."
     ],
     "male": [
-     "Il barattolo si apre in tasca: starnuti senza fine, e {A} va a finirli nelle stalle coi cavalli."
+     "Il piccone di {A} scava una galleria che sbuca nelle stalle: il guardiano ringrazia e porge la pala."
     ]
    },
    "finale": [
-    "Il pepe fa starnutire l'ultimo rivale fin sugli spalti: l'arena acclama {A} campione.",
-    "{A} lancia il pepe in aria: l'ultimo rivale starnutisce via elmo, spada e voglia di combattere."
+    "Il piccone apre una buca sotto l'ultimo rivale, che da là sotto si arrende. Vince {A}!",
+    "{A} scava col piccone e l'ultimo rivale cade nella galleria che porta fuori dall'arena. Vittoria!"
+   ]
+  },
+  "Le Pinze del Fabbro": {
+   "tag": "",
+   "ingresso": {
+    "ok": [
+     "I rivali avanzano e le pinze di {A} sfilano loro gli elmi uno a uno, come chiodi.",
+     "{A} stringe insieme con le pinze due spade: i padroni tirano tutto il giorno e non combattono più."
+    ],
+    "perde": [
+     "Un fabbro in tribuna riconosce le pinze di {A}: erano in prestito dal secolo scorso e le riprende."
+    ],
+    "ferito": [
+     "Le pinze mordono il sandalo di {A} e non mollano: ora un passo è normale e l'altro fa clang."
+    ]
+   },
+   "campione": {
+    "ok": [
+     "Le pinze di {A} sfilano la corazza al campione, che in canottiera corre a rivestirsi.",
+     "{A} con le pinze gira al contrario l'elmo del campione, che non vede più niente e rimanda."
+    ],
+    "perde": [
+     "Il campione ha un elmo di ferro durissimo: le pinze di {A} si spezzano a metà come grissini."
+    ],
+    "ferito": [
+     "Sfida al campione: le pinze scattano sul lobo di {A}, che ora porta un orecchino dolorante."
+    ],
+    "male": [
+     "Le pinze sfilano il chiodo sbagliato e crolla il palco d'onore: {A} va a ferrare i cavalli."
+    ]
+   },
+   "finale": [
+    "Le pinze sfilano l'elmo all'ultimo rivale, che scappa per non mostrare la pettinatura. Vince {A}!",
+    "{A} tiene con le pinze il mantello dell'ultimo rivale e lo porta fino al cancello. Trionfo!"
+   ]
+  },
+  "L'Attizzatoio del Camino": {
+   "tag": "",
+   "ingresso": {
+    "ok": [
+     "{A} agita l'attizzatoio con la punta calda: i rivali fanno tre passi indietro e si sventolano.",
+     "Con l'attizzatoio {A} cuoce le castagne a bordo arena: i rivali fanno la fila col cartoccio."
+    ],
+    "perde": [
+     "La nonna dell'imperatrice ha il camino spento: si porta via l'attizzatoio di {A}."
+    ],
+    "ferito": [
+     "{A} si siede accanto all'attizzatoio caldo e la tunica fuma: ora dietro c'è un bel buco."
+    ]
+   },
+   "campione": {
+    "ok": [
+     "{A} avvicina l'attizzatoio caldo al mantello del campione, che scappa prima che fumi.",
+     "{A} batte l'attizzatoio sullo scudo del campione: lui lo crede il gong del pranzo e se ne va."
+    ],
+    "perde": [
+     "Il campione si offende per l'attizzatoio di {A} e lo piega a ferro di cavallo."
+    ],
+    "ferito": [
+     "{A} tiene l'attizzatoio dal lato caldo per un secondo: ora soffia sulle dita."
+    ],
+    "male": [
+     "La fuliggine dell'attizzatoio sporca la toga dell'imperatore: {A} va a lucidare selle in stalla."
+    ]
+   },
+   "finale": [
+    "L'attizzatoio caldo fa correre l'ultimo rivale in tondo, fino all'uscita. Vince {A}!",
+    "{A} appende le castagne all'attizzatoio: l'ultimo rivale posa la spada e si arrende per mangiare."
+   ]
+  },
+  "Il Bastone da Montagna": {
+   "tag": "",
+   "ingresso": {
+    "ok": [
+     "{A} avanza col bastone da montagna gridando «permesso!» e i gladiatori si spostano educati.",
+     "{A} col bastone risale di corsa la gradinata: i rivali inseguono e si fermano a metà senza fiato."
+    ],
+    "perde": [
+     "Un escursionista in tribuna dice che senza bastone non torna a casa: {A} glielo cede."
+    ],
+    "ferito": [
+     "{A} si appoggia al bastone, che sprofonda: faccia nella sabbia, impanata come una cotoletta."
+    ]
+   },
+   "campione": {
+    "ok": [
+     "Il campione carica, {A} appoggia il bastone tra i suoi piedi: vola e rimanda la sfida.",
+     "{A} marcia col bastone e il campione, che odia le gite, scappa per paura della salita."
+    ],
+    "perde": [
+     "Il bastone di {A} si impiglia nella grata dei sotterranei e resta lì come un cancello."
+    ],
+    "ferito": [
+     "A forza di marciare col bastone, {A} ha le vesciche e cammina a piedi larghi."
+    ],
+    "male": [
+     "{A} aggancia col bastone il mantello dell'arbitro, che rotola: squalifica e forcone in stalla."
+    ]
+   },
+   "finale": [
+    "{A} dà una spintina col bastone: l'ultimo rivale rotola giù per tutta la gradinata. Vittoria!",
+    "{A} aggancia col bastone la caviglia dell'ultimo rivale e lo deposita fuori dal cancello. Vittoria!"
+   ]
+  },
+  "Le Forbici da Siepe": {
+   "tag": "",
+   "ingresso": {
+    "ok": [
+     "{A} apre le forbici da siepe e i pennacchi dei rivali cadono: tutti vanno dal barbiere.",
+     "Con le forbici {A} pota un cespuglio a forma di leone: i rivali lo credono vero e scappano."
+    ],
+    "perde": [
+     "Il giardiniere in tribuna fischia: le forbici di {A} sono le sue e le rivuole subito."
+    ],
+    "ferito": [
+     "Le forbici da siepe scattano sulla tunica di {A}, che ora è corta come un grembiulino."
+    ]
+   },
+   "campione": {
+    "ok": [
+     "{A} taglia il cinturone del campione con le forbici: lui si regge le braghe e se ne va.",
+     "Con due colpi di forbici {A} rifà il ciuffo al campione, che si guarda nello scudo e rimanda."
+    ],
+    "perde": [
+     "L'elmo del campione è di bronzo: le forbici di {A} si spezzano e volano via a pezzi."
+    ],
+    "ferito": [
+     "A furia di aprire e chiudere le forbici, {A} ha i polsi molli come tagliatelle."
+    ],
+    "male": [
+     "Le forbici di {A} tosano il mantello dell'imperatore: il nuovo lavoro è tosare in stalla."
+    ]
+   },
+   "finale": [
+    "{A} taglia la cintura dell'ultimo rivale, che con le braghe alle caviglie si arrende. Vittoria!",
+    "Zac: il pennacchio dell'ultimo rivale cade ai piedi di {A} e la tribuna fa la ola!"
    ]
   },
   "Il Cucchiaio di Legno": {
@@ -2388,108 +2456,6 @@ window.SG_ASTA_GLADIATORI = {
     "{A} alza la spada storta: il rivale crede si sia piegata a forza di vincere e si arrende."
    ]
   },
-  "La Piuma di Struzzo": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} infila la piuma sotto l'armatura del primo gladiatore: ride così tanto che gli cade tutto di mano.",
-     "Il solletico passa di fila in fila: i gladiatori si rotolano dal ridere e {A} passa in punta di piedi."
-    ],
-    "perde": [
-     "Arriva uno struzzo offeso e strappa la piuma a {A} col becco: era la sua."
-    ],
-    "ferito": [
-     "{A} si solletica il naso con la piuma per sbaglio e starnutisce tanto da farsi venire il singhiozzo."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "{A} passa la piuma sotto il mento del campione: scappa ridendo come una gallina.",
-     "La piuma di {A} finisce nell'armatura del campione, che ride fino alle lacrime e chiede tregua."
-    ],
-    "perde": [
-     "Il campione si mette la piuma di {A} sull'elmo e va a fare il figo. Ormai è sua."
-    ],
-    "ferito": [
-     "La piuma resta dentro la tunica di {A}: risatine senza motivo per tutto il giorno."
-    ],
-    "male": [
-     "Il campione non soffre il solletico, i cavalli sì: {A} va a farli ridere, e poi a calmarli tutti."
-    ]
-   },
-   "finale": [
-    "L'ultimo rivale, solleticato dalla piuma, ride troppo per alzarsi. L'arena acclama {A} campione.",
-    "{A} rincorre l'ultimo rivale con la piuma fino a farlo uscire dal cancello. L'arena esplode."
-   ]
-  },
-  "Un Pesce Fresco": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} sventola il pesce sotto il naso del primo gladiatore, che corre a lavarsi la faccia.",
-     "Il pesce scivola di mano a {A} e salta tra i sandali: i gladiatori lo inseguono in ginocchio."
-    ],
-    "perde": [
-     "Un gabbiano scende dal cielo e ruba il pesce dalle mani di {A}. Era il suo pranzo."
-    ],
-    "ferito": [
-     "{A} dorme col pesce sotto il braccio: ora odora di porto e non se ne libera."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "Il campione ha il terrore dei pesci: vede quello di {A} e sale sul palco urlando.",
-     "Il pesce di {A} guizza nell'armatura del campione, che fa la danza del freddo fino all'uscita."
-    ],
-    "perde": [
-     "Il campione mette sulla griglia il pesce di {A}: cena servita, arma finita."
-    ],
-    "ferito": [
-     "Una pinna punge il dito di {A}: lo tiene alzato come un piccolo faro."
-    ],
-    "male": [
-     "Il pesce puzza tanto che l'arbitro manda {A} a lavarsi nel trogolo dei buoi, e a restarci."
-    ]
-   },
-   "finale": [
-    "L'ultimo rivale pesta il pesce di {A} e fa un capitombolo così buffo che ride pure lui. Vittoria!",
-    "Il pesce salta in bocca a un leone, che si sdraia ai piedi di {A}. L'arena impazzisce."
-   ]
-  },
-  "Il Pane di Ieri": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} batte il pane duro sullo scudo: il primo gladiatore crede sia la campana del pranzo.",
-     "Il pane di {A} rotola come un sasso: i gladiatori di casa ci finiscono sopra coi sandali."
-    ],
-    "perde": [
-     "Un piccione coraggioso fa a pezzi il pane di {A}. Briciole per tutti."
-    ],
-    "ferito": [
-     "{A} prova a mordere il pane per scena: un dente dondola e il sorriso è a mezz'asta."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "Il pane di {A} cade a terra con un tonfo: il campione pensa a un tuono e corre al riparo.",
-     "{A} porge il pane: il campione lo morde, non riesce a staccarlo e resta lì coi denti."
-    ],
-    "perde": [
-     "Il campione inzuppa nel latte il pane di {A}, lo trova ottimo e se lo mangia intero."
-    ],
-    "ferito": [
-     "Il pane, duro come il marmo, cade sul piede di {A}: si saltella di dolore."
-    ],
-    "male": [
-     "Il pane di ieri finisce nella mangiatoia: i muli ringraziano e assumono {A} per la merenda."
-    ]
-   },
-   "finale": [
-    "L'ultimo rivale, affamatissimo, si arrende in cambio del pane di {A}. L'arena esplode.",
-    "{A} spezza il pane duro sul ginocchio: il rivale vede quella forza e si arrende subito."
-   ]
-  },
   "Il Sandalo Sinistro": {
    "tag": "",
    "ingresso": {
@@ -2558,312 +2524,6 @@ window.SG_ASTA_GLADIATORI = {
     "L'ultimo rivale si perde nella nevicata di piume di {A} ed esce dal campo. L'imperatore applaude."
    ]
   },
-  "Il Ventaglio": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} dà un colpo di ventaglio e la sabbia finisce negli occhi ai gladiatori di casa.",
-     "Il gladiatore accaldato si ferma sotto il ventaglio di {A} e si fa fare aria fino a sera."
-    ],
-    "perde": [
-     "Una dama in tribuna reclama il ventaglio: senza, sviene dal caldo. {A} lo lancia su."
-    ],
-    "ferito": [
-     "{A} fa aria a se stesso con troppa furia e si prende un colpo d'aria al collo."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "Il campione, rosso come una mela, gradisce tanto l'aria di {A} che resta lì fino a domani.",
-     "{A} fa aria così forte che il mantello copre la faccia al campione: va a tentoni fino all'uscita."
-    ],
-    "perde": [
-     "Il campione schiaccia il ventaglio di {A} con un dito e ci fa un origami."
-    ],
-    "ferito": [
-     "Il ventaglio si chiude sul dito di {A}: per un bel po' lo tiene alzato come una candela."
-    ],
-    "male": [
-     "Il vento del ventaglio solleva il fieno delle stalle: {A} va a raccattarlo, filo per filo."
-    ]
-   },
-   "finale": [
-    "Un colpo di ventaglio e l'ultimo rivale perde il pennacchio, l'onore e la voglia. {A} vince!",
-    "{A} apre il ventaglio sul podio: c'è scritto «Vittoria» e l'imperatore ci crede."
-   ]
-  },
-  "La Spugna da Bagno": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} strizza la spugna in faccia al primo gladiatore: si lava per la prima volta da mesi e si commuove.",
-     "{A} strizza la spugna sulla sabbia: fango ovunque e i gladiatori scivolano uno dopo l'altro."
-    ],
-    "perde": [
-     "Un gladiatore chiede la spugna a {A}, sparisce dietro un paravento e non esce più dal bagno."
-    ],
-    "ferito": [
-     "{A} scivola sull'acqua della spugna e cade di sedere: tunica bagnata per tutto il giorno."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "{A} lava la faccia al campione con la spugna: via il trucco da cattivo, nessuno lo riconosce più.",
-     "Il campione vede la spugna insaponata di {A} e scappa urlando «Il bagno no, il bagno no!»."
-    ],
-    "perde": [
-     "Il campione si porta la spugna di {A} nella vasca, insieme alla paperella."
-    ],
-    "ferito": [
-     "La spugna piena di sapone finisce nell'occhio di {A}: bruciore e lacrimoni per tutta la prova."
-    ],
-    "male": [
-     "La spugna si secca e il campione ride. I cavalli, invece, vogliono tutti il bagnetto: {A} comincia."
-    ]
-   },
-   "finale": [
-    "La spugna lascia l'ultimo rivale così pulito e profumato che si addormenta. Vince {A}!",
-    "{A} strizza la spugna sull'ultimo rivale, che per paura del raffreddore torna a casa. Boato!"
-   ]
-  },
-  "Un Grappolo d'Uva": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} schiaccia un acino sotto il sandalo del primo gladiatore: capitombolo e tutti dietro.",
-     "{A} offre un acino al gladiatore più grosso, che chiede se ne ha altri e diventa amico."
-    ],
-    "perde": [
-     "Un bimbo delle prime file mangia l'uva un chicco per volta davanti a {A}. Finita."
-    ],
-    "ferito": [
-     "Il succo dell'uva cola dentro la tunica di {A}: per tutto il giorno ci si appiccica."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "Il campione è ghiottissimo: {A} gli lancia un chicco per volta fino all'uscita.",
-     "Un acino di {A} schizza nell'occhio del campione, che strizza e chiede tempo per lavarsi."
-    ],
-    "perde": [
-     "Il campione spreme in bocca tutto il grappolo di {A} in un colpo. Resta il raspo."
-    ],
-    "ferito": [
-     "Sotto il sandalo di {A} c'è l'acino sbagliato: spaccata improvvisa, e gambe doloranti."
-    ],
-    "male": [
-     "Finito il grappolo di {A}, il campione offre altra uva: quella calpestata dai muli, da pulire."
-    ]
-   },
-   "finale": [
-    "L'ultimo rivale scivola sull'ultimo chicco: capriola e applausi per {A}.",
-    "{A} infila il grappolo in bocca all'imperatore, che dalla gioia proclama il nuovo campione."
-   ]
-  },
-  "Un Cavolo Cappuccio": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} fa rotolare il cavolo: i gladiatori di casa vi inciampano come in una partita di bocce.",
-     "I gladiatori, a dieta da un mese, vedono il cavolo di {A} e scappano per non doverlo mangiare."
-    ],
-    "perde": [
-     "Il cavolo rotola fuori dal cancello, scende giù per la via e {A} non lo ritrova."
-    ],
-    "ferito": [
-     "{A} calcia il cavolo come una palla e si sloga l'alluce: ora saltella su un piede."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "Il campione odia il cavolo: {A} glielo fa annusare e lui corre a lavarsi il naso.",
-     "Il cavolo di {A} passa tra le gambe del campione: l'arbitro fischia il tunnel e lui si offende."
-    ],
-    "perde": [
-     "Il campione taglia a striscioline il cavolo di {A}, fa un'insalata e la finisce."
-    ],
-    "ferito": [
-     "Il cavolo cade sulla testa di {A}: foglie ovunque e un mal di capo verde."
-    ],
-    "male": [
-     "Il campione calcia il cavolo nel trogolo: {A} va a recuperarlo e resta lì coi maiali."
-    ]
-   },
-   "finale": [
-    "Il cavolo si infila sull'elmo dell'ultimo rivale, che non vede più nulla. Vince {A}!",
-    "{A} mostra il cavolo al rivale, che da piccolo ha giurato di non vederne più: scappa. Vittoria!"
-   ]
-  },
-  "Il Flauto Dolce": {
-   "tag": "r",
-   "ingresso": {
-    "ok": [
-     "{A} suona il flauto malissimo: i gladiatori si tappano le orecchie e mollano le armi per farlo.",
-     "{A} suona una nota: le colombe atterrano sugli elmi e i gladiatori non osano più muoversi."
-    ],
-    "perde": [
-     "Il direttore della banda confisca il flauto a {A} «per il bene di tutti»."
-    ],
-    "ferito": [
-     "{A} soffia nel flauto così a lungo che finisce senza fiato: ora fischia a ogni respiro."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "Il flauto di {A} stona: il campione, orecchio fino, scappa a studiare solfeggio.",
-     "{A} suona una ninna nanna col flauto: il campione fa gli occhi dolci, si sdraia e russa."
-    ],
-    "perde": [
-     "Il campione prende il flauto di {A} e ci spara palline di carta agli amici."
-    ],
-    "ferito": [
-     "{A} sfida il campione a chi fischia più a lungo nel flauto: labbra gonfie fino a domani."
-    ],
-    "male": [
-     "La stonatura sveglia il campione di pessimo umore: {A} va a suonare ai cavalli, per punizione."
-    ]
-   },
-   "finale": [
-    "Una nota acutissima del flauto fa scappare l'ultimo rivale: l'arena, sorda, acclama {A} campione.",
-    "{A} suona il flauto e l'ultimo rivale va dietro alla musica fin fuori dall'arena. Vittoria!"
-   ]
-  },
-  "La Forchettina da Lumache": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} fa tintinnare la forchettina su un elmo: il gladiatore pensa al pranzo e porta via la squadra.",
-     "La forchettina di {A} stana una lumaca dall'elmo di un rivale, che la riporta a casa piangendo."
-    ],
-    "perde": [
-     "La forchettina cade tra le fessure delle assi: {A} saluta quel luccichio per l'ultima volta."
-    ],
-    "ferito": [
-     "{A} si punge con la forchettina per sbaglio e saltella dicendo «ahi» in tutte le lingue."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "Con la forchettina {A} scioglie il laccio del sandalo al campione, che si china per un'ora.",
-     "{A} alza la forchettina piccolissima: il campione ride così tanto che si siede e rinvia."
-    ],
-    "perde": [
-     "Il campione piega la forchettina di {A} ad anello e se la infila al dito."
-    ],
-    "ferito": [
-     "La forchettina resta impigliata nella tunica di {A}: a ogni passo un puntino di solletico."
-    ],
-    "male": [
-     "La forchettina al campione non fa niente: {A} va a raccogliere lumache nell'orto delle stalle."
-    ]
-   },
-   "finale": [
-    "{A} pesca una lumaca con la forchettina: l'ultimo rivale, che ne ha il terrore, scappa urlando.",
-    "Con la forchettina {A} pesca una ciliegia e la offre all'imperatore: trionfo gastronomico."
-   ]
-  },
-  "Un Mazzo di Fiori": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} offre i fiori al gladiatore di testa: arrossisce, lascia cadere la spada e va a cercare un vaso.",
-     "Il polline fa starnutire la prima fila: i gladiatori si spostano in blocco lontano da {A}."
-    ],
-    "perde": [
-     "Una sposa passa di corsa, prende il mazzo di {A} e corre al suo matrimonio."
-    ],
-    "ferito": [
-     "Un'ape uscita dai fiori dà un pizzico al naso di {A}: per un po' somiglia a una fragola."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "Il campione riceve il mazzo da {A}, si commuove e chiama la zia perché lo ammiri.",
-     "{A} porge i fiori e il campione, allergico, starnutisce fino a doversi sedere."
-    ],
-    "perde": [
-     "Il campione mangia i fiori per sfida e restituisce a {A} solo i gambi."
-    ],
-    "ferito": [
-     "Un petalo entra nell'occhio di {A}: si lacrima come al teatro per tutta la prova."
-    ],
-    "male": [
-     "Un bue affamato mastica il mazzo: {A} va a chiederlo indietro e resta nella stalla."
-    ]
-   },
-   "finale": [
-    "L'ultimo rivale, con i fiori in braccio, si arrende pur di non sciuparli. Vince {A}.",
-    "{A} lancia il mazzo in tribuna, lo prende l'imperatrice e, felice, fa incoronare chi l'ha lanciato."
-   ]
-  },
-  "Una Pergamena Arrotolata": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} srotola la pergamena: «Capitolo uno…». Al capitolo tre i gladiatori di casa russano in piedi.",
-     "La pergamena di {A} si srotola fino in mezzo all'arena: i gladiatori ci inciampano in fila."
-    ],
-    "perde": [
-     "Un bibliotecario in ritardo di tre anni riprende la pergamena: {A} deve anche pagare la multa."
-    ],
-    "ferito": [
-     "{A} legge la pergamena ad alta voce senza pause: ora parla solo con un filo di voce."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "{A} legge al campione il regolamento: lunghissimo. Al punto 208 si scopre che oggi non si combatte.",
-     "Il campione piange sul finale letto da {A} e corre a casa a scrivere poesie."
-    ],
-    "perde": [
-     "Il campione arrotola la pergamena di {A} come un cannocchiale e va a fare il pirata."
-    ],
-    "ferito": [
-     "A furia di srotolare la pergamena, {A} si avvolge dentro come un involtino."
-    ],
-    "male": [
-     "La pergamena di {A} parla di pulizie: il campione dice «mostraci come si fa» e apre le stalle."
-    ]
-   },
-   "finale": [
-    "Al millesimo paragrafo l'ultimo rivale si arrende pur di non sentire la fine. Vince {A}!",
-    "{A} legge l'ultima riga: «E il rivale tornò a casa». Lui, ubbidiente, ci va davvero. Vittoria!"
-   ]
-  },
-  "Lo Stuzzicadenti": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} brandisce lo stuzzicadenti con aria feroce: i gladiatori pensano sia una lancia vista da lontano.",
-     "Lo stecchino di {A} libera il cavolo dai denti del gladiatore più grosso, che ringrazia."
-    ],
-    "perde": [
-     "Un colpo di vento porta via lo stuzzicadenti: {A} lo cerca e trova solo sabbia."
-    ],
-    "ferito": [
-     "{A} si punge la gengiva con lo stuzzicadenti e parla a metà bocca fino a sera."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "Il campione ha il prezzemolo fra i denti: {A} gli presta lo stecchino e nasce un'amicizia.",
-     "{A} punta lo stuzzicadenti con sguardo da eroe: il campione chiede l'arbitro e rimanda."
-    ],
-    "perde": [
-     "Il campione si pulisce le orecchie con lo stecchino di {A}: nessuno lo rivuole."
-    ],
-    "ferito": [
-     "{A} si pulisce l'unghia col suo stecchino al momento sbagliato: una schegginaccia nel dito."
-    ],
-    "male": [
-     "Il campione soffia e lo stecchino vola: {A} passa il pomeriggio a cercarlo nel fieno."
-    ]
-   },
-   "finale": [
-    "Lo stecchino solletica il naso dell'ultimo rivale, che starnutisce fuori dal cerchio. Vince {A}.",
-    "{A} offre un'oliva sullo stecchino: l'ultimo rivale posa le armi per mangiarla. Vittoria!"
-   ]
-  },
   "Un Sasso Qualunque": {
    "tag": "",
    "ingresso": {
@@ -2896,312 +2556,6 @@ window.SG_ASTA_GLADIATORI = {
    "finale": [
     "L'ultimo rivale pesta il sasso di {A}, saltella, cade e si arrende. Gloria al sasso!",
     "{A} posa il sasso sul podio: l'imperatore lo mette in mostra e incorona chi l'ha portato."
-   ]
-  },
-  "Il Secchiello da Spiaggia": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} scava una buca col secchiello: il primo gladiatore ci casca dentro, gli altri dietro.",
-     "Col secchiello {A} fa un castello di sabbia: i gladiatori si fermano a fare le torri insieme."
-    ],
-    "perde": [
-     "Un bambino in tribuna piange per il secchiello: {A} glielo regala. Cuore d'oro."
-    ],
-    "ferito": [
-     "{A} si mette il secchiello in testa come elmo e ora non si sfila più: sente solo eco."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "{A} rovescia il secchiello di sabbia nei calzoni del campione: passa il pomeriggio a sgrullarsi.",
-     "Il campione, grande e grosso, adora i castelli di sabbia: {A} gli presta il secchiello e lui rimanda."
-    ],
-    "perde": [
-     "Il campione calpesta il secchiello di {A}: ne resta una frittella schiacciata."
-    ],
-    "ferito": [
-     "Una buca troppo profonda scavata col secchiello: ci finisce {A} e ne esce con la sabbia in bocca."
-    ],
-    "male": [
-     "{A} rovescia il secchiello di sabbia sull'imperatore: per punizione va a riempirlo nelle stalle."
-    ]
-   },
-   "finale": [
-    "L'ultimo rivale sprofonda fino al collo nella buca di {A}, che gli mette il secchiello in testa. Boato!",
-    "{A} finisce il castello e l'ultimo rivale, commosso dalle torri, si arrende. Boato!"
-   ]
-  },
-  "L'Ombrellino da Sole": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} apre l'ombrellino di scatto davanti ai gladiatori: credono sia un mostro e indietreggiano.",
-     "Sotto l'ombrellino {A} passa al fresco: i rivali sudati lo seguono per stare in ombra."
-    ],
-    "perde": [
-     "Un colpo di vento porta l'ombrellino sopra le mura: {A} saluta la sua ombra che vola."
-    ],
-    "ferito": [
-     "L'ombrellino si chiude sulla testa di {A} come un cappuccio e per un po' si va alla cieca."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "{A} apre l'ombrellino in faccia al campione, che inciampa e resta a gambe all'aria.",
-     "Il campione, scottato dal sole, chiede di stare sotto l'ombrellino di {A} e si addormenta lì."
-    ],
-    "perde": [
-     "Il campione chiude l'ombrellino di {A}, lo usa da bastone e se ne va elegante."
-    ],
-    "ferito": [
-     "Il vento strattona l'ombrellino: a {A} resta il braccio teso in alto, come a chiamare un carro."
-    ],
-    "male": [
-     "Il vento trascina {A} in volo col suo ombrellino e la discesa finisce nel recinto dei maiali."
-    ]
-   },
-   "finale": [
-    "Il riflesso dell'ombrellino abbaglia l'ultimo rivale, che finisce fuori campo. {A} fa la sfilata.",
-    "{A} fa girare l'ombrellino a strisce: l'ultimo rivale lo fissa, si imbambola e cede il podio."
-   ]
-  },
-  "La Cetra Scordata": {
-   "tag": "r",
-   "ingresso": {
-    "ok": [
-     "Una nota di {A} sulla cetra: i gladiatori di casa si gettano a terra gridando «pietà».",
-     "La cetra di {A} fa ululare i cani: i rivali non sentono più gli ordini e girano in tondo."
-    ],
-    "perde": [
-     "L'imperatore si crede un musicista, prende la cetra di {A} e non la molla più."
-    ],
-    "ferito": [
-     "Una corda si spezza e schiocca sul dito di {A}: la nota dopo è un «ahi»."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "Il campione ha l'orecchio fino: al primo «dleng» di {A} si arrende per salvare i timpani.",
-     "{A} canta accompagnandosi: il campione, per non offendere, batte le mani e perde il turno."
-    ],
-    "perde": [
-     "Il campione strappa le corde alla cetra di {A} e ci fa lacci per i sandali."
-    ],
-    "ferito": [
-     "A furia di pizzicare la cetra, {A} ha i polpastrelli rossi come ciliegie."
-    ],
-    "male": [
-     "La stonatura sveglia il capo stalliere, che recluta {A} per cantare ninne nanne ai muli."
-    ]
-   },
-   "finale": [
-    "L'ultimo rivale scappa con le mani sulle orecchie: il popolo, ormai sordo, acclama {A}.",
-    "{A} strimpella senza fine: il rivale, pur di far smettere quella cetra, si arrende."
-   ]
-  },
-  "Una Manciata di Ceci": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} butta i ceci per terra: i gladiatori di casa fanno pattinaggio artistico e cadono tutti.",
-     "I ceci di {A} rotolano sotto i sandali: i gladiatori si reggono a vicenda e cadono a trenino."
-    ],
-    "perde": [
-     "Un piccione mangia i ceci uno a uno davanti a tutti. {A} guarda l'ultimo sparire."
-    ],
-    "ferito": [
-     "{A} scivola sui propri ceci e finisce col sedere a terra: ora si siede solo sul cuscino."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "Il campione marcia pomposo sui ceci di {A}: spaccata, e chiede un medico per l'orgoglio.",
-     "{A} lancia l'ultima manciata di ceci: il campione si mette a contarli e a sera sta ancora contando."
-    ],
-    "perde": [
-     "Il campione raccoglie i ceci di {A}, li mette a bagno e ci fa il passato."
-    ],
-    "ferito": [
-     "Un cece rimbalza dritto nel naso di {A}: per tutto il giorno ne parla con la voce nasale."
-    ],
-    "male": [
-     "I ceci di {A} rotolano fin nelle stalle: tocca raccoglierli tutti, uno a uno, e i Giochi sono finiti."
-    ]
-   },
-   "finale": [
-    "L'ultimo cece rotola sotto il sandalo del rivale: capitombolo storico. L'arena acclama {A}.",
-    "I ceci fanno scivolare l'ultimo rivale fino ai piedi dell'imperatore, che incorona {A}."
-   ]
-  },
-  "Il Pettine d'Osso": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} pettina il ciuffo al gladiatore più vanitoso: resta a specchiarsi e blocca gli altri.",
-     "{A} fa la riga in mezzo a un rivale col pettine: lui corre a farsi fare un ritratto."
-    ],
-    "perde": [
-     "Un barbiere strappa il pettine a {A}: era il suo, e non vuole discutere."
-    ],
-    "ferito": [
-     "{A} si pettina con troppa foga e il pettine resta tra i capelli: ora fa da fermaglio."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "{A} mostra il pettine: il campione, con la chioma spettinata, corre a sistemarsi e rimanda.",
-     "Una passata del pettine di {A} e il campione si innamora della propria frangia."
-    ],
-    "perde": [
-     "Il pettine di {A} si spezza sui riccioli duri del campione. Restano solo i denti."
-    ],
-    "ferito": [
-     "Il campione ricambia e pettina {A} contropelo: la testa prude per ore."
-    ],
-    "male": [
-     "Il campione non si pettina da anni e non comincia oggi: {A} va a pettinare i cavalli nelle stalle."
-    ]
-   },
-   "finale": [
-    "L'ultimo rivale, pettinato da festa, non vuole rovinarsi il ciuffo e si ritira. {A} vince.",
-    "L'ultimo rivale chiede il pettine di {A}: si specchia, si sistema e non esce più. Vittoria!"
-   ]
-  },
-  "Il Campanellino": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} suona il campanellino: i gladiatori di casa corrono in mensa con il tovagliolo al collo.",
-     "Al tintinnio di {A} un gatto dell'arena si presenta e fa inciampare il primo gladiatore."
-    ],
-    "perde": [
-     "Il guardiano delle oche si prende il campanellino di {A}: serve per la sfilata dei polli."
-    ],
-    "ferito": [
-     "{A} suona il campanellino troppo vicino all'orecchio: tutto il giorno si sente tin tin."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "Il campione crede che il tin tin di {A} sia la merenda e corre a cercare le polpette.",
-     "{A} suona: il campione, addestrato a svegliarsi col campanellino, si stira e va a fare colazione."
-    ],
-    "perde": [
-     "Il campione lega il campanellino di {A} al collo del proprio cane, che scappa suonando."
-    ],
-    "ferito": [
-     "Il campanellino si impiglia nella tunica di {A}: ogni passo annuncia l'arrivo."
-    ],
-    "male": [
-     "Le capre rispondono al tin tin in cinquanta: {A} le porta tutte nella stalla e ci resta."
-    ]
-   },
-   "finale": [
-    "Tin tin: il rivale crede sia il suo gatto scappato, corre a cercarlo e non torna. Vince {A}!",
-    "{A} suona il campanellino: tutte le capre di Roma circondano il rivale, che si arrende."
-   ]
-  },
-  "Il Bambolotto di Pezza": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "Il gladiatore più grosso vede il bambolotto, gli trema il labbro e abbraccia {A} piangendo.",
-     "{A} mostra il bambolotto: i gladiatori di casa lo cullano a turno e si scordano di combattere."
-    ],
-    "perde": [
-     "Un gladiatore enorme chiede il bambolotto in adozione: {A} non ha il cuore di dire di no."
-    ],
-    "ferito": [
-     "Il gladiatore commosso stritola {A} e il bambolotto in un abbraccio: viene il singhiozzo."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "Il campione ne aveva uno uguale da piccolo: vede il bambolotto di {A} e va a chiamare la mamma.",
-     "{A} fa fare «ciao» al bambolotto: il campione risponde «ciao ciao» con la manina e perde il filo."
-    ],
-    "perde": [
-     "Il campione si addormenta abbracciando il bambolotto di {A}: nessuno osa svegliarlo."
-    ],
-    "ferito": [
-     "Il bambolotto perde un bottone e {A} si butta a cercarlo: ne esce con le ginocchia sbucciate."
-    ],
-    "male": [
-     "Il bambolotto finisce nella paglia: {A} lo cerca stalla per stalla e i Giochi vanno avanti senza."
-    ]
-   },
-   "finale": [
-    "L'ultimo rivale scoppia in lacrime davanti al bambolotto e si arrende. L'arena piange e acclama {A}.",
-    "{A} lancia in alto il bambolotto: l'ultimo rivale corre a prenderlo al volo fin fuori dal campo."
-   ]
-  },
-  "La Corona d'Alloro Finta": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} si mette la corona: il primo gladiatore crede di vedere il vincitore e si inchina.",
-     "Con la corona in testa {A} sfila salutando: i gladiatori, confusi, fanno la fila per l'autografo."
-    ],
-    "perde": [
-     "Le foglie finte della corona di {A} cadono una a una: resta un cerchio di ferro."
-    ],
-    "ferito": [
-     "La corona di {A} è troppo stretta: un segno sulla fronte e un bel mal di testa."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "Il campione vede l'alloro di {A}, crede che i Giochi siano già finiti e va a casa.",
-     "{A} mette la corona in testa al campione: lui si crede già in pensione e va a godersela."
-    ],
-    "perde": [
-     "Il campione morde la corona di {A} per provarla: carta. La accartoccia e la butta."
-    ],
-    "ferito": [
-     "Un filo della corona finta si attorciglia a un ricciolo di {A}: a tirare fa male."
-    ],
-    "male": [
-     "L'arbitro scopre che l'alloro è di carta: {A} paga la bugia spalando il fieno fino a sera."
-    ]
-   },
-   "finale": [
-    "L'imperatore guarda la corona finta, sbadiglia e la scambia per quella vera. {A} non obietta.",
-    "{A} lancia la corona al vento, ricade sull'ultimo rivale che la riporta inchinandosi."
-   ]
-  },
-  "Il Gomitolo di Lana": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} lancia il gomitolo: i gatti dell'arena si aggrovigliano tra i piedi dei gladiatori.",
-     "Il filo di {A} fa un giro intorno alle caviglie di tre gladiatori: capitombolo a tre."
-    ],
-    "perde": [
-     "La nonna di un tifoso chiede il gomitolo a {A} per un calzino e se lo porta via."
-    ],
-    "ferito": [
-     "{A} si annoda nella lana come un pacco: si muove a piccoli salti."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "I leoni fiutano il gomitolo di {A}: invadono il campo e il campione sale su una colonna.",
-     "{A} fa girare il filo intorno al campione, che si trova con le gambe unite come un bambino."
-    ],
-    "perde": [
-     "Il campione ci fa un gilè con la lana di {A} e lo indossa. Caldo ma elegante."
-    ],
-    "ferito": [
-     "Il filo si arrotola al pollice di {A}, che diventa viola come una melanzana."
-    ],
-    "male": [
-     "Il gomitolo rotola fino alle stalle: i muli hanno freddo, e {A} si mette a fare calzini per tutti."
-    ]
-   },
-   "finale": [
-    "L'ultimo rivale avvolto come un salame di lana si arrende: {A} ha la corona.",
-    "Il gomitolo di {A} finisce tra i leoni: il rivale, che teme i gattoni, scappa in tribuna."
    ]
   },
   "Il Mestolo Bucato": {
@@ -3238,108 +2592,6 @@ window.SG_ASTA_GLADIATORI = {
     "{A} sgocciola minestra dal mestolo sulla sabbia: l'ultimo rivale scivola fino al cancello ed esce."
    ]
   },
-  "Una Fila di Salsicce": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} lancia la fila di salsicce come un lazo: i gladiatori, affamati, ci si legano da soli.",
-     "Le salsicce di {A} chiamano tutti i cani di Roma, che travolgono i gladiatori scodinzolando."
-    ],
-    "perde": [
-     "Un cagnolino determinato strappa a {A} la prima salsiccia e scappa con tutta la fila."
-    ],
-    "ferito": [
-     "{A} si arrotola nelle salsicce e finisce con la tunica profumata di grigliata per giorni."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "Il campione, senza colazione, vede le salsicce di {A} e si arrende in cambio di tre.",
-     "{A} fa volare le salsicce e il cane del campione porta il padrone dietro al guinzaglio."
-    ],
-    "perde": [
-     "Il campione si mette le salsicce di {A} al collo come una sciarpa e va a cena."
-    ],
-    "ferito": [
-     "Un bulldog salta per la salsiccia e prende per sbaglio la tunica di {A}: orlo a brandelli."
-    ],
-    "male": [
-     "I cani di corte seguono {A} fino alle stalle: là restano tutti, con la paletta in mano."
-    ]
-   },
-   "finale": [
-    "L'ultimo rivale segue le salsicce a naso in su e inciampa. {A} le alza come una coppa.",
-    "Le salsicce si attorcigliano al collo dell'imperatore, che ride e dà a {A} corona e pranzo."
-   ]
-  },
-  "Una Cipolla": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} taglia la cipolla: i gladiatori di casa scoppiano a piangere e si abbracciano.",
-     "Il primo gladiatore in lacrime racconta a {A} della sua ex, e il resto della squadra ascolta."
-    ],
-    "perde": [
-     "La cuoca del campo sequestra la cipolla a {A}: manca il soffritto."
-    ],
-    "ferito": [
-     "La cipolla pizzica gli occhi di {A}: per un quarto d'ora si combatte a occhi chiusi."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "Il campione annusa la cipolla di {A}, pensa al padre e rimanda la sfida tra i singhiozzi.",
-     "{A} porge una fetta: il campione lacrima, chiede un fazzoletto e va dalla mamma."
-    ],
-    "perde": [
-     "Il campione morde la cipolla di {A} come una mela, ringrazia e butta la buccia."
-    ],
-    "ferito": [
-     "Il succo di cipolla sulle mani di {A}: ogni carezza al naso è un pianto."
-    ],
-    "male": [
-     "Il campione è raffreddato e la cipolla non la sente: {A} va a tagliare carote per quaranta cavalli."
-    ]
-   },
-   "finale": [
-    "L'ultimo rivale piange tanto che non vede dove va, esce dal campo e perde: vince {A}!",
-    "{A} alza la cipolla: il rivale, per non piangere davanti a tutti, preferisce arrendersi."
-   ]
-  },
-  "Il Formaggio Stagionato": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} scarta il formaggio: la puzza arriva al primo cancello e i gladiatori scappano dal secondo.",
-     "{A} lancia il formaggio in discesa: la forma rotola e fa strike tra i gladiatori."
-    ],
-    "perde": [
-     "Un topo grosso come un cane ruba il formaggio a {A} e se lo trascina nel buco."
-    ],
-    "ferito": [
-     "{A} porta il formaggio sotto l'ascella tutta la mattina: ora nessuno si siede vicino."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "Il formaggio di {A} puzza tanto che il campione molla l'arma per tapparsi il naso e fugge.",
-     "{A} fa rotolare il formaggio: il campione ci salta sopra come su una botte e finisce nella fontana."
-    ],
-    "perde": [
-     "Il campione, gente di montagna, divora il formaggio di {A} in due bocconi e ringrazia."
-    ],
-    "ferito": [
-     "La forma di formaggio torna indietro e passa sull'alluce di {A}: ora si cammina zoppicando."
-    ],
-    "male": [
-     "L'arbitro dice che il formaggio puzza troppo per l'arena: {A} va a stagionarsi nelle stalle."
-    ]
-   },
-   "finale": [
-    "L'ultimo rivale scappa dall'odore tra le risate: l'arena, a naso tappato, acclama {A} campione.",
-    "Il formaggio di {A} rotola fuori dal cancello e l'ultimo rivale, ghiottissimo, lo insegue. Vittoria!"
-   ]
-  },
   "Lo Strofinaccio Bagnato": {
    "tag": "r",
    "ingresso": {
@@ -3372,40 +2624,6 @@ window.SG_ASTA_GLADIATORI = {
    "finale": [
     "Uno schiocco così forte che l'ultimo rivale scatta verso casa senza voltarsi. {A} ha la corona.",
     "{A} sventola lo strofinaccio: il popolo lo imita coi fazzoletti e la festa esplode."
-   ]
-  },
-  "L'Uovo Sodo": {
-   "tag": "",
-   "ingresso": {
-    "ok": [
-     "{A} finge che l'uovo sia crudo e lo agita: i gladiatori fanno spazio per non sporcarsi.",
-     "L'uovo di {A} rotola: il primo gladiatore fa il funambolo per non schiacciarlo."
-    ],
-    "perde": [
-     "Un gladiatore affamato ingoia l'uovo di {A} in un boccone e si scusa a bocca piena."
-    ],
-    "ferito": [
-     "{A} si siede per sbaglio sull'uovo: un quarto d'ora a togliere i gusci dalla tunica."
-    ]
-   },
-   "campione": {
-    "ok": [
-     "{A} finge di lanciare l'uovo crudo: il campione, vanitoso, fugge per salvare il pettine.",
-     "Il campione inciampa sull'uovo di {A}, che resiste benissimo. Lui no."
-    ],
-    "perde": [
-     "Il campione sbuccia l'uovo di {A}, mette un pizzico di sale e lo mangia."
-    ],
-    "ferito": [
-     "L'uovo rimbalza sul naso di {A}, che diventa rosso e tondo come un pomodorino."
-    ],
-    "male": [
-     "Il campione scopre che l'uovo è sodo e manda {A} a contare le altre uova nel pollaio."
-    ]
-   },
-   "finale": [
-    "L'ultimo rivale scivola sul guscio e {A} vince senza fare altro. Gloria all'uovo!",
-    "Il rivale crede che l'uovo sia crudo: si arrende pur di non sporcarsi l'elmo. Vince {A}!"
    ]
   },
   "Lo Scudo di Achille": {
@@ -3471,39 +2689,6 @@ window.SG_ASTA_GLADIATORI = {
     ],
     "male": [
      "L'armatura pesa più della barca: si affonda insieme, e il regolamento manda {A} a spalare letame."
-    ]
-   }
-  },
-  "Il Cavallo di Troia Tascabile": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "Ruggiti vicini: {A} si infila nel cavallo di legno e il branco, credendolo un giocattolo, passa oltre.",
-     "Dal finestrino del cavallo di legno {A} lancia due salsicce: il branco scorda la caccia."
-    ],
-    "perde": [
-     "Un bambino sugli spalti vuole il cavallino di Troia: l'imperatore ordina di consegnarglielo, e {A} esegue."
-    ],
-    "ferito": [
-     "Il cavallo è tascabile davvero: {A} ci sta a metà e ne esce con le ginocchia al mento."
-    ],
-    "male": [
-     "Il cavallo di legno passa per una mascotte e finisce in scuderia: {A}, lì dentro, fa il turno della biada."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "La nave cola a picco, il cavallo di legno galleggia: {A} lo cavalca come un puledro fino al traguardo.",
-     "I rivali issano a bordo il cavallino come un regalo: sbuca {A}, urla «sorpresa!» e loro si tuffano."
-    ],
-    "perde": [
-     "Il cavallo di Troia beve dal portello e va a fondo: {A} esce in tempo e gli fa il saluto militare."
-    ],
-    "ferito": [
-     "Nel cavallo di legno si beccheggia: {A} scende verde come un'oliva e barcolla."
-    ],
-    "male": [
-     "Il cavallo si arena sulla sabbia delle stalle: i cavalli veri lo annusano e {A} deve strigliarli tutti."
     ]
    }
   },
@@ -3771,39 +2956,6 @@ window.SG_ASTA_GLADIATORI = {
     ]
    }
   },
-  "La Zattera Corazzata": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "Sulla sabbia la zattera fa da muretto: {A} ci si siede dietro e aspetta che il branco si annoi.",
-     "{A} spinge la zattera come uno slittino e passa in mezzo alle belve, più veloce del pensiero."
-    ],
-    "perde": [
-     "Trascinata sulla sabbia, la zattera perde un tronco al metro: di lei restano due chiodi per {A}."
-    ],
-    "ferito": [
-     "Spingere la zattera sulla sabbia è un lavoraccio: {A} ha la schiena a fisarmonica."
-    ],
-    "male": [
-     "La zattera sulla sabbia non si muove di un dito: {A} lascia perdere e va a portare il fieno."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "La zattera corazzata è fatta per questo: {A} la guida tra le navi come una papera in uno stagno.",
-     "Speronata sulla zattera: la nave nemica si rompe il naso e {A} non versa una goccia dal bicchiere."
-    ],
-    "perde": [
-     "La corazza della zattera pesa: affonda un pezzo alla volta, {A} salta su un barile vicino."
-    ],
-    "ferito": [
-     "La zattera dondola senza sosta: {A} scende e cammina come un marinaio dopo un anno di mare."
-    ],
-    "male": [
-     "La zattera si incastra nel canale di scolo delle stalle: visto che è già lì, {A} pulisce."
-    ]
-   }
-  },
   "Lo Scudo di Capitan America": {
    "tag": "",
    "leoni": {
@@ -3900,39 +3052,6 @@ window.SG_ASTA_GLADIATORI = {
     ],
     "male": [
      "La palizzata si ripiega sull'albero, la vela cade addosso a {A} e la punizione è lavare le selle."
-    ]
-   }
-  },
-  "La Rete Elastica Gigante": {
-   "tag": "r",
-   "leoni": {
-    "ok": [
-     "Un leone si lancia contro {A}, sbatte nella rete elastica gigante e torna al punto di partenza. ¦ Vuole rifarlo.",
-     "I leoni scoprono che sulla rete elastica gigante si salta: si scordano di {A} e fanno le capriole."
-    ],
-    "perde": [
-     "I leoni saltano così tanto sulla rete elastica che la bucano: {A} raccoglie solo un elastico molle."
-    ],
-    "ferito": [
-     "Per provare la rete elastica {A} fa un salto solo, rimbalza fino ai piccioni e scende con un sandalo in meno."
-    ],
-    "male": [
-     "{A} inciampa sulla propria rete elastica e rimbalza oltre il muro. Atterraggio: letamaio delle stalle. ¦ Morbido."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "Le barche rivali finiscono nella rete elastica gigante di {A} e vengono rispedite dall'altra parte.",
-     "Uno spintone butta giù {A}: la rete elastica rilancia subito a bordo, con un pesce in braccio."
-    ],
-    "perde": [
-     "La rete elastica lancia via una barca con tanto slancio che parte pure la rete. {A} la vede volare."
-    ],
-    "ferito": [
-     "{A} rimbalza sulla rete elastica ogni volta che passa un'onda: ora ha il mal di mare anche da fermi."
-    ],
-    "male": [
-     "La rete elastica si impiglia nell'ancora e rovescia la barca: {A} nuota a riva e va a spalare stalle."
     ]
    }
   },
@@ -4068,39 +3187,6 @@ window.SG_ASTA_GLADIATORI = {
     ]
    }
   },
-  "La Torretta di Marmo": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "Dalla torretta di marmo il leone sembra un micetto: {A} gli fa «pss pss» e lui fa le fusa.",
-     "Le unghie scivolano sul marmo liscio: il leone ci prova tre volte e {A} applaude dalla finestrella."
-    ],
-    "perde": [
-     "Arrivano quelli dei monumenti, dichiarano la torretta un reperto e la recintano: {A} deve uscire."
-    ],
-    "ferito": [
-     "{A} scende dalla torretta di marmo liscio con un tuffo involontario: gomito verde di muschio."
-    ],
-    "male": [
-     "La torretta di marmo si inclina come la torre di Pisa: {A} scivola fino nel secchio della stalla."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "La torretta di marmo fa da zavorra alla nave: mentre tutte ondeggiano, {A} beve un succo senza versarlo.",
-     "La nave nemica sbatte sul marmo e si accartoccia come carta: {A} dentro legge il giornale del giorno."
-    ],
-    "perde": [
-     "Il marmo pesa come un tempio: la torretta sfonda il ponte e va a fondo, {A} salta sulla barca accanto."
-    ],
-    "ferito": [
-     "La nave sbanda sotto il peso del marmo: {A} rotola tre volte e si alza con la testa che gira."
-    ],
-    "male": [
-     "Il marmo affonda la barca e l'arena vuole il conto: {A} lo paga rastrellando paglia."
-    ]
-   }
-  },
   "Il Guscio di Tartaruga Gigante": {
    "tag": "",
    "leoni": {
@@ -4167,39 +3253,6 @@ window.SG_ASTA_GLADIATORI = {
     ]
    }
   },
-  "Il Fossato Portatile": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "{A} stende il telo, lo riempie d'acqua: i leoni, che odiano bagnarsi, restano sull'altra riva.",
-     "Il leone mette una zampa nel fossato, la ritira schifato e se la asciuga per mezz'ora, via da {A}."
-    ],
-    "perde": [
-     "Il telo del fossato si buca, l'acqua scappa nella sabbia e {A} resta davanti a una pozza di fango."
-    ],
-    "ferito": [
-     "{A} riempie il fossato con trenta secchi d'acqua: le braccia adesso toccano terra."
-    ],
-    "male": [
-     "{A} scivola nel proprio fossato e ne esce color fango: l'arbitro assegna le mangiatoie da lavare."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "Intorno c'è già acqua: {A} usa il telo del fossato come un sacco e ci raccoglie i remi nemici.",
-     "{A} stende il telo del fossato sul ponte: raccoglie ogni spruzzo e la barca resta asciutta."
-    ],
-    "perde": [
-     "Il telo si gonfia al vento e se ne va a vela per conto suo. {A} resta a guardare l'orizzonte."
-    ],
-    "ferito": [
-     "Il telo del fossato si attorciglia alle gambe: {A} cade di sedere e il ponte è durissimo."
-    ],
-    "male": [
-     "Più acqua nel fossato, più acqua in barca: si affonda, e {A} finisce al lavatoio dei cavalli."
-    ]
-   }
-  },
   "L'Armatura del Gladiatore Invisibile": {
    "tag": "",
    "leoni": {
@@ -4233,105 +3286,6 @@ window.SG_ASTA_GLADIATORI = {
     ]
    }
   },
-  "Il Ponte Levatoio": {
-   "tag": "r",
-   "leoni": {
-    "ok": [
-     "Le belve partono di corsa, {A} tira le catene: il ponte si alza al momento giusto e loro restano giù.",
-     "Il ponte levatoio cigola così forte che il branco si tappa le orecchie e {A} può passare in pace."
-    ],
-    "perde": [
-     "Le catene arrugginite si spezzano: il ponte crolla e diventa la nuova passerella dell'arena. {A} saluta."
-    ],
-    "ferito": [
-     "{A} tira la catena del ponte con tutte le forze: ora ha le mani piene di ruggine e di calli."
-    ],
-    "male": [
-     "Il ponte si alza dalla parte sbagliata e scaraventa {A} nel fieno, dove aspetta un forcone."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "{A} abbassa il ponte levatoio: la nave nemica ci sale come su uno scivolo e vola dall'altra parte.",
-     "Il rostro nemico arriva: {A} alza il ponte e la nave nemica ci sbatte, tornando indietro."
-    ],
-    "perde": [
-     "Il ponte levatoio pesa troppo per la nave: va giù in acqua e lì resta, mentre {A} salta su un'altra."
-    ],
-    "ferito": [
-     "Il ponte si alza di colpo con {A} sopra: un salto che lascia il mal di mare per tutta la gara."
-    ],
-    "male": [
-     "La manovella del ponte si inceppa e la nave di {A} esce dall'arena: subito secchio e cavalli."
-    ]
-   }
-  },
-  "L'Aquila Imperiale sull'Elmo": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "Il branco vede l'aquila dell'impero, si mette sull'attenti e {A} passa come un generale.",
-     "L'aquila sull'elmo fissa il leone capo senza battere ciglio: lui abbassa lo sguardo e {A} va avanti."
-    ],
-    "perde": [
-     "L'aquila si stacca dall'elmo di {A}, rotola nella sabbia e un collezionista la mette in vetrina."
-    ],
-    "ferito": [
-     "L'aquila imperiale è in bronzo pieno: {A} ha il collo da tartaruga per tutta la giornata."
-    ],
-    "male": [
-     "L'aquila di bronzo pesa tanto che {A} guarda solo per terra e cammina dritto fino alla stalla."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "La nave nemica vede l'aquila sull'elmo, crede sia la flotta imperiale e ammaina la vela davanti a {A}.",
-     "{A} si alza a prua con l'aquila che luccica: i rematori rivali si inchinano e perdono il ritmo."
-    ],
-    "perde": [
-     "Un gabbiano scambia l'aquila per un rivale, la stacca dall'elmo e la porta via. {A} saluta."
-    ],
-    "ferito": [
-     "Il vento prende le ali dell'aquila e tira l'elmo: {A} ha il collo che fa crac."
-    ],
-    "male": [
-     "L'aquila si impiglia alla vela e trascina {A} in mare: ripescaggio e una vita da stalle."
-    ]
-   }
-  },
-  "Gli Schinieri Alati di Mercurio": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "Con gli schinieri alati di Mercurio {A} schizza qua e là: al leone gira la testa e si sdraia.",
-     "Un balzo con gli schinieri alati e {A} atterra in braccio a una zia: il leone non osa disturbarla."
-    ],
-    "perde": [
-     "Gli schinieri alati di Mercurio si staccano e volano via da soli: {A} resta a piedi nudi a guardare il cielo."
-    ],
-    "ferito": [
-     "Gli schinieri alati non hanno il freno: {A} atterra di pancia nella sabbia e ne sputa ancora."
-    ],
-    "male": [
-     "Un salto troppo lungo: gli schinieri alati portano {A} nelle stalle, e lo stalliere offre un secchio."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "Gli schinieri alati di Mercurio fanno saltare {A} di barca in barca, senza bagnare nemmeno un alluce.",
-     "La nave affonda, {A} apre le alette degli schinieri e scende piano sulla nave accanto, con un inchino."
-    ],
-    "perde": [
-     "Gli schinieri alati prendono un colpo d'acqua, si offendono e tornano da Mercurio senza {A}."
-    ],
-    "ferito": [
-     "Gli schinieri alati fanno tre capriole di troppo: {A} atterra sul ponte con le gambe di gelatina."
-    ],
-    "male": [
-     "Il salto degli schinieri alati va lungo, lungo: {A} atterra nel cortile delle stalle, e lì resta."
-    ]
-   }
-  },
   "Lo Scudo Grande come una Porta": {
    "tag": "",
    "leoni": {
@@ -4362,39 +3316,6 @@ window.SG_ASTA_GLADIATORI = {
     ],
     "male": [
      "Lo spioncino dello scudo fa acqua e {A} va giù: nuota fino al canale che passa dietro le stalle."
-    ]
-   }
-  },
-  "La Nave Rompighiaccio": {
-   "tag": "r",
-   "leoni": {
-    "ok": [
-     "Sulla sabbia la rompighiaccio non va, ma fa da casa: {A} chiude il portellone e legge il giornale.",
-     "Dal ponte della rompighiaccio {A} fa ululare la sirena: il branco scappa a orecchie basse."
-    ],
-    "perde": [
-     "La nave rompighiaccio si impantana e un oste ci apre una trattoria: {A} resta senza."
-    ],
-    "ferito": [
-     "Sulla sabbia la nave si inclina e la scaletta crolla: {A} scende di sedere e zoppica."
-    ],
-    "male": [
-     "La nave ferma sulla sabbia diventa un fienile: a bordo {A} si ritrova col forcone in mano."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "Arena allagata: la rompighiaccio avanza, le barche si aprono come il mare e {A} passa suonando la sirena.",
-     "Nessuno speronamento riesce a graffiare la prua: {A} dal timone fa ciao alle barchette."
-    ],
-    "perde": [
-     "La nave è troppo grande: si incastra tra due spalti e resta lì come un ponte. {A} scende a nuoto."
-    ],
-    "ferito": [
-     "La sirena della nave suona accanto all'orecchio di {A}: ronzio fino a sera."
-    ],
-    "male": [
-     "La nave rompe il muro dell'arena e va dritta nelle stalle: {A} al timone paga il danno a colpi di pala."
     ]
    }
   },
@@ -4464,36 +3385,399 @@ window.SG_ASTA_GLADIATORI = {
     ]
    }
   },
-  "Il Bunker di Sabbia Bagnata": {
+  "L'Armatura del Cavaliere": {
    "tag": "",
    "leoni": {
     "ok": [
-     "Il branco arriva: {A} è già nel bunker di sabbia e i leoni camminano sopra senza sospettare niente.",
-     "Il leone annusa il bunker, sente solo sabbia bagnata e va a cercare qualcosa di più buono di {A}."
+     "Un leone si avvicina, la visiera dell'armatura cade di botto: clang! Il leone si spaventa e lascia stare {A}.",
+     "I leoni annusano l'armatura del cavaliere, sentono solo ferro vecchio e lasciano in pace {A}."
     ],
     "perde": [
-     "Il sole asciuga il bunker e crolla in un mucchietto: {A} esce dalla sabbia a testa alta."
+     "Per scappare dai leoni {A} sguscia fuori dall'armatura, che resta in piedi a fare la guardia da sola."
     ],
     "ferito": [
-     "{A} scava il bunker in fretta senza paletta e ora ha le unghie che fanno male."
+     "Davanti ai leoni cade la visiera: {A} cammina alla cieca e sbatte il naso dentro l'armatura."
     ],
     "male": [
-     "Il bunker crolla con un leone sopra: {A} fugge tra i sacchi di avena e resta a spostarli."
+     "Davanti ai leoni l'armatura si blocca tutta: {A} non muove un passo. Ritiro dalla gara e scopa in mano."
     ]
    },
    "navale": {
     "ok": [
-     "La marea sale piano: il bunker resiste, {A} ci sta in cima come su un'isola e nessuna nave arriva.",
-     "Speroni contro il bunker: si piantano nella sabbia bagnata come chiodi e {A} saluta."
+     "L'armatura cigola a ogni urto: i rivali credono di aver spaccato la barca e scappano. {A} resta a galla.",
+     "Arriva un'ondata: {A} chiude la visiera dell'armatura come una finestra e l'acqua resta fuori."
     ],
     "perde": [
-     "La marea scioglie il bunker come un castello di bambini: {A} sale su una barca di passaggio."
+     "L'armatura del cavaliere fa colare a picco la barca: {A} la sfila, e quella resta sul fondo ad arrugginire."
     ],
     "ferito": [
-     "{A} si risveglia nel bunker con l'acqua al naso e la sabbia in ogni piega."
+     "Uno schizzo basta: l'armatura si arrugginisce e {A} resta a braccia aperte, come uno spaventapasseri."
     ],
     "male": [
-     "L'acqua riempie il bunker: {A} sbuca dallo scarico, che finisce nelle stalle. Benvenuti."
+     "L'armatura si inchioda a metà remata: la barca di {A} va alla deriva fino alle stalle, e lì resta."
+    ]
+   }
+  },
+  "La Sfera di Vetro Infrangibile": {
+   "tag": "",
+   "leoni": {
+    "ok": [
+     "{A} rotola nella sfera di vetro come un criceto: i leoni inseguono la palla finché hanno il fiatone.",
+     "Il leone lecca la sfera di vetro e ci lascia un bacione: da dentro {A} saluta con la manina."
+    ],
+    "perde": [
+     "Un mago riconosce la sua sfera di vetro, la lucida, se la mette sotto braccio e saluta {A}."
+    ],
+    "ferito": [
+     "Il leone spinge la sfera di vetro giù per la discesa: {A} esce con la testa che gira come una lavatrice."
+    ],
+    "male": [
+     "La sfera di vetro rotola fuori dall'arena e si apre nel letame: {A} esce e trova subito un forcone."
+    ]
+   },
+   "navale": {
+    "ok": [
+     "La sfera di vetro galleggia come una boa: le navi si scontrano intorno e {A} si gode lo spettacolo.",
+     "{A} rotola sull'acqua nella sfera di vetro e passa tra le navi come un pallone: nemmeno una goccia."
+    ],
+    "perde": [
+     "Una nave centra la sfera di vetro, che si apre in due e va a fondo: {A} finisce la battaglia a nuoto."
+    ],
+    "ferito": [
+     "Il sole picchia sulla sfera di vetro in mezzo all'acqua: {A} esce con l'abbronzatura a righe."
+    ],
+    "male": [
+     "La sfera si appanna e {A} rotola fuori dal campo di gara: squalifica, con un porcile da lucidare."
+    ]
+   }
+  },
+  "Lo Scudo Magnetico": {
+   "tag": "r",
+   "leoni": {
+    "ok": [
+     "Lo scudo magnetico attira il cancello di ferro, che si chiude in faccia ai leoni: {A} saluta di là.",
+     "Volano sullo scudo magnetico padelle e coperchi dalle bancarelle: che baccano, i leoni scappano da {A}."
+    ],
+    "perde": [
+     "Lo scudo magnetico si incolla al cancello e non viene più via: {A} lo lascia lì a fermare i leoni."
+    ],
+    "ferito": [
+     "Il collare del leone resta attaccato allo scudo magnetico: {A} fa un'ora di tira e molla. Addio braccia."
+    ],
+    "male": [
+     "Lo scudo magnetico attira in arena tutti i forconi delle stalle: {A} deve riportarli, e resta lì a usarli."
+    ]
+   },
+   "navale": {
+    "ok": [
+     "Lo scudo magnetico sfila i chiodi alla nave nemica, che diventa un mucchio di assi: {A} rema oltre.",
+     "Con lo scudo magnetico {A} aggancia l'ancora dei rivali: girano in tondo come sulla giostra."
+    ],
+    "perde": [
+     "Lo scudo magnetico si incolla alla chiglia di una nave nemica, che se ne va: {A} resta senza scudo."
+    ],
+    "ferito": [
+     "In piena battaglia lo scudo magnetico strappa le fibbie a tutta la flotta: {A} ne esce col naso ammaccato."
+    ],
+    "male": [
+     "Lo scudo magnetico di {A} si attacca al cancello delle stalle e tira lì la barca: si scende e si spala."
+    ]
+   }
+  },
+  "Il Mantello dell'Invisibilità": {
+   "tag": "",
+   "leoni": {
+    "ok": [
+     "{A} sparisce nel mantello dell'invisibilità: il leone annusa l'aria, non trova nessuno e se ne va.",
+     "Spuntano solo i piedi dal mantello dell'invisibilità di {A}: il leone ci fa amicizia e li segue docile."
+    ],
+    "perde": [
+     "{A} appoggia il mantello dell'invisibilità un attimo: adesso non lo trova più nessuno."
+    ],
+    "ferito": [
+     "Il leone non vede il mantello dell'invisibilità e ci si siede sopra con {A} sotto: che formicolio."
+    ],
+    "male": [
+     "Uno stalliere inciampa nel mantello dell'invisibilità: {A} paga il secchio rotto con un mese di stalle."
+    ]
+   },
+   "navale": {
+    "ok": [
+     "I rivali vedono una barca vuota che rema da sola, gridano al fantasma e {A} la porta in porto.",
+     "Col mantello dell'invisibilità {A} sposta il timone nemico: le due navi si speronano tra loro."
+    ],
+    "perde": [
+     "Un colpo di vento porta via il mantello dell'invisibilità di {A}: dove sia finito, non si vede."
+    ],
+    "ferito": [
+     "Il mantello dell'invisibilità lascia fuori i piedi: un rematore pesta quelli di {A}. Ahi le dita."
+    ],
+    "male": [
+     "Col mantello nessuno vede {A}, neanche i giudici: gara persa per assenza, e c'è da mungere le capre."
+    ]
+   }
+  },
+  "L'Armatura del Samurai": {
+   "tag": "",
+   "leoni": {
+    "ok": [
+     "{A} esce con l'armatura del samurai e la maschera coi baffi: il leone si ferma, fa retromarcia e si nasconde.",
+     "Il leone vede l'armatura del samurai, gli tremano le zampe e offre a {A} il suo osso preferito."
+    ],
+    "perde": [
+     "Un regista vuole l'armatura del samurai, la compra al volo e {A} se la toglie davanti ai leoni."
+    ],
+    "ferito": [
+     "{A} fa l'inchino ai leoni con l'armatura del samurai e la schiena resta piegata come una L."
+    ],
+    "male": [
+     "Per allacciare l'armatura del samurai ci vogliono due ore: {A} salta il turno e va a strigliare gli asini."
+    ]
+   },
+   "navale": {
+    "ok": [
+     "La nave nemica vede l'armatura del samurai a prua e fa dietrofront: {A} attraversa l'arena senza una goccia.",
+     "{A} fa un grido da samurai, i rivali lasciano i remi e si buttano in acqua da soli. ¦ Che armatura."
+    ],
+    "perde": [
+     "L'armatura del samurai pesa troppo e la barca va giù: {A} la butta in acqua un pezzo alla volta."
+    ],
+    "ferito": [
+     "Un'ondata riempie l'armatura del samurai: {A} scende dalla barca facendo ciaf a ogni passo."
+    ],
+    "male": [
+     "L'armatura del samurai si impiglia in tutti i remi della barca: squalifica, e {A} va a spalare."
+    ]
+   }
+  },
+  "Il Carapace del Granchio Gigante": {
+   "tag": "",
+   "leoni": {
+    "ok": [
+     "{A} si chiude nel carapace e cammina di lato: i leoni non capiscono dove vada e si arrendono.",
+     "Il leone dà una zampata al carapace, si spunta un'unghia e corre a farsela limare: {A} passa."
+    ],
+    "perde": [
+     "Un cuoco riconosce il carapace del granchio gigante: lo porta in cucina per la zuppa e saluta {A}."
+    ],
+    "ferito": [
+     "A forza di camminare di lato nel carapace, {A} ora non sa più andare dritto."
+    ],
+    "male": [
+     "{A} si incastra nel carapace coi leoni intorno: la giuria fa rotolare tutto fino alle stalle. Turno di notte."
+    ]
+   },
+   "navale": {
+    "ok": [
+     "Il carapace si ribalta e diventa una barchetta: {A} ci sta dentro e galleggia tra le navi che si scontrano.",
+     "Una nave sperona il carapace del granchio: la prua si ammacca, {A} nemmeno se ne accorge."
+    ],
+    "perde": [
+     "Il carapace sente aria di casa: alla prima onda scivola in acqua, e {A} fa ciao con la mano."
+    ],
+    "ferito": [
+     "Il carapace galleggia rovesciato e {A} ci gira sopra come una trottola: ora ha un bel mal di mare."
+    ],
+    "male": [
+     "Il carapace pesa come un armadio e la barca di {A} va giù: fuori dai Giochi, benvenute stalle."
+    ]
+   }
+  },
+  "La Cupola di Bronzo": {
+   "tag": "r",
+   "leoni": {
+    "ok": [
+     "{A} si chiude sotto la cupola di bronzo: il leone la colpisce, fa DONG e scappa con le orecchie basse.",
+     "Il leone si sdraia sulla cupola di bronzo calda di sole e schiaccia un pisolino: {A} esce piano."
+    ],
+    "perde": [
+     "Un campanaro scambia la cupola di bronzo di {A} per la sua campana e la issa in cima alla torre."
+    ],
+    "ferito": [
+     "Il leone suona la cupola di bronzo come un gong: a {A} fischiano le orecchie fino a sera."
+    ],
+    "male": [
+     "La cupola di bronzo rotola nel letame: per riaverla {A} spala tutta la stalla, e la gara va avanti."
+    ]
+   },
+   "navale": {
+    "ok": [
+     "La cupola di bronzo capovolta fa da barca: {A} ci si accomoda dentro e respinge le navi a colpi di DONG.",
+     "La cupola di bronzo fa DONG quando un rivale la sperona: i suoi rematori mollano tutto e {A} passa."
+    ],
+    "perde": [
+     "La cupola di bronzo è pesantissima: {A} esce da sotto e la vede scendere fino in fondo."
+    ],
+    "ferito": [
+     "Al sole la cupola di bronzo diventa un forno: {A} esce che sembra un pollo arrosto."
+    ],
+    "male": [
+     "La cupola di bronzo affonda la barca: {A} risale, riceve uno strofinaccio e va a lucidare i secchi."
+    ]
+   }
+  },
+  "La Tuta da Palombaro": {
+   "tag": "",
+   "leoni": {
+    "ok": [
+     "{A} esce in tuta da palombaro: il leone crede sia un marziano e corre a nascondersi dietro la mamma.",
+     "I leoni bussano sul casco della tuta da palombaro: da dentro {A} non risponde, e vanno a fare merenda."
+    ],
+    "perde": [
+     "Un pescatore offre tutto il pesce per la tuta da palombaro: {A} la sfila e resta con le sardine."
+    ],
+    "ferito": [
+     "Con la tuta da palombaro sulla sabbia {A} scappa al rallentatore e si stira una coscia."
+    ],
+    "male": [
+     "Con la tuta da palombaro {A} è così lento che il cancello si chiude: resta aperto solo quello delle stalle."
+    ]
+   },
+   "navale": {
+    "ok": [
+     "La barca affonda: {A} in tuta da palombaro passeggia sul fondo ed esce dall'altra parte fischiettando.",
+     "Con la tuta da palombaro {A} fa il solletico da sotto alle barche nemiche: si rovesciano dal ridere."
+    ],
+    "perde": [
+     "La tuta da palombaro si gonfia d'aria e parte verso il cielo: {A} ne esce giusto in tempo."
+    ],
+    "ferito": [
+     "Il casco del palombaro si appanna e si riempie d'acqua: {A} esce con le orecchie tappate."
+    ],
+    "male": [
+     "{A} cammina sul fondo in tuta da palombaro e riemerge a sera: gara finita, restano i secchi."
+    ]
+   }
+  },
+  "L'Elmo col Pennacchio Infuocato": {
+   "tag": "r",
+   "leoni": {
+    "ok": [
+     "{A} scuote l'elmo col pennacchio in fiamme: i leoni fanno un passo indietro, poi dieci, poi tornano a casa.",
+     "Fa fresco: i leoni si stendono al calduccio intorno al pennacchio infuocato, e {A} se ne va in punta di piedi."
+    ],
+    "perde": [
+     "Un ambulante vede il pennacchio infuocato, si prende l'elmo per cuocere le salsicce e {A} lo saluta."
+    ],
+    "ferito": [
+     "Il pennacchio affumica {A} mentre scappa: ora ha una tosse da camino e l'elmo ancora acceso."
+    ],
+    "male": [
+     "Il pennacchio dà fuoco alla paglia dei leoni: {A} finisce alle stalle a portare paglia nuova, a mano."
+    ]
+   },
+   "navale": {
+    "ok": [
+     "Il pennacchio infuocato fa da faro: i rivali credono sia il porto, virano via e {A} non si bagna.",
+     "I rivali vedono le fiamme sulla barca di {A}, pensano che stia per scoppiare e remano via di gran carriera."
+    ],
+    "perde": [
+     "Un'onda spegne il pennacchio con un grande psss, e l'elmo di {A} va giù in mezzo al vapore."
+    ],
+    "ferito": [
+     "L'acqua spegne il pennacchio e il fumo nero va tutto in faccia a {A}: occhi che lacrimano."
+    ],
+    "male": [
+     "Col pennacchio {A} dà fuoco alla vela della propria barca: per punizione, lucidare le lanterne delle stalle."
+    ]
+   }
+  },
+  "La Corazza di Ercole": {
+   "tag": "",
+   "leoni": {
+    "ok": [
+     "I leoni contano i muscoli sulla corazza di Ercole di {A}, si guardano e decidono di mettersi a dieta.",
+     "Il leone tasta la corazza di Ercole, crede che {A} sia in palestra da anni e gli chiede consigli."
+    ],
+    "perde": [
+     "Un atleta nota i muscoli della corazza di Ercole e la porta in palestra: {A} non la rivede."
+    ],
+    "ferito": [
+     "La corazza di Ercole è enorme: {A} si gira e lei no. A forza di guardare indietro, ecco il torcicollo."
+    ],
+    "male": [
+     "La corazza di Ercole scivola fino ai piedi: {A} saltella come in un sacco fino al secchio della stalla."
+    ]
+   },
+   "navale": {
+    "ok": [
+     "La corazza di Ercole è così grande che {A} ci sta dentro come in una barchetta e naviga senza schizzi.",
+     "Davanti ai pettorali della corazza di Ercole, i rivali lasciano i remi e passano dalla parte di {A}."
+    ],
+    "perde": [
+     "Un'onda entra dal collo della corazza di Ercole, la gonfia e se la porta via: {A} resta in canottiera."
+    ],
+    "ferito": [
+     "Reggendo la corazza di Ercole per non bagnarla, {A} ha le braccia che tremano come un budino."
+    ],
+    "male": [
+     "La corazza di Ercole si riempie d'acqua e trascina la barca giù: {A} va a pulire le stalle, gocciolando."
+    ]
+   }
+  },
+  "Lo Scudo Girevole": {
+   "tag": "",
+   "leoni": {
+    "ok": [
+     "{A} fa girare lo scudo girevole: il leone lo segue con gli occhi e si siede, ipnotizzato.",
+     "Il leone sale sullo scudo di {A}, che gira come una giostra: scende felice e vuole un altro giro."
+    ],
+    "perde": [
+     "Lo scudo girevole di {A} prende velocità, si alza come un frisbee e sparisce oltre gli spalti."
+    ],
+    "ferito": [
+     "{A} fissa lo scudo girevole per tutta la prova: ora l'arena gira e le gambe vanno a spasso."
+    ],
+    "male": [
+     "Lo scudo girevole trascina {A} come una trottola fino in fondo alla stalla, tra i somari che ragliano."
+    ]
+   },
+   "navale": {
+    "ok": [
+     "Lo scudo girevole frulla l'acqua come un'elica: la barca di {A} scappa da tutti gli speroni.",
+     "Un nemico sperona lo scudo girevole di {A}, gira su se stesso tre volte e torna da dove era venuto."
+    ],
+    "perde": [
+     "Lo scudo girevole gira così forte che scava un vortice e ci finisce dentro: {A} lo saluta."
+    ],
+    "ferito": [
+     "Lo scudo girevole non si ferma più e {A} gira con lui: adesso vede doppio, e saluta tutti due volte."
+    ],
+    "male": [
+     "Lo scudo girevole schizza i giudici dalla testa ai piedi: {A} paga con una settimana di letame."
+    ]
+   }
+  },
+  "La Muraglia di Mattoni": {
+   "tag": "",
+   "leoni": {
+    "ok": [
+     "{A} tira su la muraglia di mattoni in un lampo: i leoni si siedono sul bordo a guardare il panorama.",
+     "La muraglia è senza porta: i leoni fanno il giro, fanno il giro, fanno il giro, e {A} fa merenda."
+    ],
+    "perde": [
+     "Un muratore vede la muraglia e la compra mattone per mattone: {A} resta col secchio della malta."
+    ],
+    "ferito": [
+     "{A} tira su la muraglia in fretta e ci mura dentro anche il mantello: brividi per tutto il giorno."
+    ],
+    "male": [
+     "{A} si mura dentro insieme a un leone: la giuria deve abbattere tutto. Squalifica e scopa in mano."
+    ]
+   },
+   "navale": {
+    "ok": [
+     "La muraglia spunta in mezzo all'acqua come una diga: le navi nemiche si fermano in coda e {A} passa.",
+     "{A} si arrampica in cima alla muraglia e guarda le barche sbattere sui mattoni. ¦ Vista mare."
+    ],
+    "perde": [
+     "L'onda scioglie la calce fresca: la muraglia scende in acqua mattone dopo mattone, {A} nuota via."
+    ],
+    "ferito": [
+     "Per alzare la muraglia sulla barca, {A} porta mille mattoni: ora ha le braccia come spaghetti."
+    ],
+    "male": [
+     "La muraglia è troppo pesante per la barca: affondano insieme, e {A} rattoppa il muro delle stalle."
     ]
    }
   },
@@ -4560,39 +3844,6 @@ window.SG_ASTA_GLADIATORI = {
     ],
     "male": [
      "{A} non vede niente dall'elmo a pentola e rema fino al canale di scolo delle stalle."
-    ]
-   }
-  },
-  "Il Mantello Rosso": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "{A} sventola il mantello rosso e si scansa: il leone passa sotto e finisce nel mucchio di sabbia.",
-     "Il branco insegue il mantello rosso in tondo come in una giostra: {A} sta al centro e fischietta."
-    ],
-    "perde": [
-     "Il mantello rosso era in lavatrice coi calzini bianchi dell'imperatore: sequestrato, e {A} fa senza."
-    ],
-    "ferito": [
-     "{A} fa il torero col mantello rosso e gira troppo: ora cammina con le gambe annodate."
-    ],
-    "male": [
-     "Il rosso attira anche un toro dall'ingresso: {A} scappa dritto nel box accanto, e lì c'è lavoro."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "{A} appende il mantello rosso all'albero: fa da vela e la barca fila davanti a tutti.",
-     "I rivali vedono il rosso, lo credono il segnale di resa e festeggiano mentre {A} sfila."
-    ],
-    "perde": [
-     "Il vento strappa il mantello rosso a {A} e lo porta sul palco: l'imperatore ci fa una tovaglia."
-    ],
-    "ferito": [
-     "Il mantello rosso inzuppato stinge: {A} è color peperone fino a domani."
-    ],
-    "male": [
-     "La nave nemica vede il mantello rosso e punta dritta: splash, e {A} finisce a strigliare asini."
     ]
    }
   },
@@ -4827,171 +4078,6 @@ window.SG_ASTA_GLADIATORI = {
     ]
    }
   },
-  "La Maschera Paurosa": {
-   "tag": "r",
-   "leoni": {
-    "ok": [
-     "Il leone si avvicina, {A} si gira con la maschera paurosa: lui soffia come un gatto e scappa.",
-     "Branco a muso duro, poi arriva la maschera: {A} fa «buh» e i leoni si nascondono dietro il domatore."
-    ],
-    "perde": [
-     "{A} vede la maschera paurosa in uno specchio, prende uno spavento e la lancia oltre il muro."
-    ],
-    "ferito": [
-     "La maschera è stretta: {A} si sfila e resta col segno del ghigno stampato sulle guance."
-    ],
-    "male": [
-     "{A} si spaventa da sé nello specchio d'acqua, inciampa e finisce tra le bestie da soma."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "I rivali vedono la maschera paurosa spuntare a prua e remano all'indietro: {A} passa.",
-     "{A} fa le boccacce con la maschera: il timoniere nemico chiude gli occhi e sbaglia rotta."
-    ],
-    "perde": [
-     "Un gabbiano scambia il ghigno per un rivale, lo afferra e vola via con la maschera di {A}."
-    ],
-    "ferito": [
-     "Sotto la maschera l'acqua ristagna: {A} beve e starnazza come un'anatra."
-    ],
-    "male": [
-     "La maschera spaventa pure i compagni, che scaricano {A} a riva, dritto davanti alle stalle."
-    ]
-   }
-  },
-  "Il Mantello Antipioggia": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "Il leone sbadiglia sbavando, il mantello antipioggia scola tutto: {A} passa senza una macchia.",
-     "Il mantello antipioggia scricchiola come patatine: {A} lo sventola a lato e i leoni corrono là."
-    ],
-    "perde": [
-     "Per una volta che non piove, il vento si offende e strappa via il mantello antipioggia: {A} fa senza."
-    ],
-    "ferito": [
-     "Sotto il mantello antipioggia al sole {A} fa la sauna: esce color aragosta."
-    ],
-    "male": [
-     "Col mantello antipioggia {A} suda, scivola sul proprio sudore e finisce tra le carriole del letame."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "Gavettoni da ogni parte: scivolano sul mantello antipioggia e {A} resta col panino intatto.",
-     "Le ondate colano giù dal mantello come da una grondaia: {A} rema senza un brivido."
-    ],
-    "perde": [
-     "Il vento gonfia il mantello antipioggia come un pallone e lo porta verso il cielo. {A} no."
-    ],
-    "ferito": [
-     "Dal mantello antipioggia l'acqua scola tutta nei sandali di {A}: piedi come spugne."
-    ],
-    "male": [
-     "Il cappuccio del mantello copre gli occhi, la barca va fuori e a {A} restano i cavalli da lavare."
-    ]
-   }
-  },
-  "La Vela della Nave": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "{A} butta la vela della nave sui leoni: al buio credono sia notte e si mettono a russare.",
-     "La vela della nave si gonfia: i leoni vedono un fantasma gigante e girano al largo di {A}."
-    ],
-    "perde": [
-     "I leoni si infilano sotto la vela della nave e ci fanno una tenda da campeggio: {A} non la rivede."
-    ],
-    "ferito": [
-     "{A} inciampa nella vela della nave e ci si arrotola come un involtino: un'ora per srotolarsi."
-    ],
-    "male": [
-     "La vela della nave si gonfia e solleva {A} fino al tetto delle stalle. Di lì si scende solo per spalare."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "La vela della nave prende il vento e {A} sfreccia via da tutti, con le zie che salutano dal molo.",
-     "Piovono secchiate dalle navi nemiche: {A} si copre con la vela della nave come con un ombrellone."
-    ],
-    "perde": [
-     "Una raffica ruba la vela della nave: vola sul palco imperiale e diventa la tovaglia. {A} rema."
-    ],
-    "ferito": [
-     "La vela della nave sbatte in faccia a {A} a ogni raffica: ora strizza l'occhio a tutti."
-    ],
-    "male": [
-     "La vela della nave porta {A} fuori dall'arena a gran velocità: si ferma contro il portone delle stalle."
-    ]
-   }
-  },
-  "Il Tappeto Persiano": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "{A} si arrotola nel tappeto come un involtino: il branco non trova niente da mangiare e va a pranzo.",
-     "I leoni si fanno le unghie sul tappeto persiano per tutto il pomeriggio: {A} sorride lì accanto."
-    ],
-    "perde": [
-     "Il tappeto persiano prende il volo come nelle favole e sparisce oltre le mura: {A} fa ciao."
-    ],
-    "ferito": [
-     "Dal tappeto si esce srotolandosi: {A} fa venti giri e cammina di traverso."
-    ],
-    "male": [
-     "Il tappeto si srotola sotto le zampe e {A} ruzzola in mezzo al pagliaio: c'è pure il forcone."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "Ponte bagnato: {A} ci stende il tappeto persiano e cammina dritto mentre i rivali volano.",
-     "Il tappeto appeso alla balaustra para tutti gli schizzi: {A} dietro beve una limonata."
-    ],
-    "perde": [
-     "Il tappeto zuppo pesa come un elefante: {A} molla la presa e il tappeto va tra i pesci."
-    ],
-    "ferito": [
-     "Il tappeto zuppo finisce sulle spalle di {A}: ora il collo pende tutto da una parte."
-    ],
-    "male": [
-     "Il tappeto si apre in acqua e inghiotte il remo: {A} va a riva a nuoto e poi a spazzare i box."
-    ]
-   }
-  },
-  "La Vasca da Bagno": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "{A} si chiude nella vasca con la schiuma fino al naso: il branco odia il sapone e va via.",
-     "La vasca ha i piedini e {A} la fa camminare: il leone crede sia un bufalo bianco e si scansa."
-    ],
-    "perde": [
-     "{A} dimentica il tappo della vasca aperto, poi pure la vasca: due idraulici la portano a riparare."
-    ],
-    "ferito": [
-     "Scappando con la vasca in testa {A} inciampa: il rubinetto lascia un bernoccolo."
-    ],
-    "male": [
-     "La vasca sfugge sui piedini fino all'abbeveratoio: {A} la rincorre e i muli chiedono di essere lavati."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "Nell'arena allagata la vasca è una nave di lusso: {A} si stende e rema con la spazzola.",
-     "{A} stappa la vasca, la riempie e la svuota a ritmo: avanza a spinta e sorpassa tutti."
-    ],
-    "perde": [
-     "Il tappo della vasca salta: acqua dentro e vasca giù, {A} scende con l'asciugamano."
-    ],
-    "ferito": [
-     "In mezzo alle onde {A} batte la testa contro il rubinetto e vede due rubinetti."
-    ],
-    "male": [
-     "La vasca va dritta nel canale delle stalle: {A} trova una spazzola e un mucchio di asini."
-    ]
-   }
-  },
   "Il Materasso di Paglia": {
    "tag": "",
    "leoni": {
@@ -5022,39 +4108,6 @@ window.SG_ASTA_GLADIATORI = {
     ],
     "male": [
      "Il materasso di paglia si disfa e {A} affonda: a giochi finiti c'è da cambiare la paglia ai cavalli."
-    ]
-   }
-  },
-  "La Tenda da Campo": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "La tenda si chiude da sola attorno a {A}: le belve cercano la porta, sbadigliano e lasciano perdere.",
-     "{A} mette la tenda da campo sopra il leone come un cappuccio: lui crede sia notte e dorme."
-    ],
-    "perde": [
-     "Il vento gonfia la tenda, la porta sopra il muro e sparisce. {A} resta sotto il sole, ma in gara."
-    ],
-    "ferito": [
-     "Un'ora a montare la tenda, con il leone che guarda: {A} ha i pollici gonfi dal martello."
-    ],
-    "male": [
-     "La tenda da campo si sgonfia su {A}: lo stalliere la carica sul carro e scarica tutto in stalla."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "Secchiate dalle navi nemiche: {A} si infila nella tenda sul ponte e beve un tè senza una goccia.",
-     "La tenda montata a prua fa da vela e la nave di {A} scappa da tutti."
-    ],
-    "perde": [
-     "La tenda cade in mare aperta, si richiude come una cozza e affonda: {A} fa ciao."
-    ],
-    "ferito": [
-     "Picchetti sul ponte: {A} ne calpesta uno e ora zoppica su un sandalo solo."
-    ],
-    "male": [
-     "La tenda impiglia remi, vele e {A}: la nave è fuori gara e tocca il turno ai cavalli."
     ]
    }
   },
@@ -5190,204 +4243,6 @@ window.SG_ASTA_GLADIATORI = {
     ]
    }
   },
-  "La Canoa": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "La canoa in testa a {A} sembra un coccodrillo enorme: il leone ci pensa e cambia strada.",
-     "{A} si nasconde sotto la canoa capovolta: il leone ci si siede sopra a fare il guardiano."
-    ],
-    "perde": [
-     "{A} pianta la canoa in verticale per fare da muro: resta incastrata nel cancello, e lì rimane."
-    ],
-    "ferito": [
-     "{A} si gira di scatto con la canoa in testa e picchia contro un palo: fronte con bernoccolo."
-    ],
-    "male": [
-     "{A} tenta la fuga remando con la canoa sulla sabbia: l'arbitro ride e indica le stalle."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "Nell'arena allagata la canoa è la regina: {A} sfila tra le navi grandi come in gita domenicale.",
-     "Gli speroni passano sopra la canoa, troppo bassa per loro: {A} rema fischiettando."
-    ],
-    "perde": [
-     "La canoa trova una papera innamorata e le va dietro. {A} salta su una barca vicina."
-    ],
-    "ferito": [
-     "{A} rema sulla canoa sempre dalla stessa parte e gira in tondo: ora vede tutto doppio."
-    ],
-    "male": [
-     "La canoa imbarca acqua: {A} svuota col secchio così bene che il capostalliere offre un posto."
-    ]
-   }
-  },
-  "Il Carro del Fieno": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "{A} si tuffa nel fieno e sparisce: il branco cerca, non trova e va a dormire sul lato opposto.",
-     "Il carro del fieno rotola in mezzo al branco: le belve ci saltano dentro e lasciano stare {A}."
-    ],
-    "perde": [
-     "Un mulo affamato segue il carro del fieno e lo svuota fino all'ultima paglia: {A} fa senza."
-    ],
-    "ferito": [
-     "Il fieno è pieno di spine: {A} ne esce con paglia nei capelli e nella tunica."
-    ],
-    "male": [
-     "Il carro va dritto alla stalla, che è il suo posto: {A} scende e si trova un rastrello in mano."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "La nave nemica sperona, ma si ferma in un mucchio di paglia: {A} non sente un colpo.",
-     "{A} butta balle di fieno in acqua: diventano isolette e si passa da una all'altra."
-    ],
-    "perde": [
-     "Il fieno si inzuppa, il carro va a fondo e i pesci fanno merenda. {A} si scansa."
-    ],
-    "ferito": [
-     "Il fieno del carro è fradicio: {A} ne esce con un odore di stalla che non va via."
-    ],
-    "male": [
-     "La paglia bagnata porta il carro giù: {A} finisce in stalla a stenderla ad asciugare filo per filo."
-    ]
-   }
-  },
-  "La Colonna Finta": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "{A} si infila nella colonna finta da teatro: il branco la prende per arredamento e passa oltre.",
-     "Un leone si appoggia alla colonna finta, che fa un passo: lui cade e {A} se la svigna."
-    ],
-    "perde": [
-     "La colonna di cartapesta si sfascia sotto una zampata: di lei restano due riccioli di gesso per {A}."
-    ],
-    "ferito": [
-     "Un cane dell'arena fa pipì sulla colonna finta: {A} esce e nessuno si avvicina."
-    ],
-    "male": [
-     "Il regista di un teatro carica la colonna sul carro: {A} dentro finisce a pulire le stalle degli attori."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "La colonna vuota galleggia come un tronco: {A} ci sta a cavalcioni e arriva al traguardo.",
-     "La colonna piantata a prua sembra un tempio: la flotta rivale non osa toccarla e {A} passa."
-    ],
-    "perde": [
-     "La cartapesta si ammolla e la colonna si disfa come un biscotto. {A} resta con il capitello."
-    ],
-    "ferito": [
-     "La colonna finta rotola in acqua con {A} dentro: capogiro e passo incerto."
-    ],
-    "male": [
-     "La colonna finta va a fondo, la compagnia teatrale pretende il conto e {A} lo salda con la pala."
-    ]
-   }
-  },
-  "Il Salvagente di Sughero": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "{A} infila il salvagente di sughero sulla testa del leone: ora ha una bella collana e va a mostrarla.",
-     "Il leone prova a sedersi su {A}, rimbalza sul salvagente di sughero e decide di non insistere."
-    ],
-    "perde": [
-     "Il salvagente di sughero si buca su un artiglio e si sbriciola tutto: {A} raccoglie i tappi."
-    ],
-    "ferito": [
-     "Il salvagente di sughero si incastra sotto le ascelle: {A} resta a braccia in su tutto il giorno."
-    ],
-    "male": [
-     "Il salvagente di sughero fa rimbalzare {A} come una palla fino in stalla: là si ferma, e là si spala."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "La barca si ribalta, ma col salvagente di sughero {A} galleggia come un tappo e saluta le zie.",
-     "Gli speroni toccano il salvagente di sughero e rimbalzano via: {A} fa solo un bel giro di valzer."
-    ],
-    "perde": [
-     "Un bambino in tribuna vuole il salvagente di sughero per il bagnetto: {A} glielo lancia."
-    ],
-    "ferito": [
-     "Il salvagente di sughero scivola fino alle caviglie: {A} galleggia a testa in giù e beve mezza arena."
-    ],
-    "male": [
-     "Il salvagente di sughero porta {A} alla deriva nel canale di scarico, che sbuca dritto nelle stalle."
-    ]
-   }
-  },
-  "La Cassa del Sarto": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "{A} si veste da domatore con gli abiti della cassa: le belve si siedono ad aspettare il comando.",
-     "Un leoncino ha il pupazzo scucito: {A} lo ripara col filo del sarto e mamma leonessa fa la scorta."
-    ],
-    "perde": [
-     "Il sarto torna di fretta, chiude la cassa e la porta a un matrimonio: {A} non fa storie."
-    ],
-    "ferito": [
-     "Cercando il vestito giusto nella cassa, {A} si punge: il dito ora sembra un cetriolo."
-    ],
-    "male": [
-     "{A} si veste da stalliere per confondere i leoni, e il capostalliere ci casca: assunzione."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "{A} si cambia in marinaio nemico con gli abiti della cassa: nessuno sperona la sua barca.",
-     "Buco nella vela: {A} lo rammenda col filo del sarto e la nave riparte prima degli altri."
-    ],
-    "perde": [
-     "La cassa scivola in acqua, gli abiti escono in fila e i rivali se li mettono. {A} resta senza cassa."
-    ],
-    "ferito": [
-     "{A} cuce la vela in mezzo alle onde: si punge sei volte e ha le mani bendate."
-    ],
-    "male": [
-     "Il filo si impiglia al timone, la barca gira in tondo ed esce dall'arena: a {A} tocca la scopa."
-    ]
-   }
-  },
-  "Il Paravento": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "{A} fa l'ombra di un leone gigantesco dietro il paravento: il branco, rispettoso, si allontana.",
-     "Il leone gira dietro il paravento, ma {A} è già dall'altra parte: gioco a nascondino finché cede."
-    ],
-    "perde": [
-     "Il leone ci soffia sopra e il paravento vola a pezzi: {A} resta in piedi senza riparo."
-    ],
-    "ferito": [
-     "Il paravento si richiude a fisarmonica sulle dita di {A}: pollice a forma di salsiccia."
-    ],
-    "male": [
-     "Dietro il paravento si vede l'ombra di {A} che trema: il branco capisce e insegue fino alle stalle."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "La nave nemica vede dieci ombre dietro il paravento, conta male e scappa: {A} passa.",
-     "Il paravento sulla poppa para il vento e gli schizzi: {A} si pettina senza fretta."
-    ],
-    "perde": [
-     "Il paravento prende vento, si apre come una vela e vola via sopra gli spalti. {A} no."
-    ],
-    "ferito": [
-     "Il paravento sbatte per tutto il tempo sul naso di {A}: naso rosso come un peperone."
-    ],
-    "male": [
-     "Il paravento copre la vista, la barca si schianta contro il molo dei muli: {A} paga il conto in paglia."
-    ]
-   }
-  },
   "L'Armatura del Nonno": {
    "tag": "",
    "leoni": {
@@ -5418,105 +4273,6 @@ window.SG_ASTA_GLADIATORI = {
     ],
     "male": [
      "L'armatura del nonno si inceppa e {A} non sale in barca: intanto c'è la stalla da spazzare."
-    ]
-   }
-  },
-  "La Cesta del Bucato": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "Il branco sfila davanti al bucato pulito: {A} è sotto le lenzuola e non ha nessun odore.",
-     "{A} chiude il coperchio della cesta e aspetta tra le lenzuola profumate che le belve se ne vadano."
-    ],
-    "perde": [
-     "La cesta del bucato si sfonda al primo salto: le lenzuola volano e {A} resta con una molletta."
-    ],
-    "ferito": [
-     "{A} esce dalla cesta con un lenzuolo annodato al piede e saltella come un sacco."
-    ],
-    "male": [
-     "La lavandaia consegna la cesta alla stalla con {A} dentro: c'è da lavare le coperte dei cavalli."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "La cesta intrecciata galleggia: {A} ci siede sopra e usa un lenzuolo come vela.",
-     "{A} stende le lenzuola della cesta sul ponte: gli spruzzi finiscono nel bucato."
-    ],
-    "perde": [
-     "La cesta fa acqua come un colabrodo: affonda con tutte le lenzuola e {A} salta via."
-    ],
-    "ferito": [
-     "Il lenzuolo bagnato si avvolge intorno a {A}, che cammina come una mummia."
-    ],
-    "male": [
-     "La corrente porta la cesta nel lavatoio delle stalle: lì c'è la spugna pronta per {A}."
-    ]
-   }
-  },
-  "Il Ritratto dell'Imperatore": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "{A} alza il ritratto dell'imperatore: il domatore si inchina e le belve sono richiamate di corsa.",
-     "Il leone si fa serio davanti al ritratto, come davanti al capo: si siede e {A} passa in punta di piedi."
-    ],
-    "perde": [
-     "Il pittore vuole correggere il naso del ritratto: lo riporta in bottega e {A} resta allo scoperto."
-    ],
-    "ferito": [
-     "Per tenere il ritratto dritto in faccia a tutti {A} ha le braccia che tremano come foglie."
-    ],
-    "male": [
-     "Il leone graffia l'imperatore dipinto: la colpa va a {A}, che passa la notte a pulire stalle."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "La nave nemica vede il ritratto, i marinai fanno il saluto e si fermano: {A} passa in parata.",
-     "Il ritratto appeso a prua ferma ogni sperone: nessuno vuole ammaccare l'imperatore, e {A} avanza."
-    ],
-    "perde": [
-     "Il ritratto cade in mare: tre marinai lo ripescano, lo portano a corte e {A} non lo rivede."
-    ],
-    "ferito": [
-     "La cornice del ritratto si impiglia al braccio di {A}: per liberarsi, un polso storto."
-    ],
-    "male": [
-     "Il ritratto si bagna, l'imperatore si offende e {A} va ad asciugare le code dei cavalli."
-    ]
-   }
-  },
-  "La Rete da Tennis": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "La rete da tennis divide l'arena a metà: i leoni si annoiano a guardarla e {A} dalla sua parte fa merenda.",
-     "Il leone tira un sassolino oltre la rete da tennis, {A} lo rimanda: parte un lunghissimo set."
-    ],
-    "perde": [
-     "La rete da tennis è vecchia: al primo tiro del leone si strappa in due e {A} ne resta senza."
-    ],
-    "ferito": [
-     "{A} scavalca la rete da tennis come un campione, ci resta impigliato un piede: ora zoppica a saltelli."
-    ],
-    "male": [
-     "La rete da tennis cade su {A} invece che sui leoni: un bel pacco, che il fattorino porta alle stalle."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "{A} tende la rete da tennis tra due pali: le barche ci si impigliano e il resto della flotta fa la coda.",
-     "Lanciano pesci dalle navi nemiche: {A} li ferma con la rete da tennis e li restituisce al mare."
-    ],
-    "perde": [
-     "La rete da tennis finisce sott'acqua e si riempie di pesci: un pescatore se la porta via e ringrazia {A}."
-    ],
-    "ferito": [
-     "La rete da tennis si attorciglia alle gambe di {A}: cammina ora a passetti da pinguino."
-    ],
-    "male": [
-     "{A} lancia la rete da tennis, aggancia la propria barca e la rovescia: bagno, poi stalle da pulire."
     ]
    }
   },
@@ -5553,69 +4309,201 @@ window.SG_ASTA_GLADIATORI = {
     ]
    }
   },
-  "La Barca a Remi Bucata": {
+  "Il Gilet Imbottito": {
    "tag": "",
    "leoni": {
     "ok": [
-     "La barca capovolta fa da guscio: {A} sta sotto, i leoni guardano dal buco e si annoiano.",
-     "{A} si siede nella barca e rema sulla sabbia facendo il verso del mare: il branco, stupito, se ne va."
+     "Il gilet imbottito è morbidissimo: il leone ci appoggia la testa e {A} fa da cuscino, al calduccio.",
+     "Dalle tasche del gilet imbottito {A} tira fuori biscotti per tutti: i leoni si mettono in fila educati."
     ],
     "perde": [
-     "Il leone infila la testa nel buco e la barca resta a fargli da collare. {A} gliela lascia."
+     "Un leone anziano ha freddo: {A} gli mette il gilet imbottito addosso e non ha il coraggio di riprenderlo."
     ],
     "ferito": [
-     "Remare sulla sabbia è un brutto affare: {A} ha i palmi a vesciche."
+     "Col gilet imbottito {A} scappa dai leoni e suda come una pentola: ora ha la faccia color pomodoro."
     ],
     "male": [
-     "La barca si sfalda, i leoni ci si fanno le unghie e {A} raccoglie i trucioli nel fienile."
+     "In tasca al gilet c'è una salsiccia: {A} scappa dal leone fino in stalla, chiude la porta e ci resta."
     ]
    },
    "navale": {
     "ok": [
-     "La barca affonda piano: {A} svuota col secchiello a ritmo e arriva prima che l'acqua arrivi alla panca.",
-     "Dal buco entra l'acqua, {A} ci ficca il dito e rema con l'altra mano fino al traguardo."
+     "{A} galleggia a pancia in su col gilet imbottito e saluta le barche che passano. ¦ Comodissimo.",
+     "Una nave urta {A} di striscio: il gilet fa boing e rimanda il rivale dall'altra parte dell'arena."
     ],
     "perde": [
-     "La barca bucata si arrende: scende con calma come un biscotto, {A} passa su quella di un amico."
+     "Come una spugna, il gilet imbottito beve tutta l'acqua: {A} lo sfila per restare a galla."
     ],
     "ferito": [
-     "{A} svuota col secchiello per un'ora intera: ora ha le spalle come due pagnotte."
+     "Il gilet imbottito bagnato pesa come un sacco: a fine battaglia {A} ha un mal di schiena da record."
     ],
     "male": [
-     "Il buco vince sul secchiello: barca a fondo, e {A} va a lavorare al lavatoio delle stalle."
+     "Il gilet si gonfia e incastra {A} nella barca: si libera a battaglia finita. Punizione, le stalle."
     ]
    }
   },
-  "Il Profumo che Tiene Lontane le Belve": {
+  "L'Elmo da Minatore": {
    "tag": "",
    "leoni": {
     "ok": [
-     "Due spruzzi di profumo antibelve: i leoni si tappano il muso e girano al largo di {A}.",
-     "Il profumo antibelve è così forte che il leone apre il cancello e indica a {A} l'aria buona."
+     "{A} accende la candela dell'elmo da minatore in faccia al leone, che strizza gli occhi e si gira.",
+     "Il leone si mette a seguire la candela dell'elmo da minatore come una falena: {A} lo porta al recinto."
     ],
     "perde": [
-     "{A} spruzza come in piena estate e il profumo antibelve finisce: resta la boccetta vuota."
+     "Un minatore scende in arena: «È il mio elmo!». Lo sfila a {A} e torna al lavoro."
     ],
     "ferito": [
-     "Il profumo antibelve finisce negli occhi: {A} piange e il leone porge un fazzoletto."
+     "La candela dell'elmo da minatore cola cera sul naso di {A}, che scappa dai leoni strizzando gli occhi."
     ],
     "male": [
-     "{A} si versa addosso tutto il profumo antibelve: le mucche si innamorano e portano tutto in stalla."
+     "La candela si spegne, {A} infila il corridoio sbagliato e finisce al buio tra i somari, con la brusca."
     ]
    },
    "navale": {
     "ok": [
-     "Due gocce di profumo antibelve in acqua e persino le navi girano al largo di {A}.",
-     "I rematori nemici annusano il profumo antibelve e mollano i remi per tapparsi il naso: {A} sfila."
+     "Col lumino dell'elmo da minatore {A} trova il varco tra le navi e passa senza toccare nessuno.",
+     "I rivali vedono una lucina in arrivo, credono sia il faro e girano al largo: {A} li ringrazia."
     ],
     "perde": [
-     "La boccetta di profumo antibelve cade in acqua: ora l'arena profuma e {A} non la trova più."
+     "Un'onda spegne la candela e si porta via l'elmo da minatore: {A} lo vede affondare."
     ],
     "ferito": [
-     "Il profumo antibelve allontana pure gli amici: {A} passa la battaglia a parlare coi gabbiani."
+     "L'elmo da minatore si riempie d'acqua come un secchio: per tutto il turno a {A} piove sul naso."
     ],
     "male": [
-     "Il vento rimanda il profumo addosso a {A}: un capogiro, un tuffo e poi le stalle da profumare."
+     "Al buio della candela spenta, {A} rema contro il muro delle stalle: tocca riparare le assi."
+    ]
+   }
+  },
+  "Lo Scudo di Vimini": {
+   "tag": "",
+   "leoni": {
+    "ok": [
+     "Il leone si fa le unghie sullo scudo di vimini, contentissimo: finisce la manicure e saluta {A}.",
+     "{A} fa scricchiolare lo scudo di vimini: il leone ci sente la cesta del veterinario e se la squaglia."
+    ],
+    "perde": [
+     "Il leone si prende lo scudo di vimini come cuccia, ci gira dentro tre volte e a {A} non resta niente."
+    ],
+    "ferito": [
+     "Per non farsi vedere {A} passa un'ora dietro lo scudo di vimini, a fare la rana: ora cammina a saltelli."
+    ],
+    "male": [
+     "Lo scudo di vimini si sfilaccia: in mano a {A} resta un mazzo di rametti, giusto per spazzare le stalle."
+    ]
+   },
+   "navale": {
+    "ok": [
+     "Lo scudo di vimini galleggia come un cesto di frutta: {A} ci si siede e naviga tra i rivali.",
+     "I rivali credono sia il cesto della merenda, si fermano a guardare e {A} li supera fischiettando."
+    ],
+    "perde": [
+     "Una papera sale sullo scudo di vimini e parte con lui come su una zattera: {A} la saluta."
+    ],
+    "ferito": [
+     "L'acqua passa tra i vimini e {A} si siede in mezzo alla fontanella: pantaloni zuppi e freddo al sedere."
+    ],
+    "male": [
+     "Lo scudo di vimini fa acqua da mille buchi: {A} affonda, e adesso lava i secchi nelle stalle."
+    ]
+   }
+  },
+  "Il Corsetto Rigido": {
+   "tag": "",
+   "leoni": {
+    "ok": [
+     "Col corsetto rigido {A} non muove un dito: il leone crede sia una statua e passa oltre.",
+     "Il leone prova a mordicchiare il corsetto di {A}, duro come una panca: sbuffa e se ne va."
+    ],
+    "perde": [
+     "Scappando dai leoni i lacci del corsetto scoppiano: il corsetto vola via e {A} finalmente respira."
+    ],
+    "ferito": [
+     "Il corsetto stringe così tanto che {A} corre dai leoni senza fiato e ora parla con la vocina."
+    ],
+    "male": [
+     "Col corsetto {A} non riesce a piegarsi per schivare: alle stalle serve uno spaventapasseri, eccolo."
+    ]
+   },
+   "navale": {
+    "ok": [
+     "La barca si rompe e {A} col corsetto fa la tavola: galleggia come un'asse fino a riva.",
+     "Col corsetto {A} non si piega di un dito: i rivali lo scambiano per l'albero maestro e passano lontano."
+    ],
+    "perde": [
+     "Il corsetto bagnato si stringe troppo: {A} lo slaccia al volo e quello se ne va a fondo."
+    ],
+    "ferito": [
+     "Il corsetto bagnato diventa di legno: per un giorno intero {A} non riesce più a sedersi."
+    ],
+    "male": [
+     "Col corsetto {A} non riesce a remare: la barca va alla deriva. Gara finita, ci sono somari da strigliare."
+    ]
+   }
+  },
+  "La Giacca da Apicoltore": {
+   "tag": "",
+   "leoni": {
+    "ok": [
+     "I leoni vedono la retina sul viso di {A}, pensano all'ape e scappano: si sa, pungono.",
+     "La giacca da apicoltore sa di miele: il leone la lecca tutta, sbadiglia e lascia in pace {A}."
+    ],
+    "perde": [
+     "Le api si riprendono la giacca da apicoltore e ci fanno il nido: {A} la lascia lì e scappa."
+    ],
+    "ferito": [
+     "Sotto la giacca da apicoltore {A} non vede bene, inciampa nella retina e perde un sandalo."
+    ],
+    "male": [
+     "La retina si impiglia al cancello: per una scala il capo stalliere vuole da {A} un mese di stalle."
+    ]
+   },
+   "navale": {
+    "ok": [
+     "La giacca da apicoltore è gonfia d'aria: {A} galleggia come un palloncino e nessuno si avvicina.",
+     "Arriva {A} con la retina, i rivali gridano «Api!» e si tuffano tutti: la barca resta all'asciutto."
+    ],
+    "perde": [
+     "Un'ondata riempie la giacca da apicoltore e la porta via: {A} resta a braccia nude."
+    ],
+    "ferito": [
+     "La retina si riempie d'acqua: {A} beve tutta la battaglia e ora fa glu glu quando parla."
+    ],
+    "male": [
+     "Uno sciame segue la giacca fin dentro la barca: {A} scappa e si chiude in stalla, da oggi casa sua."
+    ]
+   }
+  },
+  "I Parastinchi": {
+   "tag": "",
+   "leoni": {
+    "ok": [
+     "I leoni annusano i parastinchi di {A}, sentono odore di fine partita e se ne vanno schifati.",
+     "Il leone lecca i parastinchi lucidi di {A}, ci si specchia e si scorda del resto."
+    ],
+    "perde": [
+     "Un calciatore in tribuna ha la partita tra poco: si fa ridare i parastinchi e {A} resta a gambe nude."
+    ],
+    "ferito": [
+     "Il leone tira la fibbia di un parastinco e {A} gira come un compasso: ora il polpaccio è indolenzito."
+    ],
+    "male": [
+     "I parastinchi coprono solo gli stinchi: il leone lecca il resto e {A} si arrende dal solletico. Alle stalle."
+    ]
+   },
+   "navale": {
+    "ok": [
+     "Un rivale tira un calcio alla barca di {A}, trova i parastinchi e torna a casa zoppicando.",
+     "{A} batte i parastinchi come nacchere, i rivali si mettono a ballare e la loro nave va alla deriva."
+    ],
+    "perde": [
+     "I parastinchi di {A} si sfibbiano e vanno a galla da soli: se li pesca un rematore nemico."
+    ],
+    "ferito": [
+     "{A} sta a mollo fino alle ginocchia tutta la battaglia: i parastinchi fanno ruggine e le gambe prudono."
+    ],
+    "male": [
+     "I parastinchi di ferro non aiutano a nuotare: {A} esce dalla gara e si ritrova una pala in mano."
     ]
    }
   },
@@ -5715,39 +4603,6 @@ window.SG_ASTA_GLADIATORI = {
     ],
     "male": [
      "Il cappello vola, {A} si tuffa a riprenderlo e sbuca dal canale delle stalle, con il forcone."
-    ]
-   }
-  },
-  "Il Costume da Pecora": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "Il cane pastore dell'arena crede alla pecora e fa la guardia a {A}: nel costume da pecora è intoccabile.",
-     "Il leone pieno come un uovo vede {A} nel costume da pecora, sospira «no grazie» e si volta dall'altra."
-    ],
-    "perde": [
-     "Il costume da pecora è così morbido che il leone ci fa la cuccia: {A} ci rinuncia e resta in tunica."
-    ],
-    "ferito": [
-     "{A} suda nel costume da pecora e la lana si incolla: ora prude dappertutto e bela."
-    ],
-    "male": [
-     "Il pastore vede il costume da pecora e riporta {A} all'ovile, dentro le stalle: c'è da pulire."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "I marinai vedono una pecora in mare, si commuovono e issano a bordo {A} col costume da pecora.",
-     "Il costume da pecora ha tanta lana che {A} galleggia come un batuffolo e bela ai rivali."
-    ],
-    "perde": [
-     "Il costume da pecora si inzuppa: {A} sguscia fuori, e il costume affonda belando."
-    ],
-    "ferito": [
-     "Il costume da pecora, asciugato al sole, si restringe di tre taglie: {A} cammina a braccia aperte."
-    ],
-    "male": [
-     "La lana del costume da pecora beve mezza arena: {A} va giù piano e il turno dopo è alle stalle."
     ]
    }
   },
@@ -5883,39 +4738,6 @@ window.SG_ASTA_GLADIATORI = {
     ]
    }
   },
-  "Le Pantofole Imbottite": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "In punta di pantofole {A} attraversa la tana senza un rumore: il branco continua a ronfare.",
-     "Il leone vede le pantofole di peluche, pensa al divano di casa e si accuccia: {A} saluta."
-    ],
-    "perde": [
-     "Il nonno in terza fila cercava le sue pantofole da un mese: {A} le restituisce ancora calde."
-    ],
-    "ferito": [
-     "Le pantofole imbottite sulla sabbia scottano: {A} saltella come sui carboni."
-    ],
-    "male": [
-     "In pantofole si corre poco: {A} viene raggiunto e mandato a ripulire il recinto."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "Le pantofole imbottite si gonfiano d'acqua come due spugne: {A} le usa per asciugare il ponte.",
-     "Passi muti: {A} sale sulla nave nemica senza far rumore e porta via il timone."
-    ],
-    "perde": [
-     "Le pantofole scivolano fuori bordo e galleggiano come due anatre. {A} le saluta con il dito."
-    ],
-    "ferito": [
-     "Camminare con le pantofole zuppe: {A} fa squish squish e ha i piedi a prugna."
-    ],
-    "male": [
-     "Con le pantofole bagnate {A} scivola oltre il bordo del ponte e finisce in stalla a mungere capre."
-    ]
-   }
-  },
   "Il Grembiule del Macellaio": {
    "tag": "",
    "leoni": {
@@ -6015,105 +4837,6 @@ window.SG_ASTA_GLADIATORI = {
     ]
    }
   },
-  "Il Foglio di Papiro": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "{A} scrive «torno subito» sul foglio di papiro e lo attacca al muro: i leoni aspettano con pazienza.",
-     "Sul foglio di papiro {A} disegna un leone bellissimo: quello vero si commuove e lo appende nella tana."
-    ],
-    "perde": [
-     "Il leone si mangia il foglio di papiro pensando a una sfoglia. {A} non lo reclama."
-    ],
-    "ferito": [
-     "{A} si ripara gli occhi col foglio di papiro per non vedere il leone e va a sbattere contro il palo."
-    ],
-    "male": [
-     "{A} scrive sul foglio di papiro «vado alle stalle» per scherzo: l'arbitro lo legge ed esegue."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "{A} piega il foglio di papiro a cappello: gli spruzzi scivolano giù e la testa resta asciutta.",
-     "Sul foglio di papiro {A} scrive «mare mosso, restate a casa»: i rivali leggono e tornano indietro."
-    ],
-    "perde": [
-     "Il foglio di papiro si bagna, diventa una pappetta e finisce tra i pesciolini. {A} non lo recupera."
-    ],
-    "ferito": [
-     "Il foglio di papiro inzuppato si appiccica alla fronte di {A} e non si stacca fino a sera."
-    ],
-    "male": [
-     "{A} si ripara col foglio di papiro, non vede l'albero della nave e finisce in mare, poi in stalla."
-    ]
-   }
-  },
-  "Il Cespuglio Finto": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "{A} avanza dentro il cespuglio un passo alla volta: il branco guarda altrove e non nota niente.",
-     "Un uccellino fa il nido sul cespuglio finto e canta: le belve si incantano e {A} sguscia via."
-    ],
-    "perde": [
-     "Il giardiniere vede il cespuglio fuori posto, lo ripianta in giardino e {A} resta senza riparo."
-    ],
-    "ferito": [
-     "Stare in ginocchio nel cespuglio per un'ora: {A} si rialza con le gambe addormentate."
-    ],
-    "male": [
-     "Il cespuglio è di un verde così finto che il branco ci ride e {A} scappa dritto alle stalle."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "Il cespuglio finto galleggia piano: i marinai lo credono un'isola e girano al largo di {A}.",
-     "Dal cespuglio sul ponte {A} fa il verso del gufo: i rivali credono sia notte e vanno a dormire."
-    ],
-    "perde": [
-     "Il cespuglio finto va alla deriva e i rivali se lo tengono come pianta da arredo: {A} fa senza."
-    ],
-    "ferito": [
-     "Le foglie finte bagnate si appiccicano alla pelle: {A} sembra un cespo di basilico e prude."
-    ],
-    "male": [
-     "Il cespuglio si impiglia al remo, la barca va fuori e a {A} tocca potare le siepi delle stalle."
-    ]
-   }
-  },
-  "La Toga Bagnata": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "{A} fa schioccare la toga come una frusta: il branco fa due passi indietro.",
-     "Un leone accaldato si fa gocciolare la toga fresca sul muso e poi fa la guardia a {A}."
-    ],
-    "perde": [
-     "La toga bagnata si incolla al muso di un leone, che se la porta in testa: {A} resta in tunica."
-    ],
-    "ferito": [
-     "Con la toga fredda addosso {A} trema e batte i denti fino a mezzanotte."
-    ],
-    "male": [
-     "La toga pesa un quintale: {A} avanza di un passo ogni minuto e l'arbitro assegna il forcone."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "La toga gronda già acqua: nessuno schizzo può fare di peggio e {A} rema di buon umore.",
-     "{A} agita la toga e sventaglia gocce gelate sul timoniere nemico, che si ferma."
-    ],
-    "perde": [
-     "In mare la toga di {A} sembra un'alga gigante e un polpo se la prende."
-    ],
-    "ferito": [
-     "La toga bagnata e fredda lascia a {A} un raffreddore con la voce da trombone."
-    ],
-    "male": [
-     "La toga gonfia d'acqua porta {A} a fondo: ripescaggio e poi ad asciugarsi nelle stalle."
-    ]
-   }
-  },
   "Il Cuscino Legato sulla Pancia": {
    "tag": "",
    "leoni": {
@@ -6177,72 +4900,6 @@ window.SG_ASTA_GLADIATORI = {
     ],
     "male": [
      "{A} mette lo scolapasta sul buco della barca: l'acqua passa allegra, poi si va in stalla a sgocciolare."
-    ]
-   }
-  },
-  "Il Cartello «Attenti al Cane»": {
-   "tag": "r",
-   "leoni": {
-    "ok": [
-     "I leoni non sanno leggere, ma il domatore sì: vede il cartello e li richiama, e {A} passa.",
-     "{A} abbaia da dietro il cartello: il branco, per sicurezza, si arrampica sugli spalti."
-    ],
-    "perde": [
-     "Un cane vero arriva, legge il cartello come fosse il suo nome e se lo porta a casa: {A} non discute."
-    ],
-    "ferito": [
-     "{A} abbaia per un'ora intera dietro il cartello e ora non ha più voce."
-    ],
-    "male": [
-     "{A} si volta a controllare che il cartello sia dritto e il leone ringhia: fuga fino al canile delle stalle."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "La nave nemica legge il cartello, immagina un mastino a bordo e vira: {A} fila liscio.",
-     "{A} usa il cartello come remo: ogni palata è una scritta al rovescio e la barca avanza."
-    ],
-    "perde": [
-     "Il cartello di {A} finisce in acqua e ci sale sopra un'anatra: ora è lei la guardiana."
-    ],
-    "ferito": [
-     "Il palo del cartello si pianta nel fondo e {A} ci rimane a penzolare: braccia doloranti."
-    ],
-    "male": [
-     "Il capitano nemico ama i cani: si accosta, non trova nessuno e spedisce {A} a lavarne le cucce."
-    ]
-   }
-  },
-  "La Barchetta di Papiro": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "{A} fa correre la barchetta di papiro nella pozza: il leone la segue con la zampa, incantato.",
-     "{A} mette in testa al leone la barchetta di papiro: ora fa il capitano e non vuole più muoversi."
-    ],
-    "perde": [
-     "Il leone ci soffia sopra e la barchetta di papiro vola in tribuna: {A} la cede a un bambino."
-    ],
-    "ferito": [
-     "{A} soffia sulla barchetta di papiro per distrarre il leone fino a diventare viola e senza fiato."
-    ],
-    "male": [
-     "Il leone calpesta la barchetta di papiro senza vederla: {A} scappa alle stalle, dove c'è da pulire."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "Per non schiacciare la barchetta di papiro, così bella, le navi rivali scansano {A}.",
-     "{A} regala la barchetta di papiro al capitano rivale, che si commuove e si ferma a guardarla."
-    ],
-    "perde": [
-     "La barchetta di papiro dura quattro secondi, poi si sfalda in acqua. {A} salta su una nave."
-    ],
-    "ferito": [
-     "{A} si sporge a salvare la barchetta di papiro e ci rimette un sandalo."
-    ],
-    "male": [
-     "{A} sale a bordo della barchetta di papiro: affonda subito e si va a fare il bagno ai cavalli."
     ]
    }
   },
@@ -6312,72 +4969,6 @@ window.SG_ASTA_GLADIATORI = {
     ]
    }
   },
-  "Il Sacchetto di Croccantini": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "{A} scuote il sacchetto di croccantini e tutti i leoni si siedono in fila, con la zampa alzata.",
-     "Un croccantino per volta, il leone impara a dare la zampa: {A} raccoglie le mance degli spettatori."
-    ],
-    "perde": [
-     "Il leone ingoia il sacchetto di croccantini intero, carta compresa: {A} resta a mani vuote."
-    ],
-    "ferito": [
-     "Un leone cerca i croccantini nella tasca di {A}: un solletico che dà il singhiozzo per ore."
-    ],
-    "male": [
-     "I croccantini finiscono al terzo leone; il quarto insegue {A} fino alle stalle, dove c'è il forcone."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "{A} lancia croccantini in acqua: i pesci si mettono in mezzo e le barche nemiche si fermano.",
-     "I rematori nemici sentono i croccantini e mollano i remi per chiederne uno: {A} scivola via."
-    ],
-    "perde": [
-     "Il sacchetto di croccantini si riempie d'acqua: diventa zuppa e i pesci si mettono a tavola. {A} saluta."
-    ],
-    "ferito": [
-     "{A} mangia un croccantino per sbaglio in mezzo alle onde: mal di mare doppio."
-    ],
-    "male": [
-     "I gabbiani assaltano il sacchetto di croccantini e {A} finisce in mare, poi a spazzare le stalle."
-    ]
-   }
-  },
-  "Lo Zerbino «Salve»": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "Il leone arriva, vede «Salve», si pulisce le zampe per bene e saluta {A} con educazione.",
-     "{A} stende lo zerbino davanti a sé: il branco si ferma a pulirsi e perde la voglia di attaccare."
-    ],
-    "perde": [
-     "Mille gladiatori si puliscono i piedi sullo zerbino: a {A} restano solo le lettere «S» e «e»."
-    ],
-    "ferito": [
-     "Il leone pulisce le zampe sullo zerbino mentre {A} lo tiene: braccia molli e polvere negli occhi."
-    ],
-    "male": [
-     "Lo zerbino scivola sotto i piedi e {A} vola nel fieno: e dove c'è fieno, c'è da lavorare."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "La nave nemica si accosta, legge «Salve», i marinai salutano e restano a chiacchierare: {A} passa.",
-     "Sul ponte bagnato {A} sta sullo zerbino e non scivola, mentre gli altri fanno le capriole."
-    ],
-    "perde": [
-     "Lo zerbino cade in acqua col «Salve» in su: un pesce lo legge e se lo porta. {A} saluta."
-    ],
-    "ferito": [
-     "{A} si siede sullo zerbino ispido per tutta la battaglia: ora preferisce stare in piedi."
-    ],
-    "male": [
-     "Lo zerbino finisce sul timone, la barca si incaglia e {A} sbarca davanti alle stalle, con un «Salve»."
-    ]
-   }
-  },
   "Il Cappuccio di Lana": {
    "tag": "",
    "leoni": {
@@ -6411,171 +5002,6 @@ window.SG_ASTA_GLADIATORI = {
     ]
    }
   },
-  "La Tenda della Doccia": {
-   "tag": "r",
-   "leoni": {
-    "ok": [
-     "{A} tira la tenda della doccia e canta a squarciagola: i leoni aspettano il loro turno per il bagno.",
-     "Il leone sposta la tenda della doccia, {A} grida «Sto lavandomi!» E lui richiude rosso di vergogna."
-    ],
-    "perde": [
-     "La tenda della doccia si strappa al primo ruggito: {A} resta in gara con gli anelli in mano."
-    ],
-    "ferito": [
-     "La tenda della doccia si avvolge intorno a {A} come un salame: esce senza fiato e senza un sandalo."
-    ],
-    "male": [
-     "I leoni non amano le canzoni di {A} dietro la tenda della doccia: fischiano, e si va alle stalle."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "La tenda della doccia è impermeabile: {A} ci si avvolge e gli spruzzi scivolano via mentre canta.",
-     "{A} apre la tenda della doccia a vela e solca l'arena cantando: i nemici si tappano le orecchie."
-    ],
-    "perde": [
-     "La tenda della doccia si gonfia e vola sul palco imperiale: l'imperatore se la tiene. {A} si scansa."
-    ],
-    "ferito": [
-     "{A} canta sotto la tenda della doccia mentre piove acqua di mare: ora ha il mal di gola."
-    ],
-    "male": [
-     "La tenda della doccia resta impigliata nel remo, trascina {A} fuori bordo e poi fin nelle stalle."
-    ]
-   }
-  },
-  "Il Piumino da Cipria": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "{A} batte il piumino: nuvola bianca, i leoni non vedono più niente e tornano indietro a tentoni.",
-     "Una cipria profumata sul naso del leone: ora si guarda nello specchio e non pensa più a {A}."
-    ],
-    "perde": [
-     "L'imperatrice sente il profumo dalla tribuna, pretende il piumino e {A} glielo cede."
-    ],
-    "ferito": [
-     "La cipria finisce negli occhi di {A}: per ore vede il mondo bianco come un sacco di farina."
-    ],
-    "male": [
-     "La cipria finisce e i leoni tornano a vederci: {A} scappa nel fienile, e lì si resta a lavorare."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "Una nuvola di cipria sul mare: la nave nemica si perde nella nebbia e {A} passa fischiettando.",
-     "Col piumino {A} incipria il timoniere nemico, che corre a lavarsi e lascia il timone."
-    ],
-    "perde": [
-     "Il piumino da cipria cade in acqua, si gonfia e affonda come un biscotto: {A} lo saluta."
-    ],
-    "ferito": [
-     "La cipria bagnata fa una pastella sulla faccia di {A}, che non riesce più a sorridere."
-    ],
-    "male": [
-     "Il vento rimanda la nuvola: la barca di {A} va a sbattere fuori dall'arena, tra i muli."
-    ]
-   }
-  },
-  "La Zanzariera": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "Il leone si impiglia nella zanzariera cercando {A}: ora si fa dondolare come in un'amaca.",
-     "{A} si chiude dentro la zanzariera: il branco la prende per la gabbia di un domatore e si ritira."
-    ],
-    "perde": [
-     "Basta un artiglio e la zanzariera di {A} si apre come una tendina per non richiudersi mai più."
-    ],
-    "ferito": [
-     "Le zanzare restano dentro la zanzariera con {A}: venti punture e una faccia a pallini."
-    ],
-    "male": [
-     "La zanzariera non ferma un leone: {A} la molla e si ripara nel granaio dei cavalli."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "{A} lancia la zanzariera sul remo nemico: si aggroviglia tutto e la nave rivale si ferma.",
-     "La zanzariera a prua cattura i pesci volanti e {A} li offre ai rivali, che fanno pace."
-    ],
-    "perde": [
-     "La zanzariera di {A} cade in mare e si riempie di pesci: un pescatore la tira su e se la tiene."
-    ],
-    "ferito": [
-     "Dentro la zanzariera {A} inciampa in ogni angolo: esce con due dita storte."
-    ],
-    "male": [
-     "La zanzariera non para l'acqua: si affonda, e {A} va a cacciare le mosche nelle stalle."
-    ]
-   }
-  },
-  "Il Paio di Zoccoli": {
-   "tag": "r",
-   "leoni": {
-    "ok": [
-     "Clop clop sul marmo: il leone crede arrivi un cavallo gigante e cede il passo al paio di zoccoli di {A}.",
-     "{A} balla il tip tap con il paio di zoccoli: il leone batte la zampa a tempo e scorda la fame."
-    ],
-    "perde": [
-     "Uno zoccolo del paio vola tra le zie, che non lo restituiscono: {A} butta via anche l'altro."
-    ],
-    "ferito": [
-     "{A} corre con il paio di zoccoli sul marmo: caviglia storta e un clop che ora fa solo «clo»."
-    ],
-    "male": [
-     "Il clop clop degli zoccoli tradisce ogni nascondiglio: i leoni trovano {A}, che scappa nelle stalle."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "La barca affonda ma il paio di zoccoli galleggia: {A} si fa gli sci d'acqua tra le navi.",
-     "Il paio di zoccoli fa da scarponcini sul ponte bagnato: mentre gli altri scivolano, {A} no."
-    ],
-    "perde": [
-     "Uno zoccolo del paio va a galla verso nord, l'altro verso sud: {A} non sa quale inseguire."
-    ],
-    "ferito": [
-     "Un'onda riempie il paio di zoccoli: {A} cammina cik-ciak e ha il raffreddore."
-    ],
-    "male": [
-     "Gli zoccoli galleggiano ma chi li porta no: il paio arriva a riva per primo e {A} va alle stalle."
-    ]
-   }
-  },
-  "Un Guscio di Noce": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "{A} si mette il guscio sulla punta del naso: il leone ride tanto che rinuncia a mangiare.",
-     "{A} fa il gioco delle tre noci col guscio: il leone perde sempre e scappa dai debiti."
-    ],
-    "perde": [
-     "Un topo reclama il suo guscio di noce: lo porta via e {A} non osa contraddire."
-    ],
-    "ferito": [
-     "{A} si infila il guscio di noce sul pollice e non viene più via: ora pare che faccia l'autostop."
-    ],
-    "male": [
-     "Un guscio non nasconde nessuno: {A} scappa dietro la mangiatoia e riceve un grembiule."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "Un topo naviga sul guscio di noce e guida {A} tra gli scogli finti fino al traguardo.",
-     "{A} fa salire sul guscio il topo del capitano nemico: in cambio la flotta lascia passare."
-    ],
-    "perde": [
-     "Il guscio di noce parte con il topo al timone e non torna più. {A} resta a guardare."
-    ],
-    "ferito": [
-     "{A} cerca di salire sul guscio di noce: un piede dentro, l'altro a mollo, spaccata involontaria."
-    ],
-    "male": [
-     "Il guscio non regge: {A} cade, nuota fino al canale e sbuca nell'abbeveratoio dei cavalli."
-    ]
-   }
-  },
   "La Scatola di Cartone": {
    "tag": "",
    "leoni": {
@@ -6606,105 +5032,6 @@ window.SG_ASTA_GLADIATORI = {
     ],
     "male": [
      "La scatola si sfonda e la corrente trascina {A} dritto alle greppie dei somari."
-    ]
-   }
-  },
-  "L'Asciugamano al Collo": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "{A} sventola l'asciugamano al collo come un torero tranquillo: il leone ci passa sotto e si annoia.",
-     "Il leone è accaldato: {A} gli mette l'asciugamano al collo e lui fa la faccia da pugile in pensione."
-    ],
-    "perde": [
-     "L'asciugamano al collo si impiglia nel cancello e un inserviente lo butta tra i panni: {A} fa senza."
-    ],
-    "ferito": [
-     "L'asciugamano al collo si impiglia al collare di un leone: {A} fa tre giri d'arena e vede le stelle."
-    ],
-    "male": [
-     "{A} si toglie l'asciugamano per arrendersi e lo getta sui leoni, che dicono no: si va alle stalle."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "Arrivano spruzzi da tutte le parti: {A} si tampona con l'asciugamano al collo, fresco di bucato.",
-     "{A} agita l'asciugamano al collo come una bandiera di pace: i rivali fermano le barche per ascoltare."
-    ],
-    "perde": [
-     "L'asciugamano al collo finisce in acqua e una foca ci si asciuga il muso e non lo molla più: {A} ride."
-    ],
-    "ferito": [
-     "L'asciugamano bagnato stringe il collo come una sciarpa: {A} ha la voce da papera."
-    ],
-    "male": [
-     "{A} si asciuga la faccia e non vede lo sperone: splash, fine gara, e via a pulire le stalle."
-    ]
-   }
-  },
-  "La Muta di Foglie d'Insalata": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "Il leone annusa la muta di insalata, fa una smorfia da bambino e gira intorno a {A}.",
-     "Le capre dell'arena seguono l'insalata e fanno scudo: il branco non trova più {A}."
-    ],
-    "perde": [
-     "Arrivano dieci capre affamate e divorano la muta: a {A} resta un torsolo in mano."
-    ],
-    "ferito": [
-     "La muta di insalata è già condita: le formiche si invitano in massa e {A} si gratta fino a sera."
-    ],
-    "male": [
-     "Le capre inseguono la muta fino alla stalla: dentro, {A} riceve subito un forcone e un nome nuovo."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "La muta di insalata è verde come l'acqua: i nemici non vedono {A} e passano dritti.",
-     "Gli schizzi scivolano sulle foglie di insalata: {A} passa la battaglia al fresco come un cetriolo."
-    ],
-    "perde": [
-     "La muta si disfa in acqua: i pesci fanno un'insalatona e {A} resta in tunica."
-    ],
-    "ferito": [
-     "La muta appassita puzza di orto: {A} gira col naso storto fino a sera."
-    ],
-    "male": [
-     "La muta di insalata si appiccica al timone, la barca gira in tondo e {A} finisce a lavare le stalle."
-    ]
-   }
-  },
-  "L'Orsacchiotto Portafortuna": {
-   "tag": "",
-   "leoni": {
-    "ok": [
-     "Il leone vede l'orsacchiotto, lo adotta, lo culla e scorda completamente {A}.",
-     "{A} agita l'orsacchiotto come una marionetta: la leonessa si commuove e scorta tutti e due all'uscita."
-    ],
-    "perde": [
-     "Un cucciolo di leone si attacca all'orsacchiotto e la mamma ringrazia {A}: non c'è verso di riaverlo."
-    ],
-    "ferito": [
-     "{A} stringe l'orsacchiotto così forte per la paura che ha un crampo al braccio."
-    ],
-    "male": [
-     "L'orsacchiotto cade tra i leoni: {A} corre a salvarlo, la gara va avanti senza e restano le stalle."
-    ]
-   },
-   "navale": {
-    "ok": [
-     "{A} mette l'orsacchiotto a fare il capitano: la nave nemica si intenerisce e lascia passare.",
-     "L'orsacchiotto legato a prua porta fortuna davvero: ogni sperone manca {A} di un soffio."
-    ],
-    "perde": [
-     "L'orsacchiotto cade in mare e una foca lo adotta come figlio. {A} manda un bacio."
-    ],
-    "ferito": [
-     "Per non bagnare l'orsacchiotto {A} lo tiene alto tutta la battaglia: spalle di marmo."
-    ],
-    "male": [
-     "L'orsacchiotto va a fondo, {A} dietro: ripescaggio e, per asciugare il peluche, turno di stalla."
     ]
    }
   },
@@ -7500,36 +5827,36 @@ window.SG_ASTA_GLADIATORI = {
     ]
    }
   },
-  "Il Cavallo di Pegaso": {
+  "Il Cavallo Alato": {
    "tag": "",
    "bighe": {
     "ok": [
-     "Tamponamento in curva: il cavallo di Pegaso spalanca le ali, scavalca il mucchio e {A} saluta dall'alto.",
-     "Ultimo rettilineo: il cavallo di Pegaso solleva la biga di un palmo e {A} sfreccia senza toccare terra."
+     "Tamponamento in curva: il cavallo alato spalanca le ali, scavalca il mucchio e {A} saluta dall'alto.",
+     "Ultimo rettilineo: il cavallo alato solleva la biga di un palmo e {A} sfreccia senza toccare terra."
     ],
     "scappa": [
-     "A mezz'aria il cavallo di Pegaso si ricorda dell'Olimpo, posa {A} piano e sparisce tra le nuvole."
+     "A mezz'aria il cavallo alato si ricorda dell'Olimpo, posa {A} piano e sparisce tra le nuvole."
     ],
     "ferito": [
-     "Piume ovunque: il cavallo di Pegaso fa la muta in piena corsa e {A} starnutisce fino a sera."
+     "Piume ovunque: il cavallo alato fa la muta in piena corsa e {A} starnutisce fino a sera."
     ],
     "male": [
-     "Il cavallo di Pegaso decolla e fa il giro del mondo: quando atterra {A} ha perso, e va alle stalle."
+     "Il cavallo alato decolla e fa il giro del mondo: quando atterra {A} ha perso, e va alle stalle."
     ]
    },
    "sotterranei": {
     "ok": [
-     "Pagliericcio durissimo: il cavallo di Pegaso stende un'ala a materasso e {A} dorme sulle piume.",
-     "Nella cella buia il cavallo di Pegaso sventola piano le ali: aria buona, muffa via, {A} sta benone."
+     "Pagliericcio durissimo: il cavallo alato stende un'ala a materasso e {A} dorme sulle piume.",
+     "Nella cella buia il cavallo alato sventola piano le ali: aria buona, muffa via, {A} sta benone."
     ],
     "scappa": [
-     "Il cavallo di Pegaso trova la finestrella aperta, lascia a {A} una piuma d'oro e va a brucare le nuvole."
+     "Il cavallo alato trova la finestrella aperta, lascia a {A} una piuma d'oro e va a brucare le nuvole."
     ],
     "ferito": [
-     "Nella notte il cavallo di Pegaso si scrolla le ali: {A} si ritrova in bocca mezzo cuscino di piume."
+     "Nella notte il cavallo alato si scrolla le ali: {A} si ritrova in bocca mezzo cuscino di piume."
     ],
     "male": [
-     "Il cavallo di Pegaso si sgranchisce le ali e butta giù il soffitto: {A} ripaga il tetto in stalla."
+     "Il cavallo alato si sgranchisce le ali e butta giù il soffitto: {A} ripaga il tetto in stalla."
     ]
    }
   },
@@ -7794,6 +6121,468 @@ window.SG_ASTA_GLADIATORI = {
     ],
     "male": [
      "La piovra allaga la cella per stare comoda: il conto arriva a {A}, che lo paga in stalla."
+    ]
+   }
+  },
+  "Il Minotauro Addomesticato": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "Il minotauro, cercando l'uscita, imbocca ogni varco: la biga di {A} schiva così tutto il mucchio. ¦ Fiuto da labirinto.",
+     "Il minotauro perde la strada e fa il giro largo: così {A} evita il grande tamponamento in curva."
+    ],
+    "scappa": [
+     "Il minotauro vede finalmente un cartello «Uscita», lascia le stanghe e saluta {A} con le lacrime. ¦ Tutta la vita che lo cercava."
+    ],
+    "ferito": [
+     "Il minotauro cerca l'uscita girando in tondo: {A} scende dalla biga e cammina ancora a spirale."
+    ],
+    "male": [
+     "Il minotauro trova finalmente un'uscita: dà sulle stalle, e {A} ci resta col forcone in mano."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "Cella buia: il minotauro russa piano come un mantice e scalda le spalle di {A}. Al mattino, gran forma. ¦ Il mantice migliore dell'impero.",
+     "Il minotauro conta i mattoni per orientarsi, a bassa voce: {A} crolla al numero venti e dorme benissimo."
+    ],
+    "scappa": [
+     "Il minotauro trova nel muro un passaggio segreto: era quella l'uscita! Abbraccia {A} e va."
+    ],
+    "ferito": [
+     "Il minotauro cerca l'uscita al buio e passa dieci volte sul piede di {A}: piede gonfio."
+    ],
+    "male": [
+     "Il minotauro si perde, chiama a muggiti e sveglia il guardiano: per punizione {A} va a strigliare i muli."
+    ]
+   }
+  },
+  "La Fenice": {
+   "tag": "r",
+   "bighe": {
+    "ok": [
+     "La fenice accende la coda in curva: i rivali si fanno da parte per non scottarsi e {A} passa.",
+     "Buio pesto nella galleria dell'arena: la fenice fa da fiaccola e solo {A} vede dove curvare."
+    ],
+    "scappa": [
+     "Sul rettilineo la fenice prende quota e sparisce verso il sole. A {A} resta una piuma calda. ¦ Ferie bruciate."
+    ],
+    "ferito": [
+     "La fenice starnutisce scintille: la frangia si bruciacchia e {A} sa di pollo arrosto."
+    ],
+    "male": [
+     "La fenice diventa cenere al via, per rinascere con calma: {A} aspetta troppo e passa alle stalle."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "Freddo in cella: la fenice si accuccia accanto a {A} come un braciere gentile. Che dormita.",
+     "Dalla cenere sul pavimento rispunta la fenice, tutta nuova: {A} ride e si sente rinascere. ¦ Garanzia a vita."
+    ],
+    "scappa": [
+     "La fenice si brucia, rinasce più bella e vola via dalla grata. {A} resta a spazzare la cenere."
+    ],
+    "ferito": [
+     "La fenice si riaccende di colpo nel cuore della notte: {A} si sveglia con le sopracciglia strinate."
+    ],
+    "male": [
+     "La fenice incendia il pagliericcio delle guardie: {A} paga con un turno di secchiate ai cavalli."
+    ]
+   }
+  },
+  "Il Centauro": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "Il centauro tira la biga e conosce già la strada: {A} si siede, mangia un fico e arriva al traguardo. ¦ Praticamente un taxi.",
+     "Curva affollata: il centauro alza la mano come un vigile, i rivali frenano per educazione e {A} passa."
+    ],
+    "scappa": [
+     "Il centauro si sfila le stanghe della biga e saluta {A}: va a fare il cavallo e il cavaliere in un circo."
+    ],
+    "ferito": [
+     "Il centauro si ferma ogni cento passi a sistemare la sella: {A} sbatte il mento sul bordo ogni volta."
+    ],
+    "male": [
+     "Il centauro pretende la paga prima di partire: {A} non ha un soldo e finisce a lavorare nelle stalle."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "Notte in cella: il centauro stende la sua coperta da sella su {A}. Sa di cavallo, ma che calduccio.",
+     "Il centauro, esperto di mal di schiena, fa stirare {A} per bene: all'alba non c'è più un dolore. ¦ Parla per esperienza."
+    ],
+    "scappa": [
+     "Il centauro non riesce a girarsi nella cella stretta: esce al trotto e saluta {A} dal cortile."
+    ],
+    "ferito": [
+     "Il centauro dorme in piedi, poi crolla sul letto: al mattino {A} ha un fianco che scricchiola a ogni passo."
+    ],
+    "male": [
+     "Il centauro trova la paglia ruvida e pretende di meglio: {A} finisce a rifare i letti di tutti i cavalli."
+    ]
+   }
+  },
+  "Il Drago Sputafuoco": {
+   "tag": "r",
+   "bighe": {
+    "ok": [
+     "Il drago sbuffa una fiammata davanti alla biga: i rivali fanno inversione e {A} avanza tranquillamente.",
+     "Il drago scalda i sassi dietro di sé: chi insegue salta come un grillo e {A} resta davanti."
+    ],
+    "scappa": [
+     "Il drago sente odore di castagne al mercato, scioglie le redini e va a fare il caldarrostaio. {A} saluta. ¦ Vocazione trovata."
+    ],
+    "ferito": [
+     "Il drago brucia le redini in corsa: {A} frena coi talloni e si consuma le suole."
+    ],
+    "male": [
+     "Il drago tosta tutto il fieno della pista: gara sospesa e {A} va a portarne altro col forcone."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "Il drago accende il camino della cella con un soffio e {A} dorme al calduccio come un ghiro.",
+     "Il drago tosta il pane raffermo per {A}: colazione croccante, pancia felice e forma al massimo."
+    ],
+    "scappa": [
+     "Il drago scova una grotta calda sotto le celle, ci si acciambella e saluta {A} con uno sbuffo."
+    ],
+    "ferito": [
+     "Il drago russa fumo tutta la notte: {A} si sveglia affumicato come un prosciutto. ¦ Stagionatura gratis."
+    ],
+    "male": [
+     "Il drago arrostisce la porta della cella: {A} deve ripagarla spalando le stalle."
+    ]
+   }
+  },
+  "Il Puma": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "Il puma salta di biga in biga davanti ai rivali: quelli inchiodano per lo spavento e {A} sfila. ¦ Gatto sì, ma che gatto.",
+     "Muro di carri in mezzo alla pista: il puma fa un balzo e porta la biga di {A} dall'altra parte."
+    ],
+    "scappa": [
+     "Il puma spicca un salto verso il tetto dell'arena, si apposta lassù e non scende più. {A} chiama invano."
+    ],
+    "ferito": [
+     "Il puma salta alto, la biga lo segue: {A} atterra di sedere e da allora cammina a papera."
+    ],
+    "male": [
+     "Il puma salta nel recinto dei muli e li fa scappare tutti: per punizione {A} va a riprenderli e a strigliarli."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "Il puma si apposta sulla trave: i topi non osano scendere e {A} fa un sonno di dieci ore.",
+     "Freddo in cella: il puma si sdraia sui piedi di {A} come una boule dell'acqua calda. Che meraviglia. ¦ Con le fusa incluse."
+    ],
+    "scappa": [
+     "Il puma passa dalla grata sul soffitto, muove la coda in segno di saluto a {A} e sparisce sui tetti."
+    ],
+    "ferito": [
+     "Il puma salta dalla trave sulla pancia di {A} nel cuore della notte: singhiozzo fino all'appello."
+    ],
+    "male": [
+     "Il puma scambia il cappello del guardiano per un topo: {A} deve ripagarlo spazzando le stalle."
+    ]
+   }
+  },
+  "Il Giaguaro": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "Il giaguaro scatta e gli altri sembrano fermi: {A} arriva coi capelli all'indietro.",
+     "Convinto di essere invisibile, il giaguaro striscia tra i carri rivali e si porta dietro {A} senza intoppi."
+    ],
+    "scappa": [
+     "Il giaguaro vede una foresta dipinta sul muro, parte a cercare quella vera e saluta {A} con la coda."
+    ],
+    "ferito": [
+     "Al via il giaguaro parte come una fionda: {A} si ritrova col collo indietro, a guardare il cielo. ¦ Partenza col botto."
+    ],
+    "male": [
+     "Il giaguaro si mette in agguato dietro un palo e non riparte più: {A} aspetta invano e va tra il letame."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "Accucciato sulla soglia, il giaguaro sta immobile: nessuno si avvicina e {A} dorme benissimo.",
+     "Sulle gambe di {A} il giaguaro si arrotola e fa da coperta a macchie: all'alba gambe nuove. ¦ Macchie comprese."
+    ],
+    "scappa": [
+     "Il giaguaro aspetta il cambio della guardia, sguscia dalla porta socchiusa e lascia lì {A}."
+    ],
+    "ferito": [
+     "Il giaguaro salta sul cuscino all'improvviso: {A} si alza di scatto e batte la testa sul soffitto."
+    ],
+    "male": [
+     "Il giaguaro si apposta e salta sul capo guardiano: per punizione {A} porta la carriola in stalla."
+    ]
+   }
+  },
+  "Il Dromedario da Corsa": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "Il dromedario sputa nell'occhio al rivale in testa, poi allunga il passo: {A} arriva tra i primi.",
+     "Sole a picco: i cavalli si fermano sfiniti, il dromedario nemmeno sbuffa e tira avanti la biga di {A}."
+    ],
+    "scappa": [
+     "Il dromedario vede un miraggio d'oasi e parte a cercarlo senza biga: {A} resta a salutare la coda."
+    ],
+    "ferito": [
+     "Il dromedario sputa controvento: lo schizzo torna indietro negli occhi di {A}. Che bruciore."
+    ],
+    "male": [
+     "Il dromedario si siede a metà pista con un sospiro: {A} taglia il traguardo dopo tutti e va a spalare. ¦ Sciopero sindacale."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "Gelo di notte in cella: {A} si appoggia alla gobba del dromedario, che è un termosifone. Che sonno!",
+     "In cella manca l'acqua ma il dromedario non ha sete: {A} beve tutto il suo secchio e rifiorisce."
+    ],
+    "scappa": [
+     "Il dromedario si alza, fiuta aria di deserto e passa per la porta di traverso: {A} non lo vede più."
+    ],
+    "ferito": [
+     "Il dromedario russa sputacchiando: {A} dorme con la testa girata per schivare e si sveglia col torcicollo."
+    ],
+    "male": [
+     "Il dromedario sputa sull'elmo del guardiano: a {A} tocca lucidare l'elmo e poi pure le stalle."
+    ]
+   }
+  },
+  "Il Lupo Bianco": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "Zampe felpate: i rivali non sentono arrivare il lupo bianco, e {A} li passa a fianco.",
+     "Un ululato in curva: i cavalli rivali si bloccano a orecchie tese e {A} sfila."
+    ],
+    "scappa": [
+     "Spunta la luna dietro le mura: il lupo bianco saluta {A} con un'occhiata e va a ululare sui colli."
+    ],
+    "ferito": [
+     "Il lupo bianco ulula dritto nell'orecchio di {A}, che fino a sera sente solo campane. ¦ Din don, ripetuto."
+    ],
+    "male": [
+     "Il lupo bianco si siede in pista a ululare alla luna di giorno: corsa persa, e {A} va alle stalle."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "Notte di gelo: il lupo bianco si stende addosso a {A} col suo pelo caldissimo. All'alba, forma perfetta.",
+     "Due occhi gialli sulla porta: il lupo bianco veglia zitto, e {A} dorme come in una culla."
+    ],
+    "scappa": [
+     "La luna entra dalla grata, il lupo bianco spinge la porta col muso e {A} lo vede correre via."
+    ],
+    "ferito": [
+     "Tre ululati alla luna, tutti sopra il letto di {A}: notte in bianco e occhiaie."
+    ],
+    "male": [
+     "Il lupo ulula e tutta la prigione risponde: {A} sconta lo schiamazzo col rastrello in mano."
+    ]
+   }
+  },
+  "L'Unicorno": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "L'unicorno fa un arcobaleno con la criniera bagnata: i rivali lo ammirano a bocca aperta e {A} passa.",
+     "L'unicorno infila col corno la ruota che scappa, come una ciambella, e la rimette alla biga di {A}. ¦ Meccanico magico."
+    ],
+    "scappa": [
+     "L'unicorno vede un arcobaleno vero oltre le mura, fa un inchino a {A} e ci galoppa sopra."
+    ],
+    "ferito": [
+     "L'unicorno scrolla la criniera in faccia a {A}: solletico e risate fino al mal di pancia."
+    ],
+    "male": [
+     "L'unicorno non vuole sporcarsi gli zoccoli nel fango e torna indietro: {A} finisce a pulirgli la stalla."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "Cella buia: il corno dell'unicorno fa da lumino, e {A} dorme senza più paura delle ombre.",
+     "All'alba l'unicorno porta a {A} una ciambella infilata sul corno: colazione a letto, umore al massimo. ¦ Servizio cinque stelle."
+    ],
+    "scappa": [
+     "L'unicorno trova la cella poco elegante, sbuffa glitter e va a cercare un castello. {A} resta a guardare."
+    ],
+    "ferito": [
+     "L'unicorno si gira nel sonno e aggancia col corno la tunica di {A}, che ora ha un finestrino sul sedere."
+    ],
+    "male": [
+     "L'unicorno buca il materasso di tutte le celle: {A} paga il danno cambiando la lettiera ai somari."
+    ]
+   }
+  },
+  "Il Mammut": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "Il mammut occupa tre quarti di pista: nessuno riesce a sorpassare e {A} resta davanti.",
+     "Il mammut soffia con la proboscide la polvere in faccia agli inseguitori: {A} va avanti."
+    ],
+    "scappa": [
+     "Il mammut soffre il caldo, vede passare il carro del ghiaccio, gli corre dietro e saluta {A}."
+    ],
+    "ferito": [
+     "Il mammut frena di colpo: {A} finisce nel pelo bollente e ne esce con la faccia rossa come un'aragosta."
+    ],
+    "male": [
+     "Il mammut si sdraia all'ombra del palco e non si alza più: {A} va a rastrellare il fieno."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "Il mammut ha sempre caldo, e cede a {A} tutte le coperte: notte da principi. ¦ Ha il termostato interno.",
+     "Gelo sottoterra: {A} si fa un letto nel pelo del mammut e si sveglia con la schiena nuova."
+    ],
+    "scappa": [
+     "Il mammut sfonda il muro in cerca di un ghiacciaio: {A} sente le zampe allontanarsi nella notte."
+    ],
+    "ferito": [
+     "Il mammut russa con la proboscide nell'orecchio di {A}: tre giorni di fischi nella testa. ¦ Sinfonia in proboscide."
+    ],
+    "male": [
+     "Il mammut ha troppo caldo e abbatte il muro della cella: {A} risarcisce tra il letame."
+    ]
+   }
+  },
+  "Il Dinosauro": {
+   "tag": "r",
+   "bighe": {
+    "ok": [
+     "I passi del dinosauro fanno tremare la pista: le bighe rivali saltano sul posto e {A} passa.",
+     "Il dinosauro prova a grattarsi con le braccine e sbanda: chi stava sorpassando frena e {A} resta avanti."
+    ],
+    "scappa": [
+     "Il dinosauro scorge un museo col ritratto del nonno, corre a salutarlo e lascia {A} a bordo pista."
+    ],
+    "ferito": [
+     "Il dinosauro fa un passo, la biga salta: {A} ricade di sedere e cammina come un anatroccolo. ¦ Passo da terremoto."
+    ],
+    "male": [
+     "Il dinosauro non riesce a tenere le redini con le braccine: la biga si ferma e {A} va tra gli asini."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "Il dinosauro tenta di rimboccare la coperta a {A} con le braccine corte: che ridere, e che dormita.",
+     "Nella cella il dinosauro respira caldo e grande: {A} dorme contro il suo fianco come contro un forno."
+    ],
+    "scappa": [
+     "Il dinosauro vede una felce oltre il muro, ci passa attraverso e se ne va. {A} saluta. ¦ La porta era un'opinione."
+    ],
+    "ferito": [
+     "Il dinosauro fa un passo nel sonno e il letto salta: {A} batte il soffitto e spunta un bernoccolo."
+    ],
+    "male": [
+     "Il dinosauro fa cadere il rancio delle guardie: {A} ora serve la cena ai cavalli."
+    ]
+   }
+  },
+  "Lo Yak": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "Lo yak non vede la curva e la tira dritta: taglia il prato centrale e {A} si trova davanti a tutti. ¦ Il navigatore non serve.",
+     "I rivali frustano e gridano, lo yak trotta calmo: loro si incastrano tra loro e {A} ci passa accanto."
+    ],
+    "scappa": [
+     "Lo yak, col pelo sugli occhi, segue una strada che vede solo lui fino ai monti. {A} saluta la coda."
+    ],
+    "ferito": [
+     "Lo yak si scuote in piena corsa: una montagna di pelo copre {A}, che ne esce col prurito."
+    ],
+    "male": [
+     "Lo yak, che non vede niente, entra nelle stalle e si sdraia: gara finita, e {A} resta lì col secchio."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "Cella gelida: {A} si infila nel pelo dello yak fino al naso e dorme meglio che nel letto di casa. ¦ Materasso, coperta e cuscino.",
+     "Lo yak rumina calmissimo per ore: {A} si lascia contagiare, respira piano e al mattino è in gran forma."
+    ],
+    "scappa": [
+     "Lo yak sente l'aria fresca dalla grata, fa due passi ciechi e butta giù il muro. {A} lo vede partire."
+    ],
+    "ferito": [
+     "Lo yak si stende sulla tunica di {A}, che tira e tira per alzarsi: ora la schiena è bloccata."
+    ],
+    "male": [
+     "Lo yak perde pelo tutta la notte e riempie la prigione: per punizione {A} va a spazzare le stalle."
+    ]
+   }
+  },
+  "La Giumenta Velocissima": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "La giumenta velocissima scatta prima del via: i rivali la inseguono e la biga di {A} non la prendono più.",
+     "La giumenta fiuta uno zuccherino in fondo alla pista e vola: {A} arriva con i capelli dritti."
+    ],
+    "scappa": [
+     "La giumenta velocissima adocchia un carretto di zucchero che parte, e gli corre dietro. {A} saluta."
+    ],
+    "ferito": [
+     "La giumenta parte prima del via: {A} non fa in tempo a sedersi e perde un sandalo."
+    ],
+    "male": [
+     "La giumenta si ferma a metà per uno zuccherino e non riparte più: {A} la accompagna in stalla e ci resta."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "La giumenta offre a {A} il suo fianco caldo e un pezzetto di zucchero: si dorme da re. ¦ Zuccherino in omaggio.",
+     "All'alba la giumenta sveglia {A} con un soffio sul naso, e insieme fanno due passi: che energia."
+    ],
+    "scappa": [
+     "La giumenta non sopporta di stare ferma, fa un salto oltre il portone e {A} vede solo polvere."
+    ],
+    "ferito": [
+     "La giumenta scalcia nel sonno il secchio, che finisce in testa a {A} e non si sfila più."
+    ],
+    "male": [
+     "La giumenta svuota di notte la dispensa dello zucchero: {A} paga il conto col forcone."
+    ]
+   }
+  },
+  "Il Grifone": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "Il grifone non decide se correre o volare: fa saltelli giganti e la biga di {A} scavalca il groviglio.",
+     "Un rivale tenta di sorpassare: il grifone gli lancia uno strillo da aquila, quello si sposta e {A} fila."
+    ],
+    "scappa": [
+     "Il grifone decide finalmente: si vola! Molla le stanghe a {A} e va a farsi un nido sulle Alpi."
+    ],
+    "ferito": [
+     "Il grifone prova a decollare e poi ci ripensa: {A} ricade sulla biga di sedere e ora cammina storto."
+    ],
+    "male": [
+     "Il grifone metà vola e metà corre: la biga gira in tondo, e {A} scende e va a pulire le mangiatoie."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "Il grifone apre le ali a tetto sopra {A}: gocce e spifferi restano fuori, sonno d'oro.",
+     "Il grifone spazza il pavimento con la coda di leone e rifà il giaciglio di {A}: una notte da re."
+    ],
+    "scappa": [
+     "Il grifone non sa se uscire dalla porta o dalla finestra, poi prova il soffitto e lascia {A} lì."
+    ],
+    "ferito": [
+     "Il grifone si liscia le piume tutta la notte: una finisce nel naso di {A} e il solletico non passa."
+    ],
+    "male": [
+     "Il grifone apre le ali e sfonda il soffitto: {A} ripaga il tetto lavando tutti i muli."
     ]
    }
   },
@@ -8919,6 +7708,501 @@ window.SG_ASTA_GLADIATORI = {
     ]
    }
   },
+  "L'Emù": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "L'emù corre a zigzag: i rivali non capiscono dove va, si scontrano tra loro e {A} passa in mezzo.",
+     "L'emù fissa negli occhi il cavallo in testa: quello si ferma imbarazzato e la biga di {A} scappa avanti."
+    ],
+    "scappa": [
+     "L'emù parte a zigzag, zig, zag, ed esce dal cancello senza voltarsi: {A} resta a bordo pista."
+    ],
+    "ferito": [
+     "Tra uno zig e uno zag dell'emù, {A} finisce col mal di mare senza aver visto un'onda."
+    ],
+    "male": [
+     "L'emù fa zigzag fino alle stalle e ci si ferma: {A} scende e prende la scopa."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "L'emù resta in piedi accanto al letto, fisso come un palo: nessuno osa entrare e {A} dorme benissimo. ¦ Guardia del corpo a due zampe.",
+     "Cella fredda: l'emù si accuccia e le sue piume soffici diventano il cuscino di {A}. Che dormita."
+    ],
+    "scappa": [
+     "L'emù infila la testa tra le sbarre, poi tutto il resto, e zigzaga via. {A} agita la mano."
+    ],
+    "ferito": [
+     "L'emù fissa {A} tutta la notte senza battere ciglio: occhiaie enormi, sonno zero."
+    ],
+    "male": [
+     "L'emù corre a zigzag nel corridoio e butta giù le guardie: {A} va a spalare per risarcire."
+    ]
+   }
+  },
+  "La Mucca da Latte": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "Al suono della campana della mucca i cavalli rivali vanno a mangiare: {A} arriva al traguardo.",
+     "La mucca trotta lenta in mezzo alla pista e nessuno riesce a passare: la biga di {A} resta davanti."
+    ],
+    "scappa": [
+     "La mucca sente i campanacci di un pascolo oltre le mura, fa muu a {A} e va con le compagne. ¦ Muu, e tanti saluti."
+    ],
+    "ferito": [
+     "La mucca sbatte la coda in faccia a {A} per scacciare una mosca: occhio gonfio e offeso."
+    ],
+    "male": [
+     "La mucca si ferma a brucare l'erba del palco imperiale: {A} va a mungere le sue colleghe in stalla."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "Prima di dormire la mucca regala a {A} una tazza di latte caldo: crollo dolce, sveglia in forma. ¦ La mamma a quattro zampe.",
+     "Nella cella fredda {A} si accoccola contro la mucca che rumina piano: un calore da fienile."
+    ],
+    "scappa": [
+     "La mucca trova la porta aperta, segue l'odore di erba fresca e {A} resta con la tazza vuota."
+    ],
+    "ferito": [
+     "La campana della mucca suona a ogni respiro: {A} non chiude occhio e si alza col mal di testa."
+    ],
+    "male": [
+     "La mucca allaga la cella di latte: {A} va di straccio fino alle stalle."
+    ]
+   }
+  },
+  "Il Koala": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "Il koala si aggrappa alla ruota del rivale davanti e non la molla: biga ferma e {A} sfila. ¦ La morsa più tenera del mondo.",
+     "Il koala dorme sul timone e fa da peso: la biga fila dritta e {A} non sbanda mai."
+    ],
+    "scappa": [
+     "Passa un carretto di foglie: il koala ci salta sopra e parte con quello. {A} lo saluta."
+    ],
+    "ferito": [
+     "In curva il koala si butta sul braccio di {A} e non molla: braccio addormentato fino a sera."
+    ],
+    "male": [
+     "Il koala si addormenta sulle redini al via: nessuno parte e {A} passa al turno di notte nelle stalle."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "Sulla schiena di {A} il koala fa da zainetto tiepido: notte calda e serena.",
+     "Il koala si abbraccia a {A} e russa piano tutta la notte: sonno profondo, e al mattino gambe da atleta."
+    ],
+    "scappa": [
+     "Una sbarra che pare un eucalipto: il koala ci si arrampica fin fuori. {A} resta di sotto."
+    ],
+    "ferito": [
+     "Il koala si aggrappa al collo di {A} per tutta la notte: torcicollo da primato. ¦ Abbraccio di ventiquattr'ore."
+    ],
+    "male": [
+     "Il koala non molla la gamba di {A}, che arriva tardi all'appello: punizione, un turno fisso tra i muli."
+    ]
+   }
+  },
+  "Il Panda": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "Il panda si rotola in mezzo alla pista: i rivali si fermano a fare «oooh» e {A} passa. ¦ Effetto tenerezza.",
+     "Il panda abbraccia il timone come un tronco di bambù: la biga non sbanda più e {A} arriva fino in fondo."
+    ],
+    "scappa": [
+     "Il panda vede un boschetto di bambù oltre il muro, rotola fin lì e non torna. {A} saluta."
+    ],
+    "ferito": [
+     "Il panda si rotola proprio sui piedi di {A} in corsa: dita schiacciate e tanti salti."
+    ],
+    "male": [
+     "Il panda si mette a sgranocchiare le redini credendole bambù: {A} finisce a fare il fieno."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "Il panda si rotola sul pavimento finché {A} scoppia a ridere: la stanchezza sparisce nel sonno.",
+     "Freddo in cella: il panda si accuccia addosso a {A} come un cuscino gigante. Che dormita."
+    ],
+    "scappa": [
+     "Il panda trova un buco nel muro, ci si incastra, spinge, passa e rotola via: {A} saluta."
+    ],
+    "ferito": [
+     "Il panda mastica bambù tutta la notte, crac crac: {A} si sveglia con due occhiaie da panda."
+    ],
+    "male": [
+     "Il panda sgranocchia lo sgabello del carceriere: {A} paga col turno nelle stalle."
+    ]
+   }
+  },
+  "L'Armadillo": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "L'armadillo si chiude a palla, rotola davanti ai cavalli rivali e li fa inciampare: {A} passa.",
+     "Buca enorme: l'armadillo diventa una palla e la riempie giusto in tempo. La biga di {A} ci passa sopra."
+    ],
+    "scappa": [
+     "L'armadillo rotola giù per la gradinata, esce dal cancello e continua a rotolare. {A} lo guarda sparire."
+    ],
+    "ferito": [
+     "L'armadillo rotola tra i piedi di {A}, che fa una capriola e perde un sandalo."
+    ],
+    "male": [
+     "Al via l'armadillo si chiude a palla e non si apre più: {A} lo porta in braccio fino alle stalle. ¦ Borsa nuova, gratis."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "L'armadillo si chiude a palla sotto i piedi di {A}: un massaggio plantare che scioglie tutto. ¦ Il piede ringrazia.",
+     "Sassi e calcinacci dal soffitto: {A} dorme al riparo dietro l'armadillo arrotolato. Al mattino, in forma."
+    ],
+    "scappa": [
+     "L'armadillo scava un buco sotto il muro, saluta {A} con la coda e ci sparisce dentro."
+    ],
+    "ferito": [
+     "L'armadillo si infila nel letto di {A} nel sonno: la corazza gratta e al mattino la pelle è a strisce rosse."
+    ],
+    "male": [
+     "L'armadillo scava tutta la notte e sbuca nell'ufficio delle guardie: {A} finisce a pulire le stalle."
+    ]
+   }
+  },
+  "Il Castoro": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "Il castoro rosicchia un raggio alla ruota del rivale davanti: quello sbanda e {A} passa.",
+     "Si rompe il timone: il castoro ne fa uno nuovo al volo, a morsi, e la biga di {A} riparte. ¦ Falegname d'urgenza."
+    ],
+    "scappa": [
+     "Il castoro adocchia il laghetto dietro l'arena, fa ciao a {A} con la coda e va a fare una diga."
+    ],
+    "ferito": [
+     "Il castoro sbatte la coda piatta sul piede di {A} come uno schiaffo: piede rosso e fumante. ¦ Schiaffo di coda, marca castoro."
+    ],
+    "male": [
+     "Il castoro, per abitudine, rosicchia la ruota di {A}: la biga crolla e tocca portare paglia ai muli."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "Il castoro monta con i ceppi della cella un letto perfetto: {A} ci dorme come un sasso fino all'alba.",
+     "Il castoro rosicchia la finestra stretta finché entra l'aria fresca: {A} respira e si rimette."
+    ],
+    "scappa": [
+     "Il castoro rosicchia una sbarra di legno, si fa il passaggio e saluta {A} dal cortile."
+    ],
+    "ferito": [
+     "Il castoro scambia un sandalo di {A} per un legnetto e lo rosicchia: resta un piede scalzo."
+    ],
+    "male": [
+     "Il castoro rosicchia lo sgabello del guardiano, che cade giù: {A} finisce a strigliare i muli."
+    ]
+   }
+  },
+  "La Puzzola": {
+   "tag": "r",
+   "bighe": {
+    "ok": [
+     "La puzzola alza la coda: tutti i rivali frenano di colpo e {A} si ritrova con la pista libera.",
+     "Il rivale affianca e la puzzola solleva appena la coda: quello sterza fino al muro e {A} va avanti. ¦ Un centimetro basta."
+    ],
+    "scappa": [
+     "La puzzola vede un campo di lavanda, decide di cambiare profumo e lascia {A} senza voltarsi."
+    ],
+    "ferito": [
+     "La puzzola alza la coda col vento contro: {A} si stringe il naso così forte che resta rosso fino a domani."
+    ],
+    "male": [
+     "La puzzola alza la coda sotto il palco imperiale: {A} viene spedito dove la puzza non si nota, le stalle."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "La puzzola fa solo il gesto di alzare la coda: i vicini di cella smettono di russare e {A} dorme.",
+     "La puzzola si raggomitola sul collo di {A} come una sciarpa morbida e profuma solo di bosco. Che sonno."
+    ],
+    "scappa": [
+     "La puzzola annusa la cella, fa una faccia schifata e se ne va, lasciando lì {A}. ¦ Pure lei ha limiti."
+    ],
+    "ferito": [
+     "La puzzola si spaventa nel cuore della notte: {A} si sveglia con gli occhi che lacrimano."
+    ],
+    "male": [
+     "La puzzola profuma la stanza del carceriere: la condanna per {A} è strofinare i cavalli con l'aceto."
+    ]
+   }
+  },
+  "Il Cigno": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "Il cigno allunga il collo al cavallo in testa e soffia: quello si scosta subito e {A} passa. ¦ Maleducato ma elegante.",
+     "Il cigno corre ad ali aperte sfoggiando tutta la sua eleganza: i rivali lo ammirano e {A} va."
+    ],
+    "scappa": [
+     "Il cigno vede la fontana dell'imperatore, si offende di non esserci già e ci si trasferisce. {A} saluta."
+    ],
+    "ferito": [
+     "Il cigno si offende per la frusta e becca {A} sul polpaccio: andatura da trampoli fino a sera. ¦ Aveva il suo orgoglio."
+    ],
+    "male": [
+     "Il cigno si rifiuta di correre nel fango: {A} lo porta in braccio e tira dritto fino alle stalle."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "Il cigno apre le ali come un ombrello sopra {A}: niente spifferi e una notte da signori.",
+     "Un topo si affaccia, il cigno soffia permaloso e quello scappa: {A} dorme a pancia in su."
+    ],
+    "scappa": [
+     "Il cigno trova la cella indegna di un re, esce ad ali aperte e va al lago. {A} resta."
+    ],
+    "ferito": [
+     "Il cigno si offende perché {A} russa e lo becca sull'alluce: piede a mollo tutto il giorno."
+    ],
+    "male": [
+     "Il cigno offeso soffia al guardiano, e la punizione per {A} è lavare gli asini."
+    ]
+   }
+  },
+  "La Cicogna": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "La cicogna passa col fagotto: i rivali si fermano tutti a controllare se è per loro. Intanto {A} li supera.",
+     "La cicogna corre accanto alla biga e spalanca le ali: i cavalli rivali si scansano e {A} passa."
+    ],
+    "scappa": [
+     "La cicogna riceve un fagotto urgente da consegnare, fa ciao a {A} col becco e decolla. ¦ Turno doppio."
+    ],
+    "ferito": [
+     "La cicogna batte le ali in faccia a {A}, che arriva in fondo con gli occhi pieni di piume."
+    ],
+    "male": [
+     "La cicogna posa il suo fagotto sulla biga: {A} deve andare piano per non svegliarlo e finisce alle stalle."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "La cicogna avvolge {A} in un fagotto di panni caldi e lo dondola col becco: notte da neonati. ¦ Manca solo il ciuccio.",
+     "La cicogna resta su una zampa a fare la guardia: ogni ladro di coperte batte in ritirata e {A} dorme."
+    ],
+    "scappa": [
+     "La cicogna vede un nido libero su una torre, fa ciao a {A} col becco e ci trasloca."
+    ],
+    "ferito": [
+     "La cicogna sbatte il becco tutta la notte come nacchere: {A} si alza col mal di testa."
+    ],
+    "male": [
+     "La cicogna porta in cella un capretto: il carceriere spedisce {A} a fargli da balia nella stalla."
+    ]
+   }
+  },
+  "L'Iguana": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "L'iguana prende il sole immobile in mezzo alla pista: i rivali la scambiano per un sasso e sbandano. {A} no.",
+     "L'iguana, sul timone della biga di {A}, non muove un muscolo: i cavalli sfilano lisci fino in fondo."
+    ],
+    "scappa": [
+     "L'iguana scopre un muretto al sole, ci si stende e non si muove più: {A} riparte senza."
+    ],
+    "ferito": [
+     "L'iguana pareva finta: poi scatta di colpo, {A} fa un salto e prende una storta."
+    ],
+    "male": [
+     "L'iguana resta immobile sulla pista come un sasso: la biga non parte e {A} passa al letame."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "L'iguana fa da pezza bagnata sulla fronte di {A}: al mattino niente più caldo e gran forma. ¦ La borsa del ghiaccio con le zampe.",
+     "Nessuno sa se l'iguana è viva, quindi i topi stanno alla larga: {A} dorme otto ore filate. ¦ La mossa del sasso."
+    ],
+    "scappa": [
+     "L'iguana trova l'unico raggio di sole che entra, lo segue fuori dalla grata e lascia {A}."
+    ],
+    "ferito": [
+     "L'iguana è immobile, {A} la scuote per controllare se è viva: un colpo di coda e polso gonfio."
+    ],
+    "male": [
+     "L'iguana si incastra nella serratura e resta ferma: {A} manca l'appello e va al turno degli asini."
+    ]
+   }
+  },
+  "Il Cobra Ballerino": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "{A} fischietta, il cobra si alza e balla sulla biga: i cavalli rivali si incantano e frenano.",
+     "Il cobra balla dondolando davanti al rivale in testa: quello ondeggia a tempo e finisce nel fosso. {A} passa."
+    ],
+    "scappa": [
+     "Il cobra sente un flauto lontano, si mette a ballare verso la musica e {A} lo perde in strada."
+    ],
+    "ferito": [
+     "Il cobra balla sempre più veloce e {A} si mette a imitarlo: schiena storta in mezzo alla pista."
+    ],
+    "male": [
+     "Parte la banda: il cobra balla e i cavalli restano lì a guardare. {A} finisce a spazzare fieno."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "Il cobra dondola piano sul ritmo del gocciolio: {A} lo guarda, sbadiglia e dorme benissimo.",
+     "Il cobra fa per {A} una danza lentissima, meglio di una ninna nanna: al mattino, testa leggera."
+    ],
+    "scappa": [
+     "Il cobra si infila in un cesto di un musicista di passaggio e va in tournée. {A} resta."
+    ],
+    "ferito": [
+     "Il cobra si ostina a ballare sulla pancia di {A}: al mattino c'è il mal di stomaco."
+    ],
+    "male": [
+     "Il cobra incanta il guardiano, che lascia bruciare la zuppa: {A} paga pulendo le stalle."
+    ]
+   }
+  },
+  "Il Formichiere": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "Il formichiere allunga la lingua, acchiappa la frusta del rivale e la butta via: {A} passa senza fastidi. ¦ Lingua prensile, frusta sequestrata.",
+     "Il formichiere lecca il gelato dalla mano di un guidatore, che si arrabbia e frena. {A} fila."
+    ],
+    "scappa": [
+     "Il formichiere annusa un formicaio oltre il muro, segue il naso e saluta {A} agitando la coda."
+    ],
+    "ferito": [
+     "Il formichiere ringrazia {A} con una leccata lunga: capelli incollati in una cresta per giorni. ¦ Gel naturale."
+    ],
+    "male": [
+     "Il formichiere si ferma in pista a mangiare formiche: i rivali arrivano e {A} passa alle carriole."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "Il formichiere aspira con la lingua tutte le formiche dal giaciglio: {A} dorme senza pizzicori.",
+     "Il formichiere copre {A} con la sua coda a pennacchio, meglio di un piumone: notte da pascià."
+    ],
+    "scappa": [
+     "Il formichiere segue una fila di formiche sotto la porta, il muso avanti, e {A} non lo rivede più."
+    ],
+    "ferito": [
+     "Il formichiere scambia il piede di {A} per un formicaio e lo lecca per ore: al mattino è tutto lesso."
+    ],
+    "male": [
+     "Il formichiere svuota la dispensa delle guardie con la lingua: {A} salda il conto rastrellando il fieno."
+    ]
+   }
+  },
+  "Il Dalmata": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "Il dalmata corre dietro al carro rivale abbaiando: quello accelera a caso, sbanda e {A} passa. ¦ Un cane, mille guai.",
+     "I rivali contano le macchie del dalmata che corre accanto: arrivati a cinquanta, {A} è già davanti."
+    ],
+    "scappa": [
+     "Il dalmata vede una carrozza rossa dei pompieri dell'impero e le corre dietro. {A} saluta."
+    ],
+    "ferito": [
+     "Il dalmata corre in cerchio e le redini si avvolgono al braccio di {A}: dita informicolate fino a sera."
+    ],
+    "male": [
+     "Il dalmata si butta dietro a un carro di salsicce: la biga di {A} ci va dietro e finisce tra il letame."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "{A} si mette a contare le macchie del dalmata, arriva a trenta e crolla in un sonno da favola. ¦ Meglio delle pecore.",
+     "Il dalmata si accuccia sui piedi di {A}, caldo e macchiato: all'alba l'energia è al massimo."
+    ],
+    "scappa": [
+     "Il dalmata sente passare un carro in strada, gratta la porta finché si apre e via. {A} resta."
+    ],
+    "ferito": [
+     "Il dalmata insegue la sua coda tutta la notte: a {A} resta un gran capogiro."
+    ],
+    "male": [
+     "Il dalmata abbaia dietro a ogni carriola che passa: il guardiano spedisce {A} a spingerla."
+    ]
+   }
+  },
+  "Il San Bernardo": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "Lento ma forte come un armadio, il San Bernardo travolge il mucchio di rivali e porta {A} dall'altra parte.",
+     "Un rivale si impantana, il San Bernardo lo tira fuori: per riconoscenza quello cede il passo a {A}."
+    ],
+    "scappa": [
+     "Un turista trema di freddo sugli spalti: il San Bernardo corre a soccorrerlo e saluta {A}."
+    ],
+    "ferito": [
+     "Festa a fine giro: il San Bernardo salta addosso a {A} e un sandalo sparisce in tutto quel pelo."
+    ],
+    "male": [
+     "A metà giro il San Bernardo salva un passante che stava benissimo: {A} finisce a portare secchi ai cavalli."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "Gelo in cella: sopra {A} si sdraia il San Bernardo come un divano caldo e gli acciacchi spariscono. ¦ Divano riscaldato di serie.",
+     "All'alba il cagnone San Bernardo lecca la faccia di {A}: sveglia umida, sorriso stampato e forma perfetta. ¦ Sveglia bagnata."
+    ],
+    "scappa": [
+     "Un lamento dal piano di sopra: il San Bernardo parte per il salvataggio e a {A} resta la cuccia vuota."
+    ],
+    "ferito": [
+     "La testona del San Bernardo dorme sul petto di {A}: un peso da sacco di patate, fiato corto."
+    ],
+    "male": [
+     "Bava a secchiate dal San Bernardo per tutta la cella: {A} passa ad asciugare anche gli abbeveratoi."
+    ]
+   }
+  },
+  "L'Avvoltoio": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "L'avvoltoio gira in tondo sopra il rivale in testa: quello, superstizioso, frena subito e {A} passa.",
+     "L'avvoltoio si piazza sul timone rivale e fissa il guidatore: quello scende, offeso, e {A} fila."
+    ],
+    "scappa": [
+     "L'avvoltoio adocchia il banco del pesce al mercato, fa due giri e saluta {A} con un'ala."
+    ],
+    "ferito": [
+     "L'avvoltoio gira in tondo sopra {A} che lo segue con lo sguardo: capogiro e passi a zigzag."
+    ],
+    "male": [
+     "L'avvoltoio si posa sulla biga di {A} e porta male: salta una ruota e la corsa finisce tra secchi e stalle."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "L'avvoltoio scaccia i topi con un solo sguardo torvo e {A} dorme senza zampette sul naso.",
+     "L'avvoltoio apre le ali come una tenda scura e {A} dorme al buio perfetto, senza torce."
+    ],
+    "scappa": [
+     "L'avvoltoio fa due giri sotto il soffitto, non trova niente di interessante e se ne va. {A} resta."
+    ],
+    "ferito": [
+     "L'avvoltoio fissa {A} tutta la notte senza muoversi: nessuno dormirebbe, e le occhiaie arrivano al mento."
+    ],
+    "male": [
+     "L'avvoltoio si appollaia sul letto del capo guardiano, che non gradisce: {A} va a lavare tutti i muli."
+    ]
+   }
+  },
   "La Tartaruga": {
    "tag": "",
    "bighe": {
@@ -9213,39 +8497,6 @@ window.SG_ASTA_GLADIATORI = {
     ],
     "male": [
      "Il topolino finisce nello stivale del guardiano: urla, sveglie e per {A} il secchio in stalla."
-    ]
-   }
-  },
-  "Il Pesce Rosso": {
-   "tag": "",
-   "bighe": {
-    "ok": [
-     "Il pesce rosso, nella boccia, fissa il guidatore accanto: quello si sente osservato e sbanda. {A} passa.",
-     "Curva in vista: il pesce rosso nella boccia vira a sinistra e {A} prende la piega prima di tutti."
-    ],
-    "scappa": [
-     "La boccia vola in una fontana: il pesce rosso trova amici, fa due bolle a {A} e resta lì."
-    ],
-    "ferito": [
-     "{A} tiene la boccia del pesce rosso in equilibrio per tutta la corsa: braccia tremanti a fine gara."
-    ],
-    "male": [
-     "{A} va al passo per non versare l'acqua al pesce rosso: traguardo al buio e turno alle stalle."
-    ]
-   },
-   "sotterranei": {
-    "ok": [
-     "Il pesce rosso nuota lento nella boccia alla luce di una torcia: {A} si ipnotizza e dorme a meraviglia.",
-     "Il pesce rosso guarda {A} con aria comprensiva: dopo un'ora di confidenze va molto meglio."
-    ],
-    "scappa": [
-     "Sotto la cella scorre un canale: il pesce rosso fa un salto, un ciao a {A} e nuota via."
-    ],
-    "ferito": [
-     "{A} rovescia la boccia del pesce rosso sul letto: pesce salvo, tunica ristretta."
-    ],
-    "male": [
-     "{A} passa la notte a portare secchi d'acqua pulita al pesce rosso e lo assumono alle stalle."
     ]
    }
   },
@@ -9546,39 +8797,6 @@ window.SG_ASTA_GLADIATORI = {
     ]
    }
   },
-  "La Medusa in un Secchio": {
-   "tag": "",
-   "bighe": {
-    "ok": [
-     "{A} solleva il secchio con la medusa: i rivali si allargano di dieci passi e la pista è libera.",
-     "La medusa schizza acqua dal secchio nella curva: quello dietro si tira via e {A} allunga."
-    ],
-    "scappa": [
-     "Il secchio cade in una fontana: la medusa si gode lo spazio e non torna. Ciao ciao, {A}."
-    ],
-    "ferito": [
-     "La medusa sciaborda fuori dal secchio e {A} si tuffa a salvarla: ginocchia a mollo."
-    ],
-    "male": [
-     "La medusa vuole acqua di mare: {A} va a prenderla a piedi e al ritorno trova solo le stalle."
-    ]
-   },
-   "sotterranei": {
-    "ok": [
-     "La medusa brilla nel buio come una lampada: {A} non ha più paura e dorme fino al mattino.",
-     "Fuori è tutto nero, ma la medusa luccica nel secchio: {A} si incanta, si rilassa e sta benissimo."
-    ],
-    "scappa": [
-     "La medusa trova lo scarico che porta al mare, fa un ultimo lampo per {A} e via."
-    ],
-    "ferito": [
-     "La medusa schizza fuori nella notte: {A} si sveglia con le ciabatte piene d'acqua salata."
-    ],
-    "male": [
-     "La medusa abbaglia il guardiano che dorme: {A} finisce alle stalle a svuotare secchi."
-    ]
-   }
-  },
   "Il Pipistrello": {
    "tag": "",
    "bighe": {
@@ -9777,39 +8995,6 @@ window.SG_ASTA_GLADIATORI = {
     ]
    }
   },
-  "Il Gambero": {
-   "tag": "",
-   "bighe": {
-    "ok": [
-     "Il gambero va all'indietro e tira la biga al contrario, proprio verso il traguardo. {A} passa.",
-     "Il rivale segue il gambero a specchio, si confonde e finisce in retromarcia: {A} va avanti."
-    ],
-    "scappa": [
-     "Il gambero cammina all'indietro fino al mare, senza nemmeno voltarsi a salutare {A}."
-    ],
-    "ferito": [
-     "Il gambero afferra il sandalo di {A} con le chele e tira all'indietro: sedere nella sabbia."
-    ],
-    "male": [
-     "Il gambero parte in retromarcia verso le stalle e lì {A} trova un forcone ad aspettare."
-    ]
-   },
-   "sotterranei": {
-    "ok": [
-     "Il gambero scioglie i nodi alla schiena di {A} con le chele, camminando all'indietro: che sollievo.",
-     "Il gambero cammina all'indietro contando i passi e {A} ride tanto che le paure passano."
-    ],
-    "scappa": [
-     "Il gambero, a ritroso, esce dalla porta e scompare verso lo scolo. {A} saluta le antenne."
-    ],
-    "ferito": [
-     "Il gambero pizzica l'alluce di {A} nel sonno: zoppichio garantito."
-    ],
-    "male": [
-     "Il gambero pizzica il naso del guardiano: a pagare è {A}, con un turno tra le mangiatoie."
-    ]
-   }
-  },
   "Il Cucciolo di Labrador": {
    "tag": "",
    "bighe": {
@@ -10005,6 +9190,402 @@ window.SG_ASTA_GLADIATORI = {
     ],
     "male": [
      "Il capretto bela così forte nel corridoio che il guardiano manda {A} a mungere nelle stalle."
+    ]
+   }
+  },
+  "La Libellula": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "La libellula resta ferma davanti al naso del cavallo in testa: quello diventa strabico e {A} passa. ¦ Occhi a chiocciola.",
+     "La libellula scatta all'improvviso, i rivali si voltano a seguirla e la biga di {A} scivola avanti."
+    ],
+    "scappa": [
+     "La libellula scatta verso un laghetto fresco, lampo blu, e {A} non la rivede più."
+    ],
+    "ferito": [
+     "La libellula gira intorno alla testa di {A}, che la segue con gli occhi e si prende un capogiro."
+    ],
+    "male": [
+     "La libellula resta ferma in aria e {A} la fissa a bocca aperta: la biga non parte e tocca mungere le capre."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "Zanzare in cella: la libellula le scaccia tutte con due scatti e {A} dorme senza un solo pizzico.",
+     "La libellula sbatte le ali vicino alla fronte di {A}: un ventaglio finissimo che regala sogni freschi. ¦ Aria condizionata di lusso."
+    ],
+    "scappa": [
+     "La libellula infila una fessura nel muro, attirata dalla luna, e lascia {A} al buio."
+    ],
+    "ferito": [
+     "La libellula si posa sul naso di {A}, che dorme a occhi storti e si sveglia con il mal di testa."
+    ],
+    "male": [
+     "La libellula ronza nell'orecchio del carceriere: punizione per {A}, pulire le stalle."
+    ]
+   }
+  },
+  "Il Ragnetto": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "Il ragnetto tesse una ragnatela tra le ruote rivali: si incollano insieme e {A} passa.",
+     "Il ragnetto si cala sul naso del gigante rivale: quello grida, molla le redini e {A} lo supera."
+    ],
+    "scappa": [
+     "Il ragnetto trova una colonna perfetta per la tela, saluta {A} con una zampetta e ci resta."
+    ],
+    "ferito": [
+     "Il ragnetto tesse sull'elmo di {A} senza fermarsi: a fine corsa la testa è chiusa in un bozzolo."
+    ],
+    "male": [
+     "Il ragnetto incolla le redini di {A} con la tela: la biga tira dritto e finisce la gara tra le mangiatoie."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "Il ragnetto tesse un'amaca sottile sopra il letto: {A} dorme senza una mosca. Che notte.",
+     "Il gigante della cella accanto scorge il ragnetto e scappa: {A} si gode tutto il silenzio."
+    ],
+    "scappa": [
+     "Il ragnetto trova una crepa umida con tante mosche, saluta {A} e ci mette su casa."
+    ],
+    "ferito": [
+     "Il ragnetto fa la tela proprio sul viso di {A}: sveglia con una maschera appiccicosa."
+    ],
+    "male": [
+     "Il ragnetto si cala nell'orecchio del guardiano, che strilla fino all'alba: {A} va in punizione tra i muli."
+    ]
+   }
+  },
+  "Il Canarino": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "Il canarino sulla spalla fischia il segnale di partenza in anticipo: i rivali si confondono, {A} no.",
+     "Il canarino cinguetta nell'orecchio del cavallo davanti, che si ferma a ballare: {A} lo sorpassa."
+    ],
+    "scappa": [
+     "Il canarino vede un pergolato pieno di miglio, saluta la spalla di {A} e ci si trasferisce."
+    ],
+    "ferito": [
+     "Il canarino fa i bisogni sulla spalla di {A} proprio sul più bello: tunica da cambiare e una gran vergogna. ¦ E porta pure fortuna, dicono."
+    ],
+    "male": [
+     "Il canarino canta in curva e i cavalli lo seguono fin dentro le stalle: {A} ci resta, con la scopa."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "All'alba il canarino canta piano sulla spalla di {A}: un risveglio dolce, fresco, forma al massimo. ¦ Gallo in formato tascabile.",
+     "Nella cella nera il canarino fischia un motivetto allegro: il buio fa meno paura e {A} dorme."
+    ],
+    "scappa": [
+     "Il canarino trova la finestrella aperta, fa un ultimo trillo a {A} e prende il volo."
+    ],
+    "ferito": [
+     "Il canarino canta a tutta voce alle quattro di notte: {A} si alza con le orecchie che fischiano."
+    ],
+    "male": [
+     "Il canarino intona l'inno dei rivali in faccia al guardiano: {A} finisce a spazzare la stalla degli asini."
+    ]
+   }
+  },
+  "La Talpa": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "Un buco compare davanti al rivale, opera della talpa: quello sprofonda con la ruota e {A} gira largo.",
+     "La talpa rispunta dal terreno davanti al cavallo di testa: quello si ferma, {A} passa."
+    ],
+    "scappa": [
+     "Giù nella sabbia, su in un orto oltre le mura: la talpa ha traslocato e {A} saluta."
+    ],
+    "ferito": [
+     "Ruota nel buco della talpa: {A} batte il mento e i denti tintinnano."
+    ],
+    "male": [
+     "La talpa, che non ci vede, guida dritto nelle stalle: {A} non fa in tempo a sterzare e prende la scopa."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "Nel pagliericcio la talpa prepara una buca soffice: {A} ci dorme come in un nido.",
+     "Sotto la cella la talpa trova una fonte calda: {A} immerge i piedi e al mattino è in gran forma."
+    ],
+    "scappa": [
+     "Un tunnel porta la talpa dritta nella cucina dell'imperatore, e non torna più. {A} resta."
+    ],
+    "ferito": [
+     "Scava scava, la talpa fa crollare il letto a metà notte: {A} si sveglia col torcicollo."
+    ],
+    "male": [
+     "La talpa rispunta dal pavimento delle guardie: {A} ripaga il buco spalando letame."
+    ]
+   }
+  },
+  "Il Geco": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "La ruota traballa: il geco ci si incolla e la tiene insieme fino in fondo. La biga di {A} regge.",
+     "Il geco si piazza sull'elmo del guidatore davanti, proprio sugli occhi: quello sbanda e {A} va avanti."
+    ],
+    "scappa": [
+     "Il geco salta sul muro dell'arena, trova una crepa fresca e saluta {A} con la coda."
+    ],
+    "ferito": [
+     "Il geco trova comodo il naso di {A} e non si stacca più: naso rosso per tre giorni."
+    ],
+    "male": [
+     "Il geco si incolla alla mano di {A} e le redini pendono: la biga va dritta alle stalle e lì si ferma."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "Soffitto pieno di zanzare: il geco le mangia a una a una e {A} dorme senza grattarsi. ¦ Cena a buffet.",
+     "Sulla schiena dolorante di {A} il geco fa da cerotto fresco: la contrattura sparisce nella notte."
+    ],
+    "scappa": [
+     "Il geco sale sul soffitto, scova un buco, fa un saluto a {A} e passa al piano di sopra."
+    ],
+    "ferito": [
+     "Il geco cade dal soffitto dentro la tunica di {A}, che salta per la cella e batte il gomito."
+    ],
+    "male": [
+     "Il geco fa cadere la lampada sul materasso del guardiano: per {A} è turno di forcone."
+    ]
+   }
+  },
+  "La Zanzara": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "La zanzara ronza nell'orecchio del rivale davanti: quello si schiaffeggia, molla le redini e {A} passa. ¦ Il nemico invisibile.",
+     "La zanzara punge il naso del cavallo in testa, che si ferma a grattarsi su un palo: {A} fila."
+    ],
+    "scappa": [
+     "La zanzara trova un pubblico intero sugli spalti, tutto da pungere, e lascia {A} senza salutare."
+    ],
+    "ferito": [
+     "La zanzara ronza intorno alla testa di {A}, che si dà una manata sul naso in piena curva."
+    ],
+    "male": [
+     "La zanzara punge l'imperatore in pieno naso: {A} paga il disturbo col secchio dei somari."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "La zanzara va a tormentare la guardia che voleva svegliare tutti: {A} dorme fino a tardi.",
+     "La zanzara si posa sul muro e aspetta l'alba: ronza piano una sola volta e {A} si sveglia in forma."
+    ],
+    "scappa": [
+     "La zanzara esce dalla grata verso una festa di piazza, piena di caviglie, e {A} resta in pace."
+    ],
+    "ferito": [
+     "La zanzara punge {A} sul naso nel cuore della notte: un naso rosso e gonfio come una patata."
+    ],
+    "male": [
+     "La zanzara punge il capo guardiano su una palpebra: punizione per {A}, secchio nelle stalle."
+    ]
+   }
+  },
+  "La Cicala": {
+   "tag": "r",
+   "bighe": {
+    "ok": [
+     "La cicala frinisce così forte che i rivali non sentono il via: {A} parte e loro restano lì.",
+     "La cicala suona a ritmo in mezzo alla biga: {A} sposta il peso a tempo e non sbanda mai."
+    ],
+    "scappa": [
+     "La cicala sente un coro di cicale nel pino oltre le mura e va a fare la solista. {A} applaude. ¦ Carriera nel pino."
+    ],
+    "ferito": [
+     "La cicala si mette a cantare dentro l'elmo di {A}: fischio nelle orecchie fino a domani."
+    ],
+    "male": [
+     "Incantati dalla cicala, i cavalli si fermano ad ascoltare e la gara è persa: {A} passa tra i somari."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "La cicala frinisce senza sosta e copre gli scricchiolii paurosi: {A} si addormenta come in campagna.",
+     "Notte afosa, la cicala frinisce lenta: {A} sogna le vacanze e si sveglia col sorriso."
+    ],
+    "scappa": [
+     "La cicala vede la luna dalla grata, vola fuori a cantare sotto un albero e {A} resta in pace."
+    ],
+    "ferito": [
+     "A due dita dal cuscino la cicala strepita fino all'alba: {A} si alza con due occhiaie enormi. ¦ Il concerto non aveva il tasto stop."
+    ],
+    "male": [
+     "Il carceriere non ne può più della cicala e punisce {A}: da domani forcone e stalle."
+    ]
+   }
+  },
+  "Il Ghiro": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "Il ghiro dorme così beato sulla biga che i cavalli rivali sbadigliano e rallentano: {A} passa.",
+     "Il rivale vede il ghiro che dorme e rallenta per non svegliarlo: intanto {A} passa in punta di ruote."
+    ],
+    "scappa": [
+     "Il ghiro si sveglia una volta sola, vede un tronco cavo e ci si va ad addormentare. {A} saluta."
+    ],
+    "ferito": [
+     "Il ghiro insegna il suo mestiere: {A} si addormenta in corsa e batte il mento sul bordo."
+    ],
+    "male": [
+     "Il ghiro sbadiglia in faccia a {A}: sonno fino a sera, gara persa e un risveglio col forcone in mano."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "Il ghiro dà una lezione di sonno profondo: {A} lo copia e al mattino è in forma perfetta. ¦ Maestro in materia.",
+     "Il ghiro tiepido si arrotola sul collo di {A} come un cuscino: la migliore notte dell'anno."
+    ],
+    "scappa": [
+     "Il ghiro trova una botte piena di nocciole, ci si infila per l'inverno e {A} non lo rivede."
+    ],
+    "ferito": [
+     "Il ghiro nasconde le sue nocciole sotto la schiena di {A}: al mattino la schiena è tutta bozzi."
+    ],
+    "male": [
+     "Il ghiro fa dormire anche {A} fino a mezzogiorno: l'appello è saltato e tocca la scopa. ¦ Allievo troppo diligente."
+    ]
+   }
+  },
+  "Il Pinguino": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "Il pinguino scivola di pancia sulla pista, i rivali lo schivano sterzando e {A} va dritto.",
+     "Il pinguino si siede sulla biga, elegantissimo, e i rivali si fermano per inchinarsi: {A} passa. ¦ Il frac non si discute."
+    ],
+    "scappa": [
+     "Il pinguino, accaldato, vede il carretto dei sorbetti, ci scivola dentro e resta. {A} saluta. ¦ Gusto limone."
+    ],
+    "ferito": [
+     "Il pinguino si tuffa di pancia tra i piedi di {A}: scivolone e sedere dolorante."
+    ],
+    "male": [
+     "Il pinguino suda, si siede e si rifiuta di muoversi: gara persa, e {A} va a pulire la mangiatoia."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "Caldo soffocante in cella: il pinguino si incolla fresco al fianco di {A}. Che sollievo.",
+     "Il pinguino scivola di pancia avanti e indietro, serissimo: {A} ride, si rilassa e dorme come un sasso."
+    ],
+    "scappa": [
+     "Il pinguino scova il deposito del ghiaccio sotto le celle, ci si infila e {A} resta al caldo."
+    ],
+    "ferito": [
+     "Il pinguino si sdraia sul petto di {A} per cercare fresco: torace intorpidito e starnuto."
+    ],
+    "male": [
+     "Il pinguino svuota la scorta di ghiaccio dell'imperatore: {A} paga il debito in stalla."
+    ]
+   }
+  },
+  "Il Carlino": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "Il carlino seduto sulla biga ansima così forte che i rivali si voltano preoccupati. {A} passa. ¦ Tranquilli, è solo un carlino.",
+     "Il carlino fa la faccia offesa al guidatore in testa: quello si ferma a chiedere scusa e {A} fila."
+    ],
+    "scappa": [
+     "Il carlino si offende per uno schiocco di frusta, lascia {A} e va a vivere da una signora."
+    ],
+    "ferito": [
+     "Il carlino scambia il piede di {A} per un cuscino e ci si siede in corsa: piede informicolato."
+    ],
+    "male": [
+     "Il carlino si siede sulle redini per riposare: la biga resta al via e {A} passa a pettinare la coda ai muli."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "Il carlino russa come un vecchio zio: {A} si sente a casa, ride e dorme fino al mattino. ¦ Zio a quattro zampe.",
+     "Freddo in cella: il carlino si infila sotto la coperta di {A} e scalda i piedi come un mattone caldo."
+    ],
+    "scappa": [
+     "Il carlino si offende per il cuscino duro, esce a testa alta e va a dormire dalla guardia. {A} resta."
+    ],
+    "ferito": [
+     "Il carlino dorme sulla faccia di {A}: al mattino un gran raffreddore e peli in bocca."
+    ],
+    "male": [
+     "Il carlino russa tanto da svegliare il capo: {A} finisce nelle stalle con la carriola."
+    ]
+   }
+  },
+  "Il Gabbiano Affamato": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "Il panino del guidatore in testa sparisce nel becco del gabbiano: quello lo insegue a piedi e {A} passa. ¦ Pranzo al volo.",
+     "Picchiata del gabbiano sulla merenda dei cavalli rivali: quelli si fermano e {A} sfila."
+    ],
+    "scappa": [
+     "Reti piene giù al porto: il gabbiano molla {A} senza nemmeno un saluto. ¦ Priorità chiare."
+    ],
+    "ferito": [
+     "Il gabbiano punta il panino di {A} e becca pure il dito: dito gonfio come un salsicciotto."
+    ],
+    "male": [
+     "Il gabbiano si porta via lo spuntino dell'imperatore: {A} paga il conto spalando le stalle."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "Il gabbiano difende dai topi il pane di {A}, con molto interesse: notte tranquilla e sonno beato.",
+     "All'alba arriva una frittella rubata dal gabbiano: colazione a letto per {A}, che rinasce."
+    ],
+    "scappa": [
+     "Il gabbiano scopre che in cella non si mangia niente, lancia un grido a {A} e torna al porto."
+    ],
+    "ferito": [
+     "Il gabbiano scambia i lacci di {A} per vermi e se li becca: sandalo sfasciato."
+    ],
+    "male": [
+     "Dispensa del carcere spolpata dal gabbiano: {A} sconta il debito col secchio in stalla."
+    ]
+   }
+  },
+  "La Falena": {
+   "tag": "",
+   "bighe": {
+    "ok": [
+     "La falena vola verso la torcia in mano al rivale: quello si distrae a scacciarla e {A} passa.",
+     "La falena punta la torcia del traguardo senza esitare: {A} la segue dritto, senza sbandare."
+    ],
+    "scappa": [
+     "La falena vede tremare le mille torce del palco imperiale e va a vivere lì. {A} saluta. ¦ Vita notturna garantita."
+    ],
+    "ferito": [
+     "La falena sbatte sul viso di {A} mentre cerca la torcia: starnuto e occhi storti."
+    ],
+    "male": [
+     "La falena porta la biga dietro ogni torcia che vede: la gara finisce e {A} va in stalla con la paletta."
+    ]
+   },
+   "sotterranei": {
+    "ok": [
+     "La falena batte le ali intorno al lumino, ritmica: {A} la segue con gli occhi e dorme benissimo.",
+     "La falena fa la guardia al lumino tutta la notte: il buio non fa più paura e {A} riposa sodo."
+    ],
+    "scappa": [
+     "La falena vede la torcia in fondo al corridoio, poi quella dopo, e {A} non la vede più."
+    ],
+    "ferito": [
+     "La falena sbatte nel buio contro il naso di {A}: notte a occhi aperti e naso solleticato."
+    ],
+    "male": [
+     "La falena svolazza sulla faccia del capo guardiano, che perde la conta dei prigionieri: {A} finisce ai muli."
     ]
    }
   },
@@ -10569,72 +10150,6 @@ window.SG_ASTA_GLADIATORI = {
     ]
    }
   },
-  "L'Astronoma di Corte": {
-   "tag": "",
-   "arsura": {
-    "ok": [
-     "Sete feroce: l'astronoma prevede una nuvola e arriva davvero, ferma sopra la testa di {A}.",
-     "L'astronoma di corte punta il telescopio di bronzo: trova un pozzo e l'acqua arriva a {A}."
-    ],
-    "perde": [
-     "L'astronoma regala l'acqua a {A}, poi vede una cometa e parte per inseguirla sui monti."
-    ],
-    "ferito": [
-     "L'astronoma copre {A} dal sole con una mappa del cielo vecchissima: polvere e starnuti a raffica."
-    ],
-    "male": [
-     "L'astronoma promette una pioggia alle tre: {A} aspetta a bocca aperta e finisce in stalla."
-    ]
-   },
-   "pollice": {
-    "ok": [
-     "«Se scende il dito, eclisse!», avvisa l'astronoma: l'imperatore si spaventa, su per {A}.",
-     "Il pollice vacilla: l'astronoma legge «sì» tra le stelle di mezzogiorno e {A} passa."
-    ],
-    "perde": [
-     "L'astronoma salva {A} annunciando un'eclisse che non arriva: l'imperatore la manda a contare sassi al mare."
-    ],
-    "ferito": [
-     "L'astronoma sventola l'astrolabio per farsi vedere al voto, le sfugge e rimbalza sul piede di {A}."
-    ],
-    "male": [
-     "L'astronoma dice che Marte è contrario: l'imperatore fa giù e {A} va a strigliare muli."
-    ]
-   }
-  },
-  "Il Capo degli Acquedotti": {
-   "tag": "",
-   "arsura": {
-    "ok": [
-     "Acqua finita: il capo degli acquedotti gira una valvola e spunta una fontana accanto a {A}.",
-     "Sfilato un tappo dal muro, il capo degli acquedotti fa piovere fresco solo sopra {A}. ¦ Gli altri guardano."
-    ],
-    "perde": [
-     "Il capo degli acquedotti devia l'acqua di mezza città su {A}, poi sparisce sottoterra a riparare il disastro."
-    ],
-    "ferito": [
-     "Il capo degli acquedotti apre tutto: il getto investe {A}, che beve benissimo ma starnutisce a raffica."
-    ],
-    "male": [
-     "Il capo degli acquedotti sbaglia tubo e a {A} arriva lo scarico delle stalle: tanto vale andare a pulirle."
-    ]
-   },
-   "pollice": {
-    "ok": [
-     "«Chiudo le terme imperiali!», avvisa il capo degli acquedotti: pollice su, {A} resta.",
-     "Il capo degli acquedotti fa zampillare acqua sotto l'imperatore: lui salta col pollice in su e {A} passa."
-    ],
-    "perde": [
-     "Per il pollice su a {A} il capo degli acquedotti allaga il palco: passerà un anno ad asciugarlo."
-    ],
-    "ferito": [
-     "Durante il verdetto parte una cascata del capo degli acquedotti: l'elmo di {A} si riempie di pesci."
-    ],
-    "male": [
-     "Al voto il capo degli acquedotti spiega ogni tubo: l'imperatore, stremato, boccia {A} pur di finire."
-    ]
-   }
-  },
   "L'Ambasciatrice d'Egitto": {
    "tag": "",
    "arsura": {
@@ -10764,72 +10279,6 @@ window.SG_ASTA_GLADIATORI = {
     ],
     "male": [
      "Il proprietario ha bisogno di uno stalliere gratis: sussurra «giù» e {A} comincia domattina."
-    ]
-   }
-  },
-  "La Filosofa Famosa": {
-   "tag": "",
-   "arsura": {
-    "ok": [
-     "Gole secche: la filosofa chiede «e se l'acqua fosse già qui?». Qualcuno controlla e la porta a {A}.",
-     "La filosofa famosa stende il mantello sopra {A} e spiega che l'ombra è un'idea molto concreta."
-    ],
-    "perde": [
-     "La filosofa dà a {A} la borraccia, si chiede perché l'ha fatto e sparisce a meditare in un bosco."
-    ],
-    "ferito": [
-     "La filosofa offre a {A} un'acqua «immaginaria»: a furia di berla arriva un singhiozzo verissimo."
-    ],
-    "male": [
-     "La filosofa discute se la sete esista: {A} decide di sì, si arrende e va ai cavalli."
-    ]
-   },
-   "pollice": {
-    "ok": [
-     "Il pollice scende: la filosofa chiede «cos'è il giù?» e l'imperatore ci pensa per tre ore. {A} passa.",
-     "La filosofa chiede all'imperatore se è libero di scegliere il pollice: confuso, fa su per {A}."
-    ],
-    "perde": [
-     "La filosofa salva {A} con una domanda troppo grande: l'imperatore se la porta a palazzo."
-    ],
-    "ferito": [
-     "La filosofa gira intorno a {A} per spiegare la virtù: capogiro."
-    ],
-    "male": [
-     "La filosofa conclude che anche le stalle sono una scuola di vita: {A} va subito a iscriversi."
-    ]
-   }
-  },
-  "Il Poeta di Corte": {
-   "tag": "",
-   "arsura": {
-    "ok": [
-     "Il poeta declama una fontana così bene che l'imperatore ha sete e divide la sua brocca con {A}.",
-     "Il poeta recita il dramma della sete di {A}: piangono tutti e qualcuno cala un otre pieno."
-    ],
-    "perde": [
-     "Il poeta canta la sete di {A} così bene che un teatro lo scrittura all'istante: resta la brocca, lui no."
-    ],
-    "ferito": [
-     "Il poeta passa a {A} la borraccia solo dopo trecento versi: la sete passa, il mal di testa resta."
-    ],
-    "male": [
-     "Il poeta non dà l'acqua a {A} finché non trova la rima: a sera la cerca ancora, tra il fieno delle stalle."
-    ]
-   },
-   "pollice": {
-    "ok": [
-     "Il pollice scende: il poeta attacca due versi su {A}, l'imperatore singhiozza e gira il dito in su.",
-     "Il poeta paragona l'imperatore al sole: tutto lusingato, lui salva {A} e chiede il bis."
-    ],
-    "perde": [
-     "I versi del poeta salvano {A} e l'imperatore porta il poeta a palazzo a scrivere solo per lui."
-    ],
-    "ferito": [
-     "Ode davanti al verdetto: il poeta vuole {A} in posa da eroe e il braccio alzato non scende più."
-    ],
-    "male": [
-     "Il poeta rima «{A}» con «stalla»: l'imperatore trova la rima perfetta e la mette subito in pratica."
     ]
    }
   },
@@ -11097,6 +10546,501 @@ window.SG_ASTA_GLADIATORI = {
     ]
    }
   },
+  "L'Imperatore in Pensione": {
+   "tag": "",
+   "arsura": {
+    "ok": [
+     "Acqua finita: l'imperatore in pensione batte le mani e dieci guardie, per abitudine, corrono da {A}.",
+     "Caldo feroce: l'imperatore in pensione proclama l'ombra obbligatoria e il tendone si sposta su {A}."
+    ],
+    "perde": [
+     "L'imperatore in pensione manda l'acqua a {A}, poi si ricorda del pisolino e torna a casa a farlo."
+    ],
+    "ferito": [
+     "«Acqua su quell'atleta!», ordina l'imperatore in pensione: cento secchiate e {A} ha l'acqua nelle orecchie."
+    ],
+    "male": [
+     "«A bere coi cavalli!», ordina l'imperatore in pensione: {A} obbedisce, lascia l'arena e resta alle stalle."
+    ]
+   },
+   "pollice": {
+    "ok": [
+     "L'imperatore sta per dire no, ma quello in pensione fa «ehm»: il dito, per abitudine, scatta su per {A}.",
+     "«Io chi aveva bei sandali lo salvavo sempre», punge quello in pensione: l'imperatore copia, {A} passa."
+    ],
+    "perde": [
+     "L'imperatore in pensione ottiene il sì per {A}, ci riprende gusto e parte a comandare un'altra arena."
+    ],
+    "ferito": [
+     "L'imperatore in pensione pretende l'inchino di rito: {A} scende troppo e la schiena resta a squadra."
+    ],
+    "male": [
+     "L'imperatore in pensione difende {A}, ma quello in carica fa il dispetto: dito giù, e c'è da spalare."
+    ]
+   }
+  },
+  "Il Figlio dell'Imperatore": {
+   "tag": "r",
+   "arsura": {
+    "ok": [
+     "«Voglio che quell'atleta beva!», strilla il figlio dell'imperatore battendo i piedi: e {A} beve.",
+     "Sole a picco: il figlio dell'imperatore vuole giocare alla tenda, la montano in campo e ci entra pure {A}."
+    ],
+    "perde": [
+     "Il figlio dell'imperatore manda l'acqua a {A}, poi vuole un cammello e parte col papà a cercarlo."
+    ],
+    "ferito": [
+     "Il figlio dell'imperatore disseta {A} con la sua bibita appiccicosa: le dita non si staccano più."
+    ],
+    "male": [
+     "«Voglio vedere {A} a cavallo!», frigna il figlio: il papà cede e ordina il trasferimento alle stalle."
+    ]
+   },
+   "pollice": {
+    "ok": [
+     "«Se abbassi il dito trattengo il fiato», minaccia il figlio dell'imperatore, già viola: su per {A}.",
+     "Il figlio dell'imperatore vuole giocare a «chi ha il pollice più alto»: il papà vince e {A} resta."
+    ],
+    "perde": [
+     "Il figlio dell'imperatore fa salvare {A}, poi decide che da grande farà il marinaio e non torna in arena."
+    ],
+    "ferito": [
+     "Il figlio dell'imperatore chiede a {A} di fare il cavalluccio prima del voto: ginocchia a pezzi."
+    ],
+    "male": [
+     "Il figlio cambia capriccio sul più bello: «Voglio le stalle piene!». Il papà punta giù e {A} va a riempirle."
+    ]
+   }
+  },
+  "La Madre dell'Imperatore": {
+   "tag": "",
+   "arsura": {
+    "ok": [
+     "«Porta da bere a quella creatura!», strilla la madre dell'imperatore: il figlio scende con la brocca per {A}.",
+     "Sole a picco: la madre dell'imperatore slaccia il mantello al figlio e ne fa una tenda per {A}. ¦ Lui tace."
+    ],
+    "perde": [
+     "La madre dell'imperatore dà da bere a {A}, poi nota quanta sabbia c'è in giro e passa il mese a spazzare."
+    ],
+    "ferito": [
+     "«Bevi e mettiti la maglia»: la madre dell'imperatore infila a {A} un maglione di lana. Prurito ovunque."
+    ],
+    "male": [
+     "La madre dell'imperatore vieta l'acqua fredda: aspettando che si scaldi, {A} molla e va a pulire le stalle."
+    ]
+   },
+   "pollice": {
+    "ok": [
+     "«Col dito non si indica per terra», dice la madre dell'imperatore: pollice su di corsa per {A}.",
+     "Il dito sta per scendere: la madre chiama l'imperatore con tutti e tre i nomi. Su di scatto, {A} resta."
+    ],
+    "perde": [
+     "La madre dell'imperatore salva {A}, poi nota le occhiaie del figlio e lo porta un anno alle terme."
+    ],
+    "ferito": [
+     "La madre dell'imperatore pulisce col fazzoletto la guancia di {A}: strofina tanto che resta rossa fuoco."
+    ],
+    "male": [
+     "La madre toglie la merenda all'imperatore finché non vota: lui, affamato, punta giù. Forcone per {A}."
+    ]
+   }
+  },
+  "Il Faraone in Visita": {
+   "tag": "",
+   "arsura": {
+    "ok": [
+     "Il faraone in visita presta a {A} i suoi due uomini coi ventagli di piume. ¦ Lavorano in silenzio.",
+     "Mezzogiorno: il faraone fa montare in quattro minuti una piccola piramide che ombreggia solo {A}."
+    ],
+    "perde": [
+     "Il faraone dà da bere a {A}, poi la nostalgia del Nilo lo assale e si imbarca la sera stessa."
+    ],
+    "ferito": [
+     "Il faraone, per cortesia, avvolge {A} in bende fresche: ne resta una che non si srotola più."
+    ],
+    "male": [
+     "Il faraone offre a {A} un sarcofago fresco: coperchio incastrato fino a sera, poi stalle da spazzare."
+    ]
+   },
+   "pollice": {
+    "ok": [
+     "Il faraone in visita mostra come si salva in Egitto, col dito su: l'imperatore imita l'ospite e {A} passa.",
+     "«Chi boccia davanti a un ospite porta guai», dice il faraone: l'imperatore non rischia e salva {A}."
+    ],
+    "perde": [
+     "Il faraone salva {A}, poi deve correre in Egitto: hanno montato la sua piramide al contrario."
+    ],
+    "ferito": [
+     "Il faraone insegna a {A} il passo egizio per piacere al palco: ora si cammina solo di lato."
+    ],
+    "male": [
+     "Il faraone, distratto dal ventaglio, fa «così» col dito in giù: l'imperatore copia e {A} va alle stalle."
+    ]
+   }
+  },
+  "Il Console": {
+   "tag": "",
+   "arsura": {
+    "ok": [
+     "Acqua finita: il console approva d'urgenza la «legge della borraccia» e tre guardie corrono da {A}.",
+     "Mezzogiorno di fuoco: il console firma una pausa ufficiale, col timbro, e {A} si stende all'ombra."
+    ],
+    "perde": [
+     "Il console procura l'acqua a {A}, poi mille ricorsi lo sommergono di pergamene e non riemerge più."
+    ],
+    "ferito": [
+     "Il console timbra il permesso di bere direttamente in fronte a {A}: l'inchiostro non va più via."
+    ],
+    "male": [
+     "Nel decreto il console scrive «stalla» invece di «sosta»: ormai è legge, e {A} deve andarci."
+    ]
+   },
+   "pollice": {
+    "ok": [
+     "Il pollice scende: il console fa notare che manca il bollo. Verdetto rimandato, {A} resta.",
+     "«È mercoledì», dice il console, «e di mercoledì il dito va solo in su»: l'imperatore obbedisce, {A} passa."
+    ],
+    "perde": [
+     "Per salvare {A} il console inventa un decreto: lo scoprono e va a timbrare in capo al mondo."
+    ],
+    "ferito": [
+     "Il console fa firmare a {A} la domanda di grazia in venti copie: la mano resta a uncino."
+    ],
+    "male": [
+     "Il console spedisce la grazia di {A} per posta: arriva tra un mese, e intanto tocca spalare."
+    ]
+   }
+  },
+  "L'Inventore di Corte": {
+   "tag": "",
+   "arsura": {
+    "ok": [
+     "L'inventore di corte gira una manovella, tubi e secchielli si mettono in moto e l'acqua arriva a {A}.",
+     "L'inventore di corte avvia un ventilatore a pedali, spinto da tre zie: e l'aria fresca è tutta per {A}."
+    ],
+    "perde": [
+     "La macchina dell'inventore porta da bere a {A}, poi decolla con l'inventore sopra e sparisce."
+    ],
+    "ferito": [
+     "La pompa dell'inventore parte troppo forte: {A} beve, ma l'elmo resta pieno e fa sciac sciac."
+    ],
+    "male": [
+     "La macchina disseta-atleti afferra {A} per la tunica, gira la leva sbagliata e scarica nelle stalle."
+    ]
+   },
+   "pollice": {
+    "ok": [
+     "L'inventore di corte aziona una molla sotto il trono: il braccio imperiale scatta in su. {A} resta.",
+     "L'inventore mostra l'alza-pollici a carrucole: l'imperatore lo prova subito, e il dito va su per {A}."
+    ],
+    "perde": [
+     "L'inventore salva {A} con un aggeggio segreto: ora l'imperatore ne vuole cento e lo chiude in officina."
+    ],
+    "ferito": [
+     "L'inventore mette a {A} delle molle ai sandali per impressionare il palco: non si smette più di saltare."
+    ],
+    "male": [
+     "La macchina dell'inventore per fare «su» è montata al contrario: dito giù, {A} va a pulire le stalle."
+    ]
+   }
+  },
+  "Il Campione Olimpico": {
+   "tag": "",
+   "arsura": {
+    "ok": [
+     "Tutti assetati: il campione olimpico salta la gradinata e torna con un otre per {A} in sei secondi.",
+     "«Respira col naso e segui l'ombra del palo», grida il campione olimpico: {A} resiste che è una meraviglia."
+    ],
+    "perde": [
+     "Il campione olimpico porta l'acqua a {A} di corsa, ci prende gusto e non si ferma più: ora è al mare."
+    ],
+    "ferito": [
+     "Prima di passare l'acqua il campione olimpico impone lo stretching: {A} ha il polpaccio di marmo."
+    ],
+    "male": [
+     "«Corri e non senti la sete», consiglia il campione olimpico: al terzo giro {A} molla e prende la scopa."
+    ]
+   },
+   "pollice": {
+    "ok": [
+     "«Non sai tenere il pollice su per un'ora», dice il campione olimpico: l'imperatore ci casca, {A} passa.",
+     "«Ha una tecnica rara», dice di {A} il campione olimpico: l'imperatore finge di capire e alza il dito."
+    ],
+    "perde": [
+     "Il campione olimpico fa salvare {A}, poi va ad allenarsi in cima a un monte e nessuno lo vede più."
+    ],
+    "ferito": [
+     "Il campione olimpico insegna a {A} il saluto del vincitore: il braccio resta incastrato in alto."
+    ],
+    "male": [
+     "Il campione olimpico batte l'imperatore a braccio di ferro in un secondo: offeso, manda {A} alle stalle."
+    ]
+   }
+  },
+  "La Comandante delle Amazzoni": {
+   "tag": "",
+   "arsura": {
+    "ok": [
+     "«Acqua. Subito.», dice la comandante delle amazzoni: tre ambulanti corrono da {A} senza farsi pagare.",
+     "La comandante delle amazzoni schiera le sue ragazze con gli scudi in alto: ombra perfetta su {A}."
+    ],
+    "perde": [
+     "La comandante disseta {A}, poi riceve un messaggio di guerra, monta a cavallo e parte."
+    ],
+    "ferito": [
+     "La comandante ordina di bere l'anfora intera e {A} ubbidisce: la pancia ondeggia a ogni passo."
+    ],
+    "male": [
+     "«Chi ha sete si arrenda», sbotta la comandante: nessuno osa contraddirla, e {A} va alle stalle."
+    ]
+   },
+   "pollice": {
+    "ok": [
+     "La comandante delle amazzoni guarda fisso l'imperatore senza dire niente: su il dito per {A}.",
+     "«Su», dice la comandante. L'imperatore chiede «perché?». «Perché sì». {A} resta."
+    ],
+    "perde": [
+     "La comandante salva {A}, poi l'imperatore le propone le nozze: lei salta sul cavallo e non torna più."
+    ],
+    "ferito": [
+     "La comandante dà a {A} una pacca di incoraggiamento prima del voto: spalla fuori squadra."
+    ],
+    "male": [
+     "La comandante e l'imperatore litigano su chi decide: lui, per ripicca, punta giù e {A} impugna il forcone."
+    ]
+   }
+  },
+  "Il Re Mida": {
+   "tag": "",
+   "arsura": {
+    "ok": [
+     "Re Mida tocca il tendone: diventa d'oro, si piega sotto il peso e fa un'ombra enorme su {A}.",
+     "Acqua finita: Re Mida compra l'intero carretto dell'acquaiolo con un sasso d'oro e lo manda a {A}."
+    ],
+    "perde": [
+     "Re Mida dà da bere a {A}, poi esce: c'è la fila per le pentole d'oro, e il re non torna più."
+    ],
+    "ferito": [
+     "Re Mida porge la coppa e l'acqua si fa d'oro sulle labbra: a {A} restano baffi dorati che tirano."
+    ],
+    "male": [
+     "Re Mida passa l'anfora a {A}: dentro ormai c'è solo oro. A gola secca, si cambia mestiere: forcone."
+    ]
+   },
+   "pollice": {
+    "ok": [
+     "Re Mida stringe la mano all'imperatore mentre il pollice è su: d'oro, bloccato così. {A} resta.",
+     "Re Mida promette di non toccare il trono se {A} resta: l'imperatore alza il dito di corsa."
+    ],
+    "perde": [
+     "Re Mida salva {A} dorando il trono, poi gli tocca dorare tutte le ville imperiali: anni di lavoro."
+    ],
+    "ferito": [
+     "Re Mida dà un colpetto di fortuna all'elmo di {A}: ora è d'oro, pesantissimo. Torcicollo."
+    ],
+    "male": [
+     "Re Mida, agitato, tocca il dito dell'imperatore mentre punta giù: fisso così. {A} va alle stalle."
+    ]
+   }
+  },
+  "Il Tesoriere del Palazzo": {
+   "tag": "",
+   "arsura": {
+    "ok": [
+     "Caldo da forno: il tesoriere trova un'anfora in scadenza e, per non sprecarla, la manda a {A}.",
+     "Il tesoriere calcola che raccogliere uno svenuto costa più di un ombrellone: e l'ombrellone va a {A}."
+    ],
+    "perde": [
+     "Il tesoriere paga l'acqua a {A}, poi scopre quanto costa il ventaglio imperiale e corre a fare tagli."
+    ],
+    "ferito": [
+     "Il tesoriere concede a {A} l'acqua col contagocce: lingua di cartone fino a sera."
+    ],
+    "male": [
+     "Il tesoriere fa pagare ogni sorso: {A} non ha monete e salda il debito lavando i cavalli."
+    ]
+   },
+   "pollice": {
+    "ok": [
+     "Il dito scende: il tesoriere sussurra quanto costa trovare un altro gladiatore. L'imperatore salva {A}.",
+     "«Le stalle hanno già troppo personale», avvisa il tesoriere: l'imperatore sbuffa e {A} resta in gara."
+    ],
+    "perde": [
+     "Il tesoriere gonfia i conti per salvare {A}: scoperto, va a contare sassi in una miniera lontana."
+    ],
+    "ferito": [
+     "Il tesoriere fa contare a {A} le monete fino al verdetto: occhi incrociati."
+    ],
+    "male": [
+     "«Un gladiatore in più è un pasto in più», nota il tesoriere: dito giù, e {A} si guadagna il pane col forcone."
+    ]
+   }
+  },
+  "Il Capo dei Domatori": {
+   "tag": "",
+   "arsura": {
+    "ok": [
+     "Il capo dei domatori fa un fischio: un elefante si avvicina e fa ombra a {A}.",
+     "«Seduto, acquaiolo!», ordina il capo dei domatori: l'acquaiolo ubbidisce accanto a {A}."
+    ],
+    "perde": [
+     "Il capo dei domatori disseta {A}, poi scappa una giraffa e va a inseguirla per mezza Italia."
+    ],
+    "ferito": [
+     "Il capo dei domatori premia {A} col biscottino dei leoni per resistere: lingua che pizzica."
+    ],
+    "male": [
+     "«Fermo!», grida il domatore a un leone: si blocca {A}, la gara va avanti senza e arriva il forcone."
+    ]
+   },
+   "pollice": {
+    "ok": [
+     "Il capo dei domatori fischia il comando «su»: l'imperatore scatta col dito per abitudine. {A} resta.",
+     "Il capo dei domatori posa uno zuccherino sul naso imperiale: fermo lì, col pollice su. {A} passa."
+    ],
+    "perde": [
+     "Il domatore salva {A}, ma l'imperatore vuole imparare a farsi ubbidire: domatore chiuso a palazzo."
+    ],
+    "ferito": [
+     "Il capo dei domatori insegna a {A} a fare il saltino per commuovere il palco: caviglia storta."
+    ],
+    "male": [
+     "Il domatore grida «giù!» al suo leone: l'imperatore ubbidisce pure lui e {A} va a strigliare i cavalli."
+    ]
+   }
+  },
+  "La Principessa Annoiata": {
+   "tag": "",
+   "arsura": {
+    "ok": [
+     "«Che secco, qui», sbadiglia la principessa annoiata: dieci servi corrono a innaffiare {A}.",
+     "«Questo sole mi stufa», sospira la principessa annoiata: il tendone si chiude proprio sopra {A}."
+    ],
+    "perde": [
+     "La principessa annoiata passa l'acqua a {A}, poi si annoia anche di questo e se ne va a teatro."
+    ],
+    "ferito": [
+     "La principessa annoiata sbadiglia e contagia {A}: uno sbadiglio così largo che la mascella fa cric."
+    ],
+    "male": [
+     "«Chi suda mi annoia», dice la principessa: {A} sparisce dalla sua vista, cioè dentro le stalle."
+    ]
+   },
+   "pollice": {
+    "ok": [
+     "L'imperatore tentenna e la principessa sbadiglia: «Su, che invecchio». Il dito scatta su per {A}.",
+     "«Senza {A} mi annoio di più», dice la principessa: l'imperatore teme il broncio e dice sì."
+    ],
+    "perde": [
+     "La principessa annoiata salva {A}, poi decide che i gladiatori sono roba vecchia e passa alle bighe."
+    ],
+    "ferito": [
+     "La principessa annoiata vuole una capriola prima del voto: {A} esegue e si ritrova la tunica annodata."
+    ],
+    "male": [
+     "«Fate presto», sbuffa la principessa: l'imperatore punta il dito a caso, giù, e {A} afferra il forcone."
+    ]
+   }
+  },
+  "Il Gemello dell'Imperatore": {
+   "tag": "",
+   "arsura": {
+    "ok": [
+     "Il gemello dell'imperatore si siede sul trono e ordina acqua: le guardie la portano a {A}.",
+     "Il gemello dell'imperatore si fa dare il baldacchino reale, lo trascina giù e lo pianta sopra {A}."
+    ],
+    "perde": [
+     "Il gemello porta da bere a {A}, poi lo scambiano per il fratello e lo chiudono in senato per giorni."
+    ],
+    "ferito": [
+     "Il gemello dà a {A} l'acqua di rose del fratello, profumatissima: ora ci sono le api intorno."
+    ],
+    "male": [
+     "Il gemello ordina «acqua ai cavalli!» indicando {A}: le guardie non discutono e via alle stalle."
+    ]
+   },
+   "pollice": {
+    "ok": [
+     "Il gemello si affaccia prima del fratello e alza il dito: la folla applaude, voto fatto. {A} resta.",
+     "L'imperatore fa giù, il gemello su: le guardie non li distinguono e seguono il più simpatico. {A} resta."
+    ],
+    "perde": [
+     "Il gemello salva {A} fingendosi il fratello: scoperto, finisce a fare il gemello in esilio."
+    ],
+    "ferito": [
+     "Per confondere il palco il gemello presta a {A} la sua tunica, strettissima: si respira a metà."
+    ],
+    "male": [
+     "Il gemello giura di fare il contrario del fratello, poi per abitudine lo copia: {A} va in stalla."
+    ]
+   }
+  },
+  "L'Allenatore dei Gladiatori": {
+   "tag": "r",
+   "arsura": {
+    "ok": [
+     "Finita l'acqua, l'allenatore lancia a {A} la borraccia segreta, quella che negava di avere.",
+     "«Dietro il gladiatore più grosso!», urla l'allenatore: {A} obbedisce e si gode un'ombra enorme."
+    ],
+    "perde": [
+     "L'allenatore dà la borraccia a {A}, poi vede che un rivale corre meglio e va ad allenare quello."
+    ],
+    "ferito": [
+     "«Bagna la testa!», urla l'allenatore: {A} infila l'elmo nel secchio e non lo sfila più."
+    ],
+    "male": [
+     "«Riposo!», grida l'allenatore e indica una porta: è la stalla. {A} entra e ci trova la scopa."
+    ]
+   },
+   "pollice": {
+    "ok": [
+     "«Su quel dito, forza!», grida l'allenatore: l'imperatore, suo ex allievo, scatta e {A} resta.",
+     "«La mossa migliore di {A} è domani», giura l'allenatore: l'imperatore vuole vederla e alza il dito."
+    ],
+    "perde": [
+     "L'allenatore salva {A} promettendo di allenare l'imperatore: si chiudono in palestra e addio."
+    ],
+    "ferito": [
+     "Al verdetto l'allenatore impone a {A} cento flessioni: braccia molli come fichi."
+    ],
+    "male": [
+     "«Giù! Giù!», grida l'allenatore per le flessioni: l'imperatore capisce il voto e {A} va alle stalle."
+    ]
+   }
+  },
+  "Il Costruttore di Bighe": {
+   "tag": "",
+   "arsura": {
+    "ok": [
+     "Il costruttore di bighe cala a {A} un sedile imbottito col parasole incorporato. ¦ Full optional.",
+     "Il costruttore fa rotolare in arena una ruota di ricambio con un otre legato al mozzo: arriva a {A}."
+    ],
+    "perde": [
+     "Il costruttore di bighe disseta {A}, poi lo chiamano per una biga senza ruota e corre via."
+    ],
+    "ferito": [
+     "Il costruttore di bighe unge di grasso la brocca per farla scivolare a {A}: le mani non prendono più niente."
+    ],
+    "male": [
+     "Il costruttore carica {A} su una biga per andare all'ombra: senza freni, capolinea alle stalle."
+    ]
+   },
+   "pollice": {
+    "ok": [
+     "Il costruttore di bighe offre all'imperatore un poggiabraccio per il pollice: su, e {A} resta.",
+     "Il costruttore di bighe ricorda al palco chi aggiusta la biga imperiale: per {A} il dito va su."
+    ],
+    "perde": [
+     "Il costruttore salva {A} regalando la biga migliore e ora deve ricominciare da zero in officina."
+    ],
+    "ferito": [
+     "Il costruttore fa entrare {A} in biga per fare scena al voto: una buca, e il collo scricchiola."
+    ],
+    "male": [
+     "La biga del costruttore investe il tavolo imperiale: dito giù, e {A} va in stalla a lavare ruote."
+    ]
+   }
+  },
   "Il Cuoco dell'Imperatore": {
    "tag": "",
    "arsura": {
@@ -11262,105 +11206,6 @@ window.SG_ASTA_GLADIATORI = {
     ]
    }
   },
-  "Il Commerciante di Tappeti": {
-   "tag": "",
-   "arsura": {
-    "ok": [
-     "Sole spietato: il commerciante di tappeti srotola un tappeto enorme come tenda sopra {A}.",
-     "Il commerciante sventola un tappeto persiano: vento fresco e un po' di polvere per {A}."
-    ],
-    "perde": [
-     "Il commerciante stende il tappeto migliore sopra {A}, si accorge che sbiadisce e scappa col rotolo."
-    ],
-    "ferito": [
-     "Il commerciante avvolge {A} in un tappeto per riparare dal sole: caldo da involtino."
-    ],
-    "male": [
-     "Il commerciante srotola il tappeto con {A} sopra: corsa giù per la scala, dritto in stalla."
-    ]
-   },
-   "pollice": {
-    "ok": [
-     "Il commerciante giura che il suo tappeto vola, ma solo se {A} resta: l'imperatore dice sì per provarlo.",
-     "Il commerciante srotola un tappeto rosso ai piedi dell'imperatore al momento del voto: lusingato, salva {A}."
-    ],
-    "perde": [
-     "Il commerciante salva {A} promettendo all'imperatore un tappeto lungo fino al mare: deve ancora tesserlo."
-    ],
-    "ferito": [
-     "Il commerciante tira il tappeto sotto il palco per distrarre l'imperatore: {A} finisce a terra."
-    ],
-    "male": [
-     "Il commerciante vende all'imperatore un tappeto bucato: inciampo, ira e {A} va a battere tappeti in stalla."
-    ]
-   }
-  },
-  "La Sarta delle Toghe": {
-   "tag": "",
-   "arsura": {
-    "ok": [
-     "Sole a picco: la sarta cuce tre toghe insieme e cala una tenda enorme sopra {A}.",
-     "Manca l'acqua: la sarta delle toghe cala un filo lunghissimo con in fondo un otre per {A}."
-    ],
-    "perde": [
-     "La sarta fa ombra a {A} con la toga dell'imperatore: lui resta in mutande e lei cambia provincia."
-    ],
-    "ferito": [
-     "Contro il sole la sarta cuce un turbante sulla testa di {A}: fatica a passare sotto ogni porta."
-    ],
-    "male": [
-     "La sarta copre {A} con una toga di lana grossa contro il sole: una sudata tremenda, resa immediata e stalle."
-    ]
-   },
-   "pollice": {
-    "ok": [
-     "La sarta minaccia di non allargare più la toga imperiale: il pollice scatta su per {A}.",
-     "Mentre l'imperatore dorme un secondo, la sarta gli cuce il pollice all'insù: {A} passa."
-    ],
-    "perde": [
-     "La sarta salva {A} e l'imperatore, colpito, la vuole a cucire solo per lui, in una villa lontana."
-    ],
-    "ferito": [
-     "Per il verdetto la sarta veste {A} da angioletto: tenerezza sì, ma le ali non si staccano più."
-    ],
-    "male": [
-     "La sarta punge l'imperatore per svegliarlo: lui urla, indica il pavimento e a {A} tocca pulirlo, alle stalle."
-    ]
-   }
-  },
-  "Lo Scultore": {
-   "tag": "",
-   "arsura": {
-    "ok": [
-     "Arsura tremenda: lo scultore porta a {A} il secchio d'acqua che usa per l'argilla.",
-     "Lo scultore trascina in mezzo all'arena un busto gigante che fa ombra proprio a {A}."
-    ],
-    "perde": [
-     "Lo scultore versa l'acqua del suo atelier a {A}, resta senza argilla e va a cercare una cava."
-    ],
-    "ferito": [
-     "Lo scultore rinfresca {A} con acqua e argilla. Il sole la cuoce: ora i capelli suonano come un vaso."
-    ],
-    "male": [
-     "Lo scultore offre ombra a {A} in cambio di una posa: la creta asciuga, la gara finisce e si va in stalla."
-    ]
-   },
-   "pollice": {
-    "ok": [
-     "Lo scultore scopre una statua dell'imperatore che fa sì: lui, per somigliarle, alza il pollice per {A}.",
-     "Il pollice scende: lo scultore mostra il busto imperiale ancora senza naso e chiede: «Finisco?». {A} passa."
-    ],
-    "perde": [
-     "Lo scultore salva {A} promettendo all'imperatore una statua alta come una torre: resta a vita sui ponteggi."
-    ],
-    "ferito": [
-     "Lo scultore esulta per {A} e dal martello parte una nuvola di marmo: starnuti fino a sera."
-    ],
-    "male": [
-     "La statua dello scultore ha il naso lungo un braccio: l'imperatore si riconosce e {A} va a pulire i muli."
-    ]
-   }
-  },
   "Il Venditore d'Acqua": {
    "tag": "r",
    "arsura": {
@@ -11394,39 +11239,6 @@ window.SG_ASTA_GLADIATORI = {
     ]
    }
   },
-  "La Guida Turistica": {
-   "tag": "r",
-   "arsura": {
-    "ok": [
-     "«Bagnate quell'atleta», ordina la guida turistica: cinquanta turisti passano le borracce a {A}.",
-     "La guida turistica sposta il suo gruppo davanti al sole: cinquanta persone fanno ombra a {A}."
-    ],
-    "perde": [
-     "La guida turistica regala a {A} l'acqua del gruppo: i turisti protestano e la trascinano altrove."
-    ],
-    "ferito": [
-     "Contro il caldo la guida turistica fa spruzzare {A} da cinquanta turisti: raffreddore."
-    ],
-    "male": [
-     "«Niente acqua? Visita alle stalle!», dice la guida turistica: il gruppo si porta {A} a spalare."
-    ]
-   },
-   "pollice": {
-    "ok": [
-     "Cinquanta pollici su a comando della guida turistica: l'imperatore, confuso, alza il suo per {A}.",
-     "La guida turistica chiede una foto ricordo col sì: l'imperatore si mette in posa e {A} resta."
-    ],
-    "perde": [
-     "La guida turistica fa cantare il gruppo per {A}: l'imperatore ride, poi li rimanda tutti a casa."
-    ],
-    "ferito": [
-     "Pollice su! I turisti della guida vogliono un ricordo di {A}: uno si porta via un sandalo."
-    ],
-    "male": [
-     "La guida turistica giura che il pollice giù porta fortuna: cinquanta dita giù e {A} va a strigliare cavalli."
-    ]
-   }
-  },
   "Il Suonatore di Tromba": {
    "tag": "r",
    "arsura": {
@@ -11457,138 +11269,6 @@ window.SG_ASTA_GLADIATORI = {
     ],
     "male": [
      "Il suonatore sbaglia segnale e suona la sconfitta: l'imperatore conferma e {A} va al letame."
-    ]
-   }
-  },
-  "L'Attrice di Teatro": {
-   "tag": "r",
-   "arsura": {
-    "ok": [
-     "Il sole cuoce: l'attrice sviene benissimo, arrivano tre secchi d'acqua e uno finisce su {A}.",
-     "L'attrice di teatro recita «la sete del deserto» così bene che l'imperatore manda una brocca a {A}."
-    ],
-    "perde": [
-     "L'attrice porta acqua a {A}, un capocomico la nota e la scrittura sui due piedi: parte subito."
-    ],
-    "ferito": [
-     "L'attrice abbraccia {A} recitando l'addio e rovescia brocca e trucco: faccia blu fino a sera."
-    ],
-    "male": [
-     "L'attrice insegna a {A} a svenire: viene così bene che parte la barella, direzione stalle."
-    ]
-   },
-   "pollice": {
-    "ok": [
-     "Il dito cala: l'attrice cade in ginocchio con lacrime vere e l'imperatore, commosso, salva {A}.",
-     "L'attrice recita il lamento del cigno davanti all'imperatore: tutti incantati, {A} passa."
-    ],
-    "perde": [
-     "L'attrice salva {A} con la scena madre: l'imperatore la vuole a palazzo ogni sera."
-    ],
-    "ferito": [
-     "L'attrice si butta addosso a {A} piangendo per convincere l'imperatore: costole schiacciate."
-    ],
-    "male": [
-     "L'attrice sbaglia copione e strilla «condannatelo!»: l'imperatore esegue e {A} esce con la ramazza."
-    ]
-   }
-  },
-  "Il Capo dei Pompieri": {
-   "tag": "",
-   "arsura": {
-    "ok": [
-     "Il capo dei pompieri mette tutti in fila: un secchio dopo l'altro arriva l'acqua fino a {A}.",
-     "Suona l'allarme sete e il capo dei pompieri versa un secchio fresco su {A}."
-    ],
-    "perde": [
-     "Acqua finita: il capo dei pompieri versa a {A} l'ultima botte, poi corre a un incendio e non torna."
-    ],
-    "ferito": [
-     "Contro la sete il capo dei pompieri fa volare dieci secchi insieme: {A} ha le orecchie tappate."
-    ],
-    "male": [
-     "Il capo dei pompieri scambia il naso rosso di {A} per un incendio: getto, scivolone e arrivo tra le mucche."
-    ]
-   },
-   "pollice": {
-    "ok": [
-     "La pompa del capo dei pompieri punta il palco: il pollice va su alla svelta e {A} resta.",
-     "Il capo dei pompieri urla «brucia il buffet!»: l'imperatore scatta col pollice in su e {A} passa."
-    ],
-    "perde": [
-     "Il capo dei pompieri lava l'imperatore per salvare {A}: finisce di turno nel deserto, senza acqua."
-    ],
-    "ferito": [
-     "Per mettersi in mostra prima del voto {A} sale sulla scala del capo dei pompieri e scende con un piede storto."
-    ],
-    "male": [
-     "Il capo dei pompieri inzuppa l'imperatore per salvare {A}: ordine immediato di asciugare tutte le stalle."
-    ]
-   }
-  },
-  "Il Professore di Latino": {
-   "tag": "",
-   "arsura": {
-    "ok": [
-     "Borracce a secco: il professore di latino ordina l'acqua con tanta grammatica che la portano a {A}.",
-     "Il professore di latino apre il dizionario gigante e lo regge sopra {A} come un tetto."
-    ],
-    "perde": [
-     "Il professore dà a {A} la sua borraccia, poi vede un errore su un muro e parte per correggerlo."
-    ],
-    "ferito": [
-     "Contro il sole il professore fa ripetere a {A} le declinazioni: mal di testa garantito."
-    ],
-    "male": [
-     "Il professore corregge la richiesta d'acqua di {A} per un'ora: collasso di noia e pala in stalla."
-    ]
-   },
-   "pollice": {
-    "ok": [
-     "Il pollice scende: il professore di latino nota un errore nella sentenza e il voto salta. {A} resta.",
-     "Il professore chiede all'imperatore di coniugare «condannare»: non ci riesce e fa passare {A}."
-    ],
-    "perde": [
-     "Il professore corregge l'imperatore per salvare {A} e viene assegnato a insegnare in un'isola."
-    ],
-    "ferito": [
-     "Il professore sgrida {A} per la postura proprio al verdetto: schiena rigida come un palo fino a sera."
-    ],
-    "male": [
-     "Il professore corregge l'accento dell'imperatore: lui, furioso, abbassa il dito e {A} va ai muli."
-    ]
-   }
-  },
-  "La Fornaia": {
-   "tag": "",
-   "arsura": {
-    "ok": [
-     "Fa caldo come nel forno: la fornaia porge a {A} un panino freddo ripieno d'anguria.",
-     "La fornaia cala una cesta con brocca e pane ancora fresco di giornata fino a {A}."
-    ],
-    "perde": [
-     "La fornaia porta da bere a {A}, poi vede fumare il suo forno e scappa via."
-    ],
-    "ferito": [
-     "La fornaia infila un cesto di vimini in testa a {A} per fare ombra: ci si impiglia."
-    ],
-    "male": [
-     "La fornaia offre a {A} focaccia salatissima: sete al doppio, resa e ramazza in stalla."
-    ]
-   },
-   "pollice": {
-    "ok": [
-     "Il dito trema: la fornaia passa all'imperatore una ciambella calda, e lui con la bocca piena dice sì a {A}.",
-     "La fornaia ricorda all'imperatore chi gli cuoce il pane, proprio sul pollice: su per {A}."
-    ],
-    "perde": [
-     "La fornaia salva {A} promettendo pane fresco all'alba: si trasferisce a palazzo."
-    ],
-    "ferito": [
-     "La fornaia lancia un filone all'imperatore per farsi notare: colpisce l'elmo di {A}."
-    ],
-    "male": [
-     "La fornaia porge all'imperatore il pane di ieri: ci si rompe un dentino di bronzo e {A} va a fare la paglia."
     ]
    }
   },
@@ -11658,171 +11338,6 @@ window.SG_ASTA_GLADIATORI = {
     ]
    }
   },
-  "Il Notaio": {
-   "tag": "",
-   "arsura": {
-    "ok": [
-     "Acqua finita: il notaio trova in un vecchio atto il diritto di {A} a un otre gratis.",
-     "Il notaio stende il suo pergamenone lunghissimo su due pali: una tenda perfetta per {A}."
-    ],
-    "perde": [
-     "Il notaio scrive per {A} il diritto all'acqua, poi si perde tra le sue clausole e non ne esce."
-    ],
-    "ferito": [
-     "Il notaio fa firmare a {A} trenta pagine prima di bere: crampo alla mano."
-    ],
-    "male": [
-     "In piccolo il notaio aveva scritto «chi beve va in stalla»: {A} beve, e parte."
-    ]
-   },
-   "pollice": {
-    "ok": [
-     "Il pollice scende: il notaio trova la clausola «pollice giù solo il lunedì». Oggi no, {A} resta.",
-     "Il notaio fa firmare all'imperatore il sì prima del voto, tra le carte: niente da fare, {A} passa."
-    ],
-    "perde": [
-     "Il notaio salva {A} con un contratto, ma ci ha messo se stesso in pegno: resta a corte."
-    ],
-    "ferito": [
-     "Il notaio fa giurare {A} a mano alzata per tutto il verdetto: braccio di piombo."
-    ],
-    "male": [
-     "In fondo al contratto del notaio c'è scritto «stalle»: l'imperatore firma e {A} parte."
-    ]
-   }
-  },
-  "Il Capitano della Nave da Carico": {
-   "tag": "",
-   "arsura": {
-    "ok": [
-     "Sole a picco: il capitano della nave issa la vela in tribuna e l'ombra cade proprio su {A}.",
-     "Il capitano della nave fa rotolare giù un barile preso dalla stiva: {A} beve fresco."
-    ],
-    "perde": [
-     "Acqua finita: il capitano dà a {A} l'ultimo barile di bordo e salpa subito a cercarne altri."
-    ],
-    "ferito": [
-     "La vela del capitano dondola sopra {A}: ombra sì, ma anche mal di mare in piena arena."
-    ],
-    "male": [
-     "Il capitano manda a {A} acqua di mare: sete doppia, resa immediata e un secchio per le stalle."
-    ]
-   },
-   "pollice": {
-    "ok": [
-     "Il capitano giura che senza {A} non salpa e il grano resta in porto: il dito risale.",
-     "Il capitano grida «terra!», l'imperatore alza il dito per guardare lontano e {A} passa."
-    ],
-    "perde": [
-     "Il capitano baratta la sua nave per il pollice su a {A} e riparte a piedi, chissà fino a dove."
-    ],
-    "ferito": [
-     "Aspettando il pollice, il capitano abbraccia {A} con la corda in mano: nodo marinaro ai polsi."
-    ],
-    "male": [
-     "Il capitano racconta tempeste: l'imperatore, col mal di mare, punta giù e {A} finisce a lavare le stalle."
-    ]
-   }
-  },
-  "Il Pescivendolo": {
-   "tag": "r",
-   "arsura": {
-    "ok": [
-     "Fa caldo da morire: il pescivendolo rovescia il ghiaccio del suo banco addosso a {A}.",
-     "Il pescivendolo urla «acqua fresca!» con quella voce, e l'acquaiolo corre da {A} a mani piene."
-    ],
-    "perde": [
-     "Il pescivendolo presta il ghiaccio a {A}: il pesce si sta guastando e scappa al mercato."
-    ],
-    "ferito": [
-     "Contro il sole il pescivendolo mette un merluzzo gelato in testa a {A}: capelli che sanno di mare."
-    ],
-    "male": [
-     "Il pescivendolo passa a {A} il secchio dell'acqua dei pesci: nausea, resa e ramazza in stalla."
-    ]
-   },
-   "pollice": {
-    "ok": [
-     "Il dito cala: il pescivendolo sbatte sul palco un tonno che scodinzola ancora, e nello spavento va su per {A}.",
-     "Il dito esita: il pescivendolo urla «sì!» da mercato e l'imperatore, confuso, lo ripete per {A}."
-    ],
-    "perde": [
-     "Il pescivendolo regala tutto il banco per salvare {A} e parte per pescare da un'altra parte."
-    ],
-    "ferito": [
-     "Il pescivendolo sventola un'aringa per farsi vedere dall'imperatore: {A} ne porta l'odore per giorni."
-    ],
-    "male": [
-     "Il pescivendolo porge all'imperatore un pesce vecchio: dito giù e {A} va a pulire i cavalli."
-    ]
-   }
-  },
-  "La Fioraia": {
-   "tag": "",
-   "arsura": {
-    "ok": [
-     "Il sole brucia: la fioraia spruzza {A} col suo annaffiatoio di rose, fresco e profumato.",
-     "Col suo carretto di fiori la fioraia fa una pergola profumata, con l'ombra sopra {A}."
-    ],
-    "perde": [
-     "La fioraia versa a {A} l'acqua dei gigli e corre a casa a prenderne altra, prima che appassiscano."
-    ],
-    "ferito": [
-     "La fioraia porge a {A} un mazzo fresco contro il caldo: dentro c'è un'ape, naso gonfio."
-    ],
-    "male": [
-     "La fioraia offre a {A} un bouquet pieno di polline: starnuti, resa e secchio in stalla."
-    ]
-   },
-   "pollice": {
-    "ok": [
-     "Il dito sta per calare: la fioraia lancia una rosa all'imperatore al momento giusto e {A} passa.",
-     "La fioraia riempie il palco di petali mentre si decide: l'imperatore sorride e {A} resta."
-    ],
-    "perde": [
-     "La fioraia salva {A} promettendo un giardino a palazzo: resta lì a piantare gerani."
-    ],
-    "ferito": [
-     "La fioraia lancia a {A} il mazzo con tutto il vaso: la schivata riesce, il collo resta storto."
-    ],
-    "male": [
-     "La fioraia lancia un'ortica per sbaglio: l'imperatore punta giù e {A} va ai muli."
-    ]
-   }
-  },
-  "Il Mago delle Feste": {
-   "tag": "",
-   "arsura": {
-    "ok": [
-     "Il mago delle feste copre l'elmo di {A} col fazzoletto e voilà: è colmo d'acqua.",
-     "Il mago fa sparire il sole dietro il suo mantello gigante: {A} sta all'ombra, gli altri no."
-    ],
-    "perde": [
-     "Il mago fa apparire una fontana per {A}, poi fa sparire se stesso e non ricorda come tornare."
-    ],
-    "ferito": [
-     "Il mago pesca l'acqua dall'orecchio di {A}: esce, ma l'udito continua a fare glu glu."
-    ],
-    "male": [
-     "Il mago trasforma l'acqua di {A} in un coniglio: niente da bere, svenimento e risveglio nel fieno."
-    ]
-   },
-   "pollice": {
-    "ok": [
-     "L'imperatore punta giù: il mago gli scambia il pollice con uno rivolto in su. {A} resta.",
-     "Il mago estrae un coniglio dalla corona: l'imperatore batte le mani a pollici alti e {A} passa."
-    ],
-    "perde": [
-     "Il mago salva {A} ipnotizzando l'imperatore, poi ipnotizza per sbaglio se stesso e se ne va a fare coccodè."
-    ],
-    "ferito": [
-     "Per distrarre dal pollice il mago sega a metà la tunica di {A}: davanti c'è, dietro manca."
-    ],
-    "male": [
-     "Il mago sfila la sedia da sotto l'imperatore: il tonfo gli gira il dito in giù e {A} va a spalare."
-    ]
-   }
-  },
   "Il Giardiniere Imperiale": {
    "tag": "",
    "arsura": {
@@ -11853,105 +11368,6 @@ window.SG_ASTA_GLADIATORI = {
     ],
     "male": [
      "Il giardiniere taglia la siepe preferita dell'imperatore per sbaglio: per {A} zappa e stalle."
-    ]
-   }
-  },
-  "La Dentista": {
-   "tag": "",
-   "arsura": {
-    "ok": [
-     "Gole secche: la dentista porta a {A} il bicchiere che di solito usa per sciacquare. ¦ Pulito.",
-     "La dentista con la sua pompetta rinfresca {A} goccia a goccia, precisa al millimetro."
-    ],
-    "perde": [
-     "La dentista dà l'acqua a {A}, poi sente gridare «ho male a un molare» e corre via."
-    ],
-    "ferito": [
-     "La dentista ispeziona la bocca di {A} prima di dare acqua: mascella bloccata aperta."
-    ],
-    "male": [
-     "La dentista addormenta la lingua a {A} contro la sete: si addormenta tutto il resto e tocca andare in stalla."
-    ]
-   },
-   "pollice": {
-    "ok": [
-     "Il dito cala: la dentista ricorda all'imperatore l'appuntamento di domani. Subito su per {A}.",
-     "La dentista agita il trapano durante il verdetto: l'imperatore diventa gentilissimo con {A}."
-    ],
-    "perde": [
-     "La dentista salva {A} con la cura gratis a vita: l'imperatore la assume a tempo pieno."
-    ],
-    "ferito": [
-     "La dentista esorta {A} a sorridere all'imperatore: crampo alle guance."
-    ],
-    "male": [
-     "La dentista rimanda l'appuntamento dell'imperatore: festeggia bocciando il primo che vede, cioè {A}. Stalle."
-    ]
-   }
-  },
-  "Il Tassista col Carretto": {
-   "tag": "",
-   "arsura": {
-    "ok": [
-     "Tre scorciatoie e il tassista col carretto scarica un'anfora ai piedi di {A}. ¦ Senza tassametro.",
-     "Il tassista parcheggia il carretto in doppia fila davanti a {A}: il tettuccio fa ombra."
-    ],
-    "perde": [
-     "Il tassista porta l'acqua a {A}, poi prende un cliente per l'altra sponda del mare e sparisce."
-    ],
-    "ferito": [
-     "Il tassista inchioda col carretto a un soffio da {A}: l'anfora vola in faccia, naso rosso."
-    ],
-    "male": [
-     "«Ti porto a bere», dice il tassista: sbaglia strada e scarica {A} alle stalle."
-    ]
-   },
-   "pollice": {
-    "ok": [
-     "Il tassista chiacchiera così tanto che l'imperatore dice sì a {A} pur di zittirlo.",
-     "Il pollice scende: il tassista offre corse gratis a vita e il dito risale in fretta per {A}."
-    ],
-    "perde": [
-     "Il tassista salva {A} regalando il carretto all'imperatore e se ne torna a piedi al suo paese."
-    ],
-    "ferito": [
-     "Verdetto in arrivo: il tassista porta {A} sotto il palco di corsa, e la curva regala il torcicollo."
-    ],
-    "male": [
-     "Proprio al voto il tassista chiede all'imperatore una vecchia corsa non pagata: per ripicca {A} va al letame."
-    ]
-   }
-  },
-  "La Cantante d'Opera": {
-   "tag": "r",
-   "arsura": {
-    "ok": [
-     "Caldo feroce: la cantante d'opera fa un acuto, si spacca un otre in tribuna e l'acqua piove su {A}.",
-     "La cantante d'opera tiene una nota così lunga che si apre il cancello del pozzo per {A}."
-    ],
-    "perde": [
-     "La cantante porge a {A} la sua tisana, perde la voce e va a curarsi al mare."
-    ],
-    "ferito": [
-     "La cantante rinfresca {A} con una ninna nanna: uno sbadiglio così grande che la mascella si incastra."
-    ],
-    "male": [
-     "La cantante d'opera canta tanto che {A} si tappa le orecchie, perde la prova e va tra i cavalli."
-    ]
-   },
-   "pollice": {
-    "ok": [
-     "Il dito sta per calare: la cantante fa un acuto, tutti si bloccano e {A} passa il turno.",
-     "La cantante intona la lode dell'imperatore al momento del voto: lui si commuove e salva {A}."
-    ],
-    "perde": [
-     "La cantante salva {A} promettendo concerti ogni sera a palazzo: non la rivedranno più."
-    ],
-    "ferito": [
-     "L'acuto della cantante per {A} fa crepare l'elmo: resta storto sulla testa."
-    ],
-    "male": [
-     "La cantante stona proprio sul sì: l'imperatore fa giù per dispetto e {A} va al secchio."
     ]
    }
   },
@@ -11988,39 +11404,6 @@ window.SG_ASTA_GLADIATORI = {
     ]
    }
   },
-  "Il Gelataio": {
-   "tag": "",
-   "arsura": {
-    "ok": [
-     "Niente acqua? Il gelataio salta la coda e passa a {A} una coppa di neve di montagna al limone.",
-     "Il gelataio lancia palline gelate dalla tribuna: {A} ne acchiappa tre al volo e rinasce."
-    ],
-    "perde": [
-     "Il gelataio regala tutta la sua neve a {A}, resta senza merce e va a vendere castagne al nord."
-    ],
-    "ferito": [
-     "Il gelataio porta tre coppe di neve: {A} le divora di corsa e resta col cervello congelato."
-    ],
-    "male": [
-     "Il gelataio serve prima tutta la coda: quando tocca a {A}, neve sciolta e gambe pure. Stalle."
-    ]
-   },
-   "pollice": {
-    "ok": [
-     "Il pollice trema: il gelataio porge un cono gigante, l'imperatore lo regge col dito su e {A} passa.",
-     "Il gelataio promette il gusto nuovo solo se {A} resta: l'imperatore firma subito."
-    ],
-    "perde": [
-     "Il gelataio salva {A} e l'imperatore lo assume per fare gelati solo a lui, chiuso a palazzo."
-    ],
-    "ferito": [
-     "Aspettando il pollice, il gelataio passa un cono a {A}: cola nell'armatura, che ora incolla."
-    ],
-    "male": [
-     "Il gelataio dà all'imperatore il gusto carciofo: smorfia, dito giù e {A} saluta tutti col secchio in mano."
-    ]
-   }
-  },
   "Il Cognato dell'Arbitro": {
    "tag": "",
    "arsura": {
@@ -12051,39 +11434,6 @@ window.SG_ASTA_GLADIATORI = {
     ],
     "male": [
      "Il cognato chiede all'arbitro indietro un prestito proprio al voto: per ripicca {A} va a spalare paglia."
-    ]
-   }
-  },
-  "La Postina": {
-   "tag": "",
-   "arsura": {
-    "ok": [
-     "Fa un caldo da matti: la postina consegna a {A} un pacco con dentro un'anfora fresca.",
-     "La postina apre la sua borsa piena di buste e la usa come parasole sopra {A}."
-    ],
-    "perde": [
-     "La postina porta da bere a {A}, poi deve finire il giro delle consegne e non torna."
-    ],
-    "ferito": [
-     "La postina lancia il pacco dell'acqua a {A}: centrata la pancia, fiato corto."
-    ],
-    "male": [
-     "La postina consegna l'anfora di {A} allo stalliere: per riaverla tocca lavorare con lui."
-    ]
-   },
-   "pollice": {
-    "ok": [
-     "Il dito sta calando: la postina consegna all'imperatore un'urgente, lui la legge e {A} resta.",
-     "La postina irrompe col pacco reale: l'imperatore firma di fretta e alza il dito per {A}."
-    ],
-    "perde": [
-     "La postina salva {A} consegnando una lettera segreta: deve portare la risposta fino in Siria."
-    ],
-    "ferito": [
-     "La postina urta {A} di corsa col sacco delle lettere: scivolata sulla busta."
-    ],
-    "male": [
-     "La postina consegna la bolletta all'imperatore: rabbia, dito giù e {A} va a spalare letame."
     ]
    }
   },
@@ -12120,72 +11470,6 @@ window.SG_ASTA_GLADIATORI = {
     ]
    }
   },
-  "Il Pittore di Ritratti": {
-   "tag": "",
-   "arsura": {
-    "ok": [
-     "Il sole brucia: il pittore di ritratti tiene la tela sopra {A} come un ombrellone colorato.",
-     "Il pittore porge a {A} l'acqua pulita dei pennelli, prima che diventi blu."
-    ],
-    "perde": [
-     "Il pittore dà a {A} l'acqua dei pennelli, non può più finire il ritratto e scappa dal committente."
-    ],
-    "ferito": [
-     "Il pittore schizza {A} di azzurro per dargli frescura: faccia tinta fino a domani."
-    ],
-    "male": [
-     "Il pittore vuole {A} in posa sotto il sole per il ritratto: svenimento e risveglio accanto a un mulo."
-    ]
-   },
-   "pollice": {
-    "ok": [
-     "«Fermo così, col pollice in su!», ordina il pittore: l'imperatore resta in posa e {A} passa.",
-     "Verdetto in arrivo: il pittore mostra un ritratto dell'imperatore generoso, e lui salva {A}."
-    ],
-    "perde": [
-     "Il pittore salva {A} firmando un contratto per cento ritratti: scompare a palazzo."
-    ],
-    "ferito": [
-     "Il pittore vuole disegnare {A} mentre aspetta il verdetto: posa impossibile, crampo."
-    ],
-    "male": [
-     "Il pittore dipinge l'imperatore con le orecchie grandi: dito giù e {A} va a raccogliere fieno."
-    ]
-   }
-  },
-  "La Levatrice": {
-   "tag": "",
-   "arsura": {
-    "ok": [
-     "Sete tremenda: la levatrice fa un cenno a mezza tribuna, e dieci mani passano acqua a {A}.",
-     "La levatrice stende il suo grembiule enorme sopra {A} come una tenda."
-    ],
-    "perde": [
-     "La levatrice dà da bere a {A}, poi qualcuno urla «ci siamo!» e scappa a far nascere un bimbo."
-    ],
-    "ferito": [
-     "La levatrice fascia {A} come un neonato contro il sole: braccia bloccate."
-    ],
-    "male": [
-     "La levatrice fa fare a {A} il riposino dopo il latte caldo a mezzogiorno: risveglio in stalla."
-    ]
-   },
-   "pollice": {
-    "ok": [
-     "«Ti ho visto nascere!», grida la levatrice all'imperatore: il dito torna su per {A}.",
-     "La levatrice mostra al palco il sonaglio della culla imperiale: l'imperatore cede per {A}."
-    ],
-    "perde": [
-     "La levatrice salva {A} raccontando della culla dell'imperatore: viene rinchiusa a corte per discrezione."
-    ],
-    "ferito": [
-     "La levatrice prende {A} in braccio per intenerire il palco: schiena scricchiolante."
-    ],
-    "male": [
-     "La levatrice racconta che l'imperatore piangeva sempre: lui si offende e {A} va ai cavalli."
-    ]
-   }
-  },
   "Il Custode delle Chiavi": {
    "tag": "",
    "arsura": {
@@ -12216,6 +11500,39 @@ window.SG_ASTA_GLADIATORI = {
     ],
     "male": [
      "Il custode chiude la grazia di {A} in un baule e non trova la chiave: nel frattempo, scopa e stalle."
+    ]
+   }
+  },
+  "La Parrucchiera dell'Imperatrice": {
+   "tag": "",
+   "arsura": {
+    "ok": [
+     "Non c'è più acqua: la parrucchiera tira fuori lo spruzzino e innaffia {A} come un basilico.",
+     "La parrucchiera minaccia di raccontare chi si tinge a palazzo: arriva subito un'anfora per {A}."
+    ],
+    "perde": [
+     "La parrucchiera disseta {A}, poi le arriva un pettegolezzo bomba: parte a raccontarlo per tutta Roma."
+    ],
+    "ferito": [
+     "La parrucchiera rinfresca la testa di {A} con la lozione sbagliata: riccioli duri come chiodi."
+    ],
+    "male": [
+     "Per il fresco la parrucchiera porta {A} nel suo salone, fuori dall'arena: squalifica, e ora si spala."
+    ]
+   },
+   "pollice": {
+    "ok": [
+     "«So chi russa a palazzo», sussurra la parrucchiera: l'imperatore alza il dito e salva {A} in un lampo.",
+     "«L'imperatrice tifa per {A}», butta lì la parrucchiera: l'imperatore vuole cenare in pace e dice sì."
+    ],
+    "perde": [
+     "La parrucchiera salva {A} con un segreto, ma ora sa troppo: l'imperatore spedisce lei su un'isola."
+    ],
+    "ferito": [
+     "Per il verdetto la parrucchiera cotona {A}: per passare dal cancello ora bisogna chinarsi."
+    ],
+    "male": [
+     "La parrucchiera si lascia scappare che {A} parla male delle corone: dito giù e via alle stalle."
     ]
    }
   },
@@ -12417,72 +11734,6 @@ window.SG_ASTA_GLADIATORI = {
     ]
    }
   },
-  "Il Mimo di Strada": {
-   "tag": "",
-   "arsura": {
-    "ok": [
-     "Il mimo finge di bere, tutta la folla lo imita e un acquaiolo serve per primo {A}.",
-     "Il mimo di strada mima un tetto sopra {A}: la folla copia coi mantelli e l'ombra è vera."
-    ],
-    "perde": [
-     "Il mimo porta acqua invisibile e acqua vera a {A}, poi resta chiuso nella sua scatola finta."
-    ],
-    "ferito": [
-     "Il mimo mima una bevuta e {A} la imita: aria ingoiata, ora solo singhiozzi."
-    ],
-    "male": [
-     "Il mimo mostra a {A} come si sviene dal caldo, fin troppo bene: risveglio tra i cavalli."
-    ]
-   },
-   "pollice": {
-    "ok": [
-     "Il mimo alza il pollice come in uno specchio, l'imperatore lo imita senza pensarci e {A} passa.",
-     "Il mimo recita in silenzio la tragedia di {A}: piange pure l'imperatore, che dice sì."
-    ],
-    "perde": [
-     "Il mimo imita l'imperatore per salvare {A}: ridono tutti tranne uno, e il mimo finisce fuori città."
-    ],
-    "ferito": [
-     "Il mimo tira una corda invisibile per sollevare il pollice: tira pure {A}, spalla stirata."
-    ],
-    "male": [
-     "Il mimo recita una grazia che nessuno capisce: l'imperatore punta giù e {A} parte per le stalle."
-    ]
-   }
-  },
-  "Il Poeta Senza Talento": {
-   "tag": "",
-   "arsura": {
-    "ok": [
-     "Sotto il solleone il poeta senza talento comincia un'ode: per farlo tacere danno l'acqua a {A}.",
-     "Il poeta senza talento sventola i suoi quaderni sopra {A}: aria fresca e fogli ovunque."
-    ],
-    "perde": [
-     "Il poeta senza talento dona la borraccia a {A}, poi fugge dagli spettatori che odiano le sue rime."
-    ],
-    "ferito": [
-     "Il poeta legge a {A} la rima «sete, parete»: le risate fanno venire un crampo alla mascella."
-    ],
-    "male": [
-     "Il poeta senza talento non finisce più: {A} si tappa le orecchie, si arrende e va a spalare."
-    ]
-   },
-   "pollice": {
-    "ok": [
-     "Il dito sta calando: il poeta minaccia altre venti strofe e l'imperatore dà subito il sì a {A}.",
-     "Il poeta promette di non declamare mai più se {A} resta. L'imperatore firma subito."
-    ],
-    "perde": [
-     "Il poeta salva {A} giurando di non scrivere più: lascia l'arena per fare il contabile."
-    ],
-    "ferito": [
-     "Il poeta declama sopra la testa di {A} mentre si vota: emicrania."
-    ],
-    "male": [
-     "Il poeta sbaglia e dedica l'ode al campione rivale: l'imperatore si offende e {A} va in stalla."
-    ]
-   }
-  },
   "Il Vicino di Casa Pettegolo": {
    "tag": "",
    "arsura": {
@@ -12549,39 +11800,6 @@ window.SG_ASTA_GLADIATORI = {
     ]
    }
   },
-  "Il Piccione Viaggiatore": {
-   "tag": "",
-   "arsura": {
-    "ok": [
-     "Gole asciutte: il piccione viaggiatore vola con un ditale d'acqua nel becco fino a {A}.",
-     "Il piccione viaggiatore porta un biglietto all'acquaiolo, che arriva di corsa da {A}."
-    ],
-    "perde": [
-     "Il piccione viaggiatore porta a {A} un sorso, vede le briciole del mercato e non ritorna."
-    ],
-    "ferito": [
-     "Il piccione atterra in testa a {A} per fare ombra: e ci lascia il suo ricordino."
-    ],
-    "male": [
-     "Il piccione porta il biglietto «acqua!» a uno stalliere: per {A} comincia il turno di stalla."
-    ]
-   },
-   "pollice": {
-    "ok": [
-     "Il pollice scende: il piccione viaggiatore consegna una lettera urgente, il voto è rinviato e {A} resta.",
-     "Il piccione posa in testa all'imperatore un biglietto con scritto «pensaci»: lui ci pensa e salva {A}."
-    ],
-    "perde": [
-     "Il piccione consegna la grazia per {A} e, sazio di applausi, parte per un altro incarico."
-    ],
-    "ferito": [
-     "Il piccione porta la grazia e nel volo sbatte contro l'elmo di {A}: rintocco."
-    ],
-    "male": [
-     "Il piccione lascia cadere la lettera nel letame: l'imperatore la legge, dito giù, e {A} spala."
-    ]
-   }
-  },
   "Il Turista che Non Capisce": {
    "tag": "",
    "arsura": {
@@ -12645,72 +11863,6 @@ window.SG_ASTA_GLADIATORI = {
     ],
     "male": [
      "Il cappello della signora copre {A} al momento del voto: l'imperatore, non vedendo, dice no."
-    ]
-   }
-  },
-  "Il Lucidatore di Sandali": {
-   "tag": "",
-   "arsura": {
-    "ok": [
-     "Lucidando sandali, il lucidatore scopre dove il senatore nasconde l'acqua: la brocca passa a {A}.",
-     "Il lucidatore di sandali bagna il suo panno e lo avvolge al collo di {A}."
-    ],
-    "perde": [
-     "Il lucidatore ruba la brocca di un potente per {A}: lo cercano in tanti e cambia città."
-    ],
-    "ferito": [
-     "Il lucidatore rinfresca i piedi a {A} con la cera: sandali scivolosi tutto il giorno."
-    ],
-    "male": [
-     "Il lucidatore confonde acqua e lucido: {A} beve una tinta nera e va a finire in stalla."
-    ]
-   },
-   "pollice": {
-    "ok": [
-     "Il dito vacilla: il lucidatore dei sandali imperiali minaccia di lasciarli opachi e {A} passa.",
-     "Il lucidatore sussurra all'imperatore che ha il sandalo slacciato: lui si china, il dito va su e {A} passa."
-    ],
-    "perde": [
-     "Il lucidatore salva {A} promettendo sandali sempre lucidi: ora vive sotto la sedia dell'imperatore."
-    ],
-    "ferito": [
-     "Il lucidatore lustra il sandalo di {A} per fare bella figura al voto: scivolata."
-    ],
-    "male": [
-     "Il lucidatore rovina il sandalo imperiale col lucido: furia, dito giù e {A} va a raccogliere paglia."
-    ]
-   }
-  },
-  "Il Suonatore di Triangolo": {
-   "tag": "",
-   "arsura": {
-    "ok": [
-     "Il caldo stringe: il suonatore fa ting, tutti la credono la campanella della pausa e {A} beve.",
-     "Il suonatore di triangolo, con un ting, ferma l'acquaiolo: che corre proprio da {A}."
-    ],
-    "perde": [
-     "Il suonatore di triangolo dà da bere a {A}, poi perde il suo ferretto e va a cercarlo."
-    ],
-    "ferito": [
-     "Il suonatore fa tintinnare il triangolo accanto a {A} per combattere il caldo: ronzio."
-    ],
-    "male": [
-     "Il suonatore fa ting troppo presto: l'arbitro chiude la prova e a {A} resta il forcone."
-    ]
-   },
-   "pollice": {
-    "ok": [
-     "Il pollice scende: dopo ore d'attesa parte il ting, l'imperatore sobbalza col dito su per {A}.",
-     "Un ting perfetto del triangolo sul più bello: l'imperatore, ammirato, dice sì a {A}."
-    ],
-    "perde": [
-     "Il suonatore salva {A} con il suo ting e l'imperatore lo vuole nell'orchestra di corte."
-    ],
-    "ferito": [
-     "Il ting del triangolo arriva all'orecchio di {A}: l'eco non se ne va."
-    ],
-    "male": [
-     "Il triangolo del suonatore cade sul piede dell'imperatore: ira, dito giù e {A} va a spalare."
     ]
    }
   },
@@ -12978,39 +12130,6 @@ window.SG_ASTA_GLADIATORI = {
     ]
    }
   },
-  "L'Apprendista Mago": {
-   "tag": "",
-   "arsura": {
-    "ok": [
-     "Sete feroce: l'apprendista mago prova la pioggia, piovono rane, poi una nuvoletta su {A}.",
-     "L'apprendista mago agita la bacchetta e la sua tazza si riempie: la porge a {A}."
-    ],
-    "perde": [
-     "L'apprendista fa apparire una brocca per {A}, poi trasforma se stesso in rana e saltella via."
-    ],
-    "ferito": [
-     "L'apprendista mago vuole piovere su {A}: cade ghiaccio tritato, orecchie gelate."
-    ],
-    "male": [
-     "L'apprendista mago fa sparire l'acqua di {A} e non la ritrova: resa e stalle."
-    ]
-   },
-   "pollice": {
-    "ok": [
-     "Il dito cala: l'apprendista mago fa piovere rane sul palco, l'imperatore scappa e {A} resta.",
-     "L'apprendista mago spara scintille dalla bacchetta: l'imperatore, a bocca aperta, alza il pollice per {A}."
-    ],
-    "perde": [
-     "L'apprendista salva {A} con un incantesimo all'imperatore, poi lo richiamano a scuola di magia."
-    ],
-    "ferito": [
-     "L'apprendista mago scaglia un incantesimo per il sì: a {A} spuntano baffi blu."
-    ],
-    "male": [
-     "L'apprendista trasforma la corona in rana: l'imperatore furibondo punta giù e {A} spala."
-    ]
-   }
-  },
   "Il Gatto dell'Imperatore": {
    "tag": "",
    "arsura": {
@@ -13242,69 +12361,366 @@ window.SG_ASTA_GLADIATORI = {
     ]
    }
   },
-  "L'Allievo Trombettista": {
+  "Il Signore col Binocolo al Contrario": {
    "tag": "",
    "arsura": {
     "ok": [
-     "Caldo insopportabile: l'allievo trombettista stona così forte che chiudono la prova, e {A} beve.",
-     "L'allievo trombettista usa la sua tromba per versare acqua a {A} dall'alto, come una grondaia."
+     "Il signore col binocolo al contrario vede {A} minuscolo, si commuove e cala subito un secchio d'acqua.",
+     "Il signore col binocolo al contrario scambia {A} per una piantina secca e annaffia per bene."
     ],
     "perde": [
-     "Sete in arena: l'allievo porge l'acqua a {A}, poi lo richiamano a solfeggio e va via."
+     "Il signore dà da bere a {A}, poi vede nel binocolo un'arena lontanissima e si incammina a cercarla."
     ],
     "ferito": [
-     "L'allievo soffia nella tromba piena d'acqua per dissetare {A}: getto in un occhio."
+     "Il signore mira alla bocca di {A} guardando al contrario: l'acqua finisce nei sandali, che fanno ciac."
     ],
     "male": [
-     "L'allievo trombettista suona il «tutti fuori» per sbaglio: {A} esce davvero, scopa in mano."
+     "Il signore accompagna {A} all'ombra guardando nel binocolo al contrario: arrivano dritti in stalla."
     ]
    },
    "pollice": {
     "ok": [
-     "Il dito scende: l'allievo trombettista stona, l'imperatore si tappa le orecchie e {A} passa.",
-     "Al verdetto l'allievo sbaglia squillo e suona la festa: la folla esulta e {A} passa."
+     "«Da qui è un puntino, chi boccia un puntino?», dice il signore col binocolo: l'imperatore salva {A}.",
+     "L'imperatore guarda dal binocolo del signore: il suo pollice è minuscolo, lo alza per controllarlo. {A} resta."
     ],
     "perde": [
-     "L'allievo salva {A} con una stecca leggendaria: cacciato, cambia mestiere e va a fare il fornaio."
+     "Il signore salva {A}, ma l'imperatore gli confisca il binocolo: lui se ne va a cercarne un altro."
     ],
     "ferito": [
-     "L'allievo si esercita accanto a {A} durante il verdetto: orecchie che fischiano."
+     "Il signore chiede a {A} di avvicinarsi, poi ancora, poi ancora: la fronte sbatte sul binocolo."
     ],
     "male": [
-     "L'allievo suona la marcia della sconfitta per errore: l'imperatore la prende sul serio, {A} in stalla."
+     "L'imperatore vede {A} lontanissimo nel binocolo del signore, pensa che la gara sia finita e ordina: stalle!"
     ]
    }
   },
-  "Il Matematico Distratto": {
-   "tag": "",
+  "Il Neonato": {
+   "tag": "r",
    "arsura": {
     "ok": [
-     "Caldo da forno: il matematico sbaglia il conto delle anfore e ne ordina cento per {A}.",
-     "Il matematico calcola l'angolo del sole e pianta il suo abaco gigante a fare ombra a {A}."
+     "Acqua finita: il neonato allunga il suo biberon oltre la ringhiera e {A} beve. Che cuore.",
+     "Il neonato strilla: per calmarlo si aprono cento ombrellini, e uno finisce sopra {A}."
     ],
     "perde": [
-     "Il matematico porta da bere a {A}, poi trova un numero primo sul muro e ci resta a studiarlo."
+     "Il neonato presta il biberon a {A}, poi scocca l'ora della nanna: la mamma porta a casa il piccolo."
     ],
     "ferito": [
-     "Il matematico fa contare a {A} le gocce prima di berle: occhi incrociati."
+     "Il neonato rovescia la pappa dalla tribuna: {A} ha i capelli incollati in un ciuffo solo."
     ],
     "male": [
-     "Il matematico sbaglia i conti e consegna l'acqua al rivale: {A} a secco va in stalla."
+     "Il neonato dorme e guai a chi fa rumore: {A} lascia la gara in punta di piedi, fino alle stalle."
     ]
    },
    "pollice": {
     "ok": [
-     "Il pollice scende: il matematico conta i pollici della folla, sbaglia a favore e {A} resta.",
-     "Il matematico dimostra che due pollici giù fanno su: l'imperatore si arrende, {A} passa."
+     "Il pollice scende: il neonato lo afferra e lo tira su per giocare. Nessuno osa toglierglielo: {A} resta.",
+     "Il neonato fa il suo primo sorriso proprio all'imperatore: che si scioglie e alza il dito per {A}."
     ],
     "perde": [
-     "Il matematico sbaglia il conto e salva {A}: l'imperatore lo spedisce a contare i sassi."
+     "Il neonato salva {A} con un «ghè»: la mamma, spaventata da tanta fama, lo porta via di corsa."
     ],
     "ferito": [
-     "Il matematico fa fare a {A} le tabelline per impressionare l'imperatore: mal di testa."
+     "Aspettando il verdetto {A} fa le facce buffe al neonato: l'ultima smorfia resta bloccata."
     ],
     "male": [
-     "Il matematico sbaglia il conto a sfavore: un voto di troppo e {A} prende il forcone."
+     "Il neonato strilla al momento del voto: l'imperatore perde la pazienza, dito giù. Forcone per {A}."
+    ]
+   }
+  },
+  "Quello che Applaude in Ritardo": {
+   "tag": "",
+   "arsura": {
+    "ok": [
+     "Quello che applaude in ritardo batte le mani da solo: l'acquaiolo si volta e, già che c'è, serve {A}.",
+     "Il ritardatario porge adesso la brocca chiesta un'ora fa: giusto in tempo per la sete di {A}."
+    ],
+    "perde": [
+     "Quello che applaude in ritardo disseta {A}, poi corre ad applaudire uno spettacolo di ieri."
+    ],
+    "ferito": [
+     "Il ritardatario batte le mani di colpo mentre {A} beve: spavento, acqua di traverso e tosse."
+    ],
+    "male": [
+     "{A} chiede una pausa e scatta il battimani in ritardo: l'arbitro pensa a un addio e passa la scopa."
+    ]
+   },
+   "pollice": {
+    "ok": [
+     "Il dito scende e parte il battimani in ritardo: l'imperatore crede che tifino {A} e lo alza.",
+     "A voto già dato arriva il solito battimani: l'imperatore, confuso, rifà il gesto. Stavolta su, {A} resta."
+    ],
+    "perde": [
+     "Quello che applaude in ritardo salva {A}, poi se ne va offeso: nessuno ha applaudito con lui."
+    ],
+    "ferito": [
+     "Un applauso in ritardo scoppia accanto a {A} quando nessuno se lo aspetta: singhiozzo."
+    ],
+    "male": [
+     "Il battimani in ritardo parte sul «giù»: l'imperatore, lusingato, rifà il gesto. {A} va alle stalle."
+    ]
+   }
+  },
+  "La Zia che Sferruzza": {
+   "tag": "",
+   "arsura": {
+    "ok": [
+     "Acqua finita: la zia lega una bottiglia fresca al filo del gomitolo e la cala fino a {A}.",
+     "Sole a picco: la zia chiude l'ultimo punto di un cappellone largo un metro e lo fa volare a {A}."
+    ],
+    "perde": [
+     "La zia cala l'acqua a {A}, poi resta senza lana e parte per le montagne a cercare pecore."
+    ],
+    "ferito": [
+     "«Copri la testa»: la zia infila a {A} un passamontagna strettissimo, e le orecchie restano piegate."
+    ],
+    "male": [
+     "La sciarpa da ombra della zia fa di {A} un bozzolo: passa il carro del fieno e carica tutto."
+    ]
+   },
+   "pollice": {
+    "ok": [
+     "«Tienimi la matassa», ordina la zia all'imperatore: mani alzate, pollici in su, {A} passa.",
+     "«Ti ho cambiato i pannolini», ricorda la zia all'imperatore: tutto rosso, alza il dito per {A}."
+    ],
+    "perde": [
+     "La zia salva {A} e deve fare in cambio i calzini a tutta la legione: non la si rivede per anni."
+    ],
+    "ferito": [
+     "Nell'attesa la zia prova il collo alto su {A}: stringe tanto che esce una vocina da topo."
+    ],
+    "male": [
+     "La zia inciampa nel gomitolo e si aggrappa al braccio imperiale: dito giù, {A} va a spazzare il fienile."
+    ]
+   }
+  },
+  "L'Uomo che Starnutisce": {
+   "tag": "",
+   "arsura": {
+    "ok": [
+     "L'uomo che starnutisce si avvicina all'acquaiolo: la coda si disperde e {A} beve senza aspettare.",
+     "L'uomo che starnutisce fa un eccì tale che il tendone si sgancia e cala l'ombra su {A}."
+    ],
+    "perde": [
+     "L'uomo che starnutisce dà da bere a {A}, poi va a curarsi il raffreddore su un monte lontano."
+    ],
+    "ferito": [
+     "Eccì dell'uomo che starnutisce proprio mentre {A} beve: acqua su per il naso, che ora fischia."
+    ],
+    "male": [
+     "Un eccì dell'uomo che starnutisce spazza via l'anfora di {A}: resa, e via a strigliare i cavalli."
+    ]
+   },
+   "pollice": {
+    "ok": [
+     "Il dito scende: l'uomo starnutisce, l'imperatore salta sul trono col pollice in su. {A} resta.",
+     "«Salute!», fa l'imperatore alzando il dito verso l'uomo che starnutisce: vale come voto, {A} passa."
+    ],
+    "perde": [
+     "L'uomo che starnutisce salva {A}, ma l'imperatore teme il contagio e lo bandisce dalla tribuna."
+    ],
+    "ferito": [
+     "L'uomo starnutisce alle spalle di {A} sul più bello: che salto, e che collo rigido."
+    ],
+    "male": [
+     "L'eccì dell'uomo fa volare la corona: l'imperatore, furioso, punta giù e {A} va a raccogliere letame."
+    ]
+   }
+  },
+  "La Vicina col Pappagallo": {
+   "tag": "r",
+   "arsura": {
+    "ok": [
+     "Il pappagallo della vicina strilla «Acquaaa!» con la voce dell'imperatore: ne arriva un'anfora a {A}.",
+     "La vicina appoggia sopra la testa di {A} la gabbia col telo: l'ombra è piccola ma vera."
+    ],
+    "perde": [
+     "La vicina disseta {A}, poi il pappagallo strilla «il forno!» e la vicina corre a casa."
+    ],
+    "ferito": [
+     "Il pappagallo della vicina becca il bicchiere di {A} e lo rovescia: la tunica resta appiccicosa."
+    ],
+    "male": [
+     "Il pappagallo ripete «Mi arrendo!» con la voce di {A}: l'arbitro ci crede e via alle stalle."
+    ]
+   },
+   "pollice": {
+    "ok": [
+     "Il pappagallo ripete «Su! Su! Su!» finché l'imperatore, ipnotizzato, alza il dito per {A}.",
+     "Il pappagallo ripete all'imperatore cosa ha detto ieri in bagno: lui, rosso, salva {A} per zittirlo."
+    ],
+    "perde": [
+     "La vicina salva {A}, ma l'imperatore si innamora del pappagallo: lei si trasferisce a palazzo."
+    ],
+    "ferito": [
+     "Il pappagallo, per festeggiare il verdetto, si posa sull'elmo di {A}: non se ne va fino a domani."
+    ],
+    "male": [
+     "Il pappagallo ripete «che testone» guardando l'imperatore: dito giù per {A}, e scopa in arrivo."
+    ]
+   }
+  },
+  "Il Tifoso dell'Altra Squadra": {
+   "tag": "",
+   "arsura": {
+    "ok": [
+     "Il tifoso rivale urla «resta a secco!»: porta così male che un secchio d'acqua piove su {A}.",
+     "Il tifoso dell'altra squadra, per gufare, apre l'ombrellone: il vento lo pianta sopra {A}."
+    ],
+    "perde": [
+     "Il tifoso rivale dà l'acqua a {A} per sbaglio, si accorge, si vergogna e cambia arena."
+    ],
+    "ferito": [
+     "Il tifoso rivale attacca un coro buffo mentre {A} beve: risata, e acqua nel naso."
+    ],
+    "male": [
+     "«Vincerai tu!», dice a {A} il tifoso rivale: la sua sfortuna funziona benissimo. Si va a lavare i cavalli."
+    ]
+   },
+   "pollice": {
+    "ok": [
+     "Il tifoso rivale grida «giù!»: l'imperatore non sopporta la sua squadra e, per dispetto, salva {A}.",
+     "Il tifoso dell'altra squadra scommette che {A} esce: sbaglia sempre, e infatti il dito va su."
+    ],
+    "perde": [
+     "Il pollice va su per {A} e il tifoso rivale si strappa la sciarpa: in arena non torna più."
+    ],
+    "ferito": [
+     "Il supporter rivale fa il solletico a {A} prima del voto per distrarre il palco: crampi dal ridere."
+    ],
+    "male": [
+     "Il tifoso rivale dà il cinque a {A}: la sfortuna si attacca, il dito va giù. Forcone."
+    ]
+   }
+  },
+  "Il Ragazzo col Singhiozzo": {
+   "tag": "",
+   "arsura": {
+    "ok": [
+     "Per il singhiozzo portano al ragazzo dieci bicchieri d'acqua: ne passa nove a {A}. ¦ Hic.",
+     "«Hic!»: l'acquaiolo si sente chiamare, corre dal ragazzo col singhiozzo e disseta anche {A}."
+    ],
+    "perde": [
+     "Il ragazzo col singhiozzo dà l'acqua a {A}, poi va in cerca di qualcuno che lo spaventi e sparisce."
+    ],
+    "ferito": [
+     "Il ragazzo passa la brocca a {A} tra un hic e l'altro: metà finisce nel naso. Che bruciore."
+    ],
+    "male": [
+     "Il singhiozzo del ragazzo è contagioso: {A} non riesce più a bere e finisce in stalla, hic."
+    ]
+   },
+   "pollice": {
+    "ok": [
+     "Silenzio per il voto, il ragazzo fa hic!: l'imperatore sobbalza e il dito scatta su per {A}.",
+     "«Se stai zitto un minuto salvo {A}», dice l'imperatore al ragazzo col singhiozzo: e per una volta regge."
+    ],
+    "perde": [
+     "Il ragazzo salva {A} facendo ridere il palco a ogni hic: l'imperatore se lo tiene come giullare."
+    ],
+    "ferito": [
+     "Il ragazzo col singhiozzo abbraccia forte {A} al verdetto: l'hic si attacca e non se ne va."
+    ],
+    "male": [
+     "Il ragazzo grida «non giù!», ma un hic si mangia il «non»: e per {A} si aprono le stalle."
+    ]
+   }
+  },
+  "Il Figurante Pagato a Ore": {
+   "tag": "",
+   "arsura": {
+    "ok": [
+     "Sete in arena: il figurante scopre che portare brocche paga doppio e ne porta tre a {A}.",
+     "Il figurante sventola {A} con grande passione: è pagato a ore e spera che il sole duri."
+    ],
+    "perde": [
+     "Il figurante porta l'acqua a {A}, poi suona la fine del turno: saluta e se ne va a casa."
+    ],
+    "ferito": [
+     "Il figurante sventola {A} a tariffa piena, troppo forte: il collo resta di traverso per la corrente."
+    ],
+    "male": [
+     "Il figurante va in pausa pranzo con la brocca proprio quando tocca a {A}: niente acqua, si va alle stalle."
+    ]
+   },
+   "pollice": {
+    "ok": [
+     "Il figurante scoppia a piangere, pianto compreso nel prezzo: l'imperatore si commuove e salva {A}.",
+     "Il figurante applaude a oltranza, ogni ora paga: l'imperatore, pur di farlo smettere, salva {A}."
+    ],
+    "perde": [
+     "Il figurante salva {A} con una scena madre: un teatro lo ingaggia a paga doppia e parte subito."
+    ],
+    "ferito": [
+     "Il figurante stritola {A} in un abbraccio da copione: spalla fuori servizio."
+    ],
+    "male": [
+     "«Finito», sbadiglia il figurante guardando la clessidra: l'imperatore copia, dito giù. {A} va nelle stalle."
+    ]
+   }
+  },
+  "Lo Spettatore Abbronzatissimo": {
+   "tag": "",
+   "arsura": {
+    "ok": [
+     "Lo spettatore abbronzatissimo spiega a {A} dove cade l'ombra al minuto, e presta il suo asciugamano.",
+     "Lo spettatore abbronzatissimo spalma a {A} mezzo barattolo di crema: il sole scivola via."
+    ],
+    "perde": [
+     "Lo spettatore presta l'acqua a {A}, poi il sole gira e va a inseguirlo sull'altra gradinata."
+    ],
+    "ferito": [
+     "Lo spettatore consiglia a {A} di bere a pancia in su, in pieno sole: il naso diventa un pomodoro."
+    ],
+    "male": [
+     "Lo spettatore abbronzatissimo insegna a {A} a dormire al sole: la gara continua senza, e via in stalla."
+    ]
+   },
+   "pollice": {
+    "ok": [
+     "Lo spettatore abbronzatissimo offre la sua crema all'imperatore scottato: pollice su per {A}.",
+     "Lo spettatore chiede all'imperatore di alzare il dito per sentire il vento: fatto il gesto, {A} resta."
+    ],
+    "perde": [
+     "Lo spettatore salva {A}, poi il sole tramonta: senza luce non ha motivo di restare."
+    ],
+    "ferito": [
+     "Lo spettatore unge {A} d'olio per fare figura al verdetto: scivolone, e osso sacro dolorante."
+    ],
+    "male": [
+     "Lo spettatore fa ombra all'imperatore col telo: al buio il dito scende per sbaglio, {A} va in stalla."
+    ]
+   }
+  },
+  "La Signora che Racconta la Trama": {
+   "tag": "",
+   "arsura": {
+    "ok": [
+     "«Ora l'acquaiolo gira a sinistra», anticipa la signora: {A} si fa trovare lì e beve.",
+     "«Tra poco l'ombra arriva alla terza colonna», svela la signora: {A} ci va in anticipo e si gode il fresco."
+    ],
+    "perde": [
+     "La signora passa l'acqua a {A}, tanto sa già come finisce la giornata, e va a casa prima."
+    ],
+    "ferito": [
+     "La signora mostra a {A} come si beve nelle tragedie, testa indietro: e il collo resta così."
+    ],
+    "male": [
+     "«E qui molla la gara», racconta la signora guardando {A}: il copione è copione, tocca alle stalle."
+    ]
+   },
+   "pollice": {
+    "ok": [
+     "«Ora alza il dito, è il colpo di scena», annuncia la signora: l'imperatore non vuole rovinarlo. {A} resta.",
+     "«Chi salva {A} finisce nelle leggende», svela la signora: l'imperatore ci tiene e alza il dito."
+    ],
+    "perde": [
+     "La signora salva {A}, ma svela all'imperatore il finale del suo romanzo: esiliata in una grotta."
+    ],
+    "ferito": [
+     "La signora riassume tutte le puntate prima del voto: {A} aspetta in ginocchio, ginocchia di pietra."
+    ],
+    "male": [
+     "«Adesso il pollice va giù», dice sicura la signora: l'imperatore la accontenta e {A} si avvia col secchio."
     ]
    }
   }

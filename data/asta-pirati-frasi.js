@@ -335,20 +335,6 @@ window.SG_ASTA_PIRATI = {
         ferito: ["Un cadetto lega male la fune alla caviglia di {A}, che ora vede il mondo a testa in giù."],
         male: ["La burrasca riporta la nave davanti alla scuola: suona la campanella, e {A} si siede al primo banco."]
       } },
-    "Nave Foderata di Rame": { tag: "",
-      partenza: {
-        ok: ["Il molo è stretto: la nave liscia di rame scivola tra le barche e {A} non lascia un graffio.",
-          "I granchi del porto vogliono salire: sul rame scivolano tutti e {A} salpa senza passeggeri."],
-        perde: ["Il calderaio del porto reclama il rame per le pentole: smonta la nave e {A} resta con un coperchio."],
-        ferito: ["Il sole scalda il rame: {A} si appoggia e salta, col fondoschiena che frigge."]
-      },
-      tempesta: {
-        ok: ["Le onde graffiano le fiancate, il rame fa dlin e non si buca: {A} beve la sua tisana.",
-          "Un mostro di alghe si aggrappa allo scafo: il rame è così liscio che scivola via e {A} passa."],
-        perde: ["Il mare salato fa diventare verde tutto il rame: la nave si ferma offesa e {A} continua su un barile."],
-        ferito: ["Il fulmine gioca col rame: {A} ha i capelli dritti come spazzole."],
-        male: ["Le onde suonano la nave come una campana: un paesino la vuole per la chiesetta, e {A} tira la corda."]
-      } },
     "Nave che si Ripara da Sola": { tag: "",
       partenza: {
         ok: ["L'ancora strappa mezzo molo: la nave lo riattacca da sola e {A} parte senza pagare i danni.",
@@ -474,6 +460,230 @@ window.SG_ASTA_PIRATI = {
         perde: ["Il coccodrillo ha paura dei tuoni e salta a bordo: la nave affonda per il peso e {A} resta a galla."],
         ferito: ["La sveglia del coccodrillo suona in piena burrasca: {A} salta, e ha il singhiozzo a tic tac."],
         male: ["La tempesta porta la nave all'Isola che non c'è: {A} ci trova merende e non torna più."]
+      } },
+    "Nave Drago che Sputa Fuoco": { tag: "r",
+      partenza: {
+        ok: ["Il molo è gremito di barche: il drago fa un ruttino di fumo, tutte si scansano e {A} passa. ¦ Permesso.",
+          "L'ormeggio non si slega: il drago fa una fiammella, la corda si brucia e {A} salpa col fumo al naso."],
+        perde: ["Il drago starnutisce sugli ormeggi e prende fuoco pure l'albero: {A} finisce su una scialuppa."],
+        ferito: ["Il drago tossisce in faccia a {A} mentre si salpa: ora ha le sopracciglia a riccioli."]
+      },
+      tempesta: {
+        ok: ["Piove a secchiate: il drago soffia in alto, la pioggia evapora e {A} guida dentro una sauna.",
+          "Il freddo gela le dita a tutti: {A} infilza le salsicce e il drago le arrostisce tra un'onda e l'altra."],
+        perde: ["L'onda entra in gola al drago, che si spegne con un sospiro e va giù: {A} galleggia su un barile."],
+        ferito: ["Il vento rimanda indietro la fiammata: {A} ha il naso color peperone arrosto."],
+        male: ["Il drago bagnato prende il raffreddore: {A} lo porta alle terme e non escono più dall'accappatoio."]
+      } },
+    "Nave a Razzo": { tag: "r",
+      partenza: {
+        ok: ["La folla blocca il molo: la nave a razzo fa il conto alla rovescia e {A} parte tra due ali di curiosi.",
+          "La mamma corre sul molo col pranzo: {A} fa un giretto col razzo, afferra il panino al volo e salpa."],
+        perde: ["Il razzo si accende prima di slegare la nave: parte solo il motore, e {A} prosegue su una zattera."],
+        ferito: ["La nave a razzo scatta di colpo: a {A} la faccia rimane tirata indietro, con le guance a bandiera."]
+      },
+      tempesta: {
+        ok: ["Un'onda alta come un palazzo: {A} accende il razzo, la nave la scavalca e atterra dall'altra parte.",
+          "La pioggia inzuppa tutta la ciurma: la fiamma del razzo fa da stufa e {A} stende i calzini."],
+        perde: ["Un fulmine accende il razzo a sorpresa: la nave parte per la Luna, {A} si butta giù con un ombrello."],
+        ferito: ["Il razzo fa una sbuffata controvento: {A} ha le sopracciglia bruciacchiate a puntini."],
+        male: ["Il razzo parte dritto in su: {A} finisce in una stazione spaziale e ci prende casa. ¦ Che vista."]
+      } },
+    "Nave Trainata da una Balena": { tag: "",
+      partenza: {
+        ok: ["Il molo è intasato: la balena fa uno spruzzo gigante, tutti aprono l'ombrello e {A} passa in mezzo.",
+          "{A} saluta il paese con la mano e la balena risponde con la coda: l'onda porta la nave fuori dal porto."],
+        perde: ["La balena parte senza aspettare gli ormeggi: la nave resta legata al molo, {A} prende un canotto."],
+        ferito: ["La balena saluta con lo sfiato proprio addosso a {A}: ora ha i capelli a fontana."]
+      },
+      tempesta: {
+        ok: ["Il mare si gonfia: la balena scende sotto le onde a tirare piano, e la nave di {A} scivola liscia.",
+          "Fulmini e paura: la balena canta bassa e calma, le onde si addormentano e {A} passa in mezzo."],
+        perde: ["La balena vede un banco di gamberetti e tira di lato: la corda strappa la prua e {A} galleggia su un'asse."],
+        ferito: ["La corda della balena dà uno strattone e {A} fa tre capriole: ora il mondo non smette di girare."],
+        male: ["La balena decide di fare la migrazione: {A} saluta la gara e va al Polo con una coperta e il tè."]
+      } },
+    "Veliero che Vola": { tag: "",
+      partenza: {
+        ok: ["La banchina è piena: il veliero si alza di due metri e {A} passa sopra i cappelli, chiedendo scusa.",
+          "Il guardiano chiude la catena del porto: il veliero fa un saltino, la scavalca e {A} saluta dall'alto."],
+        perde: ["Il veliero decolla con la corda ancora legata: resta appeso come un aquilone, e {A} scende in barchetta."],
+        ferito: ["Il decollo è brusco: {A} ha le orecchie tappate come in montagna e risponde «cosa?» a tutti."]
+      },
+      tempesta: {
+        ok: ["Le onde si alzano: il veliero sale sopra le nuvole e {A} beve una tisana al sole.",
+          "Il vento tira di lato: {A} apre le vele come ali e il veliero plana sopra la burrasca."],
+        perde: ["Un fulmine buca le vele volanti: il veliero cade in mare come una frittella, {A} galleggia su un baule."],
+        ferito: ["In volo dentro la nuvola, {A} si riempie di elettricità: i capelli stanno dritti come spaghetti crudi."],
+        male: ["Il vento porta il veliero su un paese di montagna: {A} ci prende casa e al mare non torna più."]
+      } },
+    "Nave a Forma di Squalo": { tag: "",
+      partenza: {
+        ok: ["La folla vede la pinna e scappa dal molo: {A} ha il passaggio libero e fa ciao dalla bocca dello squalo.",
+          "Una barchetta blocca l'uscita: {A} apre le mandibole di legno e il padrone si sposta di corsa. ¦ Grazie!"],
+        perde: ["La guardia costiera crede che sia uno squalo vero e porta la nave all'acquario: {A} va avanti a remi."],
+        ferito: ["{A} si appoggia ai denti di prua per salutare: ora ha il segno di un morso sul fondoschiena."]
+      },
+      tempesta: {
+        ok: ["Le onde sono montagne: il muso a punta le taglia come un coltello e {A} non si bagna nemmeno.",
+          "Il vento spinge tutti fuori rotta: {A} si attacca alla pinna, la gira come un timone e la rotta torna."],
+        perde: ["Lo squalo di legno apre la bocca e beve mezza tempesta: va a fondo, {A} resta su un dente galleggiante."],
+        ferito: ["La pinna si piega al vento e schiaffeggia {A} a ogni raffica: ora ha le guance come due pomodori."],
+        male: ["L'onda lancia lo squalo in un parco acquatico: {A} fa lo scivolo tutto il giorno e non esce più."]
+      } },
+    "L'Arca di Noè": { tag: "r",
+      partenza: {
+        ok: ["La folla vuole un saluto: {A} apre la porta e due giraffe fanno l'inchino dal ponte. ¦ Applausi.",
+          "Il molo è pieno di casse: l'elefante le sposta con la proboscide e {A} salpa a passo di parata."],
+        perde: ["Sale un'ultima coppia di ippopotami e l'arca si siede sul fondo del porto: {A} parte su un tronco."],
+        ferito: ["Alla partenza la mucca pesta un piede a {A}: ora cammina sulle punte."]
+      },
+      tempesta: {
+        ok: ["Diluvio: l'arca è fatta apposta, {A} distribuisce le cuccette e aspetta l'arcobaleno.",
+          "Ondate da ogni parte: gli animali vanno tutti dall'altro lato e {A} raddrizza la nave."],
+        perde: ["I due picchi bucano il fondo dalla noia: l'arca va giù e {A} galleggia con una papera per salvagente."],
+        ferito: ["Il pinguino spaventato si siede sulla testa di {A}: ora ha le orecchie gelate."],
+        male: ["La colomba torna con un volantino di una fattoria: {A} scende a fare il formaggio e non riparte."]
+      } },
+    "Nave Invisibile": { tag: "",
+      partenza: {
+        ok: ["La folla non vede niente e si sposta per paura di inciampare: {A} salpa in mezzo al molo vuoto.",
+          "La zia col fazzoletto cerca di baciare tutti: {A} si nasconde nella nave invisibile e se la svigna."],
+        perde: ["Una barca parcheggia proprio sopra la nave invisibile e la sfascia: {A} va a remi."],
+        ferito: ["Alla partenza {A} inciampa in un gradino invisibile: ora ha una riga sulla fronte."]
+      },
+      tempesta: {
+        ok: ["La tempesta non trova la nave, si stufa e va a piovere altrove: {A} stende i calzini al sole.",
+          "Le onde cercano una nave da colpire: quella di {A} non si vede, e loro si rompono sullo scoglio."],
+        perde: ["Un'ondata sposta la nave invisibile e {A} non la trova più: si continua in zattera."],
+        ferito: ["Nella tempesta {A} non vede l'albero della nave invisibile e ci sbatte: naso a patata."],
+        male: ["La nave invisibile si perde in un porto di città: {A} si trasferisce lì, con il cinema sotto casa."]
+      } },
+    "Fortezza Galleggiante": { tag: "",
+      partenza: {
+        ok: ["La folla vuole salire: {A} alza il ponte levatoio e sventola il fazzoletto da una torre, come in cartolina.",
+          "La bocca del porto è stretta: {A} ritira il ponte levatoio e la fortezza passa di misura."],
+        perde: ["La fortezza è troppo pesante e sprofonda nel fango del porto: {A} parte in barchetta."],
+        ferito: ["Il ponte levatoio si chiude sul piede di {A}, che da ora cammina sul tallone."]
+      },
+      tempesta: {
+        ok: ["L'onda si schianta sulle mura e torna indietro: {A} continua a bere la tisana sul bastione.",
+          "Il vento urla: {A} chiude la saracinesca, abbassa le tapparelle delle feritoie e aspetta al caldo."],
+        perde: ["L'acqua riempie il fossato, poi il cortile, poi le torri: {A} galleggia via su una porta."],
+        ferito: ["Il tuono rimbomba nella torre: {A} sente tre volte ogni parola e si tappa le orecchie."],
+        male: ["La tempesta incastra la fortezza su una spiaggia: {A} ne fa un albergo e non riparte più."]
+      } },
+    "Galea dell'Imperatore": { tag: "r",
+      partenza: {
+        ok: ["Folla sul molo: dalla galea suonano le trombe d'oro, tutti si inchinano e {A} passa sul velluto.",
+          "Il guardiano vuole il biglietto: {A} indica il trono di bordo e lui apre il porto con la riverenza."],
+        perde: ["L'imperatore si affaccia al molo in pigiama e rivuole la galea: {A} prosegue su una panca."],
+        ferito: ["Le trombe imperiali suonano in faccia a {A} per salutare la partenza: orecchie che ronzano fino al largo."]
+      },
+      tempesta: {
+        ok: ["I rematori si spaventano per l'onda: {A} batte il tamburo d'oro, i remi vanno a tempo e la galea passa.",
+          "La pioggia riempie il ponte: {A} apre il baldacchino di seta e governa senza una goccia addosso."],
+        perde: ["Il peso di tutto l'oro fa abbassare la galea sotto le onde: {A} galleggia su un cuscino di broccato."],
+        ferito: ["La corona imperiale scivola in testa a {A} fino al naso: ha il segno rosso come un paio di occhiali."],
+        male: ["La tempesta spinge la galea in un regno senza re: {A} si prende il trono e il tesoro lo cerchino altri."]
+      } },
+    "Nave Costruita dalle Sirene": { tag: "",
+      partenza: {
+        ok: ["La folla sbarra il molo: {A} soffia nella conchiglia delle sirene e tutti si scansano incantati.",
+          "Gli ormeggi sono annodati: la nave di madreperla canta la nota giusta e {A} vede i nodi sciogliersi."],
+        perde: ["Le sirene mandano il conto dei lavori e si riprendono la nave: {A} parte su un tronco."],
+        ferito: ["Il canto della nave è troppo bello: {A} canta in coro fino a perdere la voce."]
+      },
+      tempesta: {
+        ok: ["Onde furiose: la nave di perle intona un motivetto, il mare si mette a dondolare e {A} fila via.",
+          "Il vento strappa di qua e di là: {A} liscia la vela col pettine delle sirene e quella torna a tirare."],
+        perde: ["Le sirene chiamano la nave a casa per cena: si immerge e {A} resta a galla su un'ostrica."],
+        ferito: ["Il vento scrolla le perle dall'albero: piovono biglie e {A} ha la testa piena di bozzi."],
+        male: ["La nave porta {A} a un concorso di canto in fondo alla baia: entra in giuria e non riparte."]
+      } },
+    "Nave Guidata da un Robot": { tag: "",
+      partenza: {
+        ok: ["La folla è un muro: il robot al timone dice «permesso» con la voce da stazione e {A} passa in mezzo.",
+          "Un ormeggio non si slega: il robot allunga il braccio, lo scioglie e riceve da {A} una goccia d'olio."],
+        perde: ["Il robot inserisce la retromarcia e sfonda il molo: la nave si apre, {A} parte su una cassetta."],
+        ferito: ["Il robot fa il saluto militare senza guardare e dà una gomitata a {A}: ora ha la spalla storta."]
+      },
+      tempesta: {
+        ok: ["Onde e fulmini: il robot calcola ogni ondata, gira il timone e {A} continua a fare colazione.",
+          "Il freddo gela le mani: il robot accende la testa come un termosifone e {A} ci appoggia i guanti."],
+        perde: ["L'acqua entra nei circuiti: il robot si mette a cantare, la nave va giù e {A} galleggia sulla sua testa."],
+        ferito: ["Il robot, confuso dai fulmini, abbraccia {A} così forte che le costole fanno la fisarmonica."],
+        male: ["Il robot imposta «casa» e la nave torna in porto: {A} trova la cena calda e non riparte."]
+      } },
+    "Vascello con Cento Vele": { tag: "",
+      partenza: {
+        ok: ["La folla chiude il passaggio: {A} stende le vele come lenzuola, tutti si scansano e si salpa.",
+          "Non tira un filo di vento: con cento vele, {A} ne raccoglie un soffio per una e sguscia via."],
+        perde: ["Le cento vele si gonfiano insieme e il vascello vola via: {A} fa in tempo a saltare su un gommone."],
+        ferito: ["{A} aiuta a slegare tutte le vele, una a una: alla fine le braccia pendono come spaghetti."]
+      },
+      tempesta: {
+        ok: ["Un fulmine brucia una vela: ce ne sono altre novantanove, {A} fischietta e la nave non se ne accorge.",
+          "Vento pazzo: {A} apre solo la vela numero sette, piccola e furba, e la nave va dritta fino al sereno."],
+        perde: ["Le cento vele si attorcigliano in un solo enorme nodo: il vascello si piega e {A} scende in barchetta."],
+        ferito: ["Una vela bagnata avvolge {A} come una piadina: ne esce con le pieghe dappertutto."],
+        male: ["Il vento porta il vascello a un festival di aquiloni: {A} vince il primo premio e resta lì."]
+      } },
+    "Nave Campione del Mondo": { tag: "",
+      partenza: {
+        ok: ["La folla chiede autografi: la nave campione lancia coriandoli da una coppa e {A} sfreccia via.",
+          "Sul molo tutti vogliono sfidarla: la nave fa lo scatto da finale e {A} è già fuori dal porto."],
+        perde: ["La nave parte troppo forte e finisce sullo scoglio del faro: {A} continua in barchetta."],
+        ferito: ["{A} si mette la medaglia d'oro della nave al collo: pesa tanto che ora cammina a testa bassa."]
+      },
+      tempesta: {
+        ok: ["Le onde sono alte: la nave che ha vinto ogni regata le prende di taglio e {A} fa il giro d'onore.",
+          "Il vento prova a sorpassarla: la nave si offende, accelera e in un lampo {A} vede il sereno."],
+        perde: ["La coppa d'oro gigante a prua si riempie di pioggia e tira giù la nave: {A} galleggia su un remo."],
+        ferito: ["Sul podio a poppa arriva un'onda: {A} scivola e si fa un livido a forma di numero uno."],
+        male: ["La tempesta spinge la nave in un'altra regata: {A} la vince, brinda con la limonata e cambia sport."]
+      } },
+    "Nave Illuminata a Giorno": { tag: "r",
+      partenza: {
+        ok: ["Nebbia di primo mattino al molo: {A} accende tutte le lampadine e le barche si fanno da parte.",
+          "La banchina vuole una festa: {A} fa lampeggiare le luci a ritmo e il paese balla mentre si salpa."],
+        perde: ["La nave è ancora attaccata alla presa del porto: la spina strappa la poppa e {A} prende un canotto."],
+        ferito: ["{A} guarda dritto nel faro di prua e per mezz'ora vede palline verdi ovunque."]
+      },
+      tempesta: {
+        ok: ["Buio di tempesta: {A} accende ogni lampadina, i fulmini si vergognano di fare così poca luce e vanno a casa.",
+          "Mare nero: le luci chiamano i pesci lucenti, che fanno da corsia, e {A} li segue fino al sereno."],
+        perde: ["La pioggia fa saltare il contatore: la nave si spegne, va giù al buio e {A} resta su una boa."],
+        ferito: ["Una lampadina scoppia sopra {A} per il freddo: ora ha il ciuffo riccio da elettricità."],
+        male: ["La tempesta scambia la nave per un luna park e la porta in fiera: {A} vende biglietti e non riparte."]
+      } },
+    "Nave col Kraken Ammaestrato": { tag: "r",
+      partenza: {
+        ok: ["La folla non si sposta: il kraken saluta con otto braccia, il molo si svuota e {A} salpa.",
+          "Sul molo ci sono bagagli dimenticati: il kraken li riconsegna uno a uno e {A} salpa senza intralci."],
+        perde: ["Il kraken vede una pescheria sul molo e ci si fionda, tirando giù la nave: {A} va a remi."],
+        ferito: ["Il kraken dà a {A} un bacino d'addio al paese: ora ha la faccia piena di bolli rossi."]
+      },
+      tempesta: {
+        ok: ["Il mare si gonfia: il kraken allarga i tentacoli sotto la chiglia e {A} naviga su un materasso.",
+          "Un'onda enorme arriva di fianco: il kraken la prende con due braccia e {A} la vede tornare indietro."],
+        perde: ["Il kraken si spaventa dei tuoni e si aggrappa così forte che la nave si spezza: {A} prende un'asse."],
+        ferito: ["Il kraken, impaurito, stringe {A} come un peluche: ne esce con la faccia stropicciata."],
+        male: ["Il kraken porta {A} in una laguna calda con le sdraio: ci si sta così bene che non si riparte."]
+      } },
+    "Nave Tutta a Ingranaggi": { tag: "",
+      partenza: {
+        ok: ["{A} gira la chiave gigante, il cucù canta a squarciagola, la folla si scansa e si salpa.",
+          "Il porto è stretto: {A} tira una leva, la prua si piega di lato e la nave sguscia fuori."],
+        perde: ["Un'aragosta si infila tra gli ingranaggi e li blocca: la nave resta al molo, {A} parte a remi."],
+        ferito: ["La manica di {A} entra in una ruota dentata che gira: ora ha un braccio nudo e un po' di tremarella."]
+      },
+      tempesta: {
+        ok: ["Tempesta: {A} carica la molla, il timone scatta a tempo e la nave scansa un'onda dopo l'altra.",
+          "Il timone si inceppa: {A} versa l'olio delle sardine sugli ingranaggi e la nave torna a filare."],
+        perde: ["La salsedine arrugginisce tutto: le ruote si fermano, la nave va giù e {A} si aggrappa a una molla."],
+        ferito: ["Una molla scatta e catapulta {A} in alto: atterra col singhiozzo a cucù."],
+        male: ["La tempesta porta la nave in un paese con l'orologio fermo: {A} apre bottega e resta a caricarlo."]
       } },
     "Peschereccio del Porto": { tag: "",
       partenza: {
@@ -867,20 +1077,6 @@ window.SG_ASTA_PIRATI = {
         ferito: ["Un tappo salta come da una bottiglia e colpisce la fronte di {A}: ora c'è un bernoccolo tondo."],
         male: ["In piena burrasca {A} si siede sul buco: è un idromassaggio, e da lì non si alza più."]
       } },
-    "Faro Galleggiante": { tag: "",
-      partenza: {
-        ok: ["Il faro si accende in pieno giorno: le barchette, abbagliate, si fanno da parte e {A} salpa.",
-          "Il porto è un groviglio di barche: {A} guarda dall'alto della lanterna e sceglie la corsia libera."],
-        perde: ["Il guardiano del porto rivuole il suo faro: {A} scende e continua su un remo e una tinozza."],
-        ferito: ["{A} sale i duecento gradini per salutare tutti e arriva in cima col fiatone e le ginocchia molli."]
-      },
-      tempesta: {
-        ok: ["Buio pesto: {A} accende la lampada, vede gli scogli uno a uno e sfila in mezzo.",
-          "Onde alte: il faro non si piega, {A} sta in cima alla lanterna e le guarda passare sotto."],
-        perde: ["Il faro pencola troppo e finisce disteso in mare: {A} si salva sulla lampadina."],
-        ferito: ["{A} guarda la lampada del faro e ci vede a chiazze: ora saluta le boe credendole amiche."],
-        male: ["Il faro si pianta in mezzo al mare: {A} resta a badare alla luce, ed è la vita che voleva."]
-      } },
     "Nave Rubata Stamattina": { tag: "",
       partenza: {
         ok: ["Il vero padrone arriva sul molo urlando: {A} si mette a lavare i vetri e salpa fischiettando.",
@@ -950,6 +1146,230 @@ window.SG_ASTA_PIRATI = {
         perde: ["Al primo tuono cento gatti saltano tutti a poppa: la nave si ribalta e {A} galleggia su una cuccia."],
         ferito: ["Un gatto spaventato si infila sul capo di {A} e non scende più: cappello di pelo con le unghie."],
         male: ["La nave approda nell'isola dei pescatori: i gatti eleggono {A} capo delle scatolette, e non si discute."]
+      } },
+    "Nave Tirata da un Trattore": { tag: "",
+      partenza: {
+        ok: ["La folla non si sposta: il trattore suona il clacson da fiera e {A} passa con la nave al traino.",
+          "La nave è ferma nel fango del porto: il trattore tira, fa «brum» e {A} salpa salutando."],
+        perde: ["Il contadino rivuole il trattore per la semina e si porta via pure la fune: {A} va a remi."],
+        ferito: ["Il trattore sputa fumo proprio in faccia a {A}: ora ha il naso nero come una marmitta."]
+      },
+      tempesta: {
+        ok: ["Le onde spingono indietro: il trattore mette la marcia ridotta e tira la nave di {A} come un aratro.",
+          "Buio e burrasca: {A} accende i fari del trattore, trova un varco tra le onde e la nave passa."],
+        perde: ["Il trattore scende in mare e affonda con le ruote grandi, tirandosi la nave: {A} resta su un sacco."],
+        ferito: ["Il trattore dà uno strappo: {A} fa un volo, ricade sul ponte e attacca un singhiozzo da trattore."],
+        male: ["Il trattore porta nave e {A} in campagna: si piantano zucche, e al mare non si torna più."]
+      } },
+    "Nave Carica di Pecore": { tag: "r",
+      partenza: {
+        ok: ["Folla al porto: {A} apre il recinto e il gregge passa in mezzo, lasciando un corridoio perfetto.",
+          "I saluti non finiscono mai: le pecore fanno «beee» tutte insieme e {A} parte senza farsi sentire piangere."],
+        perde: ["Le pecore mangiano la corda, poi la vela, poi il ponte di paglia: {A} va via su una botte."],
+        ferito: ["Un montone saluta il molo con una testata al fondoschiena di {A}: da qui in poi si viaggia in piedi."]
+      },
+      tempesta: {
+        ok: ["Freddo polare: {A} si tuffa in mezzo al gregge e governa al caldo, col naso fuori dalla lana.",
+          "La nave sbanda: {A} fischia, le pecore corrono dall'altra parte e la nave si raddrizza da sola."],
+        perde: ["Piove a dirotto: la lana si gonfia d'acqua, la nave va giù e {A} galleggia su un gomitolo gigante."],
+        ferito: ["{A} conta le pecore nella burrasca, si addormenta sul timone e si sveglia con un solco sul mento."],
+        male: ["L'onda posa la nave su una collina verdissima: {A} fa un pisolino col gregge e saluta la gara."]
+      } },
+    "Biblioteca Galleggiante": { tag: "",
+      partenza: {
+        ok: ["La folla urla sul molo: {A} alza il cartello «silenzio», tutti tacciono e si scansano in punta di piedi.",
+          "Gli ormeggi sono un nodo impossibile: {A} apre il manuale dei nodi a pagina otto e salpa."],
+        perde: ["Tornano trent'anni di libri in prestito: la biblioteca va a picco e {A} galleggia su un atlante."],
+        ferito: ["Un'enciclopedia cade dallo scaffale in testa a {A}: ora dice le parole in ordine alfabetico."]
+      },
+      tempesta: {
+        ok: ["L'onda bussa agli scaffali: {A} mette i dizionari più grossi da un lato e la nave sta dritta.",
+          "La ciurma trema al tuono: {A} legge una fiaba col tono giusto e tutti dimenticano la burrasca."],
+        perde: ["La pioggia gonfia tutti i libri come spugne: la biblioteca va giù, {A} galleggia su un romanzo grosso."],
+        ferito: ["Il vento sfoglia un atlante in faccia a {A}: a furia di schiaffi di carta, ha il naso rosso."],
+        male: ["La tempesta lascia la biblioteca su un faro: {A} trova una poltrona, mille gialli e ci va a vivere."]
+      } },
+    "Barca Pizzeria col Forno": { tag: "",
+      partenza: {
+        ok: ["Profumo di margherita sul molo: la folla si mette in fila per le fette e {A} salpa dal lato sgombro.",
+          "Il guardiano vuole controllare: {A} gli mette in mano una pizza calda e lui dice «tutto in regola»."],
+        perde: ["Il cliente ha ordinato a domicilio: la barca va da lui per consegnare e {A} continua su un gommone."],
+        ferito: ["{A} si scotta il pollice tirando fuori la prima pizza: ora saluta tutti col dito in bocca."]
+      },
+      tempesta: {
+        ok: ["Freddo e vento: {A} apre il forno, tutta la ciurma si stringe attorno e l'onda passa senza fare paura.",
+          "La barca si inclina: {A} rotola la forma di parmigiano dall'altro lato e la raddrizza."],
+        perde: ["L'onda entra nel forno, che sbuffa vapore e si apre: la barca va giù e {A} galleggia su una pala."],
+        ferito: ["La farina vola nella burrasca: {A} ha la faccia bianca e starnutisce mozzarella."],
+        male: ["La tempesta sbarca la pizzeria in un paese senza forno: {A} ci apre il locale e non riparte."]
+      } },
+    "Nave dell'Orchestra": { tag: "r",
+      partenza: {
+        ok: ["La folla è un muro: l'orchestra attacca un valzer, il molo si mette a ballare e {A} passa tra le coppie.",
+          "Una barchetta dorme davanti all'uscita: {A} dà il via ai piatti, il padrone salta e si sposta."],
+        perde: ["Il direttore si sbraccia troppo e ordina un fortissimo: la chiglia si crepa, {A} parte su un contrabbasso."],
+        ferito: ["La tromba di bordo suona il «la» dentro l'orecchio di {A}: ora sente fischi da tutte le parti."]
+      },
+      tempesta: {
+        ok: ["Le onde sbattono: l'orchestra suona un adagio, il mare si calma a tempo e {A} chiede il bis.",
+          "I tuoni fanno i prepotenti: {A} fa rispondere dai timpani, e il temporale ammutolisce."],
+        perde: ["Il pianoforte rotola a poppa e sfonda lo scafo: la nave va giù, {A} galleggia su un tamburo."],
+        ferito: ["Il violinista, spinto dall'onda, pizzica il naso di {A} con l'archetto: ora è rosso a pois."],
+        male: ["La burrasca porta la nave sotto un teatro: {A} dirige il concerto, poi un altro, e la gara va avanti senza."]
+      } },
+    "Nave Lavanderia": { tag: "",
+      partenza: {
+        ok: ["La folla è sudata: {A} fa partire una centrifuga gigante e il vento fresco sgombra il molo.",
+          "Il molo sventola fazzoletti bagnati: {A} li raccoglie, li asciuga e li restituisce stirati. ¦ Salpiamo!"],
+        perde: ["Le lavatrici partono tutte in centrifuga, la nave si scuote e si apre: {A} scappa in canotto."],
+        ferito: ["{A} si siede sul ferro da stiro ancora caldo: il resto del viaggio si fa in piedi, a gambe larghe."]
+      },
+      tempesta: {
+        ok: ["Le onde salgono: {A} versa il detersivo, il mare si riempie di schiuma e la nave ci scivola sopra.",
+          "Fulmini e vento: {A} mette il programma «delicati», la nave dondola piano e il temporale si addormenta."],
+        perde: ["L'oblò salta, l'acqua entra e la nave si riempie: {A} galleggia su un cesto della biancheria."],
+        ferito: ["{A} finisce in centrifuga per recuperare un calzino e ne esce col mal di mare doppio."],
+        male: ["La tempesta porta la nave in un paese pieno di panni sporchi: {A} apre una tintoria e resta."]
+      } },
+    "Barca degli Sposi": { tag: "",
+      partenza: {
+        ok: ["La folla lancia il riso: {A} parte sotto la pioggia bianca, con le lattine che fanno largo al molo.",
+          "Una zia vuole la foto di gruppo: {A} lancia il bouquet dalla parte opposta e tutti corrono là."],
+        perde: ["Gli sposi arrivano sul molo in ritardo e rivogliono la barca per il viaggio di nozze: {A} va a remi."],
+        ferito: ["La torta a tre piani scivola in faccia a {A} durante la manovra: panna fin dentro le orecchie."]
+      },
+      tempesta: {
+        ok: ["Piove sui fiori d'arancio: {A} stende il velo della sposa come tetto e non piove più su nessuno.",
+          "Onde di lato: {A} stappa la gazzosa, il tappo colpisce il timone e la barca si raddrizza."],
+        perde: ["La barca imbarca acqua sotto il peso dei regali: venti tostapane la portano giù, {A} galleggia su uno."],
+        ferito: ["{A} pesta il velo lungo nella burrasca, ruzzola e si ritrova con un fiocco di tulle sul bernoccolo."],
+        male: ["La tempesta porta la barca a un pranzo di nozze senza fine: {A} si siede e non torna più in mare."]
+      } },
+    "Barca della Gita Scolastica": { tag: "r",
+      partenza: {
+        ok: ["La banchina è affollata: {A} fa l'appello e tutti si mettono in fila per due, compresi i curiosi.",
+          "Un ormeggio incastrato: trenta bambini tirano cantando e {A} non deve fare neanche uno sforzo."],
+        perde: ["Un bambino ha dimenticato il panino a casa: la barca torna indietro a prenderlo, {A} parte a remi."],
+        ferito: ["{A} canta a squarciagola il coro della gita venti volte: ora ha la voce da paperella."]
+      },
+      tempesta: {
+        ok: ["Onde paurose: i bambini urlano «ancora!» e {A} si convince che è solo una giostra, e governa bene.",
+          "Tuona: {A} fa giocare tutti a indovinare l'animale e, a turni finiti, è tornato il sole."],
+        perde: ["Tutti si buttano da un lato a vedere il fulmine: la barca si rovescia e {A} galleggia su uno zainetto."],
+        ferito: ["La maestra, in preda al panico, abbraccia {A} così forte che ora ha la schiena a fisarmonica."],
+        male: ["La gita finisce al porto: {A} sale sul pullman con la classe e torna a casa, felice."]
+      } },
+    "Barca del Fioraio": { tag: "",
+      partenza: {
+        ok: ["La folla spinge: {A} regala una margherita a ciascuno e il molo si apre tra i sorrisi.",
+          "La doganiera sbuffa: {A} le mette in mano un mazzo di girasoli, e il cancello si alza da solo."],
+        perde: ["L'ape regina scopre i vasi: lo sciame occupa la barca e {A} scappa in canotto."],
+        ferito: ["{A} annusa un fiore per salutare il molo: etciù, etciù, etciù fino al faro."]
+      },
+      tempesta: {
+        ok: ["Le onde si alzano: {A} butta in mare le ninfee, il mare diventa uno stagno e la barca passa.",
+          "La pioggia fa crescere le edere, che legano stretta la vela: {A} passa la burrasca senza uno strappo."],
+        perde: ["L'acqua riempie tutti i vasi: la barca pesa come un giardino e va giù, {A} sta su un annaffiatoio."],
+        ferito: ["Un cactus vola nel vento e finisce proprio sotto {A} che si siede: ora ha il sedere pieno di spine."],
+        male: ["La burrasca porta la barca in un paese senza fiori: {A} apre un vivaio in piazza e saluta il mare."]
+      } },
+    "Nave Carica di Miele": { tag: "",
+      partenza: {
+        ok: ["La folla cerca di salire: {A} apre un barile e tutti fanno la fila con il cucchiaino, lontani dall'ancora.",
+          "Il guardiano del porto ferma tutti: {A} gli regala un vasetto di miele e lui alza la sbarra."],
+        perde: ["Arriva uno sciame al porto e prende la nave per un alveare: {A} si sposta su un canotto."],
+        ferito: ["Un'ape punge {A} proprio sul naso: ora c'è un pomodorino in mezzo alla faccia."]
+      },
+      tempesta: {
+        ok: ["Vento forte: il miele incolla la ciurma al ponte e {A} non perde nemmeno un marinaio. ¦ Dolcissimo.",
+          "Onda alta: {A} si aggrappa al timone con le mani piene di miele e non lo molla fino al sereno."],
+        perde: ["I barili rotolano tutti da un lato: la nave si sdraia e {A} galleggia via su un coperchio."],
+        ferito: ["{A} finisce dentro un barile: ora ha il miele nei capelli e le mosche intorno."],
+        male: ["Un'isola di orsi golosi chiama la nave: {A} ci apre un chiosco del miele e non riparte più."]
+      } },
+    "Nave con la Pista da Bowling": { tag: "r",
+      partenza: {
+        ok: ["La folla fa muro: {A} lancia una palla lungo il molo e tutti saltano di lato, poi applaudono lo strike.",
+          "Dieci barchette in fila chiudono l'uscita: {A} le sposta gentilmente con la boccia più grossa. ¦ Strike."],
+        perde: ["La palla da quindici chili scappa dalla pista e buca lo scafo in porto: {A} prosegue su un birillo."],
+        ferito: ["{A} tira la boccia per salutare il paese con le dita ancora nei buchi: ora ha il braccio lungo lungo."]
+      },
+      tempesta: {
+        ok: ["L'onda inclina la nave: {A} fa rotolare le bocce dall'altra parte e lo scafo torna in pari.",
+          "La pioggia allaga la pista: {A} ci scivola sopra di pancia fino al timone, giusto in tempo per virare."],
+        perde: ["Tutte le palle corrono a prua: la nave si tuffa di naso e {A} nuota via tra i birilli."],
+        ferito: ["Un birillo vola nella burrasca e colpisce {A} in fronte: bernoccolo a forma di birillo."],
+        male: ["La tempesta spinge la pista fino a un paese: {A} entra nella squadra del sindaco e resta a terra."]
+      } },
+    "Nave Palestra": { tag: "",
+      partenza: {
+        ok: ["Folla al molo: {A} fa partire la ginnastica, tutti saltellano di lato e la nave passa.",
+          "Gli ormeggi sono pesanti: {A} li tira come una fune da allenamento e la palestra applaude."],
+        perde: ["{A} mette un bilanciere in più a prua: la nave si tuffa di punta e non torna su, si va in barchetta."],
+        ferito: ["{A} solleva un peso per salutare la folla: il braccio si blocca in alto e non scende più."]
+      },
+      tempesta: {
+        ok: ["Vento di uragano: {A} mette tutti sul tapis roulant, che fa girare l'elica, e la nave vola via.",
+          "Onde come palazzi: {A} appende un peso al fondo, la nave si fa stabile come un comò."],
+        perde: ["Un bilanciere rotola a poppa e sfonda il pavimento: la palestra va giù e {A} galleggia su un tappetino."],
+        ferito: ["{A} si allena col temporale: ha i polpacci duri come pietra e non riesce a sedersi."],
+        male: ["La tempesta porta la nave a una gara di sollevamento pesi: {A} vince la coppa e resta ad allenare."]
+      } },
+    "Nave dei Giocattoli": { tag: "",
+      partenza: {
+        ok: ["I bambini bloccano il molo: {A} mette in acqua cento paperelle a molla e loro corrono a guardarle.",
+          "Il porto è pieno di barche: il trenino di bordo fischia e tutti danno la precedenza a {A}."],
+        perde: ["I bambini riprendono i loro giochi uno a uno: la nave si smonta e {A} parte su un materassino."],
+        ferito: ["{A} mette il piede su un mattoncino mentre salpa: saltella fino al faro tenendosi l'alluce."]
+      },
+      tempesta: {
+        ok: ["Le onde sbattono: l'orsacchiotto gigante fa da paraurti a prua e la nave di {A} rimbalza avanti.",
+          "Il vento fischia: {A} lancia l'aquilone rosso, che tira la nave fuori dalle nuvole nere."],
+        perde: ["La pioggia scarica tutte le pile: la nave si ferma, l'onda la porta giù e {A} galleggia sul cavalluccio."],
+        ferito: ["La palla rimbalzina impazzisce nel vento e centra {A}: ora il naso è tondo e rosso come lei."],
+        male: ["La tempesta porta la nave in un asilo sul mare: c'è il riposino, la merenda e {A} non riparte."]
+      } },
+    "Nave Finta di un Film": { tag: "",
+      partenza: {
+        ok: ["La folla aspetta un grande addio: {A} fa partire la colonna sonora e tutti piangono al momento giusto.",
+          "Il molo è bloccato: {A} urla «azione!» col megafono del regista e le barche si spostano da sole."],
+        perde: ["Un soffio di vento ribalta la facciata di cartone: dietro c'è solo un materassino, {A} parte con quello."],
+        ferito: ["{A} si appoggia alla parete dipinta, che cede: capitombolo con la porta finta al collo."]
+      },
+      tempesta: {
+        ok: ["La macchina delle onde finte va al contrario di quelle vere e le spiana: {A} naviga sul liscio.",
+          "Fulmini e tuoni: {A} dà lo stop, e il temporale, che credeva di stare in un film, si ferma."],
+        perde: ["La pioggia scioglie la cartapesta pezzo dopo pezzo: {A} resta a galla su un fondale col tramonto."],
+        ferito: ["Il ventilatore gigante del set si gira contro {A}: ora ha i capelli sparati in avanti."],
+        male: ["La tempesta porta la nave a Cinecittà: {A} firma per un film a puntate e al mare non torna più."]
+      } },
+    "Nave Ancora in Costruzione": { tag: "",
+      partenza: {
+        ok: ["La folla si accalca: {A} fa girare la scala lunga del cantiere, tutti si chinano e si passa.",
+          "Il molo è intasato: {A} mette il casco giallo, dice «lavori in corso» e la gente gira al largo."],
+        perde: ["Gli operai arrivano sul molo: mancava il fondo. La nave va giù in porto e {A} prende un canotto."],
+        ferito: ["{A} parte appoggiandosi alla ringhiera appena verniciata: mani e sedere color rosso fuoco."]
+      },
+      tempesta: {
+        ok: ["L'acqua entra da un buco del cantiere ed esce da un altro: {A} saluta l'onda che se ne va.",
+          "La vela non è ancora pronta e il vento incalza: {A} stende il telone dei muratori, e si fila."],
+        perde: ["Un colpo di vento porta via le impalcature che tenevano insieme tutto: {A} galleggia su un'asse."],
+        ferito: ["Il secchio di calce si rovescia sulla testa di {A}: i capelli stanno duri come un muro."],
+        male: ["La tempesta porta il cantiere su una spiaggia: {A} finisce la nave come casa e aggiunge la veranda."]
+      } },
+    "Nave con Due Prue": { tag: "",
+      partenza: {
+        ok: ["La folla applaude davanti e dietro: {A} fa ciao su entrambe le punte, senza voltarsi mai.",
+          "Una barchetta blocca l'uscita: la nave ha una prua anche dietro, {A} parte da lì e saluta."],
+        perde: ["{A} dà ordini a due timonieri insieme: le due prue vanno di qua e di là e la nave si spacca."],
+        ferito: ["{A} corre avanti e indietro per capire dove sia la poppa: ora ha il fiatone e il capogiro."]
+      },
+      tempesta: {
+        ok: ["Onde davanti e dietro: la nave ne taglia una per punta e {A} si beve la tisana nel mezzo.",
+          "Il vento cambia all'improvviso: {A} si sposta al timone opposto, ed è già in rotta."],
+        perde: ["Le due punte prendono due onde diverse: la nave si apre in mezzo, {A} sale su una metà e saluta l'altra."],
+        ferito: ["{A} guarda dove va una prua, poi l'altra, poi indietro: ora ha il collo bloccato a metà."],
+        male: ["Una prua porta {A} in un paese col mercato più bello del mondo: ci apre un banco e non riparte."]
       } },
     "Pedalò a Forma di Cigno": { tag: "",
       partenza: {
@@ -1021,34 +1441,6 @@ window.SG_ASTA_PIRATI = {
         ferito: ["La carta fradicia si attacca alla faccia di {A}: sulla fronte ora c'è il titolo del giornale."],
         male: ["Il vento posa la barchetta in una scuola: i bambini ne vogliono una a testa, e {A} piega carta fino a giugno."]
       } },
-    "Tavolo Rovesciato": { tag: "",
-      partenza: {
-        ok: ["Piovono fiori dal molo: {A} stende la tovaglia tra due gambe del tavolo e la usa da vela.",
-          "Gli ormeggi sono incastrati: {A} li gira attorno a una gamba del tavolo e vince il tiro alla fune."],
-        perde: ["La padrona di casa arriva al molo e rivuole il tavolo per cena: {A} continua sul tagliere."],
-        ferito: ["{A} inciampa nel cassetto del tavolo salpando e si ritrova un cucchiaino stampato sul ginocchio."]
-      },
-      tempesta: {
-        ok: ["Il tavolo gira nel vortice: {A} si tiene alle quattro gambe e la tempesta si stanca prima.",
-          "Il vento urla: {A} apre il cassetto, trova il pane di ieri e calma la ciurma fino al sereno."],
-        perde: ["Il tavolo si piega in due, come fanno i tavoli da campeggio: {A} resta a galla su una sedia."],
-        ferito: ["Una gamba del tavolo si svita e fa il solletico sotto le ascelle di {A}: ride fino a sera."],
-        male: ["L'onda deposita il tavolo in un pranzo di matrimonio: {A} si siede con gli sposi. ¦ Siamo al terzo primo."]
-      } },
-    "Cassapanca della Nonna": { tag: "",
-      partenza: {
-        ok: ["La nonna saluta dal molo: {A} apre la cassapanca, c'è la merenda, e la folla fa strada per assaggiare.",
-          "Il coperchio fa da vela e {A} soffia la lavanda sui gabbiani, che scappano starnutendo."],
-        perde: ["La nonna rivuole la cassapanca per le coperte: {A} scende e parte su un mastello."],
-        ferito: ["Il coperchio si chiude di colpo mentre {A} fruga, e restano i segni del legno sulle dita."]
-      },
-      tempesta: {
-        ok: ["Vento gelido: {A} tira fuori dalla cassapanca la maglia di lana della nonna e non sente niente.",
-          "La pioggia batte: {A} si chiude dentro, al profumo di lavanda, e la cassapanca galleggia serena."],
-        perde: ["{A} alza il coperchio per cercare il pane in piena burrasca: entra l'acqua e la cassapanca va giù."],
-        ferito: ["{A} si rifugia tra le naftaline della nonna e adesso starnutisce come un trombone."],
-        male: ["L'onda riporta la cassapanca dalla nonna: a {A} tocca il pranzo, poi il bis, poi il divano."]
-      } },
     "Mezza Botte": { tag: "",
       partenza: {
         ok: ["Il porto è strettissimo: {A} rotola di fianco nella mezza botte e passa dove non passa nessuno.",
@@ -1062,20 +1454,6 @@ window.SG_ASTA_PIRATI = {
         perde: ["Saltano i cerchi di ferro: le doghe vanno ognuna per conto suo e {A} ne abbraccia una."],
         ferito: ["La botte rotola di lato e {A} esce con l'odore di mosto e il naso viola."],
         male: ["La mezza botte finisce in una vigna dopo la tempesta: {A} pigia l'uva coi piedi e non se ne va più."]
-      } },
-    "Porta di Casa": { tag: "",
-      partenza: {
-        ok: ["Il molo è pieno di curiosi: {A} bussa sulla porta, tutti gridano «chi è?» e si voltano: via libera.",
-          "Il guardiano chiede «chi è?»: {A} guarda dallo spioncino, non apre e intanto scivola via."],
-        perde: ["La padrona di casa chiude a chiave da lontano e rivuole la porta: {A} va avanti su uno zerbino."],
-        ferito: ["{A} inciampa nel pomello salendo e ha il segno della maniglia sul ginocchio."]
-      },
-      tempesta: {
-        ok: ["La porta è piatta e robusta: l'onda arriva e {A} ci surfa sopra, a braccia larghe.",
-          "Il vento ringhia: {A} infila la chiave nella serratura, dà due mandate e il temporale resta fuori."],
-        perde: ["L'onda stacca i cardini e il pannello si gonfia come un biscotto: la porta va giù, {A} nuota."],
-        ferito: ["La fessura della posta si chiude sul dito di {A} durante un'ondata: dito a salsiccia."],
-        male: ["La porta approda in un paese dove ne manca una: {A} la monta al municipio e apre a chi bussa."]
       } },
     "Ciambella a Fenicottero": { tag: "",
       partenza: {
@@ -1105,48 +1483,6 @@ window.SG_ASTA_PIRATI = {
         ferito: ["La tavola torna indietro come un boomerang: {A} ora ha il fondoschiena a strisce."],
         male: ["L'onda perfetta porta {A} alla finale mondiale di surf: ora ha la coppa e altri impegni."]
       } },
-    "Zucca Gigante Svuotata": { tag: "",
-      partenza: {
-        ok: ["Il molo ride della zucca, poi arriva l'odore di minestra: tutti a casa a mangiare e {A} salpa.",
-          "Gli ormeggi scivolano: {A} li infila nella faccia intagliata della zucca, che morde e tiene."],
-        perde: ["Un cuoco sul molo vede la zucca di {A}, piange di gioia e la porta via per il risotto."],
-        ferito: ["{A} scivola sui semi dentro la zucca e parte con un seme dentro l'orecchio."]
-      },
-      tempesta: {
-        ok: ["La buccia è spessa come un muro: l'onda ci sbatte, fa toc e {A}, dentro, si gira dall'altra parte.",
-          "Fa buio: {A} accende una candela nella zucca, fa un faccione luminoso e il temporale scappa."],
-        perde: ["L'acqua salata la ammolla: la zucca diventa purè e {A} galleggia sul picciolo."],
-        ferito: ["La polpa di zucca scende dal soffitto sul capo di {A}: ora ha i capelli arancioni a fili."],
-        male: ["La tempesta posa la zucca in mezzo a una festa d'ottobre: {A} vince il premio e apre un orto."]
-      } },
-    "Mezza Noce di Cocco Gigante": { tag: "",
-      partenza: {
-        ok: ["Il porto è affollato: {A} fa dondolare il guscio, la gente lo scambia per una merenda e fa largo.",
-          "Una scimmia vuole la noce: {A} remando con le mani scappa al largo più in fretta di lei."],
-        perde: ["Il venditore di cocco riconosce la sua noce: la grattugia per le granite e {A} resta a terra."],
-        ferito: ["{A} si incastra nel guscio e parte con la forma del cocco sulla schiena."]
-      },
-      tempesta: {
-        ok: ["Il guscio è durissimo: l'onda ci batte, fa toc e {A}, dentro, schiaccia un pisolino.",
-          "La pioggia riempie il guscio: {A} la svuota con una conchiglia a ritmo, e si fa pure lo shampoo."],
-        perde: ["Un'ondata spacca il guscio in due: ogni metà parte per conto suo, e {A} galleggia sulla fibra."],
-        ferito: ["La fibra del cocco si appiccica ai capelli di {A}, che ora sembra una palma."],
-        male: ["La burrasca porta il guscio davanti a un chiosco di granite: {A} si mette a servirle e non riparte."]
-      } },
-    "Pallet del Supermercato": { tag: "",
-      partenza: {
-        ok: ["La folla copre il molo: {A} spinge il pallet gridando «scarico merci!», e tutti si spostano.",
-          "Il guardiano chiede i documenti: {A} mostra il codice a barre, lui fa bip e saluta."],
-        perde: ["Arriva il magazziniere col carrello elevatore e si riprende il pallet: {A} continua su una cassetta."],
-        ferito: ["{A} si siede sul pallet e si prende una scheggia: da qui in poi la gara si fa in piedi."]
-      },
-      tempesta: {
-        ok: ["L'acqua passa dalle fessure del pallet, che non si riempie mai: {A} fa pure il bucato in mare.",
-          "Onde alte: {A} si lega al pallet col nastro da pacchi e scivola giù come su uno slittino."],
-        perde: ["Il pallet si schioda asse dopo asse e {A} resta a galla su un cartone di biscotti."],
-        ferito: ["Le fessure del pallet pizzicano il piede di {A} a ogni onda: ora saltella."],
-        male: ["La tempesta rispedisce il pallet al magazzino, con {A} sopra e l'etichetta «consegnato»."]
-      } },
     "Canoa con un Buco": { tag: "",
       partenza: {
         ok: ["La canoa imbarca acqua, {A} la butta fuori col cappello addosso alla folla, che si toglie di mezzo.",
@@ -1175,34 +1511,6 @@ window.SG_ASTA_PIRATI = {
         ferito: ["Il vento soffia forte nelle bottiglie accanto a {A}: per un po' sente solo un fischio da flauto."],
         male: ["In una bottiglia della zattera c'è l'invito a una grigliata: {A} segue il profumo e lascia la gara."]
       } },
-    "Divano Galleggiante": { tag: "",
-      partenza: {
-        ok: ["Il molo è intasato: {A} si sdraia sul divano con aria annoiata, la folla si imbarazza e si sposta.",
-          "Il guardiano vuole controllare: {A} gli offre un posto comodo sui cuscini e lui si addormenta."],
-        perde: ["La zia torna dalla spesa e rivuole il divano: {A} lo cede e continua con la sola fodera."],
-        ferito: ["{A} si sprofonda tra i cuscini per salutare e ne riemerge con un telecomando stampato in fronte."]
-      },
-      tempesta: {
-        ok: ["L'onda sbatte il divano: {A} ci affonda dentro, si tiene al bracciolo e nemmeno rotola.",
-          "La pioggia cade a catinelle: {A} si infila sotto la coperta del divano e aspetta che passi."],
-        perde: ["I cuscini si inzuppano come spugne: il divano sprofonda e {A} galleggia su un poggiapiedi."],
-        ferito: ["Una molla del divano scatta nella burrasca e sbalza {A}: fondoschiena a chiocciola."],
-        male: ["La tempesta posa il divano davanti a un televisore nel bar del porto: {A} non si alza più."]
-      } },
-    "Secchiello da Spiaggia": { tag: "",
-      partenza: {
-        ok: ["Il porto è pieno, ma il secchiello è minuscolo: {A} sguscia tra i galeoni salutando dal manico.",
-          "Un bambino si china e soffia forte sul secchiello: {A} è già al largo."],
-        perde: ["Il bambino rivuole il secchiello per fare il castello di sabbia: {A} riparte su una paletta."],
-        ferito: ["{A} si infila nel secchiello in partenza e ora ha il sedere a forma di castello."]
-      },
-      tempesta: {
-        ok: ["L'onda gigante non nota un secchiello così piccolo: sparisce nella schiuma e riemerge con {A} dentro.",
-          "Piove a dirotto: {A} rema con la paletta e fa girare il secchiello come una trottola fino al sereno."],
-        perde: ["Il secchiello si riempie d'acqua e diventa una pietra: {A} si aggrappa a un ombrellone che passa."],
-        ferito: ["Il manico del secchiello scatta col vento e pizzica {A}: ora ha il naso rosso e gonfio."],
-        male: ["L'onda posa il secchiello su una spiaggia e {A} inizia un castello di sabbia che non finisce più."]
-      } },
     "Tinozza del Bucato": { tag: "",
       partenza: {
         ok: ["{A} lava i calzini sporchi di tutto il porto nella tinozza: in cambio le barche fanno strada.",
@@ -1216,20 +1524,6 @@ window.SG_ASTA_PIRATI = {
         perde: ["Un'onda strizza la tinozza come un panno: le doghe saltano e {A} galleggia con l'ultima."],
         ferito: ["La centrifuga della tempesta fa girare {A}, che da allora cammina a zig zag."],
         male: ["La tinozza finisce in una lavanderia sul mare: {A} resta a piegare asciugamani felicemente."]
-      } },
-    "Letto a Castello": { tag: "",
-      partenza: {
-        ok: ["La folla blocca il molo: {A} dal letto di sopra urla «si dorme!» e tutti se ne vanno in punta di piedi.",
-          "Il porto è stretto: {A} leva la scaletta, la usa come pertica e spinge il letto al largo."],
-        perde: ["La mamma arriva al molo e rivuole il letto rifatto: {A} lo rende e prosegue su un comodino."],
-        ferito: ["{A} si alza di colpo per salutare e dà una testata al letto di sopra: stelline."]
-      },
-      tempesta: {
-        ok: ["L'onda bagna il letto di sotto, quello di sopra no: {A} è in alto, tira la coperta e fischietta.",
-          "Il vento soffia: {A} alza il lenzuolo tra le quattro colonne e il letto fa vela fino al sereno."],
-        perde: ["Saltano le viti e il letto a castello si smonta: {A} resta a galla su un materasso."],
-        ferito: ["La scaletta si stacca e {A} si fa tutti i gradini col sedere: tac, tac, tac."],
-        male: ["La tempesta porta il letto in un ostello sul mare: {A} prende il posto di sopra e si addormenta."]
       } },
     "Modellino di Nave": { tag: "",
       partenza: {
@@ -1273,20 +1567,6 @@ window.SG_ASTA_PIRATI = {
         ferito: ["La corteccia ruvida gratta il pancino di {A}, che ora ha il disegno di un albero."],
         male: ["Il tronco si arena tra le mangrovie: {A} ci pianta la bandierina e dichiara suo tutto il bosco."]
       } },
-    "Pianoforte a Coda": { tag: "r",
-      partenza: {
-        ok: ["{A} suona una marcetta: la folla sul molo si mette a ballare e lascia libero il passaggio.",
-          "Gli ormeggi non mollano: {A} dà un accordo così forte che i nodi saltano da soli."],
-        perde: ["Arrivano i facchini col carrello a ritirare il pianoforte: {A} scende con solo lo sgabello."],
-        ferito: ["Il coperchio si chiude sulle dita di {A} durante il saluto: ora suona con i gomiti."]
-      },
-      tempesta: {
-        ok: ["Il coperchio alzato fa da vela: {A} suona, il vento gonfia e il pianoforte fila sulle note.",
-          "Fulmini e tuoni: {A} li accompagna al piano e il temporale, emozionato, rallenta per ascoltare."],
-        perde: ["L'acqua salata entra nei tasti: il piano fa «glu glu», va giù e {A} galleggia sullo sgabello."],
-        ferito: ["Una corda del piano scatta nel vento e rade a zero un sopracciglio di {A}."],
-        male: ["L'onda deposita il pianoforte nella sala di un hotel: {A} ha un ingaggio per tutte le sere."]
-      } },
     "Gondola Senza Remo": { tag: "",
       partenza: {
         ok: ["Il molo ride della gondola senza remo: {A} canta a squarciagola e i gondolieri corrono a trainarla fuori.",
@@ -1300,34 +1580,6 @@ window.SG_ASTA_PIRATI = {
         perde: ["Un'ondata piega la lunga gondola a banana: si spezza e {A} galleggia sul sedile di velluto."],
         ferito: ["A forza di cantare nella burrasca, a {A} esce una voce da gabbiano col raffreddore."],
         male: ["La corrente porta la gondola in una Venezia di cartapesta per turisti: {A} fa il giro cantando e resta."]
-      } },
-    "Automobile che Galleggia Poco": { tag: "",
-      partenza: {
-        ok: ["{A} suona il clacson, mette la freccia ed entra in mare con classe: i passanti si spostano.",
-          "Il guardiano chiede il permesso di navigazione: {A} mostra la patente e lui resta senza parole."],
-        perde: ["{A} apre lo sportello per salutare la mamma: l'auto si riempie e scende sul fondo del porto."],
-        ferito: ["La cintura di sicurezza blocca {A} di colpo in partenza: ora ha una fascia rossa sul petto."]
-      },
-      tempesta: {
-        ok: ["Il diluvio non fa paura: {A} accende i tergicristalli, vede l'onda e sterza in tempo.",
-          "Freddo terribile: {A} tira su i finestrini, accende il riscaldamento e la tempesta resta fuori."],
-        perde: ["L'acqua sale dal pavimento fino al volante: {A} esce dal tettuccio e rema su un sedile."],
-        ferito: ["Il tettuccio si apre nel mezzo della burrasca e {A} prende una secchiata con un pesce in testa."],
-        male: ["L'onda porta l'auto su una strada asfaltata: {A} mette la quarta e va a fare un picnic in collina."]
-      } },
-    "Bagno Chimico": { tag: "",
-      partenza: {
-        ok: ["Un bagno chimico in mare: il molo si scansa e {A} passa con tutti gli onori.",
-          "Una coda di pirati preme sul molo: {A} gira il cartellino su «occupato» e salpa in pace."],
-        perde: ["Gli organizzatori della sagra rivogliono il bagno: se lo riportano a terra e {A} va su una cassa."],
-        ferito: ["La porta sbatte sul naso di {A} al momento di salpare: ora è rosso e a patata."]
-      },
-      tempesta: {
-        ok: ["Fuori piovono fulmini: {A} chiude la porta, si legge il giornale e la tempesta passa.",
-          "L'onda travolge il bagno chimico, che è a tenuta stagna: {A} riemerge senza una goccia."],
-        perde: ["La tempesta apre la porta e riempie tutto: il bagno chimico affonda e {A} resta a galla."],
-        ferito: ["Il rotolo di carta si srotola nel vento e fascia {A} come una mummia."],
-        male: ["La corrente porta il bagno a un grande concerto: {A} resta a incassare le monetine della fila."]
       } },
     "Barca di Cartone": { tag: "",
       partenza: {
@@ -1343,62 +1595,6 @@ window.SG_ASTA_PIRATI = {
         ferito: ["Il cartone fradicio si appiccica alla faccia di {A}: ora porta scritto «FRAGILE» sulla guancia."],
         male: ["L'onda porta la scatola sul furgone di un corriere: {A} parte come pacco per un'altra città."]
       } },
-    "Tartaruga Molto Lenta": { tag: "",
-      partenza: {
-        ok: ["Porto in subbuglio: la tartaruga va così piano che nessuno nota la partenza di {A}.",
-          "La folla blocca il molo: {A} agita una foglia di lattuga e la tartaruga apre un varco tra le gambe."],
-        perde: ["La tartaruga si ferma a fare un pisolino sul molo e si nasconde nel guscio: {A} parte senza di lei."],
-        ferito: ["{A} scivola dal guscio della tartaruga partendo e si sbuccia un ginocchio."]
-      },
-      tempesta: {
-        ok: ["La tartaruga ha visto mille burrasche: tira la testa nel guscio, {A} si aggrappa al bordo e passano.",
-          "L'onda arriva veloce, ma la tartaruga è così lenta che sbaglia mira: {A} passa con calma."],
-        perde: ["La tartaruga preferisce il mare profondo al brutto tempo e si immerge: {A} resta a galla."],
-        ferito: ["La tartaruga starnutisce in faccia a {A}: occhiali di bava e salsedine."],
-        male: ["Al primo tuono la tartaruga torna alla spiaggia dov'è nata: {A} si gode la sabbia e ci resta."]
-      } },
-    "Ombrello Aperto al Contrario": { tag: "",
-      partenza: {
-        ok: ["Un soffio di vento prende l'ombrello capovolto: {A} esce dal porto dentro una grande coppa.",
-          "Le barche si ammassano: l'ombrello è tondo, gira su se stesso e {A} passa tra tutte come una trottola."],
-        perde: ["La zia arriva al molo, sotto la pioggia, e si riprende l'ombrello: {A} continua su una botte."],
-        ferito: ["Una stecca dell'ombrello scatta salpando e solletica il naso di {A}: starnuti a raffica."]
-      },
-      tempesta: {
-        ok: ["Il vento rivolta tutto, ma l'ombrello è già al contrario: si raddrizza e fa da tetto a {A}.",
-          "L'onda solleva l'ombrello, {A} tiene il manico e fa un salto in aria fino al mare calmo."],
-        perde: ["Una raffica porta l'ombrello in cielo e {A} molla il manico giusto in tempo, su una boa."],
-        ferito: ["Il manico curvo aggancia {A} per il colletto: ora ha il collo lungo da giraffa."],
-        male: ["Il vento porta l'ombrello fino a Londra, dove piove sempre: {A} prende casa con vista pozzanghera."]
-      } },
-    "Slitta di Babbo Natale": { tag: "",
-      partenza: {
-        ok: ["Il porto è pieno: {A} scuote i campanellini, le renne saltano e la slitta vola sopra tutti.",
-          "Gli ufficiali del porto chiedono il permesso: {A} tira un pacco regalo a testa e loro applaudono."],
-        perde: ["Babbo Natale passa a riprendersi la slitta per l'inventario: {A} va con un gommone."],
-        ferito: ["Una renna sbadiglia in faccia a {A}, che parte con un cerchio di bava sulla guancia."]
-      },
-      tempesta: {
-        ok: ["Nella bufera la renna col naso rosso fa da fanale: {A} la segue e passa tra le onde.",
-          "Freddo e vento: per la slitta è tutto normale, {A} si avvolge nel sacco e sbuca al sole."],
-        perde: ["Le renne non amano il mare salato: tirano via la slitta e {A} galleggia su un sacco vuoto."],
-        ferito: ["Un pacco di Natale sbatte sulla testa di {A}, che ora canticchia i campanelli senza volere."],
-        male: ["La tempesta porta la slitta al Polo Nord: c'è posto tra gli elfi e {A} accetta subito."]
-      } },
-    "Cuccia del Cane": { tag: "",
-      partenza: {
-        ok: ["Il molo è pieno: {A} abbaia dalla cuccia, la folla pensa a un mastino e si scansa.",
-          "Il guardiano porge un biscotto alla cuccia senza guardare: {A} lo prende e passa senza controllo."],
-        perde: ["Il cane torna dalla passeggiata e rivuole casa: trascina la cuccia a riva e {A} resta a mollo."],
-        ferito: ["{A} infila la testa nella porticina e non esce più: parte con la cuccia a mo' di cappello."]
-      },
-      tempesta: {
-        ok: ["Il tetto a punta manda via la pioggia: {A} si accuccia sulla coperta di lana e aspetta il sole.",
-          "Burrasca nera: {A} si accuccia a rosicchiare un osso e il temporale si stanca prima."],
-        perde: ["L'onda porta via il tetto, poi le pareti: {A} rimane a galla sulla ciotola rovesciata."],
-        ferito: ["Il vecchio osso di plastica vola nella burrasca e fischia nell'orecchio di {A}."],
-        male: ["L'onda porta la cuccia in un canile felice: {A} si prende coccole tre volte al giorno e non torna."]
-      } },
     "Barca Affittata per un'Ora": { tag: "",
       partenza: {
         ok: ["Il noleggiatore urla «un'ora sola!»: {A} rema a razzo e il porto si apre davanti a tanta fretta.",
@@ -1412,6 +1608,48 @@ window.SG_ASTA_PIRATI = {
         perde: ["La barchetta a noleggio non regge il temporale: {A} galleggia sul contratto plastificato. ¦ Addio cauzione."],
         ferito: ["La sveglia del noleggio suona in mezzo ai tuoni: {A} fa un salto e prende un singhiozzo a intervalli."],
         male: ["Scade l'ora: un motoscafo del noleggio recupera {A}, a metà del temporale, e tanti saluti alla gara."]
+      } },
+    "Camera d'Aria di un Camion": { tag: "",
+      partenza: {
+        ok: ["Folla sul molo: {A} fa rimbalzare il gommone nero sull'acqua e sguscia oltre le teste, in un salto.",
+          "L'uscita è tra due scafi: la camera d'aria si schiaccia come un bagel e {A} passa di là. ¦ Boing."],
+        perde: ["Il camionista arriva sul molo e rivuole la sua ruota: {A} continua su una cassetta della frutta."],
+        ferito: ["{A} gonfia la camera d'aria col fiato e quando si salpa vede le stelline."]
+      },
+      tempesta: {
+        ok: ["L'onda la butta in aria: la ciambella nera rimbalza sull'acqua come un pallone e {A} atterra al sereno.",
+          "Il mare fa un gorgo: la camera d'aria gira come una trottola e schizza fuori con {A}. ¦ Altro giro?"],
+        perde: ["La valvola salta in piena burrasca: la ciambella vola via sfiatando e {A} resta su un barile."],
+        ferito: ["La gomma bagnata si appiccica alla schiena di {A} e, staccandosi, la lascia rossa come un gambero."],
+        male: ["La corrente porta la camera d'aria in una piscina comunale: {A} galleggia beatamente e addio gara."]
+      } },
+    "Salvagente a Paperella": { tag: "r",
+      partenza: {
+        ok: ["La folla vede la paperella e fa «ooh»: {A} le fa fare «squeee» e tutti si spostano sorridendo.",
+          "I cigni bloccano l'uscita: {A} si mette in testa alla fila e loro seguono la paperella al largo."],
+        perde: ["Il bagnino corre sul molo: la paperella serve in piscina. {A} la rende e parte su un tronco."],
+        ferito: ["{A} si infila nella paperella troppo stretta: resta col salvagente incastrato sotto le ascelle."]
+      },
+      tempesta: {
+        ok: ["L'onda solleva la paperella come un tappo: {A} sta a cavalcioni in cima e scende dall'altra parte.",
+          "Il vento tira di lato: il becco fa da prua, la paperella starnazza e {A} segue il sereno."],
+        perde: ["Il fulmine spaventa la paperella, che fa psssss e si sgonfia: {A} galleggia su un bidoncino."],
+        ferito: ["La paperella sbatte la testa su quella di {A} a ogni onda: ora il bernoccolo fa «squee»."],
+        male: ["La corrente porta la paperella in una piscina d'albergo: {A} resta lì a frullati, addio caccia."]
+      } },
+    "Barca di Cioccolato": { tag: "",
+      partenza: {
+        ok: ["La folla la guarda con l'acquolina: {A} promette un quadretto a tutti e il molo si fa da parte.",
+          "Gli ormeggi sono stretti: {A} stacca un quadratino di prua, e la barca passa di precisione."],
+        perde: ["Sotto il sole del molo la barca diventa una pozza di budino: {A} prende un canotto."],
+        ferito: ["{A} assaggia la nave per controllare se è buona: ora ha il mal di pancia al fondente."]
+      },
+      tempesta: {
+        ok: ["La tempesta è gelida: il cioccolato diventa duro come una corazza e {A} fischietta tra le onde.",
+          "Onde alte: la barca di cioccolato galleggia come un torrone e {A} le scavalca leccandosi le dita."],
+        perde: ["La pioggia calda la fa sciogliere a fiumi: la barca se ne va in cioccolata e {A} nuota."],
+        ferito: ["{A} scivola sul ponte mezzo sciolto e batte il ginocchio: ora zoppica e profuma di cacao."],
+        male: ["La barca approda in una fiera dei dolci: {A} si siede al banco e la gara prosegue senza."]
       } },
 
     // ---------------- 🦜 LA CIURMA ----------------
@@ -1595,21 +1833,6 @@ window.SG_ASTA_PIRATI = {
         ferito: ["La Spadaccina si inchina dopo la vittoria e il manico della spada finisce nell'occhio di {A}."],
         male: ["Sotto la maschera c'era la sorella del capo ribelle: {A} finisce a mollo. ¦ Colpo di scena."]
       } },
-    "Balena Riconoscente": { tag: "r",
-      bonaccia: {
-        ok: ["La Balena si ricorda di quella spina che {A} le tolse: spinge la nave col muso e fa la doccia a tutti.",
-          "La Balena sputa acqua fresca sul ponte: {A} si rianima e la scia del tuffo fa ripartire la nave."],
-        scappa: ["Favore ripagato, dice la Balena: un ultimo spruzzo in faccia a {A} e via dalle cugine."],
-        ferito: ["La Balena starnutisce in pieno sul ponte: la nave parte a razzo, {A} si ritrova con un'alga in testa."],
-        male: ["La Balena, per ringraziare, porta {A} in groppa fino a un'isola da sogno. La nave aspetta ancora."]
-      },
-      ammutinamento: {
-        ok: ["La Balena alza la testa e guarda i ribelli dall'alto: in un attimo sono tutti amici di {A}.",
-          "La Balena canta una nota così bassa che i ribelli dimenticano perché erano arrabbiati con {A}."],
-        scappa: ["Troppe urla per la Balena: un colpo di coda e va a cercare un mare silenzioso, lontano da {A}."],
-        ferito: ["La Balena schiaffeggia l'acqua per zittire tutti: {A} si prende l'onda e mezz'ora di singhiozzo."],
-        male: ["I ribelli offrono plancton alla Balena, che cambia squadra: un colpo di coda e {A} finisce a mollo."]
-      } },
     "Capitana dei Sette Mari": { tag: "",
       bonaccia: {
         ok: ["La Capitana conosce un vento segreto del terzo mare: fischia due note, arriva e {A} si riprende.",
@@ -1639,21 +1862,6 @@ window.SG_ASTA_PIRATI = {
         scappa: ["I ribelli promettono all'Inventore un'officina vera: passa con loro e lascia a {A} un bullone per ricordo."],
         ferito: ["La rete automatica dell'Inventore prende i ribelli e pure {A}, che resta a quadretti."],
         male: ["L'Inventore mostra ai ribelli la catapulta nuova, {A} fa da prova: splash, a mollo. ¦ Collaudata."]
-      } },
-    "Ninja in Vacanza": { tag: "",
-      bonaccia: {
-        ok: ["Il Ninja scala l'albero in ciabatte, avvista un soffio di vento e {A} ritrova le forze remando fin là.",
-          "Senza fare un rumore il Ninja mette in mano a {A} una spremuta con l'ombrellino: forze e vento."],
-        scappa: ["Finite le ferie, il Ninja si rimette in nero e sparisce in una nuvoletta: {A} tossisce."],
-        ferito: ["Il Ninja spalma la crema a {A} con un massaggio segreto: si riparte, ma la schiena fa «crac»."],
-        male: ["Il Ninja convince {A} che le ferie sono sacre: tutti a casa, sul divano, col telefono spento."]
-      },
-      ammutinamento: {
-        ok: ["Il Ninja lancia le ciabatte senza alzarsi dalla sdraio: due centri, e i ribelli si arrendono a {A}.",
-          "Di notte il Ninja annoda insieme i lacci dei ribelli: al mattino cadono a catena e {A} comanda."],
-        scappa: ["I ribelli promettono al Ninja l'ombrellone in prima fila: passa con loro e {A} se ne accorge a cena."],
-        ferito: ["Il Ninja lancia una bomba di fumo: i ribelli scappano e a {A} resta una tosse da caminetto."],
-        male: ["«Sono in ferie», dice il Ninja, e non muove un dito: i ribelli mandano {A} a mollo."]
       } },
     "Delfino Guida": { tag: "",
       bonaccia: {
@@ -1820,51 +2028,6 @@ window.SG_ASTA_PIRATI = {
         ferito: ["Il Fabbro martella l'incudine per far tacere i ribelli: funziona, ma a {A} restano le campane in testa."],
         male: ["Il Fabbro passa coi ribelli e cambia la serratura della cabina: {A} fa la valigia e scende al primo porto."]
       } },
-    "Elefante Nuotatore": { tag: "r",
-      bonaccia: {
-        ok: ["L'Elefante si tuffa e traina la nave con la proboscide: si riparte e {A} si gode gli spruzzi.",
-          "L'Elefante fa la doccia a {A} con la proboscide: fresco, risate, forze nuove e torna il vento."],
-        scappa: ["L'Elefante vede un branco in vacanza, si ricorda di tutti i cugini e nuota via senza {A}."],
-        ferito: ["L'Elefante barrisce nella vela per gonfiarla: si parte, ma a {A} resta un fischio nelle orecchie."],
-        male: ["L'Elefante, stanco di mare, si carica {A} in groppa e nuota dritto fino a casa. ¦ Non si discute."]
-      },
-      ammutinamento: {
-        ok: ["L'Elefante si siede a poppa, la nave si impenna e i ribelli scivolano in fila ai piedi di {A}.",
-          "L'Elefante sfila l'orsetto dalla branda del capo ribelle: arrossisce e chiede scusa a {A}."],
-        scappa: ["I ribelli offrono all'Elefante un sacco di noccioline: passa con loro e {A} spazza le ultime bucce."],
-        ferito: ["L'Elefante solleva {A} per parlare ai ribelli dall'alto, poi starnutisce: atterraggio di sedere."],
-        male: ["L'Elefante non scorda un piede pestato da {A}: una spruzzata con la proboscide e giù in mare."]
-      } },
-    "Gemelli Acrobati": { tag: "r",
-      bonaccia: {
-        ok: ["I Gemelli si arrampicano uno sull'altro e sventolano la vela a mano: la nave parte e {A} applaude.",
-          "{A} si sta sciogliendo: i Gemelli fanno capriole col ventaglio e il vento torna sul ponte."],
-        scappa: ["Passa un circo galleggiante: i Gemelli ci saltano sopra e a {A} non resta che applaudire."],
-        ferito: ["I Gemelli usano {A} come trampolino per cercare il vento: lo trovano, con la schiena a pezzi."],
-        male: ["I Gemelli lanciano {A} a cercare vento dall'alto: atterra su un peschereccio che va dall'altra parte."]
-      },
-      ammutinamento: {
-        ok: ["I Gemelli fanno una piramide con i ribelli dentro: nessuno scende finché non chiede scusa a {A}.",
-          "I Gemelli saltano tra gli alberi e rubano il megafono ai ribelli: la rivolta si spegne e {A} ride."],
-        scappa: ["I Gemelli litigano sulla rivolta e se ne vanno: uno a est, l'altro a ovest, senza salutare {A}."],
-        ferito: ["I Gemelli si tuffano sui ribelli e atterrano su {A}: la rivolta finisce, ma resta il collo storto."],
-        male: ["I ribelli offrono ai Gemelli un trampolino vero: accettano e fanno volare {A} dritto in mare."]
-      } },
-    "Avvocata dei Pirati": { tag: "",
-      bonaccia: {
-        ok: ["L'Avvocata fa causa al vento per assenza ingiustificata: arriva subito e {A} si rianima.",
-          "L'Avvocata trova nel contratto il diritto al sonnellino e al sorbetto: {A} si rigenera e si riparte."],
-        scappa: ["L'Avvocata ha un'udienza urgente per un granchio sfrattato e saluta {A} con la toga al vento."],
-        ferito: ["L'Avvocata fa firmare a {A} trecento fogli per chiedere il vento: arriva, con il crampo alla mano."],
-        male: ["L'Avvocata scopre che la nave non è a nome di {A}: si scende al primo molo, con ricevuta."]
-      },
-      ammutinamento: {
-        ok: ["L'Avvocata sventola il contratto: ribellarsi costa un anno di pulizie. I marinai abbracciano {A}.",
-          "L'Avvocata difende {A} con un'arringa di due ore: i ribelli, sfiniti, ritirano ogni richiesta."],
-        scappa: ["I ribelli pagano le parcelle in zuppa di lusso: l'Avvocata passa a difenderli e molla {A}."],
-        ferito: ["L'Avvocata lancia il codice dei pirati ai ribelli, ma il volume atterra sul piede di {A}."],
-        male: ["L'Avvocata, leggendo il codice, ammette che i ribelli hanno ragione: {A} va a mollo. ¦ A verbale."]
-      } },
     "Contrabbandiera con Mille Nascondigli": { tag: "",
       bonaccia: {
         ok: ["La Contrabbandiera tira fuori da un finto barile un motore a pedali: si parte e {A} si sgranchisce felice.",
@@ -1909,6 +2072,231 @@ window.SG_ASTA_PIRATI = {
         scappa: ["«Marinai troppo selvaggi», sbuffa la Domatrice: va ad allenare foche educate e saluta {A}."],
         ferito: ["La Domatrice fischia per radunare i ribelli: arriva un granchio enorme che pizzica il sedere di {A}."],
         male: ["La Domatrice insegna ai ribelli il gioco di squadra: imparano così bene che tuffano {A} in mare."]
+      } },
+    "Robot Timoniere": { tag: "",
+      bonaccia: {
+        ok: ["Il Robot trasforma le braccia in due remi e gira come un frullatore: {A} si gode il venticello.",
+          "{A} si scioglie dal caldo: il Robot apre il frigo nella pancia, offre un ghiacciolo e si riparte."],
+        scappa: ["Senza vento il Robot si annoia e si aggiorna: ora fa il navigatore in autostrada e manda a {A} un bip."],
+        ferito: ["Il Robot fa vento con l'elica al massimo: la nave parte, {A} si prende un raffreddore fulminante."],
+        male: ["Il Robot calcola la rotta migliore: porta dritto a casa di {A}, col pranzo già in tavola."]
+      },
+      ammutinamento: {
+        ok: ["I marinai chiedono le ferie: il Robot legge il regolamento a oltranza e {A} li vede tornare ai piatti.",
+          "Il Robot stampa un calendario dei turni così giusto che i ribelli applaudono {A} e prendono la scopa."],
+        scappa: ["I ribelli offrono al Robot un olio migliore: cambia padrone con un bip e saluta {A} dalla scaletta."],
+        ferito: ["Il Robot spruzza olio sui ribelli, che scivolano, e pure {A} fa un volo: ora cammina a onda."],
+        male: ["Il Robot vota coi ribelli, per un errore di programma: {A} finisce su una spiaggia con l'ombrellone."]
+      } },
+    "Mago del Vento": { tag: "r",
+      bonaccia: {
+        ok: ["Il Mago si toglie il cappello, ne esce un venticello che gonfia la vela: {A} rifiorisce.",
+          "{A} si scioglie dal caldo: il Mago fa un mulinello fresco su misura, poi soffia sulla vela."],
+        scappa: ["Il Mago trova lavoro in una lavanderia che deve asciugare mille lenzuola: vola via col bucato e abbandona {A}."],
+        ferito: ["Il Mago esagera con la folata: la nave riparte, ma {A} si ritrova con i capelli a forma di cono gelato."],
+        male: ["Il Mago sbaglia formula: un soffio porta {A} fino a casa, dritto sul divano. ¦ Ciabatte pronte."]
+      },
+      ammutinamento: {
+        ok: ["I ribelli sventolano cartelli: il Mago li fa volare tutti in cerchio finché chiedono scusa a {A}.",
+          "I marinai vogliono le ferie. Il Mago soffia sul ponte una brezza da spiaggia: tutti contenti, {A} comanda."],
+        scappa: ["I ribelli chiedono al Mago di fare da ventilatore: lui si offende, lascia {A} e se ne va su una nuvola."],
+        ferito: ["Il Mago spazza via i ribelli con una tromba d'aria: {A} gira con loro e ora ha il mal di mare."],
+        male: ["I ribelli eleggono il Mago capitano. Un colpo di vento posa {A} su un molo col gelataio. ¦ Due gusti."]
+      } },
+    "Squalo Addomesticato": { tag: "",
+      bonaccia: {
+        ok: ["Lo Squalo si mette la corda in bocca e nuota: la nave fila e {A} si gode gli spruzzi.",
+          "{A} non ha più forze: lo Squalo porta un tonno sul ponte, si fa merenda e si riparte di slancio."],
+        scappa: ["Senza vento lo Squalo sente il richiamo di un acquario con orari fissi e se ne va salutando {A} con la pinna."],
+        ferito: ["Lo Squalo scodinzola di gioia per ripartire e bagna {A} da capo a piedi: ora ha il singhiozzo."],
+        male: ["Lo Squalo trascina la nave in una laguna bellissima: {A} si mette in ciabatte e non riparte."]
+      },
+      ammutinamento: {
+        ok: ["I ribelli si affacciano: lo Squalo sorride con trecento denti, e {A} si ritrova il ponte lucidato.",
+          "I marinai lanciano le scarpe: lo Squalo le porta tutte a {A}, e per riaverle chiedono scusa."],
+        scappa: ["Il cuoco ribelle offre allo Squalo le polpette: cambia squadra di corsa e lascia {A} a guardare."],
+        ferito: ["Lo Squalo dà una pinnata per fare ordine e {A} finisce nel mucchio dei secchi: bernoccolo a torre."],
+        male: ["I ribelli hanno più biscotti: lo Squalo accompagna gentilmente {A} a mollo, fino al peschereccio."]
+      } },
+    "Genio della Lampada": { tag: "r",
+      bonaccia: {
+        ok: ["{A} strofina la lampada: il Genio gonfia la vela con un soffio e aggiunge un massaggio alle spalle.",
+          "Il Genio esaudisce il desiderio: una limonata gelata e un vento da regata, e {A} torna come prima."],
+        scappa: ["Il Genio scopre che le ferie esistono: pianta un ombrellone in spiaggia e non torna più da {A}."],
+        ferito: ["Il Genio soffia tutto il vento insieme: si riparte, ma a {A} fischiano le orecchie come teiere."],
+        male: ["{A} dice «vorrei essere a casa»: il Genio esaudisce subito, con tanto di pigiama. ¦ Parole sue."]
+      },
+      ammutinamento: {
+        ok: ["I ribelli pretendono di più. Il Genio regala a ognuno un cuscino magico: si addormentano e {A} ride.",
+          "I marinai vogliono un altro capitano. Il Genio si gonfia fino alle vele: tutti votano {A} di corsa."],
+        scappa: ["I ribelli promettono al Genio una lampada più grande, con terrazzo: trasloca con un bacio volante a {A}."],
+        ferito: ["Il Genio fa piovere coriandoli sui ribelli per calmarli: {A} si prende un attacco di starnuti."],
+        male: ["I ribelli chiedono al Genio un capitano nuovo: lui esaudisce, e {A} si ritrova al bar del porto."]
+      } },
+    "Investigatrice di Tesori": { tag: "",
+      bonaccia: {
+        ok: ["L'Investigatrice segue una piuma che si muove: dietro lo scoglio soffia il vento e {A} si rianima.",
+          "La lente dell'Investigatrice trova nella stiva un barattolo di pesche: {A} le mangia e torna in forma."],
+        scappa: ["L'Investigatrice trova un caso di calzini spariti su un traghetto: saluta {A} e parte con la lente."],
+        ferito: ["La lente dell'Investigatrice al sole brucia un puntino sul naso di {A}: esce un filo di fumo."],
+        male: ["L'Investigatrice scopre che la mamma di {A} ha preparato la parmigiana: si torna a casa di corsa."]
+      },
+      ammutinamento: {
+        ok: ["L'Investigatrice scopre che il capo dei ribelli dorme col peluche: lui arrossisce e {A} si riprende la nave.",
+          "Con le impronte di marmellata l'Investigatrice trova i ladri di biscotti: i ribelli tacciono e {A} respira."],
+        scappa: ["L'Investigatrice annusa un mistero più grosso di una rivolta e saluta {A} con un cenno del cappello."],
+        ferito: ["L'Investigatrice insegue un indizio tra i ribelli e spinge {A} tra le cipolle: lacrime a fiumi."],
+        male: ["L'Investigatrice scopre che i marinai vogliono un altro capo: {A} consegna il cappello e sbarca."]
+      } },
+    "Scalatrice di Alberi Maestri": { tag: "",
+      bonaccia: {
+        ok: ["La Scalatrice sale in cima, dove tira vento: ci lega la vela con due nodi e {A} si gode la corsa.",
+          "Da lassù la Scalatrice vede arrivare il vento e avvisa: {A} gira la vela e riparte di ottimo umore."],
+        scappa: ["La Scalatrice vede un grattacielo sulla costa: nuota a scalarlo e manda una cartolina a {A}."],
+        ferito: ["La Scalatrice fa vento agitando la bandiera da lassù: le cade una scarpa sul naso di {A}. ¦ Gonfio."],
+        male: ["La Scalatrice porta {A} in cima a una palma con vista: si sta così bene che la caccia finisce lassù."]
+      },
+      ammutinamento: {
+        ok: ["La Scalatrice si arrampica con la zuppa dei ribelli: la ridà solo se chiedono scusa a {A}.",
+          "I ribelli assaltano la cabina. La Scalatrice tira su {A} con una corda, al fresco, finché si stancano."],
+        scappa: ["I marinai scuotono l'albero: la Scalatrice si offende, salta su un palo più alto e saluta {A}."],
+        ferito: ["La Scalatrice cala una rete sui ribelli: ci finisce anche {A}, che ne esce con la faccia a quadretti."],
+        male: ["La Scalatrice viene eletta capitana da lassù. {A} scende al primo porto con la valigia in mano."]
+      } },
+    "Campionessa di Pugilato": { tag: "",
+      bonaccia: {
+        ok: ["La Campionessa si allena a colpi d'aria davanti alla vela: quella si gonfia e {A} respira.",
+          "La Campionessa voga con due remi alla volta, poi prepara a {A} un frullato di banana."],
+        scappa: ["La Campionessa trova un ring galleggiante, saluta {A} coi guantoni e ci sale per il titolo."],
+        ferito: ["La Campionessa fa fare a tutti i piegamenti per passare il tempo: {A} non sente più le gambe."],
+        male: ["La Campionessa porta {A} nella sua palestra sul molo: abbonamento a vita, la nave parte senza."]
+      },
+      ammutinamento: {
+        ok: ["La Campionessa si infila i guantoni e fa due saltelli: i ribelli ricordano di avere da fare e mollano {A}.",
+          "I ribelli sbattono le pentole: la Campionessa suona il gong, li manda all'angolo e {A} parla in pace."],
+        scappa: ["I ribelli offrono alla Campionessa un posto da arbitro: lei saluta {A} e va a fischiare."],
+        ferito: ["La Campionessa mima un gancio per spaventare i ribelli e centra il naso di {A}: un pomodoro."],
+        male: ["La Campionessa si mette a capo dei ribelli e solleva {A} come un pacco fino alla scialuppa di ritorno."]
+      } },
+    "Regina dei Pirati": { tag: "r",
+      bonaccia: {
+        ok: ["La Regina ordina al vento di presentarsi subito: quello arriva a testa bassa e {A} rifiorisce.",
+          "La Regina porge a {A} il suo ventaglio e il cocco fresco reale, poi fa remare tutta la corte."],
+        scappa: ["La Regina riceve un invito al ballo delle isole: parte in carrozza galleggiante e saluta {A}."],
+        ferito: ["La Regina ordina a {A} di remare a ritmo di tamburo: si riparte, con le braccia molli come spaghetti."],
+        male: ["La Regina promuove {A} a custode del faro reale: stipendio, poltrona e niente più mare."]
+      },
+      ammutinamento: {
+        ok: ["La Regina alza un mignolo e i ribelli si inginocchiano: {A} riceve scuse in carta bollata.",
+          "I ribelli urlano. La Regina fa un colpetto di tosse: zitti zitti lavano i piatti e rifanno il letto a {A}."],
+        scappa: ["I ribelli offrono alla Regina un'isola con un trono vero: lei accetta subito e lascia {A}."],
+        ferito: ["La Regina nomina tutti cavalieri con un mestolo: a {A} arriva un colpetto e spunta un bernoccolo."],
+        male: ["La Regina ascolta i ribelli e cambia capitano: {A} sbarca tra gli inchini e apre un chiosco al mare."]
+      } },
+    "Nettuno in Persona": { tag: "r",
+      bonaccia: {
+        ok: ["Nettuno sbatte il tridente: il mare si increspa, arriva il vento e {A} riapre gli occhi.",
+          "Nettuno serve a {A} un brodo di alghe del suo regno, poi soffia nella vela e si riparte."],
+        scappa: ["Nettuno si ricorda che è il suo turno in fondo al mare, saluta {A} e si tuffa col tridente."],
+        ferito: ["Nettuno fa un'onda per spingere la nave: {A} la prende in faccia e si porta un'alga sul naso."],
+        male: ["Nettuno invita {A} nel suo palazzo di corallo: c'è il buffet di mare e nessuno chiede di ripartire."]
+      },
+      ammutinamento: {
+        ok: ["Nettuno alza il tridente e la nave si inclina: i ribelli scivolano in cucina e {A} riprende il comando.",
+          "I ribelli vogliono un'altra zuppa: Nettuno la fa bollire dal mare e tutti si siedono buoni con {A}."],
+        scappa: ["Troppe lamentele per il re del mare: Nettuno si copre le orecchie, saluta {A} e va in vacanza."],
+        ferito: ["Nettuno tuona contro i ribelli così vicino che {A} ora ha le orecchie che fischiano."],
+        male: ["I ribelli eleggono Nettuno capitano, lui accetta: {A} si tuffa e raggiunge il peschereccio di un amico."]
+      } },
+    "Drago da Compagnia": { tag: "r",
+      bonaccia: {
+        ok: ["Il Drago batte le alette dietro la vela: la nave schizza via e {A} si gode il fresco.",
+          "{A} ha la nausea dal caldo: il Drago scalda la tisana col fiato e poi soffia sulla vela. Si riparte."],
+        scappa: ["Il Drago vede passare un'isola con un vulcano: ci si sistema come in una cuccia e scodinzola un addio a {A}."],
+        ferito: ["Il Drago starnutisce per far vento: la nave riparte, ma {A} perde le sopracciglia in una fiammata."],
+        male: ["Il Drago si accuccia su {A} per un pisolino. Si sta al caldo e in pace: il viaggio finisce lì."]
+      },
+      ammutinamento: {
+        ok: ["Ribelli con le scope: il Drago sbadiglia una fiammella, arrostisce dolcetti e tutti fanno pace con {A}.",
+          "I marinai vogliono buttare {A} a mollo. Il Drago si mette davanti e ringhia piano: tornano a pelare patate."],
+        scappa: ["I ribelli tirano la coda al Drago: lui offeso apre le ali e se ne va, senza salutare {A}."],
+        ferito: ["Il Drago caccia i ribelli con una fumata nera: {A} esce con la faccia da spazzacamino."],
+        male: ["Coi ribelli sul ponte, il Drago prende {A} in bocca come un gattino e vola dritto a casa."]
+      } },
+    "Astronoma di Bordo": { tag: "",
+      bonaccia: {
+        ok: ["L'Astronoma annuncia: vento alle tre in punto. Arriva puntuale e {A} si rinfresca e riparte felice.",
+          "L'Astronoma trova la stella del vento e offre a {A} una limonata: la vela si gonfia e si riparte."],
+        scappa: ["L'Astronoma scopre una cometa e corre a darle il suo nome: saluta {A} dalla barchetta."],
+        ferito: ["L'Astronoma fa cercare il vento tra le stelle col naso in su per ore: a {A} viene il torcicollo."],
+        male: ["L'Astronoma calcola che il vento arriva fra due anni: {A} prende il primo traghetto. ¦ Precisa."]
+      },
+      ammutinamento: {
+        ok: ["L'Astronoma annuncia l'eclissi: a mezzogiorno si fa buio e i ribelli, spaventati, chiedono scusa a {A}.",
+          "L'Astronoma legge l'oroscopo ai ribelli: oggi conviene obbedire a {A}. Tornano subito al lavoro."],
+        scappa: ["I ribelli chiedono l'oroscopo ogni ora: l'Astronoma, sfinita, regala a {A} una mappa stellare e sbarca."],
+        ferito: ["L'Astronoma caccia i ribelli agitando il telescopio: le scappa sul piede di {A}, che saltella."],
+        male: ["L'Astronoma dice che le stelle vogliono un capitano nuovo: {A} finisce su un molo coi gabbiani."]
+      } },
+    "Palombaro degli Abissi": { tag: "",
+      bonaccia: {
+        ok: ["Il Palombaro scende, lega la corda a una tartaruga gigante e la nave parte: {A} fa ciao dal ponte.",
+          "{A} ha la febbre dal caldo: il Palombaro porta acqua gelata dal fondo e si riparte al fresco."],
+        scappa: ["Il Palombaro trova in fondo al mare una città di granchi che cerca idraulici e saluta {A} con una bolla."],
+        ferito: ["Il Palombaro risale con l'elmo pieno d'acqua e la rovescia su {A}: ora starnutisce a fontana."],
+        male: ["Il Palombaro mostra a {A} un divano di spugna sul fondo: maschera, boccaglio, e lì si sta."]
+      },
+      ammutinamento: {
+        ok: ["I ribelli lanciano il timone in mare: il Palombaro lo riporta a {A} con un polpo che fa la guardia.",
+          "Il Palombaro esce dall'acqua con l'elmo coperto di alghe: i ribelli si spaventano e si nascondono dietro {A}."],
+        scappa: ["Tra urla e scodelle il Palombaro cerca silenzio: scende negli abissi e a {A} lascia le pinne."],
+        ferito: ["Il Palombaro si toglie lo scarpone di piombo per minacciare i ribelli: cade sul piede di {A}."],
+        male: ["I ribelli lasciano la scelta al Palombaro: porta {A} a fare un bagno lungo fino all'isola delle cozze."]
+      } },
+    "Gorilla Marinaio": { tag: "",
+      bonaccia: {
+        ok: ["Il Gorilla prende due remi grandi come porte: la nave vola e {A} si fa aria col cappello.",
+          "Il Gorilla sbuccia una banana e la porge a {A}, poi soffia nella vela come in una torta. Si riparte."],
+        scappa: ["Il Gorilla vede un carico di banane che va dall'altra parte: ci salta sopra e saluta {A}."],
+        ferito: ["Il Gorilla tira su il morale con un abbraccione e poi rema: a {A} scricchiolano ancora le costole."],
+        male: ["Il Gorilla porta {A} in braccio su un'isola piena di banani: si sta così bene che nessuno riparte."]
+      },
+      ammutinamento: {
+        ok: ["I ribelli urlano: il Gorilla si batte il petto una volta sola e tutti tornano a lucidare per {A}.",
+          "I marinai vogliono il turno libero. Il Gorilla li solleva tutti insieme: {A} decide quando posarli."],
+        scappa: ["I ribelli offrono al Gorilla il doppio delle banane: lui fa due conti sulle dita e passa di là, senza {A}."],
+        ferito: ["Il Gorilla sparpaglia i ribelli tirando bucce: {A} scivola sulla prima e si prende un bel livido."],
+        male: ["Il Gorilla viene eletto capitano e porta {A} sul molo, con una banana di consolazione."]
+      } },
+    "Pilota di Tempeste": { tag: "r",
+      bonaccia: {
+        ok: ["Il Pilota di Tempeste fiuta un temporale piccolo piccolo, ci si aggancia e {A} fila col sorriso.",
+          "Il Pilota sventola il cappello così forte che inventa un uragano tascabile: {A} riprende fiato."],
+        scappa: ["Mare piatto, niente fulmini: il Pilota sbadiglia e va a cercarsi un ciclone, salutando {A}."],
+        ferito: ["Il Pilota chiama un venticello e arriva un mulinello: {A} gira come una trottola e vede doppio."],
+        male: ["Il Pilota aggancia un vento che porta dritto a casa di {A}: la mamma ha già apparecchiato."]
+      },
+      ammutinamento: {
+        ok: ["Il Pilota fa sbandare la nave apposta: i ribelli chiedono aiuto e promettono a {A} di stare buoni.",
+          "I ribelli urlano: il Pilota racconta del suo fulmine, tutti zitti ad ascoltare e {A} riprende il timone."],
+        scappa: ["La rivolta è troppo noiosa per chi ha visto gli uragani: il Pilota saluta {A} e prende un canotto."],
+        ferito: ["Il Pilota fa una virata da brivido per punire i ribelli e sbatte {A} contro l'albero: bernoccolo."],
+        male: ["I ribelli votano il Pilota capitano: lui accetta per ridere, {A} scende al primo molo con la tisana."]
+      } },
+    "Lupo di Mare": { tag: "",
+      bonaccia: {
+        ok: ["Il Lupo di Mare dice forte che il vento è un fifone: quello si offende, soffia e {A} respira.",
+          "{A} è giù di corda: il Lupo di Mare tira fuori la sua zuppa di ceci, e si riparte a pancia piena."],
+        scappa: ["Il Lupo di Mare ha visto troppe bonacce: prende il dondolo e va in pensione, con un saluto a {A}."],
+        ferito: ["Il Lupo di Mare soffia sulla vela, gli parte la dentiera e morde il naso di {A}: resta il segno."],
+        male: ["Il Lupo di Mare conosce un porto col mercato del pesce: ci porta {A} e il mare non interessa più."]
+      },
+      ammutinamento: {
+        ok: ["Il Lupo di Mare tira fuori il quaderno delle vecchie rivolte: i ribelli si vergognano e {A} ringrazia.",
+          "Basta che il Lupo di Mare si schiarisca la voce: i ribelli temono la sua barzelletta e lasciano in pace {A}."],
+        scappa: ["Il Lupo di Mare dice che i ribelli di oggi non hanno stile e se ne va, con un cenno a {A}."],
+        ferito: ["Il Lupo di Mare sbatte il bastone per zittire tutti e centra il piede di {A}: ora saltella."],
+        male: ["Il Lupo di Mare conta i voti: uno solo per {A}, che va a pescare sardine con un cugino del Lupo."]
       } },
     "Pappagallo Parlante": { tag: "r",
       bonaccia: {
@@ -2015,21 +2403,6 @@ window.SG_ASTA_PIRATI = {
         ferito: ["Il Barbiere spruzza schiuma sotto i ribelli per farli scivolare: scivola anche {A}, di sedere."],
         male: ["Il Barbiere dà ragione ai ribelli, avvolge {A} nel telo e consegna il pacco al primo porto. ¦ Servito."]
       } },
-    "Contabile di Bordo": { tag: "",
-      bonaccia: {
-        ok: ["Il Contabile trova nei conti dodici ventagli mai usati: tutti sventolano la vela, si riparte e {A} respira.",
-          "Il Contabile scova nel registro una cassa di ghiaccioli dimenticata: {A} rinasce e si rema."],
-        scappa: ["«La noia non è pagata», calcola il Contabile: lascia la ricevuta a {A} e scende."],
-        ferito: ["Il Contabile conta ad alta voce ogni colpo di remo: si riparte, ma a {A} scoppia la testa."],
-        male: ["Il Contabile fa i conti: di cibo resta mezzo biscotto. {A} prende la scialuppa e torna a casa per cena."]
-      },
-      ammutinamento: {
-        ok: ["Il Contabile apre il registro: i ribelli devono a {A} trecento turni di pulizie. Silenzio.",
-          "I ribelli vogliono più zuppa. Il Contabile ne promette un mestolo e mezzo: tornano buoni con {A}."],
-        scappa: ["Il Contabile passa ai ribelli, che hanno le ricevute in ordine, e saluta {A} con un timbro."],
-        ferito: ["Il Contabile sbatte il registro sul tavolo per zittire i ribelli: sotto il registro c'era il pollice di {A}."],
-        male: ["Il Contabile conta i voti: tutti contro. {A} firma le dimissioni e si tuffa a fare il bagno."]
-      } },
     "Indovina con la Sfera": { tag: "",
       bonaccia: {
         ok: ["L'Indovina guarda nella sfera: il vento è dietro quello scoglio. Ci vanno a remi e {A} rinasce.",
@@ -2074,21 +2447,6 @@ window.SG_ASTA_PIRATI = {
         scappa: ["I ribelli promettono al Pescatore di stare zitti: affare fatto, e {A} non lo sente neanche andare via."],
         ferito: ["Il Pescatore fa roteare la lenza sui ribelli e ci avvolge {A}: ne esce col capogiro."],
         male: ["I ribelli chiedono al Pescatore da che parte sta: tace, capiscono male e {A} finisce a mollo."]
-      } },
-    "Zia Imbarcata per Sbaglio": { tag: "",
-      bonaccia: {
-        ok: ["La Zia apre la borsa: ventaglio, panini e il phon. {A} mangia, si riprende e la vela si gonfia.",
-          "La Zia stende il bucato su tutti gli alberi: i lenzuoli prendono il primo soffio e {A} sta benone."],
-        scappa: ["«Ma non era il traghetto per Ischia?» La Zia bacia {A} sulle guance e scende col canotto."],
-        ferito: ["La Zia sbatte la tovaglia e torna il vento, ma le briciole finiscono tutte negli occhi di {A}."],
-        male: ["La Zia dice «Basta mare, si cena» e riporta {A} a casa. Chi osa contraddirla?"]
-      },
-      ammutinamento: {
-        ok: ["La Zia chiede ai ribelli se hanno mangiato: si siedono tutti a tavola e non si parla più contro {A}.",
-          "La Zia tira fuori la ciabatta: i ribelli rifanno i letti di corsa e salutano {A} con rispetto."],
-        scappa: ["La Zia, offesa perché nessuno ha finito la lasagna, pianta {A} e torna alla riunione di condominio."],
-        ferito: ["La Zia lancia la ciabatta ai ribelli, ma ha una pessima mira: {A} ha un'impronta sulla fronte."],
-        male: ["La Zia trova i marinai troppo magri e dà loro ragione: cambio di capitano, {A} finisce a mollo."]
       } },
     "Gabbiano Postino": { tag: "",
       bonaccia: {
@@ -2165,21 +2523,6 @@ window.SG_ASTA_PIRATI = {
         ferito: ["Il Bagnino lancia il salvagente ai ribelli ma centra {A}: ora c'è una ciambella che non si sfila."],
         male: ["Il Bagnino dichiara pericoloso quel timone, la ciurma approva: {A} va in spiaggia col salvagente a papera."]
       } },
-    "Professoressa di Storia": { tag: "",
-      bonaccia: {
-        ok: ["La Professoressa attacca coi Romani: i marinai remano a tutta forza pur di non sentirla e {A} ride.",
-          "La Professoressa legge a {A} la storia di Ulisse facendo le vocine: un pisolino, forze nuove e torna il vento."],
-        scappa: ["La Professoressa vede su un'isola un sasso antichissimo: scende a studiarlo e non si volta verso {A}."],
-        ferito: ["La Professoressa interroga {A} su tutti i re in ordine finché arriva il vento: mal di testa da esame."],
-        male: ["La Professoressa boccia {A} in storia dei pirati: si torna a casa a studiare. ¦ Ripasso a settembre."]
-      },
-      ammutinamento: {
-        ok: ["«Chi protesta viene interrogato!» I ribelli abbassano gli occhi, tornano al lavoro e {A} comanda.",
-          "La Professoressa spiega come finirono tutte le rivolte: alla terza i ribelli dormono e {A} ringrazia."],
-        scappa: ["I ribelli giurano alla Professoressa di fare i compiti: passa con loro e lascia {A} nell'ignoranza."],
-        ferito: ["La Professoressa sbatte il librone per avere silenzio: sotto c'era la mano di {A}."],
-        male: ["La Professoressa insegna ai ribelli che un capitano si vota: votano subito e {A} finisce a mollo."]
-      } },
     "Cuoca che Fa Solo Zuppa": { tag: "",
       bonaccia: {
         ok: ["La Cuoca fa una zuppa bollente: a forza di soffiarci sopra si gonfia la vela e {A} sta benone.",
@@ -2225,51 +2568,6 @@ window.SG_ASTA_PIRATI = {
         ferito: ["Il Nipote agita il bastone d'argento per spaventare i ribelli e centra il naso di {A}."],
         male: ["Il Nipote fa nominare capitano il suo cane: i ribelli festeggiano e {A} finisce a mollo."]
       } },
-    "Ballerina di Tango": { tag: "",
-      bonaccia: {
-        ok: ["La Ballerina sventola la gonna a ritmo di tango: la vela si gonfia e {A}, col fresco, torna in forma.",
-          "«Si balla!» La Ballerina trascina {A} in un tango: al primo casqué sparisce il muso lungo e torna il vento."],
-        scappa: ["La Ballerina sente un violino su un'isola: salta giù con la rosa in bocca e lascia {A} senza tango."],
-        ferito: ["La Ballerina insegna il tango a {A} per passare il tempo: si riparte coi piedi pestati dai tacchi."],
-        male: ["La Ballerina fa fare a {A} un casqué sul bordo della nave e molla sul più bello: splash. ¦ Olé."]
-      },
-      ammutinamento: {
-        ok: ["La Ballerina afferra il capo dei ribelli per un tango: venti giravolte, gli gira la testa e {A} comanda.",
-          "La Ballerina pianta il tacco sul ponte e fa «no» col dito: i ribelli ammutoliscono e obbediscono a {A}."],
-        scappa: ["I ribelli ballano tutti il tango: la Ballerina passa con loro e a {A} non arriva nemmeno l'invito."],
-        ferito: ["La Ballerina lancia la rosa contro i ribelli e sbaglia: le spine finiscono nel sedere di {A}."],
-        male: ["La Ballerina fa da giudice: il capo ribelle balla meglio e {A} scende a prendere lezioni. ¦ Voto: 4."]
-      } },
-    "Mago delle Carte": { tag: "",
-      bonaccia: {
-        ok: ["Il Mago sventaglia due mazzi contro la vela, velocissimo: la nave si muove e {A} torna in forma.",
-          "Il Mago fa pescare a {A} una carta con scritto «forza!»: torna il sorriso, e dietro il sorriso il vento."],
-        scappa: ["Il Mago fa contare {A} fino a cento a occhi chiusi: al novanta il Mago è già su un'altra nave."],
-        ferito: ["Il Mago tira fuori monete dalle orecchie di {A} finché torna il vento: adesso prudono da matti."],
-        male: ["Il Mago chiude {A} nel baule e dice la parola magica: il baule riappare in salotto, a casa."]
-      },
-      ammutinamento: {
-        ok: ["Il Mago fa pescare una carta a ogni ribelle: su tutte c'è la faccia di {A}. Si inchinano.",
-          "Il Mago fa sparire le brande dei ribelli: riappaiono solo quando chiedono scusa a {A}."],
-        scappa: ["I ribelli abboccano a tutti i trucchi: il Mago si innamora del pubblico e lascia {A}."],
-        ferito: ["Il Mago spara carte a raffica sui ribelli: una si appiccica sull'occhio di {A} e non si stacca."],
-        male: ["Il Mago sega in due la nave per stupire i ribelli: il pezzo con {A} se ne va verso casa. ¦ Trucco."]
-      } },
-    "Pittore di Tramonti": { tag: "",
-      bonaccia: {
-        ok: ["Il Pittore dipinge nuvole gonfie sulla vela: il vento, per non sfigurare, arriva e {A} si rialza.",
-          "Il Pittore ritrae {A} coi muscoli da eroe: davanti al quadro torna la forza per remare."],
-        scappa: ["Il Pittore trova lo scoglio col tramonto perfetto, ci pianta il cavalletto e a {A} regala uno schizzo."],
-        ferito: ["Il Pittore agita il quadro fresco per fare vento: la nave si muove, {A} resta col naso blu."],
-        male: ["Il Pittore chiede a {A} una posa immobile sulla riva per l'ultimo ritocco: la nave parte senza."]
-      },
-      ammutinamento: {
-        ok: ["Il Pittore fa la caricatura al capo dei ribelli: ridono tutti di lui e tornano a lavorare per {A}.",
-          "Il Pittore dipinge {A} con l'aureola: i ribelli si vergognano e portano la colazione in cabina."],
-        scappa: ["Con tutto quell'urlare l'ispirazione se ne va, e il Pittore pure: ha una mostra in città. Ciao {A}."],
-        ferito: ["Il Pittore schizza colori sui ribelli, e anche su {A}: ora ha i capelli viola fino a Carnevale."],
-        male: ["Il Pittore disegna il nuovo capitano sul manifesto, ed è il cuoco: {A} finisce a mollo."]
-      } },
     "Guardiano del Faro in Ferie": { tag: "",
       bonaccia: {
         ok: ["Il Guardiano del Faro segna i venti da vent'anni: indica l'angolo giusto e {A} torna di buonumore.",
@@ -2284,36 +2582,6 @@ window.SG_ASTA_PIRATI = {
         scappa: ["Il Guardiano voleva ferie silenziose: tra le urla dei ribelli scende in scialuppa. Ciao {A}."],
         ferito: ["Il Guardiano abbaglia i ribelli con la torcia, e pure {A}: stelline negli occhi per un'ora."],
         male: ["«Ai miei tempi il capitano si cambiava a ogni marea», dice il Guardiano: e i ribelli cambiano {A}."]
-      } },
-    "Pinguino Fuori Rotta": { tag: "",
-      bonaccia: {
-        ok: ["Il Pinguino cerca il Polo e spinge la nave a nuoto: si riparte e {A} si gode l'aria in faccia.",
-          "Il Pinguino si stende sulla fronte di {A} come una borsa del ghiaccio: passa il caldo e torna il vento."],
-        scappa: ["Il Pinguino vede passare un iceberg: ci salta sopra e saluta {A} con l'ala. ¦ Era la sua fermata."],
-        ferito: ["Il Pinguino guida tutti verso il Polo: si riparte di corsa e a {A} viene un raffreddore da ghiacciaio."],
-        male: ["Il Pinguino porta {A} a conoscere i parenti: mille amici in frac al Polo Sud e nessuna voglia di tornare."]
-      },
-      ammutinamento: {
-        ok: ["Il Pinguino scivola di pancia sul ponte come una palla da bowling: i ribelli cadono tutti e {A} ride.",
-          "Il Pinguino si mette in frac accanto a {A} e fissa i ribelli serissimo: chiedono scusa uno alla volta."],
-        scappa: ["I ribelli promettono al Pinguino un frigorifero tutto suo: passa con loro e {A} resta al caldo."],
-        ferito: ["Il Pinguino tira colpi d'ala ai ribelli: loro li schivano tutti, il naso di {A} no."],
-        male: ["I ribelli chiedono al Pinguino chi deve comandare: sceglie chi ha le sardine e {A} finisce a mollo."]
-      } },
-    "Otaria Giocoliera": { tag: "r",
-      bonaccia: {
-        ok: ["L'Otaria si tuffa e spinge la nave col naso come fosse una palla: si riparte e {A} rifiorisce.",
-          "L'Otaria fa il suo numero migliore solo per {A}, con inchino finale: si ride e arriva il vento."],
-        scappa: ["Passa un circo galleggiante: l'Otaria salta a bordo col suo pallone e saluta {A} applaudendo."],
-        ferito: ["L'Otaria lancia palline per far ridere: una rimbalza sull'albero e lascia a {A} un bernoccolo."],
-        male: ["{A} imita l'Otaria con la palla sul naso, cammina all'indietro e finisce sul traghetto per casa."]
-      },
-      ammutinamento: {
-        ok: ["L'Otaria ruba i cappelli dei ribelli e ci fa la giocoliera: per riaverli obbediscono a {A}.",
-          "L'Otaria fa roteare sul naso il cartello di protesta: tutti applaudono, rivolta finita e {A} ride."],
-        scappa: ["I ribelli offrono all'Otaria un secchio di aringhe al giorno: cambia pista e saluta {A} con la pinna."],
-        ferito: ["L'Otaria tira una codata ai ribelli, che si abbassano: la coda bagnata arriva in faccia a {A}."],
-        male: ["L'Otaria, per un'aringa in più, vota coi ribelli: {A} finisce a mollo. ¦ Au au."]
       } },
     "Pirata che Non Dorme Mai": { tag: "",
       bonaccia: {
@@ -2330,21 +2598,6 @@ window.SG_ASTA_PIRATI = {
         ferito: ["L'Insonne suona la campanella a ogni complotto: i ribelli si arrendono, {A} ha mal di testa."],
         male: ["L'Insonne tiene sveglio tutto l'equipaggio a chiacchiere: per esasperazione mettono {A} a mollo."]
       } },
-    "Giardiniera di Alghe": { tag: "",
-      bonaccia: {
-        ok: ["La Giardiniera intreccia le alghe in una corda: i delfini la tirano e {A} mangia un'insalatina.",
-          "La Giardiniera fa a {A} un impacco di alghe fresche: la testa smette di bollire e si rema."],
-        scappa: ["La Giardiniera scopre una foresta di alghe rarissime: si tuffa con l'annaffiatoio e saluta {A}."],
-        ferito: ["La Giardiniera dà a {A} un cappello di alghe contro il sole: si riparte, ma la testa resta verde."],
-        male: ["La Giardiniera mostra a {A} il suo orto in fondo alla baia: si sta troppo bene per tornare."]
-      },
-      ammutinamento: {
-        ok: ["La Giardiniera offre ai ribelli polpette di alghe: piacciono talmente che diventano fedeli a {A}.",
-          "La Giardiniera lega i ribelli con le alghe mentre discutono: {A} beve la tisana senza fretta."],
-        scappa: ["I ribelli calpestano le piantine nel secchio: la Giardiniera se ne va a coltivare altrove. Ciao {A}."],
-        ferito: ["La Giardiniera lancia alghe viscide ai ribelli, ma ne finisce una in faccia a {A}: odora di pesce."],
-        male: ["La Giardiniera dice che il comando va potato: i ribelli applaudono e {A} finisce a mollo."]
-      } },
     "Sarta delle Bandiere": { tag: "",
       bonaccia: {
         ok: ["La Sarta cuce tutte le lenzuola in una vela gigante: basta un soffio, si parte e {A} rifiorisce.",
@@ -2359,51 +2612,6 @@ window.SG_ASTA_PIRATI = {
         scappa: ["I ribelli ordinano alla Sarta una bandiera tutta loro: passa con loro e lascia a {A} un calzino bucato."],
         ferito: ["La Sarta agita l'ago contro i ribelli, che si scansano: la puntura sul sedere è per {A}."],
         male: ["La Sarta ricama la bandiera dei ribelli col nome di un altro capitano: {A} scende al molo. ¦ Bel punto."]
-      } },
-    "Poeta di Bordo": { tag: "",
-      bonaccia: {
-        ok: ["Il Poeta sospira tanto forte sulla bonaccia che i sospiri gonfiano la vela: {A} rifiorisce.",
-          "Il Poeta scrive quattro versi su {A}, bruttissimi e sinceri: si ride fino alle lacrime e torna il vento."],
-        scappa: ["Il Poeta vede la luna sopra un'isola deserta, dice che è la sua musa e scende, mollando {A}."],
-        ferito: ["Il Poeta, senza carta, scrive l'ode al vento sulla fronte di {A}: si riparte con la faccia blu."],
-        male: ["Il Poeta recita la poesia sul ritorno a casa: {A} singhiozza, gira la prua e ci va davvero."]
-      },
-      ammutinamento: {
-        ok: ["Il Poeta minaccia di leggere il suo poema intero: i ribelli tornano di corsa da {A}. ¦ Ottanta canti.",
-          "Il Poeta fa una rima col nome di ogni ribelle: nessuno gliel'aveva mai fatta, si sciolgono per {A}."],
-        scappa: ["I ribelli dicono al Poeta che i suoi versi sono stupendi: mai successo! Passa con loro e lascia {A}."],
-        ferito: ["Il Poeta brandisce la penna d'oca contro i ribelli e la infila nel naso di {A}."],
-        male: ["Il Poeta trova più musicale il nome del capo ribelle: vota per lui e {A} finisce a mollo."]
-      } },
-    "Animatore Turistico": { tag: "r",
-      bonaccia: {
-        ok: ["L'Animatore fa fare acquagym con i remi a tutti: la nave vola e {A} ritrova il sorriso.",
-          "«Su le mani!»: cento ola dell'Animatore muovono l'aria, la vela si gonfia e {A} balla."],
-        scappa: ["Lo chiama un villaggio vacanze: l'Animatore canta la sigla finale, manda un bacio a {A} e parte."],
-        ferito: ["L'Animatore trascina {A} nel ballo del qua-qua sul ponte rovente: si riparte, coi piedi scottati."],
-        male: ["L'Animatore iscrive {A} al torneo di bocce sull'isola: prima partita vinta, nave dimenticata."]
-      },
-      ammutinamento: {
-        ok: ["L'Animatore organizza il karaoke: il capo dei ribelli canta e la rivolta diventa festa per {A}.",
-          "L'Animatore divide i ribelli in squadre per la caccia alla ciabatta: si scordano di ribellarsi a {A}."],
-        scappa: ["L'Animatore, fischiato dai ribelli, ripiega il cappellino e lascia {A} senza il gioco aperitivo."],
-        ferito: ["L'Animatore coinvolge {A} nel tiro alla fune coi ribelli: vince la pace, ma le mani bruciano."],
-        male: ["L'Animatore mette ai voti il tuffo del capitano: applausi, palette col dieci e {A} a mollo."]
-      } },
-    "Tacchino da Guardia": { tag: "",
-      bonaccia: {
-        ok: ["Il Tacchino fa la ruota e sbatte le ali così forte che la vela si gonfia: {A} si mette a ballare.",
-          "Il Tacchino fa il verso al vento finché quello, per protesta, soffia: {A} scatta in piedi."],
-        scappa: ["Il Tacchino sente che si avvicina Natale, guarda {A} di sbieco e nuota via verso un'isola."],
-        ferito: ["Il Tacchino sveglia {A} a beccate sul naso: la nave riparte, ma il naso diventa un pomodoro."],
-        male: ["Il Tacchino non riconosce {A} senza cappello e sbarra la passerella. ¦ Si va al bar."]
-      },
-      ammutinamento: {
-        ok: ["Il Tacchino si gonfia e gorgoglia davanti a {A}: i ribelli si arrampicano tutti sull'albero.",
-          "Il Tacchino insegue il capo dei ribelli in cerchio finché quello chiede pace a {A}."],
-        scappa: ["Il Tacchino, sentendo i ribelli parlare di arrosto, decide che {A} se la cava da sé."],
-        ferito: ["Il Tacchino, in modalità allarme, becca anche {A} sulle chiappe: stasera si cena in piedi."],
-        male: ["Il Tacchino passa ai ribelli, che hanno più mangime: insegue {A} fino in mare."]
       } },
     "Stagista Pirata": { tag: "",
       bonaccia: {
@@ -2420,6 +2628,36 @@ window.SG_ASTA_PIRATI = {
         ferito: ["Lo Stagista lancia cartelline contro i ribelli: la più grossa prende in testa {A}."],
         male: ["Lo Stagista conta i voti della rivolta, si confonde e fa vincere il cuoco: {A} finisce a mollo."]
       } },
+    "Spia della Marina": { tag: "",
+      bonaccia: {
+        ok: ["La Spia scopre dai dispacci dove soffia il vento della Marina: ci si infila e {A} fischietta dalla gioia.",
+          "La Spia tira fuori la borraccia segreta del Commodoro Pennacchio: limonata gelata per {A}, e si rema."],
+        scappa: ["La Spia riceve un messaggio cifrato: nuova missione. Si mette i baffi finti e lascia {A}."],
+        ferito: ["La Spia butta talco sulla nave per travestirla da nuvola: si riparte, ma {A} non smette di tossire."],
+        male: ["La Spia consegna a {A} un tesserino della Marina: scrivania, caffè e niente più mare."]
+      },
+      ammutinamento: {
+        ok: ["La Spia ha il fascicolo di ogni ribelle: ne legge uno ad alta voce e tutti si scusano con {A}.",
+          "La Spia si traveste da ribelle e propone di lavare il ponte: la seguono tutti, {A} approva."],
+        scappa: ["I ribelli scoprono il distintivo della Spia: lei scappa a nuoto e fa ciao a {A}."],
+        ferito: ["La Spia confonde i ribelli con un fumogeno: {A} esce verde come un pisello."],
+        male: ["La Spia fa rapporto: arriva la Marina e {A} si accomoda a bordo, tra divano e biscotti."]
+      } },
+    "Pirata con la Barba Lunghissima": { tag: "",
+      bonaccia: {
+        ok: ["Il Pirata stende la barba come vela di scorta: la brezza ci si infila e {A} torna a sorridere.",
+          "{A} dorme male dal caldo: il Pirata offre la barba come cuscino, un pisolino e si riparte."],
+        scappa: ["La barba s'impiglia in un traghetto di passaggio: il Pirata va con lui e saluta {A} con la mano."],
+        ferito: ["Il Pirata sventola la barba per fare vento: ci resta dentro una briciola che va dritta nel naso di {A}."],
+        male: ["Il Pirata porta {A} dal barbiere del porto: ci vogliono tre settimane, e la gara continua."]
+      },
+      ammutinamento: {
+        ok: ["I ribelli si avventano e inciampano nella barba: {A} ci fa un bel nodo e li tiene lì finché si calmano.",
+          "Il Pirata tira fuori dalla barba le caramelle dimenticate: i ribelli si leccano le dita e perdonano {A}."],
+        scappa: ["I ribelli vogliono tagliargli la barba: il Pirata la arrotola, saluta {A} e si mette in salvo."],
+        ferito: ["La barba del Pirata, sventolata contro i ribelli, fa il solletico a {A} fino al singhiozzo."],
+        male: ["I ribelli fanno del Pirata con la Barba il capo: {A} si tuffa e nuota fino a una boa con sdraio."]
+      } },
     "Pirata col Mal di Mare": { tag: "",
       bonaccia: {
         ok: ["Col mare piatto il Pirata col Mal di Mare sta benone: rema per dieci, si riparte e {A} respira.",
@@ -2435,21 +2673,6 @@ window.SG_ASTA_PIRATI = {
         ferito: ["Il Pirata, col capogiro, si appoggia a {A} in mezzo ai ribelli: ruzzolone e ginocchio sbucciato."],
         male: ["Il Pirata sostiene che coi ribelli si naviga più liscio: il suo voto è decisivo e {A} finisce a mollo."]
       } },
-    "Granchio": { tag: "",
-      bonaccia: {
-        ok: ["Il Granchio pizzica un dito a {A}: fine della pennichella, si salta ai remi e si riparte.",
-          "Il Granchio sventola {A} con due chele, poi taglia il filo che tiene la vela arrotolata: si riparte."],
-        scappa: ["Il Granchio non ne può più del mare piatto: va di lato fino al bordo, fa ciao a {A} e plop."],
-        ferito: ["Il Granchio dà la sveglia a {A} pizzicando il naso: si riparte, con un naso rosso a pallina."],
-        male: ["Il Granchio porta {A} alla sua spiaggia: sabbia tiepida, ombra e nessuna voglia di ripartire."]
-      },
-      ammutinamento: {
-        ok: ["Il Granchio si infila nello stivale del capo dei ribelli: salta, urla e chiede scusa a {A}.",
-          "Il Granchio, in piedi davanti a {A}, alza le chele: i ribelli fanno un passo indietro."],
-        scappa: ["Troppi piedi che pestano: il Granchio saluta {A} con la chela e si tuffa verso uno scoglio quieto."],
-        ferito: ["Il Granchio pizzica a caso nella mischia e prende {A} sul sedere: stasera si cena in piedi."],
-        male: ["Il Granchio taglia la corda della scialuppa dove {A} schiaccia un pisolino. ¦ Buon viaggio."]
-      } },
     "Gallina di Bordo": { tag: "",
       bonaccia: {
         ok: ["La Gallina fa un uovo ancora caldo: {A} se lo mangia, ritrova la forza e si rimette ai remi.",
@@ -2464,21 +2687,6 @@ window.SG_ASTA_PIRATI = {
         scappa: ["I ribelli parlano di brodo e la Gallina, che non è scema, saluta {A} e prende il volo."],
         ferito: ["La Gallina, agitata dalla lite, si rifugia sulla faccia di {A}: piume in bocca e graffietti."],
         male: ["I ribelli promettono granturco ogni mattina e la Gallina vota per loro: {A} finisce a mollo."]
-      } },
-    "Pesce Rosso": { tag: "",
-      bonaccia: {
-        ok: ["Il Pesce Rosso si agita nella boccia sempre verso sinistra: lì c'è vento, si riparte e {A} si riprende.",
-          "Ogni tre secondi il Pesce Rosso si stupisce di vedere {A}: a forza di ridere tornano le forze, poi il vento."],
-        scappa: ["Il Pesce Rosso salta dalla boccia e si butta in mare aperto: {A} resta col barattolo del mangime."],
-        ferito: ["{A} soffia sulla vela con la bocca a pesce, come il Pesce Rosso: si riparte, ma le guance fanno male."],
-        male: ["A furia di guardare il Pesce Rosso girare in tondo, {A} torna a casa ad aprire un acquario."]
-      },
-      ammutinamento: {
-        ok: ["«E il Pesce Rosso chi lo nutre?» I ribelli abbassano la testa e tornano agli ordini di {A}.",
-          "Il Pesce Rosso si è addormentato: {A} fa «sst», i ribelli protestano sottovoce e poi lasciano perdere."],
-        scappa: ["I ribelli offrono al Pesce Rosso un castello da mettere nella boccia: passa con loro e {A} saluta."],
-        ferito: ["{A} brandisce la boccia del Pesce Rosso contro i ribelli e se la rovescia in testa: alghe nei capelli."],
-        male: ["I ribelli eleggono capitano il Pesce Rosso: {A} si arrende e va a casa. ¦ Durerà tre secondi."]
       } },
     "Pirata che Non Sa Nuotare": { tag: "",
       bonaccia: {
@@ -2510,21 +2718,6 @@ window.SG_ASTA_PIRATI = {
         ferito: ["Il Passeggero sbatte la valigia per farsi sentire sui ribelli: cade sul piede di {A}."],
         male: ["Il Passeggero paga i pasti ai ribelli, che scelgono un capitano nuovo: {A} finisce a mollo."]
       } },
-    "Bradipo": { tag: "",
-      bonaccia: {
-        ok: ["Il Bradipo dorme sul timone e lo gira piano: in un'ora trova la brezza e {A} si sveglia in forma.",
-          "Il Bradipo sbadiglia così a lungo che {A} si addormenta: fatta la pennica, il vento è tornato."],
-        scappa: ["Il Bradipo decide di cambiare albero, ci mette tre ore, saluta {A} e va su una nave con le foglie."],
-        ferito: ["Il Bradipo soffia sulla vela un soffietto lentissimo: parte, ma la nuca di {A} intanto è arrostita."],
-        male: ["Il Bradipo propone di aspettare il vento in amaca su un'isola: {A} prova, e non si alza più."]
-      },
-      ammutinamento: {
-        ok: ["Il Bradipo alza la zampa per parlare: i ribelli aspettano due ore, poi vanno a letto. {A} vince.",
-          "Il Bradipo abbraccia il capo dei ribelli e non lo molla: per liberarsi il capo giura fedeltà a {A}."],
-        scappa: ["Il Bradipo trova la rivolta troppo movimentata: se ne va adagio e saluta {A} con mezza zampa."],
-        ferito: ["Il Bradipo cade dall'albero, lentamente ma addosso a {A}: collo storto e tanto pelo in bocca."],
-        male: ["I ribelli eleggono il Bradipo, che ci mette un'ora a dire sì: intanto {A} nuota verso un peschereccio."]
-      } },
     "Gatto di Bordo": { tag: "",
       bonaccia: {
         ok: ["Il Gatto si acciambella sulla pancia di {A} e fa le fusa: dopo il pisolino tornano le forze e il vento.",
@@ -2539,21 +2732,6 @@ window.SG_ASTA_PIRATI = {
         scappa: ["I ribelli aprono una scatoletta di tonno: il Gatto passa con loro senza nemmeno guardare {A}."],
         ferito: ["Il Gatto salta addosso ai ribelli usando come trampolino la faccia di {A}: graffi sul naso."],
         male: ["Il Gatto ha una regola: quello che sta sul bordo va giù. Sul bordo c'è {A}: splash."]
-      } },
-    "Lumaca di Mare": { tag: "",
-      bonaccia: {
-        ok: ["La Lumaca striscia tutta la notte sotto la nave e la unge di bava: si scivola via e {A} ritrova le forze.",
-          "La Lumaca si addormenta sul palmo di {A}: tanta calma, poi il sorriso, poi anche il vento."],
-        scappa: ["La Lumaca se ne va: l'addio dura tre giorni e a {A} resta il braccio stanco di salutare."],
-        ferito: ["Si riparte di colpo, ma {A} scivola sulla bava della Lumaca: botta al fondoschiena."],
-        male: ["{A} impara la calma dalla Lumaca, si stende su uno scoglio e non ha più fretta di niente."]
-      },
-      ammutinamento: {
-        ok: ["La Lumaca lascia una scia sul ponte: i ribelli partono alla carica, scivolano tutti e {A} ride.",
-          "I ribelli si incantano a guardare la Lumaca che va verso {A}: dopo tre ore hanno scordato la protesta."],
-        scappa: ["I ribelli promettono lattuga fresca: la Lumaca passa con loro, lentissima, sotto il naso di {A}."],
-        ferito: ["{A} prova a lanciare la Lumaca sul capo ribelle, ma non si stacca: bava fino al gomito."],
-        male: ["Dopo tre ore la Lumaca consegna il suo voto: è per i ribelli e {A} finisce a mollo."]
       } },
     "Topo della Stiva": { tag: "",
       bonaccia: {
@@ -2585,81 +2763,6 @@ window.SG_ASTA_PIRATI = {
         ferito: ["Il pirata, al buio tra i ribelli, pesta {A} con tutta la scarpa: piede a melanzana."],
         male: ["I ribelli promettono al pirata una lampada sempre accesa: lui vota con loro e {A} finisce a mollo."]
       } },
-    "Spaventapasseri col Tricorno": { tag: "",
-      bonaccia: {
-        ok: ["Lo Spaventapasseri tiene lontani i gabbiani ladri di panini: {A} mangia, rifiorisce e torna il vento.",
-          "{A} si sfoga tutta la notte con lo Spaventapasseri, che non interrompe mai: al mattino, forze e vento."],
-        scappa: ["Un contadino di passaggio riconosce lo Spaventapasseri e se lo riporta al campo: {A} saluta il tricorno."],
-        ferito: ["{A} dorme usando lo Spaventapasseri come cuscino: si riparte, ma con la paglia su per il naso."],
-        male: ["{A} copia lo Spaventapasseri, braccia aperte sul molo a prender fresco: la nave riparte senza. ¦ Che posa."]
-      },
-      ammutinamento: {
-        ok: ["Lo Spaventapasseri col tricorno calato sembra il Commodoro: i ribelli corrono a pulire e {A} ride.",
-          "Al buio i ribelli scambiano lo Spaventapasseri per un gigante col cappello: tutti a letto e {A} comanda."],
-        scappa: ["I ribelli offrono allo Spaventapasseri un cappello con la piuma: va a fare la guardia a loro. Ciao {A}."],
-        ferito: ["Lo Spaventapasseri, agitato contro i ribelli, perde nuvole di paglia: {A} starnutisce senza fine."],
-        male: ["I ribelli vogliono capitano lo Spaventapasseri, che non dà mai ordini: {A} va a casa a fare l'orto."]
-      } },
-    "Manichino in Divisa": { tag: "",
-      bonaccia: {
-        ok: ["La giacca del Manichino, issata sull'albero, prende il primo soffio: si riparte e {A} sta benone.",
-          "{A} si sfoga col Manichino, che dà sempre ragione: torna la fiducia e poi pure il vento."],
-        scappa: ["Una nave di passaggio scambia il Manichino per un ammiraglio e se lo porta via: {A} fa il saluto militare."],
-        ferito: ["{A} sfida il Manichino a chi sta più fermo sotto il sole: perde e si riparte col torcicollo."],
-        male: ["{A} si scambia i vestiti col Manichino per stare al fresco: la ciurma saluta il Manichino e riparte."]
-      },
-      ammutinamento: {
-        ok: ["{A} dà al Manichino una voce grossa da dietro la tenda: i ribelli corrono a lavare il ponte.",
-          "Il Manichino ascolta ogni protesta senza battere ciglio: i ribelli si stufano e {A} comanda ancora."],
-        scappa: ["I ribelli eleggono il Manichino loro mascotte e se lo portano in spalla: {A} saluta la divisa."],
-        ferito: ["Il Manichino, urtato dai ribelli, cade rigido addosso a {A}: testata di legno, e si sentono gli uccellini."],
-        male: ["I ribelli eleggono capitano il Manichino, che non protesta mai: {A} scende con la valigia."]
-      } },
-    "Riccio di Mare": { tag: "",
-      bonaccia: {
-        ok: ["Il Riccio rotola sulle corde annodate e le pettina con le spine: vela su e {A} fa festa.",
-          "Il Riccio buca il tappo di un barilotto di limonata nascosto: {A} beve, si riprende e si rema."],
-        scappa: ["Sul ponte fa troppo caldo: il Riccio rotola oltre il bordo senza nemmeno guardare {A}. ¦ Spinoso."],
-        ferito: ["{A} si siede sul Riccio e strilla così forte che la vela si gonfia: si riparte, ma in piedi."],
-        male: ["Il Riccio buca il canotto del pisolino: {A} si ritrova su uno scoglio al sole, e ci sta benone."]
-      },
-      ammutinamento: {
-        ok: ["Il Riccio si piazza sulla sedia del capo ribelle: un urlo, un salto e il comando torna a {A}.",
-          "I ribelli assaltano la cabina di {A}, ma c'è il Riccio sullo zerbino: ci ripensano e vanno a cena."],
-        scappa: ["Il Riccio, di carattere spinoso, litiga con tutti e rotola in mare salutando appena {A}."],
-        ferito: ["Il Riccio viene lanciato contro i ribelli ma torna indietro: {A} ha il palmo a puntini."],
-        male: ["Il Riccio buca tutti i materassini, i ribelli danno la colpa a {A}, che va in acqua."]
-      } },
-    "Bambino di Sei Anni": { tag: "",
-      bonaccia: {
-        ok: ["Il Bambino soffia nella girandola finché parte il vento: {A} si alza, batte le mani e si riprende.",
-          "Il Bambino offre a {A} metà merenda e un disegno: forza e sorriso tornano, si rema e si riparte."],
-        scappa: ["Il Bambino sente la voce della mamma che chiama per la cena, fa ciao a {A} e corre a casa."],
-        ferito: ["Il Bambino gioca a fare il barbiere a {A} per passare il tempo: torna il vento, la frangetta no."],
-        male: ["Il Bambino sfida {A} a nascondino sull'isola: è così divertente che il tesoro non interessa più."]
-      },
-      ammutinamento: {
-        ok: ["Il Bambino chiede ai ribelli «perché?» trecento volte: si arrendono per sfinimento e {A} comanda.",
-          "Il Bambino fa gli occhioni e dice che {A} è il suo eroe: i ribelli si sciolgono come burro."],
-        scappa: ["I ribelli gridano troppo: il Bambino si tappa le orecchie, saluta {A} e torna dalla mamma."],
-        ferito: ["Il Bambino rovescia il secchiello sui ribelli e sbaglia mira: sabbia nelle mutande di {A}."],
-        male: ["Il Bambino ha deciso che il nuovo capitano è il suo peluche: i ribelli approvano e {A} va a mollo."]
-      } },
-    "Nonno che Dorme": { tag: "r",
-      bonaccia: {
-        ok: ["Il Nonno russa così forte che la vela si gonfia: si riparte e {A}, col venticello, torna in forma.",
-          "Il Nonno apre un occhio, pesca una caramella dal pigiama e la regala a {A}: tornano forze e vento."],
-        scappa: ["Il Nonno si sveglia, si ricorda del torneo di bocce e se ne va in barca: {A} fissa la poltrona vuota."],
-        ferito: ["{A} schiaccia un pisolino al sole accanto al Nonno: si riparte, ma col naso color aragosta."],
-        male: ["{A} si appisola sotto la coperta del Nonno e si sveglia a caccia finita. ¦ Che dormita."]
-      },
-      ammutinamento: {
-        ok: ["Gli urli svegliano il Nonno: agita la ciabatta, i ribelli filano a letto senza cena e {A} comanda.",
-          "Il Nonno ordina nel sonno «Lavate il ponte!»: i ribelli obbediscono per abitudine e {A} gongola."],
-        scappa: ["I ribelli offrono al Nonno un'amaca tra due palme: ci va subito e saluta {A} con uno sbadiglio."],
-        ferito: ["Il Nonno si sveglia di colpo, scambia {A} per un ribelle e tira la ciabatta. Centro in fronte."],
-        male: ["Il Nonno, mezzo nel sonno, dà ragione ai ribelli: {A} finisce a mollo. ¦ Poi si gira sul fianco."]
-      } },
     "Pirata Sempre in Pausa Pranzo": { tag: "",
       bonaccia: {
         ok: ["La pausa pranzo finisce giusto ora: il Pirata, sazio, rema come un treno e {A} rifiorisce.",
@@ -2674,51 +2777,6 @@ window.SG_ASTA_PIRATI = {
         scappa: ["I ribelli promettono secondo e dolce: il Pirata passa con loro, lasciando a {A} le croste."],
         ferito: ["Il Pirata mangia mentre si litiga e lascia la forchetta sulla sedia di {A}. Ahi."],
         male: ["I ribelli calano {A} in mare mentre il Pirata mangia: lui chiede solo se qualcuno ha il sale."]
-      } },
-    "Cugino che Sa Tutto": { tag: "",
-      bonaccia: {
-        ok: ["Il Cugino spiega come si fa il vento: sbuffano tutti così forte che la vela si gonfia e {A} ride.",
-          "Il Cugino sostiene che coi fichi si guarisce tutto: {A} ne mangia uno, sta meglio e si riprende il largo."],
-        scappa: ["«Ho un amico col motoscafo», dice il Cugino, e va a chiamarlo. {A} aspetta ancora."],
-        ferito: ["Il Cugino fa fischiare {A} per ore per chiamare il vento: arriva, ma le labbra restano a canotto."],
-        male: ["Il Cugino giura che l'isola si raggiunge a nuoto: {A} parte e ci arriva. Peccato sia quella sbagliata."]
-      },
-      ammutinamento: {
-        ok: ["Il Cugino spiega ai ribelli il diritto marittimo per tre ore: si addormentano e {A} comanda.",
-          "Il Cugino sa già come va a finire un ammutinamento: parla tanto che i ribelli preferiscono {A}."],
-        scappa: ["Il volantino dei ribelli ha un errore: il Cugino va a correggerlo e non torna più. Ciao {A}."],
-        ferito: ["Il Cugino mostra una mossa di difesa e crolla su {A}, che ora zoppica con stile."],
-        male: ["Il Cugino convince i ribelli di saper fare il capitano meglio: {A} scende e applaude dall'acqua."]
-      } },
-    "Tartaruga di Cent'Anni": { tag: "",
-      bonaccia: {
-        ok: ["La Tartaruga ricorda la bonaccia del 1924: c'è una corrente lì sotto. {A} ci arriva e rifiorisce.",
-          "La Tartaruga porta {A} sul guscio a fare il bagno: che refrigerio, poi si riparte."],
-        scappa: ["La Tartaruga va al raduno delle compagne di scuola: saluta {A} e promette di tornare tra cinquant'anni."],
-        ferito: ["La Tartaruga fa da timone con la zampa, piano piano: parte la nave, ma il naso di {A} si cuoce."],
-        male: ["La Tartaruga porta {A} alla sua spiaggia segreta: così comoda che di tesori non si parla più."]
-      },
-      ammutinamento: {
-        ok: ["La Tartaruga racconta ai ribelli tutti i loro antenati puniti: ascoltano muti e obbediscono a {A}.",
-          "La Tartaruga fa da muro davanti a {A}: i ribelli battono le nocche sul guscio e rinunciano."],
-        scappa: ["La Tartaruga, a cent'anni, di urla ne ha abbastanza: si infila in mare e saluta {A} a modo suo."],
-        ferito: ["La Tartaruga si ritira nel guscio durante la rissa e {A} ci inciampa sopra: ginocchio a palla."],
-        male: ["La Tartaruga ha cent'anni e dice che si è sempre votato: si vota, e {A} finisce a mollo."]
-      } },
-    "Zanzara": { tag: "",
-      bonaccia: {
-        ok: ["La Zanzara punge il sedere dei marinai, che remano come matti per scappare: si riparte e {A} torna in forma.",
-          "{A} dà la caccia alla Zanzara per tutto il ponte: passa il malumore e intanto arriva il vento."],
-        scappa: ["La Zanzara sente profumo di turisti su una spiaggia e lascia {A} senza ronzio. ¦ Che pace."],
-        ferito: ["La Zanzara sveglia tutti e si riparte, ma l'ultima puntura è sul naso di {A}, ora enorme."],
-        male: ["Per sfuggire alla Zanzara, {A} si tuffa e nuota fino a casa, sotto la zanzariera. ¦ Finalmente."]
-      },
-      ammutinamento: {
-        ok: ["La Zanzara passa la notte nella cabina dei ribelli: al mattino, senza sonno, si arrendono a {A}.",
-          "La Zanzara punge il capo ribelle sul sedere a metà discorso: ridono tutti e {A} comanda ancora."],
-        scappa: ["I ribelli sono in tanti e senza zanzariera: la Zanzara passa da loro. {A} si gratta di nostalgia."],
-        ferito: ["La Zanzara sbaglia bersaglio e punge {A} sulla palpebra: ora fa l'occhiolino a tutti."],
-        male: ["«Comanda chi schiaccia la Zanzara!» {A} la manca trenta volte e va a fare il bagno. ¦ Bzzz."]
       } },
     "Capra di Bordo": { tag: "",
       bonaccia: {
@@ -2735,21 +2793,6 @@ window.SG_ASTA_PIRATI = {
         ferito: ["La Capra incorna i ribelli con tanto entusiasmo che al secondo giro becca il sedere di {A}."],
         male: ["La Capra dà una testata a {A}, che vola in acqua: i ribelli promuovono la Capra. ¦ Beee."]
       } },
-    "Polena di Legno": { tag: "",
-      bonaccia: {
-        ok: ["{A} fa il bagno e si aggrappa alla Polena, che ride per il solletico: la nave scatta avanti.",
-          "Siesta all'ombra dei riccioloni della Polena: {A} si sveglia in forma e nella vela c'è vento."],
-        scappa: ["La Polena si stacca dalla prua e galleggia fino a un museo. A {A} resta il buco."],
-        ferito: ["La Polena, dondolata per far vento, piomba sull'alluce di {A}: si parte, ma a saltelli."],
-        male: ["{A} si aggrappa alla Polena per un bagno: la corrente porta la coppia a un bar sulla spiaggia."]
-      },
-      ammutinamento: {
-        ok: ["La Polena fissa i ribelli coi suoi occhioni senza mai battere le ciglia: tornano tutti da {A}.",
-          "I ribelli tirano le scarpe: la Polena fa da scudo e le scarpe tornano indietro. {A} non ha un graffio."],
-        scappa: ["I ribelli usano la Polena come attaccapanni: offesa, si butta a galla e molla pure {A}."],
-        ferito: ["La Polena cade in mezzo alla lite e centra la fronte di {A}: bernoccolo grosso come un limone."],
-        male: ["I ribelli mettono la Polena al comando: non parla e non sbaglia. {A} va a mollo."]
-      } },
     "Pirata col Singhiozzo": { tag: "",
       bonaccia: {
         ok: ["Il pirata singhiozza così forte che la vela si gonfia a scatti: {A} ride, rinasce e si va.",
@@ -2764,36 +2807,6 @@ window.SG_ASTA_PIRATI = {
         scappa: ["I ribelli provano a curargli il singhiozzo con lo spavento: troppo! Se ne va e lascia {A} a ridere."],
         ferito: ["Il pirata difende la cabina con la scopa, singhiozza e il manico centra la fronte di {A}."],
         male: ["Si vota per tenere {A}: il pirata prova a dire «sì», esce solo «hic» e per un voto si finisce a mollo."]
-      } },
-    "Cozza Attaccata allo Scafo": { tag: "",
-      bonaccia: {
-        ok: ["{A} copia la Cozza e si appiccica all'ombra dello scafo, coi piedi in acqua: fresco, forze e vento.",
-          "La Cozza spruzza un getto d'acqua dritto in faccia a {A}: sveglia di colpo, si riparte di buon umore."],
-        scappa: ["La Cozza vede uno scoglio pieno di cozze simpatiche e si trasferisce: {A} non la rivede più."],
-        ferito: ["{A} si sporge a chiedere consiglio alla Cozza: la nave riparte di colpo e il mento batte sul bordo."],
-        male: ["{A} si tuffa ad ammirare la Cozza da vicino e intanto la nave riparte. ¦ Che bella vista."]
-      },
-      ammutinamento: {
-        ok: ["La Cozza non molla lo scafo da anni e non ha mai chiesto ferie: i ribelli si vergognano davanti a {A}.",
-          "{A} fa come la Cozza e si incolla al timone: dopo un'ora di tira tira i ribelli si arrendono."],
-        scappa: ["I ribelli offrono alla Cozza una nave nuova di zecca: si stacca per la prima volta in vita sua e lascia {A}."],
-        ferito: ["{A} prova a staccare la Cozza per lanciarla ai ribelli: tira, tira e finisce col sedere per terra."],
-        male: ["Serviva il voto della Cozza, ma non apre bocca: vincono i ribelli e {A} finisce a mollo. ¦ Muta."]
-      } },
-    "Medusa nel Secchio": { tag: "",
-      bonaccia: {
-        ok: ["La Medusa sbatte nel secchio sempre dalla stessa parte: c'è corrente, si rema là e {A} respira.",
-          "Di notte la Medusa si illumina piano come una lucina: {A} si calma, dorme e si sveglia col vento."],
-        scappa: ["La Medusa salta dal secchio appena vede un'altra medusa: colpo di fulmine, e a {A} tocca un secchio vuoto."],
-        ferito: ["{A} si mette il secchio in testa contro il sole, scordando chi c'era dentro: nuca che pizzica."],
-        male: ["{A} si tuffa a recuperare la Medusa e la segue fino a un'isola così bella che non riparte più."]
-      },
-      ammutinamento: {
-        ok: ["{A} dondola il secchio della Medusa davanti ai ribelli: indietreggiano tutti e la rivolta finisce.",
-          "La Medusa brilla nel buio della stiva: i ribelli credono a un occhio magico e giurano fedeltà a {A}."],
-        scappa: ["I ribelli offrono alla Medusa un acquario con le alghe: cambia casa e al secchio di {A} non torna più."],
-        ferito: ["La Medusa schizza fuori contro i ribelli e sbaglia mira: puntura sul ginocchio di {A}."],
-        male: ["I ribelli mettono {A} e la Medusa sulla stessa barchetta, rotta verso casa. ¦ Buona compagnia."]
       } },
     "Pirata Raffreddato": { tag: "",
       bonaccia: {
@@ -2810,51 +2823,6 @@ window.SG_ASTA_PIRATI = {
         ferito: ["Il Raffreddato starnutisce addosso ai ribelli e pure a {A}: naso rosso come un peperone."],
         male: ["Nessuno capisce «Sto con voi» detto col naso tappato: i ribelli festeggiano e {A} scende a mollo."]
       } },
-    "Turista con la Valigia": { tag: "",
-      bonaccia: {
-        ok: ["La Turista apre la valigia: ventilatore a pile, panini, phon. {A} mangia e la vela si gonfia.",
-          "Nella valigia c'è un materassino gonfiabile: la Turista ci mette {A}, che si riposa e riparte felice."],
-        scappa: ["La Turista vede un'isola segnata con tre stelle sulla guida: saluta {A}, valigia in testa, e nuota."],
-        ferito: ["La Turista fa una foto a {A} col flash al sole per la guida: si riparte, con puntini negli occhi."],
-        male: ["La Turista prenota a {A} un pacchetto tutto incluso sull'isola: difficile rinunciare a quel buffet."]
-      },
-      ammutinamento: {
-        ok: ["La Turista tira fuori dalla valigia i souvenir per i ribelli: tutti amici e brindisi a {A}.",
-          "La Turista fotografa i ribelli mentre urlano: per non finire sull'album, tornano buoni con {A}."],
-        scappa: ["«Non è nella guida», dice la Turista della rivolta: chiude la valigia e saluta {A} dalla zattera."],
-        ferito: ["La Turista sventola la valigia contro i ribelli, si apre: un ombrellino colpisce {A} in fronte."],
-        male: ["La Turista dà ai ribelli una mancia per una crociera senza soste: {A} scende al primo porto."]
-      } },
-    "Cactus in Vaso": { tag: "",
-      bonaccia: {
-        ok: ["Il Cactus ha la pancia piena d'acqua: un bicchierino a testa, {A} rifiorisce e si rema fino al vento.",
-          "In mezzo alla noia il Cactus fa un fiore rosa proprio per {A}: torna il sorriso e poi anche il vento."],
-        scappa: ["Il Cactus vede un'isola tutta di sabbia e scende a mettere radici: {A} riparte col sottovaso."],
-        ferito: ["{A} abbraccia il Cactus per la gioia del vento tornato: si riparte con cento spine nella pancia."],
-        male: ["{A} scende a cercare terra buona per il Cactus, apre un vivaio e si trova benissimo. ¦ Pollice verde."]
-      },
-      ammutinamento: {
-        ok: ["{A} avanza piano col Cactus davanti come uno scudo: i ribelli indietreggiano fino in stiva.",
-          "I ribelli agitano palloncini di protesta: il Cactus li scoppia tutti e {A} torna al comando."],
-        scappa: ["I ribelli innaffiano il Cactus tutti i giorni: con loro si trova meglio e lascia {A} con l'annaffiatoio."],
-        ferito: ["{A} lancia il Cactus contro i ribelli, ci ripensa e lo riprende al volo: spine in ogni dito."],
-        male: ["«O noi o il Cactus!» {A} sceglie il Cactus e scendono insieme su un'isoletta. ¦ Amore vero."]
-      } },
-    "Noce di Cocco con la Faccia": { tag: "",
-      bonaccia: {
-        ok: ["{A} chiede scusa alla faccia, apre un buchino nella Noce di Cocco e beve: forze nuove, si rema.",
-          "{A} parla con la Noce di Cocco tutto il pomeriggio: quel sorriso tira su, e arriva pure il vento."],
-        scappa: ["La Noce di Cocco rotola giù dal ponte e galleggia verso la sua palma: {A} sventola il fazzoletto."],
-        ferito: ["La Noce di Cocco, appesa sopra {A}, cade al primo soffio: si riparte, col bernoccolo."],
-        male: ["{A} segue a nuoto la Noce di Cocco fino alla sua isola natale e decide di metterci radici."]
-      },
-      ammutinamento: {
-        ok: ["{A} fa rotolare la Noce di Cocco sul ponte: i ribelli ci inciampano uno dopo l'altro e si arrendono.",
-          "I ribelli urlano, la Noce di Cocco sorride e basta: si vergognano tanto che abbracciano {A}."],
-        scappa: ["I ribelli disegnano i baffi alla Noce di Cocco: lei cambia faccia e squadra, lasciando {A}."],
-        ferito: ["{A} tira la Noce di Cocco al capo ribelle, poi si pente e si tuffa a riprenderla: ginocchia sbucciate."],
-        male: ["I ribelli fanno capitano la Noce di Cocco, che ride sempre: {A} finisce a mollo. ¦ Ride ancora."]
-      } },
     "Pirata che Confonde Destra e Sinistra": { tag: "",
       bonaccia: {
         ok: ["Il Confuso rema a zigzag e acchiappa ogni filo di vento: {A} si diverte un mondo.",
@@ -2870,36 +2838,6 @@ window.SG_ASTA_PIRATI = {
         ferito: ["Il Confuso spinge i ribelli dal lato sbagliato e travolge {A}: bernoccolo in fronte."],
         male: ["I ribelli gridano «a mollo chi sta a destra!»: il Confuso indica a sinistra, dove c'è {A}. Splash."]
       } },
-    "Amico Immaginario": { tag: "",
-      bonaccia: {
-        ok: ["{A} chiacchiera con l'Amico Immaginario finché scoppia a ridere: torna la voglia e si rema.",
-          "L'Amico Immaginario soffia un vento immaginario così bene che {A} ci crede e rema con gioia."],
-        scappa: ["L'Amico Immaginario trova un bambino con più fantasia: {A} saluta il vuoto con la mano."],
-        ferito: ["L'Amico Immaginario giura che il vento è in cima all'albero: {A} sale e si sbuccia le ginocchia."],
-        male: ["L'Amico Immaginario dice che c'è un'isola di zucchero: {A} ci va a nuoto e si sistema lì."]
-      },
-      ammutinamento: {
-        ok: ["{A} consulta l'Amico Immaginario ad alta voce: i ribelli, impauriti dall'invisibile, scappano.",
-          "L'Amico Immaginario consiglia il solletico al capo ribelle: {A} ci prova, quello ride e la rivolta finisce."],
-        scappa: ["I ribelli ridono dell'Amico Immaginario: offeso, se ne va per sempre lasciando {A} a parlare col timone."],
-        ferito: ["L'Amico Immaginario dice «attacca!»: {A} parte di corsa e prende in pieno la porta della stiva."],
-        male: ["L'Amico Immaginario si schiera coi ribelli: {A} va a nuoto su un'isola e ci sta benissimo."]
-      } },
-    "Paperella di Gomma": { tag: "",
-      bonaccia: {
-        ok: ["La Paperella fa squick senza sosta: per non sentirla i marinai remano forte e {A} respira.",
-          "{A} fa un bel bagno fresco nella tinozza con la Paperella: esce in gran forma e fuori soffia il vento."],
-        scappa: ["La Paperella cade in acqua e se ne va con le papere vere: {A} la chiama a squick, invano."],
-        ferito: ["{A} strizza la Paperella per chiamare il vento: dopo mille squick arriva, insieme ai crampi al pollice."],
-        male: ["La Paperella galleggia verso casa e {A} la segue a nuoto fino alla vasca da bagno. ¦ Si sta caldi."]
-      },
-      ammutinamento: {
-        ok: ["{A} strizza la Paperella in faccia ai ribelli arrabbiati: scappa da ridere a tutti e la rivolta finisce.",
-          "Durante la rivolta si sente squick: ogni ribelle accusa l'altro, litigano e {A} comanda ancora."],
-        scappa: ["I ribelli preparano alla Paperella un bagno con la schiuma: passa con loro e lascia {A} con la sola spugna."],
-        ferito: ["La Paperella lanciata contro i ribelli rimbalza su un pancione e torna dritta sul naso di {A}."],
-        male: ["Si vota tra {A} e la Paperella: vince la Paperella e si torna a casa. ¦ Squick."]
-      } },
     "Pirata che Perde Tutto": { tag: "",
       bonaccia: {
         ok: ["Il Pirata cerca il cappello e trova in stiva un remo perso a Pasqua: si riparte e {A} si riprende.",
@@ -2914,6 +2852,96 @@ window.SG_ASTA_PIRATI = {
         scappa: ["Il Pirata si confonde nella folla dei ribelli, va via con loro e dimentica {A}."],
         ferito: ["Il Pirata tira ai ribelli la prima cosa che ha in tasca: un riccio, finito sul sedere di {A}."],
         male: ["Il Pirata riscrive a memoria la scheda del voto, al contrario: {A} finisce a mollo."]
+      } },
+    "Pirata Sempre al Telefono": { tag: "",
+      bonaccia: {
+        ok: ["Il Pirata al telefono chiama la zia meteorologa: lei dà il vento alle tre in punto e {A} si riprende.",
+          "Il Pirata ordina il pranzo col telefono: il drone porta il sugo, {A} torna in forma e si riparte."],
+        scappa: ["Il Pirata trova campo solo su un'altra nave: ci salta sopra senza alzare gli occhi e lascia {A}."],
+        ferito: ["Il Pirata fotografa il mare in cerca di vento e pesta il piede di {A}: ora saltella."],
+        male: ["Il Pirata chiama il servizio clienti del mare: {A} aspetta in linea e la gara va avanti senza."]
+      },
+      ammutinamento: {
+        ok: ["Il Pirata filma la rivolta: i ribelli si vergognano di finire online e stringono la mano a {A}.",
+          "Il Pirata chiama la mamma del capo ribelle: lei lo sgrida al vivavoce e {A} si riprende il ponte."],
+        scappa: ["La batteria è scarica: il Pirata va in cerca di una presa e, senza voltarsi, saluta {A}."],
+        ferito: ["Il Pirata gira tra i ribelli fissando il telefono e dà una zuccata a {A}: bel bernoccolo."],
+        male: ["Il Pirata mette ai voti la rivolta nel gruppo: vincono i ribelli, {A} esce dalla chat e dalla nave."]
+      } },
+    "Pirata che Russa Fortissimo": { tag: "r",
+      bonaccia: {
+        ok: ["Il Pirata si addormenta accanto alla vela: un russare da uragano la gonfia e la nave vola con {A}.",
+          "Il Pirata russa e le balene, infastidite, spingono via la nave: {A} fa merenda in poltrona."],
+        scappa: ["Il Pirata si addormenta su una barca di passaggio e se ne va verso nord, senza salutare {A}."],
+        ferito: ["Il russare spinge la nave per tutta la notte: {A} non chiude occhio e ha due occhiaie da panda."],
+        male: ["Il Pirata russa tanto che {A} va a dormire in un albergo sul mare: che materasso, addio nave."]
+      },
+      ammutinamento: {
+        ok: ["I ribelli parlano di nascosto, ma il Pirata russa e non si sentono: si arrendono e tornano da {A}.",
+          "Un russare tremendo scuote la stiva: i ribelli escono di corsa pensando al mostro e si scusano con {A}."],
+        scappa: ["Una scarpa dei ribelli sveglia il Pirata: prende il cuscino e va a russare su un'altra nave, lontano da {A}."],
+        ferito: ["Il russare manda i ribelli in cabina, ma le orecchie di {A} ronzano come un alveare."],
+        male: ["I ribelli russano in coro col Pirata e lo fanno capitano: {A} scende e apre un lido in santa pace."]
+      } },
+    "Pirata che si Lamenta Sempre": { tag: "",
+      bonaccia: {
+        ok: ["Il Pirata si lamenta del caldo così a lungo che il vento, esasperato, soffia per farlo tacere: {A} esulta.",
+          "«Fa caldo, ho fame, ho sete»: per farlo smettere {A} rema come un ciclone e si ritrova in gran forma."],
+        scappa: ["Il Pirata trova una barca con l'ufficio reclami: si mette in coda e lascia {A}."],
+        ferito: ["Il Pirata si lamenta nell'orecchio di {A} per ore: si riparte, con un mal di testa da martello."],
+        male: ["Il Pirata si lamenta finché {A} scende alla prima isola, pur di avere un minuto di silenzio."]
+      },
+      ammutinamento: {
+        ok: ["Il Pirata si lamenta della ribellione coi ribelli: tre ore dopo tornano da {A} pur di non sentirlo.",
+          "I ribelli protestano. Il Pirata protesta di più, per tutto: si sentono dilettanti e lucidano il timone a {A}."],
+        scappa: ["I ribelli nominano il Pirata capo delle proteste: accetta, si lamenta di {A} e se ne va con loro."],
+        ferito: ["Il Pirata si lamenta e i ribelli gli tirano un cuscino: colpisce {A} e fa uscire il singhiozzo."],
+        male: ["I ribelli, stufi, scaricano il Pirata lagnoso insieme a {A}: a casa si continuerà a sentirlo."]
+      } },
+    "Pirata Freddoloso": { tag: "",
+      bonaccia: {
+        ok: ["Il Freddoloso è l'unico fresco a bordo: {A} ci si appoggia, si riprende e soffia nella vela.",
+          "Il Freddoloso trema per il freddo immaginario: la nave vibra, avanza a scossoni e {A} applaude."],
+        scappa: ["Il Freddoloso sente di un vulcano tiepido e comodo: mette tre sciarpe e rema fin lì, senza {A}."],
+        ferito: ["Il Freddoloso copre {A} con quattro coperte in pieno sole: si riparte, sudando come una pentola."],
+        male: ["Il Freddoloso convince {A} a svernare in una baita col camino: cioccolata calda e addio mare."]
+      },
+      ammutinamento: {
+        ok: ["I ribelli vogliono aprire tutti gli oblò: il Freddoloso urla così disperato che rinunciano e servono {A}.",
+          "Il Freddoloso offre ai ribelli le sue calze di lana: commossi, tornano al lavoro e abbracciano {A}."],
+        scappa: ["I ribelli lasciano la porta aperta: il Freddoloso prende il colpo d'aria, si offende e lascia {A}."],
+        ferito: ["Il Freddoloso fa scappare i ribelli accendendo la stufa sul ponte: {A} si scotta il sedere."],
+        male: ["I ribelli votano: capitano il Freddoloso, coperta per tutti. {A} va a vendere gelati sulla riva."]
+      } },
+    "Pirata che Dice Bugie": { tag: "",
+      bonaccia: {
+        ok: ["Il Bugiardo giura che il vento è lì dietro: tutti remano per vederlo, lo trovano davvero e {A} respira.",
+          "Il Bugiardo giura che la zuppa è di aragosta: {A} la divora, si rimette e si salpa. ¦ Erano ceci."],
+        scappa: ["Il Bugiardo dice che va solo a comprare il pane: {A} aspetta ancora, con il cestino in mano."],
+        ferito: ["Il Bugiardo dice che il mare è fresco: {A} si tuffa ed è bollente. Ora ha la pelle color gambero."],
+        male: ["Il Bugiardo racconta che il tesoro è al porto di casa: {A} torna, trova la cena e non riparte."]
+      },
+      ammutinamento: {
+        ok: ["Il Bugiardo annuncia che la Marina regala frittelle a chi obbedisce: i ribelli tornano da {A} di corsa.",
+          "Il Bugiardo giura che {A} ha sconfitto un kraken con un cucchiaio: i ribelli si tolgono il cappello."],
+        scappa: ["Il Bugiardo dice che resterà fedele fino alla fine, saluta {A} e sale sul primo canotto."],
+        ferito: ["Il Bugiardo dice che i ribelli sono scappati: {A} esce e si prende un secchio d'acqua in testa."],
+        male: ["Il Bugiardo accusa {A} di aver mangiato i biscotti: i ribelli ci credono, e si torna a nuoto."]
+      } },
+    "Pirata che Mangia le Provviste": { tag: "",
+      bonaccia: {
+        ok: ["Il Pirata ha nascosto una pentola di polpette: ne offre una a {A}, che ritrova la forza e rema.",
+          "Il Pirata mangia troppi fagioli e la vela si gonfia in un colpo solo: {A} ci viaggia sopra fino al porto."],
+        scappa: ["Il Pirata sente odore di pizza da un'isola: parte a nuoto e lascia {A}."],
+        ferito: ["Il Pirata finisce i viveri e {A} rema a stomaco vuoto: brontolii che fanno tremare il ponte."],
+        male: ["Il Pirata mangia tutto: {A} va a fare la spesa e al supermercato accetta un bel posto alla cassa."]
+      },
+      ammutinamento: {
+        ok: ["I ribelli vogliono un'altra zuppa: il Pirata la finisce tutta, restano senza e chiedono aiuto a {A}.",
+          "Il Pirata offre ai ribelli i biscotti nascosti: con la bocca piena dicono «viva {A}»."],
+        scappa: ["I ribelli mettono il lucchetto alla dispensa: il Pirata, indignato, scende con un panino e molla {A}."],
+        ferito: ["Il Pirata spaventa i ribelli sputando noccioli: uno rimbalza sulla fronte di {A}, che fa un bernoccolo."],
+        male: ["I ribelli fanno capitano il Pirata, che cucina per tutti: {A} va a pranzo altrove e non torna."]
       } },
 
     // ---------------- ⚔️ L'ARMA ----------------
@@ -3382,21 +3410,6 @@ window.SG_ASTA_PIRATI = {
         ferito: ["L'ariete caccia il mostro, ma per il rinculo {A} cade di sedere: ora cammina a gambe larghe."],
         male: ["L'ariete rimbalza sul mostro e torna indietro con {A} a cavallo: galoppata fino a una spiaggia."]
       } },
-    "Tromba che Fa Tremare le Vele": { tag: "r",
-      arrembaggio: {
-        ok: ["Rivali a bordo: {A} dà un PEPEEE, le vele si gonfiano e li scaraventano tutti in acqua.",
-          "{A} suona la sveglia militare: i rivali scattano sull'attenti e marciano dritti giù dalla passerella."],
-        perde: ["{A} soffia così forte che la tromba parte di mano, fa un arco e si tuffa in mare."],
-        ferito: ["La tromba caccia i rivali, ma a {A} restano le guance gonfie da criceto per un bel po'."],
-        male: ["Il suono arriva fino a una banda di paese: rapida audizione, e {A} parte con loro in corriera."]
-      },
-      mostro: {
-        ok: ["Il mostro stringe la nave: {A} suona la tromba, PEEE, e lui molla per tapparsi le orecchie.",
-          "{A} suona una serenata: il mostro, romantico, chiude gli occhi e molla la nave per ballare un lento."],
-        perde: ["Il mostro vuole suonare anche lui: sfila la tromba a {A} e va a esercitarsi sul fondo."],
-        ferito: ["Il mostro molla, ma prima soffia nella tromba: a {A} arriva un colpo d'aria negli occhi."],
-        male: ["La banda del mostro ha un posto libero: {A} va a suonare sul suo scoglio, con pubblico di granchi."]
-      } },
     "Palla di Cannone da un Quintale": { tag: "",
       arrembaggio: {
         ok: ["Rivali a bordo: {A} fa rotolare la palla da un quintale, STRIKE, giù tutti come birilli.",
@@ -3411,6 +3424,186 @@ window.SG_ASTA_PIRATI = {
         perde: ["Il mostro scambia la palla per una grossa oliva e la inghiotte: {A} lo saluta mentre affonda."],
         ferito: ["La palla fa mollare il mostro, ma al ritorno passa sui piedi di {A}: ora cammina come una papera."],
         male: ["Il mostro vuole giocare a bocce: porta {A} alla sua isola termale, dove nessuno ha fretta."]
+      } },
+    "Calamita Gigante": { tag: "",
+      arrembaggio: {
+        ok: ["I rivali saltano a bordo: la calamita di {A} ruba fibbie e sciabole, e loro scappano coi pantaloni giù.",
+          "{A} punta la calamita sui rivali: orecchini, bottoni e cucchiai volano via e il gruppo scappa a cercarli."],
+        perde: ["La calamita di {A} si attacca all'ancora dei rivali e se ne parte con la loro nave. ¦ Colpo di fulmine."],
+        ferito: ["La calamita strappa le sciabole ai rivali: la padella di bordo arriva in faccia a {A}. ¦ Naso piatto."],
+        male: ["La calamita di {A} si aggancia a una barca di ferro e tira fino al porto di casa: si resta in ciabatte."]
+      },
+      mostro: {
+        ok: ["Il mostro ha un vecchio bidone incastrato in bocca: {A} lo sfila con la calamita e lui molla la nave.",
+          "Il mostro stringe: {A} usa la calamita per attirare tutte le pentole, che fanno baccano. Lui scappa."],
+        perde: ["Il mostro indossa un anello di ferro: la calamita ci si appiccica e scende con lui, lontano da {A}."],
+        ferito: ["La calamita strappa al mostro un forno che aveva inghiottito: atterra sui piedi di {A}, che saltella."],
+        male: ["La calamita si aggancia a una nave da crociera e {A} la segue: piscina, buffet e niente più caccia."]
+      } },
+    "Spada Laser": { tag: "r",
+      arrembaggio: {
+        ok: ["ZUUM, la spada laser di {A} taglia le cinture dei rivali appena saliti: tutti in mutande.",
+          "{A} fa roteare la spada laser nel buio: i rivali pensano a un'astronave e tornano a nuoto."],
+        perde: ["{A} agita la spada laser e finiscono le pile: un rivale la butta in mare per vedere se galleggia."],
+        ferito: ["La spada laser mette in fuga i rivali, poi sfiora la chioma di {A}: adesso ha un ciuffo fumante."],
+        male: ["{A} taglia per sbaglio la corda della scialuppa, ci finisce dentro e va alla deriva fino a casa."]
+      },
+      mostro: {
+        ok: ["Il mostro stringe l'albero: {A} accende la spada vicino al tentacolo, lui sente caldo e molla.",
+          "La spada laser di {A} ronza: il mostro pensa a una zanzara, si gratta, molla la nave e scappa."],
+        perde: ["Il mostro scambia la spada laser per una lucina da notte e se la porta a letto: {A} non protesta."],
+        ferito: ["La spada laser spaventa il mostro, che schizza inchiostro in faccia a {A}: due baffoni neri."],
+        male: ["Il mostro, abbagliato dalla luce, posa {A} su un traghetto: ultima fermata, il portone di casa."]
+      } },
+    "Pozione che Addormenta": { tag: "",
+      arrembaggio: {
+        ok: ["I rivali saltano a bordo: {A} spruzza la pozione, sbadigliano e si addormentano in fila sul ponte.",
+          "{A} offre ai rivali una tisana con dentro la pozione: bevono e dormono abbracciati ai loro cappelli."],
+        perde: ["{A} inciampa mirando ai rivali: la boccetta cade in mare e adesso russano tutti i pesci."],
+        ferito: ["I rivali crollano a dormire, ma {A} ne annusa un filo: un pisolino e la corda stampata sulla guancia."],
+        male: ["{A} stappa la pozione controvento: un lungo sonno, e al risveglio il tesoro è già di altri."]
+      },
+      mostro: {
+        ok: ["Il mostro stringe la nave: {A} gli versa la pozione in bocca, e i tentacoli si ammosciano come pasta.",
+          "{A} canta la ninna nanna e spruzza la pozione: il mostro molla e si mette il tentacolo sotto la guancia."],
+        perde: ["Il mostro si addormenta stringendo la boccetta come un peluche: {A} non ha cuore di togliergliela."],
+        ferito: ["Il mostro si assopisce di colpo e il tentacolo crolla addosso a {A}: una testa piatta come una focaccia."],
+        male: ["Il mostro starnutisce la pozione addosso a {A}: un sonno lungo tutta l'estate, e la nave parte."]
+      } },
+    "Bacchetta Magica": { tag: "",
+      arrembaggio: {
+        ok: ["I rivali saltano a bordo: {A} agita la bacchetta e le loro spade diventano baguette. ¦ Merenda.",
+          "Un colpo di bacchetta e i rivali diventano paperelle: {A} li accompagna in mare uno a uno."],
+        perde: ["{A} agita la bacchetta così forte che vola in mare: un pesce la prende e diventa un elegante signore."],
+        ferito: ["La bacchetta caccia i rivali, ma fa uno scoppietto di troppo: a {A} crescono orecchie da coniglio."],
+        male: ["{A} si ritrova sul molo e un rivale al timone: la nave parte e non torna più. ¦ Magia."]
+      },
+      mostro: {
+        ok: ["Il mostro stringe la nave: {A} trasforma i suoi tentacoli in spaghetti e lui si ferma ad assaggiarli.",
+          "Un tocco di bacchetta e il mostro diventa piccolo come un polpetto: {A} gli fa ciao e lo rilascia."],
+        perde: ["Il mostro prende la bacchetta per uno stuzzicadenti e se la porta via: {A} rimane a guardare."],
+        ferito: ["La bacchetta fa starnutire il mostro, che molla la nave: lo starnuto arriva tutto addosso a {A}."],
+        male: ["La bacchetta sbaglia: {A} finisce nella cucina di casa, e per tornare a bordo non c'è magia."]
+      } },
+    "Scudo Infrangibile": { tag: "",
+      arrembaggio: {
+        ok: ["Le sciabole dei rivali battono sullo scudo di {A} e si arricciano: tornano a casa a raddrizzarle.",
+          "I rivali caricano in gruppo: {A} si ripara dietro lo scudo, ci rimbalzano e finiscono in mare a mucchio."],
+        perde: ["{A} usa lo scudo come slitta contro i rivali: li travolge, ma lo scudo prosegue dritto in mare."],
+        ferito: ["Lo scudo regge l'assalto, ma vibra così forte che a {A} battono i denti per un'ora."],
+        male: ["I rivali spingono lo scudo con {A} dietro fin sul traghetto, che salpa verso casa. ¦ Biglietto."]
+      },
+      mostro: {
+        ok: ["Il mostro schiaccia la nave: {A} incastra lo scudo tra due spire, e lui non riesce più a stringere.",
+          "Il mostro si specchia nello scudo di {A}, si vede il muso pieno di sugo e corre a lavarsi."],
+        perde: ["Il mostro si attacca allo scudo con una ventosa e se lo porta via: {A} non osa tirare di più."],
+        ferito: ["Il tentacolo batte sullo scudo come su un gong: a {A} le orecchie fanno DONG fino a sera."],
+        male: ["Il mostro usa lo scudo come pallina da tennis: {A} vola fino a un paesino di mare e apre un bar."]
+      } },
+    "Frisbee d'Acciaio": { tag: "",
+      arrembaggio: {
+        ok: ["I rivali saltano a bordo: il frisbee di {A} taglia la corda e la vela li copre come una coperta.",
+          "{A} lancia il frisbee: porta via tutti i cappelli dei rivali, che si tuffano a riprenderli."],
+        perde: ["{A} lancia il frisbee ai rivali e aspetta che torni: un gabbiano lo prende al volo."],
+        ferito: ["Il frisbee fa scappare i rivali, poi torna indietro: {A} lo prende con la fronte. ¦ Che presa."],
+        male: ["{A} rincorre il frisbee fino a una spiaggia col torneo: si iscrive subito, e addio caccia."]
+      },
+      mostro: {
+        ok: ["Il mostro stringe la nave: {A} lancia il frisbee lontano e lui lo insegue come un cagnolone.",
+          "{A} fa volare il frisbee sotto il naso del mostro: lui lo acchiappa e vuole giocare a passaggi."],
+        perde: ["Il mostro acchiappa il frisbee e se lo mette in testa come un cappello: non lo ridà più a {A}."],
+        ferito: ["Il frisbee rimbalza sui tentacoli e finisce sulla pancia di {A}, che cammina a forma di virgola."],
+        male: ["Il frisbee vola lontanissimo: {A} lo insegue a nuoto fino a un campeggio e ci va a vivere."]
+      } },
+    "Cannone dei Tuoni": { tag: "r",
+      arrembaggio: {
+        ok: ["I rivali saltano a bordo: {A} fa partire il tuono, BRUUM, e tornano di corsa a ritirare il bucato.",
+          "Il cannone tuona sopra i rivali, che aspettano il diluvio: {A} li guarda correre a cercare l'ombrello."],
+        perde: ["{A} spara contro i rivali un tuono troppo grosso: il cannone sfonda il parapetto e va in mare."],
+        ferito: ["Il tuono caccia i rivali, ma a {A} si rizzano i capelli: ora porta un riccio in testa."],
+        male: ["Al tuono {A} salta oltre il bordo: un pescatore dà un passaggio fino a casa, e basta mare."]
+      },
+      mostro: {
+        ok: ["Il mostro stringe la nave: {A} fa tuonare il cannone, e lui, che teme i temporali, scende sul fondo.",
+          "{A} spara un tuono lontano: il mostro, curioso, molla la nave per andare a vedere chi fa tanto baccano."],
+        perde: ["Il mostro tappa il cannone con un tentacolo e se lo porta via: {A} non ha voglia di discutere."],
+        ferito: ["Il tuono stacca il mostro, ma il rinculo infila {A} in un secchio: fondoschiena tondo come il secchio."],
+        male: ["Il mostro risponde con un rutto ancora più forte: {A} decide di trasferirsi su un'isola silenziosa."]
+      } },
+    "Braccio Meccanico": { tag: "",
+      arrembaggio: {
+        ok: ["I rivali saltano a bordo: il braccio di {A} li prende per il colletto e li stende ad asciugare.",
+          "Col braccio meccanico {A} fa il solletico ai rivali, uno per volta: ridono fino a tuffarsi."],
+        perde: ["Il braccio meccanico si inceppa stringendo la mano a un rivale: {A} glielo lascia, che cortesia."],
+        ferito: ["Il braccio stacca i rivali dal ponte, poi si scatena e tira il naso a {A}: rosso come una ciliegia."],
+        male: ["Il braccio meccanico impazzisce, posa {A} sul molo e saluta con la manina la nave che riparte."]
+      },
+      mostro: {
+        ok: ["Il mostro stringe la nave: {A} col braccio meccanico gli srotola i tentacoli uno per uno, con calma.",
+          "Col braccio meccanico {A} gratta il mostro dove lui non arriva: molla la nave e fa le fusa."],
+        perde: ["Il mostro vince a braccio di ferro e si tiene il braccio meccanico: {A} rimane a mani vuote."],
+        ferito: ["Il braccio tira il tentacolo, il tentacolo tira {A}: adesso ha un braccio lungo un palmo in più."],
+        male: ["Il braccio si inceppa abbracciato al mostro, con {A} in mezzo: vanno tutti a vivere in una grotta."]
+      } },
+    "Cannone ad Acqua": { tag: "",
+      arrembaggio: {
+        ok: ["I rivali saltano a bordo: {A} apre il getto, e scivolano tutti fuori come saponette.",
+          "{A} mira ai cappelli dei rivali: volano in acqua e ogni pirata si tuffa dietro al suo. ¦ Puliti."],
+        perde: ["Il getto spinge via i rivali, poi spinge via il cannone: {A} lo vede partire all'indietro in mare."],
+        ferito: ["Il getto lava via i rivali, ma rimbalza sull'albero: a {A} entra acqua nelle orecchie, glu glu."],
+        male: ["{A} si aggrappa al cannone che spara, vola fino alle terme e resta in ammollo tutto l'anno."]
+      },
+      mostro: {
+        ok: ["Il mostro stringe la nave: {A} gli spruzza le ascelle, e lui alza i tentacoli per farsi lavare.",
+          "Il mostro ama solo il salato: {A} gli spruzza acqua dolce in bocca, e lui molla per sputacchiare."],
+        perde: ["Il mostro si prende il cannone e ci si fa la doccia per conto suo: {A} evita di interromperlo."],
+        ferito: ["Il mostro ricambia lo spruzzo: a {A} finisce in testa un'alga che il pettine non toglie."],
+        male: ["Il mostro risputa il getto: {A} fa surf fino a una spiaggia e da quel giorno ci dà lezioni."]
+      } },
+    "Spada che Combatte da Sola": { tag: "",
+      arrembaggio: {
+        ok: ["I rivali saltano a bordo: la spada parte da sola e taglia tutte le cinture, mentre {A} fa merenda.",
+          "La spada insegue i rivali e fa saltare i bottoni uno a uno: {A} li raccoglie, loro scappano in mutande."],
+        perde: ["La spada insegue l'ultimo rivale fino alla sua nave e resta là a lavorare: {A} le fa ciao."],
+        ferito: ["La spada manda via i rivali, poi si esalta e fa a {A} un taglio di capelli a scacchi."],
+        male: ["La spada vuole comandare e mette {A} su una nave da crociera: buffet ogni giorno, addio caccia."]
+      },
+      mostro: {
+        ok: ["Il mostro stringe la nave: la spada di {A} parte e gli gratta la testa, e lui si scioglie di gioia.",
+          "La spada affetta cipolle a raffica sotto il naso del mostro: {A} lo vede piangere e mollare la nave."],
+        perde: ["La spada sfida otto tentacoli insieme, si diverte un mondo e se ne va con loro: {A} saluta."],
+        ferito: ["La spada libera la nave, ma al ritorno sculaccia {A} di piatto: fondoschiena a strisce."],
+        male: ["La spada ordina al mostro di portare {A} in un porto pieno di tavolini: ci apre un bar e addio nave."]
+      } },
+    "Nunchaku": { tag: "",
+      arrembaggio: {
+        ok: ["I rivali saltano a bordo: {A} fa girare i nunchaku così veloci che fanno vento e volano tutti giù.",
+          "{A} fa la mossa dei nunchaku con un urlo: i rivali si tolgono le scarpe e chiedono lezioni."],
+        perde: ["{A} fa volare troppo i nunchaku: si attorcigliano all'albero e nessuno li tira più giù."],
+        ferito: ["{A} scaccia i rivali coi nunchaku, che poi tornano sul suo ginocchio: e via a saltellare."],
+        male: ["I rivali vogliono lezioni: {A} apre una palestra di nunchaku in porto e a bordo non torna."]
+      },
+      mostro: {
+        ok: ["Il mostro stringe la nave: {A} fa tamburo coi nunchaku sul tentacolo e lui molla per il solletico.",
+          "I nunchaku di {A} girano come un frullatore: il mostro li fissa, si ipnotizza e si addormenta."],
+        perde: ["Il mostro afferra i nunchaku, li usa come bacchette e va a mangiare gamberi senza {A}."],
+        ferito: ["Il nunchaku rimbalza sul tentacolo molle e torna in testa a {A}: un bernoccolo doppio."],
+        male: ["{A} non molla i nunchaku annodati al tentacolo: finisce nella grotta del mostro e ci mette l'amaca."]
+      } },
+    "Chela d'Aragosta Gigante": { tag: "",
+      arrembaggio: {
+        ok: ["I rivali saltano a bordo: CLAC, la chela di {A} taglia le bretelle e fuggono coi pantaloni in mano.",
+          "{A} schiocca la chela davanti ai rivali: pensano a un'aragosta vendicatrice e si tuffano."],
+        perde: ["La chela si chiude sul remo dei rivali e non si apre più: se ne va con loro, senza {A}."],
+        ferito: ["La chela caccia i rivali, poi pizzica il sedere di {A}: per un po' si sta solo in piedi."],
+        male: ["CLAC: la chela taglia la corda della scialuppa con {A} dentro, che scivola beatamente fino al porto."]
+      },
+      mostro: {
+        ok: ["Il mostro stringe: {A} gli pizzica piano la punta di un tentacolo e lui molla con un «ahi» offeso.",
+          "Il mostro vede la chela di {A}, pensa a un'aragosta di dieci metri e fila via pallido come un cencio."],
+        perde: ["Il mostro vuole la chela per il suo pranzo di gala: {A} la cede, per educazione."],
+        ferito: ["La chela fa mollare il mostro, la nave sobbalza e la chela stessa pizzica il naso di {A}."],
+        male: ["La chela si incastra nel tentacolo e {A} non la molla: finiscono su un'isola, casa nuova per sempre."]
       } },
     "Fionda": { tag: "",
       arrembaggio: {
@@ -3441,21 +3634,6 @@ window.SG_ASTA_PIRATI = {
         perde: ["Il mostro prende il remo per cucchiaio e ci mescola la sua zuppa di alghe: {A} non lo rivede."],
         ferito: ["Un colpo di remo sull'acqua, il mostro scappa, ma l'onda copre {A} di sale: sembra un baccalà."],
         male: ["Il mostro afferra il remo e fa lui da motore: scarica {A} in una laguna col chiosco dei panini."]
-      } },
-    "Secchio di Pesci Viscidi": { tag: "",
-      arrembaggio: {
-        ok: ["Rivali a bordo: {A} rovescia il secchio, i pesci fanno da pattini e finiscono tutti in mare.",
-          "{A} porge i pesci al gatto dei rivali: lui scappa col secchio, e tutti gli corrono dietro fino a casa."],
-        perde: ["{A} lancia il secchio intero ai rivali: vola oltre il bordo e i pesci ringraziano."],
-        ferito: ["I rivali scivolano e scappano, ma pure {A} ci pattina sopra: fondoschiena dolorante."],
-        male: ["{A} scivola sul proprio secchio di pesci, finisce a mollo e un banco di tonni offre un passaggio."]
-      },
-      mostro: {
-        ok: ["Il mostro stringe la nave: {A} lancia pesci lontano uno a uno, e lui molla per inseguirli.",
-          "{A} offre il secchio al mostro affamato: per usare tutti i tentacoli lascia andare la nave."],
-        perde: ["Il mostro si mette il secchio in testa come elmo e nuota via fiero: {A} lascia fare."],
-        ferito: ["Il mostro molla, ma un pesce salta su e dà una sberla di coda a {A}: guancia rossa e lucida."],
-        male: ["Il mostro vuole la merenda servita: {A} va al suo scoglio col secchio e un materassino."]
       } },
     "Rete da Pesca": { tag: "",
       arrembaggio: {
@@ -3592,21 +3770,6 @@ window.SG_ASTA_PIRATI = {
         ferito: ["La spada di legno fa starnutire il mostro, che molla: lo starnuto spettina {A} da capo a piedi."],
         male: ["La spada di legno solletica il mostro, che ride e con un tentacolo lancia {A} su un'isoletta."]
       } },
-    "Secchio d'Acqua e Sapone": { tag: "",
-      arrembaggio: {
-        ok: ["Un secchio rovesciato da {A} e i rivali scivolano tutti in mare, puliti come piatti.",
-          "{A} insapona i rivali fino al collo: si accorgono che da mesi non si lavano e scappano felici."],
-        perde: ["{A} lancia l'acqua coi rivali addosso, ma il manico sfugge e il secchio vola in mare."],
-        ferito: ["Il sapone mette in fuga i rivali, ma {A} ci scivola sopra: adesso cammina come una paperella."],
-        male: ["{A} scivola sulla propria schiuma, fila giù per il ponte e atterra nella lavanderia del molo."]
-      },
-      mostro: {
-        ok: ["Il mostro stringe la nave: {A} insapona i tentacoli, che scivolano via uno dopo l'altro.",
-          "{A} gli fa uno shampoo col secchio: il mostro molla la nave per canticchiare sotto la doccia."],
-        perde: ["Da sott'acqua arriva un canto: è il mostro nel bagnetto, col secchio che {A} non rivedrà."],
-        ferito: ["La schiuma fa mollare il mostro, ma una bolla scoppia nell'occhio di {A}: occhiolino fisso."],
-        male: ["Il mostro, pulitissimo, ringrazia: una bolla gigante porta {A} fino alla vasca di un albergo."]
-      } },
     "Bolas": { tag: "",
       arrembaggio: {
         ok: ["Rivali in corsa: {A} lancia le bolas alle gambe, si annodano in tre e rotolano fuori bordo.",
@@ -3652,21 +3815,6 @@ window.SG_ASTA_PIRATI = {
         ferito: ["La pallina fa ridere il mostro che molla, ma a {A} viene un singhiozzo a colpi di cannone."],
         male: ["Che gran soffio: il mostro lo scambia per un invito e si porta a cena {A} con tutta la cerbottana."]
       } },
-    "Racchetta da Tennis": { tag: "",
-      arrembaggio: {
-        ok: ["I rivali lanciano bombe di fango salendo: {A} le rimanda tutte al mittente con un rovescio.",
-          "{A} serve arance sui rivali che salgono: quindici, trenta, quaranta, e tutti a casa."],
-        perde: ["{A} fa un servizio sui rivali con troppa grinta: la racchetta segue la palla e va in mare."],
-        ferito: ["La racchetta caccia i rivali, ma a {A} viene il braccio del tennista: non si gratta più la testa."],
-        male: ["{A} rincorre un'ultima pallina oltre il parapetto e finisce in un circolo del tennis galleggiante."]
-      },
-      mostro: {
-        ok: ["Il mostro adora palleggiare: {A} serve lontano, lui molla la nave per andare a fare il punto.",
-          "Con le corde della racchetta {A} solletica una ventosa: il mostro ride e si sgancia tutto."],
-        perde: ["Il mostro vuole fare il punto e si porta la racchetta a fondo campo, molto a fondo: {A} la perde."],
-        ferito: ["Il mostro molla dopo un lungo scambio, ma la sua risposta finisce sulla fronte di {A}: bozzo tondo."],
-        male: ["Il mostro lancia la palla fino a un atollo: {A} la insegue a nuoto e laggiù c'è un campo da tennis."]
-      } },
     "Mazza da Golf": { tag: "",
       arrembaggio: {
         ok: ["Rivali a bordo: {A} spara una raffica di palline sul ponte, ci ballano sopra e cadono in mare.",
@@ -3696,21 +3844,6 @@ window.SG_ASTA_PIRATI = {
         perde: ["Il mostro infila il tubo in bocca per la doccia e se lo porta a casa: {A} fa senza."],
         ferito: ["Il mostro molla, ma rispruzza tutto indietro: {A} ha l'acqua fin nelle ossa e starnutisce."],
         male: ["Il mostro vuole l'idromassaggio: {A} va con la pompa alla sua vasca, pagamento in conchiglie."]
-      } },
-    "Trappola per Topi Gigante": { tag: "",
-      arrembaggio: {
-        ok: ["{A} mette un formaggio sulla trappola gigante: SNAP, il capo dei rivali resta preso per la giacca.",
-          "I rivali saltano a bordo proprio sulla trappola: {A} li guarda volare come tappi nella loro barca."],
-        perde: ["La trappola scatta coi rivali sopra e li lancia via insieme a tutta la molla: {A} non la rivede."],
-        ferito: ["La trappola ferma i rivali, ma {A} voleva riprendersi il formaggio: adesso ha il ditone a salsiccia."],
-        male: ["SNAP! La trappola prende i pantaloni di {A} proprio davanti ai rivali. Che vergogna: si torna a casa."]
-      },
-      mostro: {
-        ok: ["La trappola di {A} pizzica la punta di un tentacolo: il mostro molla la nave per soffiarci sopra.",
-          "{A} mette sulla trappola una forma di formaggio: il mostro molla la nave per studiare come prenderla."],
-        perde: ["Il mostro ruba il formaggio e la trappola con un colpo solo: {A} resta a bocca aperta."],
-        ferito: ["La trappola scatta, il mostro scappa, ma il formaggio schizza in faccia a {A}: ora puzza di stagionato."],
-        male: ["La molla scatta a vuoto e spara {A} oltre l'orizzonte: atterra in un caseificio e assaggia tutto."]
       } },
     "Alveare Pieno di Api": { tag: "",
       arrembaggio: {
@@ -3817,51 +3950,6 @@ window.SG_ASTA_PIRATI = {
         ferito: ["Il mostro molla, ma la catena rimbalza sul piede di {A}: alluce grande come una prugna."],
         male: ["La catena lega {A} al mostro, che parte: si scende in una baia piena di pescherecci gentili."]
       } },
-    "Chitarra Elettrica": { tag: "r",
-      arrembaggio: {
-        ok: ["{A} attacca un assolo, TRAAANG: i rivali saltano giù con le mani sulle orecchie.",
-          "{A} suona un ballo lento: i rivali si mettono a coppie e ballano fino a cadere dalla passerella."],
-        perde: ["{A} spacca la chitarra sul ponte: i rivali applaudono e se ne vanno, ma la chitarra è in cento pezzi."],
-        ferito: ["L'assolo caccia i rivali, ma a {A} restano i capelli dritti in aria dalla scossa."],
-        male: ["I rivali sono fan sfegatati e portano {A} in tournée con loro: concerti, hotel e colazione inclusa."]
-      },
-      mostro: {
-        ok: ["Il mostro stringe la nave: {A} suona una ninna nanna elettrica, lui si addormenta e scivola via.",
-          "{A} dà una pennata assordante: il mostro, che odia il rumore, molla la nave per tapparsi le orecchie."],
-        perde: ["Il mostro vuole suonare anche lui: sfila la chitarra a {A} e la porta in fondo al mare."],
-        ferito: ["Il mostro scappa dall'assolo, ma {A} aveva l'amplificatore vicino: adesso sente solo «boing»."],
-        male: ["Il mostro resta incantato e tiene {A} per fare musica sullo scoglio: ogni sera, con pubblico."]
-      } },
-    "Megafono": { tag: "r",
-      arrembaggio: {
-        ok: ["«La zuppa è pronta di là!» urla {A} nel megafono: i rivali corrono a casa col cucchiaio in mano.",
-          "{A} fa la voce del Commodoro nel megafono: i rivali nascondono le mani e si tuffano."],
-        perde: ["{A} strilla così forte sui rivali che il megafono salta di mano e finisce in mare a fare glu glu."],
-        ferito: ["Il megafono fa scappare i rivali, ma a {A} resta una voce da paperella fino a domani."],
-        male: ["{A} urla nel megafono «abbandonare la nave!» ai rivali, e obbediscono anche le sue gambe: splash."]
-      },
-      mostro: {
-        ok: ["Il mostro stringe la nave: {A} gli urla «la cena è in tavola!», e lui molla e corre via.",
-          "{A} canta nel megafono una ninna nanna stonata: il mostro molla la nave per chiudersi le orecchie."],
-        perde: ["Ora il mostro dà la sveglia ai pesci col megafono: {A} lo sente fare «prova, prova» in lontananza."],
-        ferito: ["Il mostro risponde più forte: la nave è libera, ma a {A} fischiano le orecchie come un bollitore."],
-        male: ["Dal megafono parte un «terra!» per sbaglio e il mostro, gentile, posa {A} sulla spiaggia più vicina."]
-      } },
-    "Lanterna Accecante": { tag: "",
-      arrembaggio: {
-        ok: ["Rivali a bordo: {A} spara il raggio della lanterna nei loro occhi, vanno a tentoni e cadono in mare.",
-          "{A} punta la lanterna alle spalle del capo rivale: lui vede la sua ombra gigante e scappa urlando."],
-        perde: ["{A} agita la lanterna contro i rivali: il manico si stacca, e la luce fa un tuffo in mare."],
-        ferito: ["La luce mette in fuga i rivali, ma {A} ci ha guardato dentro: occhi strizzati come una talpa."],
-        male: ["La lanterna attira un traghetto che la scambia per il faro: {A} sale e si gode il viaggio."]
-      },
-      mostro: {
-        ok: ["Il mostro stringe la nave: {A} gli punta la luce negli occhioni, lui se li copre coi tentacoli e molla.",
-          "{A} fa le ombre cinesi con la lanterna: il mostro molla la nave per indovinare se è un coniglio."],
-        perde: ["Il mostro crede la lanterna una lucciola gigante e se la porta nell'abisso buio: {A} approva."],
-        ferito: ["Il mostro molla, ma la sua pancia lucida rimanda il raggio: {A} vede pallini ovunque."],
-        male: ["Il mostro vuole una lampada per la sua grotta e porta {A} a reggerla: ci sono stufa e tisane."]
-      } },
     "Scopa del Ponte": { tag: "",
       arrembaggio: {
         ok: ["Rivali a bordo: {A} dà una ramazzata al ponte e li spazza via insieme alle briciole.",
@@ -3892,21 +3980,6 @@ window.SG_ASTA_PIRATI = {
         ferito: ["Il mattarello fa solletico e il mostro molla, ma a {A} resta il naso pieno di farina."],
         male: ["Il mostro rotola sul mattarello e schizza {A} oltre le onde, dritto nella cucina di una trattoria."]
       } },
-    "Rotolo di Corda": { tag: "",
-      arrembaggio: {
-        ok: ["La corda tesa da {A} fa lo sgambetto ai rivali: uno sull'altro, finiscono legati come salami.",
-          "{A} fa un lazo, prende il capo dei rivali per la caviglia e lo trascina sulla sua stessa nave."],
-        perde: ["{A} lancia la corda sui rivali e dimentica di tenerne un'estremità: il rotolo va in mare con loro."],
-        ferito: ["La corda lega i rivali, ma anche il piede di {A}: saltella come un canguro per il resto del viaggio."],
-        male: ["{A} fa un nodo e ci finisce dentro coi rivali: tutto il pacco sbarca su un'isola dove c'è festa."]
-      },
-      mostro: {
-        ok: ["Il mostro stringe la nave: {A} gli fa un fiocco tra due tentacoli, e lui molla per sciogliersi.",
-          "{A} lancia la corda al mostro per giocare al tiro alla fune: lui molla la nave e tira forte."],
-        perde: ["La corda diventa la collana più bella dei fondali: il mostro la sfoggia e {A} fa i complimenti."],
-        ferito: ["La corda ferma il mostro, che molla, ma strisciando lascia a {A} il palmo rosso e caldo."],
-        male: ["Il mostro crede che la corda sia un guinzaglio e porta {A} a spasso fino a una baia tranquilla."]
-      } },
     "Pala per Scavare": { tag: "",
       arrembaggio: {
         ok: ["Rivali a bordo: {A} li solleva con la pala come pagnotte e li inforna nella loro barca.",
@@ -3921,6 +3994,81 @@ window.SG_ASTA_PIRATI = {
         perde: ["Il mostro prende la pala per scavarsi un letto sul fondale: {A} augura la buonanotte."],
         ferito: ["Il mostro molla, ma prima dà un colpetto alla pala: {A} sente le campane per un pezzo."],
         male: ["Il mostro carica {A} sulla pala e scarica con delicatezza su un'isola piena di ombrelloni."]
+      } },
+    "Guantoni da Pugile": { tag: "",
+      arrembaggio: {
+        ok: ["I rivali saltano a bordo: {A} alza i guantoni con aria da campione. Si tuffano senza provare.",
+          "{A} saltella coi guantoni e solletica i nasi dei rivali: ridono, inciampano e finiscono in acqua."],
+        perde: ["Un rivale chiede di provare i guantoni e si butta in mare senza toglierli: {A} li saluta."],
+        ferito: ["Coi guantoni {A} manda via i rivali, poi prova a grattarsi il naso: ora è un peperone."],
+        male: ["{A} coi guantoni sale sul molo per un incontro vero: c'è un ingaggio, e la nave parte senza."]
+      },
+      mostro: {
+        ok: ["Il mostro stringe la nave: {A} fa il solletico coi guantoni sotto le ventose e lui molla a risate.",
+          "{A} saltella coi guantoni come sul ring: il mostro pensa a una sfida, si spaventa e molla la nave."],
+        perde: ["Il mostro infila i guantoni su due tentacoli e va a fare allenamento, senza ridarli a {A}."],
+        ferito: ["{A} tira un guantone sul tentacolo di gomma, che rimbalza dritto sul suo mento."],
+        male: ["Il mostro adora la boxe: {A} accetta di insegnargliela sul fondale e non risale più."]
+      } },
+    "Mazza da Hockey": { tag: "",
+      arrembaggio: {
+        ok: ["I rivali saltano a bordo: {A} spara le loro ciabatte in mare con la mazza, e si tuffano a riprenderle.",
+          "{A} tira una patata tra i piedi dei rivali: cadono a catena, e l'ultimo rotola in mare."],
+        perde: ["{A} rotea la mazza per spaventare i rivali: si incastra in cima all'albero e nessuno sale a prenderla."],
+        ferito: ["La mazza caccia i rivali, ma la pallina rimbalza sulla campana e torna: bernoccolo in fronte a {A}."],
+        male: ["{A} carica i rivali in scivolata, vola sul gommone di un bagnino e va al lido per tutta l'estate."]
+      },
+      mostro: {
+        ok: ["Il mostro stringe la nave: {A} gli aggancia un tentacolo con la curva della mazza e lo sposta.",
+          "{A} palleggia un'arancia con la mazza: il mostro vuole giocare, molla la nave e si mette in porta."],
+        perde: ["Il mostro molla, ma si tiene la mazza per girare la sua zuppa di alghe: {A} non la richiede."],
+        ferito: ["Un colpetto e il mostro molla, ma la mazza rimbalza sulla ventosa: a {A} trema il braccio."],
+        male: ["Il mostro para il tiro e rilancia {A} in uno stadio sul porto: firma con la squadra e non riparte."]
+      } },
+    "Sgabello": { tag: "",
+      arrembaggio: {
+        ok: ["I rivali saltano a bordo: {A} sale sullo sgabello e urla ordini da così in alto che scappano.",
+          "{A} fa lo sgambetto ai rivali con lo sgabello: cadono uno sull'altro come birilli fino in mare."],
+        perde: ["Un rivale stanco si siede sullo sgabello di {A} e non si alza più: se lo porta via con sé."],
+        ferito: ["Lo sgabello caccia i rivali, poi si rovescia sotto {A}: fondoschiena a chiazze blu."],
+        male: ["I rivali offrono un caffè: {A} si siede sullo sgabello a chiacchierare mentre la nave se ne va."]
+      },
+      mostro: {
+        ok: ["Il mostro stringe: {A} punta le gambe dello sgabello come un domatore e lui molla stupito.",
+          "{A} sale sullo sgabello e fa il solletico al mostro sotto il mento: lui ride e molla la nave."],
+        perde: ["Il mostro prova lo sgabello, lo trova comodo e se lo porta sul fondo: {A} non protesta."],
+        ferito: ["Il mostro tira lo sgabello mentre {A} ci sta sopra: tonfo, e un bernoccolo sulla nuca."],
+        male: ["Il mostro posa lo sgabello con {A} sopra in cima al faro: che vista, di scendere non se ne parla."]
+      } },
+    "Chiave Inglese": { tag: "",
+      arrembaggio: {
+        ok: ["I rivali arrivano sulla passerella: {A} la svita con la chiave, e finiscono in mare tutti insieme.",
+          "Con la chiave {A} aggancia i lacci di due rivali: tirano, cadono e litigano tra loro."],
+        perde: ["{A} fa roteare la chiave contro i rivali, ma la presa scivola: plonf, va dritta sul fondo."],
+        ferito: ["I rivali scappano, ma {A} si stringe il naso nella chiave per sbaglio: rosso e un po' storto."],
+        male: ["{A} svita il gancio sbagliato, parte con la scialuppa e finisce a riparare bici in un'officina."]
+      },
+      mostro: {
+        ok: ["Il mostro stringe la nave: {A} annoda due tentacoli con la chiave, e lui molla per sbrogliarsi.",
+          "Il mostro ha un dente che balla: {A} lo stringe con la chiave, e lui, sollevato, lascia andare la nave."],
+        perde: ["Il mostro molla e si porta via la chiave per riparare lo scoglio: {A} la sta ancora aspettando."],
+        ferito: ["La chiave scappa dalle ventose e torna sul mento di {A}: un bernoccolo blu come un mirtillo."],
+        male: ["Il mostro porta {A} nel suo studio da dentista per mostri: lavoro fisso e tante dentiere."]
+      } },
+    "Stecca da Biliardo": { tag: "",
+      arrembaggio: {
+        ok: ["I rivali saltano a bordo: {A} colpisce un'anguria con la stecca, e li centra tutti come birilli.",
+          "{A} infila la stecca tra le gambe dei rivali: uno dopo l'altro fanno il tuffo."],
+        perde: ["{A} tira da campione contro i rivali: la stecca segue la palla e finisce in mare."],
+        ferito: ["{A} colpisce un cocco che fa sponda sui rivali e torna: bozzo in fronte, tondo come la palla otto."],
+        male: ["{A} spinge la scialuppa con la stecca fino a un bar col tavolo verde: e chi riparte più? ¦ Buca."]
+      },
+      mostro: {
+        ok: ["Il mostro stringe la nave: {A} gli punzecchia l'ascella con la punta, e lui molla ridendo.",
+          "Con un colpo preciso {A} manda un cocco in bocca al mostro, che molla la nave per masticarlo."],
+        perde: ["Il mostro molla e si tiene la stecca per grattarsi la schiena dove non arriva: {A} gliela lascia."],
+        ferito: ["La stecca si piega sul tentacolo e scatta: a {A} resta il naso segnato di gessetto blu."],
+        male: ["Il mostro vuole la rivincita: {A} finisce nella sua baia, e le partite non finiscono più."]
       } },
     "Cucchiaio di Legno": { tag: "",
       arrembaggio: {
@@ -3951,36 +4099,6 @@ window.SG_ASTA_PIRATI = {
         perde: ["Il mostro morde la spada, la trova gommosa e squisita e se la mangia: {A} resta col manico."],
         ferito: ["Il mostro molla, ma prima strofina la gommapiuma sulla testa di {A}: ne esce una cresta di gallo."],
         male: ["La spada galleggia e {A} ci si aggrappa mentre il mostro scuote la nave: approda a un lido con sdraio."]
-      } },
-    "Piumino per la Polvere": { tag: "",
-      arrembaggio: {
-        ok: ["Rivali a bordo: {A} passa il piumino sotto i loro nasi, starnutiscono forte e cadono in mare.",
-          "{A} spolvera la giacca del capo rivale: lui si vergogna della polvere e corre a fare il bagno."],
-        perde: ["{A} agita il piumino sui rivali: una folata strappa le piume e resta solo il manico."],
-        ferito: ["I rivali scappano dalla polvere, e {A} resta con la faccia grigia e gli starnuti a ripetizione."],
-        male: ["I rivali vogliono {A} a fare le pulizie sulla loro nave: paga a settimana e domenica libera."]
-      },
-      mostro: {
-        ok: ["Sotto le ventose c'è polvere: {A} dà una passata col piumino e il mostro molla dal ridere.",
-          "{A} dà una lucidata alla testa del mostro: lui si piace tanto che molla la nave per specchiarsi."],
-        perde: ["Il mostro fa starnuti a catena e le piume volano tutte: a {A} resta il bastoncino."],
-        ferito: ["Il mostro molla per il solletico, ma starnutisce addosso a {A}: ciuffo pieno di schiuma."],
-        male: ["Il solletico fa ridere il mostro così tanto che l'onda porta {A} fin dentro un campeggio sul mare."]
-      } },
-    "Spruzzino per le Piante": { tag: "",
-      arrembaggio: {
-        ok: ["Rivali a bordo: {A} spruzza PSS PSS sui loro baffi arricciati, che si afflosciano. Scappano a rifarli.",
-          "Il capo rivale è rosso dal caldo: {A} lo rinfresca, PSS PSS, e lui grato porta via tutti."],
-        perde: ["Un rivale si innamora dello spruzzino per la sua pianta grassa e se lo porta via: {A} lascia fare."],
-        ferito: ["Lo spruzzino mette in fuga i rivali, ma era concime: ora {A} profuma di orto."],
-        male: ["Un rivale ha i gerani secchi: {A} va a spruzzarli sulla sua nave, che intanto riparte. ¦ Bei gerani."]
-      },
-      mostro: {
-        ok: ["Il mostro stringe la nave: {A} gli spruzza il naso, PSS PSS, lui si offende come un gatto e molla.",
-          "Al mostro si seccano i tentacoli al sole: {A} li rinfresca uno a uno e lui molla per riposare."],
-        perde: ["Il mostro prende lo spruzzino per una cannuccia: {A} lo sente fare «glu glu» sott'acqua."],
-        ferito: ["Il mostro molla, ma soffia indietro tutto lo spruzzo: {A} ha la chioma a cavolfiore."],
-        male: ["Il mostro vuole {A} ad annaffiare il suo orto di alghe: casetta fresca e costume da bagno."]
       } },
     "Baguette Rafferma": { tag: "",
       arrembaggio: {
@@ -4027,36 +4145,6 @@ window.SG_ASTA_PIRATI = {
         ferito: ["Le stecche fanno solletico, il mostro molla, ma l'acqua passa tutta dal buco sulla testa di {A}."],
         male: ["Il mostro soffia sull'ombrello come su un soffione: {A} plana dolcemente nel giardino della mamma."]
       } },
-    "Fischietto": { tag: "r",
-      arrembaggio: {
-        ok: ["Rivali a bordo: {A} fischia e grida «ricreazione finita!», tornano in fila sulla loro barca.",
-          "{A} fischia un rigore al capo rivale: lui discute, si offende e se ne va con tutta la squadra."],
-        perde: ["{A} soffia così forte che il fischietto parte di bocca e fa un tuffo in mare."],
-        ferito: ["Il fischio caccia i rivali, ma {A} ha finito il fiato: faccia viola e voce da topolino."],
-        male: ["Al fischio arriva un traghetto che crede sia la fermata: {A} sale per non fare brutta figura."]
-      },
-      mostro: {
-        ok: ["Il mostro stringe la nave: {A} fischia, lui si mette sull'attenti come un cane e molla.",
-          "{A} fischia e mostra il cartellino rosso: il mostro esce dal campo a testa bassa, verso il largo."],
-        perde: ["Il mostro vuole fischiare anche lui, ingoia il fischietto di {A} e fischia da sott'acqua."],
-        ferito: ["{A} fischia tanto che le orecchie fanno «pop»: il mostro molla, ma ora è tutto ovattato."],
-        male: ["Il mostro cerca un arbitro per le partite di palla-medusa: {A} accetta e va a vivere sul campo."]
-      } },
-    "Palloncino": { tag: "",
-      arrembaggio: {
-        ok: ["Rivali a bordo: {A} scoppia il palloncino, PAM! i rivali lo credono un cannone e si arrendono.",
-          "{A} fa squittire il palloncino davanti al capo rivale: lui ride tanto che cade dal ponte."],
-        perde: ["{A} agita il palloncino contro i rivali: il filo scappa di mano e il palloncino sale in cielo."],
-        ferito: ["Il palloncino scoppia sui rivali e li spaventa, ma pure {A}: singhiozzo a botti."],
-        male: ["{A} si lega al palloncino per scappare dai rivali: il vento va verso un parco con lo zucchero filato."]
-      },
-      mostro: {
-        ok: ["Il mostro stringe la nave: {A} gli porge un palloncino, lui lo tiene con un tentacolo e molla il resto.",
-          "{A} strofina il palloncino sul mostro, che si riempie di elettricità e si stacca per grattarsi."],
-        perde: ["Il mostro si porta via il palloncino, felicissimo, e lo mostra agli altri pesci: {A} saluta."],
-        ferito: ["Il mostro molla, ma prima fa scoppiare il palloncino sul naso di {A}: naso rosso, occhi sgranati."],
-        male: ["Il mostro dà a {A} un palloncino più grande e lo gonfia forte: viaggio tranquillo fino a un'isola."]
-      } },
     "Stuzzicadenti": { tag: "",
       arrembaggio: {
         ok: ["{A} punzecchia il sedere del capo rivale con lo stuzzicadenti: lui urla e guida la fuga di tutti.",
@@ -4086,21 +4174,6 @@ window.SG_ASTA_PIRATI = {
         perde: ["Il mostro assaggia la ciabatta, dice che sa di piedi e la mangia lo stesso: {A} fa senza."],
         ferito: ["La ciabatta fa mollare il mostro, che la rilancia: centro sulla fronte di {A}, con l'impronta."],
         male: ["La ciabatta si incastra in una ventosa, {A} la tira e vola dritto nel salotto di un pescatore."]
-      } },
-    "Sardina Surgelata": { tag: "",
-      arrembaggio: {
-        ok: ["Rivali a bordo: {A} butta la sardina gelata sul ponte, ci scivolano uno dopo l'altro fino in mare.",
-          "{A} infila la sardina gelata nel colletto del capo rivale: lui balla e strilla fino a casa sua."],
-        perde: ["{A} brandisce la sardina tra i rivali: si scongela, guizza via dalle dita e salta in mare."],
-        ferito: ["La sardina caccia i rivali, ma a tenerla in mano le dita di {A} diventano ghiaccioli."],
-        male: ["Un gabbiano gigante vuole la sardina, {A} non la molla: volo fino a una pescheria con terrazza."]
-      },
-      mostro: {
-        ok: ["Il mostro stringe la nave: {A} gli appoggia la sardina gelata sulla pancia, BRRR, e molla.",
-          "Il mostro ha la fronte che scotta: {A} ci posa la sardina gelata, lui ringrazia e va a letto."],
-        perde: ["Il mostro scambia la sardina per un ghiacciolo al pesce e se la gusta: {A} resta a mani fredde."],
-        ferito: ["Il mostro molla, ma starnutisce la sardina indietro: {A} la prende in faccia, naso gelato."],
-        male: ["Il mostro tiene la sardina al fresco su un iceberg, e {A} va con lei: sdraio e coperta inclusi."]
       } },
     "Cannoncino Spara Coriandoli": { tag: "r",
       arrembaggio: {
@@ -4132,51 +4205,6 @@ window.SG_ASTA_PIRATI = {
         ferito: ["La forchetta fa mollare il mostro, che schizza sugo addosso a {A}: ora ha il naso a pomodoro."],
         male: ["Il mostro aggancia {A} per il colletto con la forchetta e va a cena: c'è un posto d'onore."]
       } },
-    "Sciarpa Lunghissima": { tag: "",
-      arrembaggio: {
-        ok: ["Rivali a bordo: {A} gira in tondo con la sciarpa e li avvolge tutti in un solo fagotto di lana.",
-          "La nonna disse «copriti»: {A} stende la sciarpa e i rivali ci inciampano fino in mare."],
-        perde: ["{A} lancia la sciarpa ai rivali, che la prendono per regalo e se la portano via arrotolata."],
-        ferito: ["La sciarpa ferma i rivali, ma si attorciglia al collo di {A}: ora si guarda solo a destra."],
-        male: ["{A} inciampa nella sciarpa, penzola come da una liana e atterra sul molo, proprio davanti al bus."]
-      },
-      mostro: {
-        ok: ["Il mostro stringe la nave: {A} gli avvolge la sciarpa al collo, e lui molla per il calduccio.",
-          "{A} lancia un capo della sciarpa a un gabbiano che la tira: il mostro molla per inseguirlo."],
-        perde: ["Il mostro freddoloso si arrotola nella sciarpa di {A} e sprofonda a fare la nanna."],
-        ferito: ["Il mostro molla e si porta dietro un capo della sciarpa: {A} fa dieci giravolte. ¦ Testa che gira."],
-        male: ["La sciarpa resta annodata al tentacolo e a {A}: gita guidata fino a un'isola con le terme."]
-      } },
-    "Tappo di Sughero": { tag: "",
-      arrembaggio: {
-        ok: ["I rivali puntano il loro cannone: {A} ci ficca il tappo, BOFF, e scappano neri di fuliggine.",
-          "Il capo rivale si vanta a bocca spalancata: {A} ci infila il tappo, e la banda se ne va zitta."],
-        perde: ["{A} lancia il tappo ai rivali: rimbalza su un naso, cade in acqua e galleggia via."],
-        ferito: ["Il tappo salta sui rivali e li spaventa, poi torna indietro: {A} ha un pallino rosso sul naso."],
-        male: ["{A} scivola sul tappo, finisce a mollo e galleggia fino a un lido dove servono i ghiaccioli."]
-      },
-      mostro: {
-        ok: ["Il mostro stringe la nave: {A} gli tappa lo spruzzo sulla testa, lui si gonfia, arrossisce e molla.",
-          "{A} infila al mostro il tappo come naso da clown: lui si guarda, ride e lascia andare la nave."],
-        perde: ["Il mostro usa il tappo per la sua vasca da bagno e si immerge: {A} augura buon bagno."],
-        ferito: ["Il mostro sbuffa, molla la nave e spara il tappo nell'orecchio di {A}: sente tutto come sott'acqua."],
-        male: ["Il mostro starnutisce il tappo e {A} ci vola dietro, fino a una spiaggia col chiosco."]
-      } },
-    "Bacchetta da Direttore d'Orchestra": { tag: "",
-      arrembaggio: {
-        ok: ["Rivali a bordo: {A} alza la bacchetta, loro si mettono in posa da coro e scordano l'arrembaggio.",
-          "{A} dirige i passi dei rivali, un due, un due: marciano a tempo fino in fondo alla passerella. Splash."],
-        perde: ["{A} agita la bacchetta contro i rivali con troppo sentimento: scappa di mano e finisce in mare."],
-        ferito: ["La bacchetta guida i rivali giù dalla passerella, ma a {A} viene il braccio di gomma."],
-        male: ["I rivali cantano così bene che {A} parte con loro per la tournée."]
-      },
-      mostro: {
-        ok: ["Il mostro stringe la nave: {A} agita la bacchetta, lui dondola i tentacoli a tempo e molla.",
-          "{A} dirige una ninna nanna con la bacchetta: il mostro sbadiglia, si addormenta e scivola via dalla nave."],
-        perde: ["Il mostro prende la bacchetta per grattarsi l'orecchio e la tiene: {A} dirige con le dita."],
-        ferito: ["Il mostro molla sul gran finale, ma un tentacolo batte il tempo sulla testa di {A}."],
-        male: ["Il mostro ha un coro di balene senza direttore: {A} accetta il posto. ¦ Applausi ogni sera."]
-      } },
     "Scacciamosche": { tag: "",
       arrembaggio: {
         ok: ["{A} fa SCIAC sul sedere dei rivali uno per uno: scappano strofinandosi.",
@@ -4191,126 +4219,6 @@ window.SG_ASTA_PIRATI = {
         perde: ["Il mostro prende lo scacciamosche per farsi aria nei mari caldi: {A} non lo rivede più."],
         ferito: ["Il mostro molla offeso e soffia: a {A} arriva un ronzio nelle orecchie che non se ne va."],
         male: ["Uno sciac al mostro, e lui ricambia: il colpetto spedisce {A} fino a un lido con le sdraio."]
-      } },
-    "Bolle di Sapone": { tag: "",
-      arrembaggio: {
-        ok: ["I rivali saltano su, vedono le bolle di {A}, le rincorrono per scoppiarle e finiscono in mare.",
-          "{A} fa bolle giganti che inghiottono i cappelli dei rivali: salgono in cielo e loro dietro."],
-        perde: ["{A} soffia troppo forte sui rivali: il flacone scivola e finisce a fare bolle in mare."],
-        ferito: ["Le bolle distraggono i rivali, ma una scoppia in bocca a {A}: parla facendo schiuma."],
-        male: ["Una bolla gigante chiude {A} dentro e galleggia fino a una festa di compleanno: c'è la torta."]
-      },
-      mostro: {
-        ok: ["Il mostro stringe la nave: {A} fa bolle davanti al suo naso, e lui molla per acchiapparle.",
-          "Una bolla enorme di {A} si posa sulla testa del mostro: felice del cappello, molla la nave."],
-        perde: ["Glu glu: il mostro si beve il flacone come un'aranciata e a {A} resta il cerchietto."],
-        ferito: ["Il mostro molla la nave, ma starnutisce una bolla gigante che chiude {A} dentro: capriole."],
-        male: ["Il mostro soffia nelle bolle e {A} decolla dentro la più grossa: atterraggio al luna park."]
-      } },
-    "Carota": { tag: "",
-      arrembaggio: {
-        ok: ["La mascotte dei rivali è un coniglio: {A} agita la carota, lui salta in mare e tutti dietro.",
-          "Il capo rivale ha fame: {A} gli offre la carota, lui si ricorda della dieta e se ne va a correre."],
-        perde: ["{A} usa la carota come spada: un rivale la addenta, la finisce e resta il ciuffo verde."],
-        ferito: ["La carota scaccia i rivali, poi per la tensione {A} la sgranocchia intera: singhiozzo."],
-        male: ["{A} mostra la carota a un delfino, che offre il suo muso per un passaggio fino a un orto sul mare."]
-      },
-      mostro: {
-        ok: ["Il mostro stringe la nave: {A} gli mette la carota per naso, lui si crede un pupazzo di neve e molla.",
-          "{A} solletica il mostro sotto il mento col ciuffo della carota: quello ride e molla la nave."],
-        perde: ["Il mostro è a dieta: si porta via la carota e la sgranocchia sul fondo, e {A} fa senza."],
-        ferito: ["Il mostro molla, ma prima mastica e risputa: {A} ha il viso a pois arancioni."],
-        male: ["L'isola del mostro ha un orto di carote: {A} si ferma a coltivarlo, a zuppe e pisolini."]
-      } },
-    "Spazzolino da Denti": { tag: "",
-      arrembaggio: {
-        ok: ["Rivali a bordo: {A} chiede «avete lavato i denti?», loro si vergognano e tornano a casa a farlo.",
-          "{A} spazzola il dente d'oro del capo rivale fino a farlo luccicare: lui, fierissimo, se ne va."],
-        perde: ["{A} agita lo spazzolino davanti ai rivali: un colpo di vento lo porta via e fa glu."],
-        ferito: ["I rivali fuggono, ma {A} ha spazzolato con troppa rabbia: gengive a fragola."],
-        male: ["{A} scivola sul dentifricio e va in mare: un traghetto con le cuccette offre un passaggio."]
-      },
-      mostro: {
-        ok: ["Il mostro stringe la nave: {A} gli lava un dente, lui molla per sorridere allo specchio.",
-          "Il mostro ha un'alga tra i denti da giorni: {A} la toglie con lo spazzolino e lui molla felice."],
-        perde: ["Il mostro, che non ne ha mai visto uno, si tiene lo spazzolino di {A}: finalmente si lava."],
-        ferito: ["Il mostro molla dopo lo spazzolone, ma sputa la schiuma addosso a {A}: barba da nonno."],
-        male: ["Il mostro vuole i denti puliti mattina e sera: {A} si trasferisce nella sua laguna."]
-      } },
-    "Aeroplanini di Carta": { tag: "",
-      arrembaggio: {
-        ok: ["{A} lancia aeroplanini sui cappelli dei rivali: si voltano a guardare e cadono in mare.",
-          "Su ogni aeroplanino {A} scrive «pizza gratis di là»: i rivali li leggono e corrono via."],
-        perde: ["{A} lancia tutto il blocco di carta sui rivali: il vento si porta gli aeroplanini e anche la scorta."],
-        ferito: ["Gli aeroplanini confondono i rivali, ma uno torna indietro e si infila nell'orecchio di {A}."],
-        male: ["Un aeroplanino torna con un invito a una crociera: {A} legge «pranzo compreso» e salta a bordo."]
-      },
-      mostro: {
-        ok: ["Il mostro stringe la nave: {A} gli manda un aeroplanino con scritto «sei bellissimo», e lui molla arrossendo.",
-          "{A} fa volare gli aeroplanini intorno al mostro: lui li vuole acchiappare tutti e lascia la nave."],
-        perde: ["Il mostro inghiotte tutta la flotta di carta e la mastica: {A} non ha nemmeno un foglio di scorta."],
-        ferito: ["Il mostro gioca con gli aeroplanini e molla, ma uno bagnato si appiccica sul naso di {A}."],
-        male: ["Il mostro risponde con un foglietto, «vieni a giocare»: {A} sale sul tentacolo, e ciao a tutti."]
-      } },
-    "Sguardo Cattivo": { tag: "",
-      arrembaggio: {
-        ok: ["Rivali a bordo: {A} stringe gli occhi e fissa il capo, che si scusa e riaccompagna tutti a casa.",
-          "{A} alza un sopracciglio solo: i rivali si ricordano di avere il fornello acceso e scappano."],
-        perde: ["{A} fissa i rivali così a lungo che entra un moscerino: lo sguardo cattivo se ne va e non torna."],
-        ferito: ["Lo sguardo spaventa i rivali, ma {A} ha le sopracciglia bloccate: sembra un gufo arrabbiato."],
-        male: ["I rivali portano {A} a fare il buttafuori al loro locale: paga buona e sgabello comodo."]
-      },
-      mostro: {
-        ok: ["Il mostro stringe la nave: {A} lo fissa serio, lui arrossisce e ritira i tentacoli uno a uno.",
-          "{A} fa lo sguardo da interrogazione: il mostro molla la nave e chiede di andare in bagno."],
-        perde: ["Il mostro fissa {A} più forte e vince la gara: lo sguardo cattivo è passato a lui."],
-        ferito: ["Il mostro molla, ma la gara di sguardi lascia a {A} un occhio strabico fino a domani."],
-        male: ["Gara a chi ride per primo tra {A} e il mostro: si continua su uno scoglio, e nessuno vuole smettere."]
-      } },
-    "Discorso Motivazionale": { tag: "",
-      arrembaggio: {
-        ok: ["Rivali a bordo: {A} sale su un barile e dice «credete nei sogni», si dimettono tutti per inseguirli.",
-          "{A} spiega ai rivali che valgono più di così: piangono, si abbracciano e vanno a trovare la mamma."],
-        perde: ["{A} legge il discorso ai rivali, il vento strappa il foglio e lo porta in mare: non c'è copia."],
-        ferito: ["I rivali se ne vanno commossi, ma {A} ha urlato troppo forte: ora ha la voce da papera."],
-        male: ["I rivali vogliono un discorso a ogni colazione: {A} parte con loro, brioche comprese."]
-      },
-      mostro: {
-        ok: ["Il mostro stringe la nave: {A} gli dice «tu meriti di più di una barca», lui ci pensa e molla.",
-          "{A} dice al mostro che ha otto braccia di puro talento: lui, commosso, va a studiare pianoforte."],
-        perde: ["{A} fa un discorso lunghissimo: il mostro si porta via il foglio per rileggerlo la sera."],
-        ferito: ["Il mostro molla battendo i tentacoli: gli schizzi riempiono d'acqua le orecchie di {A}."],
-        male: ["Il mostro si sente motivato e apre una scuola di nuoto: {A} va con lui a fare la segreteria."]
-      } },
-    "Flauto Dolce": { tag: "",
-      arrembaggio: {
-        ok: ["Rivali a bordo: {A} suona il flauto stonatissimo, loro si tappano le orecchie e si tuffano.",
-          "{A} suona la canzone della mamma del capo rivale: lui piange e ordina di tornare tutti a casa."],
-        perde: ["{A} soffia nel flauto con troppa foga: parte di bocca, fa un arco e sparisce tra le onde."],
-        ferito: ["Il flauto mette in fuga i rivali, ma {A} ha soffiato tanto che la testa gira."],
-        male: ["I topi della stiva seguono il flauto e {A}, suonando, li porta fino a riva, dove si mette a fare concerti."]
-      },
-      mostro: {
-        ok: ["Il mostro stringe la nave: {A} suona come un incantatore di serpenti, i tentacoli si alzano e mollano.",
-          "{A} suona una ninna nanna sbagliatissima: il mostro, gentile, finge di dormire e molla."],
-        perde: ["Il mostro prende il flauto per cannuccia e si beve il mare: {A} si arrangia fischiando."],
-        ferito: ["Il mostro molla, ma fischia in risposta così forte che a {A} restano le orecchie a sventola."],
-        male: ["Il mostro, incantato, segue il flauto di {A}: passeggiata sul tentacolo fino a un isolotto."]
-      } },
-    "Calzino Bagnato": { tag: "",
-      arrembaggio: {
-        ok: ["Rivali a bordo: {A} rotea il calzino gocciolante, SCIAFF, e l'odore li manda in mare.",
-          "{A} ficca il calzino nello stivale del capo rivale: lui strilla e scappa a piedi nudi."],
-        perde: ["{A} sventola il calzino sopra i rivali: si sfila e vola in mare, dritto tra i gabbiani."],
-        ferito: ["I rivali fuggono dal tanfo, ma il calzino schiaffeggia {A}: naso arricciato per tutto il giorno."],
-        male: ["{A} si tuffa a riprendere il calzino e risale su un traghetto per l'altra parte del mare. ¦ Si parte."]
-      },
-      mostro: {
-        ok: ["Il mostro stringe la nave: {A} gli sventola il calzino sotto il naso, e lui molla per tapparselo.",
-          "Il mostro ha un tentacolo al freddo: {A} gli infila il calzino come un guanto, e lui molla commosso."],
-        perde: ["Il mostro si mette il calzino di {A} come cappello e va via fiero: si chiama moda del mare."],
-        ferito: ["Il calzino fa mollare il mostro, ma la spruzzata d'acqua lascia a {A} il raffreddore."],
-        male: ["Il mostro annusa il calzino, starnutisce e {A} vola fino al filo dei panni di una casetta sul mare."]
       } },
     "Torta in Faccia": { tag: "",
       arrembaggio: {
@@ -4327,51 +4235,6 @@ window.SG_ASTA_PIRATI = {
         ferito: ["Il mostro molla, ma si scrolla la panna addosso a {A}: ora ha una parrucca di panna montata."],
         male: ["Il mostro vuole spartire la torta per bene: porta {A} al suo picnic sull'isola, che dura fino a Pasqua."]
       } },
-    "Sveglia": { tag: "r",
-      arrembaggio: {
-        ok: ["{A} fa suonare la sveglia tra i rivali: DRIIIN, si credono in ritardo per il treno e scappano.",
-          "{A} infila la sveglia nel cappello del capo rivale: lui crede di avere un grillo in testa e si tuffa."],
-        perde: ["{A} lancia la sveglia ai rivali: rimbalza e va a suonare in fondo al mare."],
-        ferito: ["La sveglia caccia i rivali, ma {A} la teneva contro l'orecchio: adesso fischia tutto."],
-        male: ["La sveglia non suona, {A} dorme tra i rivali e si risveglia su un'isola dove si fa il pisolino."]
-      },
-      mostro: {
-        ok: ["Il mostro stringe la nave: {A} gli suona la sveglia nell'orecchio, lui si ricorda un impegno e fila.",
-          "Tic tac: il mostro ascolta la sveglia di {A}, ci appoggia la guancia, si appisola e molla."],
-        perde: ["Il mostro inghiotte la sveglia e se ne va facendo DRIN dalla pancia: {A} non la richiede."],
-        ferito: ["La sveglia fa sbadigliare il mostro, che molla: lo sbadiglio è contagioso e {A} resta a bocca aperta."],
-        male: ["Il mostro vuole farsi svegliare da {A} ogni mattina: lettino sull'isola e colazione servita."]
-      } },
-    "Righello": { tag: "",
-      arrembaggio: {
-        ok: ["Rivali a bordo: {A} dà una bacchettata sul tavolo, CIAC, e loro si siedono zitti come a scuola.",
-          "{A} misura i rivali sulla porta: «Troppo bassi per l'arrembaggio». Loro ci restano male e se ne vanno."],
-        perde: ["{A} usa il righello come spada: CRAC, resta un pezzo da cinque centimetri e il resto è in mare."],
-        ferito: ["Il righello scaccia i rivali, ma {A} l'ha tirato come una molla: dito rosso fuoco."],
-        male: ["Un rivale architetto vede {A} col righello e offre un lavoro: si sbarca subito, c'è una casa da fare."]
-      },
-      mostro: {
-        ok: ["Il mostro stringe la nave: {A} lo misura dalla testa alla coda, lui per farsi misurare meglio molla.",
-          "{A} misura il mostro e gli dice «sei cresciuto»: lui, orgogliosissimo, va a dirlo a casa."],
-        perde: ["Il mostro prende il righello per segnare quanto cresce sullo stipite: {A} glielo lascia."],
-        ferito: ["Il mostro molla, ma il righello schiocca indietro sul naso di {A}: riga rossa."],
-        male: ["Il mostro ha un divano troppo lungo: {A} va a misurarlo e ci si addormenta sopra."]
-      } },
-    "Gomma da Masticare": { tag: "",
-      arrembaggio: {
-        ok: ["Rivali a bordo: {A} spalma la gomma sulle assi, si incollano con gli stivali e restano lì a lamentarsi.",
-          "{A} fa un pallone enorme: PAM! scoppia sui rivali, che si appiccicano tra loro e cadono in mare."],
-        perde: ["Un rivale pesta la gomma e se la porta via sotto la suola: a {A} non resta niente da masticare."],
-        ferito: ["La gomma ferma i rivali, ma il pallone scoppia in faccia a {A}: sopracciglia incollate al profumo di fragola."],
-        male: ["La gomma unisce i piedi di {A} a quelli di un rivale: se ne vanno insieme sulla nave dove si mangia bene."]
-      },
-      mostro: {
-        ok: ["Il mostro stringe la nave: {A} incolla tra loro due ventose, e per staccarle lui lascia andare.",
-          "{A} fa un pallone rosa enorme: il mostro lo crede un pesce palla innamorato e gli va dietro."],
-        perde: ["Il mostro ruba la gomma, se la mastica beato e fa palloni giganti: a {A} resta la carta."],
-        ferito: ["Il mostro molla, ma la gomma finisce tutta nei capelli di {A}: taglio a scodella d'emergenza."],
-        male: ["La gomma attacca {A} al tentacolo: il mostro parte per il giro del mondo, finestrino compreso."]
-      } },
     "Bastone da Passeggio": { tag: "",
       arrembaggio: {
         ok: ["Rivali a bordo: {A} fa lo sgambetto col bastone, cadono in fila come le tessere del domino.",
@@ -4386,36 +4249,6 @@ window.SG_ASTA_PIRATI = {
         perde: ["Anche il mostro ha mal di schiena: prende il bastone in prestito, e {A} è troppo gentile per dire no."],
         ferito: ["Il mostro molla, ma il bastone rimbalza e suona sulla zucca di {A}: bernoccolo a punta."],
         male: ["Il mostro aggancia {A} col manico ricurvo e parte per un giretto: ultima fermata, una bella baia."]
-      } },
-    "Yo-Yo": { tag: "",
-      arrembaggio: {
-        ok: ["Rivali a bordo: {A} fa il «giro del mondo» con lo yo-yo, indietreggiano per guardare e cadono.",
-          "{A} fa passare il filo intorno alle gambe dei rivali, poi dà uno strattone: tutti giù insieme."],
-        perde: ["{A} lancia lo yo-yo tra i rivali: il filo si spezza e la rotella parte per un viaggio in mare."],
-        ferito: ["I rivali scappano, ma lo yo-yo torna su con rabbia: BONK, {A} ha un bozzo sul mento."],
-        male: ["{A} si avvolge nel filo e rotola su una barca da gita: si va al luna park, giostre comprese."]
-      },
-      mostro: {
-        ok: ["Il mostro stringe la nave: {A} fa su e giù con lo yo-yo, lui lo segue con gli occhi e si addormenta.",
-          "{A} fa il trucco del cagnolino: il mostro tende un tentacolo per accarezzarlo e lascia la nave."],
-        perde: ["Il mostro tira il filo e si porta giù lo yo-yo per giocarci sul fondo: {A} lo lascia fare."],
-        ferito: ["Il mostro molla, ma prima intreccia il filo: {A} ha le dita legate a mazzetto."],
-        male: ["Il mostro vuole imparare i trucchi: porta {A} sul suo scoglio, con lezioni di giorno e cena sempre."]
-      } },
-    "Cartello «Vietato Entrare»": { tag: "",
-      arrembaggio: {
-        ok: ["Rivali a bordo: {A} alza il cartello, loro leggono, si scusano e tornano indietro. ¦ Gente seria.",
-          "{A} gira il cartello e scrive «nave già derubata»: i rivali sbuffano e provano con quella dopo."],
-        perde: ["{A} agita il cartello contro i rivali: il vento lo prende come una vela e lo porta al largo."],
-        ferito: ["I rivali rispettano il cartello, ma {A} lo pianta con foga su un piede: passo da pinguino."],
-        male: ["Il cartello funziona anche con {A}: scende un attimo, rilegge «vietato entrare» e non risale più."]
-      },
-      mostro: {
-        ok: ["Il mostro stringe la nave: {A} gli mette il cartello sul naso, lui ci pensa e ritira i tentacoli.",
-          "{A} gira il cartello e ci scrive «buffet di là»: il mostro molla la nave e corre."],
-        perde: ["Il mostro si porta a casa il cartello per la porta della cameretta: {A} non dice niente."],
-        ferito: ["Il mostro molla per educazione, ma il cartello rimbalza e dà una botta in testa a {A}."],
-        male: ["Il mostro vuole un po' di pace: assume {A} col cartello davanti alla sua grotta. ¦ Paga in ostriche."]
       } },
 
     // ---------------- 🗺️ LA MAPPA DEL TESORO ----------------
@@ -4640,23 +4473,6 @@ window.SG_ASTA_PIRATI = {
       },
       finale: ["La mappa segna un buco sotto la roccia gialla: {A} ci infila il braccio e le dita toccano dobloni.",
         "Sul fondale c'è disegnato un relitto. {A} aspetta la bassa marea, cammina fin lì: ecco il tesoro!"] },
-    "Guscio di Tartaruga Inciso": { tag: "",
-      marina: {
-        ok: ["Sul guscio c'è il giro lento delle tartarughe tra gli scogli: {A} lo fa e il Commodoro si incaglia.",
-          "{A} nasconde la nave dietro lo scoglio inciso, a forma di guscio: la Marina cerca tartarughe."],
-        perde: ["Il Commodoro scambia il guscio per un elmetto, se lo mette in testa e {A} non ha il coraggio di dirglielo."],
-        ferito: ["{A} mette il guscio in testa per ripararsi, si incastra le orecchie e ora sente solo il mare."],
-        male: ["{A} segue le incisioni fino al nido sulla spiaggia e resta a fare la guardia alle tartarughine."]
-      },
-      nebbia: {
-        ok: ["{A} passa il dito sulle scanalature al buio, esagono dopo esagono, e la nave va dritta.",
-          "{A} avvicina l'orecchio al guscio, sente la risacca giusta e vira verso il mare aperto."],
-        perde: ["Una tartaruga riconosce il guscio della prozia e se lo riprende: a {A} non resta niente in mano."],
-        ferito: ["{A} si siede sul guscio per studiarlo, quello gira come una trottola: che nausea."],
-        male: ["Il guscio indica il banco di sabbia delle tartarughe: {A} si sdraia al sole con loro e basta."]
-      },
-      finale: ["L'esagono più grande è uno scoglio a sei lati: {A} ci scava sotto e trova oro tra le conchiglie.",
-        "{A} segue la riga incisa fino in fondo alla spiaggia: la sabbia cede e sotto ci sono monete a mucchi."] },
     "Mappa Rubata alla Marina": { tag: "",
       marina: {
         ok: ["La mappa segna la pausa merenda delle navi di guardia: {A} passa alle quattro in punto, davanti a tutti.",
@@ -4708,23 +4524,6 @@ window.SG_ASTA_PIRATI = {
       },
       finale: ["L'ago impazzisce sopra un prato: {A} scava lì sotto e trova il forziere pieno di monete e di chiodi!",
         "{A} segue l'ago fino a una vecchia palma, dove si inchina verso terra: due palate e luccica l'oro."] },
-    "Arazzo del Palazzo": { tag: "",
-      marina: {
-        ok: ["{A} issa l'arazzo sull'albero: da lontano sembra un castello, e la Marina gira al largo.",
-          "Sull'arazzo c'è un cervo che passa tra due rocce: {A} passa uguale e semina Pennacchio."],
-        perde: ["Il Commodoro cercava proprio un tappeto per il salotto: arrotola l'arazzo e saluta {A}."],
-        ferito: ["{A} ci si avvolge per nascondersi e starnutisce polvere di tre secoli senza sosta."],
-        male: ["L'arazzo mostra una festa con banchetto: {A} trova quella festa su un'isola e si siede a tavola."]
-      },
-      nebbia: {
-        ok: ["{A} tocca i fili in rilievo: il filo d'oro è la rotta, e la nave lo segue nel grigio.",
-          "Il drago ricamato guarda sempre a est: {A} segue il suo sguardo ed esce dalla nebbia."],
-        perde: ["Un filo si impiglia al timone: la mappa si disfa tutta e {A} si ritrova con un gomitolo."],
-        ferito: ["{A} si aggroviglia nell'arazzo al buio e cammina come un salame fino a che qualcuno lo srotola."],
-        male: ["Sull'arazzo una dama riposa sotto un albero: {A} la imita su un prato e di ripartire non se ne parla."]
-      },
-      finale: ["Nel ricamo c'è un forziere sotto la fontana: {A} trova la stessa fontana, scava ed è lì!",
-        "{A} tira il filo d'oro dell'arazzo, che corre fino a una botola: dentro c'è un sacco di monete."] },
     "Mappa Chiusa in Cassaforte": { tag: "",
       marina: {
         ok: ["{A} apre la cassaforte, sbircia la scorciatoia e richiude: il Commodoro non ha la combinazione.",
@@ -4759,23 +4558,6 @@ window.SG_ASTA_PIRATI = {
       },
       finale: ["Nella fodera c'è ricamato «sotto il molo»: {A} ci si cala e riempie il mantello di monete.",
         "Il mantello steso combacia con la spiaggia: {A} scava sotto il bottone d'oro e trova i suoi fratelli."] },
-    "Tavoletta di Pietra": { tag: "",
-      marina: {
-        ok: ["La tavoletta mostra una grotta dietro la cascata: {A} ci entra con tutta la nave e la Marina passa dritta.",
-          "Il Commodoro prova a timbrare la pietra e spacca il timbro: {A} riparte mentre lui lo consola."],
-        perde: ["{A} passa la tavoletta al Commodoro: a lui scappa di mano, sfonda il ponte e va sul fondo del mare."],
-        ferito: ["{A} stringe la tavoletta durante una virata e se la trova sul piede: adesso zoppica a ritmo di tamburo."],
-        male: ["{A} scende ad appoggiare la tavoletta, che pesa troppo, ci si siede accanto e scopre la siesta."]
-      },
-      nebbia: {
-        ok: ["{A} legge le incisioni col dito, al tatto: «a sinistra dopo lo scoglio». Fatto, e lo scoglio è passato.",
-          "Con la pietra in mano {A} batte sul parapetto: l'eco rimbalza e dice dove sono le rocce."],
-        perde: ["La tavoletta è bagnata, scivola dalle mani di {A} e fa un tonfo che sentono fino al porto."],
-        ferito: ["{A} si addormenta con la guancia sulla pietra: ora ha la mappa stampata in faccia al contrario."],
-        male: ["{A} scende a terra a posare la tavoletta, che pesa troppo: ne fa un tavolino e apre un chiosco di banane."]
-      },
-      finale: ["La tavoletta entra in una fessura della roccia come una chiave: {A} spinge e si spalanca una stanza d'oro.",
-        "Sull'isola c'è una roccia con lo stesso disegno della tavoletta. {A} la sposta: oro a volontà!"] },
     "Mappa che si Accende al Buio": { tag: "",
       marina: {
         ok: ["{A} spegne tutte le lanterne: solo la mappa brilla, mostra un canale e la Marina non vede la nave.",
@@ -4793,23 +4575,6 @@ window.SG_ASTA_PIRATI = {
       },
       finale: ["A mezzanotte la mappa illumina un solo sasso: {A} lo alza e sotto brilla il forziere!",
         "{A} appoggia la mappa a terra e si accende una freccia in giù: due palate e salta fuori un baule."] },
-    "Mappa Vista dalla Mongolfiera": { tag: "",
-      marina: {
-        ok: ["Vista dall'alto c'è una laguna nascosta dietro le palme: {A} ci entra e la Marina tira dritto.",
-          "La mappa mostra il Commodoro dall'alto, pelata compresa: {A} gliela fa notare e lui scappa a coprirsi."],
-        perde: ["La mappa, abituata a volare, prende il vento e sale in cielo lasciando {A} col naso in su."],
-        ferito: ["{A} si arrampica sull'albero per guardare la mappa dall'alto e ne scende col capogiro."],
-        male: ["{A} ritrova la mongolfiera della mappa, sale per un giretto e del mare non vuole più sapere."]
-      },
-      nebbia: {
-        ok: ["La mappa è stata fatta sopra le nuvole: segna le cime che spuntano, e {A} passa in mezzo senza graffi.",
-          "Sul disegno si vede il fumo di un comignolo: {A} annusa la legna che brucia e trova la costa."],
-        perde: ["La nebbia sembra una nuvola e la mappa, contenta, ci vola dentro: {A} non la rivede più."],
-        ferito: ["{A} gonfia le guance per imitare la mongolfiera, trattiene troppo e diventa viola come una prugna."],
-        male: ["Dall'alto la mappa mostra un prato perfetto: {A} scende a fare il picnic e la nave parte."]
-      },
-      finale: ["Dall'alto c'è un puntino rosso tra tre rocce: {A} scava lì ed è il coperchio di un baule.",
-        "La mappa mostra un cerchio di palme visibile solo dal cielo: {A} scava al centro e nuota nell'oro."] },
     "Navigatore Satellitare": { tag: "r",
       marina: {
         ok: ["Il navigatore urla «tra 50 metri gira a destra!»: {A} gira in un canale e la Marina tira dritto.",
@@ -4844,23 +4609,6 @@ window.SG_ASTA_PIRATI = {
       },
       finale: ["La terza firma finisce a forma di palma: {A} scava sotto quella vera e trova tre bauli, uno a firma.",
         "Sulla mappa le tre firme si incrociano su un pozzo: {A} ci cala il secchio e tira su dobloni."] },
-    "Papiro Egizio": { tag: "",
-      marina: {
-        ok: ["Tra i geroglifici un coccodrillo indica un canale stretto: {A} ci si infila e la Marina va oltre.",
-          "Il Commodoro cerca di leggere i disegnini per mezz'ora: intanto {A} è a un'isola di distanza."],
-        perde: ["Il Commodoro manda il papiro al museo con la ricevuta: a {A} resta la ricevuta."],
-        ferito: ["{A} imita le figure di profilo per capirle meglio e ora cammina di lato come un egizio."],
-        male: ["{A} legge «qui vive il re gatto», sbarca e si ritrova a fare i grattini a venti gatti."]
-      },
-      nebbia: {
-        ok: ["Il disegno dell'occhio dice «guarda a sinistra»: {A} guarda, vira e lo scoglio passa a destra.",
-          "{A} conta gli uccellini dipinti, uno per scoglio, e la nave sbuca al sole tutta intera."],
-        perde: ["Il papiro è secchissimo, l'umidità lo fa diventare spaghetti e {A} non ha il sugo."],
-        ferito: ["{A} soffia la polvere dal papiro e ne aspira metà: starnuti da mummia."],
-        male: ["Il papiro consiglia «riposare mille anni»: {A} trova un'amaca all'ombra e comincia subito."]
-      },
-      finale: ["Lo scarabeo del papiro indica un sasso tondo: {A} lo rotola via e c'è una cassa d'oro a forma di gatto.",
-        "{A} allinea il papiro a una piramide di sabbia, scava in punta e tira fuori bracciali d'oro."] },
     "Mappa Nascosta in un Diamante": { tag: "",
       marina: {
         ok: ["{A} punta il diamante al sole: sulla vela di Pennacchio compare una rotta finta e lui la segue.",
@@ -4980,6 +4728,261 @@ window.SG_ASTA_PIRATI = {
       },
       finale: ["L'ultima pagina dice «sotto la terza palma, scusate la fatica»: {A} scava e trova l'oro con le scuse.",
         "L'ultima riga dice «nei barili in grotta»: {A} alza un coperchio e ci sono dobloni, non aringhe."] },
+    "Mappa Tracciata dai Delfini": { tag: "",
+      marina: {
+        ok: ["La Marina insegue: sulla mappa un delfino salta a sinistra. {A} gira di lì e trova un canale.",
+          "La mappa porta alla tana dei delfini: escono tutti a fare festa al Commodoro, e {A} se la fila."],
+        perde: ["Un delfino vuole indietro il suo disegno: acchiappa la mappa dalle mani di {A} e si tuffa."],
+        ferito: ["{A} si sporge con la mappa per seguire il delfino: arriva una codata, e il naso diventa rosso."],
+        male: ["La mappa porta {A} al parco dei delfini: apre un banco di ghiaccioli e a bordo non torna più."]
+      },
+      nebbia: {
+        ok: ["Nella nebbia i delfini fischiano tre volte: {A} segue il fischio e gli scogli restano lontani.",
+          "Nella nebbia i delfini spingono la prua col muso: {A} li lascia fare e sbuca nel sereno."],
+        perde: ["Nella nebbia {A} chiede indicazioni a un delfino: quello prende la mappa in bocca e se ne va."],
+        ferito: ["Nella nebbia un delfino spruzza in faccia a {A}: occhi salati e una smorfia da acciuga."],
+        male: ["Nella nebbia i delfini portano {A} nella loro baia: si nuota ogni giorno e la caccia è dimenticata."]
+      },
+      finale: ["I delfini saltano in cerchio sopra una secca: {A} si tuffa e risale abbracciando un forziere!",
+        "{A} segue il capobranco in una grotta segreta: le monete arrivano fino al soffitto. ¦ Grazie, pinne."] },
+    "Mappa che Scotta Vicino al Tesoro": { tag: "",
+      marina: {
+        ok: ["Il Commodoro afferra la mappa di {A} proprio mentre scotta: urla, soffia sulle dita e scorda il controllo.",
+          "La Marina è alle spalle: {A} segue il calduccio della mappa e infila una grotta dietro lo scoglio."],
+        perde: ["La mappa diventa rovente proprio mentre arriva Pennacchio: a {A} salta di mano e cade in mare. ¦ Pssss."],
+        ferito: ["Per non farsela prendere dalla Marina, {A} nasconde la mappa bollente nei pantaloni: ora cammina largo."],
+        male: ["La mappa si scalda andando al porto: {A} trova le focacce appena sfornate e da tavola non si alza."]
+      },
+      nebbia: {
+        ok: ["Nebbia e brividi: {A} si mette la mappa calda sulla pancia e gira il timone finché brucia di più.",
+          "La mappa scalda tanto che la nebbia intorno evapora: {A} vede lo scoglio appena in tempo. ¦ Meglio di una stufa."],
+        perde: ["{A} asciuga la mappa dalla nebbia vicino alla lanterna: scotta il doppio e va in cenere."],
+        ferito: ["Nella nebbia {A} avvicina troppo il naso alla mappa calda: adesso ha le sopracciglia arricciate."],
+        male: ["La mappa si fa tiepida: {A} la segue fino alle terme, mette l'accappatoio e non esce più dalla vasca."]
+      },
+      finale: ["La mappa fuma come una piastra sopra una duna: {A} ci frigge un uovo, poi sotto la sabbia trova un forziere.",
+        "La mappa brucia sempre di più e {A} la molla: dove cade c'è una lastra, e sotto dobloni tiepidi."] },
+    "Cane Fiuta-Tesori": { tag: "r",
+      marina: {
+        ok: ["La Marina si avvicina: il cane fiuta una grotta piena di profumo di salame, e {A} ci infila la nave.",
+          "Il Commodoro sale a bordo: il cane gli porta un bastone, lui si mette a lanciarlo e {A} fila via."],
+        perde: ["Il cane fiuta il pranzo sulla nave della Marina, ci salta sopra e ci resta: {A} lo saluta."],
+        ferito: ["Il cane tira {A} dietro a un profumo di polpette: una scivolata sul ponte e le ginocchia verdi."],
+        male: ["Il cane trascina {A} in una cascina piena di cuccioli da coccolare: chi se ne va più?"]
+      },
+      nebbia: {
+        ok: ["Il cane abbaia ogni volta che sente uno scoglio: {A} gira il timone al primo bau.",
+          "Nella nebbia il cane annusa l'aria e punta il muso a destra: {A} lo segue e sbuca nel sereno."],
+        perde: ["Il cane sente un odore di braciole nella nebbia e nuota via a cercarlo: {A} resta col guinzaglio."],
+        ferito: ["Il cane festeggia la fine della nebbia e lava la faccia di {A} a leccate: guance appiccicose."],
+        male: ["Il cane fiuta una spiaggia con grigliata: {A} si siede a mangiare salsicce e non si alza più."]
+      },
+      finale: ["Il cane scava come un matto sotto un cespuglio, {A} gli dà una mano: tintinnano i dobloni!",
+        "Il cane si siede su una pietra piatta e non si sposta: {A} la solleva e resta senza parole davanti all'oro."] },
+    "Ologramma dell'Isola": { tag: "",
+      marina: {
+        ok: ["{A} proietta un'isola finta: il Commodoro ci cerca il molo per un'ora e la nave scappa.",
+          "La Marina arriva: {A} proietta una roccia finta intorno alla nave, e il Commodoro tira dritto."],
+        perde: ["Il Commodoro vuole l'isoletta luminosa come lampada da scrivania: porta via il proiettore di {A}."],
+        ferito: ["{A} scappa dalla Marina e si siede su uno scoglio dell'ologramma: era aria, ora ha il fondoschiena viola."],
+        male: ["Il Commodoro vuole isole luminose tutte le sere: {A} accetta poltrona, tisana e posto al circolo."]
+      },
+      nebbia: {
+        ok: ["Nella nebbia {A} accende l'ologramma: gli scogli veri compaiono in miniatura e si evitano uno per uno.",
+          "L'isola luminosa buca la nebbia e mostra la baia in rilievo: {A} ci infila un dito e sa dove entrare."],
+        perde: ["La nebbia manda in corto il proiettore: l'isola fa zzz, sfarfalla e {A} si ritrova con una scatola muta."],
+        ferito: ["{A} fissa al buio la lucina dell'isola troppo da vicino: adesso vede palmette verdi ovunque."],
+        male: ["Nella nebbia {A} trova un'isola identica all'ologramma, amaca compresa: ci si trasferisce."]
+      },
+      finale: ["L'isola di luce e quella vera combaciano: il puntino che lampeggia cade su un pozzo, e {A} tira su oro.",
+        "Nell'ologramma la collina si apre come un cofano: {A} sposta il cespuglio giusto e scopre la stanza d'oro."] },
+    "Mappa del Mago": { tag: "",
+      marina: {
+        ok: ["La mappa del Mago accende una strada tra le rocce: {A} la imbocca, e dietro la strada si spegne.",
+          "Il Commodoro vuole leggere la mappa: {A} gliela porge, e le scritte scappano tutte sul bordo."],
+        perde: ["{A} chiede alla mappa di far sparire la Marina: la mappa si confonde, fa puff e sparisce lei."],
+        ferito: ["La mappa lancia una scintilla per spaventare la Marina e brucia a {A} mezza frangia."],
+        male: ["La mappa porta {A} nel castello del mago: c'è da mescolare pozioni, ed è un lavoro per la vita."]
+      },
+      nebbia: {
+        ok: ["La mappa disegna da sola una lanterna che cammina davanti alla prua: {A} la segue fuori dalla nebbia.",
+          "Nella nebbia {A} sussurra la parola magica: la mappa parla e avverte degli scogli, come una nonna."],
+        perde: ["La nebbia entra nella mappa, le lettere starnutiscono e si volatilizzano: {A} resta col foglio bianco."],
+        ferito: ["La mappa lancia un incantesimo contro la nebbia e a {A} spunta una coda di pavone."],
+        male: ["La mappa sbaglia formula: {A} appare in un teatro, piace al pubblico e fa spettacoli ogni sera."]
+      },
+      finale: ["La mappa si illumina accanto a un albero cavo: {A} infila la mano ed ecco il tesoro del Mago!",
+        "Le scritte scivolano giù dal foglio e corrono sulla sabbia: dove si fermano, {A} scopre il suo tesoro."] },
+    "Radar del Tesoro": { tag: "r",
+      marina: {
+        ok: ["Il radar mostra la Marina come un puntino a forma di parrucca: {A} gira dalla parte opposta.",
+          "Il radar fa bip su una fessura tra gli scogli: {A} ci entra di traverso e Pennacchio tira dritto."],
+        perde: ["Il radar fa bip mentre il Commodoro fa il pisolino: lui si sveglia e lo porta via a {A}."],
+        ferito: ["Il radar strilla mentre passa la Marina: {A} lo nasconde sotto il cappello e ora ha un fischio nelle orecchie."],
+        male: ["Il radar trova tanto metallo: le pentole della caserma. {A} ci resta a cucinare e addio caccia."]
+      },
+      nebbia: {
+        ok: ["Nella nebbia il radar disegna gli scogli come macchie verdi: {A} ci passa in mezzo senza un graffio.",
+          "Bip a destra, bip a sinistra: {A} sterza a ritmo di radar e la nave esce dalla nebbia ballando. ¦ Bip."],
+        perde: ["{A} si siede sul radar senza vederlo nella nebbia: il vetro fa crac e il puntino va in ferie."],
+        ferito: ["{A} balla al bip del radar senza guardare avanti: fronte contro l'albero e un bel bernoccolo."],
+        male: ["Il radar porta {A} al faro, c'è un divano morbido: un pisolino e la nave se ne va in punta di piedi."]
+      },
+      finale: ["Il bip diventa un fischio continuo sopra un mucchio di alghe: {A} le sposta e la pala fa clang su una cassa.",
+        "Il radar lampeggia sotto la nave stessa: {A} cala un rampino e tira su dal fondale un baule gocciolante."] },
+    "Lente che Vede Sottoterra": { tag: "",
+      marina: {
+        ok: ["La lente scova un varco stretto e profondo tra gli scogli: {A} ci passa, la grossa nave del Commodoro no.",
+          "La lente vede sotto la sabbia un panino dimenticato: Pennacchio corre a scavarlo e {A} fila via."],
+        perde: ["{A} abbaglia la Marina con la lente, ma un gabbiano va matto per le cose lucide: se la porta nel nido."],
+        ferito: ["La lente concentra il sole mentre {A} spia la Marina: un bel pallino caldo sulla fronte."],
+        male: ["La lente mostra a {A} una montagna di sale sotto la sabbia: meglio aprire una salina che cercare tesori."]
+      },
+      nebbia: {
+        ok: ["Nella nebbia la lente vede gli scogli sott'acqua: {A} li schiva a uno a uno. ¦ Radar di vetro.",
+          "La lente passa anche la nebbia: {A} vede il porto, il faro e perfino l'ombrello di un signore."],
+        perde: ["{A} strofina sulla giacca la lente appannata: la lente schizza via dalle dita e, plof, è in mare."],
+        ferito: ["A forza di tenere il naso sulla lente, {A} si ritrova con gli occhi incrociati per un'ora."],
+        male: ["La lente mostra le conchiglie sotto la sabbia: {A} comincia a raccoglierle e addio caccia."]
+      },
+      finale: ["Sotto la spiaggia la lente scova un lucchetto d'argento: {A} scava fin lì e il baule è pieno!",
+        "La lente fa luccicare le radici di una palma: {A} tira e viene su un baule pieno di perle!"] },
+    "Cercametalli": { tag: "",
+      marina: {
+        ok: ["Il cercametalli suona per le medaglie di Pennacchio: {A} lo sente arrivare da lontano e cambia rotta.",
+          "La Marina incalza: il cercametalli trova una catena sott'acqua, {A} la tira e chiude il canale dietro di sé."],
+        perde: ["Il cercametalli si incolla ai bottoni di ferro del Commodoro, che porta via l'aggeggio di {A} tintinnando."],
+        ferito: ["Scappando dalla Marina, {A} si fa cadere il cercametalli sul piede: ora saltella."],
+        male: ["Il cercametalli trova le chiavi di mezza spiaggia: {A} ha inviti a pranzo per un anno e resta a terra."]
+      },
+      nebbia: {
+        ok: ["Nella nebbia {A} immerge il cercametalli: suona sopra i relitti di ferro, e la nave li schiva uno a uno.",
+          "Il cercametalli fa bip davanti a una boa che nessuno vede: {A} la usa come segnale e ritrova il canale."],
+        perde: ["Nella nebbia il cercametalli suona sotto la prua: {A} si sporge troppo e l'aggeggio fa pluf."],
+        ferito: ["Nella nebbia il cercametalli strilla nelle cuffie di {A}: ora risponde «eh?» a chiunque."],
+        male: ["Nella nebbia il cercametalli porta {A} su una spiaggia piena di monetine: raccoglierle è bello, addio gara."]
+      },
+      finale: ["Il cercametalli suona per un tappo, un cucchiaio, poi urla: {A} scava e spunta un baule di ferro.",
+        "Davanti a una parete di alghe il cercametalli strilla: {A} le strappa e trova una porta, con l'oro dietro."] },
+    "Robot Cartografo": { tag: "r",
+      marina: {
+        ok: ["Il robot calcola una rotta dietro un faraglione: {A} ci si nasconde e la Marina passa oltre.",
+          "Il Commodoro sale a bordo: il robot recita il regolamento al contrario, lui si confonde e {A} scappa."],
+        perde: ["Il robot trova sulla nave della Marina la sua presa preferita e trasloca: {A} lo saluta."],
+        ferito: ["Il robot stampa la rotta a raffica e il rotolo frusta {A}: ora ha il naso a strisce."],
+        male: ["Il robot trova a {A} un posto negli uffici della Marina: poltrona comoda, e il tesoro lo cerchino altri."]
+      },
+      nebbia: {
+        ok: ["Il robot accende due occhi a faretto: {A} vede il prossimo scoglio e lo scansa.",
+          "Nella nebbia il robot fa bip sempre più forte: {A} vira, e lo scoglio scivola via di fianco."],
+        perde: ["La nebbia arrugginisce il robot, che si mette a contare le gocce e non si ferma più: {A} lo lascia lì."],
+        ferito: ["Nella nebbia il robot allunga il braccio per misurare e centra {A}: naso rosso come un semaforo."],
+        male: ["Nella nebbia il robot annuncia «arrivati» in un porto qualunque: {A} apre un'officina e molla il mare."]
+      },
+      finale: ["«Ding», fa il robot davanti a una roccia a forma di dado: {A} la rotola via e l'oro abbaglia tutti.",
+        "Il robot stampa l'ultima riga, «dieci passi e uno di lato»: {A} li fa, scava e trova il tesoro!"] },
+    "Gufo che Conosce la Strada": { tag: "",
+      marina: {
+        ok: ["Il gufo gira la testa all'indietro, controlla la Marina e bubola a sinistra: {A} infila la caletta giusta.",
+          "Il gufo si posa sul cappello del Commodoro e gli copre gli occhi: {A} scappa con comodo."],
+        perde: ["Il Commodoro offre al gufo un cuscino in ufficio: l'uccello accetta e {A} non lo convince a tornare."],
+        ferito: ["{A} imita il gufo per guardare dietro se arriva la Marina: la testa non gira così, e ora ha il torcicollo."],
+        male: ["Il gufo nasconde {A} dalla Marina nel suo bosco: un sonnellino tira l'altro e la caccia va avanti senza."]
+      },
+      nebbia: {
+        ok: ["Nella nebbia il gufo vede benissimo: vola avanti, bubola sopra ogni scoglio e {A} gira in tempo.",
+          "{A} guarda dove punta il becco del gufo: lui si gira a ogni scoglio, e la nave passa."],
+        perde: ["Il gufo sbadiglia in mezzo alla nebbia, si ficca in un nido comodo e {A} lo saluta con la mano."],
+        ferito: ["Il gufo atterra sulla testa di {A} per vedere meglio: ora ha due file di graffietti tra i capelli."],
+        male: ["Il gufo porta a una torre col camino acceso: {A} sprofonda in poltrona e la gara finisce lì."]
+      },
+      finale: ["Il gufo bubola tre volte sopra un tronco cavo: {A} ci infila il braccio e tira fuori un sacco di dobloni.",
+        "A mezzanotte il gufo fissa un punto senza battere ciglio: {A} scava sotto le sue zampe e brilla il tesoro!"] },
+    "Foto dal Drone": { tag: "",
+      marina: {
+        ok: ["Nella foto dall'alto c'è una cala nascosta dietro la roccia: {A} ci si infila e la Marina non la vede.",
+          "Il Commodoro si vede nella foto dall'alto e si sistema la parrucca per un'ora: {A} se la svigna."],
+        perde: ["La foto mostra il Commodoro in divieto di sosta: lui la strappa a {A} e la fa sparire."],
+        ferito: ["{A} guarda la foto mentre fugge dalla Marina, non vede l'albero e si stampa il naso sul legno."],
+        male: ["Nella foto c'è un villaggio con la piscina: {A} ci va, si tuffa e lascia il tesoro agli altri."]
+      },
+      nebbia: {
+        ok: ["La foto è stata scattata col sole: {A} ci conta gli scogli e li evita tutti nella nebbia.",
+          "Nella nebbia {A} confronta la foto con l'unico faro che si vede: così capisce dove girare la prua."],
+        perde: ["La nebbia bagna la foto: i colori colano e a {A} resta in mano un quadrato azzurro."],
+        ferito: ["{A} si avvicina la foto agli occhi per distinguere i puntini: ora guarda storto da un occhio."],
+        male: ["{A} scambia una briciola sulla foto per la rotta: porta a una panetteria, e c'è da impastare a vita."]
+      },
+      finale: ["Dall'alto quattro palme fanno una freccia: {A} segue la punta, scosta le foglie e c'è un forziere.",
+        "Nella foto, accanto all'ombra del drone, c'è un quadrato nella sabbia: {A} lo trova, è una botola sul tesoro!"] },
+    "Anello che Indica la Strada": { tag: "",
+      marina: {
+        ok: ["L'anello tira il dito verso una grotta nascosta: {A} ci si infila e la Marina passa oltre.",
+          "Il Commodoro ammira l'anello e si distrae a fissarlo: {A} cambia rotta sotto il suo naso."],
+        perde: ["L'anello tira così forte contro la Marina che scappa dal dito di {A} e rotola in mare."],
+        ferito: ["L'anello tira il dito di {A} di qua e di là: ora l'indice è lungo come una carota."],
+        male: ["L'anello tira {A} in una gioielleria: ci sono mille anelli da provare e uscire non si riesce più."]
+      },
+      nebbia: {
+        ok: ["Nel grigio l'anello si accende di verde e tira il braccio a sinistra: {A} lo segue senza urti.",
+          "{A} alza l'anello nella nebbia: quello tira verso ovest, e a ovest c'è il sereno."],
+        perde: ["Il freddo della nebbia rimpicciolisce il dito di {A}: l'anello scivola via, plin, nel mare."],
+        ferito: ["L'anello tira la mano di {A} nel grigio, dritta contro l'albero: un dito gonfio come una salsiccia."],
+        male: ["Nel grigio l'anello porta {A} da una nonna col tè sul fuoco: ci si trasferisce con le pantofole."]
+      },
+      finale: ["L'anello scotta e tira il dito verso terra: {A} scava proprio lì, ed ecco un forziere!",
+        "L'anello entra in una roccia come una chiave: {A} dà un giro, e la montagna sputa monete. ¦ Aperto."] },
+    "Specchio che Mostra il Tesoro": { tag: "",
+      marina: {
+        ok: ["Lo specchio mostra un passaggio dietro una cascata: {A} ci si infila e la Marina non vuole bagnarsi.",
+          "{A} gira lo specchio verso il Commodoro, che si vede la parrucca storta e torna indietro a sistemarla."],
+        perde: ["{A} abbaglia la Marina con lo specchio, che scivola di mano e affonda tra i riflessi."],
+        ferito: ["Lo specchio rimanda il sole in faccia a {A} mentre scappa: due macchioline negli occhi."],
+        male: ["Lo specchio mostra a {A} la nonna con le lasagne pronte: si vira subito verso casa."]
+      },
+      nebbia: {
+        ok: ["Nello specchio la nebbia non c'è: {A} guida guardando lì dentro e schiva ogni scoglio.",
+          "Lo specchio mostra in piccolo la rotta col faro acceso: {A} copia la curva e sbuca al sole."],
+        perde: ["Lo specchio si appanna, {A} ci soffia e strofina troppo: scappa di mano, splash."],
+        ferito: ["Nella nebbia {A} guida guardando nello specchio, scambia destra e sinistra e dà una zuccata al timone."],
+        male: ["Lo specchio fa vedere a {A} capelli da disastro: subito in un salone, e la caccia finisce lì."]
+      },
+      finale: ["Nello specchio brilla una pietra col muschio: {A} la ribalta e sotto luccica una montagna d'oro.",
+        "Nello specchio {A} ha una corona e i piedi su una botola: la botola c'è davvero, ed è piena d'oro!"] },
+    "Mappa del Pirata Fantasma": { tag: "r",
+      marina: {
+        ok: ["Il fantasma esce dalla mappa, fa «buu» al Commodoro, e lui si chiude in cabina: {A} passa.",
+          "La mappa diventa trasparente e indica un passaggio che solo i fantasmi conoscono: {A} si infila."],
+        perde: ["Il Commodoro chiede i documenti: il fantasma si riprende la mappa di {A} e sparisce."],
+        ferito: ["Il fantasma urla «la Marina!» nell'orecchio di {A}: dallo spavento ora ha il singhiozzo."],
+        male: ["Il fantasma nasconde {A} in cantina e tira fuori le carte: la briscola non finisce più."]
+      },
+      nebbia: {
+        ok: ["Il fantasma va avanti nella nebbia con una lanterna verde: {A} segue la lucina e scansa gli scogli.",
+          "La mappa sussurra «a dritta» con voce da cantina: {A} obbedisce e lo scoglio passa a un pelo."],
+        perde: ["Il fantasma si offende perché {A} non dice grazie: soffia sulla mappa e la fa diventare nebbia."],
+        ferito: ["Il fantasma appare all'improvviso nella nebbia: a {A} si drizzano i capelli e non tornano giù."],
+        male: ["Il fantasma porta {A} a casa sua davanti al camino: si sta così bene che il mare è scordato."]
+      },
+      finale: ["Il fantasma si infila sotto terra e grida «è qui!»: {A} scava dov'è la voce e trova il forziere.",
+        "La mappa mostra la branda del fantasma: {A} la trova in un relitto, la alza e brillano le monete!"] },
+    "Pugnale con la Mappa sul Manico": { tag: "",
+      marina: {
+        ok: ["Sul manico c'è un passaggio a zig zag: {A} lo segue tra gli scogli e la Marina si perde.",
+          "La Marina è vicina: {A} legge sul manico «grotta del granchio», e ci nasconde la nave."],
+        perde: ["{A} taglia una corda della Marina: il pugnale scivola di mano e affonda con tutta la mappa."],
+        ferito: ["{A} legge il manico correndo e se lo dà sul naso: rosso come un peperone."],
+        male: ["{A} segue il manico fino alla bottega di chi l'ha inciso, e si mette a intagliare cucchiai per sempre."]
+      },
+      nebbia: {
+        ok: ["Nella nebbia {A} legge il manico col pollice, come un libro in rilievo, e sa dove virare.",
+          "Sul manico c'è un piccolo faro inciso: {A} cerca quello vero nel grigio e lo trova."],
+        perde: ["Nella nebbia {A} inciampa: il pugnale vola oltre il parapetto e fa pluf, con tutta la mappa."],
+        ferito: ["Nella nebbia {A} tiene il pugnale tra i denti per un'ora: ora sorride solo da un lato."],
+        male: ["Nella nebbia {A} trova il bar di un arrotino gentile: ci si siede e di ripartire non si parla."]
+      },
+      finale: ["L'ultimo disegno è un sasso tondo: {A} lo trova, fa leva col pugnale e sotto c'è il tesoro!",
+        "{A} infila il pugnale in una fessura della roccia: clic, e si spalanca la porta del tesoro."] },
     "Mappa Strappata a Metà": { tag: "",
       marina: {
         ok: ["La metà di {A} mostra proprio l'uscita: la nave sguscia via e la Marina non ha pensato alle uscite.",
@@ -5065,23 +5068,6 @@ window.SG_ASTA_PIRATI = {
       },
       finale: ["Il venditore la dava per finta, ma la croce era vera: {A} scava e la pala urta un baule verissimo.",
         "{A} stacca l'adesivo del prezzo, sotto c'è una stella: scava lì e trova monete d'oro. ¦ Un affare."] },
-    "Filastrocca della Nonna": { tag: "r",
-      marina: {
-        ok: ["«Passa tra i sassi come il filo nell'ago»: {A} infila gli scogli e la nave grossa del Commodoro no.",
-          "{A} canta la filastrocca al Commodoro, lui pensa alla nonna, si mette in pigiama e rientra in porto."],
-        perde: ["Il Commodoro grida col fischietto in mezzo alla strofa e {A} non ricorda più come continua."],
-        ferito: ["La filastrocca dice «batti il piede tre volte»: {A} lo batte sul ferro e ora saltella su uno solo."],
-        male: ["L'ultimo verso dice «torna che è pronto»: {A} non resiste, scende e va a tavola dalla nonna."]
-      },
-      nebbia: {
-        ok: ["«Nebbia nebbiona, suona la campana»: {A} suona, il faro risponde e la nave trova la strada.",
-          "La nonna diceva «maglia di lana e testa a sinistra»: {A} fa tutte e due e evita il grosso scoglio."],
-        perde: ["{A} canta in coro coi gabbiani, loro cambiano le parole e la versione vera si perde per sempre."],
-        ferito: ["{A} canta a squarciagola per orientarsi e alla fine ha un filo di voce da grillo."],
-        male: ["La nonna diceva «se non vedi niente, fermati»: {A} si ferma sull'isola e mette su il minestrone."]
-      },
-      finale: ["«Sotto il fico dove il gatto ha il nido»: {A} sposta il gatto, che dormiva su un sacco d'oro.",
-        "L'ultima rima finisce in «-oro»: {A} scava dove l'eco risponde «oro» e la pala fa subito dlin."] },
     "Coordinate Recitate dal Pappagallo": { tag: "r",
       marina: {
         ok: ["Il pappagallo delle coordinate grida «dodici gradi a manca!»: {A} vira di colpo e la Marina è persa.",
@@ -5354,23 +5340,6 @@ window.SG_ASTA_PIRATI = {
       },
       finale: ["Un filo rosso gira intorno a una sola palma: {A} scava e il filo finisce al manico di un baule.",
         "Sotto il centrino c'è cucito un pozzo segreto: {A} lo trova sull'isola e giù brillano le monete."] },
-    "Puzzle con un Pezzo Mancante": { tag: "",
-      marina: {
-        ok: ["Il pezzo mancante ha la forma di una baia: {A} la trova vera, ci entra e la Marina resta fuori.",
-          "Il Commodoro cerca il pezzo mancante a quattro zampe sul ponte: {A} intanto alza le vele."],
-        perde: ["Il Commodoro non sopporta i puzzle incompleti, lo butta per aria con rabbia e {A} resta con una scatola vuota."],
-        ferito: ["{A} cerca il pezzo sotto il tavolo, si alza di scatto e si stampa il bordo sulla testa."],
-        male: ["Il pezzo è in un negozio di giochi: {A} esce con un puzzle da cinquemila e saluta la nave."]
-      },
-      nebbia: {
-        ok: ["{A} mette il dito nel buco del puzzle: coincide con un varco tra gli scogli, e la nave ci passa.",
-          "Ogni pezzo liscio è mare, ogni pezzo ruvido è roccia: {A} li sente al tatto e schiva il guaio."],
-        perde: ["Un soffio umido gonfia il cartone, i pezzi si staccano e la mappa di {A} galleggia a pezzetti."],
-        ferito: ["{A} fissa il buco per indovinare cosa c'era e adesso vede buchi dappertutto."],
-        male: ["{A} trova il pezzo mancante nella tasca di un pescatore, che invita a pranzo: la gara finisce lì."]
-      },
-      finale: ["{A} guarda nel buco del puzzle come da una finestrella, riconosce lo scoglio e ci scava l'oro.",
-        "Il pezzo mancante è piantato nella sabbia: {A} lo tira su e sotto spunta il coperchio di un baule."] },
     "Racconto di un Vecchio al Porto": { tag: "",
       marina: {
         ok: ["Il vecchio l'aveva detto, lì il fondo è basso: {A} ci passa e il barcone del Commodoro si incaglia.",
@@ -5507,40 +5476,6 @@ window.SG_ASTA_PIRATI = {
       },
       finale: ["L'ultima frase è «la roccia con le orecchie»: {A} la tira per un orecchio e si apre.",
         "{A} si ferma dove i piedi ricordano da soli, scava e sbatte la pala sul coperchio del tesoro!"] },
-    "Moneta Antica Incisa": { tag: "",
-      marina: {
-        ok: ["Sul retro della moneta è inciso un varco tra due rocce: {A} ci entra, la nave della Marina no.",
-          "Il Commodoro scambia la moneta per una medaglia, fa il saluto e lascia passare {A}. ¦ Riposo."],
-        perde: ["Il Commodoro mette la moneta nel barattolo delle multe: tintin, e {A} non la distingue più dalle altre."],
-        ferito: ["{A} morde la moneta per vedere se è vera, si scheggia un dentino e adesso parla fischiando."],
-        male: ["La moneta porta a una fontana dei desideri: {A} la getta, chiede una vacanza e la ottiene."]
-      },
-      nebbia: {
-        ok: ["La moneta incisa brilla solo verso il largo: {A} la segue nel grigio e schiva gli scogli.",
-          "La moneta suona diversa quando il fondale è basso: {A} la batte sul parapetto e vira in tempo."],
-        perde: ["La moneta scivola dalle dita di {A}, rotola sul ponte e si infila in una fessura senza fondo."],
-        ferito: ["{A} tiene la moneta sull'occhio come una lente e si ritrova un cerchio verde intorno."],
-        male: ["{A} segue l'incisione fino a una gelateria, paga con la moneta e ordina un gusto al giorno."]
-      },
-      finale: ["La moneta combacia con un buco nella roccia: {A} la infila, clac, e la roccia sputa dobloni.",
-        "Sulla moneta è incisa la torre rotta dell'isola: {A} scava ai piedi e trova le sue mille sorelle."] },
-    "Passaparola dei Gabbiani": { tag: "r",
-      marina: {
-        ok: ["I gabbiani strillano «di là!» tutti insieme: {A} segue il chiasso, la Marina si tappa le orecchie.",
-          "I gabbiani piombano sulla parrucca di Pennacchio per informarsi meglio, e {A} passa senza disturbo."],
-        perde: ["Un gabbiano cambia versione, poi tutti: ora dicono «pesce fritto» e {A} non ha più indicazioni."],
-        ferito: ["{A} si informa dai gabbiani e ne riceve in testa un messaggio bianco e tiepido."],
-        male: ["I gabbiani consigliano l'isola con più briciole: {A} ci va e il picnic non è ancora finito."]
-      },
-      nebbia: {
-        ok: ["Nella nebbia i gabbiani fanno «qua, qua»: {A} segue il verso e sbuca fuori dal grigio.",
-          "I gabbiani si posano sugli scogli e gracchiano «fermo!»: {A} li ascolta e li aggira tutti."],
-        perde: ["Il passaparola fa tre giri e si ingarbuglia: {A} riceve «la nonna sta bene» e nessuna rotta."],
-        ferito: ["{A} risponde ai gabbiani facendo il loro verso così a lungo che ora parla gracchiando."],
-        male: ["{A} segue il gabbiano più gentile fino a una friggitoria sul molo, ed è amore: addio caccia."]
-      },
-      finale: ["L'ultimo gabbiano dice «sotto il mio palo preferito»: {A} scava lì e trova un baule.",
-        "Cento gabbiani si posano sulla stessa roccia: {A} la sposta e c'è un nido pieno di monete."] },
     "Schizzo del Cartografo Miope": { tag: "",
       marina: {
         ok: ["Il cartografo ha disegnato enorme ciò che era vicino: {A} capisce, sterza subito e la Marina resta fuori.",
@@ -5558,6 +5493,159 @@ window.SG_ASTA_PIRATI = {
       },
       finale: ["La macchia enorme è un baule visto da un miope: {A} fa un passo indietro e lo riconosce.",
         "Accanto alla X c'è disegnato il dito del cartografo: {A} scava dove indica e pesca un bauletto."] },
+    "Mappa Congelata": { tag: "",
+      marina: {
+        ok: ["{A} appoggia la mappa gelata sul collo del Commodoro: lui corre a mettersi la sciarpa e la nave va.",
+          "La mappa congelata brilla come uno specchio: {A} abbaglia la Marina e intanto svolta dietro lo scoglio."],
+        perde: ["Il Commodoro mette la mappa di {A} nella sua limonata per raffreddarla: si scioglie nel bicchiere."],
+        ferito: ["{A} lecca il ghiaccio per leggere meglio, proprio mentre arriva la Marina: ora ha la lingua attaccata."],
+        male: ["Il Commodoro ha sete: {A} apre un chiosco di granite col ghiaccio della mappa e dal molo non riparte."]
+      },
+      nebbia: {
+        ok: ["Nella nebbia gelida la mappa resta dura e chiara: {A} la mette contro la lanterna e legge la rotta.",
+          "Nella nebbia il ghiaccio della mappa fa da lente: {A} ci guarda dentro e vede gli scogli grandi il doppio."],
+        perde: ["{A} mette la mappa accanto al fornello per vederci: in un attimo resta una pozzanghera."],
+        ferito: ["{A} tiene il ghiaccio stretto al petto nella nebbia: ora starnutisce a raffica, etciù, etciù."],
+        male: ["Nella nebbia la mappa porta {A} al bar di ghiaccio di una baia: una granita tira l'altra, e addio gara."]
+      },
+      finale: ["La mappa si scioglie al sole e l'acqua corre in un rivolo fino a un buco: {A} ci guarda, dentro c'è oro.",
+        "Nel ghiaccio, sopra la X, è chiusa una piccola chiave: {A} la scongela e ci apre il forziere!"] },
+    "Mappa Graffiata dal Gatto": { tag: "",
+      marina: {
+        ok: ["Un graffio lungo attraversa gli scogli: {A} lo segue, è un canale stretto e la Marina non ci passa.",
+          "Il Commodoro è allergico: annusa la mappa graffiata, starnutisce dieci volte e {A} se la svigna."],
+        perde: ["Il gatto di Pennacchio vede la mappa, ci si butta sopra e la porta nella sua cesta: {A} la saluta."],
+        ferito: ["{A} tira la mappa verso di sé, il gatto pure: tre righe rosse sul naso, molto eleganti."],
+        male: ["I graffi portano {A} a una casa con venti gatti affamati: da quel giorno cucina per loro."]
+      },
+      nebbia: {
+        ok: ["Nella nebbia {A} passa il dito sui graffi: dove pizzica c'è lo scoglio, dove è liscio si passa.",
+          "La mappa è graffiata sopra il mercato del pesce: {A} segue il profumo ed esce dalla nebbia."],
+        perde: ["{A} agita la mappa nel grigio: spunta una zampa, miao, e se la riprende."],
+        ferito: ["{A} segue un graffio a testa bassa nella nebbia, fino all'albero: un bel bernoccolo in fronte."],
+        male: ["Nella nebbia {A} approda in un bar pieno di gatti: uno si addormenta in braccio e addio caccia."]
+      },
+      finale: ["Il graffio più profondo finisce su un sasso: {A} lo alza e ci trova sotto un sacco di monete!",
+        "Il gatto ha fatto una X per sbaglio e proprio lì {A} trova i rubini. ¦ Un genio, quel gatto."] },
+    "Mappa Bruciacchiata": { tag: "",
+      marina: {
+        ok: ["Sulla mappa c'è un buco bruciacchiato: {A} punta proprio lì e scopre uno stretto che Pennacchio ignora.",
+          "Il Commodoro tocca la mappa e si sporca di cenere i guanti bianchi: {A} scappa mentre lui si lava."],
+        perde: ["Il Commodoro vede la mappa tutta nera, la crede cartaccia e la butta sotto gli occhi di {A}."],
+        ferito: ["{A} soffia la cenere per leggere meglio mentre scappa: faccia nera come uno spazzacamino."],
+        male: ["{A} segue l'odore di bruciato fino a un forno: assunzione immediata per sfornare focacce."]
+      },
+      nebbia: {
+        ok: ["La mappa odora ancora di fumo: nel grigio {A} segue l'odore di camino fino a riva.",
+          "Il buco nel mezzo fa da mirino: {A} ci guarda dentro, vede il faro e gira in tempo."],
+        perde: ["{A} avvicina una candela per leggere nel grigio e la mappa finisce il lavoro: tutta cenere."],
+        ferito: ["La cenere vola in faccia a {A} a ogni raffica: starnuti per un'ora intera."],
+        male: ["Nel grigio {A} segue una riga bruciata fino a una grigliata sulla spiaggia: e chi si muove più?"]
+      },
+      finale: ["La bruciatura ha la forma precisa dell'isola: {A} va al punto più nero e disseppellisce una cassa!",
+        "Controluce il fumo ha lasciato una freccia: porta {A} in una grotta che scintilla di dobloni."] },
+    "Orme sulla Spiaggia": { tag: "",
+      marina: {
+        ok: ["{A} cammina all'indietro fino alla grotta: la Marina legge le orme e cerca dalla parte opposta.",
+          "La Marina è vicina: {A} segue le orme dietro un roccione e trova una cala dove la nave sparisce."],
+        perde: ["Il Commodoro fa rastrellare la spiaggia per decoro: le orme di {A} spariscono con un colpo di scopa."],
+        ferito: ["{A} segue le orme a schiena bassa per non farsi vedere dalla Marina: ora ha la schiena a gancio."],
+        male: ["Le orme portano a un lettino da massaggi sulla spiaggia: {A} si stende e di rialzarsi non ha voglia."]
+      },
+      nebbia: {
+        ok: ["Nella nebbia {A} naviga lungo la riva guardando le orme sulla sabbia: così non sbaglia strada.",
+          "Le orme sono grosse come padelle, si vedono anche nel bianco: {A} le segue e arriva al canale."],
+        perde: ["La nebbia cala e la marea sale: a {A} resta davanti solo sabbia liscia, neanche un'impronta."],
+        ferito: ["{A} mette il piede dentro un'orma per provare: sotto c'è un granchio, ora saltella."],
+        male: ["{A} segue le orme nel bianco fino a una capanna con la minestra sul fuoco: ci va ad abitare."]
+      },
+      finale: ["Le orme fanno un cerchio e finiscono con due segni di ginocchia: {A} scava lì e trova il baule.",
+        "L'ultima orma è di una gamba di legno, accanto a un tappo: {A} lo tira e sotto è pieno di monete!"] },
+    "Mappa Nascosta nel Cappello": { tag: "",
+      marina: {
+        ok: ["La Marina sale a bordo: {A} tiene il cappello in testa, il Commodoro cerca ovunque e se ne va.",
+          "{A} legge la mappa nel cappello facendo finta di salutare, e infila un canale sotto il naso del Commodoro."],
+        perde: ["{A} si toglie il cappello per inchinarsi al Commodoro: il vento lo porta via, mappa dentro."],
+        ferito: ["{A} corre a leggere col cappello calato sugli occhi: bum contro il timone, un bernoccolo a uovo."],
+        male: ["Il Commodoro adora il cappello e porta {A} a sfilare a tutte le feste della Marina. ¦ Che carriera."]
+      },
+      nebbia: {
+        ok: ["Nella nebbia il cappello ripara la mappa dall'umido: {A} la legge senza macchie e schiva lo scoglio.",
+          "{A} agita il cappello sopra la testa, e la nebbia si apre a ventaglio: in fondo c'è il faro."],
+        perde: ["Un gabbiano scambia il cappello per un nido, lo acciuffa e vola nel grigio: {A} resta a capo nudo."],
+        ferito: ["{A} tiene la testa bassa sotto il cappello e la nebbia ci entra dentro: un raffreddore da record."],
+        male: ["Nel grigio {A} mette il cappello su un tavolo di un bar, si siede e resta a fare i cruciverba."]
+      },
+      finale: ["Dentro il cappello c'è scritto «dove lo posi»: {A} lo posa a terra, scava lì e trova il forziere!",
+        "Dalla fodera pende un filo rosso: {A} lo tira, tira, tira, e in fondo spunta un baule d'oro!"] },
+    "Mappa Divisa fra Due Gemelle": { tag: "",
+      marina: {
+        ok: ["Le gemelle gridano la rotta in coro dalle due sponde: {A} passa nel mezzo, la Marina si confonde.",
+          "Il Commodoro interroga una gemella, poi l'altra, e crede di vedere doppio: {A} se ne va."],
+        perde: ["Le gemelle litigano su chi ha la metà giusta, e ognuna si tiene la sua: {A} resta a mani vuote."],
+        ferito: ["{A} tira le due metà per unirle, le gemelle tirano anche loro: braccia lunghe come remi."],
+        male: ["Una gemella invita {A} alla sua festa, poi l'altra alla sua: si fa la spola e il mare è scordato."]
+      },
+      nebbia: {
+        ok: ["Ogni gemella legge la sua metà a turno: {A} ascolta e schiva uno scoglio a destra, poi a sinistra.",
+          "Le gemelle cantano da due barche lontane: {A} naviga proprio a metà tra le voci, al sicuro."],
+        perde: ["Nel grigio le gemelle si perdono e corrono a cercarsi con le loro metà: {A} resta senza mappa."],
+        ferito: ["{A} risponde alle due gemelle insieme nel grigio: la voce si consuma e resta un sussurro."],
+        male: ["Nella nebbia {A} approda dalla mamma delle gemelle: c'è la cena, c'è il letto, e si resta lì."]
+      },
+      finale: ["Unite le due metà compare una conchiglia: {A} trova quella vera sulla riva, piena di perle!",
+        "Una gemella sa il posto e l'altra la parola magica: {A} dice entrambe e il forziere scatta aperto."] },
+    "Mappa in Scala Sbagliata": { tag: "",
+      marina: {
+        ok: ["Sulla mappa lo scoglio è grande quanto un'unghia, nella realtà è un palazzo: {A} ci si nasconde dietro.",
+          "La mappa segna il canale largo come un capello: la Marina lo ignora, {A} scopre che ci passano dieci navi."],
+        perde: ["La scala è minuscola e la mappa sta su un'unghia: Pennacchio starnutisce e {A} non la trova più."],
+        ferito: ["{A} cerca la rotta col naso sulla mappa microscopica, scappando: ora ha gli occhi a fessura."],
+        male: ["La mappa dice «due passi», ma erano duemila chilometri: {A} arriva in un paese di gelatai e ci resta."]
+      },
+      nebbia: {
+        ok: ["Un dito di mappa vale cento metri: {A} li conta nella nebbia e gira un attimo prima dello scoglio.",
+          "La mappa è enorme come un lenzuolo: {A} la stende sul ponte e cammina sopra fino alla rotta giusta."],
+        perde: ["La mappa gigante fa da vela nella nebbia: un soffio e {A} la vede volare via col vento."],
+        ferito: ["Nella nebbia {A} inciampa in una piega della mappa gigante: bernoccolo gigante pure quello."],
+        male: ["{A} sbaglia scala e scende su un'isola piena di fichi: ne assaggia uno e saluta la nave dalla riva."]
+      },
+      finale: ["La X sembrava grande come l'isola: misurata bene è un tombino, e {A} lo solleva trovando l'oro.",
+        "«Cento passi» erano passi di formica: {A} fa un passetto, scava sotto i piedi e tocca un baule."] },
+    "Mappa Vinta alla Lotteria": { tag: "",
+      marina: {
+        ok: ["{A} legge forte il numero vincente: tutta la Marina si ferma a controllare i biglietti e la nave va.",
+          "Sul retro della mappa c'è un premio di consolazione: un giro tra gli scogli. {A} lo fa e semina la Marina."],
+        perde: ["Il Commodoro controlla il numero, dice che è uscito il 18 e non l'81, e si riprende la mappa di {A}."],
+        ferito: ["{A} sventola la mappa per festeggiare la fuga, un po' troppo: crampo alla spalla."],
+        male: ["{A} scopre che c'è anche il secondo premio: una crociera, e sale subito sulla nave di lusso."]
+      },
+      nebbia: {
+        ok: ["La mappa premio è tutta d'argento da grattare: {A} la mette davanti alla lanterna e fa luce sugli scogli.",
+          "{A} usa i numeri vincenti come rotta: tre onde a destra, sette a sinistra, e lo scoglio è passato."],
+        perde: ["Dal grigio spunta un signore: «Quella mappa premio è mia!». La sfila a {A} e se la svigna in barchetta."],
+        ferito: ["{A} gratta la mappa in cerca di un altro premio e si consuma mezza unghia."],
+        male: ["Nella nebbia spunta il chiosco della lotteria: {A} ci trova posto a vendere gazzose e addio caccia."]
+      },
+      finale: ["La mappa porta allo sportello premi in fondo a una grotta: {A} mostra il biglietto e ritira un baule!",
+        "«Grattare qui», dice un angolo: {A} gratta, compare una X a due passi, e sotto c'è il baule!"] },
+    "Fotocopia della Mappa": { tag: "",
+      marina: {
+        ok: ["{A} dà al Commodoro la fotocopia: lui timbra «copia», la trova inutile e se ne va.",
+          "{A} regala copie della mappa a tutto il porto: la Marina insegue cento navi e perde quella giusta."],
+        perde: ["Il Commodoro vuole l'originale, non la fotocopia: strappa quella di {A} in quattro e sbuffa."],
+        ferito: ["{A} scappa leggendo la fotocopia ancora fresca: ora ha mezza mappa stampata sul naso."],
+        male: ["{A} si mette a fare copie per tutti sul molo: la coda è lunghissima e la nave non aspetta."]
+      },
+      nebbia: {
+        ok: ["Il nero del toner è così forte che si vede pure nella nebbia: {A} legge la rotta senza sforzo.",
+          "La fotocopia è ingrandita: nella nebbia {A} vede scogli grossi come meloni e li evita tutti."],
+        perde: ["La nebbia scioglie l'inchiostro: in mano a {A} resta un foglio grigio senza più una riga."],
+        ferito: ["{A} si asciuga gli occhi con le dita nere di toner: ora sembra un panda con la bandana."],
+        male: ["Nel grigio {A} entra in una cartoleria piena di pennarelli profumati e non trova più l'uscita."]
+      },
+      finale: ["Nella copia c'è l'impronta di un pollice sopra una palma: {A} scava sotto quella palma. Oro!",
+        "La copia ingrandita rivela una scritta: «dentro il barile». {A} lo apre: dobloni fino all'orlo."] },
     "Mappa Disegnata sul Tovagliolo": { tag: "",
       marina: {
         ok: ["{A} legge il tovagliolo: la macchia di sugo segna l'isola, ci si nasconde dietro e la Marina passa.",
@@ -5643,74 +5731,6 @@ window.SG_ASTA_PIRATI = {
       },
       finale: ["Tutte le linee si incrociano in un punto senza nome: {A} scava lì e sbuca in un deposito d'oro.",
         "Sulla linea c'è la fermata «Tesoro»: {A} trova il palo sull'isola, ci scava accanto, ed è vero!"] },
-    "Menù della Pizzeria": { tag: "",
-      marina: {
-        ok: ["Sul menù c'è la stradina per arrivare al locale: {A} la segue tra gli scogli e semina la Marina.",
-          "{A} fa la voce da cameriere e legge il menù: il Commodoro si siede, ordina e scorda l'inseguimento."],
-        perde: ["Il Commodoro prende il menù per ordinare una margherita e non lo ridà più a {A}."],
-        ferito: ["{A} legge il menù a stomaco vuoto, morde la foto del calzone e si ammacca i denti."],
-        male: ["{A} segue l'indirizzo della pizzeria, si siede al tavolo quattro e resta lì fino alla chiusura."]
-      },
-      nebbia: {
-        ok: ["{A} annusa nella nebbia profumo di forno, vira verso l'odore e la nave esce dal grigio.",
-          "«Coperto, antipasto, dolce»: {A} segue l'ordine delle pagine come una rotta e schiva gli scogli."],
-        perde: ["Il menù si inzuppa di nebbia, diventa una piadina molle e a {A} si sfalda tra le dita."],
-        ferito: ["{A} assaggia la macchia di salsa per vedere se è vera: era peperoncino, lingua a fuoco."],
-        male: ["La rotta del menù finisce dietro il bancone: {A} si mette a impastare e ci si trova benissimo."]
-      },
-      finale: ["Sul menù c'è un'oliva cerchiata: {A} scava sotto l'ulivo e trova un baule unto ma pieno d'oro.",
-        "La «pizza del tesoro» ha un fungo al centro: {A} scava sotto il fungo gigante e trova l'oro!"] },
-    "Biscotto della Fortuna": { tag: "",
-      marina: {
-        ok: ["Il bigliettino dice «la via è dietro lo scoglio a forma di pera»: {A} la prende e si salva la nave.",
-          "{A} offre il biscotto al Commodoro, che legge «oggi riposati» e va subito a letto."],
-        perde: ["Il Commodoro ha fame: sgranocchia il biscotto, bigliettino compreso, davanti a {A}."],
-        ferito: ["{A} morde il biscotto troppo in fretta, ingoia il bigliettino e ha il singhiozzo."],
-        male: ["Il bigliettino dice «il tuo posto è qui»: {A} si guarda attorno, c'è un bel bar, e si ferma."]
-      },
-      nebbia: {
-        ok: ["«Segui il tuo naso» dice il biscotto: {A} annusa sale e alghe e la nave esce dal grigio.",
-          "«La risposta è nel vento»: {A} alza il viso, sente l'aria fresca da destra e vira lì."],
-        perde: ["La nebbia ammoscia il biscotto, e il bigliettino è solo una pappetta di zucchero per {A}."],
-        ferito: ["{A} rompe un biscotto duro come pietra con la fronte: c'è il messaggio e un bernoccolo."],
-        male: ["«Cambia vita»: {A} non discute con un biscotto, sbarca e apre una pasticceria."]
-      },
-      finale: ["«Il tesoro è dove mangi in pace»: {A} si siede sotto una palma, scava e lo trova!",
-        "Sul bigliettino c'è «segui le briciole»: {A} scava dove finiscono e la sabbia è piena d'oro."] },
-    "Fondi di Caffè": { tag: "",
-      marina: {
-        ok: ["{A} legge nel fondo della tazza un'ancora: getta l'ancora dietro un isolotto e la Marina passa oltre.",
-          "{A} offre il caffè al Commodoro e gli legge il futuro: «promozione in ufficio». Lui ci corre."],
-        perde: ["Il Commodoro lava la tazza per ordine di regolamento: con lei se ne va ogni rotta di {A}."],
-        ferito: ["{A} si scotta le labbra sorseggiando per scoprire la rotta e parla come una papera."],
-        male: ["I fondi mostrano un fornello e una sedia: {A} li ritrova a terra, apre una caffetteria e basta."]
-      },
-      nebbia: {
-        ok: ["Nella tazza compare una virata a destra: {A} la fa, e il grosso scoglio passa a un palmo.",
-          "{A} annusa la tazza: sa di porto, punta il naso di là e la nave esce dal grigio."],
-        perde: ["Un'onda sposta la tazza e i fondi finiscono in mare: la mappa di {A} ora è nella minestra dei pesci."],
-        ferito: ["{A} beve l'ultimo sorso per vedere il disegno e si tinge i baffi di marrone fino a domani."],
-        male: ["La tazza disegna una sdraio: {A} scende sull'isola a cercarla, la trova e non la molla più."]
-      },
-      finale: ["I fondi formano una palma storta: {A} trova quella vera, scava e la pala urta un baule.",
-        "La tazzina rovesciata lascia un cerchio sulla sabbia: {A} scava lì e scopre un pozzo d'oro."] },
-    "Oroscopo": { tag: "",
-      marina: {
-        ok: ["«Oggi un passaggio stretto porta fortuna»: {A} ci crede, lo trova davvero e la Marina resta fuori.",
-          "{A} legge a Pennacchio il suo segno: «oggi stai a casa». Il Commodoro si fida e torna indietro."],
-        perde: ["Il Commodoro ha lo stesso segno di {A}, si tiene l'oroscopo per ripassare e non lo restituisce."],
-        ferito: ["«Attenzione alle superfici bagnate»: {A} si volta a controllare e ci scivola di fondoschiena."],
-        male: ["«Grande amore sull'isola vicina»: {A} ci va, incontra un fornaio simpatico e resta per il pane caldo."]
-      },
-      nebbia: {
-        ok: ["«Oggi evitate le cose a destra»: {A} tiene la sinistra tutto il tempo, e lo scoglio era proprio a destra.",
-          "«Ascoltate il vostro istinto, a sinistra»: {A} va a sinistra, e proprio lì non c'è lo scoglio."],
-        perde: ["La pagina si incolla al parapetto, il vento la strappa: {A} non saprà mai cosa diceva per venerdì."],
-        ferito: ["«Giornata di piccoli incidenti»: {A} annuisce, ripiega il giornale di scatto e ci chiude dentro il naso."],
-        male: ["«Riposo assoluto consigliato»: {A} obbedisce al giornale, si sdraia in spiaggia e non salpa più."]
-      },
-      finale: ["«Cercate vicino a ciò che amate»: {A} scava sotto la palma dell'amaca, il forziere è lì!",
-        "«Oggi il vostro colore è l'oro»: {A} segue un luccichio, scava e l'oroscopo aveva ragione!"] },
     "Mappa di un Videogioco": { tag: "",
       marina: {
         ok: ["{A} punta il muro finto, quello che nel gioco si attraversa: dietro c'è una grotta, Marina seminata.",
@@ -5745,23 +5765,6 @@ window.SG_ASTA_PIRATI = {
       },
       finale: ["Controluce c'è un forellino di spillo proprio sopra uno scoglio: {A} scava lì e c'è l'oro.",
         "Il foglio bagnato rivela un disegno invisibile: {A} lo segue fino a un pozzo pieno di dobloni."] },
-    "Lista della Spesa": { tag: "",
-      marina: {
-        ok: ["«Prima il pane, poi il latte»: {A} punta il faro-forno, poi lo scoglio bianco, e semina ogni nave.",
-          "Il Commodoro legge la lista, ricorda di dover comprare le uova e vira verso il mercato: {A} via."],
-        perde: ["Il Commodoro requisisce la lista di {A}: serve alla sua mensa, ha finito i pomodori."],
-        ferito: ["{A} legge «banane» al volo, ne pesta una buccia sul ponte e finisce col sedere per aria."],
-        male: ["In fondo c'è scritto «torna a casa col pane»: {A} obbedisce, saluta tutti e va dal fornaio."]
-      },
-      nebbia: {
-        ok: ["«Uova, farina, latte»: {A} ripete piano la lista, conta tre boe e la prua schiva gli scogli.",
-          "{A} segue il profumo del «formaggio stagionato» scritto in fondo: fino al molo, fuori dal grigio."],
-        perde: ["La lista si bagna, l'inchiostro cola e la mappa di {A} diventa una poltiglia di prezzemolo."],
-        ferito: ["{A} legge la lista a voce alta nel buio, si morde la lingua sulla mozzarella e fischia."],
-        male: ["Dopo «uova» c'è «pollaio»: {A} lo trova, si siede tra le galline e aspetta la frittata."]
-      },
-      finale: ["«Tre noci di cocco sotto la palma alta»: {A} scava e una delle noci è d'oro massiccio.",
-        "Sul retro c'è «barattolo d'oro dietro il faro»: {A} scava lì e il barattolo è grande come un barile."] },
     "Bussola Rotta": { tag: "",
       marina: {
         ok: ["La bussola rotta gira come impazzita: {A} la segue a zigzag e la Marina non capisce più niente.",
@@ -5796,57 +5799,6 @@ window.SG_ASTA_PIRATI = {
       },
       finale: ["Due palme, una sola buona: {A} lancia, esce testa, scava a sinistra e riempie il cappello d'oro.",
         "La moneta cade sulla sabbia e resta dritta: {A} scava proprio lì sotto e ne trova altre mille."] },
-    "Volantino del Supermercato": { tag: "",
-      marina: {
-        ok: ["Sul volantino c'è il furgone delle consegne: {A} fa la stessa stradina d'acqua e semina la Marina.",
-          "{A} lancia il volantino delle offerte: il Commodoro legge «parrucche -50%» e corre a comprarne tre."],
-        perde: ["Il Commodoro ritaglia i buoni sconto, poi si tiene tutto il volantino di {A}."],
-        ferito: ["{A} sfoglia il volantino controvento e il foglio dei surgelati si appiccica alla faccia."],
-        male: ["«Cercasi cassieri, mare in vista»: {A} si presenta, piace a tutti e comincia lunedì."]
-      },
-      nebbia: {
-        ok: ["{A} riconosce nel volantino il banco del pesce del porto, segue l'odore e la nebbia è finita.",
-          "La pagina dei lampadari è lucida: {A} la usa come specchio per la luna e vede gli scogli."],
-        perde: ["Il volantino si inzuppa fino a diventare una palla, che {A} non riesce più ad aprire."],
-        ferito: ["{A} legge i prezzi al buio e finisce a sbattere il ginocchio contro il barile."],
-        male: ["«Offerta: isola con ombrellone»: {A} ci crede, sbarca e scopre che l'ombrellone c'era davvero."]
-      },
-      finale: ["Nel volantino c'è un cerchio rosso sull'offerta «cocco»: {A} scava sotto la palma da cocco ed è oro!",
-        "{A} piega il volantino, due offerte formano una freccia: scava in punta e trova monete."] },
-    "Istruzioni della Lavatrice": { tag: "",
-      marina: {
-        ok: ["«Centrifuga: 1.400 giri»: {A} fa girare la nave su se stessa e gli schizzi lavano via la Marina.",
-          "Il Commodoro adora i regolamenti: {A} gli legge i 14 programmi di lavaggio e lui prende appunti."],
-        perde: ["Il Commodoro porta via le istruzioni di {A}: ha la parrucca da lavare e non sa che programma."],
-        ferito: ["«Non strizzare»: {A} strizza lo stesso il foglietto e si schiaccia un dito nel mezzo."],
-        male: ["In fondo c'è il numero dell'assistenza: {A} telefona, serviva proprio personale. Comincia lunedì."]
-      },
-      nebbia: {
-        ok: ["«Delicati, acqua fredda»: {A} va piano piano sull'acqua calma e passa gli scogli senza un graffio.",
-          "«Se non si vede nulla, pulire il vetro»: {A} pulisce il cannocchiale, ed ecco lo scoglio. Schivato!"],
-        perde: ["L'inchiostro dei lavaggi non regge l'umido: le istruzioni di {A} si sciolgono in una schiuma."],
-        ferito: ["{A} legge al contrario il foglietto, si fa lo shampoo col detersivo e ora sputa bolle."],
-        male: ["«Ammollo: 8 ore»: {A} trova una pozza calda, si mette in ammollo e la nave parte senza nessuno."]
-      },
-      finale: ["«Separare bianchi e colorati»: {A} scava dove la sabbia bianca tocca quella rossa, e c'è un baule.",
-        "«Controllare sempre il cestello»: {A} trova un vecchio cestello sulla spiaggia, ed è pieno di monete."] },
-    "Calendario dell'Anno Scorso": { tag: "",
-      marina: {
-        ok: ["{A} legge «martedì: marea bassa», come l'anno scorso: passa sugli scogli dove la Marina si incaglia.",
-          "{A} mostra la data al Commodoro: lui crede di avere un anno di arretrati e corre in ufficio."],
-        perde: ["Il Commodoro scopre che il calendario è scaduto, lo getta nel cestino del regolamento e {A} è a secco."],
-        ferito: ["{A} sfoglia i mesi in cerca della rotta e si schiaccia il pollice tra luglio e agosto."],
-        male: ["In calendario c'è cerchiato «compleanno zia»: {A} si ricorda in ritardo, scende e va con un mazzo."]
-      },
-      nebbia: {
-        ok: ["{A} legge le fasi della luna dell'anno scorso, simili a oggi: aspetta l'alta marea e passa sopra.",
-          "Su ogni mese c'è la foto di un faro: {A} riconosce quello di giugno e ci punta la prua."],
-        perde: ["L'umido stacca il chiodo, il calendario vola via a pagine e la rotta di {A} è nel mese sbagliato."],
-        ferito: ["{A} conta i giorni al buio e si addormenta sul calendario: sulla guancia ha stampato «Lunedì»."],
-        male: ["Il calendario segna «ferie» a tutta pagina: {A} lo prende sul serio e si piazza su un'isola."]
-      },
-      finale: ["Un giorno ha la X rossa e la scritta «seppellito»: {A} scava nel punto segnato e trova l'oro!",
-        "La foto di dicembre mostra una palma storta: {A} la trova uguale, con un regalo d'oro sotto."] },
     "Cartina della Scuola": { tag: "",
       marina: {
         ok: ["{A} ricorda la lezione sugli stretti, ne trova uno segnato a matita e la Marina resta fuori.",
@@ -5881,23 +5833,6 @@ window.SG_ASTA_PIRATI = {
       },
       finale: ["{A} alza il dito, il vento lo spinge su un sasso: sotto c'è un baule che nessuno aveva mai visto.",
         "Il dito di {A} punta dritto giù, senza un filo di vento: si scava e si apre una grotta d'oro."] },
-    "Biglietto dell'Autobus": { tag: "",
-      marina: {
-        ok: ["Sul biglietto c'è «linea 7, fermata Grotta»: {A} trova la grotta, entra e la Marina tira dritto.",
-          "Il Commodoro sale a controllare: {A} gli mostra il biglietto, lui lo oblitera e scende soddisfatto."],
-        perde: ["Il Commodoro fa il controllore, strappa il biglietto a metà e {A} resta senza rotta."],
-        ferito: ["{A} tiene il biglietto tra i denti per non perderlo e si ritrova la bocca che sa di inchiostro."],
-        male: ["Sul retro c'è l'orario del bus per casa: è l'ultima corsa, {A} la prende e la caccia finisce."]
-      },
-      nebbia: {
-        ok: ["{A} si ricorda che la corsa fa «tre fermate e si gira»: conta tre boe, vira e la nebbia finisce.",
-          "{A} sventola il biglietto al buio e il bus del porto suona il clacson: la nave va verso il suono."],
-        perde: ["Il biglietto fradicio di nebbia si appiccica a un gabbiano che sale: la mappa di {A} è in volo."],
-        ferito: ["{A} cerca il biglietto in tutte le tasche, sbatte contro il timone e ha il bernoccolo."],
-        male: ["La nebbia sembra la sala d'attesa: {A} si siede sul molo ad aspettare il 7 e lì sta benissimo."]
-      },
-      finale: ["Il biglietto è timbrato 14:30: {A} a quell'ora scava in punta all'ombra e la sabbia luccica.",
-        "Il capolinea si chiama «Tesoro»: {A} scende, scava accanto alla panchina e trova il forziere!"] },
     "Mappa Disegnata sulla Sabbia": { tag: "",
       marina: {
         ok: ["{A} si ricorda il disegno sulla spiaggia, il varco vicino al granchio, e la Marina non lo conosce.",
@@ -5915,57 +5850,6 @@ window.SG_ASTA_PIRATI = {
       },
       finale: ["La marea cancella tutto il disegno e scopre un manico: {A} tira, e viene su un baule intero.",
         "Le zampette di un granchio completano il disegno: {A} scava dove lui si siede e c'è l'oro."] },
-    "Ricetta della Zia": { tag: "",
-      marina: {
-        ok: ["«Girare piano a destra», dice la ricetta: {A} gira il timone e infila un passaggio segreto.",
-          "{A} legge «aglio a volontà», lo tira ai marinai di Pennacchio e loro virano via tossendo."],
-        perde: ["Il Commodoro si mette in tasca la ricetta per la moglie, e a {A} restano le briciole."],
-        ferito: ["{A} segue la ricetta anche mentre scappa, assaggia il sugo bollente e resta con la lingua di fuori."],
-        male: ["In fondo la zia ha scritto «domenica ti aspetto a pranzo»: {A} ci va e la caccia finisce col dolce."]
-      },
-      nebbia: {
-        ok: ["{A} cucina sul ponte come dice la zia: il vapore della pentola buca la nebbia e si vede la costa.",
-          "«Un pizzico a sinistra»: {A} sposta il timone di un pizzico e la nave schiva lo scoglio."],
-        perde: ["La ricetta si incolla alla pentola calda, e a {A} resta un angolino con scritto «sale»."],
-        ferito: ["{A} assaggia il peperoncino della zia per vederci meglio nella nebbia: ora soffia fuoco dal naso."],
-        male: ["La ricetta chiede «riposare al caldo»: {A} trova un prato al sole e prende la cosa sul serio."]
-      },
-      finale: ["La zia ha scritto «sotto il vecchio forno»: {A} alza le mattonelle e c'è un baule ancora tiepido.",
-        "L'ultimo ingrediente è «limone d'oro»: {A} scuote il vecchio limone e piovono monete."] },
-    "Francobollo": { tag: "",
-      marina: {
-        ok: ["Sul francobollo c'è un minuscolo arco di roccia: {A} ci passa con la lente e la Marina non lo vede.",
-          "{A} incolla il francobollo sulla parrucca di Pennacchio: lui si crede spedito e torna in porto."],
-        perde: ["Il Commodoro colleziona francobolli: trilla di gioia e infila quello di {A} nel suo album."],
-        ferito: ["{A} lecca il francobollo per attaccarlo al braccio e resta con la lingua incollata."],
-        male: ["Il francobollo porta all'ufficio postale dell'isola: {A} si mette a consegnare cartoline in bici."]
-      },
-      nebbia: {
-        ok: ["La figurina del faro sul francobollo è precisa: {A} trova il faro vero e la nave esce dal grigio.",
-          "{A} guarda il francobollo con la lente del capitano, vede anche gli scogli piccolissimi e li evita."],
-        perde: ["La nebbia inumidisce la colla: il francobollo di {A} si attacca a un pesce volante e parte per posta."],
-        ferito: ["{A} avvicina l'occhio al francobollo per un'ora e adesso lo strizza per vedere le cose grandi."],
-        male: ["Il francobollo mostra un'isola tanto carina che {A} ci va per mandare cartoline, e non smette."]
-      },
-      finale: ["La roccia sul francobollo ha un buco: {A} trova quella vera e ritira la mano piena di monete.",
-        "Il faro sul francobollo illumina una grotta: {A} ci entra e trova un baule pieno d'oro."] },
-    "Pagina del Cruciverba": { tag: "",
-      marina: {
-        ok: ["«Sette verticale: GROTTA». {A} la scrive, la trova davanti a sé, e la Marina passa oltre.",
-          "{A} chiede al Commodoro la parola di 9 lettere: lui ci pensa tutto il giorno mentre la nave scappa."],
-        perde: ["Il Commodoro non resiste, si prende il cruciverba di {A} per finirlo in cabina e sparisce."],
-        ferito: ["{A} mastica la matita pensando alla soluzione e si ritrova i denti neri di grafite."],
-        male: ["La soluzione è «PENSIONE»: {A} la trova sull'isola, con stanza e colazione, e non si muove più."]
-      },
-      nebbia: {
-        ok: ["«Due orizzontale: SCOGLIO». {A} capisce che è davanti, sterza subito e resta a galla.",
-          "{A} legge le definizioni ad alta voce e l'eco risponde: la risposta più forte è verso il largo."],
-        perde: ["La nebbia fa sbiadire le caselle: a {A} resta una pagina di quadretti e nessuna parola."],
-        ferito: ["{A} fissa l'orizzontale così tanto che incrocia gli occhi: adesso vede solo parole in croce."],
-        male: ["Il tre verticale è «RIPOSO»: {A} si prende in parola, cerca un'amaca e sparisce dalla gara."]
-      },
-      finale: ["Le lettere segnate dicono «SOTTO IL SASSO GRIGIO»: {A} lo ribalta e le monete rotolano fuori.",
-        "La casella nera grande è un pozzo: {A} ci cala il secchio e la parola di 3 lettere è «ORO»."] },
     "Cartello «Di Là»": { tag: "",
       marina: {
         ok: ["{A} pianta il cartello sullo scoglio sbagliato: la Marina segue «di là», la nave va di qua.",
@@ -5983,57 +5867,6 @@ window.SG_ASTA_PIRATI = {
       },
       finale: ["Girato il cartello, dietro c'è scritto «qui sotto»: {A} scava tra le erbacce e trova il forziere!",
         "{A} segue «di là» fino a un altro cartello che dice «Di Qua»: scava in mezzo, oro a volontà!"] },
-    "Macchia sul Soffitto": { tag: "",
-      marina: {
-        ok: ["La macchia ha la forma di un canale: {A} lo riconosce davanti alla prua e ci scappa dentro.",
-          "Il Commodoro guarda il disegno della macchia, ci vede un gatto, si distrae e {A} se ne va."],
-        perde: ["Il Commodoro passa lo straccio sul disegno di {A}: regolamento, niente muffa a bordo."],
-        ferito: ["{A} cammina guardando in su per ricordare la macchia e si ritrova col collo storto."],
-        male: ["La macchia somigliava a un divano: {A} ne trova uno su una terrazza in riva al mare e si ferma."]
-      },
-      nebbia: {
-        ok: ["{A} si sdraia sul ponte, guarda il grigio come il soffitto di casa e rivede la rotta.",
-          "La macchia ha una punta come un naso: {A} mette la prua da quella parte ed esce al sole."],
-        perde: ["La nebbia è tutta una macchia: {A} confonde le due e del disegno non ricorda più niente."],
-        ferito: ["{A} fissa il disegno finché vede chiazze ovunque e va a sbattere contro l'albero."],
-        male: ["La macchia cresce: era una perdita in casa! {A} torna ad aggiustare il tetto, e la gara aspetti."]
-      },
-      finale: ["La macchia era l'isola vista dall'alto, con un puntino nero: {A} scava lì ed ecco il forziere!",
-        "{A} riconosce la forma sul soffitto di una grotta, ci batte sopra col remo e piovono dobloni."] },
-    "Palla di Vetro con la Neve": { tag: "",
-      marina: {
-        ok: ["{A} scuote la palla, la neve cade sul castello e segna una grotta: la Marina tira dritto.",
-          "Il Commodoro scuote la palla per curiosità e resta a guardare la neve: {A} scivola via."],
-        perde: ["Il Commodoro scuote la palla, si innamora della neve e se la porta in ufficio: {A} resta senza mappa."],
-        ferito: ["{A} scruta la palla da vicino e starnutisce dal freddo della neve finta."],
-        male: ["La palla mostra una baita con la cioccolata: {A} trova la baita vera e ci resta al calduccio."]
-      },
-      nebbia: {
-        ok: ["La neve nella palla si posa dove c'è terra: {A} la guarda e tiene la nave al largo.",
-          "{A} scuote la palla, un campanellino suona e il faro risponde: rotta trovata."],
-        perde: ["Un'onda fa cadere la palla dalle mani di {A} e tutta la neve finta finisce in mare."],
-        ferito: ["{A} scuote la palla con troppo entusiasmo, se la dà sul naso e sente le campanelle."],
-        male: ["{A} desidera tanto la neve che sbarca e apre un chiosco di granite alla menta."]
-      },
-      finale: ["Nella palla la neve cade su un solo abete: {A} scava sotto quello vero, le radici stringono un baule.",
-        "{A} capovolge la palla, sul fondo c'è scritto «in cantina»: laggiù aspetta tutto l'oro."] },
-    "Briciole di Pane": { tag: "",
-      marina: {
-        ok: ["{A} butta briciole di pane dietro la Marina: i gabbiani assaltano la nave di Pennacchio.",
-          "Le briciole galleggiano e indicano un canale tra gli scogli: {A} ci si infila piano piano."],
-        perde: ["Un gabbiano mangia tutta la mappa in un boccone, ripulisce il ponte e {A} resta senza rotta."],
-        ferito: ["{A} corre dietro a una briciola, scivola sul pane secco e atterra col gomito sul remo."],
-        male: ["Le briciole finiscono in un forno sull'isola: {A} entra, assaggia una ciambella e indossa il grembiule."]
-      },
-      nebbia: {
-        ok: ["{A} butta briciole in mare: i pesci grossi le mangiano solo dove è fondo, e di là si passa.",
-          "Un gabbiano segue le briciole e lancia un grido a ogni scoglio: {A} ha una sirena gratis."],
-        perde: ["Le briciole si inzuppano, affondano una a una e la mappa di {A} va a sfamare le sardine."],
-        ferito: ["{A} si china nella nebbia a cercare le briciole col naso e si graffia sul legno."],
-        male: ["{A} segue il profumo di pane appena sfornato fino a una panetteria sulla costa e non esce più."]
-      },
-      finale: ["Le ultime briciole finiscono su un formicaio: le formiche scavano, {A} aiuta e spunta un baule.",
-        "La scia di briciole finisce a un sasso: {A} lo sposta e c'è un sacco d'oro grosso come una pagnotta."] },
     "Mappa dello Zoo": { tag: "",
       marina: {
         ok: ["La mappa segna la «grotta dei pipistrelli»: {A} ci passa sotto e la Marina aspetta fuori.",
@@ -6068,40 +5901,6 @@ window.SG_ASTA_PIRATI = {
       },
       finale: ["«Dove finisce il muretto, lì sotto»: il passante aveva ragione. {A} scava e trova l'oro!",
         "{A} segue «alla fontana col pesce», tira il pesce di pietra per la coda e la vasca si riempie d'oro."] },
-    "Etichetta del Tonno": { tag: "",
-      marina: {
-        ok: ["L'etichetta mostra una barchetta tra due scogli: {A} li trova, ci passa in mezzo e semina la Marina.",
-          "{A} offre tonno al Commodoro: lui apre la scatoletta, si siede e scorda di inseguire."],
-        perde: ["Il Commodoro legge «scaduto» sull'etichetta e la sequestra a {A} per motivi di salute."],
-        ferito: ["{A} apre la scatoletta per leggere meglio e si ritrova l'olio di tonno sui capelli."],
-        male: ["La fabbrica del tonno cerca personale simpatico: {A} si presenta e comincia domattina."]
-      },
-      nebbia: {
-        ok: ["{A} annusa l'etichetta, segue l'odore di porto peschereccio e la nebbia resta indietro.",
-          "{A} legge «pescato al largo» e segue i tonni che passano sotto la nave: niente scogli fino al sole."],
-        perde: ["Un gatto di bordo lecca l'etichetta fino all'ultima riga, e {A} resta senza rotta."],
-        ferito: ["{A} si strofina l’etichetta sul naso per annusarla: ora tutti i gatti fanno la fila."],
-        male: ["L'etichetta dice «pescato in acque serene»: {A} le trova, ci si tuffa e resta a galleggiare."]
-      },
-      finale: ["Il faro dell'etichetta è proprio su quest'isola: {A} scava ai suoi piedi, salta fuori una latta d'oro.",
-        "Sull'etichetta c'è «apri qui» sopra un puntino rosso: {A} scava al puntino e apre una cassa d'oro."] },
-    "Tatuaggio Lavabile": { tag: "",
-      marina: {
-        ok: ["{A} tira su la manica e sul braccio c'è il passaggio segreto: la Marina cerca ancora la carta.",
-          "Il Commodoro perquisisce {A} e non trova mappe: ce l'ha sul braccio, coperta dalla manica."],
-        perde: ["Il Commodoro strofina il braccio di {A} col fazzoletto: il tatuaggio viene via, con la mappa."],
-        ferito: ["{A} si sporge per leggersi il tatuaggio sulla spalla e si blocca il collo storto."],
-        male: ["Il tatuaggio era il logo di un lido: {A} lo mostra all'ingresso, riceve l'ombrellone e basta."]
-      },
-      nebbia: {
-        ok: ["La mappa è sulla pelle: {A} guida leggendo il braccio e tiene il timone con l'altra mano.",
-          "{A} accende il lumino sul braccio e il disegno spicca: nebbia o no, gli scogli si vedono."],
-        perde: ["L'umidità scioglie il tatuaggio, che cola fino al gomito: la mappa di {A} è finita in manica."],
-        ferito: ["{A} si gratta il tatuaggio nel buio e si ritrova con una macchia blu dal polso al naso."],
-        male: ["{A} immerge il braccio in una fonte calda, poi le gambe, poi il resto: e lì si sta d'incanto."]
-      },
-      finale: ["Il tatuaggio si scioglie e resta una crocetta: {A} la ritrova sulla spiaggia e affonda nell'oro.",
-        "{A} si stende in spiaggia e la X del braccio resta stampata sulla sabbia: due palate, ed esce un baule."] },
     "Nuvola a Forma di Freccia": { tag: "",
       marina: {
         ok: ["La nuvola punta su una baia: {A} la segue, ci si nasconde e la Marina guarda dall'altra parte.",
@@ -6118,7 +5917,75 @@ window.SG_ASTA_PIRATI = {
         male: ["La nuvola diventa a forma di letto: {A} prende la cosa per un consiglio e va a sdraiarsi in spiaggia."]
       },
       finale: ["La nuvola fa un arcobaleno: {A} scava dove tocca terra e trova la famosa pentola d'oro.",
-        "La nuvola si scioglie in gocce a cerchio: {A} scava al centro e la buca si riempie di monete."] }
+        "La nuvola si scioglie in gocce a cerchio: {A} scava al centro e la buca si riempie di monete."] },
+    "Cartello Stradale Storto": { tag: "",
+      marina: {
+        ok: ["{A} alza il cartello «divieto di passaggio»: il Commodoro rispetta le regole e fa il giro lungo.",
+          "Il cartello pende a sinistra da sempre: {A} va un po' a destra e infila l'unico passaggio."],
+        perde: ["Il Commodoro non sopporta le cose storte: porta il cartello di {A} in caserma per raddrizzarlo."],
+        ferito: ["{A} legge il cartello piegando la testa mentre la Marina arriva: ora ha il collo inchiodato."],
+        male: ["Il cartello porta {A} a un autogrill sulla costa: caffè, panino e nessuna voglia di ripartire."]
+      },
+      nebbia: {
+        ok: ["Il cartello è di ferro e risuona: {A} lo batte col mestolo e l'eco dice dove sono le rocce.",
+          "Nella nebbia {A} sporge il cartello oltre la prua: quando fa toc sulla roccia, si vira in tempo."],
+        perde: ["{A} appoggia il cartello al parapetto: nella nebbia si inclina ancora di più e finisce in acqua."],
+        ferito: ["{A} sbatte sul cartello che aveva piantato sul ponte: sul naso ora c'è scritto «STOP»."],
+        male: ["{A} segue la freccia storta nel bianco fino a una rotonda: trova una bici e ci gira ancora adesso."]
+      },
+      finale: ["La freccia storta punta dritta al suolo: {A} scava ai piedi del palo e la pala sbatte sul tesoro.",
+        "{A} raddrizza il palo per la prima volta: dal buco esce una catenella, e in fondo c'è il forziere."] },
+    "Sesto Senso": { tag: "",
+      marina: {
+        ok: ["Il sesto senso pizzica il collo di {A}: svolta di botto, e il Commodoro arriva dove non c'è nessuno.",
+          "{A} sente «di là» nella pancia, chiude gli occhi e infila una grotta che non stava su nessuna mappa."],
+        perde: ["Il Commodoro fa compilare a {A} un modulo per motivare la scelta: il sesto senso si offende e sparisce."],
+        ferito: ["Il sesto senso dice «abbassati!» a {A} un secondo tardi: bernoccolo in fronte e occhi storti."],
+        male: ["Il sesto senso dice che quell'amaca è il posto giusto: {A} si sdraia e la caccia finisce lì."]
+      },
+      nebbia: {
+        ok: ["{A} ha un formicolio al piede sinistro: gira a sinistra e lo scoglio, a destra, passa via.",
+          "Nel bianco {A} dice «qui c'è un sasso» senza vederlo: c'è davvero, e la nave lo scansa."],
+        perde: ["Nella nebbia {A} si prende un raffreddore: tra uno starnuto e l'altro il sesto senso scappa via."],
+        ferito: ["{A} segue il sesto senso a occhi chiusi e va contro l'albero: ora ha un naso a patata."],
+        male: ["Dietro la nebbia c'è davvero la sagra che {A} sentiva: si siede tra le salsicce e non riparte."]
+      },
+      finale: ["Il naso di {A} prude sopra un ciuffo d'erba: sotto c'è un anello, lo tira e viene su un baule.",
+        "{A} chiude gli occhi, cammina a braccia tese, inciampa, e sotto il tallone tintinnano le monete."] },
+    "Freccetta Tirata a Caso": { tag: "",
+      marina: {
+        ok: ["{A} tira la freccetta sulla carta: centra un canale così stretto che la Marina non ci entra.",
+          "La freccetta vola e buca il cappello del Commodoro, che corre a riprenderlo: {A} scappa."],
+        perde: ["{A} mira alla bandiera della Marina: la freccetta la manca di un metro e finisce in mare."],
+        ferito: ["La freccetta rimbalza sull'albero e torna: {A} ha un puntino rosso in fronte."],
+        male: ["La freccetta centra il manifesto di un torneo: {A} si iscrive e passa la vita al bersaglio."]
+      },
+      nebbia: {
+        ok: ["{A} lancia la freccetta nel grigio, sente toc sul legno del faro e sa dove andare.",
+          "Nel grigio {A} tira la freccetta sulla carta: si pianta a nord, e a nord la nebbia finisce."],
+        perde: ["{A} tira la freccetta nella nebbia con troppa forza: un «plin» lontano, e non torna più."],
+        ferito: ["Nel grigio {A} cerca la freccetta e la trova sedendosi: ahi, per un'ora niente sedie."],
+        male: ["Nel grigio la freccetta si pianta sulla porta di un'osteria: {A} entra e non esce più."]
+      },
+      finale: ["La freccetta si pianta su un'isola della carta: {A} ci va, scava proprio lì e trova il forziere!",
+        "{A} tira a occhi chiusi e centra un cocco: il cocco rotola via e sotto c'è il tesoro!"] },
+    "Tirare a Indovinare": { tag: "",
+      marina: {
+        ok: ["Destra o sinistra? {A} tira a caso, e la sinistra porta dritto tra due scogli dove la Marina non passa.",
+          "{A} indovina il nome del cane del Commodoro: lui si commuove e scorda l'inseguimento."],
+        perde: ["Il Commodoro obbliga {A} a motivare ogni risposta per iscritto: da allora ragiona e non indovina più."],
+        ferito: ["{A} indovina «di qua!» e di qua c'è un palo del molo: bernoccolo a forma di uovo."],
+        male: ["{A} indovina quale porta del faro dà in cucina: minestra calda ogni sera, e il tesoro lo cerchino altri."]
+      },
+      nebbia: {
+        ok: ["«Destra o sinistra?» Nella nebbia {A} dice destra senza pensarci: gli scogli erano tutti a sinistra.",
+          "Nella nebbia {A} punta il dito a caso: la nave va di là, e gli scogli restano tutti di qua."],
+        perde: ["{A} prova a indovinare da che parte è il largo e sbaglia per la prima volta: la magia è finita."],
+        ferito: ["{A} si gratta la testa per scegliere nel bianco fino a restare con un ciuffo ritto."],
+        male: ["{A} indovina che dietro la nebbia c'è una festa: c'è, con le lanterne, e si balla tutta l'estate."]
+      },
+      finale: ["{A} gira tre volte, punta il dito a caso e dice «lì»: la pala sbatte sul forziere. ¦ Incredibile.",
+        "«Sasso, palma o pozzo?» {A} dice pozzo senza pensarci: ci cala il secchio e tira su dobloni."] }
   },
 
   // ---------------- quando il posto è vuoto ----------------
@@ -6323,7 +6190,7 @@ window.SG_ASTA_MONDI.pirati = {
   finale: "mappa",   // chi resta alla fine trova il tesoro grazie alla sua mappa (le frasi «finale» dell'oggetto)
   inc: { arma: "arma", comp: "ciurma" },
   duello: { tipo: "capitani", nome: "Il duello dei capitani", e: "🏴‍☠️", corsa: "nave", scaletta: "arma" },
-  N: {"ok":{"A":0.9,"B":0.62,"C":0.34,"":0.3},"male":{"A":0.02,"B":0.1,"C":0.22,"":0.34},"ferito":0.1,"sale":0.035,"pesante":0.08,"rumore":2,"attSceso":0.5,"pesoBase":0.5,"pesoForza":0.08,"pesoAtt":0.45,"quanti":0.85,"grazia":2,"maledetta":1,"graziaPochi":3,"quantiDopo":0.8,"libero":0.25,"folla":8,"saleFolla":0.047,"chiude":0.65,"peso":{"pochi":{"arma":0.746,"rifugio":1.1,"trasporto":1.47,"compagno":0.9,"nave":1.07,"ciurma":1.055,"mappa":1.369},"medi":{"arma":0.82,"rifugio":1.3,"trasporto":1.08,"compagno":0.99,"nave":1.081,"ciurma":1.085,"mappa":1.254},"tanti":{"arma":0.901,"rifugio":1.01,"trasporto":1.25,"compagno":0.9,"nave":0.857,"ciurma":1.092,"mappa":1.39}},"fasi":10,"eventi":{"incontro":0.34,"incDa":1,"incGiorni":1,"allea":0.2,"ruba":0.7,"difArma":0.06,"difComp":{"A":0.12,"B":0.06,"C":-0.12},"alleaOk":0.15,"alleaMale":0.06,"elicottero":0.4,"elDa":2,"elSpan":4,"vantaggio":1}},
+  N: {"ok":{"A":0.9,"B":0.62,"C":0.34,"":0.3},"male":{"A":0.02,"B":0.1,"C":0.22,"":0.34},"ferito":0.1,"sale":0.035,"pesante":0.08,"rumore":2,"attSceso":0.5,"pesoBase":0.5,"pesoForza":0.08,"pesoAtt":0.45,"quanti":0.85,"grazia":2,"maledetta":1,"graziaPochi":3,"quantiDopo":0.8,"libero":0.25,"folla":8,"saleFolla":0.047,"chiude":0.65,"peso":{"pochi":{"arma":0.71,"rifugio":1.1,"trasporto":1.47,"compagno":0.9,"nave":1.103,"ciurma":1.044,"mappa":1.383},"medi":{"arma":0.828,"rifugio":1.3,"trasporto":1.08,"compagno":0.99,"nave":1.072,"ciurma":1.062,"mappa":1.278},"tanti":{"arma":0.875,"rifugio":1.01,"trasporto":1.25,"compagno":0.9,"nave":0.892,"ciurma":1.091,"mappa":1.382}},"fasi":10,"eventi":{"incontro":0.34,"incDa":1,"incGiorni":1,"allea":0.2,"ruba":0.7,"difArma":0.06,"difComp":{"A":0.12,"B":0.06,"C":-0.12},"alleaOk":0.15,"alleaMale":0.06,"elicottero":0.4,"elDa":2,"elSpan":4,"vantaggio":1}},
   testi: {
     fasi: ["Tappa 1", "Tappa 2", "Tappa 3", "Tappa 4", "Tappa 5", "Tappa 6", "Tappa 7", "Tappa 8", "Tappa 9", "Tappa 10"], fasiDuello: "L'ultima tappa", faseIcona: "🏴‍☠️",
     posto: { nave: "🚢 Nave", ciurma: "🦜 Ciurma", arma: "⚔️ Arma", mappa: "🗺️ Mappa" },

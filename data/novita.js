@@ -9,6 +9,75 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 814,
+    data: "26 dicembre 2026",
+    titolo: "💡 Il Quiz: meno poteri, più chiari",
+    descrizione: [
+      "🖐️ Non hai più tutti e 8 i poteri: te ne escono 4 a caso, e a ognuno escono i suoi. Sono 3 nella Corta e 5 nella Lunga.",
+      "⚡ Ognuno si usa una volta sola, e resta la regola di uno per categoria: scegli bene quando e a chi.",
+      "👀 La schermata dei poteri si legge subito: uno per riga, con una spiegazione corta. Quelli usati spariscono."
+    ]
+  },
+  {
+    v: 813,
+    data: "26 dicembre 2026",
+    titolo: "🔨 L'Asta: niente più carte giganti quando siete in pochi",
+    descrizione: [
+      "🃏 In 2, 3 o 4 le carte da scegliere hanno la stessa misura della partita in 8: niente più riquadri e scritte enormi.",
+      "📋 Anche le fasce svelate alla fine e gli oggetti nel racconto restano compatti in ogni partita."
+    ]
+  },
+  {
+    v: 812,
+    data: "26 dicembre 2026",
+    titolo: "🎡 La Ruota Fortunata: dopo ogni manche decidete voi",
+    descrizione: [
+      "🏁 A fine manche ci sono due tasti: «Un'altra manche» e «Fine partita». Potete giocarne una sola, o andare avanti quanto volete: i soldi vinti restano.",
+      "🏆 La classifica esce solo quando toccate «Fine partita», e la partita vale come tutte le altre: XP e trofei compresi.",
+      "🌐 Online sceglie chi ospita. Se non tocca niente si continua da soli, e dopo la quarta manche la partita finisce.",
+      "📖 «Quante manche» non c'è più nelle regole: non serve deciderlo prima."
+    ]
+  },
+  {
+    v: 811,
+    data: "26 dicembre 2026",
+    titolo: "📜 La Linea del Tempo: tra amici si gioca a turno",
+    descrizione: [
+      "Anche in tanti uno mette la carta e gli altri giudicano: se pensi che sia sbagliata, «✋ Rubala»!",
+      "Prima, online da 5 in su, partiva da solo «⚡ Tutti insieme». Adesso si parte sempre a turno.",
+      "«⚡ Tutti insieme» c'è ancora: si sceglie nelle regole, prima di cominciare."
+    ]
+  },
+  {
+    v: 810,
+    data: "25 dicembre 2026",
+    titolo: "🧹 L'Asta: via le carte che non c'entravano",
+    descrizione: [
+      "Niente più lampadari tra gli accessori della macchina: ne La Scuderia, in Sopravvivenza Zombie, in Colpo in Banca e ne I Naufraghi abbiamo tolto 599 carte fuori posto.",
+      "Le carte scarse ci sono ancora, ma sono scarse sul serio: tra gli accessori trovi l'alberello profumato e i dadi di peluche.",
+      "Sistemate anche le icone che non somigliavano alla carta."
+    ]
+  },
+  {
+    v: 809,
+    data: "25 dicembre 2026",
+    titolo: "🔨 L'Asta: si capisce subito perché si compra",
+    descrizione: [
+      "Prima della prima offerta una schermata dice in grande che cosa succede e come si vince: per esempio «La nave è affondata e siete su un'isola deserta. Vince chi riesce a tornare a casa».",
+      "A ogni round leggi che cosa si compra e a che cosa ti serve nella storia, e durante l'asta resta scritto in alto.",
+      "Il motivo si legge anche sotto i temi, quando scegli quale giocare."
+    ]
+  },
+  {
+    v: 808,
+    data: "25 dicembre 2026",
+    titolo: "🏎️ L'Asta, La Scuderia: 150 carte in ogni round",
+    descrizione: [
+      "200 carte nuove con le loro storie: ora sono 600, centocinquanta tra piloti, accessori, squadre ai box e sponsor.",
+      "Dal surfista al sonnambulo, dal radar anticollisione al cuscino rumoroso, dalla neurochirurga al mimo, dal porto commerciale al coro degli stonati: ogni gara è ancora più varia."
+    ]
+  },
+  {
     v: 807,
     data: "25 dicembre 2026",
     titolo: "🏦 L'Asta, Colpo in Banca: 150 carte in ogni round",

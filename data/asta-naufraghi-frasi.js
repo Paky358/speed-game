@@ -461,20 +461,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["{A} cucina una frittella sul motore caldo del generatore: buonissima, ma le dita sono fritte anche loro."],
         male: ["Senza il generatore di {A} alla festa non si balla: il villaggio manda via ogni nave che si avvicina."]
       } },
-    "Gabbia con Due Galline": { tag: "r",
-      sbarco: {
-        ok: ["Un grosso varano occupa la spiaggia: le galline di {A} starnazzano tanto che cambia isola.",
-          "{A} mette la gabbia sulla sabbia e una gallina fa l'uovo dentro una conchiglia: benvenuto servito."],
-        perde: ["{A} apre la gabbia per far prendere aria alle galline e loro partono in missione nella giungla."],
-        ferito: ["Sul canotto le galline litigano per il posto e {A} ne esce con la faccia piena di piume e beccate."]
-      },
-      fame: {
-        ok: ["Dispensa vuota, ma le galline no: {A} trova due uova calde e una frittata sulla pietra al sole.",
-          "Le galline di {A} scovano da sole un campo di mais selvatico. Si va dietro di loro e si fa la polenta."],
-        perde: ["Le galline si presentano al pollaio del villaggio, fanno amicizia e a {A} rimane la gabbia vuota."],
-        ferito: ["{A} infila la mano nella gabbia per l'uovo e la gallina reagisce: quattro dita in sciopero."],
-        male: ["Le galline covano e nascono diciotto pulcini: {A} non può lasciare la famiglia e non lascia l'isola."]
-      } },
     "Sacco di Patate": { tag: "",
       sbarco: {
         ok: ["La nave va giù, ma il sacco di patate galleggia: {A} ci si siede sopra e arriva a riva remando coi piedi.",
@@ -979,20 +965,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["{A} scava per cercare acqua dolce e trova un riccio di terra: pungiglioni sul palmo."],
         male: ["{A} vince la gara di castelli e ora ogni famiglia ne vuole uno col garage. ¦ Cantiere a vita."]
       } },
-    "Orologio a Pendolo": { tag: "r",
-      sbarco: {
-        ok: ["{A} arriva a riva a cavalcioni del pendolo, che galleggia e suona le nove in mare aperto.",
-          "Piantato sulla spiaggia il pendolo di {A} diventa il municipio dell'isola: finalmente si sa l'ora."],
-        perde: ["Una marea alta si porta via il pendolo: da lontano batte mezzanotte e {A} saluta."],
-        ferito: ["{A} trasporta l'orologio in testa sulla sabbia: collo storto, orario sbagliato."]
-      },
-      fame: {
-        ok: ["Suona mezzogiorno e il villaggio corre a tavola: {A} ha già il posto accanto alla pentola.",
-          "{A} affitta il pendolo al villaggio per le riunioni: ogni ora è pagata in pane."],
-        perde: ["Il villaggio voleva da anni un campanile: {A} lo scambia per una botte di marmellata."],
-        ferito: ["Il pendolo dondola proprio mentre {A} si china a raccogliere le bacche: bernoccolo al tocco."],
-        male: ["{A} diventa custode dell'ora dell'isola: se parte, nessuno sa più quando si pranza. Quindi non parte."]
-      } },
     "Barattolo di Miele": { tag: "",
       sbarco: {
         ok: ["{A} arriva a riva stringendo il miele e se ne spalma un dito: la vita è subito più dolce.",
@@ -1091,48 +1063,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["{A} dà il cappello per un pesce, resta a testa nuda e a mezzogiorno vede due isole."],
         male: ["{A} intreccia cappelli per tutto il villaggio: ordini per un anno, e la nave riparte a mani vuote."]
       } },
-    "Retino per Farfalle": { tag: "",
-      sbarco: {
-        ok: ["Col retino {A} ripesca dal mare i documenti, un sandalo e il cappellino del capitano.",
-          "{A} scende dal canotto e acchiappa al volo un aquilone scappato a un bambino: il villaggio applaude."],
-        perde: ["Un pesce volante centra il retino di {A} e se lo porta via come una sciarpa nuova."],
-        ferito: ["{A} insegue una farfalla bellissima col retino e finisce nel cespuglio spinoso fino alle ascelle."]
-      },
-      fame: {
-        ok: ["{A} scopre che il retino acchiappa anche i gamberi: ora ha un brodo e un'aria da chef.",
-          "Con il retino {A} coglie i fichi dei rami alti senza arrampicarsi: la dispensa trabocca."],
-        perde: ["{A} dà il retino a un bambino del villaggio in cambio di una merenda. Lui ci pesca subito le scarpe."],
-        ferito: ["{A} acchiappa per sbaglio un nido di vespe nel retino: corsa fino al mare e naso come una melanzana."],
-        male: ["Le farfalle dell'isola sono diecimila e {A} giura di contarle tutte: la nave si stufa di aspettare."]
-      } },
-    "Bicicletta Pieghevole": { tag: "",
-      sbarco: {
-        ok: ["{A} pedala sul bagnasciuga suonando il campanello: i gabbiani si spostano e fanno strada fino a riva.",
-          "Sull'isola c'è un solo sentiero; {A} apre la bici, fa il giro e sceglie la spiaggia prima di tutti."],
-        perde: ["{A} appoggia la bici sul bagnasciuga: una tartaruga si incastra nel telaio e se la porta in mare."],
-        ferito: ["La bici di {A} si richiude a metà discesa: atterraggio sul sedere e niente sedie fino a domani."]
-      },
-      fame: {
-        ok: ["{A} lega una cesta al manubrio e fa il giro dell'isola: torna col cestino pieno di manghi e avocado.",
-          "{A} consegna in bici le zuppe del villaggio e si fa pagare in ciotole piene."],
-        perde: ["{A} scambia la bici per un pranzo coi fiocchi: il capo villaggio ci va in giro a zigzag."],
-        ferito: ["A pancia vuota {A} pedala in salita sotto il sole e scende con le gambe di gelatina."],
-        male: ["La bici porta {A} a un frutteto dall'altra parte dell'isola: la nave suona, ma fin lì non si sente niente."]
-      } },
-    "Dizionario": { tag: "",
-      sbarco: {
-        ok: ["{A} legge dal dizionario «buongiorno» in dialetto dell'isola: il villaggio porta asciugamani e limonata.",
-          "Il dizionario si apre alla parola «riparo»: {A} legge la definizione ad alta voce e ne costruisce uno."],
-        perde: ["{A} fa del dizionario una zattera per le ciabatte: la carta si gonfia e affonda dalla A alla Z."],
-        ferito: ["{A} porta il dizionario sulla testa per guadare il torrente: scivola, e un volume in fronte fa male."]
-      },
-      fame: {
-        ok: ["{A} trova nel dizionario la voce «commestibile», con disegni: cena pronta, e senza mal di pancia.",
-          "{A} insegna al capo villaggio la parola «formaggio»: gli piace tanto che ne porta una forma intera."],
-        perde: ["{A} cede il dizionario per tre focacce. Il capo villaggio lo legge a cena: ora parla solo in rima."],
-        ferito: ["{A} cerca «fungo», legge metà pagina e mangia quello sbagliato: pancia a tamburo per ore."],
-        male: ["Al villaggio serve un interprete per turisti: {A} si innamora del mestiere e resta dietro al banco."]
-      } },
     "Vassoio d'Argento": { tag: "",
       sbarco: {
         ok: ["{A} si sdraia sul vassoio d'argento e scivola a riva come un antipasto di lusso.",
@@ -1188,20 +1118,6 @@ window.SG_ASTA_NAUFRAGHI = {
         perde: ["{A} baratta la tanica con un pesce alla griglia: il pescatore ci mette dentro le esche."],
         ferito: ["{A} riempie la tanica fino all'orlo e la porta su per la collina: ora ha un braccio più lungo dell'altro."],
         male: ["{A} organizza il trasporto dell'acqua al villaggio con la tanica: ora ha un posto fisso e le ferie mai."]
-      } },
-    "Fisarmonica": { tag: "r",
-      sbarco: {
-        ok: ["{A} suona la fisarmonica sul canotto: un delfino si incuriosisce e fa da guida fino alla spiaggia.",
-          "Allo sbarco parte un valzer: il villaggio corre a ballare e poi invita {A} a cena."],
-        perde: ["{A} apre la fisarmonica sotto un ramo pieno di spine: il mantice si buca e fa solo «pff»."],
-        ferito: ["{A} scende a riva suonando e la fisarmonica, chiudendosi, pizzica la pancia: livido viola."]
-      },
-      fame: {
-        ok: ["Fame da lupi: {A} suona sotto le finestre del villaggio e piovono pane e salame.",
-          "Una stecca tremenda della fisarmonica fa cadere tutti i cocchi dalla palma: {A} ringrazia."],
-        perde: ["{A} suona la fisarmonica sotto la pioggia: i tasti si incollano tutti e la musica è finita."],
-        ferito: ["{A} suona per ore in cambio di frutta: alla fine le braccia fanno così male che non si piegano più."],
-        male: ["Il villaggio nomina {A} orchestra ufficiale: tre feste a settimana e il calendario è pieno fino a giugno."]
       } },
     "Racchettoni da Spiaggia": { tag: "",
       sbarco: {
@@ -1259,62 +1175,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["Per prendere i pesci al largo {A} si fa trainare sugli sci dal canotto: spanciata tremenda."],
         male: ["{A} insegna sci d'acqua al villaggio dietro le canoe: la scuola è piena fino all'anno prossimo."]
       } },
-    "Monopattino": { tag: "",
-      sbarco: {
-        ok: ["{A} usa il monopattino come carrello per portare le valigie dal canotto alla palma.",
-          "A riva {A} corre in monopattino sulla sabbia dura e prenota il posto all'ombra prima di tutti."],
-        perde: ["Allo sbarco {A} mette giù il monopattino sugli scogli: la ruota si stacca e rotola via."],
-        ferito: ["Sbarcando {A} sale sul monopattino sulla sabbia molle: la ruota si blocca e si va di faccia."]
-      },
-      fame: {
-        ok: ["A corto di cibo, in monopattino {A} fa il giro della spiaggia e torna con sei uova.",
-          "{A} consegna le zuppe del villaggio in monopattino e tiene una ciotola per ogni giro."],
-        perde: ["{A} carica il monopattino di dodici cocchi: il manubrio si spezza e finisce la carriera."],
-        ferito: ["{A} porta giù dalla collina una pila di cocchi in monopattino e frena col ginocchio."],
-        male: ["In monopattino {A} trova dietro la collina un frutteto enorme: ci pianta la tenda e ciao partenza."]
-      } },
-    "Album da Disegno": { tag: "",
-      sbarco: {
-        ok: ["{A} disegna sull'album la spiaggia vista dal canotto, trova il punto senza scogli e approda liscio.",
-          "A riva {A} fa il ritratto a un bambino del villaggio: la famiglia offre subito la cena."],
-        perde: ["{A} usa l'album per ripararsi dalla pioggia: i fogli diventano una pappa di colori."],
-        ferito: ["{A} disegna mentre scende a riva senza guardare i piedi e finisce in una buca: caviglia gonfia."]
-      },
-      fame: {
-        ok: ["Fame nera: {A} disegna sull'album un pesce e il pescatore, per non deludere, ne porta tre veri.",
-          "Il villaggio non ha foto del capo: {A} gli fa il ritratto sull'album e riceve un prosciutto."],
-        perde: ["{A} strappa l'ultima pagina per incartare la frittura e il vento porta via tutto l'album."],
-        ferito: ["{A} disegna un frutto mai visto, poi lo assaggia per capire il colore: labbra blu e gonfie."],
-        male: ["{A} apre una mostra con i disegni dell'isola, ne ordinano altri cento e il ritorno salta."]
-      } },
-    "Macchina per i Popcorn": { tag: "r",
-      sbarco: {
-        ok: ["{A} issa la macchina dei popcorn sul canotto come un faro: le altre scialuppe la seguono fino a riva.",
-          "La macchina di {A} scoppietta appena a terra: il villaggio corre a vedere e offre un tetto."],
-        perde: ["La macchina per i popcorn di {A} scivola giù allo sbarco e affonda facendo «pop»."],
-        ferito: ["{A} porta la macchina in braccio sulla sabbia molle, sprofonda e la schiena fa crac."]
-      },
-      fame: {
-        ok: ["Non resta una briciola: {A} trova del mais selvatico e riempie di popcorn tutta la spiaggia affamata.",
-          "Alla festa del villaggio mancano gli stuzzichini: {A} scoppia popcorn e si guadagna un arrosto."],
-        perde: ["{A} mette troppo mais nella macchina: un botto, il coperchio vola via e non si richiude più."],
-        ferito: ["{A} apre lo sportello per assaggiare e i chicchi ancora caldi saltano tutti sul naso."],
-        male: ["Il villaggio vuole popcorn a ogni spettacolo: {A} ha il turno fisso e niente traghetto."]
-      } },
-    "Frusta da Cucina": { tag: "",
-      sbarco: {
-        ok: ["{A} usa la frusta come antenna con uno straccetto rosso: le altre scialuppe la seguono senza perdersi.",
-          "Il pasticciere del villaggio non aveva mai visto una frusta: {A} gli monta la panna di cocco ed è amore."],
-        perde: ["{A} usa la frusta per grattarsi la schiena: i fili si aprono come un fiore e non monta più niente."],
-        ferito: ["{A} sbarca facendo roteare la frusta e ci si incastra un ciuffo di capelli."]
-      },
-      fame: {
-        ok: ["Dispensa quasi vuota: {A} sbatte due uova di gallina selvatica e nasce una frittata per quattro.",
-          "La nonna del villaggio ha il braccio stanco: {A} le monta la crema di banana e ne porta via metà."],
-        perde: ["{A} sbatte con la frusta un cocco duro come un sasso: resta in mano solo il manico."],
-        ferito: ["{A} monta la spuma di cocco per un'ora di fila: il polso entra in sciopero."],
-        male: ["{A} monta una crema così buona che il villaggio la vuole ogni mattina: di partire non si parla più."]
-      } },
     "Cassa di Gazzosa": { tag: "",
       sbarco: {
         ok: ["{A} si aggrappa alla cassa di gazzosa che galleggia e approda cantando, con le bollicine intorno.",
@@ -1343,20 +1203,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["{A} porta il proiettore pesante fino al villaggio per un pranzo: arrivo con la spalla bloccata."],
         male: ["Il villaggio chiede un film ogni sera e {A} inventa il doppiaggio dal vivo: troppo lavoro per partire."]
       } },
-    "Lavagna coi Gessetti": { tag: "",
-      sbarco: {
-        ok: ["{A} scrive «AIUTO» sulla lavagna dal canotto: i pescatori del villaggio leggono e vengono a rimorchiare.",
-          "A riva tutti litigano sul posto: {A} fa i turni sulla lavagna, pace fatta e posto migliore in premio."],
-        perde: ["{A} lascia la lavagna al sole sul canotto: si spacca a metà come un biscotto."],
-        ferito: ["{A} scende a riva con la lavagna in testa per ripararsi, urta un ramo e si fa un bernoccolo."]
-      },
-      fame: {
-        ok: ["La frutta è finita: {A} scrive sulla lavagna «lezioni di italiano, un pesce l'una» e c'è la fila.",
-          "La mensa del villaggio non ha il menù: {A} lo scrive coi gessetti e mangia gratis."],
-        perde: ["{A} usa la lavagna come tagliere per i cocchi: al terzo colpo restano solo schegge."],
-        ferito: ["{A} fa stridere il gesso sulla lavagna per scacciare le zanzare: restano i brividi ai denti per ore."],
-        male: ["{A} apre la scuola dell'isola e la prima classe ha quaranta iscritti: fino alla pagella non si parte."]
-      } },
     "Campana della Nave": { tag: "r",
       sbarco: {
         ok: ["Nella nebbia {A} suona la campana: il villaggio risponde dal molo e guida il canotto fino a riva.",
@@ -1384,34 +1230,6 @@ window.SG_ASTA_NAUFRAGHI = {
         perde: ["{A} sventola la brace con troppa foga: la seta prende fuoco e il ventaglio è cenere."],
         ferito: ["{A} usa il ventaglio per cacciare le api e rubare il miele: tre punture sul collo."],
         male: ["Il villaggio paga {A} in gelati per sventolare chi fa la siesta: un posto da non lasciare più."]
-      } },
-    "Treccia d'Aglio": { tag: "",
-      sbarco: {
-        ok: ["Zanzare sulla riva: {A} agita la treccia d'aglio, si scansano e nessuno si fa pungere.",
-          "Sulla spiaggia {A} appende l'aglio e il cuoco del villaggio, innamorato del profumo, offre da mangiare."],
-        perde: ["Una capra affamata strappa la treccia d'aglio dalle mani di {A} e la mangia tutta."],
-        ferito: ["{A} mastica uno spicchio per non avere mal di mare e arriva a riva con la bocca in fiamme."]
-      },
-      fame: {
-        ok: ["Niente da mangiare: {A} strofina l'aglio su pane di cocco e nasce la bruschetta dell'isola.",
-          "Il villaggio pesca tanto ma mangia sciapo: {A} regala due spicchi e riceve il pesce migliore."],
-        perde: ["{A} appende l'aglio sopra il fuoco: si arrostisce troppo e diventa carbone."],
-        ferito: ["A pancia vuota {A} divora cinque spicchi crudi e lo stomaco fa i fuochi d'artificio."],
-        male: ["Il cuoco del villaggio chiede a {A} di insegnare la cucina italiana: le lezioni non finiscono più."]
-      } },
-    "Mazza da Golf": { tag: "",
-      sbarco: {
-        ok: ["Il canotto si incaglia in una secca: {A} usa la mazza per spingerlo fino alla sabbia.",
-          "Appena a terra {A} fa volare un cocco con la mazza nella cesta di una signora, che invita a cena."],
-        perde: ["{A} prova lo swing contro uno scoglio per scena: la mazza si piega a ferro di cavallo."],
-        ferito: ["{A} prova un colpo sulla sabbia appena sceso a terra e il manico rimbalza sul mento."]
-      },
-      fame: {
-        ok: ["La cambusa è deserta: {A} lancia un sasso con la mazza, centra il casco di banane e lo fa cadere.",
-          "Il postino in canoa vuole imparare il golf: {A} gli insegna e la lezione si paga a polli."],
-        perde: ["{A} usa la mazza da golf per rompere una noce di cocco: la testa vola via e resta il bastone."],
-        ferito: ["{A} tira un colpo verso il cocco, lo manca e la schiena si avvita come una vite."],
-        male: ["{A} costruisce il primo campo da golf dell'isola con diciotto buche: deve finirlo, niente partenza."]
       } },
     "Telecomando della Tv": { tag: "",
       sbarco: {
@@ -1483,34 +1301,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["{A} controlla se è caldo col dito. Lo è: un triangolo perfetto sulla punta."],
         male: ["{A} apre la stireria del villaggio e il capo porta le sue tovaglie: sono trentamila. ¦ Addio, ferie e casa."]
       } },
-    "Boccia col Pesce Rosso": { tag: "",
-      sbarco: {
-        ok: ["{A} arriva a riva con la boccia in alto: il pesce rosso arriva fresco e senza un graffio.",
-          "Il pesce rosso guarda fisso a destra finché {A} non ci va: c'è una sorgente di acqua dolce."],
-        perde: ["Il pesce rosso vede il mare, fa un salto e sceglie la libertà. {A} lo saluta con la boccia vuota."],
-        ferito: ["{A} porta la boccia sulla testa per tenere il pesce all'ombra: collo di marmo."]
-      },
-      fame: {
-        ok: ["Il pesce rosso fa le bolle verso il nido delle uova: {A} le trova e gli dà la prima briciola.",
-          "I bambini del villaggio pagano in frutta per vedere il pesce rosso: {A} apre il museo."],
-        perde: ["Al laghetto del villaggio il pesce rosso trova famiglia: {A} lo lascia lì, boccia compresa."],
-        ferito: ["{A} si china a baciare il pesce e sbatte il naso sul vetro: naso a pomodoro."],
-        male: ["Il villaggio venera il pesce rosso e nomina {A} custode di corte: vitto, alloggio e niente più navi."]
-      } },
-    "Abbonamento della Palestra": { tag: "",
-      sbarco: {
-        ok: ["{A} sventola l'abbonamento e fa fare ginnastica a un tacchino selvatico: la giornata parte benissimo.",
-          "La tessera plastificata fa da paletta per la sabbia: {A} si scava il letto in cinque minuti."],
-        perde: ["Il vento porta via la tessera: {A} la insegue per tre metri, record di sempre, poi lascia perdere."],
-        ferito: ["Per non sprecare l'abbonamento, {A} fa venti squat sugli scogli: cosce di legno per giorni."]
-      },
-      fame: {
-        ok: ["{A} mostra la tessera al villaggio come diploma di ginnastica: una lezione in cambio di lasagne.",
-          "Con la tessera affilata sul sasso {A} affetta un ananas, finalmente un uso per l'abbonamento."],
-        perde: ["{A} usa la tessera per grattare la corteccia e la spezza in due. Disdetta automatica."],
-        ferito: ["{A} scala la palma «per fare braccia»: scende senza banane e con i muscoli in sciopero."],
-        male: ["{A} apre una palestra di tronchi e il villaggio firma a vita, senza disdetta. Pure per chi insegna."]
-      } },
     "Cuscino da Viaggio": { tag: "",
       sbarco: {
         ok: ["Il cuscino a ferro di cavallo fa da salvagente: {A} arriva a riva sonnecchiando.",
@@ -1524,48 +1314,6 @@ window.SG_ASTA_NAUFRAGHI = {
         perde: ["Il capo villaggio lo sperimenta in riunione e dorme per due giorni: {A} torna senza cuscino."],
         ferito: ["{A} mangia un fico a pancia in su sul cuscino: boccone di traverso e tosse fino a sera."],
         male: ["{A} scopre sotto il baobab la siesta perfetta e decide di farne un mestiere. ¦ Orario continuato, a vita."]
-      } },
-    "Bomboniera del Matrimonio": { tag: "",
-      sbarco: {
-        ok: ["{A} arriva a riva e scarta un confetto: anche il naufragio ha il suo rinfresco.",
-          "La bomboniera col tulle fa da zanzariera per il naso di {A}: elegantissima e utile."],
-        perde: ["Un gabbiano strappa la bomboniera a {A} e la porta in dono a un matrimonio tra gabbiani."],
-        ferito: ["{A} morde un confetto duro come un sasso: un molare si prende la giornata libera."]
-      },
-      fame: {
-        ok: ["Con la bomboniera in mano {A} passa per un invito vero a un matrimonio: quattordici portate.",
-          "Cinque confetti in tutto: {A} ne regala uno a un bimbo, che torna con la nonna e una teglia di pasta."],
-        perde: ["La suocera del capo villaggio vuole la bomboniera di {A} in vetrina e la paga in pesce."],
-        ferito: ["Il tulle si incastra in bocca mentre {A} mordicchia un confetto: tosse per mezz'ora."],
-        male: ["Al villaggio la bomboniera vale come proposta di matrimonio: {A} si sposa e resta per sempre."]
-      } },
-    "Fermaporta": { tag: "",
-      sbarco: {
-        ok: ["{A} non ha porte ma ha un fermaporta: ne costruisce una di foglie apposta per usarlo.",
-          "Il fermaporta a forma di cuneo tiene fermo il telo nel vento: {A} dorme beatamente."],
-        perde: ["Il fermaporta sprofonda nella sabbia molle: {A} scava fino a sera e trova solo un tappo."],
-        ferito: ["{A} inciampa nel fermaporta lasciato al buio: alluce grosso come una prugna."]
-      },
-      fame: {
-        ok: ["{A} usa il cuneo per spaccare un cocco con un sasso: due scodelle e un sorriso.",
-          "La nonna ha una porta che sbatte da trent'anni: {A} la ferma e riceve un pranzo di gala."],
-        perde: ["Il villaggio ha una porta sola e adotta il fermaporta: a {A} resta un casco di banane."],
-        ferito: ["{A} tira il fermaporta a un cocco: il cocco non si muove, il fermaporta torna in fronte."],
-        male: ["{A} diventa l'unica salvezza per le porte sbattute del villaggio: sono quattrocento. Si resta."]
-      } },
-    "Grattugia per il Formaggio": { tag: "",
-      sbarco: {
-        ok: ["{A} usa la grattugia come lima per le unghie piene di sabbia. Primo giorno, manicure.",
-          "{A} mette la grattugia davanti al falò: mille puntini di luce, la spiaggia sembra una discoteca."],
-        perde: ["La grattugia di {A} scivola nella tana di un polpo, che non aveva mai avuto niente per grattarsi."],
-        ferito: ["{A} si siede sulla grattugia lasciata nella sabbia: fondoschiena a puntini."]
-      },
-      fame: {
-        ok: ["{A} grattugia il cocco a neve: il villaggio paga in pane i dolci più soffici dell'isola.",
-          "{A} grattugia un pezzo di formaggio di capra del villaggio sulla pasta di taro: ovazione."],
-        perde: ["La cuoca del villaggio si mette al collo la grattugia di {A} come una medaglia. Ricambia in lasagne."],
-        ferito: ["{A} grattugia il cocco con slancio e si grattugia pure le nocche."],
-        male: ["Con la grattugia {A} apre la prima pasticceria dell'isola: torte prenotate fino al 2090. ¦ Casa? Quale?"]
       } },
     "Papillon": { tag: "",
       sbarco: {
@@ -1581,20 +1329,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["{A} si china sulla pentola col papillon: nodo nel sugo, sugo sul mento, lingua scottata."],
         male: ["Col papillon il villaggio affida a {A} ogni festa: ce n'è una al giorno. Si resta."]
       } },
-    "Candela Profumata": { tag: "",
-      sbarco: {
-        ok: ["{A} arriva a riva con la candela alla vaniglia: la spiaggia profuma di bagno di casa.",
-          "La prima sera {A} accende la candela sulla sabbia: due fenicotteri si fanno gli occhi dolci."],
-        perde: ["A mezzogiorno la candela di {A} diventa una pozzanghera di vaniglia, con lo stoppino che galleggia."],
-        ferito: ["{A} annusa la candela accesa da troppo vicino: la punta del naso ora è una caldarrosta."]
-      },
-      fame: {
-        ok: ["Il profumo di vaniglia attira una nonna che cerca la torta: {A} la aiuta a impastarla e ne mangia metà.",
-          "{A} fa luce al vecchio pescatore che rammenda la rete: in cambio, un secchio di pesce."],
-        perde: ["Il capo villaggio porta al tempio la candela di {A}: era proprio l'aroma che mancava. Paga in ananas."],
-        ferito: ["Sembrava budino alla vaniglia e {A} ne morde un angolo: mal di pancia profumatissimo."],
-        male: ["{A} apre la spa del villaggio con quella candela e il capo prenota tutti i giovedì della sua vita."]
-      } },
     "Cartolina Mai Spedita": { tag: "",
       sbarco: {
         ok: ["{A} guarda la cartolina con l'amaca, trova l'amaca vera e si mette in posa: «Saluti da qui!».",
@@ -1608,34 +1342,6 @@ window.SG_ASTA_NAUFRAGHI = {
         perde: ["Il capo villaggio la incornicia al municipio e in cambio offre a {A} una cena."],
         ferito: ["{A} si taglia il pollice sul bordo della cartolina. Piccola ferita, grandissimo dramma."],
         male: ["{A} scrive «Sto benissimo, non aspettatemi» e spedisce. Per una volta dice il vero: si resta."]
-      } },
-    "Trofeo di Bocce": { tag: "",
-      sbarco: {
-        ok: ["{A} arriva a riva col trofeo alzato come alle premiazioni: i pellicani fanno la ola.",
-          "Nella coppa del trofeo {A} raccoglie pioggia fresca: la prima bevuta si fa in oro finto."],
-        perde: ["Una fregata scambia il trofeo di {A} per un pesce d'oro e se lo porta al nido."],
-        ferito: ["{A} alza il trofeo come alle Olimpiadi e se lo fa cadere sul piede: alluce a melanzana."]
-      },
-      fame: {
-        ok: ["Il villaggio vede la coppa e sfida {A} a bocce coi cocchi: vince il pranzo e il dessert.",
-          "{A} cucina il pesce nella coppa delle bocce: sul fondo si legge «terzo posto». Sa di vittoria."],
-        perde: ["{A} mette in palio il trofeo nel torneo del villaggio e perde per un centimetro. Cena comunque offerta."],
-        ferito: ["Lancio di cocco in stile bocce: il cocco torna indietro e prende {A} sullo stinco."],
-        male: ["{A} allena la nazionale bocce dell'isola: il Mondiale è tra dodici anni. Si resta."]
-      } },
-    "Maracas": { tag: "r",
-      sbarco: {
-        ok: ["{A} scuote le maracas all'arrivo: i pappagalli ballano e indicano il ruscello.",
-          "{A} dà la sveglia con le maracas: l'isola si alza di buon umore e porta la colazione."],
-        perde: ["{A} agita le maracas sul molo con troppa passione: una vola in mare, l'altra la segue."],
-        ferito: ["{A} suona le maracas senza sosta: ora i gomiti fanno cha cha cha da soli."]
-      },
-      fame: {
-        ok: ["Ritmo latino al villaggio: {A} suona e la nonna porta a ogni ritornello un piatto.",
-          "{A} scuote la palma a tempo con le maracas: piovono datteri, uno per battuta."],
-        perde: ["Il complesso del villaggio arruola le maracas: {A} riceve un pranzo di compenso."],
-        ferito: ["{A} scuote le maracas vicino a un nido di vespe: punture in ritmo di samba."],
-        male: ["{A} entra nella banda del villaggio con le maracas: il primo sabato libero è tra undici anni."]
       } },
     "Pigiama di Flanella": { tag: "",
       sbarco: {
@@ -1664,34 +1370,6 @@ window.SG_ASTA_NAUFRAGHI = {
         perde: ["Il capo villaggio lo scambia per una bacchetta del potere: a {A} lascia un arrosto."],
         ferito: ["{A} forza un'ostrica col manico: l'ostrica resta chiusa, il pollice diventa una polpetta."],
         male: ["{A} apre lo studio dentistico dell'isola con un solo spazzolino: la fila arriva al molo. ¦ Turni a vita."]
-      } },
-    "Calcolatrice": { tag: "",
-      sbarco: {
-        ok: ["{A} calcola quanti cocchi servono per una settimana: undici e mezzo. Il panico si calma.",
-          "La calcolatrice si accende al primo sole: {A} scrive 505, legge «SOS» e si sente già in salvo. ¦ Quasi."],
-        perde: ["Un granchio preme tutti i tasti insieme della calcolatrice di {A}, si innamora e la trascina in tana."],
-        ferito: ["{A} somma a mente e calcolatrice sotto il sole: mal di testa a doppia cifra."]
-      },
-      fame: {
-        ok: ["{A} fa i conti al mercatino del villaggio: nessuno sapeva le divisioni. Stipendio in pesce.",
-          "{A} divide le banane del villaggio al millimetro, senza liti: la mancia è il casco più grosso."],
-        perde: ["Il ragioniere del villaggio adotta la calcolatrice di {A} e la paga con un cesto di uova."],
-        ferito: ["{A} conta sulla calcolatrice i fichi mangiati: quarantasette. La pancia presenta il conto."],
-        male: ["{A} fa le tasse dei cocchi per tutto il villaggio e il lavoro torna ogni primavera: si resta."]
-      } },
-    "Palla di Vetro con la Neve": { tag: "",
-      sbarco: {
-        ok: ["{A} scuote la palla e la neve cade: i quaranta gradi sembrano un po' meno.",
-          "La palla di vetro attira i bambini del villaggio: fanno vedere a {A} la spiaggia più fresca."],
-        perde: ["La palla rotola giù dalla duna e finisce nel mare. {A} vede nevicare sott'acqua."],
-        ferito: ["{A} si appoggia la palla in fronte per rinfrescarsi: il vetro fa da lente, pallino rosso."]
-      },
-      fame: {
-        ok: ["Il capo villaggio non ha mai visto la neve: paga a {A} un banchetto per tre scosse.",
-          "{A} mostra la neve alla nonna, che si commuove e inforna biscotti per tutta la settimana."],
-        perde: ["Un bambino del villaggio scoppia in lacrime: {A} gli cede la palla per un panino dolce."],
-        ferito: ["{A} beve l'acqua della neve finta per sete: pancia in bufera."],
-        male: ["{A} apre il museo della neve con un pezzo solo e fa da guida: il giro dura un minuto, il contratto no."]
       } },
     "Chiave della Cabina": { tag: "",
       sbarco: {
@@ -1763,48 +1441,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["{A} legge il menu a pancia vuota, sbava sul dolce e si morde la lingua: tre ore di «ahi»."],
         male: ["{A} prende il turno di sera al ristorante del villaggio: la nave suona, ma i tavoli sono pieni."]
       } },
-    "Piantina Grassa": { tag: "",
-      sbarco: {
-        ok: ["{A} appoggia la piantina sul posto migliore della spiaggia: nessuno si siede vicino a quelle spine.",
-          "Il villaggio tratta le piantine grasse come ospiti d'onore: {A} e la sua hanno subito una capanna."],
-        perde: ["La piantina di {A} cade dal canotto e una corrente gentile la porta a fare la crociera da sola."],
-        ferito: ["{A} abbraccia la piantina al petto per proteggerla dalle onde e arriva a riva che sembra un puntaspilli."]
-      },
-      fame: {
-        ok: ["La piantina fiorisce e un colibrì indica i frutti dolci lì accanto: {A} fa il pieno.",
-          "La fioraia del villaggio vuole un rametto: {A} lo dà per un sacco di patate e la piantina resta intera."],
-        perde: ["{A} scambia la piantina grassa con una pannocchia: la piantina si è già ambientata al villaggio."],
-        ferito: ["{A} tasta la piantina per vedere se è commestibile. Non lo è, e le dita lo ricordano."],
-        male: ["La piantina sta benissimo sull'isola e a casa soffrirebbe il freddo: {A} decide di restare con lei."]
-      } },
-    "Nano da Giardino": { tag: "",
-      sbarco: {
-        ok: ["{A} pianta il nano sulla spiaggia: il villaggio ride, gli mette una collana di fiori e invita tutti a cena.",
-          "{A} mette il nano di guardia alle valigie e ogni scimmia che si avvicina cambia idea davanti al sorriso."],
-        perde: ["Un'onda ribalta il canotto di {A}: il nano da giardino parte per il largo, sempre sorridente."],
-        ferito: ["{A} porta il nano in braccio sugli scogli, il nano scivola e atterra sul piede: un dito blu."]
-      },
-      fame: {
-        ok: ["Il nano ha il cappellino a cono: {A} lo capovolge sotto il cocco bucato e raccoglie il latte.",
-          "Un bambino del villaggio s'innamora del nano: {A} glielo presta un giorno e riceve un cesto di frutta."],
-        perde: ["{A} scambia il nano con un sacchetto di noccioline. La signora del villaggio lo battezza Fiorenzo."],
-        ferito: ["{A} interroga il nano sul cibo per un'ora sotto il sole, finché il nano risponde. Era un colpo di sole."],
-        male: ["Il nano finisce nell'orto del villaggio e {A} accetta il posto di giardiniere per stargli vicino."]
-      } },
-    "Bolle di Sapone": { tag: "",
-      sbarco: {
-        ok: ["{A} soffia bolle enormi sulla spiaggia: i bambini del villaggio accorrono e la mamma porta il pranzo.",
-          "Il pappagallo scontroso dell'isola si mette a inseguire le bolle di {A} e lascia il ramo migliore."],
-        perde: ["{A} apre il tubetto sul canotto, un'onda ci salta sopra e il mare fa schiuma per mezz'ora."],
-        ferito: ["{A} soffia tante bolle per farsi notare: gira la testa e il sedere finisce sulla sabbia che scotta."]
-      },
-      fame: {
-        ok: ["{A} vende bolle al villaggio, una banana a bolla grossa: a sera ha un casco intero.",
-          "Una farfalla segue le bolle di {A} fino a un albero di prugne: colazione servita."],
-        perde: ["{A} baratta le bolle per una ciotola di riso: ora il capo villaggio soffia durante le riunioni."],
-        ferito: ["{A} soffia troppo a stomaco vuoto, le bolle tornano indietro e c'è sapone negli occhi."],
-        male: ["{A} ha le bolle prenotate per ogni compleanno del villaggio: agenda piena per tre anni."]
-      } },
     "Tacchi a Spillo": { tag: "",
       sbarco: {
         ok: ["{A} usa i tacchi come picchetti per il telo nella sabbia e il riparo regge a meraviglia.",
@@ -1861,20 +1497,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["Per la fame {A} si fa aria col cartello con troppa foga: sulla fronte resta una riga rossa."],
         male: ["{A} appende il cartello all'amaca e non si sveglia più per nessuna nave: felice così, sull'isola."]
       } },
-    "Sturalavandini": { tag: "",
-      sbarco: {
-        ok: ["Sullo scoglio viscido {A} si tiene con lo sturalavandini: è l'unico sbarco senza scivoloni.",
-          "Il canotto imbarca acqua: {A} la pompa fuori con lo sturalavandini, a tempo di musica, e tocca riva."],
-        perde: ["Lo sturalavandini di {A} si incolla a una tartaruga di passaggio, che parte con la nuova antenna."],
-        ferito: ["{A} prova lo sturalavandini sulla propria guancia per scherzo: gira con la faccia a timbro rosso."]
-      },
-      fame: {
-        ok: ["{A} dà un colpo di sturalavandini alla tana nel fango e schizza fuori un bel pesce-gatto.",
-          "Il lavabo del villaggio è intasato da giorni: {A} lo libera e il capo paga con un banchetto."],
-        perde: ["{A} baratta lo sturalavandini per un paniere di fichi: ora il villaggio lo venera come un tesoro."],
-        ferito: ["{A} lancia lo sturalavandini contro un casco di banane, ma torna indietro: centro sulla pancia."],
-        male: ["{A} stura un tubo e la voce gira: ogni capanna vuole un intervento, agenda piena fino a Pasqua 2040."]
-      } },
     "Sveglia Rotta": { tag: "",
       sbarco: {
         ok: ["La sveglia rotta di {A} trilla sul canotto: il villaggio la sente e viene incontro con le canoe.",
@@ -1888,20 +1510,6 @@ window.SG_ASTA_NAUFRAGHI = {
         perde: ["{A} prova a riparare la sveglia con un sasso: ora ci sono ingranaggi ovunque e nessun trillo."],
         ferito: ["{A} si addormenta a pancia vuota, la sveglia squilla e il salto lascia un bernoccolo."],
         male: ["{A} regola la sveglia rotta per la nave: trilla con un giorno di ritardo e al largo non c'è più nessuno."]
-      } },
-    "Gettoni dell'Autoscontro": { tag: "",
-      sbarco: {
-        ok: ["Il villaggio non ha mai visto gettoni luccicanti: {A} ne regala uno e riceve un passaggio in canoa.",
-          "{A} lancia un gettone per decidere la spiaggia: esce testa, e lì c'è la sorgente."],
-        perde: ["{A} scava una buca per nascondere i gettoni e poi dimentica dove: spiaggia intera, zero tesoro."],
-        ferito: ["Appena a terra {A} pesta a piedi nudi i gettoni caduti: cerchietti stampati sotto i piedi."]
-      },
-      fame: {
-        ok: ["Non resta una briciola: {A} vende i gettoni al villaggio come monete portafortuna, una banana l'uno.",
-          "{A} inventa il gioco del gettone con i bambini: chi perde porta un frutto, e ne arrivano venti."],
-        perde: ["Una gazza adocchia i gettoni lucidi e {A} li vede sparire sul ramo più alto."],
-        ferito: ["{A} morde un gettone per vedere se è cioccolato: un dente protesta per tutta la sera."],
-        male: ["Il villaggio adotta i gettoni come moneta e {A} deve tenere la cassa del villaggio: niente ferie."]
       } },
     "Modellino della Nave": { tag: "",
       sbarco: {
@@ -1917,20 +1525,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["{A} morde il fumaiolo del modellino scambiandolo per un biscotto: un dente scheggiato."],
         male: ["{A} intaglia modellini e il villaggio ne ordina una flotta: c'è troppo lavoro per salire sulla nave vera."]
       } },
-    "Cornice Vuota": { tag: "",
-      sbarco: {
-        ok: ["Appena a terra {A} inquadra il tramonto con la cornice: il villaggio si mette in posa e invita a cena.",
-          "La cornice galleggia: {A} ci infila dentro le braccia e arriva a riva come con un salvagente."],
-        perde: ["Un'onda entra nella cornice di {A}, la prende per il mezzo e se la porta via."],
-        ferito: ["{A} infila la testa nella cornice per la foto dello sbarco e non la sfila: orecchie viola."]
-      },
-      fame: {
-        ok: ["Fame da lupi: {A} incornicia la nonna del villaggio come un'opera e lei, lusingata, fa la torta.",
-          "{A} appende la cornice a un banano e vende «foto ricordo» del villaggio a un pesce l'una."],
-        perde: ["{A} usa la cornice per tenere aperta la capanna: un colpo di porta e si spacca in quattro."],
-        ferito: ["{A} cerca di pescare con la cornice come rete, ci infila il piede e va giù di schiena."],
-        male: ["{A} apre la prima galleria d'arte dell'isola, con una cornice sola: folla ogni giorno, si resta."]
-      } },
     "Carta Fedeltà del Supermercato": { tag: "",
       sbarco: {
         ok: ["Il canotto perde acqua da un taglietto: {A} infila la carta come toppa e si tocca riva.",
@@ -1944,20 +1538,6 @@ window.SG_ASTA_NAUFRAGHI = {
         perde: ["{A} usa la carta per aprire un'ostrica: la carta si spezza, l'ostrica resta chiusa."],
         ferito: ["{A} usa la carta per grattare le squame del pesce e si graffia tre nocche."],
         male: ["{A} apre il primo supermercato dell'isola con la tessera a punti: il negozio non ha giorni liberi."]
-      } },
-    "Unghie Finte": { tag: "",
-      sbarco: {
-        ok: ["Il nodo del canotto non si scioglie: {A} lo apre con le unghie finte e tutti scendono.",
-          "Le signore del villaggio vedono le unghie di {A}, chiedono il bis e offrono un tetto."],
-        perde: ["{A} applaude troppo forte allo sbarco: le unghie finte volano via come coriandoli."],
-        ferito: ["{A} si aggrappa a uno scoglio con le unghie finte: una si piega e l'altra porta via la pelle."]
-      },
-      fame: {
-        ok: ["Dispensa vuota: {A} sbuccia frutti spinosi con le unghie come con dieci piccoli coltelli.",
-          "Il villaggio apre il salone di bellezza: {A} incolla unghie alle spose e il compenso è una torta."],
-        perde: ["Rimestando la zuppa del villaggio {A} perde tutte le unghie finte, e nessuno le vuole cercare."],
-        ferito: ["{A} scava vongole nella sabbia con le unghie finte: tre si spezzano e le dita bruciano."],
-        male: ["{A} apre il primo salone per unghie dell'isola: appuntamenti fino a primavera e si resta."]
       } },
     "Parrucca Bionda": { tag: "",
       sbarco: {
@@ -1973,76 +1553,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["{A} tiene la parrucca anche a pranzo sotto il sole e la testa suda: colpo di caldo."],
         male: ["{A} finisce in scena al villaggio con la parrucca: tournée su tutta l'isola, addio traghetto."]
       } },
-    "Quadrifoglio di Plastica": { tag: "",
-      sbarco: {
-        ok: ["{A} stringe il quadrifoglio di plastica durante lo sbarco: il mare si calma proprio in quel momento.",
-          "A riva {A} mostra il quadrifoglio davanti a una capanna vuota: il padrone, superstizioso, la regala."],
-        perde: ["{A} si siede sul quadrifoglio di plastica in tasca: un «crac» e le foglie restano tre."],
-        ferito: ["{A} bacia il quadrifoglio per fortuna, inciampa scendendo e finisce col mento nella sabbia."]
-      },
-      fame: {
-        ok: ["Niente da mangiare: {A} sfrega il quadrifoglio e un cocco cade lì davanti, già spaccato a metà.",
-          "Il barbiere del villaggio gioca a tombola con poca fortuna: {A} presta il quadrifoglio e vince un prosciutto."],
-        perde: ["{A} posa il quadrifoglio di plastica vicino al fuoco: si scioglie in una macchia verde."],
-        ferito: ["{A} si fida del quadrifoglio e assaggia una bacca strana: pancia in rivolta."],
-        male: ["Col quadrifoglio di {A} le reti sono sempre piene: il villaggio nomina un portafortuna fisso e non si parte."]
-      } },
-    "Triangolo dell'Orchestra": { tag: "r",
-      sbarco: {
-        ok: ["Nella nebbia {A} suona il triangolo: i pescatori sentono «tin» e guidano il canotto a riva.",
-          "Sulla spiaggia {A} chiama a raccolta col triangolo e nessun naufrago resta indietro."],
-        perde: ["{A} suona il triangolo con troppa passione: il cordino si spezza e sparisce in una fessura fra le rocce."],
-        ferito: ["{A} sbarca suonando il triangolo con la testa fra le nuvole e urta un ramo basso."]
-      },
-      fame: {
-        ok: ["La cambusa è deserta: {A} fa «tin tin» al villaggio, che crede sia l'ora di cena e apparecchia.",
-          "La banda del villaggio ha perso il triangolo: {A} suona la festa e riceve una scorpacciata."],
-        perde: ["{A} usa il triangolo come spiedo sul fuoco: si annerisce, si storce e non suona più."],
-        ferito: ["{A} lancia il triangolo per far cadere i frutti: rimbalza e torna sul ginocchio."],
-        male: ["La banda del villaggio affida a {A} l'assolo di triangolo: prove ogni giorno e la nave parte senza."]
-      } },
-    "Tazza con Scritto «Capo»": { tag: "",
-      sbarco: {
-        ok: ["Il capo villaggio legge «Capo» sulla tazza di {A}, crede a un collega in visita e offre il tè.",
-          "{A} svuota il canotto che imbarca acqua con la tazza «Capo» e tutti toccano terra."],
-        perde: ["{A} batte la tazza «Capo» su un sasso per chiedere silenzio: resta in mano solo il manico."],
-        ferito: ["Scendendo a riva {A} si dà delle arie con la tazza in mano, inciampa e si sbuccia un gomito."]
-      },
-      fame: {
-        ok: ["Non resta una briciola: {A} alza la tazza «Capo» al villaggio e tre persone corrono a riempirla di zuppa.",
-          "Il capo villaggio vuole un brindisi fra colleghi: {A} porta la tazza e il pranzo è offerto."],
-        perde: ["{A} usa la tazza per scavare una buca nella sabbia dura: si apre in due e addio comando."],
-        ferito: ["{A} beve dalla tazza un infuso bollente con troppa sicurezza: lingua ustionata."],
-        male: ["Il villaggio, vista la tazza, affida a {A} il comando: ci sono troppe riunioni per partire."]
-      } },
-    "Stampante": { tag: "",
-      sbarco: {
-        ok: ["La stampante galleggia: {A} ci si appoggia e arriva a riva a bracciate comode.",
-          "Il bambino del villaggio scambia la stampante di {A} per un forno magico: la famiglia offre cena e letto."],
-        perde: ["{A} prova ad accendere la stampante bagnata: una fumata nera e non stamperà mai più."],
-        ferito: ["{A} porta la stampante in braccio fino a riva e il vassoio dei fogli si chiude sulle dita."]
-      },
-      fame: {
-        ok: ["Ora di pranzo, piatti vuoti: {A} apre lo sportello dei fogli, ci trova un pacco di cracker e fa festa.",
-          "La nonna del villaggio usa la stampante come sgabello per impastare: {A} mangia la prima pizza."],
-        perde: ["{A} sale sulla stampante per arrivare ai manghi: il coperchio cede e va tutto in mille pezzi."],
-        ferito: ["{A} solleva la stampante per cercare sotto qualche briciola e la schiena si blocca."],
-        male: ["La stampante diventa la scrivania del giornale dell'isola: {A} scrive ogni pagina, niente ferie."]
-      } },
-    "Mouse del Computer": { tag: "",
-      sbarco: {
-        ok: ["{A} lancia il mouse per il filo fino al molo: un pescatore lo afferra e tira il canotto.",
-          "Un bambino adotta il mouse di {A} credendolo un topolino, e la famiglia offre un letto."],
-        perde: ["{A} mette il mouse ad asciugare sul sasso rovente: la plastica si affloscia come un gelato."],
-        ferito: ["{A} rotea il mouse come un lazo per salutare il villaggio e se lo tira sull'orecchio."]
-      },
-      fame: {
-        ok: ["Fame da lupi: {A} trascina il mouse sul filo nell'acqua e un polpo ci si attacca, curioso.",
-          "Il gatto del villaggio vuole il «topo»: {A} glielo presta e la padrona cucina per tutti."],
-        perde: ["{A} fa roteare il mouse per tirare giù un mango: il filo si spezza e il mouse sparisce nella giungla."],
-        ferito: ["{A} usa il filo del mouse per far cadere un cocco: il filo si spezza, il cocco sul piede."],
-        male: ["Il villaggio crede che il mouse comandi il meteo e {A} deve cliccare a ogni alba: si resta."]
-      } },
     "Calzino Spaiato": { tag: "",
       sbarco: {
         ok: ["Il canotto ha un buco: {A} ci infila il calzino, tiene l'aria e si arriva a riva.",
@@ -2056,62 +1566,6 @@ window.SG_ASTA_NAUFRAGHI = {
         perde: ["Un cane del villaggio ruba il calzino di {A}, lo sotterra e non dice dove."],
         ferito: ["{A} riempie il calzino di sassi per tirare giù i mango e se lo prende sul ginocchio."],
         male: ["{A} parte alla ricerca del calzino gemello nella giungla e la nave non aspetta calzini."]
-      } },
-    "Papera di Gomma": { tag: "",
-      sbarco: {
-        ok: ["La papera di gomma galleggia davanti al canotto: {A} la segue e trova il passaggio fra gli scogli.",
-          "A riva un bambino piange: {A} fa starnazzare la papera, lui ride e la famiglia invita a tavola."],
-        perde: ["{A} strizza la papera troppo forte per chiamare aiuto: si spacca e non starnazza più."],
-        ferito: ["{A} stringe la papera fra i denti per nuotare a riva, beve mezzo mare e tossisce a sera."]
-      },
-      fame: {
-        ok: ["Dispensa vuota: le anatre selvatiche seguono la papera e {A} trova il nido con le uova.",
-          "La maestra del villaggio vuole la papera per il bagnetto: {A} la presta e torna col pranzo."],
-        perde: ["Un polpo abbraccia la papera di {A} e se la porta nella tana."],
-        ferito: ["{A} scivola inseguendo la papera sugli scogli bagnati e atterra sul fondoschiena."],
-        male: ["{A} scopre il lago delle anatre, apre un parco per papere e non ne esce più."]
-      } },
-    "Palline di Natale": { tag: "",
-      sbarco: {
-        ok: ["Il sole fa brillare le palline di {A} sul canotto: il villaggio le vede e manda una canoa.",
-          "A riva {A} appende le palline a una palma: è Natale, e gli abitanti offrono il panettone."],
-        perde: ["La scatola delle palline di {A} finisce sotto una valigia: un «crac» e restano solo briciole lucide."],
-        ferito: ["{A} pesta una pallina caduta sulla sabbia e si ritrova un coccio sotto il piede."]
-      },
-      fame: {
-        ok: ["Tavola vuota: {A} scambia le palline col villaggio, che le vuole tutte, per una grigliata.",
-          "{A} usa una pallina rossa come esca: un tonno curioso si avvicina e finisce nella cesta."],
-        perde: ["Una scimmia scambia le palline per frutta, le ruba tutte e {A} resta con i ganci."],
-        ferito: ["{A} morde una pallina scambiandola per una mela: il dente si lamenta."],
-        male: ["Il villaggio scopre il Natale e lo vuole ogni mese: a portare i regali tocca a {A}, e non si parte."]
-      } },
-    "Tappo di Spumante": { tag: "",
-      sbarco: {
-        ok: ["Il canotto ha un buco: {A} ci infila il tappo di spumante e tutti toccano terra asciutti.",
-          "{A} lancia al molo il tappo con un biglietto infilzato: un pescatore legge e viene a rimorchiare."],
-        perde: ["{A} spinge il tappo nel buco con troppa forza: passa dall'altra parte e sparisce fra le onde."],
-        ferito: ["{A} scende a riva a piedi nudi, pesta il tappo e fa la spaccata più lunga della sua vita."]
-      },
-      fame: {
-        ok: ["Niente da mangiare: {A} fa del tappo un galleggiante e tira su un pesce grosso quanto una ciabatta.",
-          "La botte di succo del villaggio perde: {A} la chiude col tappo e riceve un banchetto."],
-        perde: ["{A} usa il tappo come palla per giocare col cane del villaggio: il cane lo sbriciola in un minuto."],
-        ferito: ["{A} morde il tappo per calmare la fame e un dente resta piantato nel sughero."],
-        male: ["{A} colleziona tappi di ogni festa dell'isola: ne manca sempre uno e la nave parte senza collezionista."]
-      } },
-    "Buono Sconto Scaduto": { tag: "",
-      sbarco: {
-        ok: ["Il capo villaggio non ha mai avuto un buono: {A} glielo regala e riceve subito un passaggio a riva.",
-          "{A} fa del buono sconto una barchetta: i pescatori ridono e vengono a rimorchiare il canotto."],
-        perde: ["Il buono scaduto di {A} vola via dal canotto e si incolla a un pellicano."],
-        ferito: ["{A} sbarca rileggendo le scritte piccole, scivola sulle alghe e batte il sedere."]
-      },
-      fame: {
-        ok: ["La cambusa è deserta: {A} mostra il buono al fornaio del villaggio, che non legge le date, e prende due pani.",
-          "Il buono scaduto di {A} diventa il tesoro di un bambino: la mamma ringrazia con una zuppa."],
-        perde: ["{A} usa il buono per accendere il fuoco sotto il pesce: cena calda, sconto in fumo."],
-        ferito: ["{A} mastica il buono per ingannare la fame: la carta resta incollata al palato."],
-        male: ["Il negozietto del villaggio accetta i buoni scaduti: {A} fa spesa gratis e di tornare non parla."]
       } },
 
     // ---------------- 🛖 IL RIPARO ----------------
@@ -2355,21 +1809,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["{A} dorme sul pavimento di tronchi tondi: al mattino ha la schiena come una scala."],
         male: ["Il boscaiolo del villaggio prende {A} in bottega: tronchi da incastrare per tutta l'isola, a vita."]
       } },
-    "Mulino sulla Collina": { tag: "",
-      tempesta: {
-        ok: ["Le pale girano come matte e il mulino resta fermo sulla collina: {A} ha il ventilatore e il tetto insieme.",
-          "In cima alla collina l'acqua scorre tutta di sotto: {A} guarda la spiaggia allagata mangiando banane."],
-        perde: ["La tempesta svita le pale del mulino, poi il tetto, poi tutto il resto. {A} scende abbracciando il cuscino."],
-        ferito: ["{A} si affaccia proprio mentre passa una pala: gran pacca sul sedere e due giorni a dormire di pancia."],
-        male: ["Il vento gira la macina: {A} apre un forno al cocco e il villaggio nasconde tutte le barche. Per affetto."]
-      },
-      notte: {
-        ok: ["Le pale cigolano come un gigante affamato: il tasso molla la porta di {A} e scappa nel bosco.",
-          "Le pale fanno vento tutta la notte: nel mulino niente zanzare e {A} dorme con la copertina."],
-        perde: ["I pipistrelli occupano il mulino, fanno le riunioni e non accettano coinquilini. {A} trasloca."],
-        ferito: ["La macina parte da sola e prende un lembo del pigiama: {A} fa tre giri e scende con la nausea."],
-        male: ["Dalla collina il tramonto è così bello che {A} mette una panchina e da lì non si alza più."]
-      } },
     "Laboratorio del Naturalista": { tag: "",
       tempesta: {
         ok: ["Il laboratorio ha doppi vetri e scaffali fissi: {A} guarda la tempesta mentre classifica conchiglie.",
@@ -2400,51 +1839,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["Lo yacht è storto e {A} rotola giù dal letto quattro volte: al mattino ha la schiena a zigzag."],
         male: ["{A} stappa un succo sul ponte di prua, guarda la luna e dichiara: «La vacanza comincia adesso». E non finisce."]
       } },
-    "Cappella dei Marinai": { tag: "",
-      tempesta: {
-        ok: ["{A} accende un cero nella cappellina e la tempesta, per educazione, abbassa la voce.",
-          "{A} suona la campanella dei marinai e la tempesta, per tradizione, fa un giro largo sull'isola."],
-        perde: ["Il vento porta via il tetto e le campane, che affondano in mare con un ultimo din. {A} resta."],
-        ferito: ["La campanella si stacca e atterra sulla testa di {A}: un din e un bernoccolo."],
-        male: ["In cappella {A} trova la panca, il silenzio e un posto da custode: chiavi in mano, a vita."]
-      },
-      notte: {
-        ok: ["{A} accende la candela dei marinai, gli occhi dei pesci di legno luccicano e il tasso indietreggia.",
-          "Sulla panca tra le barchette votive {A} dorme come un angioletto: nessuno osa disturbare."],
-        perde: ["I gabbiani fanno il nido nella cappella e si presentano al completo. {A} porta fuori la coperta."],
-        ferito: ["La panca di legno è stretta e {A} rotola giù due volte: ora le ginocchia sono blu."],
-        male: ["Gli abitanti chiedono un custode per le feste dei marinai: {A} dice sì e le feste sono tutti i giorni."]
-      } },
-    "Villa sulla Scogliera": { tag: "",
-      tempesta: {
-        ok: ["Le onde esplodono sugli scogli e dalla vetrata della villa {A} le guarda in accappatoio, con la tisana.",
-          "Il vento urla attorno alla villa: {A} tira le persiane una a una e il salotto diventa muto. ¦ Che pace."],
-        perde: ["La mareggiata si mangia un pezzo di scogliera e la villa scivola giù. {A} esce in tempo col cuscino."],
-        ferito: ["Una raffica spalanca la porta finestra della villa e {A} la para col ginocchio: ora zoppica a destra."],
-        male: ["Passato il temporale, dal terrazzo della villa spunta un doppio arcobaleno: {A} disdice il ritorno."]
-      },
-      notte: {
-        ok: ["Un cinghiale sale al cancello della villa: {A} accende il citofono a manovella e gli dice che non c'è nessuno.",
-          "La marea ruggisce sotto, ma nella villa sulla roccia {A} dorme nel letto grande a stella marina."],
-        perde: ["Nella notte arrivano i veri padroni della villa, in canoa e con le valigie. {A} restituisce le pantofole."],
-        ferito: ["Un pipistrello entra dal camino e {A}, scappando per la villa al buio, centra lo stipite col naso."],
-        male: ["In fondo al corridoio della villa {A} scopre una biblioteca di gialli. Si parte dopo l'ultimo: sono mille."]
-      } },
-    "Osservatorio delle Stelle": { tag: "",
-      tempesta: {
-        ok: ["{A} chiude la cupola con la manovella proprio mentre arriva il diluvio: sopra tamburella, sotto si sta bene.",
-          "Col telescopio {A} vede la nuvola nera arrivare da lontano e fa in tempo pure a ritirare le mutande stese."],
-        perde: ["Il vento scoperchia la cupola dell'osservatorio come una pentola. {A} si salva il cuscino e saluta."],
-        ferito: ["La manovella della cupola scappa di mano in piena burrasca e gira: {A} ha il polso che fa cric."],
-        male: ["Dopo il temporale il cielo è pulitissimo: {A} trova una stella nuova e non se la sente di lasciarla sola."]
-      },
-      notte: {
-        ok: ["Una civetta si posa sulla cupola: {A} le fa vedere la Luna col telescopio e lei fa la guardia fino all'alba.",
-          "I rumori della giungla non salgono fin lassù: {A} conta le stelle cadenti e si addormenta alla quarta."],
-        perde: ["I pipistrelli scoprono la fessura della cupola e la trasformano in condominio. {A} lascia le chiavi."],
-        ferito: ["{A} si addormenta con l'occhio al telescopio: al mattino ha un cerchio perfetto, da panda a metà."],
-        male: ["Il villaggio sale in fila a farsi leggere le stelle: {A} ha l'agenda piena fino alla prossima cometa."]
-      } },
     "Sottomarino in Secca": { tag: "",
       tempesta: {
         ok: ["L'onda gigante passa sopra il sottomarino e {A}, col portello chiuso, sente appena un solletico.",
@@ -2474,66 +1868,6 @@ window.SG_ASTA_NAUFRAGHI = {
         perde: ["Una famiglia di tassi entra dalla botola e si prende rifugio, stufa e coperte. {A} dorme fuori."],
         ferito: ["Nel buio {A} cerca la torcia e infila la mano in una trappola per topi: dito a salsicciotto."],
         male: ["La mattina arriva l'elenco dei sentieri da segnare: {A} parte col barattolo di vernice e sparisce felice."]
-      } },
-    "Vagone Letto nella Giungla": { tag: "",
-      tempesta: {
-        ok: ["La pioggia batte sui finestrini e {A}, nella cuccetta col plaid, finge di viaggiare verso casa. ¦ Che bello.",
-          "Il vento scuote il vagone letto e {A} si lascia cullare: tempesta intera dormita tra due stazioni inventate."],
-        perde: ["Il fango della tempesta fa scivolare il vagone giù per la valle. {A} salta dal predellino col cuscino."],
-        ferito: ["Un colpo di vento, il vagone sobbalza e {A} vola giù dalla cuccetta di sopra: chiappa viola."],
-        male: ["La burrasca spinge il vagone fino a una cascata: dal finestrino è così bello che {A} annulla il biglietto."]
-      },
-      notte: {
-        ok: ["Una scimmia sale sul vagone: {A} soffia il fischietto del capotreno e lei corre a prendere la coincidenza.",
-          "{A} chiude lo scompartimento, le zanzare restano in corridoio e si dorme fino al capolinea."],
-        perde: ["I pappagalli smontano tendine, lenzuola e imbottiture per farsi il nido. A {A} restano le molle."],
-        ferito: ["{A} scende al buio dalla cuccetta e dimentica il gradino rotto: caviglia tonda come un'arancia."],
-        male: ["Gli abitanti affittano le cuccette del vagone e a {A} tocca bucare i biglietti, turno di notte, senza ferie."]
-      } },
-    "Scuola del Villaggio": { tag: "r",
-      tempesta: {
-        ok: ["La scuola è il posto più solido dell'isola: {A} ripara i bambini dal temporale leggendo storie coi versi.",
-          "Fuori tuona: {A} suona la campanella e le nuvole, per abitudine, fanno ricreazione da un'altra parte."],
-        perde: ["Il vento porta via il tetto di paglia della scuola con tutta la lavagna. {A} cerca un altro banco."],
-        ferito: ["Sotto la burrasca il mappamondo cade dall'armadio dritto sulla zucca di {A}: gonfiore grande come Cipro."],
-        male: ["La pioggia dura tanto che {A} finisce per fare lezione. La classe applaude: supplenza senza scadenza."]
-      },
-      notte: {
-        ok: ["Un pipistrello entra in aula: {A} fa l'appello, lui non sa rispondere e se ne va per la vergogna.",
-          "Sui banchi uniti, con la cartina dell'isola per coperta, {A} dorme finché non suona la campanella."],
-        perde: ["La sera c'è il corso serale delle capre: occupano tutti i banchi e a {A} resta la porta."],
-        ferito: ["{A} dorme su un banco largo un palmo, rotola giù e atterra sul cestino: fianco a strisce."],
-        male: ["{A} corregge per gioco i compiti rimasti in cattedra: il villaggio vede i voti e offre un posto a vita."]
-      } },
-    "Magazzino del Porto": { tag: "",
-      tempesta: {
-        ok: ["Il magazzino ha muri da fortezza: la burrasca bussa e intanto {A} prova venti cappelli presi da una cassa.",
-          "Quando il tetto gocciola, {A} apre la cassa degli ombrelli e ne monta un soffitto intero a colori."],
-        perde: ["L'onda sfonda il portone del magazzino e risucchia tutto, pareti comprese. {A} si aggrappa a un palo."],
-        ferito: ["Il vento fa crollare una pila di casse: {A} le schiva tutte tranne l'ultima, che prende il piede."],
-        male: ["Tappando una fessura, {A} trova la cassa dei materassi a molle: il resto del mondo può aspettare."]
-      },
-      notte: {
-        ok: ["Il cinghiale entra nel magazzino: {A} gli rovescia davanti una cassa di campanelli e lui fugge scampanellando.",
-          "Tra le casse {A} trova un'amaca ancora imballata e una zanzariera: notte da catalogo."],
-        perde: ["All'alba arriva il proprietario della merce con venti canoe e sgombera tutto. {A} resta sul molo."],
-        ferito: ["Cercando il bagno al buio, {A} finisce in una cassa di ricci di mare secchi: chiappe puntinate."],
-        male: ["{A} passa la notte a mettere in ordine il magazzino: il villaggio è entusiasta e offre il posto fisso."]
-      } },
-    "Terme Abbandonate": { tag: "",
-      tempesta: {
-        ok: ["Vien giù a secchiate, ma {A} è già a mollo nella vasca calda delle terme: che piova pure.",
-          "Il vento ulula fuori e {A}, sotto la volta delle terme, fa i gargarismi con l'eco. ¦ Trattamento completo."],
-        perde: ["La frana chiude la sorgente e seppellisce le vasche di fango. {A} esce dalle terme con un asciugamano."],
-        ferito: ["Un tuono, un salto, e sulle piastrelle viscide delle terme {A} fa la spaccata che non sapeva fare."],
-        male: ["La tempesta stappa un getto caldo proprio sotto la schiena di {A}: da lì non si muove neanche per la nave."]
-      },
-      notte: {
-        ok: ["Una scimmia infreddolita si affaccia alle terme: {A} le fa posto in vasca e lei ricambia grattando la schiena.",
-          "Il vapore è così fitto che le zanzare si perdono per strada: {A} dorme sulla panca di marmo tiepido."],
-        perde: ["Di notte un ippopotamo di passaggio si cala nella vasca grande e la tiene. {A} raccoglie le ciabatte."],
-        ferito: ["{A} si appisola a mollo tutta la notte: al mattino ha le dita come prugne secche e il raffreddore."],
-        male: ["Gli abitanti vengono per i fanghi di mezzanotte e {A} ha la mano d'oro: agenda piena per trent'anni."]
       } },
     "Caverna Dietro la Cascata": { tag: "",
       tempesta: {
@@ -2580,81 +1914,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["Camminando al buio tra gli aerei, {A} sbatte la fronte contro un'ala: la riga resta lì per giorni."],
         male: ["Gli abitanti usano l'hangar per il ballo del sabato e {A} tiene il guardaroba. Sabato dopo sabato."]
       } },
-    "Ufficio Postale dell'Isola": { tag: "",
-      tempesta: {
-        ok: ["Fuori diluvia: {A} si barrica con i sacchi della posta, morbidi e alti, e non passa uno spiffero.",
-          "Aspettando che spiova, {A} trova allo sportello una cartolina di vent'anni fa e la consegna a una nonna."],
-        perde: ["Il vento spalanca le finestre e l'ufficio postale vola via tra mille buste, muri compresi. {A} resta fuori."],
-        ferito: ["Col temporale la cassetta delle lettere si stacca dal muro e cade sul piede di {A}. ¦ Posta pesante."],
-        male: ["Finita la burrasca c'è posta da smistare per tutta l'isola: {A} mette il berretto e non lo toglie più."]
-      },
-      notte: {
-        ok: ["Un tacchino entra di notte: {A} gli mette un timbro «respinto al mittente» sulla coda e lui obbedisce.",
-          "Su un materasso di sacchi postali {A} dorme come un pacco fragile, con la zanzariera dello sportello."],
-        perde: ["I topi tornano nell'ufficio postale, che è casa loro da anni: sono in troppi e {A} deve sloggiare."],
-        ferito: ["{A} si addormenta con la guancia sul cuscinetto dei timbri: al mattino ha la faccia blu e non va via."],
-        male: ["{A} risponde per scherzo a una lettera: ne arrivano duecento. Adesso cura la posta del cuore."]
-      } },
-    "Fattoria delle Ananas": { tag: "",
-      tempesta: {
-        ok: ["La fattoria ha il tetto basso e robusto: la tempesta passa sopra e {A} si fa una scorpacciata di ananas.",
-          "Il vento stacca i frutti e li fa rotolare fin dentro casa: {A} fa la spesa dalla poltrona. ¦ A domicilio."],
-        perde: ["Il torrente in piena attraversa la fattoria e si porta via tutto, stalla e filari. {A} salva il cappello."],
-        ferito: ["{A} corre tra i filari per salvare il raccolto: gli stinchi diventano una mappa di graffi."],
-        male: ["La burrasca lascia a terra mille ananas: {A} apre la marmellateria e non vede perché andarsene."]
-      },
-      notte: {
-        ok: ["Il cinghiale viene per la frutta: {A} gliene lascia una in fondo al campo e lui fa il guardiano gratis.",
-          "Nel fienile profumato di ananas le zanzare si confondono e vanno sui frutti: {A} dorme beatamente."],
-        perde: ["I pipistrelli della frutta arrivano a migliaia e si mangiano tutto, poi occupano il tetto. {A} emigra."],
-        ferito: ["{A} mangia ananas fino a notte fonda: la lingua pizzica e al mattino parla come con la sciarpa."],
-        male: ["Di notte {A} impara a scegliere gli ananas maturi bussando: il villaggio vuole quel talento per sempre."]
-      } },
-    "Castello sul Promontorio": { tag: "r",
-      tempesta: {
-        ok: ["Arriva il diluvio: {A} alza il ponte levatoio del castello e fuori dal portone resta tutta l'acqua.",
-          "Il vento ulula contro le mura del castello, e {A} vicino al camino arrostisce banane sullo spiedo. ¦ Da re."],
-        perde: ["La burrasca spacca il promontorio a metà e il castello finisce in mare. {A} era già sul sentiero."],
-        ferito: ["Il portone del castello sbatte per il vento e prende {A} sul sedere: per sedersi servono due cuscini."],
-        male: ["Spiovuto, {A} guarda l'isola dalla torre del castello: qui si sta da re e di partire non parla più."]
-      },
-      notte: {
-        ok: ["Un cinghiale carica il castello: il ponte è alzato, lui guarda il fossato e torna a casa. {A} russa.",
-          "Nel letto a baldacchino del castello le tende fanno da zanzariera: {A} si sveglia senza una puntura."],
-        perde: ["Gli abitanti bussano a mezzanotte: il castello è loro e lo rivogliono subito. {A} esce in pigiama."],
-        ferito: ["{A} si alza per un bicchiere d'acqua, sbaglia scala nel castello buio e si stampa sull'armatura: naso gonfio."],
-        male: ["Nel castello c'è un vecchio cuoco simpatico che fa lasagne ogni sera: {A} non se la sente di andare via."]
-      } },
-    "Miniera Abbandonata": { tag: "",
-      tempesta: {
-        ok: ["Fuori volano le palme, ma in fondo alla miniera non arriva un soffio: {A} fa un solitario alla lanterna.",
-          "Grandina forte: {A} salta sul carrello della miniera, scende in galleria e lì non arriva un chicco."],
-        perde: ["La pioggia allaga la miniera fino all'ingresso, e addio rifugio. {A} esce con i pantaloni arrotolati."],
-        ferito: ["Un tuono fa sobbalzare {A}, che batte la testa su una trave della miniera: bernoccolo enorme."],
-        male: ["Il temporale smuove una parete della miniera e spunta l'oro: {A} si mette a scavare e non smette più."]
-      },
-      notte: {
-        ok: ["Il cinghiale entra in galleria e {A} fa «buuu»: l'eco della miniera lo ripete venti volte e lui scappa.",
-          "Nel fondo della miniera zanzare e marea non arrivano: {A} dorme fino a mezzogiorno nel buio perfetto."],
-        perde: ["I pipistrelli tornano in massa e si riprendono la miniera. {A} restituisce il casco e se ne va."],
-        ferito: ["{A} dorme sulle rotaie della miniera e al mattino ha due righe precise sulla schiena."],
-        male: ["In galleria {A} scopre un lago caldo pieno di lucciole: dopo un bagno così, di partire non se ne parla."]
-      } },
-    "Monastero sul Colle": { tag: "r",
-      tempesta: {
-        ok: ["{A} suona la campana del monastero: gli abitanti capiscono il temporale e portano su zuppa calda.",
-          "La bufera scuote il colle, ma sotto il portico del monastero i calzini di {A} si asciugano tranquilli."],
-        perde: ["Il vento stacca il campanile, che rotola giù e si porta dietro tutto il monastero. {A} era nell'orto."],
-        ferito: ["La corda della campana impazzisce nel vento e solleva {A} due metri: braccia lunghe e doloranti."],
-        male: ["Finito il temporale, nel monastero c'è un silenzio così bello che {A} rinuncia al rientro."]
-      },
-      notte: {
-        ok: ["Passi in corridoio: è una capra. {A} le mostra il cartello «silenzio» del monastero e lei esce piano.",
-          "Nella celletta del monastero non entra un rumore: {A} dorme dieci ore e si sveglia con la faccia liscia."],
-        perde: ["Tornano dalle ferie venti monaci e si riprendono il monastero. {A} ringrazia e va via."],
-        ferito: ["Il cuscino del monastero è un mattone: al mattino il collo di {A} guarda solo a sinistra."],
-        male: ["{A} assaggia il miele del monastero e resta con i monaci a fare l'apicoltore."]
-      } },
     "Base Scientifica": { tag: "",
       tempesta: {
         ok: ["Il barometro della base avvisa in tempo: {A} chiude le serrande d'acciaio e guarda la bufera dal vetro.",
@@ -2685,21 +1944,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["La porta della casa è bassissima: {A} esce al buio e ci lascia il segno sulla fronte."],
         male: ["In cantina ci sono cento forme di formaggio: {A} giura di restare finché non sono finite tutte."]
       } },
-    "Caserma dei Pompieri": { tag: "r",
-      tempesta: {
-        ok: ["Sale l'acqua: {A} aziona la pompa a mano della caserma e in un attimo il pavimento si asciuga.",
-          "Con casco, cerata e stivali trovati in caserma, {A} attraversa la bufera senza una goccia addosso."],
-        perde: ["Un'onda entra dal portone della caserma, la sfascia e la trascina via. {A} si salva sul tetto del forno."],
-        ferito: ["La pompa della caserma scappa di mano e frusta {A} dietro le ginocchia: si cammina a gambe larghe."],
-        male: ["{A} salva un pappagallo dal tetto allagato e il villaggio offre un posto fisso da pompiere: si resta."]
-      },
-      notte: {
-        ok: ["In cucina parte un fuocherello: {A} scende dal palo in mutande, lo spegne e torna in branda.",
-          "Nelle brandine della caserma, con la rete antinsetti sulle finestre, {A} dorme fino al caffè."],
-        perde: ["Il vento della notte sbatte il portone della caserma, che si blocca per sempre: {A} resta fuori in ciabatte."],
-        ferito: ["Mezzo nel sonno {A} scende dal palo senza stringere: sedere piatto come un vassoio."],
-        male: ["{A} lucida l'autopompa rossa fino all'alba, se ne innamora e non la lascia per nessuna nave."]
-      } },
     "Traghetto in Secca": { tag: "",
       tempesta: {
         ok: ["Le onde battono lo scafo, ma il traghetto incagliato non si smuove: {A} beve tè al bar di bordo.",
@@ -2715,111 +1959,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["{A} dorme sulle poltrone del traghetto col bracciolo nel fianco: stamattina si cammina storti."],
         male: ["In cabina c'è il cappello da comandante, a {A} sta a pennello: un comandante non lascia la sua nave."]
       } },
-    "Torre dell'Orologio": { tag: "r",
-      tempesta: {
-        ok: ["In cima alla torre l'acqua non arriva: {A} guarda la piena dal quadrante, con i piedi asciutti.",
-          "{A} sente arrivare il vento e lega le lancette della torre: non vola via nemmeno un ingranaggio."],
-        perde: ["Un fulmine colpisce l'orologio: la torre si piega e crolla in piazza. {A} era a comprare il pane."],
-        ferito: ["Nel vento la lancetta grande gira impazzita: sculacciata da record per {A}."],
-        male: ["La pioggia ferma l'orologio e {A} lo aggiusta: ora il villaggio vuole la carica ogni mattina."]
-      },
-      notte: {
-        ok: ["{A} si sveglia, guarda l'ora sul quadrante gigante, vede che sono le tre e si riaddormenta beatamente.",
-          "Le zanzare non volano fin lassù: in cima alla torre {A} dorme con la brezza e senza un ronzio."],
-        perde: ["Di notte la vecchia torre comincia a sbriciolarsi: {A} scende le scale di corsa col materasso in testa."],
-        ferito: ["Dodici rintocchi a due passi dall'orecchio: {A} si sveglia con un fischio che non va via."],
-        male: ["Negli ingranaggi {A} scopre un carillon con trecento melodie e vuole sentirle tutte prima di partire."]
-      } },
-    "Centrale Elettrica Spenta": { tag: "",
-      tempesta: {
-        ok: ["La centrale ha muri di cemento spessi un metro: fuori tutto vola, dentro {A} fa la pennichella.",
-          "Con la tempesta {A} usa la manovella della centrale e accende una sola lampadina: la serata è salva."],
-        perde: ["L'alluvione riempie la centrale di fango fino al soffitto. {A} esce dal finestrone con lo zaino."],
-        ferito: ["Un tuono, un salto, e {A} sbatte il ginocchio su un interruttore gigante della centrale."],
-        male: ["La tempesta fa girare la turbina e torna la luce: il villaggio vuole {A} alla centrale a vita."]
-      },
-      notte: {
-        ok: ["Il varano gratta la grata: {A} fa cadere la leva della centrale con un botto e lui se la squaglia.",
-          "Nella sala comandi della centrale {A} si stende sulle poltrone girevoli e dorme fino all'alba."],
-        perde: ["La centrale si riempie di rane che gracidano a turno: impossibile restare. {A} trasloca."],
-        ferito: ["{A} inciampa al buio nei cavi della centrale e si sveglia con il gomito come un mandarino."],
-        male: ["{A} firma per scherzo il registro della centrale: era un contratto a vita e il villaggio non lo straccia."]
-      } },
-    "Ospedale da Campo": { tag: "",
-      tempesta: {
-        ok: ["Le tende dell'ospedale sono cerate e legate bene: diluvia e sulla branda di {A} non cade una goccia.",
-          "Un ramo vola e graffia il braccio di {A}: in ospedale ci sono cerotto, pomata e pure il leccalecca."],
-        perde: ["La bufera gonfia la tenda dell'ospedale e la porta via intera, brandine e tutto. {A} resta a guardare."],
-        ferito: ["Un palo della tenda cade nel vento e centra il piede di {A}: per fortuna la pomata è vicina."],
-        male: ["Dopo la tempesta il villaggio arriva con mille sbucciature: {A} fa da dottore e la fila non finisce."]
-      },
-      notte: {
-        ok: ["Zanzare a sciami: {A} si chiude nella zanzariera dell'ospedale e loro restano fuori a bocca asciutta.",
-          "A mezzanotte arriva il mal di pancia: nell'ospedale {A} trova lo sciroppo giusto e torna a dormire."],
-        perde: ["La capra di passaggio mangia la tenda dell'ospedale fino all'ultimo lembo. {A} si sveglia sotto le stelle."],
-        ferito: ["La brandina dell'ospedale si richiude di notte a panino, con {A} in mezzo: schiena a fisarmonica."],
-        male: ["{A} prova il letto ortopedico dell'ospedale, la schiena rinasce e di lasciare quel materasso non se ne parla."]
-      } },
-    "Biblioteca nella Giungla": { tag: "",
-      tempesta: {
-        ok: ["La burrasca blocca tutti in biblioteca: {A} legge «Nuvole per principianti» e sa quando finirà.",
-          "{A} mette gli scaffali pieni di libri contro porte e finestre: il vento non passa."],
-        perde: ["Il diluvio trasforma la biblioteca in una zuppa di pagine e il tetto cede. {A} salva il segnalibro."],
-        ferito: ["Il vento rovescia uno scaffale della biblioteca: l'enciclopedia atterra sul piede di {A}."],
-        male: ["Mentre piove {A} apre un romanzo di quaranta volumi e vuole sapere come finisce: la nave può andare."]
-      },
-      notte: {
-        ok: ["Una scimmia entra in biblioteca: {A} fa «sssh» col dito e lei si siede a sfogliare in silenzio.",
-          "Il sonno non arriva: {A} prende dalla biblioteca il libro più noioso che c'è e crolla a pagina due."],
-        perde: ["Di notte le termiti si mangiano la biblioteca, scaffali e muri. {A} si sveglia su un prato."],
-        ferito: ["{A} si addormenta con un atlante aperto in faccia: al mattino ha la mappa stampata sulla guancia."],
-        male: ["In biblioteca c'è la mappa dell'isola con cento cascate segrete: {A} parte a vederle tutte."]
-      } },
-    "Casa sul Baobab": { tag: "",
-      tempesta: {
-        ok: ["Il baobab è grosso come un condominio: il vento gli gira intorno e in casa {A} non si sposta una tazza.",
-          "L'acqua allaga la giungla, ma {A} è sul ramo più alto del baobab a mangiare noci coi piedi a penzoloni."],
-        perde: ["Il fulmine spacca il baobab e la casa piomba a terra in mille assi. {A} scende con la liana."],
-        ferito: ["Nel vento {A} rientra di corsa e urta col mignolo un nodo del baobab: urlo fortissimo."],
-        male: ["Dopo la pioggia il baobab fiorisce e la casa profuma di buono: {A} dichiara che non scende più."]
-      },
-      notte: {
-        ok: ["Di notte per terra è tutto fradicio, ma sul baobab {A} ha l'amaca asciutta e dorme fino al mattino.",
-          "Lassù la brezza porta via le zanzare: {A} dorme nel nido di foglie mentre il ramo fa da culla."],
-        perde: ["Le scimmie ladre smontano la casa asse dopo asse nel buio. {A} resta col cuscino su un ramo."],
-        ferito: ["{A} si gira nel sonno, cade dal baobab su un cespuglio e si sveglia con il sedere pieno di spine."],
-        male: ["Dal baobab ogni sera si vede una stella cadente: {A} decide che uno spettacolo così non si lascia più."]
-      } },
-    "Stazione del Trenino": { tag: "",
-      tempesta: {
-        ok: ["La pensilina della stazione regge: {A} aspetta la fine del temporale sulla panchina, col biglietto in mano.",
-          "Piove forte e {A} si chiude nella biglietteria della stazione, accende la stufetta e timbra cartoline."],
-        perde: ["La piena porta via binari e biglietteria. {A} corre dietro al cartello col nome della stazione."],
-        ferito: ["Il vento stacca il cartello «vietato sostare», che colpisce proprio la spalla di {A}."],
-        male: ["Passa il trenino del villaggio e manca il capotreno: {A} sale, fischia e ci resta a lavorare."]
-      },
-      notte: {
-        ok: ["Qualcosa fruga sui binari: {A} dà un colpo di fischietto da capostazione e la bestia fugge.",
-          "{A} dorme nella sala d'attesa con le porte chiuse: la giungla resta sul marciapiede."],
-        perde: ["All'alba la stazione è affondata nel fango, tetto compreso: {A} si sveglia sulla sola panchina."],
-        ferito: ["La panchina della stazione ha cinque stecche: {A} si alza rigato come una bistecca."],
-        male: ["{A} trova un posto fisso sul trenino delle fragole: assaggiare tutto il giorno. E chi parte più?"]
-      } },
-    "Fabbrica di Cioccolato Chiusa": { tag: "",
-      tempesta: {
-        ok: ["Fuori diluvia: {A} si chiude nel magazzino del cacao, muri spessi e pancia piena.",
-          "Il vento fa tremare la fabbrica, ma {A} si ripara dentro la vasca del cioccolato col coperchio."],
-        perde: ["L'alluvione scioglie tutto e la fabbrica scivola via in un fiume marrone. {A} si lecca le dita."],
-        ferito: ["Un tuono fa crollare una pila di tavolette sulla zucca di {A}: bernoccolo al latte."],
-        male: ["La pioggia scioglie il cacao in una fontana: {A} ci mette sotto il bicchiere e non se ne va più."]
-      },
-      notte: {
-        ok: ["In piena notte viene fame: in fabbrica {A} trova una cassa di biscotti, sgranocchia e si riaddormenta.",
-          "{A} dorme su un materasso di sacchi di cacao: le zanzare odiano il profumo amaro e girano al largo."],
-        perde: ["Di notte milioni di formiche si portano via la fabbrica un quadratino alla volta. {A} resta sul prato."],
-        ferito: ["{A} mangia cioccolato al buio tutta la notte: al mattino la pancia suona come un tamburo."],
-        male: ["La macchina delle praline funziona ancora: {A} deve farla andare finché finiscono le nocciole, cioè mai."]
-      } },
     "Bunker Antitempesta": { tag: "",
       tempesta: {
         ok: ["Il bunker è fatto apposta: fuori il finimondo, dentro {A} fa i solitari e beve succo di cocco.",
@@ -2834,36 +1973,6 @@ window.SG_ASTA_NAUFRAGHI = {
         perde: ["La porta del bunker si incastra con la chiave dentro: {A} resta fuori e deve dormire sotto le palme."],
         ferito: ["{A} dorme sul pavimento di ferro del bunker: la mattina cammina come un robot arrugginito."],
         male: ["{A} dorme nel bunker così bene che di giorno esce solo per la spesa: l'isola ha un abitante in più."]
-      } },
-    "Camper con la Veranda": { tag: "",
-      tempesta: {
-        ok: ["Piove: {A} arrotola la veranda, chiude il camper e prepara la pasta col fornelletto.",
-          "Arriva la piena: {A} toglie i sassi alle ruote del camper e lo spinge in collina prima dell'acqua."],
-        perde: ["Il vento prende la veranda come una vela e trascina il camper giù dalla spiaggia. {A} saluta."],
-        ferito: ["La veranda del camper si chiude nel vento e pizzica la mano di {A}: cinque dita gonfie."],
-        male: ["Finita la pioggia, {A} parcheggia il camper in riva al fiume, stende le sdraio e va in pensione."]
-      },
-      notte: {
-        ok: ["A notte fonda viene freddo: {A} accende il fornelletto del camper, si fa una tisana e torna a letto.",
-          "Il letto del camper è morbido e asciutto: {A} dorme come in campeggio ad agosto."],
-        perde: ["Di notte il camper, senza freno, scende piano fino in mare. {A} fa in tempo a saltare giù in mutande."],
-        ferito: ["Nella cuccetta del camper {A} si alza di colpo e dà una craniata al soffitto."],
-        male: ["La mattina la veranda di {A} è piena di vicini col caffè e le bocce: chi se ne va più?"]
-      } },
-    "Acquario Abbandonato": { tag: "",
-      tempesta: {
-        ok: ["Fuori mare grosso: {A} si chiude nel tunnel di vetro dell'acquario e guarda i pesci, senza bagnarsi.",
-          "La pioggia riempie le vasche dell'acquario e {A} ha da bere per un mese intero."],
-        perde: ["Un'onda enorme spacca il vetro e l'acquario si svuota di colpo. {A} scappa con un pesciolino."],
-        ferito: ["La tempesta fa volare un'ancora finta dell'acquario sul piede di {A}: si va saltellando."],
-        male: ["La marea porta un delfino nella vasca grande che fa le feste a {A}: ormai sono amici e si resta."]
-      },
-      notte: {
-        ok: ["Nel buio pesto {A} si fa luce con le meduse dell'acquario, trova la coperta e dorme al caldo.",
-          "Nella sala delle meduse tutto è fresco e silenzioso: {A} dorme guardandole dondolare."],
-        perde: ["Di notte si rompe la vasca e l'acquario diventa una piscina senza fondo asciutto. {A} trasloca."],
-        ferito: ["{A} al buio infila il piede nella vasca dei ricci: diciotto puntini sul tallone."],
-        male: ["{A} si affeziona ai pesci dell'acquario e non ha il cuore di lasciarli senza pappa: resta."]
       } },
     "Amaca tra Due Palme": { tag: "",
       tempesta: {
@@ -2985,21 +2094,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["{A} dorme sullo sgabello girevole e fa la trottola tutta la notte: al mattino ha la nausea."],
         male: ["Il capo villaggio dà a {A} la licenza del chiosco «per sempre». E per sempre è lungo, specie qui."]
       } },
-    "Voliera Abbandonata": { tag: "",
-      tempesta: {
-        ok: ["Il vento passa tra le sbarre senza spostare niente: col tetto di foglie, {A} sta come un canarino felice.",
-          "La voliera è ancorata a terra: tutto vola fuori, {A} resta dentro e guarda il mondo girare."],
-        perde: ["Il vento rotola la voliera nel mare come un cestino di ferro. {A} stava raccogliendo foglie lontano."],
-        ferito: ["La porta della voliera sbatte e becca il sedere di {A}: ora cammina come un pinguino."],
-        male: ["{A} chiude la voliera da dentro e la chiave cade fuori. Il villaggio passa coi semini due volte al dì."]
-      },
-      notte: {
-        ok: ["Un tucano vede {A} dietro le sbarre, crede di essere allo zoo e lascia un mango di mancia.",
-          "Un pappagallo fa la guardia alla voliera di {A} e urla «Chi è?» pure alle foglie che cadono."],
-        perde: ["I pappagalli si riprendono la voliera tutti insieme e reclamano il trespolo. {A} esce a mani alzate."],
-        ferito: ["Di notte il pappagallo ripete «Sveglia!» senza pausa: le occhiaie di {A} arrivano al mento."],
-        male: ["{A} impara il verso dei pappagalli così bene che entra nello stormo. Chi parte più? Bisogna fare la muta."]
-      } },
     "Terrazza sugli Scogli": { tag: "",
       tempesta: {
         ok: ["La terrazza ha il muretto e il tendone: {A} guarda i cavalloni schiantarsi sotto senza prendere una goccia.",
@@ -3060,21 +2154,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["{A} si sporge nel sonno e scende dalla torretta senza scale: polso gonfio come un bombolone."],
         male: ["Dall'alto si vede tutta l'isola: {A} diventa la sentinella del villaggio, con pensione e nessun ritorno."]
       } },
-    "Serra delle Orchidee": { tag: "",
-      tempesta: {
-        ok: ["La serra ha i vetri spessi: {A} guarda la tempesta tra le orchidee, che non fanno una piega.",
-          "Nella serra piove solo per finta: {A} apre il rubinettino e le orchidee ringraziano."],
-        perde: ["La grandine rompe i vetri uno a uno e la serra diventa uno scheletro. {A} salva un vasetto."],
-        ferito: ["Un vaso di terracotta trova il piede di {A}: passo da pinguino."],
-        male: ["Le orchidee sbocciano solo con la voce di {A}: ormai parla con loro ogni sera e non ha voglia di lasciarle."]
-      },
-      notte: {
-        ok: ["Un riccio annusa un'orchidea, starnutisce dieci volte e rinuncia alla serra. {A} dorme.",
-          "{A} si sdraia tra le orchidee e si copre di petali: le zanzare passano senza vedere la cena."],
-        perde: ["Un giardiniere del villaggio riconosce le sue piante e chiude a chiave la serra. {A} resta fuori."],
-        ferito: ["Il polline fa starnutire {A} tutta la notte: al mattino il naso è un faro rosso."],
-        male: ["{A} apre un vivaio di orchidee per le nonne del villaggio: ordini a vita, nave mai più."]
-      } },
     "Capanno dei Pescatori": { tag: "",
       tempesta: {
         ok: ["Le reti appese fermano cocchi e rami volanti: {A} aspetta la fine su una cassetta, in pace.",
@@ -3089,21 +2168,6 @@ window.SG_ASTA_NAUFRAGHI = {
         perde: ["I pellicani reclamano il capanno per motivi di profumo. {A} esce con la molletta sul naso."],
         ferito: ["{A} si gira nel sonno e resta nella rete come un tonno: al mattino ha i quadretti sulla pancia."],
         male: ["I pescatori arrivano all'alba e {A} si unisce. Un giorno, poi l'altro: la pesca non ha fine e nemmeno l'isola."]
-      } },
-    "Cesta della Mongolfiera": { tag: "",
-      tempesta: {
-        ok: ["La cesta di vimini è bassa e larga: {A} ci si rintana dentro con la coperta sopra e il vento passa oltre.",
-          "La cesta legata a un albero dondola un poco e resta lì: {A} fa la traversata senza volare."],
-        perde: ["Il vento strappa la corda e la cesta vola via rotolando. {A} salta fuori un istante prima."],
-        ferito: ["La cesta si capovolge e {A} fa la capriola: bottoni di vimini sulla schiena."],
-        male: ["La cesta rotola fino alla radura con le feste serali. {A} ci entra, balla e non ne esce più."]
-      },
-      notte: {
-        ok: ["Un tacchino selvatico salta nella cesta, {A} grida «Si parte!» e lui, che soffre il volo, salta fuori.",
-          "Nel vimini intrecciato le zanzare non passano: {A} dorme con la luna tra le fessure."],
-        perde: ["I pappagalli prendono la cesta come nido comune. {A} porta via solo il sacco a pelo."],
-        ferito: ["Il vimini pizzica la guancia di {A} tutta la notte: al mattino è quadrettata come una torta."],
-        male: ["Nella cesta c'è il diario del volo: {A} lo continua scrivendo ogni sera, senza mai partire."]
       } },
     "Cupola di Rami": { tag: "",
       tempesta: {
@@ -3135,21 +2199,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["Dormendo con la testa sul muretto, {A} si sveglia con il collo a punto interrogativo."],
         male: ["Il muretto è il confine del villaggio: {A} diventa la guardia e il turno non ha mai fine."]
       } },
-    "Ponte di Corda": { tag: "",
-      tempesta: {
-        ok: ["{A} si mette sotto il ponte, dietro il pilone di roccia: sopra balla tutto, sotto si sta asciutti.",
-          "Il ponte ondeggia e {A} ci fa surf urlando di gioia: la tempesta si sente presa poco sul serio."],
-        perde: ["La piena taglia le corde e il ponte se ne va a valle in un colpo solo. {A} era già dalla parte giusta."],
-        ferito: ["Un'asse salta e il piede di {A} passa sotto: caviglia a forma di pallina da tennis."],
-        male: ["Il ponte si rompe e {A} resta sulla sponda con cascate e frutta. Dall'altra parte, chi ci torna più?"]
-      },
-      notte: {
-        ok: ["Il cinghiale mette una zampa sul ponte, il ponte dondola e lui torna indietro, pallido. {A} dorme di là.",
-          "{A} appende la coperta alle corde e si fa un letto sospeso: marea e tassi restano in basso."],
-        perde: ["Le scimmie usano il ponte di {A} come altalena e lo smontano un'asse alla volta, con entusiasmo."],
-        ferito: ["{A} si sveglia con la corda del ponte stampata sulla guancia e il collo che gira solo a sinistra."],
-        male: ["{A} mette il casello a metà del ponte, pedaggio in banane. C'è coda: un casellante non può mica partire."]
-      } },
     "Cucina di Bordo": { tag: "",
       tempesta: {
         ok: ["La cucina ha il tavolo avvitato: {A} frigge banane mentre fuori volano le palme.",
@@ -3164,66 +2213,6 @@ window.SG_ASTA_NAUFRAGHI = {
         perde: ["I granchi scoprono il tagliere e la dispensa e la cucina è loro: {A} trasloca col grembiule."],
         ferito: ["{A} dorme sul tavolo di metallo: al mattino starnuti a raffica e naso da ghiacciolo."],
         male: ["Il capo villaggio assaggia la zuppa e nomina {A} chef ufficiale. Il menu non finisce mai."]
-      } },
-    "Palco del Karaoke": { tag: "r",
-      tempesta: {
-        ok: ["Il palco ha il tendone e le luci spente: {A} canta al microfono muto e la tempesta, imbarazzata, se ne va.",
-          "{A} si rifugia sotto il palco tra le casse vuote: sopra tamburella la pioggia, sotto si fa il coro."],
-        perde: ["Il vento porta via il palco col tendone e con l'ultima base: {A} resta a cantare a cappella."],
-        ferito: ["{A} canta contro il tuono e ingoia tanta di quella pioggia che ora parla come una papera."],
-        male: ["Sotto la pioggia {A} canta così bene che gli abitanti vogliono il bis ogni sera. Il tour si ferma qui."]
-      },
-      notte: {
-        ok: ["Un vicino di giungla russa da far tremare il palco: {A} gli canta un acuto nell'orecchio e torna il silenzio.",
-          "Le lucciole fanno da riflettori tutta la notte e {A} dorme sul palco come una stella in tournée."],
-        perde: ["Le rane occupano il palco per le prove del coro e non mollano il microfono. {A} si ritira."],
-        ferito: ["{A} inciampa nel cavo del microfono al buio: un bernoccolo sulla fronte a forma di uovo."],
-        male: ["Il comitato feste affida a {A} il sabato sera. E il sabato arriva tutte le settimane, per sempre."]
-      } },
-    "Cella Frigorifera Spenta": { tag: "",
-      tempesta: {
-        ok: ["La cella è isolata come un bunker: dentro non entrano né pioggia né tuoni e {A} canta di gusto.",
-          "Con la porta tenuta da un bastone, {A} guarda il temporale dalla fessura sgranocchiando banane."],
-        perde: ["Il fango ricopre la cella e non si trova più la porta. Per fortuna {A} era a prendere aria."],
-        ferito: ["La porta della cella sbatte sulle dita di {A}: mani da boxe per un giorno."],
-        male: ["{A} trasforma la cella in cantina delle banane, fa il commercio del villaggio e partire non conviene."]
-      },
-      notte: {
-        ok: ["Un'iguana spinge la porta pesante, si stanca, si sdraia davanti e fa la guardia a {A}.",
-          "Dentro la cella nessuna zanzara: {A} si sveglia come dopo una vacanza, col bastone alla porta per l'aria."],
-        perde: ["Gli abitanti riprendono la cella per conservare i gelati di cocco. {A} lascia il posto con la coperta."],
-        ferito: ["Il pavimento di acciaio è freddo e {A} si sveglia con lo stomaco in rivolta."],
-        male: ["La cella è un silenzio perfetto: {A} dorme così bene che il calendario perde i mesi. Restare è d'obbligo."]
-      } },
-    "Roulotte": { tag: "",
-      tempesta: {
-        ok: ["{A} chiude l'oblò, tira giù il tavolino e fa una briscola mentre il temporale bussa sul tettuccio.",
-          "La roulotte ondeggia e {A}, con le tendine a fiori tirate, giura di essere in campeggio a Ferragosto."],
-        perde: ["Una raffica prende la roulotte sotto braccio e la porta giù dalla collina. {A} corre dietro invano."],
-        ferito: ["Il vento sbatte lo sportello della roulotte proprio sulle dita di {A}: mano a guanto da forno."],
-        male: ["La tempesta parcheggia la roulotte davanti al tramonto più bello dell'isola: {A} tira fuori la veranda."]
-      },
-      notte: {
-        ok: ["Un procione bussa alla roulotte: {A} mette fuori il cartello «al completo» e quello rispetta le regole.",
-          "Nel letto che esce dal tavolo {A} dorme a ciambella come in gita, mentre fuori la giungla si sgola."],
-        perde: ["Le capre si mangiano le gomme, poi la tenda, poi la porta della roulotte. {A} trova il gancio di traino."],
-        ferito: ["{A} si alza di scatto nel letto a castello della roulotte e stampa la fronte sul pensile."],
-        male: ["Gli abitanti parcheggiano le loro accanto e fondano un campeggio: {A} gestisce le docce. Alta stagione."]
-      } },
-    "Teatro all'Aperto": { tag: "r",
-      tempesta: {
-        ok: ["{A} si ripara nella buca del suggeritore: sopra il palco il diluvio recita e lì sotto si sta d'incanto.",
-          "Il temporale arriva sul palco: {A} fa un inchino ai fulmini e quelli, soddisfatti, se ne vanno."],
-        perde: ["Il vento si porta via sipario, fondali e palcoscenico asse per asse. {A} fa l'ultimo inchino e sloggia."],
-        ferito: ["Sotto la pioggia il sipario zuppo crolla addosso a {A}: ne esce con un raffreddore da baritono."],
-        male: ["La burrasca fa da colonna sonora al monologo di {A}: il villaggio applaude in piedi e prenota un anno intero."]
-      },
-      notte: {
-        ok: ["Il cinghiale sale sul palco: {A} recita il lupo cattivo con l'acustica del teatro e quello scappa in lacrime.",
-          "Con il sipario di velluto per coperta {A} dorme in proscenio mentre i grilli fanno l'orchestra."],
-        perde: ["Le rane prenotano il teatro per il loro festival notturno: diecimila cantanti. {A} non regge e trasloca."],
-        ferito: ["{A} prova una scena al buio e sparisce nella botola: caviglia a forma di melanzana."],
-        male: ["{A} russa a tempo sul palco e il villaggio lo chiama concerto: ogni sera tutto esaurito, non si parte più."]
       } },
     "Pontile di Legno": { tag: "",
       tempesta: {
@@ -3240,126 +2229,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["{A} si gira nel sonno sul pontile stretto e fa il tuffo di pancia: rosso dal mento alle ginocchia."],
         male: ["All'alba {A} butta una lenza dal pontile, poi un'altra: pescare è così bello che le navi passano invano."]
       } },
-    "Gazebo delle Nozze": { tag: "",
-      tempesta: {
-        ok: ["{A} avvolge il gazebo col velo della sposa, giro dopo giro: la pioggia rimbalza e dentro è asciutto.",
-          "Quando grandina, {A} si ripara sotto il tavolo dei confetti e ci trova pure la scorta. ¦ Viva gli sposi."],
-        perde: ["Il gazebo prende il volo coi fiori finti e i nastri, come un bouquet. {A} non fa in tempo ad afferrarlo."],
-        ferito: ["Una raffica stacca l'arco dei fiori e lo infila al collo di {A}: graffi a collana."],
-        male: ["Dopo il temporale due abitanti chiedono di sposarsi lì: {A} celebra benissimo e ha l'agenda piena."]
-      },
-      notte: {
-        ok: ["Le zanzare assaltano il gazebo, ma {A} dorme dentro il velo da sposa lungo sei metri. Nessuna passa.",
-          "Una capretta bruca i fiori del gazebo e {A} le lancia il riso: capisce che la festa è finita e va."],
-        perde: ["Gli abitanti vengono a riprendersi il gazebo per un matrimonio all'alba. {A} resta col cuscino in mano."],
-        ferito: ["{A} dorme sulle sedioline dorate del ricevimento: schiena a fisarmonica."],
-        male: ["Nella notte {A} trova lo stereo a pile e la torta finta: diventa wedding planner dell'isola, a tempo pieno."]
-      } },
-    "Autobus Arrugginito": { tag: "",
-      tempesta: {
-        ok: ["{A} chiude le portiere a soffietto e si mette all'ultimo posto: il temporale scorre sui finestrini.",
-          "Il vento scuote l'autobus: {A} si regge alle maniglie urlando «Prossima stazione, sole!». E ci arriva."],
-        perde: ["La piena spinge l'autobus giù nel fiume, per la sua ultima corsa. {A} scende dalla porta di dietro."],
-        ferito: ["Una frenata a sorpresa del fango: l'autobus scivola di un metro e {A} bacia il palo di sostegno."],
-        male: ["Il fango porta l'autobus fino a una spiaggia da cartolina: {A} dichiara capolinea e stacca i sedili."]
-      },
-      notte: {
-        ok: ["Un varano sale i gradini: {A} gli chiede il biglietto con tono severo e lui scende alla svelta.",
-          "Sui cinque posti in fondo, col finestrino chiuso alle zanzare, {A} dorme come al ritorno dalla gita."],
-        perde: ["Termiti e ruggine finiscono il lavoro in una notte: l'autobus si siede a pezzi e {A} scende dal tettuccio."],
-        ferito: ["La molla di un sedile dell'autobus si libera nel sonno e punge {A} sulla chiappa sinistra."],
-        male: ["{A} suona il clacson per gioco e sale mezzo villaggio: ora c'è il giro dell'isola a spinta, ogni giorno."]
-      } },
-    "Pollaio": { tag: "r",
-      tempesta: {
-        ok: ["Tra venti galline appallottolate, {A} passa la tempesta al calduccio come un uovo in cova.",
-          "Il gallo annuncia il temporale e {A} fa in tempo a sprangare il pollaio: dentro, paglia e niente pioggia."],
-        perde: ["La tempesta solleva il pollaio e lo butta a pezzi nella laguna: le galline si salvano, {A} resta senza casa."],
-        ferito: ["Al primo tuono le galline volano in faccia a {A}: graffietti e piume nel naso, starnuti a raffica."],
-        male: ["Durante il diluvio una chioccia affida i pulcini a {A}: la guardano con certi occhioni che non si parte più."]
-      },
-      notte: {
-        ok: ["La volpe prova la porta: {A} fa coccodè così male che scappa per non sentirlo più.",
-          "Le galline si stringono addosso a {A} come un piumino vivo: notte calda e un uovo fresco a colazione."],
-        perde: ["Il gallo rivuole il letto, poi tutto il pollaio. {A} esce a razzo verso il sentiero, col becco alle calcagna."],
-        ferito: ["{A} dorme sul posatoio per stare in alto: al mattino ha il sedere con la riga e cammina a papera."],
-        male: ["Il gallo resta senza voce e all'alba canta {A}: il villaggio non vuole più un'altra sveglia. Si resta."]
-      } },
-    "Stalla delle Capre": { tag: "",
-      tempesta: {
-        ok: ["{A} si infila nel fieno tra due capre: il temporale fa la voce grossa e loro ruminano tranquille.",
-          "La capra più vecchia si mette davanti allo spiffero e copre {A} come una tenda di pelo. ¦ Nonna capra."],
-        perde: ["Il vento sfascia la stalla e le capre traslocano sugli scogli senza lasciare recapito. {A} cerca casa."],
-        ferito: ["Al tuono una capra spaventata salta in braccio a {A}: zoccolo stampato sulla coscia."],
-        male: ["Nella stalla nasce un capretto in piena burrasca e scambia {A} per la mamma. Chi parte più?"]
-      },
-      notte: {
-        ok: ["Un cane randagio mette il muso in stalla: il caprone abbassa le corna davanti a {A} e quello si scusa.",
-          "Con una capra per cuscino e una per scaldapiedi, {A} fa il sonno più profondo dell'isola."],
-        perde: ["Le capre votano in belati e la decisione è netta: la stalla è piena. {A} finisce fuori col fieno addosso."],
-        ferito: ["Nel sonno una capra assaggia i capelli di {A}: al mattino c'è una frangetta storta e il collo duro."],
-        male: ["{A} prova a mungere al buio e azzecca il primo colpo: il formaggio è un trionfo, la stalla un caseificio."]
-      } },
-    "Spogliatoi della Piscina": { tag: "",
-      tempesta: {
-        ok: ["{A} si chiude nella cabina numero sette, sulla panchetta: fuori viene giù il cielo, lì odora di cloro.",
-          "Contro il temporale {A} indossa tutti gli accappatoi dimenticati, uno sopra l'altro. ¦ Omino di spugna."],
-        perde: ["La burrasca stacca le porte e poi le pareti, cabina dopo cabina. {A} resta in mutande e ciabatte."],
-        ferito: ["Sul pavimento allagato degli spogliatoi {A} scivola come una saponetta: gomito viola."],
-        male: ["Mentre piove, {A} apre gli armadietti, trova pinne e un ukulele e apre l'ufficio oggetti smarriti."]
-      },
-      notte: {
-        ok: ["Un ranocchio salta in cabina: {A} gli dà l'armadietto numero tre con la chiave e il disturbo finisce.",
-          "Stesi tre teli sulle panche e chiusa la porta a molla, {A} dorme senza una zanzara in vista."],
-        perde: ["I pinguini che nessuno si aspettava occupano le docce e non se ne vanno. {A} cede lo spogliatoio."],
-        ferito: ["Nel sonno {A} preme il tasto dell'asciugacapelli a muro, salta per lo spavento e ci sbatte la testa."],
-        male: ["La squadra di nuoto del villaggio mette un fischietto in mano a {A}: allenamenti ogni mattina."]
-      } },
-    "Scivolo dell'Acquapark": { tag: "",
-      tempesta: {
-        ok: ["{A} si infila nel tubo chiuso dello scivolo, a metà curva: la tempesta scorre fuori e dentro è secco.",
-          "La pioggia riempie lo scivolo e {A}, già che c'è, si fa tre discese urlando di gioia. ¦ Riaperto."],
-        perde: ["Il vento svita i tubi dello scivolo e li fa rotolare in mare come maccheroni. {A} saluta la curva."],
-        ferito: ["Con la piena {A} parte nel tubo senza volerlo, a testa in giù: fondoschiena cotto dall'attrito."],
-        male: ["La tempesta riempie d'acqua lo scivolo: {A} scende, risale, scende, e di partire non parla più."]
-      },
-      notte: {
-        ok: ["Il varano si arrampica sulla scaletta: {A} lo invita in cima, una spintarella e quello finisce in laguna.",
-          "In cima alla torre dello scivolo non salgono zanzare né marea: {A} dorme nel ciambellone gonfiabile."],
-        perde: ["Le otarie scoprono lo scivolo, fanno la fila fino all'alba e non liberano più la torre. {A} scende."],
-        ferito: ["{A} si gira nel sonno dentro il tubo e parte per la discesa in pigiama: botta d'arrivo al sedere."],
-        male: ["Gli abitanti vogliono il giro al chiaro di luna: {A} strappa i biglietti di conchiglia, notte dopo notte."]
-      } },
-    "Cabina della Funivia": { tag: "",
-      tempesta: {
-        ok: ["La cabina dondola appesa sopra l'acqua alta: {A} si tiene alla sbarra e guarda la burrasca in prima fila.",
-          "Le portiere sono chiuse e il vento fischia a vuoto: {A} dondola piano e si appisola come in culla."],
-        perde: ["Il cavo si allenta e la cabina scende giù fino in mare, dove galleggia via. {A} salta prima del tuffo."],
-        ferito: ["Una folata fa girare la cabina come una giostra: {A} scende verde, con lo stomaco al posto del collo."],
-        male: ["La tempesta spinge la cabina fino in cima alla montagna: aria fresca, fragole. {A} non riprende la corsa."]
-      },
-      notte: {
-        ok: ["Il cinghiale gira lì sotto e non ci arriva: {A} dalla cabina fa ciao con la manina e si tira su il plaid.",
-          "Sospesa sopra la giungla, la cabina è un balcone sulle lucciole: {A} si addormenta contandole."],
-        perde: ["I condor hanno scelto la cabina per covare. Con due uova sul sedile, {A} scende dalla corda."],
-        ferito: ["{A} dorme a chiocciola sulla panchina della cabina: al mattino le ginocchia restano piegate un'ora."],
-        male: ["Gli abitanti mandano su merende con la carrucola ogni sera: con il servizio in camera, {A} non scende più."]
-      } },
-    "Forno del Pane": { tag: "",
-      tempesta: {
-        ok: ["{A} entra nel forno a legna ancora tiepido e chiude lo sportello: il temporale è roba degli altri.",
-          "Con la burrasca fuori, {A} inforna una focaccia e il profumo attira il sole dietro le nuvole. ¦ Sfornato."],
-        perde: ["La pioggia scioglie il forno di terra come un biscotto nel latte. {A} resta con la pala in mano."],
-        ferito: ["Per scappare dal fulmine {A} si tuffa nel forno e sbatte la testa sull'arco di mattoni."],
-        male: ["Durante il diluvio {A} sforna pagnotte per tutto il villaggio: prima che spiova c'è già il contratto."]
-      },
-      notte: {
-        ok: ["Una scimmia si avvicina di notte: {A} le dà un panino caldo e lei monta la guardia davanti al forno.",
-          "Il forno tiene il caldo fino all'alba: {A} dorme lì davanti, con l'odore di pane che mette in fuga gli incubi."],
-        perde: ["Le formiche trovano le briciole, poi il forno, e lo portano via granello per granello. {A} assiste."],
-        ferito: ["{A} si addormenta troppo vicino alla bocca del forno: un lato rosa e uno bianco, come il prosciutto."],
-        male: ["Il pane va impastato di notte: {A} prende il ritmo, dorme di giorno e le navi passano mentre russa."]
-      } },
     "Paracadute tra i Rami": { tag: "",
       tempesta: {
         ok: ["La pioggia scivola sulla seta del paracadute teso tra i rami: sotto, {A} ha un tetto a spicchi colorati.",
@@ -3374,126 +2243,6 @@ window.SG_ASTA_NAUFRAGHI = {
         perde: ["I pappagalli sfilacciano le corde per farsi il nido: {A} si sveglia per terra e senza tetto."],
         ferito: ["Un nodo cede nel buio e {A} scende dal ramo senza preavviso: coccige in sciopero."],
         male: ["Il villaggio vuole un tendone per le feste: {A} porta la seta e diventa l'anima di ogni serata."]
-      } },
-    "Campo da Tennis Coperto": { tag: "",
-      tempesta: {
-        ok: ["Il tetto del campo da tennis regge: {A} fa palleggi contro il muro mentre fuori volano le palme.",
-          "{A} tira su la rete da tennis come una tenda e ci stende sopra i teloni: riparo asciutto."],
-        perde: ["Il vento gonfia il tetto del campo come una mongolfiera e lo porta in mare. {A} resta con la racchetta."],
-        ferito: ["La macchina lanciapalle parte nel temporale e centra {A} sul naso, per ben tre volte."],
-        male: ["Sotto il tetto il capo villaggio perde a tennis contro {A} e vuole la rivincita ogni giorno, per anni."]
-      },
-      notte: {
-        ok: ["Alle tre di notte parte da sola la macchina lanciapalle: {A} stacca la leva e torna a dormire.",
-          "Nel campo coperto {A} si fa un letto di palline: morbido, e le zanzare non lo trovano."],
-        perde: ["All'alba il villaggio ha già smontato il tetto per farne un mercato. {A} si sveglia al sole."],
-        ferito: ["{A} si addormenta sulla sedia alta dell'arbitro e cade sul fianco: livido viola."],
-        male: ["{A} trova una racchetta d'oro, apre la scuola di tennis dell'isola e di tornare a casa non parla più."]
-      } },
-    "Tendone del Circo": { tag: "r",
-      tempesta: {
-        ok: ["Il tendone si gonfia ma i picchetti tengono: {A} prova il monociclo senza una goccia addosso.",
-          "Piove: {A} usa la rete del trapezio come amaca, sotto il telone, a dieci centimetri dal diluvio."],
-        perde: ["Il vento si infila sotto il telone e il circo vola via intero. {A} resta col naso rosso in mano."],
-        ferito: ["Il cannone del circo parte per il vento con {A} davanti: bernoccolo a cupola contro un palo."],
-        male: ["Il villaggio si rifugia sotto il tendone: {A} fa il giocoliere e ora ha spettacoli prenotati per un anno."]
-      },
-      notte: {
-        ok: ["Scimmie in pista: {A} schiocca la frusta da domatore per aria e loro fanno un inchino ed escono.",
-          "Gli animali finti del circo sembrano veri: nessuna bestia osa entrare e {A} russa tranquillamente."],
-        perde: ["Una capra mastica la corda maestra e il tendone crolla a terra. {A} striscia fuori."],
-        ferito: ["{A} dorme sul materasso elastico: si gira, rimbalza fino al palo e si ritrova con il naso storto."],
-        male: ["La mattina il villaggio vuole il circo in piazza: {A} parte col carrozzone e il rientro salta."]
-      } },
-    "Camion dei Traslochi": { tag: "",
-      tempesta: {
-        ok: ["{A} chiude il portellone del camion dei traslochi, si siede sul divano nel cassone e aspetta il sereno.",
-          "Il diluvio non entra: nel camion {A} si fodera con le coperte da trasloco e sta al caldo."],
-        perde: ["L'acqua sale sotto le ruote e il camion scende a valle con mobili e tutto. {A} salta sulla riva."],
-        ferito: ["Il camion dondola nel vento e l'armadio nel cassone scivola sul piede di {A}."],
-        male: ["Finito di piovere, {A} mette divano e letto del camion in un prato: di tornare non parla più."]
-      },
-      notte: {
-        ok: ["Alle due viene fame: {A} trova in uno scatolone del camion un barattolo di biscotti e fa festa.",
-          "Nel cassone ci sono materasso, comodino e lampada: {A} dorme come in camera sua."],
-        perde: ["Di notte una frana di sabbia seppellisce il camion fino al tetto. {A} esce dal finestrino col cuscino."],
-        ferito: ["{A} scende dal cassone al buio, dimentica l'altezza e atterra sulle caviglie."],
-        male: ["{A} arreda il camion coi mobili del trasloco: viene così bello che di un'altra casa non parla più."]
-      } },
-    "Barbiere sulla Spiaggia": { tag: "",
-      tempesta: {
-        ok: ["{A} cala le tapparelle del barbiere, si siede sulla poltrona girevole e aspetta il sereno col tè.",
-          "Col telo da barbiere addosso {A} attraversa la pioggia: capelli a posto e vestiti senza macchie."],
-        perde: ["L'onda si porta via la bottega del barbiere con specchio e pettini. {A} salva solo il phon rotto."],
-        ferito: ["Il vento fa girare la poltrona del barbiere a mille: {A} scende con un giramento di testa."],
-        male: ["Dopo il temporale il villaggio arriva coi capelli bagnati: {A} ha clienti in fila per sempre."]
-      },
-      notte: {
-        ok: ["La scimmia entra in bottega: {A} le mostra le forbici e lo specchio, e lei corre via per non farsi la frangia.",
-          "La poltrona del barbiere si abbassa tutta: {A} dorme con l'asciugamano caldo sul viso."],
-        perde: ["Di notte un colpo di vento strappa tetto e tende del barbiere. {A} si sveglia in mezzo alla spiaggia."],
-        ferito: ["{A} al buio si siede sul secchio del sapone, scivola e si ritrova col gomito sbucciato."],
-        male: ["{A} fa la barba alla scimmia più vecchia: tutta la tribù si mette in fila e di partire non si parla."]
-      } },
-    "Bocciodromo": { tag: "",
-      tempesta: {
-        ok: ["Il tetto del bocciodromo è di lamiera buona: piove a dirotto e {A} fa una partita tranquilla.",
-          "{A} chiude il bocciodromo e mette il sacco delle bocce contro la porta: il vento spinge e non entra."],
-        perde: ["La piena trasforma il bocciodromo in un lago e il tetto cede. {A} pesca il pallino e va via."],
-        ferito: ["Il pavimento bagnato manda una boccia sul piede di {A}: dito grosso come una prugna."],
-        male: ["Per la pioggia arrivano sei anziani con le bocce: {A} entra nel torneo, che non finisce mai."]
-      },
-      notte: {
-        ok: ["Un varano entra: {A} fa rotolare una boccia lungo la corsia e lui la insegue fino in giungla.",
-          "Sulla sabbia fine delle piste, al riparo del tetto, {A} si stende e dorme come in spiaggia."],
-        perde: ["Di notte sotto le piste si apre una voragine e il bocciodromo sprofonda. {A} scappa in pigiama."],
-        ferito: ["Al buio {A} inciampa nel cestino delle bocce e cade col sedere sulla più dura."],
-        male: ["{A} fa un tiro perfetto e gli anziani vogliono quel braccio in squadra: di partire non si parla."]
-      } },
-    "Edicola": { tag: "",
-      tempesta: {
-        ok: ["{A} si chiude nell'edicola con le serrande giù e fa le parole crociate finché smette di piovere.",
-          "Il vento arriva: {A} fodera l'edicola di giornali vecchi e neanche uno spiffero passa."],
-        perde: ["Una raffica solleva l'edicola come un ombrello e la porta in mare. {A} resta con una rivista."],
-        ferito: ["Nel vento la serranda dell'edicola crolla sul collo di {A}: si guarda solo a sinistra."],
-        male: ["Piove e {A} riapre l'edicola: il villaggio vuole il giornale ogni mattina e non si parte più."]
-      },
-      notte: {
-        ok: ["{A} non ha sonno: legge l'oroscopo, scopre che domani andrà benissimo e si addormenta di colpo.",
-          "Sui pacchi di riviste, con l'edicola chiusa a chiave, {A} dorme senza sentire nessuna bestia."],
-        perde: ["Di notte arriva la marea e scioglie l'edicola, giornale dopo giornale: {A} si sveglia su un cartone."],
-        ferito: ["{A} dorme nell'edicola larga un metro, con le gambe piegate: ginocchia scricchiolanti."],
-        male: ["{A} legge riviste di giardinaggio, pianta un orto e non ha il cuore di abbandonarlo: si resta."]
-      } },
-    "Lavanderia del Resort": { tag: "",
-      tempesta: {
-        ok: ["Fuori diluvia e nella lavanderia del resort {A} si stende sulle pile di asciugamani morbidi.",
-          "{A} mette le ceste della lavanderia contro la porta e il vento non riesce a entrare."],
-        perde: ["L'acqua allaga la lavanderia del resort e la trascina giù per il pendio. {A} esce in accappatoio."],
-        ferito: ["Il ferro da stiro scivola dal tavolo sbattuto dal vento e atterra sul piede di {A}."],
-        male: ["La pioggia bagna il villaggio intero: {A} lava e piega per tutti, e il contratto è a vita."]
-      },
-      notte: {
-        ok: ["Di notte sale l'umidità: {A} si avvolge in tre lenzuola asciutte del resort e dorme al calduccio.",
-          "Tra lenzuola profumate di limone {A} dorme beatamente, e le zanzare odiano il limone."],
-        perde: ["Di notte si rompe un tubo e la lavanderia sparisce in una montagna di schiuma: {A} esce in ciabatte."],
-        ferito: ["{A} dorme dentro un cesto di panni: al mattino ha le trame del vimini sulla schiena."],
-        male: ["La lavatrice a pedali fa un massaggio perfetto ai piedi: {A} non smette più di pedalare e resta."]
-      } },
-    "Garage delle Moto d'Acqua": { tag: "",
-      tempesta: {
-        ok: ["{A} chiude la saracinesca del garage: le moto stanno buone e il temporale bussa invano.",
-          "L'acqua entra nel garage: {A} si siede sulla moto d'acqua, che galleggia, e aspetta il sereno."],
-        perde: ["La marea apre il portone e si porta via moto, garage e tettuccio. {A} resta sul molo."],
-        ferito: ["Nel vento la saracinesca del garage scende sulla spalla di {A}: braccio al collo."],
-        male: ["Il temporale finisce e {A} fa fare giri in moto d'acqua a tutto il villaggio: prenotazioni fino a Pasqua."]
-      },
-      notte: {
-        ok: ["Di notte fa freddo: {A} si infila un giubbotto salvagente come piumino e dorme al caldo.",
-          "Sui sedili gonfiabili delle moto d'acqua {A} dorme morbido, con la porta ben chiusa."],
-        perde: ["Di notte il garage, fatto di assi, si scolla e va alla deriva. {A} resta sulla spiaggia."],
-        ferito: ["{A} al buio si siede su un'elica appoggiata a terra: sedere a strisce."],
-        male: ["{A} inventa un pedalò a motore coi pezzi avanzati: il villaggio ne ordina mille e si resta."]
       } },
     "Pozzo Asciutto": { tag: "",
       tempesta: {
@@ -3510,51 +2259,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["Al buio {A} non vede che alla scala del pozzo manca un piolo: caviglia come un palloncino."],
         male: ["In fondo al pozzo {A} scopre una grotta con la cascata, ci fa il bagno e non risale più."]
       } },
-    "Tribuna dello Stadio": { tag: "r",
-      tempesta: {
-        ok: ["{A} si ripara sotto la tettoia della tribuna e in ciabatte fa il tifo alle nuvole, senza bagnarsi.",
-          "Con l'acqua che sale, {A} va all'ultimo gradone della tribuna e guarda la piena passare sotto."],
-        perde: ["La burrasca scoperchia la tribuna e la piega come una sedia. {A} salta giù dal gradino."],
-        ferito: ["Un sedile della tribuna scatta per il vento e pizzica il sedere di {A}: per un po' si sta in piedi."],
-        male: ["Il temporale rompe il tabellone: {A} segna i punti a mano e il villaggio pretende il servizio a vita."]
-      },
-      notte: {
-        ok: ["Di notte non si vede niente: {A} accende un faro dello stadio rimasto carico e ritrova la coperta.",
-          "Sull'ultimo gradone {A} dorme con la brezza e nessun animale sale tutte quelle scale."],
-        perde: ["Di notte gli abitanti smontano i sedili per il loro teatro. {A} si sveglia sul cemento, senza tetto."],
-        ferito: ["{A} dorme su tre sedili in fila, coi braccioli in mezzo: al mattino ha i fianchi pieni di lividi."],
-        male: ["Al mattino c'è la partita del villaggio e manca l'arbitro: {A} fischia e resta per tutto il campionato."]
-      } },
-    "Casetta sull'Albero dei Bambini": { tag: "",
-      tempesta: {
-        ok: ["La casetta sull'albero dondola nel vento, ma sotto la coperta a orsetti {A} non sente una goccia.",
-          "Dalla casetta {A} tira su la corda e la piena passa sotto, senza bagnare neanche un calzino."],
-        perde: ["Il ramo si spezza nel vento e la casetta cade a pezzi. {A} si aggrappa allo scivolo."],
-        ferito: ["La casetta è per bambini: un tuono, un salto, e {A} dà una testata al tettuccio."],
-        male: ["Dopo la pioggia arrivano i bambini del villaggio: {A} inventa giochi e loro non lo lasciano più partire."]
-      },
-      notte: {
-        ok: ["La casetta scricchiola e fa paura: {A} abbraccia l'orsacchiotto dei bambini e si addormenta.",
-          "Con la botola chiusa e la torcia a molla, {A} dorme lassù come a un pigiama party."],
-        perde: ["Di notte tornano i bambini proprietari con la mamma: la casetta è loro. {A} scende la scaletta."],
-        ferito: ["La casetta è lunga un metro e {A} dorme a libretto: al mattino il collo non gira."],
-        male: ["Nella casetta {A} torna a sentirsi a otto anni e ai grandi giura di non tornare mai più."]
-      } },
-    "Siepe a Labirinto": { tag: "",
-      tempesta: {
-        ok: ["{A} si infila nel centro del labirinto: le siepi fitte fermano il vento, lì non si muove una foglia.",
-          "La piena entra nel labirinto e si perde nei vicoli ciechi: al centro i piedi di {A} restano asciutti."],
-        perde: ["Il vento estirpa la siepe e la fa rotolare come una matassa. {A} resta in mezzo al prato."],
-        ferito: ["Fuggendo dal temporale {A} sbaglia strada e si tuffa nel rovo: braccia tutte graffiate."],
-        male: ["Il temporale confonde i sentieri, {A} non trova l'uscita, ma al centro ci sono i mango e ci resta."]
-      },
-      notte: {
-        ok: ["{A} si alza per bere e si perde nel labirinto, ma trova una fontana, beve e dorme lì benissimo.",
-          "Nel cuore del labirinto {A} dorme sull'erba e nessuna bestia trova la strada."],
-        perde: ["Di notte i giardinieri del villaggio radono la siepe a zero. {A} si sveglia in campo aperto."],
-        ferito: ["{A} cerca il bagno di notte e gira il labirinto tre ore: piedi gonfi come panini."],
-        male: ["Al centro c'è una panchina così tranquilla che {A} decide di non cercare più l'uscita."]
-      } },
     "Elicottero Senza Pale": { tag: "",
       tempesta: {
         ok: ["{A} chiude il portellone dell'elicottero: la pioggia scivola sul vetro e sui sedili non entra niente.",
@@ -3569,51 +2273,6 @@ window.SG_ASTA_NAUFRAGHI = {
         perde: ["Di notte gli abitanti smontano l'elicottero per fare pentole. {A} si sveglia in mezzo ai bulloni."],
         ferito: ["{A} dorme sul sedile con la leva nelle costole: stamattina non si può ridere."],
         male: ["{A} fa finta di pilotare l'elicottero e si diverte così tanto che dal sedile non scende più."]
-      } },
-    "Cabina della Ruota Panoramica": { tag: "",
-      tempesta: {
-        ok: ["{A} chiude la cabina della ruota: dondola come una culla e l'acqua scivola sui vetri.",
-          "La piena allaga il parco, ma dalla cabina {A} si gode la scena dall'alto mangiando un panino."],
-        perde: ["Il vento stacca la cabina dalla ruota e la fa rotolare in mare. {A} era a terra."],
-        ferito: ["Il vento fa girare la ruota a tutta: {A} scende dalla cabina con un mal di mare verde."],
-        male: ["La tempesta mette in moto la ruota: gli abitanti fanno la fila e {A} stacca i biglietti a vita."]
-      },
-      notte: {
-        ok: ["Di sotto le rane fanno un concerto: {A} fa salire la cabina in cima e lassù non si sente niente.",
-          "Sul sedile della cabina {A} dorme con vista sul mare, senza zanzare e senza rumori."],
-        perde: ["Di notte la ruota si arrugginisce e si blocca: la cabina non si raggiunge più. {A} dorme in spiaggia."],
-        ferito: ["La cabina ha il sedile di plastica dura: la mattina il sedere di {A} è quadrato."],
-        male: ["Da lassù la luna sulla baia è così bella che {A} decide di restare a guardarla per sempre."]
-      } },
-    "Sala Giochi Spenta": { tag: "",
-      tempesta: {
-        ok: ["Fuori diluvia: {A} gioca a calcetto nella sala giochi contro un avversario immaginario.",
-          "{A} spinge il flipper contro la porta della sala giochi: il vento resta fuori a bussare."],
-        perde: ["L'acqua entra nella sala giochi, il flipper galleggia e il tetto crolla a pezzi. {A} esce a nuoto."],
-        ferito: ["Il vento fa scivolare il biliardo, che pizzica il dito di {A}."],
-        male: ["Il villaggio si rifugia in sala giochi: {A} organizza il torneo di calcetto, che non finisce più."]
-      },
-      notte: {
-        ok: ["Il buio fa un po' paura: {A} usa le lucine del flipper come abat-jour e dorme tranquillamente.",
-          "Sul tappeto morbido della sala giochi {A} dorme fino a tardi, con la porta ben chiusa."],
-        perde: ["Di notte i ragazzi del villaggio si portano via i giochi e il tetto. {A} resta con un gettone."],
-        ferito: ["{A} gioca a calcetto tutta la notte con una sola mano: polso gonfio."],
-        male: ["{A} ripara la macchinetta delle pinze, ora vince sempre un peluche: di partire non se ne parla."]
-      } },
-    "Rimorchio del Trattore": { tag: "",
-      tempesta: {
-        ok: ["{A} si infila sotto il telone del rimorchio, sul fieno: fuori piove, dentro è un fienile caldo.",
-          "La piena passa tra le ruote, ma {A} sta in cima al rimorchio e il fieno non si bagna."],
-        perde: ["Il fango fa scivolare il rimorchio nel fiume in piena. {A} salta giù con una balla di fieno."],
-        ferito: ["Il telone schiocca nel vento e frusta la guancia di {A}: segno rosso da schiaffo."],
-        male: ["Dopo la pioggia {A} porta il raccolto al villaggio e firma per il prossimo: si resta."]
-      },
-      notte: {
-        ok: ["Di notte fa freddo: {A} si copre con due balle di fieno e dorme al caldo come un ghiro.",
-          "Sdraiato nel fieno del rimorchio {A} conta le lucciole e dorme fino all'alba."],
-        perde: ["Di notte una scintilla della lanterna manda in fumo fieno e telone. {A} salta giù in pigiama."],
-        ferito: ["Il fieno nasconde un forcone smontato: {A} si punge il fianco girandosi."],
-        male: ["Il padrone del trattore offre pane fresco e un posto nei campi: {A} accetta e di partire non parla più."]
       } },
     "Ombrellone a Strisce": { tag: "",
       tempesta: {
@@ -3705,36 +2364,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["{A} si sveglia con la tenda avvinghiata alle gambe e cade a tappeto: un ginocchio viola."],
         male: ["La tenda diventa sipario del teatro del villaggio e {A} cura i cambi di scena. Repliche infinite."]
       } },
-    "Vasca da Bagno": { tag: "",
-      tempesta: {
-        ok: ["{A} si accuccia nella vasca e si tira sopra un'asse: la pioggia suona il tamburo e dentro non entra.",
-          "La vasca si riempie di pioggia e {A} fa il bagno con le foglie come schiuma, cantando contro i tuoni."],
-        perde: ["La tempesta porta la vasca in mare, con i piedini che pagaiano. {A} resta con lo spazzolone."],
-        ferito: ["{A} scivola nella vasca e atterra di schiena sul rubinetto: resta stampata una stella."],
-        male: ["La vasca parte sulle onde come un motoscafo e approda nel villaggio. {A} ci trova letto, cena e residenza."]
-      },
-      notte: {
-        ok: ["Un riccio sbircia nella vasca, vede la schiuma di foglie di {A}, arrossisce e rotola via.",
-          "La vasca è di ghisa: la marea ci sbatte contro e non la sposta di un millimetro. {A} dorme."],
-        perde: ["Un polpo di marea si trasferisce nella vasca di {A} e la rivendica con tutti gli otto bracci."],
-        ferito: ["{A} dorme nella vasca troppo corta con le ginocchia sul mento: si alza a forma di sedia."],
-        male: ["La vasca diventa le terme del villaggio e {A} passa gli asciugamani. Prenotati fino al 2090."]
-      } },
-    "Armadio a Due Ante": { tag: "",
-      tempesta: {
-        ok: ["{A} chiude le due ante da dentro: l'armadio galleggia come una valigia e dentro non entra una goccia.",
-          "Nell'armadio la tempesta suona a pioggia sulle ante e {A} fa i cruciverba sulle grucce."],
-        perde: ["La tempesta porta via l'armadio come una barca, con le ante che applaudono. {A} stava facendo due passi."],
-        ferito: ["Un'anta si richiude sul naso di {A}: naso a punta e occhi lucidi."],
-        male: ["L'armadio galleggia fino al villaggio delle feste: lì lo montano come cabina per i balli e {A} resta."]
-      },
-      notte: {
-        ok: ["La scimmia apre l'armadio, trova {A} con la gruccia in mano, lancia un grido e sparisce.",
-          "Chiuso l'armadio, le zanzare sono fuori a bussare: {A} dorme in piedi come un cappotto."],
-        perde: ["I granchi, traslocatori esperti, portano via l'armadio con le due ante aperte. {A} resta in mutande."],
-        ferito: ["{A} dorme in piedi nell'armadio: al mattino la schiena ha la forma della gruccia."],
-        male: ["Gli abitanti usano l'armadio come cabina per votare: {A} fa lo scrutinio, e qui si vota ogni giorno, a vita."]
-      } },
     "Canotto": { tag: "",
       tempesta: {
         ok: ["{A} si mette il canotto in testa rovesciato: tetto, ombrello e salvagente in un colpo solo.",
@@ -3749,51 +2378,6 @@ window.SG_ASTA_NAUFRAGHI = {
         perde: ["Una famiglia di granchi pizzica a turno il canotto di {A}: al mattino è una frittella di gomma."],
         ferito: ["La gomma calda si incolla alla schiena di {A}: al risveglio, una ceretta gratis."],
         male: ["{A} dà al canotto un nome da barca, ci pianta una bandierina e ci prende la residenza. Per sempre."]
-      } },
-    "Scatolone del Televisore": { tag: "",
-      tempesta: {
-        ok: ["{A} entra nello scatolone, chiude le linguette e la pioggia fa «tic tic» senza passare: cartone con orgoglio.",
-          "Con una foglia di banano sul tetto lo scatolone diventa impermeabile: {A} guarda la tempesta dal buco."],
-        perde: ["La pioggia scioglie lo scatolone come un biscotto nel latte. {A} esce con le istruzioni in mano."],
-        ferito: ["Il cartone fradicio cede e {A} si siede su un sasso: sedere a punta."],
-        male: ["Il vento porta lo scatolone, con {A} dentro, in una grotta da sogno. Cambio indirizzo definitivo."]
-      },
-      notte: {
-        ok: ["Il cinghiale mette il muso nel buco, {A} fa la voce del telegiornale e lui scappa dalle notizie.",
-          "Nello scatolone {A} dorme come in un piccolo cinema, con il buco come schermo sulle stelle."],
-        perde: ["I paguri scambiano lo scatolone per un condominio e ci entrano tutti. {A} dorme fuori."],
-        ferito: ["{A} dorme nello scatolone piegato in quattro come una maglietta: all'alba scricchiola tutto."],
-        male: ["I bambini del villaggio usano lo scatolone come tv: {A} conduce il telegiornale e la puntata non finisce."]
-      } },
-    "Carretto dei Gelati": { tag: "",
-      tempesta: {
-        ok: ["{A} chiude il coperchio del carretto e ci si siede dentro: la tempesta bussa e nessuno risponde.",
-          "Il carretto ha l'ombrellino e la campanella: {A} la suona e gli abitanti arrivano con coperte per tutti."],
-        perde: ["Il vento spinge il carretto in discesa, che corre fino al mare. {A} insegue e rimane a metà collina."],
-        ferito: ["Il coperchio del carretto si chiude sulle dita di {A}: ora ha le unghie viola."],
-        male: ["Il carretto rotola fino al villaggio e tutti vogliono il gusto cocco. {A} apre bottega: chiuso per ferie mai."]
-      },
-      notte: {
-        ok: ["La scimmia sente la campanella, pensa al camion dei gelati e si mette in fila buona fuori. {A} dorme.",
-          "Nel carretto, fresco come un frigo, {A} dorme al riparo dalle zanzare come un ghiacciolo felice."],
-        perde: ["I granchi sentono la vaniglia e portano via il carretto di {A} a spalla, scampanellando."],
-        ferito: ["Il carretto è corto: {A} dorme con le gambe fuori e le zanzare firmano i polpacci."],
-        male: ["{A} inventa il gusto «sabbia e cocco», il villaggio fa la fila e il carretto non chiude mai più."]
-      } },
-    "Tavolo da Ping Pong": { tag: "",
-      tempesta: {
-        ok: ["{A} mette il tavolo in obliquo contro un sasso: tettoia verde da cui la pioggia rimbalza come palline.",
-          "Sotto il tavolo {A} palleggia contro una gamba: la tempesta finisce prima della partita."],
-        perde: ["Il vento prende il tavolo come un aquilone e lo porta oltre la barriera. {A} resta con la racchetta."],
-        ferito: ["Il tavolo si richiude a metà sulle mani di {A}: dita a racchetta."],
-        male: ["Il tavolo galleggia fino al torneo del villaggio: {A} vince ogni sfida e per la rivincita non si parte più."]
-      },
-      notte: {
-        ok: ["Una scimmia si affaccia, {A} le serve una pallina in fronte, lei perde il punto e la partita.",
-          "Il tavolo tutto intero fa da letto rialzato: {A} dorme sopra la marea, con la rete come ringhiera."],
-        perde: ["Gli abitanti requisiscono il tavolo per il torneo di ping pong. {A} rimane a fare il tifo."],
-        ferito: ["{A} dorme sul tavolo con la rete in mezzo alla schiena: al mattino ha il solco come un campo."],
-        male: ["{A} organizza il campionato dell'isola, con premi in banane: gironi, ritorni e l'ultima partita mai."]
       } },
     "Guscio di Tartaruga Gigante": { tag: "",
       tempesta: {
@@ -3825,21 +2409,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["Il cespuglio ha le spine: {A} si sveglia con i buchi di uno scolapasta."],
         male: ["{A} pota il cespuglio a salotto, poi fa la camera, poi il bagno: alla nave dice di non aspettare."]
       } },
-    "Sedia da Regista": { tag: "",
-      tempesta: {
-        ok: ["Dalla sedia {A} urla «Stop!» alla tempesta, che per pura sorpresa si ferma a metà goccia.",
-          "{A} si ripara sotto il telo della sedia, dà un voto alla tempesta, «due», e lei se ne va offesa."],
-        perde: ["Il vento chiude la sedia, la apre, la chiude e la manda in mare. {A} resta senza regia."],
-        ferito: ["La sedia si richiude di scatto sul sedere di {A}: da ora si dirige in piedi."],
-        male: ["{A} dirige la tempesta dalla sedia, gli abitanti applaudono e offrono un festival fisso. Contratto a vita."]
-      },
-      notte: {
-        ok: ["La capra entra nell'inquadratura, {A} grida «Fuori campo!» e lei, offesa, esce di scena.",
-          "Un pappagallo occupa la sedia da regista, {A} gli dà un megafono di foglie e lui dirige la notte."],
-        perde: ["Un granchio assistente ripiega la sedia di {A} e la trascina via: girato finito."],
-        ferito: ["Sulla sedia {A} dorme a schiena dritta col mento sul petto: torcicollo da Oscar."],
-        male: ["Gli abitanti leggono il nome di {A} sulla sedia e girano un film a puntate: le riprese non finiscono mai."]
-      } },
     "Cuccia del Cane di Bordo": { tag: "",
       tempesta: {
         ok: ["{A} si piega nella cuccia: solo i piedi fuori, ma la pioggia resta tutta sul tetto a punta.",
@@ -3870,81 +2439,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["{A} dorme nella botte come un gomitolo: si raddrizza solo a mezzogiorno, con un gran dolore."],
         male: ["{A} si affeziona al profumo del legno, mette una porta nella botte e non cambia casa per tutta la vita."]
       } },
-    "Cabina per Fototessere": { tag: "",
-      tempesta: {
-        ok: ["{A} si siede sullo sgabellino, tira la tendina e la cabina di ferro resiste: tre gocce in tutto.",
-          "La cabina ha lo sgabello girevole: {A} gira insieme al temporale senza una goccia addosso."],
-        perde: ["Il vento rovescia la cabina e la porta via a capriole. {A} salva solo le quattro fototessere."],
-        ferito: ["Lo sgabello della cabina salta e colpisce il mento di {A}: foto col mento gonfio."],
-        male: ["Nella cabina {A} trova lo specchio buono, prova mille pose e perde la nave, quella dopo e tutte le altre."]
-      },
-      notte: {
-        ok: ["La scimmia entra, fa le smorfie allo specchio e resta a farsi la posa. {A} dorme di fianco.",
-          "La tendina chiusa è anti-zanzare: {A} dorme sullo sgabello con un sorriso da documento."],
-        perde: ["I granchi fanno la fila per le fototessere del passaporto e occupano la cabina. {A} resta fuori."],
-        ferito: ["{A} dorme sullo sgabello col naso contro il vetro: al mattino il naso è piatto."],
-        male: ["Gli abitanti vogliono la foto per il documento: {A} scatta dalla mattina alla sera, coda infinita."]
-      } },
-    "Tappeto del Salone": { tag: "",
-      tempesta: {
-        ok: ["{A} si avvolge nel tappeto come un arrosto: fuori la tempesta lo inzuppa, dentro c'è un bel calduccio.",
-          "Il tappeto srotolato sulla buca fa da tetto: {A} ci dorme sotto contando i tuoni."],
-        perde: ["Il tappeto si riempie d'acqua, pesa come un bue e scivola giù in mare. {A} rimane a mani vuote."],
-        ferito: ["Sollevando il tappeto zuppo {A} si blocca la schiena: ora cammina a ponte."],
-        male: ["Il tappeto fa da vela fino al villaggio: lo stendono in piazza, ci invitano {A} e la festa non finisce più."]
-      },
-      notte: {
-        ok: ["Un tacchino selvatico passeggia sul tappeto, {A} tira il bordo e lui parte come su uno slittino.",
-          "Il tappeto pesante è un muro per le zanzare: {A} dorme in un rotolo, con solo il naso fuori."],
-        perde: ["Le termiti trovano squisito il tappeto di {A}: al mattino restano le frange."],
-        ferito: ["Le frange fanno il solletico tutta la notte: {A} si sveglia starnutendo senza sosta."],
-        male: ["{A} stende il tappeto, mette le ciabatte all'angolo e la sala è pronta: casa fatta, partenza mai."]
-      } },
-    "Pianoforte a Coda": { tag: "r",
-      tempesta: {
-        ok: ["{A} si accoccola sotto il pianoforte: tre gambe e un tetto lucido, la tempesta suona sopra.",
-          "{A} chiude il coperchio e suona due accordi da sotto: la tempesta, commossa, si mette in pausa."],
-        perde: ["La marea porta il pianoforte al largo, suonando da solo un valzer. {A} saluta con il fazzoletto."],
-        ferito: ["Il coperchio del pianoforte si chiude sulle dita di {A}: niente Chopin per un po'."],
-        male: ["{A} suona ogni sera e gli abitanti vengono a sentire: un concerto a vita, tutto esaurito."]
-      },
-      notte: {
-        ok: ["Il cinghiale sfiora un tasto, il pianoforte fa BLAM e lui scappa. Nel buio {A} grida: «Bis!»",
-          "Sotto la coda lucida {A} russa al riparo, col pianoforte che fa da cassa di risonanza."],
-        perde: ["Il villaggio porta il pianoforte alla festa con le canoe. {A} dorme dove prima c'era il pedale."],
-        ferito: ["{A} dorme sulla tastiera e ogni respiro suona: al mattino l'occhiaia è in do maggiore."],
-        male: ["Il comitato feste assume {A} come pianista: sa una canzone sola, ma il contratto dura ottant'anni."]
-      } },
-    "Cabina Telefonica": { tag: "",
-      tempesta: {
-        ok: ["Chiusa la porta a soffietto, {A} si gode il diluvio dai vetri e lo racconta in diretta alla cornetta muta.",
-          "La cabina è stretta ma sigillata: {A} disegna faccine sui vetri appannati finché torna il sereno. ¦ A gettoni."],
-        perde: ["Il vento sradica la cabina e la butta nel torrente, cornetta penzoloni. {A} riattacca per l'ultima volta."],
-        ferito: ["Tre ore in piedi nella cabina sotto il diluvio: {A} esce con le gambe dure come due grissini."],
-        male: ["Nella burrasca il vecchio telefono squilla: è la nonna del villaggio. Due chiacchiere, e {A} si trasferisce."]
-      },
-      notte: {
-        ok: ["Un pipistrello batte sul vetro: {A} gli fa segno che c'è già gente e lui, educato, aspetta fino all'alba.",
-          "Le zanzare girano attorno alla cabina senza trovare la porta: {A} sonnecchia in piedi, al sicuro."],
-        perde: ["Una famiglia di api mette l'alveare dentro la cornetta. {A} esce in punta di piedi e lascia la cabina."],
-        ferito: ["{A} si addormenta con la guancia sull'apparecchio: al mattino ci sono stampati tutti i tasti."],
-        male: ["{A} apre il centralino notturno: il villaggio fa la coda per confidarsi e la linea non si libera mai."]
-      } },
-    "Porta da Calcio": { tag: "",
-      tempesta: {
-        ok: ["{A} butta un telo sulla traversa e lo lega a due pali: viene fuori una tenda da stadio che regge.",
-          "La tempesta spara grandine: {A} si ripara dietro la rete a tre strati e non passa un chicco. ¦ Che parata."],
-        perde: ["Il vento prende la rete come una vela e trascina la porta fino al mare. {A} la insegue e desiste."],
-        ferito: ["Sotto il temporale un cocco parte in rovesciata e finisce nel sette, dove c'è la testa di {A}."],
-        male: ["Il vento porta palloni da tutta l'isola nella rete di {A}: nasce il campo del villaggio, lì si resta."]
-      },
-      notte: {
-        ok: ["Il cinghiale carica, finisce nella rete e ci resta impigliato finché chiede scusa a {A} con gli occhi.",
-          "Legata la rete tra i pali come un'amaca, {A} dorme sopra la marea che passa sotto."],
-        perde: ["Le capre cenano con la rete, un boccone alla volta. A {A} restano tre pali e tanto cielo."],
-        ferito: ["{A} si alza di notte, dimentica la traversa e la prende in piena fronte: suono di palo pieno."],
-        male: ["Gli abitanti tirano i rigori al chiaro di luna: {A} ne para dieci e arriva subito un contratto a vita."]
-      } },
     "Buca nella Sabbia": { tag: "",
       tempesta: {
         ok: ["Il vento fischia sopra la buca senza scendere: {A} tira una foglia sopra, come il coperchio di una pentola.",
@@ -3959,51 +2453,6 @@ window.SG_ASTA_NAUFRAGHI = {
         perde: ["La marea sale di notte e riempie la buca con pesciolini e alghe. {A} la lascia agli inquilini."],
         ferito: ["{A} dorme in buca con la testa fuori: le pulci di sabbia organizzano una cena sul collo."],
         male: ["La buca è così comoda che {A} ci aggiunge scalini, mensole e un salotto. Traslocare sarebbe un peccato."]
-      } },
-    "Carrello della Spesa": { tag: "",
-      tempesta: {
-        ok: ["{A} rovescia il carrello sopra di sé, ci stende un telo e sta nella gabbia asciutta finché passa.",
-          "Il temporale incalza: {A} salta nel carrello e scappa giù per la discesa fino a una grotta. ¦ Saldi!"],
-        perde: ["La raffica spinge il carrello giù dalla scogliera, con la rotella storta che fischia. {A} lo saluta."],
-        ferito: ["{A} corre col carrello sotto la pioggia, la rotella si impunta e c'è il ribaltamento: gomiti a pois."],
-        male: ["La tempesta spinge il carrello con {A} a bordo fino a un frutteto infinito: spesa risolta, non si torna."]
-      },
-      notte: {
-        ok: ["Il varano si avvicina: {A} fa cigolare la rotella rotta, un lamento tale che la bestia cambia zona.",
-          "Nel carrello, sollevato dai granelli e dalle formiche, {A} dorme con le gambe a penzoloni sul bordo."],
-        perde: ["La scimmia capo sale sul manico, si dà la spinta e sparisce col carrello nella notte. {A} a terra."],
-        ferito: ["{A} dorme nel carrello tutta la notte: al mattino ha sul sedere la griglia in rilievo."],
-        male: ["{A} porta a spasso nel carrello una nonna insonne: ora tutte le nonne vogliono il giro, ogni notte."]
-      } },
-    "Passeggino": { tag: "",
-      tempesta: {
-        ok: ["{A} ficca testa e spalle sotto la capottina: il resto si lava gratis, ma i capelli restano perfetti.",
-          "La mantellina antipioggia del passeggino, indossata come un poncho, salva {A} dal peggio. ¦ Taglia zero."],
-        perde: ["Il vento gonfia la capottina e il passeggino parte come una vela senza pilota. {A} non lo riprende."],
-        ferito: ["Sotto la burrasca {A} prova a sedersi nel passeggino: si chiude di scatto e pizzica le cosce."],
-        male: ["Col temporale un bimbo del villaggio si calma solo se a spingere è {A}: la mamma non accetta disdette."]
-      },
-      notte: {
-        ok: ["Con la retina antizanzare del passeggino tirata sulla faccia, {A} è l'unica persona non punta dell'isola.",
-          "Un cucciolo di scimmia piange nel buio: {A} lo dondola nel passeggino e la mamma ringrazia con le banane."],
-        perde: ["Una mamma scimmia ci infila i suoi tre piccoli e se li porta via a spinta. {A} non ha cuore di fermarla."],
-        ferito: ["{A} passa la notte in tre pieghe dentro il passeggino: si rialza con la gobba di chi ha cent'anni."],
-        male: ["Il villaggio scopre che {A} addormenta chiunque col passeggino: giri ogni notte, e niente ferie."]
-      } },
-    "Panchina del Lungomare": { tag: "",
-      tempesta: {
-        ok: ["{A} si infila sotto la panchina con lo schienale contro vento: un tettuccio di doghe e l'onda va oltre.",
-          "Sotto il diluvio {A} resta in panchina con una foglia-ombrello: un abitante si siede accanto e offre il tè."],
-        perde: ["La mareggiata sradica la panchina e la porta a guardare il tramonto al largo. {A} resta in piedi."],
-        ferito: ["{A} si aggrappa alla panchina contro il vento per un'ora: braccia lunghe e spalle di legno."],
-        male: ["La burrasca lucida il panorama: {A} si siede sulla panchina a guardarlo finché ha i capelli bianchi."]
-      },
-      notte: {
-        ok: ["La marea arriva fino alle gambe della panchina e si ferma: {A}, là sopra, non se ne accorge.",
-          "Un vecchio pellicano si accomoda sull'altra metà: {A} gli racconta le sue ferie e dormono spalla a spalla."],
-        perde: ["Di notte i pensionati del villaggio vengono a riprendersi la panchina. Priorità di età: {A} si alza."],
-        ferito: ["Dormire sulle doghe lascia {A} con la schiena a righe, come una bistecca sulla griglia."],
-        male: ["Di notte {A} legge la targa sulla panchina, «Riservata al guardiano dei tramonti», e accetta l'incarico."]
       } },
     "Materasso Bagnato": { tag: "",
       tempesta: {
@@ -4020,21 +2469,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["Tutta la notte sull'umido: {A} si sveglia con il raffreddore e la voce da paperella."],
         male: ["Al mattino sul materasso di {A} è spuntato un prato: innaffiarlo diventa lo scopo della vita."]
       } },
-    "Cartellone Pubblicitario": { tag: "r",
-      tempesta: {
-        ok: ["{A} si ripara dietro il cartellone gigante: vento e pioggia sbattono sul sorriso del dentifricio.",
-          "Il telo del cartellone, staccato a metà, fa da tettoia enorme: {A} ci sta sotto e ci invita pure le capre."],
-        perde: ["Il cartellone fa da vela, spezza i pali e prende il largo con la sua réclame. {A} legge l'ultima riga."],
-        ferito: ["Col temporale si stacca la lettera O del cartellone e rotola addosso a {A}: ginocchio a palla."],
-        male: ["La burrasca scopre il vecchio manifesto sotto: «Resta qui, sei in paradiso». {A} obbedisce."]
-      },
-      notte: {
-        ok: ["Un varano alza il muso, vede al chiaro di luna gli occhi giganti della réclame e arretra. {A} russa dietro.",
-          "Sulla passerella in alto del cartellone, {A} dorme lontano da granchi, marea e cose che strisciano."],
-        perde: ["I gufi fanno dei fari del cartellone il loro condominio e sfrattano {A} a colpi di «uuuh»."],
-        ferito: ["{A} si gira sulla passerella stretta e penzola per le mutande fino all'alba: segno rosso da record."],
-        male: ["Il villaggio dipinge la faccia di {A} sul cartellone: è la mascotte dell'isola e non può più sparire."]
-      } },
     "Foglia di Banano": { tag: "",
       tempesta: {
         ok: ["{A} tiene la foglia di banano sopra la testa come un ombrellone: le gocce scivolano via ai lati.",
@@ -4050,291 +2484,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["La foglia era già casa di un millepiedi: il solletico notturno lascia {A} con la pelle a puntini."],
         male: ["Gli abitanti scambiano l'involtino di foglia con dentro {A} per un piatto tipico, ridono e offrono casa."]
       } },
-    "Cassonetto": { tag: "",
-      tempesta: {
-        ok: ["{A} si tuffa nel cassonetto e chiude il coperchio: la grandine bussa, ma nessuno risponde.",
-          "La strada diventa un fiume e il cassonetto galleggia: {A} usa il coperchio come vela e resta all'asciutto."],
-        perde: ["Le rotelle cedono al vento e il cassonetto rotola giù fino al mare. {A} fa appena in tempo a scappare."],
-        ferito: ["Il coperchio si richiude col vento sulle dita di {A}: ora indica tutto con la mano sbagliata."],
-        male: ["La piena riempie il cassonetto di ogni ben di Dio: {A} apre il mercatino dell'usato e fa affari d'oro."]
-      },
-      notte: {
-        ok: ["Il procione viene a frugare come sempre: {A} salta fuori dal cassonetto col coperchio in testa e lui sviene.",
-          "Chiuso dentro, con la puzza a fare da repellente, {A} è l'unica cosa sull'isola che le zanzare evitano."],
-        perde: ["Il camion dei rifiuti del villaggio passa all'alba e porta via il cassonetto. {A} scende al volo."],
-        ferito: ["{A} dorme sul fondo sopra una lisca secca: puntura sulla chiappa e seduta a metà."],
-        male: ["{A} fa la differenziata per noia al chiaro di luna: gli abitanti, commossi, offrono un posto fisso."]
-      } },
-    "Piscina Gonfiabile": { tag: "",
-      tempesta: {
-        ok: ["{A} capovolge la piscina gonfiabile e ci si mette sotto: un igloo di plastica dove la pioggia rimbalza.",
-          "Arriva la piena: {A} salta nella piscina e galleggia sopra il temporale come in un canotto a pois."],
-        perde: ["Un ramo buca la piscina, che fugge sfiatando per il cielo come un palloncino. {A} resta a guardare."],
-        ferito: ["Il vento sbatte la piscina gonfia contro {A}: faccia rossa da schiaffo di plastica."],
-        male: ["La pioggia riempie la piscina fino al bordo e {A} ci invita il villaggio: nasce il lido, con abbonamenti."]
-      },
-      notte: {
-        ok: ["Un bufalo mette una zampa nella piscina piena, sente il freddo e fa dietrofront: {A} dorme accanto.",
-          "Gonfiata a mezzo, la piscina è un letto rotondo coi bordi alti: {A} ci dorme senza rotolare."],
-        perde: ["Le anatre arrivano a stormo, occupano la piscina e non escono più. {A} si arrende al qua qua."],
-        ferito: ["{A} gonfia la piscina a fiato in piena notte: capogiro, caduta e naso nella sabbia."],
-        male: ["Al mattino ci nuotano tartarughine smarrite: {A} mette su l'asilo e le mamme pagano in frutta."]
-      } },
-    "Bagno Chimico": { tag: "",
-      tempesta: {
-        ok: ["{A} si chiude nel bagno chimico, gira il cartellino rosso e persino il temporale aspetta fuori.",
-          "Il diluvio allaga tutto ma la cabina di plastica galleggia dritta: {A} naviga sul trono senza una goccia."],
-        perde: ["Una raffica rovescia il bagno chimico e lo manda a rotoli per la spiaggia. {A} esce in tempo, per fortuna."],
-        ferito: ["Il vento fa rotolare la cabina con {A} dentro: nausea e bernoccolo, meglio non dire altro."],
-        male: ["La tempesta posa il bagno in cima alla collina, con la porta sul tramonto: {A} non se lo lascia scappare."]
-      },
-      notte: {
-        ok: ["Il cinghiale bussa: {A} urla «C'è gente!» con voce da orco e la coda si scioglie subito.",
-          "Chiusa la porta verde a chiave, {A} fa la nanna sul trono e nessun animale ha il coraggio di entrare."],
-        perde: ["Gli abitanti si caricano il bagno in spalla per la festa del villaggio, dove serve urgente. {A} resta senza."],
-        ferito: ["Dormire seduto col mento sul rotolo regala a {A} un torcicollo che dura tutto il giorno."],
-        male: ["Il villaggio scopre il bagno con la serratura: {A} tiene la chiave e incassa una conchiglia a visita."]
-      } },
-    "Giostra dei Cavalli": { tag: "r",
-      tempesta: {
-        ok: ["{A} si mette al centro, sotto il tendone a punta della giostra: la pioggia cola tutta attorno.",
-          "Il vento fa partire la giostra e il carillon suona: {A} cavalca il temporale salutando. ¦ Un altro giro."],
-        perde: ["La tempesta si porta via i cavalli uno a uno e poi il tendone: a {A} non resta più nessuna giostra."],
-        ferito: ["La giostra gira col ciclone senza freni: {A} scende di sbieco e prende il palo col naso."],
-        male: ["La burrasca rimette in moto la musica: gli abitanti arrivano coi bambini e {A} vende i biglietti."]
-      },
-      notte: {
-        ok: ["Un facocero sale sulla pedana: {A} tira la leva, lui fa tre giri col carillon e scende barcollando.",
-          "Nella carrozza dorata della giostra, con le lucine di lucciole, {A} dorme come in una fiaba."],
-        perde: ["Le capre scoprono la giostra, salgono tutte sullo stesso lato e la ribaltano. {A} raccoglie il cuscino."],
-        ferito: ["{A} dorme con le braccia attorno al palo di un cavallo: al risveglio la guancia ha le strisce a spirale."],
-        male: ["{A} lucida i cavalli e battezza tutti e ventiquattro: ormai non si possono mica abbandonare."]
-      } },
-    "Nido di Gabbiano": { tag: "",
-      tempesta: {
-        ok: ["Mamma gabbiano apre le ali sopra il nido e sotto restano asciutti i pulcini e pure {A}.",
-          "Il nido è incastrato tra due rocce: il vento fischia sopra e {A} si scalda tra le piume."],
-        perde: ["Una raffica prende il nido come un cappello e lo porta via. {A} si aggrappa alla roccia."],
-        ferito: ["Nel temporale il gabbiano, nervoso, becca la punta del naso di {A}: naso rosso a lampadina."],
-        male: ["Passata la pioggia, i pulcini scambiano {A} per la mamma: ora non si può andare via."]
-      },
-      notte: {
-        ok: ["La volpe marina si avvicina: tutti i gabbiani del nido strillano insieme e lei scappa. {A} applaude.",
-          "Sul letto di piume del nido {A} dorme che è una meraviglia, col mare che fa la ninna nanna."],
-        perde: ["Di notte mamma gabbiano sfratta l'ospite: il nido torna suo. {A} passa la notte su uno scoglio."],
-        ferito: ["{A} si addormenta sull'uovo, si sveglia di colpo e fa un salto: schiena contro la roccia."],
-        male: ["{A} vede schiudersi le uova, si commuove e promette di restare finché i pulcini non volano."]
-      } },
-    "Zucca Gigante": { tag: "",
-      tempesta: {
-        ok: ["{A} si infila nella zucca scavata, chiude il coperchio e aspetta il sereno nel profumo di minestra.",
-          "La piena solleva la zucca, che galleggia come una barchetta: dentro {A} non sente una goccia."],
-        perde: ["La pioggia fa marcire la zucca, che si affloscia in una poltiglia. {A} ne esce arancione."],
-        ferito: ["Una raffica fa rotolare la zucca giù dal pendio: {A} ne esce con la testa che gira."],
-        male: ["La pioggia fa germogliare i semi: {A} si ritrova un campo di zucche da curare e non parte."]
-      },
-      notte: {
-        ok: ["Con due buchi per gli occhi e la lanterna dentro, la zucca fa scappare il cinghiale. {A} ride.",
-          "Nella zucca il caldo resta e le zanzare no: {A} dorme nel morbido fino al mattino."],
-        perde: ["Di notte la capra si mangia la zucca a morsi e {A} si sveglia con un solo picciolo in mano."],
-        ferito: ["{A} dorme nella zucca troppo stretta: al mattino ha le ginocchia in bocca e il torcicollo."],
-        male: ["La nonna del villaggio assaggia la zucca e offre a {A} un orto intero da coltivare: si resta."]
-      } },
-    "Cesto della Biancheria": { tag: "",
-      tempesta: {
-        ok: ["{A} si rannicchia nel cesto, si mette il coperchio in testa e la pioggia rimbalza fuori.",
-          "La piena porta a galla il cesto, che fa da barchetta: {A} arriva su uno scoglio senza bagnarsi."],
-        perde: ["Il vento porta via il cesto con tutti i panni. {A} resta con un solo calzino."],
-        ferito: ["Il cesto rotola nel vento con {A} dentro e finisce contro un sasso: bernoccolo."],
-        male: ["Con la pioggia i panni del villaggio puzzano: {A} li stende nel cesto e ottiene un lavoro fisso."]
-      },
-      notte: {
-        ok: ["Un'iguana si affaccia al cesto: {A} chiude il coperchio e lei va a cercarsi un altro letto.",
-          "Tra i panni puliti del cesto {A} dorme al caldo, col coperchio chiuso contro le zanzare."],
-        perde: ["Di notte la scimmia si porta via il cesto pensando sia una culla. {A} resta sui panni."],
-        ferito: ["{A} dorme nel cesto con le gambe fuori: le zanzare le punteggiano fino al ginocchio."],
-        male: ["{A} trova nel cesto un pigiama di seta, si sente in vacanza e i vestiti da viaggio non li rimette."]
-      } },
-    "Letto a Castello Senza Materassi": { tag: "",
-      tempesta: {
-        ok: ["{A} lega un telo al letto a castello: ne esce una tenda a due piani, con sopra la pioggia e sotto il secco.",
-          "La piena arriva, {A} si arrampica sul letto di sopra e sta lassù ad aspettare coi piedi asciutti."],
-        perde: ["La corrente smonta il letto a castello e le assi partono una a una: a {A} resta in mano un piolo."],
-        ferito: ["La scala del letto trema nel vento e {A} scende di schiena: coccige da dimenticare."],
-        male: ["La tempesta porta il letto in una radura: {A} ci attacca le tende, è casa e ci resta."]
-      },
-      notte: {
-        ok: ["Una fila di formiche marcia sotto il letto: {A}, al piano di sopra, le guarda passare e si addormenta.",
-          "{A} riempie le reti di foglie secche, si stende di sopra e dorme lontano da tutto quello che striscia."],
-        perde: ["Di notte una bella coppia di capre occupa tutti e due i piani. {A} dorme per terra."],
-        ferito: ["Senza materasso, sulla schiena di {A} si stampa una griglia così precisa che ci si gioca a tris."],
-        male: ["{A} intreccia un materasso di foglie così comodo che il villaggio ne ordina cento: si resta."]
-      } },
-    "Custodia del Contrabbasso": { tag: "",
-      tempesta: {
-        ok: ["{A} si chiude nella custodia del contrabbasso: la pioggia scivola sopra e dentro c'è il velluto.",
-          "La piena porta la custodia a spasso come una canoa e {A} ci rema dentro fino a un posto alto."],
-        perde: ["L'onda apre la custodia e la trascina al largo, a fare concerti coi pesci. {A} resta a riva."],
-        ferito: ["Il coperchio della custodia si chiude nel vento sul naso di {A}: naso a fiocco."],
-        male: ["La pioggia suona sulla custodia come un tamburo: il villaggio vuole {A} in banda ogni sabato."]
-      },
-      notte: {
-        ok: ["Il cinghiale si avvicina: {A} batte sul fondo della custodia, BUM, e lui scappa come dai botti.",
-          "Foderata di velluto, la custodia chiusa a fessura fa da letto e le zanzare restano fuori: {A} dorme."],
-        perde: ["Di notte il suonatore del villaggio si riprende la custodia e {A} resta per terra."],
-        ferito: ["La custodia è a forma di otto: {A} si sveglia con la schiena a forma di otto pure lei."],
-        male: ["Nella tasca della custodia c'è uno spartito lungo un anno di lezioni: {A} comincia a studiare."]
-      } },
-    "Fontana Asciutta": { tag: "",
-      tempesta: {
-        ok: ["{A} si ripara sotto la coppa di marmo della fontana, che fa da ombrello gigante.",
-          "La pioggia riempie la fontana: {A} fa scorta di acqua da bere per giorni."],
-        perde: ["Il vento rovescia la fontana, che si rompe in tre pezzi. {A} si salva per un pelo."],
-        ferito: ["Nel vento la statua della fontana perde il braccio, che cade sul piede di {A}: si zoppica."],
-        male: ["La fontana torna a zampillare: il villaggio vuole un custode e {A} non ci pensa a partire."]
-      },
-      notte: {
-        ok: ["Di notte si alza un vento gelido: {A} si accuccia nella vasca vuota della fontana e l'aria passa sopra.",
-          "La vasca della fontana fa da culla di pietra: {A} dorme lontano dagli insetti, sotto le stelle."],
-        perde: ["Di notte gli abitanti riaprono l'acqua: la fontana spruzza da ogni parte e {A} scappa."],
-        ferito: ["Il marmo è gelido: {A} si sveglia con il sedere freddo come un ghiacciolo e starnutisce."],
-        male: ["{A} butta una moneta nella fontana e desidera un posto così per vivere: desiderio esaudito."]
-      } },
-    "Igloo di Cubetti di Ghiaccio": { tag: "",
-      tempesta: {
-        ok: ["Il vento gira intorno alla cupola dell'igloo e {A} dentro sta al fresco, senza un alito d'aria.",
-          "Fuori piovono secchiate e l'igloo di cubetti si ricongela: {A} dentro non si bagna."],
-        perde: ["La pioggia calda scioglie l'igloo in una pozzanghera. {A} resta con un solo cubetto in mano."],
-        ferito: ["Un tuono fa crollare due cubetti dal tetto dritti in testa a {A}: bernoccolo freddo."],
-        male: ["Il villaggio scopre i ghiaccioli fatti con l'igloo: {A} serve la fila tutto il giorno e non si libera più."]
-      },
-      notte: {
-        ok: ["Le zanzare non sopportano il freddo: nell'igloo non ne entra una e {A} dorme senza una puntura.",
-          "Mentre fuori si suda, {A} schiaccia un pisolino dentro l'igloo, al fresco."],
-        perde: ["Di notte gli abitanti portano via i cubetti per le bibite della festa. {A} resta in mezzo al prato."],
-        ferito: ["{A} dorme sul ghiaccio senza stuoia e si sveglia con la schiena blu e uno starnuto."],
-        male: ["L'igloo è l'unico posto fresco dell'isola: {A} dorme così bene che al caldo di casa non ci torna."]
-      } },
-    "Casa delle Bambole": { tag: "",
-      tempesta: {
-        ok: ["{A} infila la testa nella casa delle bambole: fuori diluvia, ma la faccia è al riparo.",
-          "La casetta galleggia sulla piena e {A} la tira per il tetto come un salvagente fino a riva."],
-        perde: ["Il vento solleva la casa delle bambole e la fa volare tra le nuvole. {A} saluta le bambole."],
-        ferito: ["La casa delle bambole crolla nel vento sul piede di {A}: una sedia minuscola nel tallone."],
-        male: ["Le bambine del villaggio vedono la casetta e vogliono {A} ogni giorno per il tè delle bambole: si resta."]
-      },
-      notte: {
-        ok: ["Nel buio pesto {A} accende le lucine della casa delle bambole: fanno da abat-jour e la paura passa.",
-          "Il carillon della casetta suona piano e {A} si addormenta lì accanto sotto la tettoia."],
-        perde: ["Di notte le scimmie ladre portano la casetta in cima agli alberi. {A} la guarda dal basso."],
-        ferito: ["{A} si addormenta con la testa sul divano mignolo: al mattino il collo è a zeta."],
-        male: ["{A} ricostruisce di notte la casa delle bambole in grande, con veranda, e ci va ad abitare."]
-      } },
-    "Cartone della Pizza": { tag: "",
-      tempesta: {
-        ok: ["{A} si mette il cartone della pizza in testa come un cappello largo: la faccia non si bagna.",
-          "Il vento porta l'acqua di traverso: {A} usa il cartone della pizza come scudo e passa indenne."],
-        perde: ["Il cartone si inzuppa di pioggia e si sbriciola in mille pezzetti molli. {A} resta senza tetto."],
-        ferito: ["Una raffica fa partire il cartone della pizza come un disco: centra la fronte di {A}."],
-        male: ["Il villaggio trova il cartone e vuole sapere cos'è una pizza: {A} la cucina una volta e non smette più."]
-      },
-      notte: {
-        ok: ["Con il cartone della pizza {A} sventola via le zanzare e si addormenta tra una sventolata e l'altra.",
-          "Di notte viene fame: {A} trova una crosta rimasta nel cartone della pizza, la mangia e si riaddormenta."],
-        perde: ["Di notte la capra divora il cartone, crosta compresa. {A} si sveglia senza tetto e senza pizza."],
-        ferito: ["{A} dorme sul cartone, troppo piccolo: metà sta sulla sabbia e si riempie di punture."],
-        male: ["{A} trova sul cartone l'indirizzo di una pizzeria del villaggio, ci va a lavorare e non torna."]
-      } },
-    "Gabbia del Pappagallo": { tag: "",
-      tempesta: {
-        ok: ["Diluvia e il pappagallo grida «ombrello!», indicando col becco: {A} guarda lì sotto e ne trova uno vero.",
-          "{A} si mette la gabbia in testa a mo' di elmo col telo sopra e passa il temporale all'asciutto."],
-        perde: ["La burrasca porta via la gabbia con lo sportello che sbatte come un saluto. {A} resta con una piuma."],
-        ferito: ["Il vento fa girare la gabbia che pizzica il dito di {A} tra le sbarre."],
-        male: ["Il pappagallo ripete il nome di {A} a tutto il villaggio: ormai sono tutti amici e non si parte più."]
-      },
-      notte: {
-        ok: ["Il cinghiale si avvicina: dalla gabbia il pappagallo urla «al fuoco!» e lui scappa. {A} continua a dormire.",
-          "{A} copre la gabbia col telo, il pappagallo tace e si dorme tutti e due fino all'alba."],
-        perde: ["La scimmia apre la gabbia, ci mette le sue banane e se la porta via. {A} resta a guardare."],
-        ferito: ["{A} si addormenta appoggiato alle sbarre: guancia a strisce da tigre."],
-        male: ["Il pappagallo insegna a {A} la lingua dell'isola: il villaggio offre un posto da interprete e si resta."]
-      } },
-    "Macchina dell'Autoscontro": { tag: "r",
-      tempesta: {
-        ok: ["{A} si mette sotto il tettuccio della macchina dell'autoscontro e gira il volante aspettando il sereno.",
-          "La piena arriva e la macchinina col paraurti di gomma galleggia: {A} arriva a riva senza bagnarsi."],
-        perde: ["Un fulmine colpisce l'asta della macchinina e la fonde. {A} era fuori a lavarsi i piedi."],
-        ferito: ["Il vento spinge la macchinina contro una palma e {A} batte il petto sul volante."],
-        male: ["La pioggia allaga la spiaggia: {A} scopre che la macchinina scivola benissimo e apre una pista."]
-      },
-      notte: {
-        ok: ["Buio pesto: {A} accende i fari della macchinina, ritrova la coperta e si rimette a dormire.",
-          "Sul sedile imbottito della macchinina, col paraurti a proteggere, {A} dorme come in un divano."],
-        perde: ["Di notte la marea si porta la macchinina al largo col volante che gira. {A} dorme altrove."],
-        ferito: ["{A} dorme nel sedile dell'autoscontro, col volante sulla pancia: livido a ciambella."],
-        male: ["{A} insegna gli autoscontri al villaggio: ci sono prenotazioni fino a Natale e non si parte."]
-      } },
-    "Semaforo Spento": { tag: "",
-      tempesta: {
-        ok: ["{A} si lega al palo del semaforo con la cintura e il vento non riesce a portare via nessuno.",
-          "Il semaforo ha la testa grande e la visiera: {A} ci si accuccia sotto e la pioggia cade altrove."],
-        perde: ["Un fulmine taglia il semaforo, che finisce in mare come un pesce di ferro. {A} perde il riparo."],
-        ferito: ["Il vento fa cadere la lente rossa del semaforo dritta sulla testa di {A}."],
-        male: ["La bufera rompe il semaforo: {A} si mette a dirigere il traffico delle capre e il lavoro non finisce più."]
-      },
-      notte: {
-        ok: ["Un cinghiale carica: {A} mette una lucciola nel vetro rosso e lui si blocca di colpo.",
-          "{A} appende al semaforo la zanzariera e sotto ci dorme come in una tenda a palo."],
-        perde: ["Il villaggio si porta il semaforo in piazza mentre {A} russa. Al risveglio c'è solo la base."],
-        ferito: ["{A} dorme appoggiato al palo del semaforo: la schiena ha una riga dritta come un righello."],
-        male: ["Nella scatola delle luci mancano mille lampadine: {A} promette di restare finché il semaforo si riaccende."]
-      } },
-    "Altalena": { tag: "",
-      tempesta: {
-        ok: ["Con due teli sul telaio dell'altalena {A} fa una tenda e ci si dondola dentro senza bagnarsi.",
-          "La piena arriva sotto: {A} si siede sull'altalena alta, alza i piedi e la lascia passare."],
-        perde: ["La burrasca strappa le catene dell'altalena e la porta nella giungla. {A} resta in piedi."],
-        ferito: ["Il vento fa volare il seggiolino, che torna indietro e prende {A} dietro le ginocchia."],
-        male: ["Il vento spinge l'altalena altissima: {A} scopre che si vede il tramonto e non scende più."]
-      },
-      notte: {
-        ok: ["La marea sale fin sotto l'altalena: {A} dorme sul seggiolino alto e non si bagna nemmeno un piede.",
-          "Sull'altalena larga, con la coperta, {A} si culla e dorme lontano da formiche e bestie."],
-        perde: ["Di notte i bambini del villaggio si riprendono l'altalena: serve per la festa. {A} resta a terra."],
-        ferito: ["{A} si addormenta dondolando e cade in avanti: nasata nella sabbia."],
-        male: ["{A} spinge sull'altalena tutti i bambini del villaggio: la fila è infinita e non si può scendere."]
-      } },
-    "Statua del Capitano": { tag: "",
-      tempesta: {
-        ok: ["{A} si ripara dietro la statua del Capitano: il mantello di bronzo ferma vento e acqua.",
-          "Il Capitano ha il cappello largo: {A} si siede sulle sue spalle e la pioggia scivola dietro."],
-        perde: ["La mareggiata stacca la statua, che parte al largo a capitanare i pesci. {A} saluta."],
-        ferito: ["Il vento fa crollare il dito puntato del Capitano sul piede di {A}: ora zoppica."],
-        male: ["La tempesta scopre una mappa del tesoro sotto la statua: {A} comincia a scavare e di partire non parla più."]
-      },
-      notte: {
-        ok: ["Una scimmia ladra arriva piano, vede il Capitano col braccio alzato e scappa. {A} non si sveglia nemmeno.",
-          "{A} si stende ai piedi della statua, sotto il mantello di bronzo: fa da tenda e ripara dal freddo."],
-        perde: ["Di notte il villaggio si riprende la statua per la piazza. {A} si sveglia su un basamento vuoto."],
-        ferito: ["{A} dorme sul basamento di pietra: fianco dolorante e segno delle lettere incise."],
-        male: ["{A} lucida la statua così bene che il villaggio vuole che la lucidi ogni settimana: si resta."]
-      } },
-    "Lavatrice": { tag: "",
-      tempesta: {
-        ok: ["{A} si infila nella lavatrice, chiude l'oblò e guarda la tempesta come un programma delicato.",
-          "{A} si ripara dietro la lavatrice: pesa così tanto che il vento non la sposta di un millimetro."],
-        perde: ["La piena trascina la lavatrice giù per il sentiero e la fa sparire in mare. {A} trasloca."],
-        ferito: ["Il vento sbatte l'oblò della lavatrice sul gomito di {A}: scossa fino alla spalla."],
-        male: ["La pioggia riempie il cestello: il villaggio vuole {A} a fare il bucato con la manovella."]
-      },
-      notte: {
-        ok: ["Le rane fanno un gran baccano: {A} accosta l'oblò della lavatrice, il rumore sparisce e si dorme.",
-          "Nel cestello, con un cuscino e l'oblò socchiuso, {A} dorme al calduccio e le zanzare restano fuori."],
-        perde: ["La marea notturna porta via la lavatrice con l'oblò aperto. {A} si ritrova sull'erba."],
-        ferito: ["{A} dorme nel cestello rotondo: la schiena stamattina fa la curva del tamburo."],
-        male: ["In fondo al cestello {A} trova le chiavi del villaggio: gli abitanti offrono un posto da custode e si resta."]
-      } },
     "Mucchio di Alghe": { tag: "",
       tempesta: {
         ok: ["{A} si seppellisce nel mucchio di alghe fino al collo: il vento ci passa sopra senza spostare un capello.",
@@ -4349,21 +2498,6 @@ window.SG_ASTA_NAUFRAGHI = {
         perde: ["Gli abitanti raccolgono le alghe per l'orto mentre {A} russa: addio letto di alghe."],
         ferito: ["Le alghe pizzicano: al mattino {A} ha bolle rosse dalla testa ai piedi."],
         male: ["La nonna del villaggio scopre che le alghe fanno bella la pelle: {A} resta a fare maschere a tutte."]
-      } },
-    "Rete da Pallavolo": { tag: "",
-      tempesta: {
-        ok: ["{A} stende la rete da pallavolo tra due palme e ci annoda foglie grosse: un tetto che tiene.",
-          "Con l'acqua alta, {A} si aggrappa alla rete ben legata e non si sposta di un passo."],
-        perde: ["Il vento gonfia la rete come una vela e la porta oltre la barriera. {A} resta coi pali."],
-        ferito: ["La rete si stacca nel vento e avvolge {A} come un salame: segni a quadretti sulle braccia."],
-        male: ["Dopo il temporale la squadra del villaggio ha un posto libero a rete: {A} gioca e non smette più."]
-      },
-      notte: {
-        ok: ["Il cinghiale arriva di corsa, finisce nella rete tesa e rimbalza indietro. {A} si gira e dorme.",
-          "{A} annoda la rete tra due alberi e fa un'amaca a buchi: fresca e lontana da terra."],
-        perde: ["Di notte la capra mastica la rete, nodo dopo nodo. {A} si sveglia per terra con due pali."],
-        ferito: ["{A} dorme sull'amaca di rete e al mattino ha la faccia a rombi."],
-        male: ["{A} schiaccia il punto decisivo: la squadra del villaggio non vuole più giocare con altri."]
       } },
 
     // ---------------- 🧑‍🤝‍🧑 IL COMPAGNO ----------------
@@ -4547,36 +2681,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["La nuotatrice schizza il capo con un tuffo e l'onda investe {A}: acqua nel naso per tre ore."],
         male: ["La nuotatrice perde col nonno e promette lezioni a vita. {A} porta gli asciugamani: non si parte più."]
       } },
-    "Interprete di Nove Lingue": { tag: "",
-      malanno: {
-        ok: ["L'interprete chiede aiuto in nove lingue, risponde un granchio e indica l'aloe. {A} guarisce.",
-          "Febbre alta, {A} parla a vanvera: l'interprete traduce «voglio un ghiacciolo» e trova un cocco freddo."],
-        scappa: ["L'interprete incontra un pappagallo che parla una decima lingua e vuole un corso. Lascia {A} a gesti."],
-        ferito: ["L'interprete traduce a {A} il consiglio del granchio: «Siediti lì». Lì c'era il riccio. ¦ Tradotto bene."],
-        male: ["L'interprete traduce il regolamento: «Chi ha mal di pancia resta per sempre». {A} ha mal di pancia."]
-      },
-      indigeni: {
-        ok: ["L'interprete ascolta il capo, poi spiega: vuole solo sapere se {A} fa la differenziata. «Certo.» Festa.",
-          "Un nonno brontola: l'interprete lo calma parlando in dialetto. A {A} arriva il piatto della domenica."],
-        scappa: ["Il villaggio assume l'interprete per l'ufficio turistico. {A} ora prende l'appuntamento per parlarle."],
-        ferito: ["L'interprete insegna il saluto locale a {A}: due colpi di testa. Il capo ha la testa di marmo."],
-        male: ["L'interprete traduce male «ci salutiamo» con «restiamo per sempre». Il capo abbraccia {A}. Ormai è detto."]
-      } },
-    "Antropologa": { tag: "",
-      malanno: {
-        ok: ["L'antropologa ricorda un rimedio dell'isola, foglia sotto il cappello: il mal di testa di {A} evapora.",
-          "L'antropologa intervista il mal di testa di {A} così a lungo che si annoia e se ne va."],
-        scappa: ["L'antropologa trova una leggenda mai registrata e segue la nonna che la racconta. Ciao {A}."],
-        ferito: ["L'antropologa prova su {A} un rito di guarigione letto in un libro. Era la pagina della ceretta."],
-        male: ["L'antropologa fa di {A} il suo caso di studio, a vita. E il caso si studia solo sull'isola."]
-      },
-      indigeni: {
-        ok: ["L'antropologa conosce il saluto giusto: il capo sorride, dice «finalmente», e offre a {A} la torta.",
-          "Il capo racconta le regole del condominio e l'antropologa lo ascolta rapita. {A} è ospite di riguardo."],
-        scappa: ["L'antropologa decide di vivere tre anni al villaggio. Prende il taccuino, e {A} non compare più."],
-        ferito: ["L'antropologa spinge {A} a partecipare al rito della noce in testa: bernoccolo di cultura."],
-        male: ["L'antropologa dichiara che {A} fa parte della tribù per tradizione. La tradizione è restare."]
-      } },
     "Ingegnera Edile": { tag: "",
       malanno: {
         ok: ["L'ingegnera fa i calcoli e scopre che {A} ha preso troppo sole: costruisce una tettoia e il male passa.",
@@ -4606,21 +2710,6 @@ window.SG_ASTA_NAUFRAGHI = {
         scappa: ["Il villaggio lo nomina pescatore di perle ufficiale. L'apneista sorride, va giù e saluta {A}."],
         ferito: ["L'apneista risale di colpo sotto l'amaca di {A} e la ribalta: capocciata sul cocco."],
         male: ["L'apneista scommette col capo che {A} impara ad andare in apnea. Il corso dura una vita."]
-      } },
-    "Figlia del Capo Villaggio": { tag: "",
-      malanno: {
-        ok: ["La figlia del capo porta la ricetta della nonna: un succo che sa di calzino. {A} si rialza subito.",
-          "La figlia del capo fischia e arriva la zia, campionessa di ricci: il piede di {A} è come nuovo."],
-        scappa: ["La figlia del capo sente il corno del torneo di canoa: «Vado!» E la canoa non la riporta più da {A}."],
-        ferito: ["La figlia del capo spalma su {A} l'unguento di famiglia. Guarisce tutto, ma il naso diventa verde."],
-        male: ["La figlia del capo dice a papà che {A} è convalescente. Papà offre la capanna accanto. Contratto a vita."]
-      },
-      indigeni: {
-        ok: ["Alla visita, la figlia del capo sussurra le risposte e {A} passa l'esame di condominio a pieni voti.",
-          "La figlia del capo presenta {A} a papà: «Ha portato il cocco.» Si apre la festa, col bis."],
-        scappa: ["La nonna richiama la figlia del capo per la cena di famiglia. {A} aspetta fuori: la cena è lunga."],
-        ferito: ["La figlia del capo insegna a {A} il saluto di famiglia, testa contro testa: bernoccolo di benvenuto."],
-        male: ["La figlia del capo fa dare a {A} la cittadinanza a vita. Papà firma. ¦ Inutile discutere."]
       } },
     "Veterinaria di Animali Esotici": { tag: "",
       malanno: {
@@ -4802,21 +2891,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["L'inventore mostra al capo il solletico-meccanico su {A}: mezz'ora di risate e costole indolenzite."],
         male: ["L'inventore vende al capo un rubinetto di bambù garantito a vita: a ripararlo dovrà restare {A}."]
       } },
-    "Ambasciatrice": { tag: "",
-      malanno: {
-        ok: ["L'ambasciatrice apre trattative col mal di pancia di {A}, offre una banana e strappa la resa in un'ora.",
-          "Colpo di sole: l'ambasciatrice ottiene in prestito l'ombrello del capo e sotto quello {A} torna in forma."],
-        scappa: ["L'ambasciatrice riceve un invito dall'isola di fronte, fa la valigia di foglie e lascia a {A} un inchino."],
-        ferito: ["L'ambasciatrice firma una tregua con le zanzare: fuori dall'accordo resta la faccia di {A}, ora a pois."],
-        male: ["L'ambasciatrice negozia la guarigione di {A} con un guaritore: il prezzo è restare sull'isola. Firmato."]
-      },
-      indigeni: {
-        ok: ["Il capo vuole che gli ospiti facciano il bucato: l'ambasciatrice tratta e a {A} non tocca neanche un calzino.",
-          "A cena arriva un piatto di larve: l'ambasciatrice elogia la cuoca e scambia il piatto di {A} con frutta."],
-        scappa: ["L'ambasciatrice diventa mediatrice per le liti di condominio del villaggio: {A} perde la sua diplomatica."],
-        ferito: ["L'ambasciatrice insegna a {A} l'inchino del protocollo davanti al capo, fino a terra: colpo della strega."],
-        male: ["Per fare pace col capo l'ambasciatrice gli promette {A} come ospite fisso. La pace dura, l'ospite pure."]
-      } },
     "Erborista": { tag: "",
       malanno: {
         ok: ["L'erborista pesta una radice verde e la spalma sulla scottatura di {A}: rossore via, profumo di menta.",
@@ -4846,21 +2920,6 @@ window.SG_ASTA_NAUFRAGHI = {
         scappa: ["Il villaggio vuole un capo della protezione civile. Il soccorritore si mette il casco e abbandona {A}."],
         ferito: ["Il soccorritore mostra ai bambini un salvataggio usando {A}: tira la corda troppo forte, botta sulla palma."],
         male: ["Il soccorritore fa al capo il piano di emergenza: {A} è la sentinella fissa sulla torre. Turno infinito."]
-      } },
-    "Elefante": { tag: "r",
-      malanno: {
-        ok: ["L'elefante riempie la proboscide al torrente e fa la doccia a {A}: colpo di sole lavato via.",
-          "Con la febbre {A} trema: l'elefante fa da stufa e da ventaglio con le orecchie, a turno, fino all'alba."],
-        scappa: ["L'elefante sente barrire dall'altra parte dell'isola, arrossisce e va. A {A} resta una bella impronta."],
-        ferito: ["L'elefante cura la puntura di {A} con un tocco delicatissimo di proboscide. Delicatissimo: livido a timbro."],
-        male: ["L'elefante si sdraia davanti alla capanna con la proboscide sui piedi di {A}. Alzarlo non si può: si resta."]
-      },
-      indigeni: {
-        ok: ["Un tronco blocca la strada del villaggio: l'elefante lo sposta con la proboscide. Cena offerta a {A}.",
-          "Torneo del villaggio: l'elefante fa canestro con un melone nella cesta della frutta. A {A} va il premio."],
-        scappa: ["Posto di annaffiatore nell'orto del villaggio, banane illimitate: l'elefante accetta e dimentica {A}."],
-        ferito: ["L'elefante saluta il capo con uno starnuto allegro: {A} vola nella siepe e ne esce con la schiena a righe."],
-        male: ["L'elefante mangia il tetto del capo: {A} deve rifarlo di foglie, lui lo rimangia, e non si parte più."]
       } },
     "Speleologa": { tag: "",
       malanno: {
@@ -4922,21 +2981,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["Il falegname fa provare al capo la sedia nuova. Prima la prova {A}: crolla, e il fondoschiena si ammacca."],
         male: ["Il falegname incolla la sedia del capo e dice a {A} di tenerla ferma finché asciuga. La colla ci mette anni."]
       } },
-    "Apicoltore": { tag: "",
-      malanno: {
-        ok: ["Mal di gola: l'apicoltore porta un favo di miele selvatico e {A} torna a parlare, e anche troppo.",
-          "Scottatura: l'apicoltore spalma cera d'api e miele. La pelle di {A} guarisce e profuma di merenda."],
-        scappa: ["Passa uno sciame con la regina: l'apicoltore molla il termometro di {A} e gli corre dietro nella giungla."],
-        ferito: ["Per il raffreddore l'apicoltore va a prendere il miele: le api lo seguono e pungono il naso di {A}."],
-        male: ["L'apicoltore dice che il mal di testa passa con un anno di miele, preso sul posto. {A} disdice il rientro."]
-      },
-      indigeni: {
-        ok: ["Uno sciame occupa la capanna del capo: l'apicoltore lo trasloca con calma e {A} riceve la cena del grazie.",
-          "Gli abitanti fanno assaggiare i loro dolci: l'apicoltore aggiunge il miele e {A} si gode la festa."],
-        scappa: ["Il villaggio ha cento alveari senza padrone: l'apicoltore si mette il velo e molla {A} sul sentiero."],
-        ferito: ["L'apicoltore presenta le sue api al capo facendole posare su {A}: una sbaglia e punge il labbro."],
-        male: ["L'apicoltore vende al capo un alveare a rate, con {A} come garanzia. La prima rata scade tra vent'anni."]
-      } },
     "Vigile del Fuoco": { tag: "r",
       malanno: {
         ok: ["Scottatura da sole: il vigile del fuoco innaffia {A} con una canna di bambù finché il rossore se ne va.",
@@ -4996,21 +3040,6 @@ window.SG_ASTA_NAUFRAGHI = {
         scappa: ["Il capo offre un divano, una ciotola e una cagnolina. Il cane ci pensa un attimo e saluta {A} con la coda."],
         ferito: ["Il cane crede che {A} al ballo del villaggio sia in pericolo e tira via per la manica: lividi sul braccio."],
         male: ["Il cane sotterra la pergamena del capo col permesso di partenza. Il capo non la riscrive: {A} resta."]
-      } },
-    "Astronauta in Vacanza": { tag: "",
-      malanno: {
-        ok: ["Mal di testa: l'astronauta fa respirare {A} come in navicella, piano e a tempo. Il dolore va in orbita.",
-          "Riccio nel piede: l'astronauta fa galleggiare {A} in mare «a gravità zero» e le spine si sfilano da sole."],
-        scappa: ["Mentre {A} ha la febbre, l'astronauta vede cadere una stella, dice «è lavoro» e parte a cercarla."],
-        ferito: ["Per il mal di schiena l'astronauta fa fare a {A} il razzo, a testa in giù: ora gira anche la testa."],
-        male: ["L'astronauta mette {A} in quarantena spaziale per il raffreddore: dura come un viaggio su Marte, due anni."]
-      },
-      indigeni: {
-        ok: ["L'astronauta racconta al villaggio com'è la Terra vista da su: tutti a bocca aperta e a {A} il posto buono.",
-          "Il capo chiede se piove domani: l'astronauta legge le nuvole, ci azzecca e {A} riceve un cesto di mango."],
-        scappa: ["Il villaggio fa un razzo di bambù per la festa: l'astronauta lo fa partire davvero e molla {A} a terra."],
-        ferito: ["L'astronauta mostra al capo la centrifuga facendo girare {A} sull'amaca: nausea fino a sera."],
-        male: ["L'astronauta dice al capo che {A} è un alieno. Il capo vuole studiare la creatura per almeno dieci anni."]
       } },
     "Fabbro": { tag: "",
       malanno: {
@@ -5207,21 +3236,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["La suora dà a {A} la campana del villaggio da suonare: la corda tira su, braccio allungato."],
         male: ["La suora promette al capo che {A} curerà l'orto per sempre. Una promessa di suora non si discute."]
       } },
-    "Commercialista": { tag: "",
-      malanno: {
-        ok: ["Il commercialista fa il bilancio: troppo cocco e zero acqua. Due conchiglie d'acqua e {A} torna in attivo.",
-          "Il commercialista conta le spine del riccio nel piede di {A}, le toglie una a una e chiude il conto."],
-        scappa: ["Il commercialista scopre che qui nessuno ha mai pagato le tasse e corre via. {A} resta col bilancio a metà."],
-        ferito: ["Il commercialista mette in fronte a {A} la ricevuta del 2019 come pezza fredda: resta stampata."],
-        male: ["Il commercialista calcola che il viaggio di ritorno costa troppo: {A} resta, è deducibile."]
-      },
-      indigeni: {
-        ok: ["Il capo ha un registro di cocchi in disordine: il commercialista lo sistema e {A} mangia a gratis.",
-          "Il commercialista trova al comitato feste tre galline non dichiarate. Ringraziano: {A} ha il bonus uova."],
-        scappa: ["Il villaggio apre l'ufficio tributi. Il commercialista non resiste al timbro e saluta {A}."],
-        ferito: ["Il commercialista fa pagare a {A} la tassa d'ingresso al villaggio in saltelli: polpacci di legno."],
-        male: ["Il commercialista fa firmare a {A} quella che crede una ricevuta. Era la residenza a vita."]
-      } },
     "Cane di Bordo": { tag: "r",
       malanno: {
         ok: ["Il cane lecca la fronte di {A} fino alla guarigione e poi ringhia al sole.",
@@ -5236,36 +3250,6 @@ window.SG_ASTA_NAUFRAGHI = {
         scappa: ["I bambini del villaggio lo coccolano in quattordici. Il cane trasloca e abbaia a {A} come a un estraneo."],
         ferito: ["Il cane ruba il cosciotto del capo e scappa tra le gambe di {A}: capitombolo davanti a tutti."],
         male: ["Il cane fa la pipì sulla statua del villaggio. Per pagare il danno, {A} lucida la statua a vita."]
-      } },
-    "Professoressa di Latino": { tag: "",
-      malanno: {
-        ok: ["La professoressa prescrive in latino riposo e acqua. {A} non capisce nulla, obbedisce e guarisce.",
-          "La professoressa legge a {A} la quinta declinazione: in tre minuti dorme e si sveglia in salute."],
-        scappa: ["La professoressa trova un'iscrizione su una pietra e ci passa la vita. A {A} lascia i compiti."],
-        ferito: ["La professoressa interroga {A} durante il mal di testa: ablativo assoluto. Il male raddoppia."],
-        male: ["La professoressa mette a {A} un debito di latino da recuperare. Sull'isola non si parte se non si passa."]
-      },
-      indigeni: {
-        ok: ["Il capo cita un proverbio, la professoressa lo corregge con garbo. Il capo ride: {A} è a cena.",
-          "La professoressa fa lezione al comitato feste: tutti prendono appunti e a {A} danno la torta."],
-        scappa: ["Il villaggio apre la scuola serale e la vuole preside. Lei parte col registro e {A} salta l'esame."],
-        ferito: ["La professoressa fa recitare a {A} il saluto in latino inginocchiandosi sui sassi: ginocchia a mappa."],
-        male: ["La professoressa boccia {A} davanti al capo: ripetere l'anno. L'anno si ripete sull'isola. Sempre."]
-      } },
-    "Fioraio": { tag: "",
-      malanno: {
-        ok: ["Il fioraio fa un impacco di petali di ibisco: {A} profuma di bouquet e la puntura sparisce.",
-          "Il fioraio infila un mazzo enorme sotto il naso di {A}: il raffreddore si arrende, stavolta davvero."],
-        scappa: ["Il fioraio trova una valle di orchidee e non esce più. A {A} arriva un petalo con scritto «non chiamare»."],
-        ferito: ["Il fioraio decora la fronte di {A} con fiori che pungono: faccia a puntini rossi."],
-        male: ["Il fioraio affida a {A} l'annaffiatoio della valle: si parte quando fiorisce tutta. ¦ Mai."]
-      },
-      indigeni: {
-        ok: ["Il fioraio porge alla nonna del capo un bouquet di foglie: la nonna si commuove e {A} mangia.",
-          "Il villaggio ha un matrimonio senza fiori: il fioraio salva la festa e {A} mangia la torta."],
-        scappa: ["Il capo lo nomina giardiniere delle cerimonie. Il fioraio prende le cesoie e saluta {A} da lontano."],
-        ferito: ["Il fioraio fa annusare a {A} il fiore del capo: polline e starnuto che scuote tutto il villaggio."],
-        male: ["Il fioraio intreccia a {A} una corona di fiori: nel villaggio vuol dire «resto per sempre»."]
       } },
     "Parrucchiera": { tag: "",
       malanno: {
@@ -5327,36 +3311,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["L'hostess passa col carrello delle banane del capo e sbatte contro {A}: gomito fulminato."],
         male: ["L'hostess registra {A} sul modulo del villaggio come passeggero in transito eterno."]
       } },
-    "Architetto di Interni": { tag: "",
-      malanno: {
-        ok: ["L'architetto dice che il mal di testa è colpa dell'arredo: sposta un sasso, una palma, e {A} sta bene.",
-          "L'architetto crea per {A} un angolo relax con conchiglie beige. Tanta calma che la febbre se ne va."],
-        scappa: ["L'architetto trova il palazzo del capo: «Tutto da rifare.» Entra e non esce. {A} resta nel beige."],
-        ferito: ["L'architetto appende sopra {A} un lampadario di conchiglie. Si stacca. Bernoccolo di design."],
-        male: ["L'architetto arreda la capanna di {A} così bene che casa, al confronto, è una sala d'attesa. ¦ Disdetta."]
-      },
-      indigeni: {
-        ok: ["L'architetto suggerisce al capo una tenda color sabbia. Il capo piange di gioia e invita {A}.",
-          "La casa della nonna era un caos: l'architetto fa spazio al divano e {A} riceve le polpette."],
-        scappa: ["Il villaggio le chiede di rifare la sala riunioni. L'architetto prende un anno sabbatico. {A} saluta."],
-        ferito: ["L'architetto dà a {A} da reggere una mensola di pietra per la cena. Regge due ore: braccia bloccate."],
-        male: ["L'architetto regala {A} al salotto del capo: «Ci sta benissimo». Da lì non si sposta più nessuno."]
-      } },
-    "Fotografa di Matrimoni": { tag: "",
-      malanno: {
-        ok: ["La fotografa dice «Sorridi!» così tante volte che {A} si distrae e non sente più il riccio.",
-          "La fotografa usa il riflettore per fare ombra su {A}: luce perfetta e colpo di sole sparito."],
-        scappa: ["La fotografa vede un tramonto da copertina e ci cammina dentro. {A} non la trova nello scatto."],
-        ferito: ["La fotografa fa posare {A} sugli scogli «da copertina» per un'ora: schiena piena di bolli."],
-        male: ["La fotografa fa un album intero di {A} felice sull'isola. Guardandolo nessuno vuole partire."]
-      },
-      indigeni: {
-        ok: ["La fotografa fa al capo il ritratto di famiglia: il capo lo appende e invita {A} a pranzo.",
-          "La nonna si vede bella in foto come mai: piange di gioia e regala a {A} il suo sformato."],
-        scappa: ["Al villaggio ci sono quattro matrimoni alla settimana. La fotografa firma e non chiama più {A}."],
-        ferito: ["La fotografa fa arrampicare {A} su una palma per l'inquadratura dall'alto: atterraggio brusco."],
-        male: ["La fotografa promette al villaggio tutti i matrimoni, con {A} che regge il telo. ¦ E non lo può posare."]
-      } },
     "Scimmia Cappuccina": { tag: "r",
       malanno: {
         ok: ["La scimmia cerca pidocchi inesistenti sulla testa di {A} con tanto amore che il mal di testa passa.",
@@ -5386,21 +3340,6 @@ window.SG_ASTA_NAUFRAGHI = {
         scappa: ["Il villaggio apre la sua prima pizzeria: il pizzaiolo ci va e a {A} lascia la mezza margherita."],
         ferito: ["Il pizzaiolo passa a {A} la pala del forno, bollente dalla parte sbagliata: palmo a focaccia."],
         male: ["Il pizzaiolo assume {A} come fattorino in canoa. Consegne ogni sera, da qui all'eternità."]
-      } },
-    "Mimo": { tag: "",
-      malanno: {
-        ok: ["Il mimo fa il pediatra senza parlare: mima un impacco, {A} lo fa davvero e il male passa.",
-          "Il mimo mima una pioggia fresca così bene che {A} si raffredda e la febbre scende. Arte pura."],
-        scappa: ["Il mimo resta chiuso in una scatola invisibile e si allontana senza voltarsi. {A} non la trova."],
-        ferito: ["Il mimo cura il mal di schiena mimando una fune: {A} la tira davvero. Ora la schiena è a punto interrogativo."],
-        male: ["Alla domanda «restiamo qui per sempre?» il mimo alza le spalle. {A} lo prende per un sì e disfa le valigie."]
-      },
-      indigeni: {
-        ok: ["Gli abitanti non capiscono la lingua, ma il mimo sì: recita «mal di cocco» e il capo offre il pranzo a {A}.",
-          "La nonna del villaggio ride così tanto del mimo che regala a {A} il suo ricettario."],
-        scappa: ["Il teatro muto del villaggio cerca un protagonista: il mimo annuisce e {A} applaude in silenzio."],
-        ferito: ["Il mimo mima un tiro alla fune e {A} ci mette l'anima: vola nel cespuglio delle ortiche."],
-        male: ["Il mimo dice di no a gesti, il capo capisce sì: a {A} consegnano la tessera di abitante a vita."]
       } },
     "Maestra d'Asilo": { tag: "",
       malanno: {
@@ -5432,36 +3371,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["La coppia fa lanciare il bouquet al villaggio: finisce in faccia a {A}. Naso tra le spine."],
         male: ["La coppia si sposa al villaggio e {A} fa da testimone: qui le feste durano undici anni. ¦ Rinnovabili."]
       } },
-    "Guida del Museo": { tag: "",
-      malanno: {
-        ok: ["La guida del museo racconta il riccio dai tempi di Roma: la spina di {A} esce per la noia.",
-          "La guida indica: «Qui abbiamo un aloe del primo periodo.» La spalma su {A} e il bruciore passa."],
-        scappa: ["La guida trova una statua di granchio del 1700 e ci resta davanti in contemplazione. Ciao {A}."],
-        ferito: ["La guida trascina {A} col mal di schiena: «E questo è un sasso». Quaranta sassi, schiena a virgola."],
-        male: ["La guida del museo inizia il giro dell'isola con {A}. Dopo un anno sono alla sala due, di quattrocento."]
-      },
-      indigeni: {
-        ok: ["La guida fa la visita al villaggio come fosse il Louvre: gli abitanti si gonfiano e {A} pranza.",
-          "Il capo mostra la sua collezione di conchiglie, la guida dà a ognuna un secolo. {A} cena gratis."],
-        scappa: ["Il villaggio apre un museo di ciabatte smarrite dei turisti. La guida diventa direttrice. Ciao {A}."],
-        ferito: ["La guida indica al capo «un antico utensile» in volo: era il mestolo della nonna. Bernoccolo per {A}."],
-        male: ["La guida dichiara {A} un reperto che non si può spostare. Il villaggio mette il cordone e stacca i biglietti."]
-      } },
-    "Vigile Urbano": { tag: "r",
-      malanno: {
-        ok: ["Il vigile multa il sole per eccesso di velocità e copre {A} con la paletta. Colpo di sole sconfitto.",
-          "Il vigile fischia al granchio col pizzico, fa sgomberare il piede di {A} e il male sparisce."],
-        scappa: ["Il vigile scopre un ingorgo di canoe: deve dirigerlo. Lascia {A} col fischietto in mano."],
-        ferito: ["Il vigile dirige il traffico accanto a {A} che sta male: la paletta finisce sul naso. Stop al naso."],
-        male: ["Il vigile trova il permesso di soggiorno scaduto di {A} e lo rinnova a vita. Firmato e timbrato."]
-      },
-      indigeni: {
-        ok: ["Gli abitanti hanno il traffico di tartarughe nel caos: il vigile lo sblocca e {A} è ospite d'onore.",
-          "Il vigile fischia un capo che parcheggia la canoa in divieto. Il capo ride, paga in manghi a {A}."],
-        scappa: ["Il capo nomina il vigile comandante della polizia del villaggio. {A} resta a piedi."],
-        ferito: ["Il vigile multa la nonna del capo. La nonna ha il mestolo veloce e {A} è nel mezzo: bernoccolo."],
-        male: ["Il vigile multa {A} per «sosta vietata sulla spiaggia»: la pena è restare finché paga. Mai."]
-      } },
     "Sarta": { tag: "",
       malanno: {
         ok: ["La sarta cuce in due minuti un cappello di foglie su misura per {A}: il colpo di sole fila via.",
@@ -5492,36 +3401,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["Il barista fa il numero del tappo volante davanti al capo: il tappo di cocco becca la fronte di {A}."],
         male: ["Il barista fa credito a tutto il villaggio e mette {A} a riscuotere. Non pagherà mai nessuno: si resta."]
       } },
-    "Detective Privato": { tag: "",
-      malanno: {
-        ok: ["Il detective studia il prurito di {A}, trova il colpevole, un cespuglio, e lo fa mettere in quarantena.",
-          "Interrogata a lungo, la pancia di {A} confessa: è stato un mango acerbo. Il mango finisce agli arresti."],
-        scappa: ["Il detective vede un'impronta sospetta, molla a metà la cura di {A} e la segue nella giungla. Sparito."],
-        ferito: ["Il detective ricostruisce l'incidente del riccio con {A} come controfigura: ora i piedi bucati sono due."],
-        male: ["Il detective dimostra che il raffreddore di {A} nasce dai viaggi: vietato viaggiare. Caso chiuso, si resta."]
-      },
-      indigeni: {
-        ok: ["Sparita la torta del capo: il detective trova le briciole sulla barba del colpevole. Premio a {A}.",
-          "Il capo ha perso gli occhiali: il detective gli indica la testa. Stupore generale, e pranzo offerto a {A}."],
-        scappa: ["Il villaggio ha un mistero da anni, chi mangia le uova. Il detective apre il caso e molla {A}."],
-        ferito: ["Il detective rifà il furto davanti al capo: {A} recita la parte del ladro, cade dal ramo e batte il gomito."],
-        male: ["Il detective accusa a torto la nonna del capo: per scusarsi {A} dovrà farle la spesa per sempre."]
-      } },
-    "Portinaia": { tag: "",
-      malanno: {
-        ok: ["La portinaia sa già della scottatura di {A} dai pettegolezzi e arriva con l'aloe prima di essere chiamata.",
-          "Febbre: la portinaia racconta chi litiga con chi al villaggio finché {A} suda, si distrae e guarisce."],
-        scappa: ["Al villaggio ci sono quaranta capanne senza portinaia: lei prende le chiavi e {A} resta senza pettegolezzi."],
-        ferito: ["La portinaia cura il mal di schiena di {A} battendo forte come sul tappeto. La schiena ora fa nuvolette."],
-        male: ["La portinaia segna {A} nel registro dei residenti: senza la sua firma nessuno esce. E lei non firma."]
-      },
-      indigeni: {
-        ok: ["Gli abitanti vengono in visita: la portinaia suggerisce tutti i nomi e {A} fa un figurone.",
-          "La portinaia scopre che il capo ha i panni stesi fuori orario e tace in cambio di un cesto di frutta per {A}."],
-        scappa: ["Il villaggio le affida il portone della festa: lei non si muove più di lì e a {A} chiede pure i documenti."],
-        ferito: ["La portinaia spazza fuori i visitatori con la scopa, centrando il sedere di {A}: seduta impossibile."],
-        male: ["La portinaia consegna al capo il modulo di residenza di {A}, già firmato da lei: ora si resta."]
-      } },
     "Idraulico": { tag: "",
       malanno: {
         ok: ["Colpo di sole? L'idraulico devia il ruscello con due canne e {A} si rimette sotto la doccia nuova.",
@@ -5536,81 +3415,6 @@ window.SG_ASTA_NAUFRAGHI = {
         scappa: ["Il villaggio vuole le docce calde al sole. L'idraulico prende i tubi di bambù e saluta {A} col pollice."],
         ferito: ["L'idraulico collauda la nuova doccia con sotto {A}: getto gelato dritto nell'orecchio. Si sente a metà."],
         male: ["L'idraulico allaga l'orto del capo: ormai è una risaia e {A} la coltiva. Tre raccolti l'anno."]
-      } },
-    "Tassista": { tag: "r",
-      malanno: {
-        ok: ["Puntura di medusa: il tassista si mette {A} sulle spalle e corre al ruscello. «Tariffa notturna.»",
-          "Mal di testa: il tassista racconta il traffico di casa finché {A} rivaluta l'isola e il dolore sparisce."],
-        scappa: ["Il tassista vede una piroga senza autista, mette la mano sul remo e parte per la corsa della vita. Ciao, {A}."],
-        ferito: ["Il tassista prende una buca con la carriola-ambulanza e {A} atterra male: schiena a fisarmonica."],
-        male: ["Il tassista porta {A} dal guaritore per la scorciatoia: si perdono in un posto bellissimo, e lì restano."]
-      },
-      indigeni: {
-        ok: ["Il tassista porta il capo al torneo con la carriola in due minuti netti: a {A} spetta la prima fila.",
-          "A cena il tassista parla di calcio col capo e sono d'accordo su tutto. Al tavolo {A} mangia il triplo."],
-        scappa: ["Gli abitanti regalano al tassista una portantina: «Libero!», grida, e parte senza caricare {A}."],
-        ferito: ["Il tassista guida la carriola tra le capanne per impressionare il capo, con {A} dentro: livido sul ginocchio."],
-        male: ["Nessuno paga la corsa al tassista: gira il conto a {A}, che per saldarlo dovrà zappare qui per anni."]
-      } },
-    "Arbitro di Calcio": { tag: "r",
-      malanno: {
-        ok: ["{A} ha il mal di pancia: l'arbitro fischia, mostra il rosso al cocco di troppo e il dolore esce dal campo.",
-          "{A} barcolla per il sole: l'arbitro fischia il time-out, ombra obbligatoria, e si riparte in forma."],
-        scappa: ["C'è una partita senza arbitro sulla spiaggia lontana: fischietto in bocca, corre via e {A} resta in panchina."],
-        ferito: ["L'arbitro misura la distanza della barriera contando su {A}: nove passi e un pestone sul piede."],
-        male: ["L'arbitro espelle {A} dalle partenze per simulazione di raffreddore. Ricorso respinto, si resta sull'isola."]
-      },
-      indigeni: {
-        ok: ["Al torneo di noci il capo bara: l'arbitro non ci casca e il villaggio, ammirato, offre a {A} la cena.",
-          "Lite di condominio tra due capanne: l'arbitro fischia, assegna la punizione e a {A} regalano una sedia."],
-        scappa: ["Al capo serve un arbitro fisso: lui accetta al volo e saluta {A} sventolando il cartellino."],
-        ferito: ["L'arbitro fischia il fuorigioco del capo proprio nell'orecchio di {A}: per giorni fa «fiii»."],
-        male: ["L'arbitro fa perdere il capo, che per vendetta mette {A} a raccattare palloni in un campionato infinito."]
-      } },
-    "Bibliotecaria": { tag: "",
-      malanno: {
-        ok: ["La bibliotecaria sfoglia il manuale scampato al naufragio, trova il rimedio per le punture e {A} guarisce.",
-          "Febbre: la bibliotecaria sussurra un romanzo, zittisce la giungla intera e {A} dorme fino a guarire."],
-        scappa: ["La bibliotecaria trova una grotta di vecchi registri di marinai e ci entra «per un capitolo». Addio, {A}."],
-        ferito: ["La bibliotecaria zittisce i lamenti di {A} con un dito sulle labbra così deciso che resta il livido."],
-        male: ["La bibliotecaria presta a {A} un libro da finire prima di partire. Il libro non finisce mai. ¦ Multe salate."]
-      },
-      indigeni: {
-        ok: ["Il capo ha perso la ricetta della festa: la bibliotecaria la ricorda per filo e per segno. Bis per {A}.",
-          "La bibliotecaria legge una fiaba ai bambini del villaggio, tutti zitti. Le mamme portano a {A} la torta."],
-        scappa: ["Il villaggio le offre la prima biblioteca di foglie: lei si mette gli occhiali e di {A} si scorda."],
-        ferito: ["La bibliotecaria fa catalogare a {A} le conchiglie del capo per materia: schiena curva a punto interrogativo."],
-        male: ["La bibliotecaria iscrive {A} come unico aiuto per l'archivio del villaggio, che ha tre secoli di arretrato."]
-      } },
-    "Attore di Telenovele": { tag: "",
-      malanno: {
-        ok: ["L'attore recita «non lasciarmi, amore mio» davanti al mal di pancia di {A}, che dal ridere guarisce subito.",
-          "Puntura sul naso: l'attore stende l'aloe con sospiri da ultima puntata, e il naso di {A} torna perfetto."],
-        scappa: ["Gli abitanti piangono per una sua scena: l'attore va a recitarne un'altra e pianta {A} a metà febbre."],
-        ferito: ["L'attore prova su {A} uno schiaffo finto per scacciare la febbre. Gli scappa vero: guancia rossa."],
-        male: ["L'attore dice a {A}: «Se parti, mi spezzi il cuore.» Sa piangere a comando: si resta, e si resta ancora."]
-      },
-      indigeni: {
-        ok: ["Gli abitanti portano il conto di un cocco: l'attore sviene con tale arte che lo cancellano. {A} applaude.",
-          "La figlia del capo conosce tutte le sue puntate: per un autografo a {A} regalano una cena di tre portate."],
-        scappa: ["Una telenovela da 600 puntate girata al villaggio: l'attore firma e a {A} tocca fare il pubblico."],
-        ferito: ["L'attore mostra al capo un duello di bastoncini contro {A}: un colpo vero finisce dritto nell'ombelico."],
-        male: ["L'attore annuncia che {A} sposa l'isola, come nell'ultima puntata. Il capo ci crede: si resta."]
-      } },
-    "Avvocata": { tag: "",
-      malanno: {
-        ok: ["L'avvocata scrive su foglie una diffida alla scottatura di {A}. In 24 ore il rosso si arrende.",
-          "L'avvocata fa causa al cocco che ha colpito {A}: l'udienza è così lunga che il dolore passa da solo."],
-        scappa: ["Al villaggio litigano per i confini: l'avvocata corre ad aprire un fascicolo e congeda {A} con un biglietto."],
-        ferito: ["L'avvocata sigilla la caviglia di {A} come una prova in tribunale: benda strettissima, piede gonfio."],
-        male: ["L'avvocata trova nel contratto della crociera che i malati restano a terra. {A} ha starnutito: si resta."]
-      },
-      indigeni: {
-        ok: ["Il capo presenta il regolamento della spiaggia: l'avvocata trova un cavillo e {A} ha l'ombrellone gratis.",
-          "Il capo pretende una tassa: l'avvocata discute fino a sfinirlo e lui, per farla smettere, sfama {A}."],
-        scappa: ["Il villaggio le affida il tribunale sotto il fico: l'avvocata si fa la toga con una tenda e molla {A}."],
-        ferito: ["L'avvocata mostra al capo cos'è un danno, pizzicando il braccio di {A}. Il livido è la prova A."],
-        male: ["L'avvocata firma col capo un contratto: {A} resta qui a vita. Neanche lei trova il cavillo per annullarlo."]
       } },
     "Asino": { tag: "r",
       malanno: {
@@ -5627,96 +3431,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["L'asino saluta il capo scalciando e il secchio pieno vola in testa a {A}: bernoccolo tondo."],
         male: ["L'asino mangia il cappello di paglia del capo: {A} promette di intrecciargliene uno all'anno. Per la vita."]
       } },
-    "Postino": { tag: "",
-      malanno: {
-        ok: ["Febbre: il postino legge a {A} le cartoline mai consegnate, con le voci, finché il sonno fa il resto.",
-          "Spine di riccio nel piede: il postino ha pazienza da raccomandata e toglie le spine a {A} in ordine di numero."],
-        scappa: ["Il postino vede una cassetta delle lettere in cima alla collina, saluta il mal di testa di {A} e parte."],
-        ferito: ["Per la scottatura il postino incolla su {A} francobolli umidi: a toglierli viene via il pelo."],
-        male: ["Il postino sigilla {A} in quarantena per la tosse con la ceralacca: «Destinatario: restare qui»."]
-      },
-      indigeni: {
-        ok: ["Il postino consegna al capo una cartolina rimasta in borsa per caso: commozione, e {A} siede a tavola.",
-          "Il postino organizza il primo giro di lettere tra le capanne: le risposte arrivano con dolci per {A}."],
-        scappa: ["Gli abitanti non hanno mai avuto un postino. Lui indossa il berretto e parte per il giro, senza {A}."],
-        ferito: ["Il postino insegna al capo a timbrare i pacchi usando la mano di {A}: l'inchiostro di seppia brucia."],
-        male: ["Il postino affida la richiesta di rientro di {A} al piccione del capo, che si addormenta e non parte mai."]
-      } },
-    "Giornalista di Cronaca": { tag: "",
-      malanno: {
-        ok: ["Mal di pancia: il giornalista interroga {A} su ogni boccone, scopre il cocco colpevole e il dolore passa.",
-          "Testa che bolle: il giornalista sventola {A} col taccuino, raccontando tutti i pettegolezzi, finché passa."],
-        scappa: ["Il giornalista sente di un vulcano che fa anelli di fumo e lascia {A} con la febbre per lo scoop."],
-        ferito: ["Il giornalista fotografa la scottatura di {A} da vicino col flash: un occhio resta abbagliato."],
-        male: ["Il giornalista scrive che il raffreddore di {A} è contagiosissimo. La voce gira e le barche girano al largo."]
-      },
-      indigeni: {
-        ok: ["Il giornalista fonda la Gazzetta del villaggio con il capo in prima pagina: a {A} va la prima copia e la cena.",
-          "Il giornalista intervista la nonna sulla sua ricetta segreta: per ringraziare, lei cucina anche per {A}."],
-        scappa: ["Il capo gli offre la direzione del notiziario sulle foglie di palma. Il giornalista accetta e molla {A}."],
-        ferito: ["Il giornalista chiede al capo di rifare la danza per la foto: nel rifarla pesta il piede di {A}."],
-        male: ["Il giornalista pubblica che il capo russa. Il capo chiude il porto, con {A} e il giornalista dentro."]
-      } },
-    "Giocatrice di Scacchi": { tag: "",
-      malanno: {
-        ok: ["La scacchista disegna una scacchiera nella sabbia: {A} ci pensa tanto che il mal di testa sparisce.",
-          "Febbre alta: la scacchista calcola otto mosse avanti, ordina acqua e ombra al momento giusto e {A} guarisce."],
-        scappa: ["Nel bel mezzo del mal di pancia di {A} la scacchista sente di un campione al villaggio e va a sfidarlo."],
-        ferito: ["La scacchista fa stare {A} immobile a fare la pedina contro la scottatura: torcicollo da pedone."],
-        male: ["Per il raffreddore la scacchista vieta a {A} di muoversi prima della sua prossima mossa. Ci pensa da anni."]
-      },
-      indigeni: {
-        ok: ["Il capo gioca con i sassi: la scacchista perde apposta d'un soffio e lui, felice, offre il pranzo a {A}.",
-          "La scacchista batte il campione del villaggio: il premio è un'amaca nuova, che regala a {A}."],
-        scappa: ["Il capo ha una partita aperta da dodici anni: la scacchista si siede a finirla e si scorda di {A}."],
-        ferito: ["La scacchista usa {A} come cavallo nella partita gigante del capo: un salto e la caviglia fa crac."],
-        male: ["La scacchista si gioca a scacchi col capo il biglietto di ritorno di {A}. E perde in quattro mosse."]
-      } },
-    "Violinista": { tag: "r",
-      malanno: {
-        ok: ["Per la febbre: il violinista suona una ninna nanna piano piano, {A} dorme dieci ore e si sveglia senza febbre.",
-          "Mal di pancia: il violinista suona un valzer lento che calma la pancia di {A} meglio di una borsa calda."],
-        scappa: ["Il violinista sente tamburi in lontananza, cerca il resto dell'orchestra e lascia {A} col mal di testa."],
-        ferito: ["Il violinista suona per il mal di testa di {A} un pezzo acutissimo: ora fischiano anche le orecchie."],
-        male: ["Il violinista vuole che {A} ascolti tutto il concerto per guarire dalla scottatura. Dura da anni: si resta."]
-      },
-      indigeni: {
-        ok: ["Il violinista accompagna il ballo del villaggio fino all'alba: a {A} offrono il posto e il pesce migliore.",
-          "La nonna si commuove al suono del violino, abbraccia {A} e porta una teglia intera di dolci."],
-        scappa: ["Il capo gli offre il posto di musicista di corte con tanto di cuscino. Il violinista lascia {A} in piedi."],
-        ferito: ["Il violinista fa volare l'archetto in mezzo alla festa del capo: finisce dritto sulla fronte di {A}."],
-        male: ["Il violinista dà un la così acuto che la zattera di {A} si scolla e va a fondo. Altro legno non ce n'è."]
-      } },
-    "Gelataio": { tag: "",
-      malanno: {
-        ok: ["Febbre: il gelataio raffredda latte di cocco nel ruscello, prepara una coppetta e {A} guarisce.",
-          "Mal di gola: il gelataio fa un ghiacciolo di mango col suo bastoncino e la gola di {A} ringrazia."],
-        scappa: ["Mentre {A} ha il colpo di sole, il gelataio spinge il carretto verso i turisti della spiaggia opposta."],
-        ferito: ["Il gelataio cura la scottatura di {A} con sorbetto su tutta la schiena: ora arrivano le formiche."],
-        male: ["Il gelataio cura il mal di testa di {A} con un gelato al giorno. Così buono che di partire non parla più."]
-      },
-      indigeni: {
-        ok: ["Il capo non ha mai provato il gelato: una coppa di cocco e nomina {A} assaggiatore ufficiale.",
-          "Gli abitanti organizzano una sagra: il gelataio fa file di coni e {A} mangia gratis tutta la sera."],
-        scappa: ["Il villaggio gli presta una grotta ghiacciata per la bottega. Il gelataio ci resta e scorda {A}."],
-        ferito: ["Il gelataio fa assaggiare a {A} il gusto peperoncino prima del capo: lingua in fiamme."],
-        male: ["Il gelataio, per fare il sorbetto al capo, usa la vela di {A} come colino. Senza vela si resta."]
-      } },
-    "Maestro di Yoga": { tag: "",
-      malanno: {
-        ok: ["Mal di schiena: il maestro di yoga fa fare il gatto a {A} sulla sabbia e la schiena si sblocca con un clac.",
-          "Mal di testa: il maestro di yoga fa respirare {A} col ritmo delle onde, e dopo venti minuti è sparito."],
-        scappa: ["Il maestro di yoga va in cima al monte a cercare l'equilibrio e lascia {A} a tremare con la febbre."],
-        ferito: ["Per il mal di pancia il maestro mette {A} a testa in giù: la pancia passa, il collo no."],
-        male: ["Per la scottatura il maestro insegna a {A} a vivere qui e ora. Lezione riuscita: di casa non parla più."]
-      },
-      indigeni: {
-        ok: ["Il capo è teso per il bilancio delle noci di cocco: una lezione di respiro e invita {A} a cena.",
-          "Il maestro di yoga fa fare il saluto al sole a tutto il villaggio: a {A} regalano una stuoia e la frutta."],
-        scappa: ["Gli abitanti stanno su un piede da sempre. Il maestro vuole imparare, resta lì e saluta {A}."],
-        ferito: ["Il maestro annoda {A} per mostrare al capo la posa del polpo: un'ora per sciogliere le gambe."],
-        male: ["Il maestro convince il capo e {A} che la fretta fa male: si siedono ad aspettare la calma. Sono ancora lì."]
-      } },
     "Giardiniere": { tag: "",
       malanno: {
         ok: ["Scottatura: il giardiniere apre una foglia di aloe, spalma il gel fresco e {A} torna di un colore normale.",
@@ -5731,51 +3445,6 @@ window.SG_ASTA_NAUFRAGHI = {
         scappa: ["Il villaggio gli affida il parco comunale. Il giardiniere prende le cesoie e non si volta verso {A}."],
         ferito: ["Il giardiniere pota la siepe del capo mentre {A} regge i rami: un taglietto... e una spina nel dito."],
         male: ["Il giardiniere taglia il fiore del capo, unico al mondo. Per risarcire, {A} annaffia fino alla pensione."]
-      } },
-    "Guardarobiera": { tag: "",
-      malanno: {
-        ok: ["Febbre coi brividi: la guardarobiera copre {A} con un cappottone rimasto in deposito, e la febbre suda via.",
-          "Scottatura: la guardarobiera bagna la sua sciarpa di seta, la posa sulle spalle di {A} e il bruciore passa."],
-        scappa: ["La guardarobiera trova al villaggio un armadio vuoto, lascia il ghiaccio di {A} e va a riempirlo."],
-        ferito: ["La guardarobiera fascia la pancia dolorante di {A} stretta come un corsetto: ora non si respira."],
-        male: ["Per il raffreddore di {A} la guardarobiera ritira i vestiti e perde il numerino. In mutande non ci si imbarca."]
-      },
-      indigeni: {
-        ok: ["Il capo ha mille mantelli e nessun ordine: la guardarobiera li appende per colore e {A} cena con lui.",
-          "Gli abitanti fanno una sfilata: la guardarobiera veste tutti di foglie, e {A} applaude in prima fila."],
-        scappa: ["Il villaggio le dà una capanna piena di costumi. La guardarobiera entra, chiude, e {A} resta fuori."],
-        ferito: ["La guardarobiera infila a {A} il costume da festa del capo, stretto e di paglia: prurito dappertutto."],
-        male: ["La guardarobiera perde il copricapo del capo. Finché non salta fuori, {A} resta a fare da pegno."]
-      } },
-    "Pittrice di Paesaggi": { tag: "",
-      malanno: {
-        ok: ["Febbre: la pittrice dipinge per {A} una nevicata sulla roccia. Sembra così fresca che la febbre scende.",
-          "Testa che martella: la pittrice mette {A} in posa a occhi chiusi all'ombra. Un'ora ferma e passa."],
-        scappa: ["La pittrice vede un tramonto perfetto oltre il promontorio e lo insegue, mollando {A} col mal di pancia."],
-        ferito: ["La pittrice colora la scottatura di {A} con bacche viola: bello, ma ora prude tutto."],
-        male: ["La pittrice vuole finire il ritratto del naso raffreddato di {A}: cambia colore ogni ora. Non si parte mai."]
-      },
-      indigeni: {
-        ok: ["La pittrice fa il ritratto al capo più bello di com'è: lui, commosso, invita {A} al banchetto.",
-          "La pittrice decora le capanne con bacche e argilla: il villaggio ringrazia {A} con ceste di frutta."],
-        scappa: ["Gli abitanti le offrono una parete lunga un chilometro. La pittrice si arrampica e dimentica {A}."],
-        ferito: ["La pittrice usa {A} come tavolozza per il ritratto del capo: tintura che pizzica fino al gomito."],
-        male: ["La pittrice ha finito il rosso: per il ritratto del capo spreme i razzi di soccorso di {A}. Addio aiuti."]
-      } },
-    "Clown": { tag: "r",
-      malanno: {
-        ok: ["Mal di pancia: il clown scivola sulla buccia di banana così bene che {A}, ridendo, scorda il dolore.",
-          "Raffreddore: il clown porta un fazzoletto lungo venti metri e tra una risata e l'altra {A} guarisce."],
-        scappa: ["Il clown sente ridere i bambini del villaggio e corre da loro. {A} resta col termometro in bocca."],
-        ferito: ["Il clown spruzza acqua dal fiore per la febbre di {A}: acqua di mare dritta negli occhi."],
-        male: ["Per la tosse il clown dà a {A} il naso rosso finto. Si incastra: con quello in faccia nessuno prende a bordo."]
-      },
-      indigeni: {
-        ok: ["Il capo non ride da anni: il clown cade nel secchio, il capo scoppia a ridere e {A} mangia alla sua tavola.",
-          "Il clown fa animali con le foglie di palma per i bambini: le mamme portano a {A} frittelle e succo."],
-        scappa: ["Il villaggio ha un circo senza pagliaccio. Il clown si trucca e saluta {A} con la trombetta."],
-        ferito: ["Il clown fa lo scherzo della sedia a {A} davanti al capo: tutti ridono, il fondoschiena no."],
-        male: ["Il clown fa la torta in faccia al capo. Il capo resta serio e mette {A} a pelare noci di cocco fino a Natale."]
       } },
     "Traslocatore": { tag: "",
       malanno: {
@@ -5807,36 +3476,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["L'insegnante di surf mostra al capo la virata usando {A} come tavola: costole doloranti."],
         male: ["L'insegnante di surf porta il capo tra le onde con la zattera di {A}: si sfascia al primo cavallone."]
       } },
-    "Bigliettaia del Cinema": { tag: "",
-      malanno: {
-        ok: ["Febbre: la bigliettaia racconta a {A} un film scena per scena finché arriva il sonno, e la febbre va via.",
-          "Pancia sottosopra: la bigliettaia offre i suoi ultimi popcorn, leggeri come aria, e {A} si rimette."],
-        scappa: ["La bigliettaia sente che al villaggio fanno le ombre cinesi e va a vendere i biglietti, senza {A}."],
-        ferito: ["La bigliettaia timbra la scottatura di {A} come un biglietto: un male da urlo e resta il segno."],
-        male: ["La bigliettaia cura il raffreddore di {A} e intanto vende il suo posto sul traghetto al capo. Esaurito."]
-      },
-      indigeni: {
-        ok: ["La bigliettaia mette in fila il villaggio per lo spettacolo del fuoco: nessuno spinge, e {A} ha il palco.",
-          "La bigliettaia regala al capo il suo ultimo biglietto: lui lo incornicia e {A} mangia al posto d'onore."],
-        scappa: ["Il capo le affida la cassa della festa, con conchiglie vere. La bigliettaia si chiude dentro e addio {A}."],
-        ferito: ["La bigliettaia fa fare a {A} la maschera in sala nel buio: inciampa nella nonna e cade sul naso."],
-        male: ["La bigliettaia chiede al capo il biglietto. Lui, offeso, mette {A} in lista d'attesa a oltranza."]
-      } },
-    "Addestratrice di Cani": { tag: "",
-      malanno: {
-        ok: ["Per il mal di testa: l'addestratrice dice «A cuccia!» con voce ferma, {A} obbedisce, dorme e si sveglia bene.",
-          "Spine nel piede: l'addestratrice sventola un biscotto, {A} si incanta e le spine escono una dopo l'altra."],
-        scappa: ["L'addestratrice sente abbaiare oltre la collina, lascia {A} col mal di pancia e va ad addestrare quel cane."],
-        ferito: ["L'addestratrice fa fare a {A} il «rotola!» per la scottatura: sulla sabbia rovente, peggio di prima."],
-        male: ["L'addestratrice ordina a {A} «Resta!» per la febbre e poi si dimentica di dire «vai»."]
-      },
-      indigeni: {
-        ok: ["Il cagnolino del capo ruba i sandali a tutti: l'addestratrice lo fa sedere e {A} è ospite a cena.",
-          "L'addestratrice fa dare la zampa a una capretta per il capo: applausi, e a {A} tocca il dolce."],
-        scappa: ["Il villaggio ha quaranta cani e nessuno che obbedisca. L'addestratrice resta lì e saluta {A}."],
-        ferito: ["L'addestratrice fa vedere al capo il salto nel cerchio usando {A}: atterraggio di pancia."],
-        male: ["L'addestratrice insegna al pappagallo del capo a dire «{A} resta!». Il capo lo prende per un ordine."]
-      } },
     "Muratore": { tag: "",
       malanno: {
         ok: ["Testa che bolle: il muratore tira su un muretto d'ombra in mezz'ora e {A} si riprende con la brezza.",
@@ -5851,21 +3490,6 @@ window.SG_ASTA_NAUFRAGHI = {
         scappa: ["Il capo vuole una torre di pietra con vista. Il muratore sale sul primo sasso e di {A} non si ricorda."],
         ferito: ["Il muratore fa passare a {A} i sassi per il muro del capo: l'ultimo cade sul piede."],
         male: ["Il muratore mura per sbaglio la porta della nonna: finché lei non perdona, {A} fa il manovale. Cioè sempre."]
-      } },
-    "Organizzatrice di Matrimoni": { tag: "",
-      malanno: {
-        ok: ["Pancia in subbuglio: l'organizzatrice impone a {A} menù leggero e riposo, con gli orari. Funziona.",
-          "Febbre: l'organizzatrice monta un baldacchino di veli bianchi e fa portare acqua fresca: {A} guarisce."],
-        scappa: ["L'organizzatrice sente che due indigeni si sposano, lascia la borsa del ghiaccio di {A} e corre lì."],
-        ferito: ["L'organizzatrice posa il bouquet sulla testa di {A} contro il mal di testa: un'ape esce e punge."],
-        male: ["L'organizzatrice fissa la festa per la guarigione di {A} fra tre anni. Prima non si può partire."]
-      },
-      indigeni: {
-        ok: ["La festa del capo è un caos: l'organizzatrice distribuisce i posti e a {A} spetta quello accanto al dolce.",
-          "L'organizzatrice allestisce un banchetto sulla spiaggia: il villaggio ringrazia {A} con la prima fetta."],
-        scappa: ["Il villaggio ha quindici coppie da sposare. L'organizzatrice apre l'agenda e non ha più tempo per {A}."],
-        ferito: ["L'organizzatrice lancia il riso di prova su {A} davanti al capo: un chicco nell'occhio."],
-        male: ["L'organizzatrice promette al capo le nozze di {A} con sua nipote. Fiori, inviti: di partire non si parla."]
       } },
     "Il Turista in Ciabatte": { tag: "",
       malanno: {
@@ -6002,21 +3626,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["Il gabbiano lascia un ricordino sul capo e {A} ride: per punizione ora lava piatti, mani a prugna."],
         male: ["Il gabbiano ruba sardine e lascia il conto a {A}: al mercato del pesce si lavora fino a saldare. Sempre."]
       } },
-    "Il Critico Gastronomico": { tag: "",
-      malanno: {
-        ok: ["Il critico annusa il rimedio di {A} e dice «scarso». Ne fa uno migliore, col limone: funziona.",
-          "Il critico descrive con tale precisione un'insalata fresca che {A} si sente rinfrescare e guarisce."],
-        scappa: ["Il critico assaggia il piatto della nonna del villaggio, piange e le dà tre cappelli. Resta lì, ciao {A}."],
-        ferito: ["Il critico serve a {A} «la medicina» flambé: ora la febbre è passata, le sopracciglia pure."],
-        male: ["Il critico scrive: «Isola: cinque stelle, vietato partire». {A} si fida e disfa la valigia."]
-      },
-      indigeni: {
-        ok: ["Il critico loda la zuppa del capo con parole difficili: il capo arrossisce e offre a {A} l'amaca.",
-          "Il critico dà nove alla torta della nonna: per la gioia la nonna ne inforna un'altra, per {A}."],
-        scappa: ["Il villaggio lo vuole giudice del festival dei fritti. Il critico accetta. Addio {A}."],
-        ferito: ["Il critico dà alla nonna del capo un sei meno. Il mestolo vola e {A} è sulla traiettoria."],
-        male: ["Il critico giudica il capo «migliorabile». Per punizione {A} cucina per il villaggio a vita."]
-      } },
     "L'Influencer di Viaggi": { tag: "r",
       malanno: {
         ok: ["L'influencer spalma a {A} la crema sponsorizzata, con filtro. Senza filtro funziona lo stesso.",
@@ -6091,36 +3700,6 @@ window.SG_ASTA_NAUFRAGHI = {
         scappa: ["Il capo nomina la capra giardiniera ufficiale, con ciotola. A {A} non resta neanche un corno."],
         ferito: ["La capra punta il capo, {A} si mette in mezzo e fa da scudo: il sedere prende la forma di due corna."],
         male: ["La capra mangia il visto di uscita davanti al comitato. Il comitato dice: «Allora resta, {A}»."]
-      } },
-    "Il Poeta in Cerca d'Ispirazione": { tag: "",
-      malanno: {
-        ok: ["Il poeta compone un'ode al piede di {A}. Il riccio, commosso, se ne va da solo.",
-          "Il poeta legge a {A} versi così lunghi che la febbre si addormenta al terzo canto e non si sveglia."],
-        scappa: ["Il poeta trova finalmente l'ispirazione in una grotta e non esce. A {A} manda un sonetto."],
-        ferito: ["Il poeta mette una corona di alloro sulla testa di {A} per tirarlo su: era ortica."],
-        male: ["Il poeta scrive «{A} e l'isola sono una cosa sola». È così bella che nessuno osa smentirla."]
-      },
-      indigeni: {
-        ok: ["Il poeta dedica una poesia alla nonna del capo: lei arrossisce e {A} riceve la torta.",
-          "Gara di rime col nonno del villaggio: il poeta vince con «cocco/sciocco». A {A} va il premio."],
-        scappa: ["Il villaggio lo proclama poeta di corte, con stuoia e frutta. Il poeta dimentica {A}."],
-        ferito: ["Il poeta declama al capo con grandi gesti e al verso «O mare!» molla una manata sulla fronte di {A}."],
-        male: ["Il poeta annuncia in rima che {A} resta per amore dell'isola. In rima non si discute."]
-      } },
-    "Il Rappresentante di Aspirapolvere": { tag: "r",
-      malanno: {
-        ok: ["Il rappresentante aspira col tubo a manovella la sabbia da orecchie e ascelle di {A}: rinascita.",
-          "Il rappresentante parla dei filtri per un'ora: {A} si addormenta e il mal di testa non lo sveglia più."],
-        scappa: ["Il rappresentante vede il villaggio pieno di tappeti. Clienti! Saluta {A} con il catalogo."],
-        ferito: ["Il rappresentante prova il beccuccio sul naso chiuso di {A}. Naso stappato, ma viola."],
-        male: ["Il rappresentante fa firmare a {A} rate da pagare sull'isola: trent'anni di rate, trent'anni di isola."]
-      },
-      indigeni: {
-        ok: ["Il rappresentante pulisce la capanna del capo col tubo a manovella: il capo invita {A} a cena.",
-          "La nonna del villaggio trattiene il rappresentante a caffè: compra zero e regala a {A} due torte."],
-        scappa: ["Il capo ordina cento aspirapolvere senza corrente e il rappresentante parte a prenderli. Addio a {A}."],
-        ferito: ["Il rappresentante lascia il tubo a terra e {A} ci inciampa davanti a tutti: ginocchio a mappa."],
-        male: ["Il rappresentante lascia {A} in pegno al capo finché non arriva il modello nuovo. Non arriva."]
       } },
     "Il Bradipo": { tag: "",
       malanno: {
@@ -6197,21 +3776,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["La gallina svolazza sulla tavola del capo e {A} si tuffa a prenderla: brodo sulle ginocchia."],
         male: ["La gallina ruba la perla del capo e la nasconde. {A} giura di restare a cercarla: non salta più fuori."]
       } },
-    "Il Manichino della Boutique": { tag: "",
-      malanno: {
-        ok: ["{A} ha il colpo di sole: il manichino, con il cappello largo, fa da ombrellone finché tutto passa.",
-          "Febbre: la sciarpa del manichino, passata nel torrente, va sulla fronte di {A}. Temperatura giù."],
-        scappa: ["La marea arriva mentre {A} dorme: il manichino va al largo a braccia tese, come per salutare."],
-        ferito: ["{A} cerca conforto appoggiandosi al manichino con il mal di schiena: cadono insieme, e uno è di plastica."],
-        male: ["{A} ha la febbre e chiede al manichino se restare: chi tace acconsente. La nave riparte a vuoto."]
-      },
-      indigeni: {
-        ok: ["{A} presenta il manichino al capo come ministro della moda: il capo si inchina e offre il pranzo.",
-          "Sfilata al villaggio: il manichino in prendisole conquista il comitato feste e a {A} arriva una coperta."],
-        scappa: ["La sarta del villaggio vuole il manichino per i vestiti da sposa: {A} lo cede, e lui non protesta."],
-        ferito: ["{A} fa ballare il manichino per il capo: una giravolta di troppo e la mano di plastica centra il naso."],
-        male: ["Il manichino piace tanto che il capo apre una sartoria: {A} fa gli orli a tutta l'isola, per sempre."]
-      } },
     "La Tartaruga": { tag: "",
       malanno: {
         ok: ["Colpo di sole: la tartaruga si piazza accanto alla testa di {A} e col guscio fa un piccolo parasole.",
@@ -6287,21 +3851,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["Il maiale fa il giro d'onore sotto il tavolo del capo, proprio tra le gambe di {A}: capitombolo."],
         male: ["Il maiale si innamora della scrofa del capo: {A} fa da testimone e, per usanza, non può più partire."]
       } },
-    "Il Robot Aspirapolvere": { tag: "",
-      malanno: {
-        ok: ["{A} ha il raffreddore: il robot, con le ultime tacche di batteria, aspira i pollini intorno e tutto passa.",
-          "Febbre: {A} si fa vento con il robot acceso a testa in giù. La ventolina gira quanto basta."],
-        scappa: ["Il robot si ricarica al sole, parte dritto nella giungla e a {A} non resta che la spazzolina."],
-        ferito: ["{A} barcolla per il sole e il robot riparte proprio tra i piedi: scivolata e ginocchio sbucciato."],
-        male: ["Il robot gira in cerchio attorno al letto di foglie di {A} e non smette più: tanta tenerezza che si resta."]
-      },
-      indigeni: {
-        ok: ["Gli abitanti vedono il robot spazzare la piazza da solo: standing ovation e banchetto per {A}.",
-          "Il tappeto del capo è pieno di sabbia: il robot gira dieci minuti, lo pulisce e {A} fa un figurone."],
-        scappa: ["Il capo lo adotta come animale domestico, con cuccia di foglie. Il robot si ferma lì e saluta {A} con un bip."],
-        ferito: ["{A} fa salire un bambino del capo sul robot per la sfilata e, correndo dietro, sbatte sulla palma."],
-        male: ["Il robot risucchia la collana di perline del capo e non la molla. Finché non esce, {A} non parte."]
-      } },
     "Quello delle Barzellette": { tag: "r",
       malanno: {
         ok: ["Mal di pancia: il barzellettiere attacca quella dei due cocchi e {A}, dal ridere, si sblocca.",
@@ -6316,36 +3865,6 @@ window.SG_ASTA_NAUFRAGHI = {
         scappa: ["Il villaggio lo vuole come animatore del sabato. Il barzellettiere sale sul palco di bambù e lascia {A}."],
         ferito: ["Il barzellettiere mima per il capo la barzelletta della porta e {A} fa la porta: naso a patatina."],
         male: ["Il barzellettiere offende il cappello del capo: per rimediare {A} deve ascoltare 4.000 barzellette sue."]
-      } },
-    "Lo Sposo in Fuga": { tag: "",
-      malanno: {
-        ok: ["Febbre alta: lo sposo racconta le nozze mancate, piange nel secchio e usa l'acqua per gli impacchi a {A}.",
-          "Riccio nel piede: lo sposo fa della cravatta una fascia e prende {A} in braccio, come una sposa."],
-        scappa: ["Lo sposo vede sbarcare in canoa la sposa furiosa, molla {A} e si butta nella giungla col frac."],
-        ferito: ["Lo sposo, agitato, stringe la mano di {A} con la puntura di vespa: ora è gonfia il doppio."],
-        male: ["Lo sposo convince {A} che partire è un impegno, e dagli impegni si scappa. La nave riparte vuota."]
-      },
-      indigeni: {
-        ok: ["Matrimonio al villaggio: lo sposo scappa al primo confetto e a {A} toccano tre fette di torta.",
-          "Lo sposo regala al capo la fede rimasta in tasca. Il capo, commosso, regala a {A} la capanna col letto."],
-        scappa: ["La figlia del capo gli sorride: lo sposo, stavolta, non scappa. Saluta {A} dall'altare di palme."],
-        ferito: ["Lo sposo, in fuga dalla zia del villaggio, travolge {A} col vassoio: ginocchio gonfio."],
-        male: ["Lo sposo scappa dalle nozze con la nipote del capo: a sposarsi sarà {A}, e la luna di miele è qui."]
-      } },
-    "Il Pinguino di Peluche": { tag: "",
-      malanno: {
-        ok: ["Febbre: il pinguino, passato nel torrente, diventa un grosso impacco per la fronte di {A}. Guarigione.",
-          "Mal di pancia: {A} abbraccia il pinguino sullo stomaco, si addormenta e al risveglio è tutto passato."],
-        scappa: ["Il mare porta via il pinguino mentre {A} dorme: galleggia felice verso il suo polo immaginario."],
-        ferito: ["{A} usa il pinguino per schiacciare la zanzara sulla fronte e si tira un ceffone pieno di sabbia."],
-        male: ["{A} con il colpo di sole giura al pinguino di non lasciarlo mai. Al pinguino l'isola piace: si resta."]
-      },
-      indigeni: {
-        ok: ["Gli abitanti non hanno mai visto un pinguino: per una carezza offrono a {A} la cena più ricca.",
-          "La bimba del capo si innamora del peluche: {A} lo presta un'ora e torna a casa con un cesto di dolci."],
-        scappa: ["Il villaggio mette il pinguino sull'altalena della piazza, a portafortuna. {A} non ha cuore di riprenderlo."],
-        ferito: ["{A} difende il pinguino da un cane del villaggio che vuole portarselo via: tiro alla fune e spalla a pezzi."],
-        male: ["La figlia del capo invita il pinguino al tè ogni giovedì, e {A} l'accompagna: impegni fissi, niente nave."]
       } },
     "La Signora del Burraco": { tag: "",
       malanno: {
@@ -6362,36 +3881,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["La signora sbatte il mazzo sul tavolo del capo e le dita di {A} erano proprio lì sotto."],
         male: ["La signora mette in palio {A} e perde la partita col capo. «Era per scherzo», dice. Il capo non scherza."]
       } },
-    "Il Riccio": { tag: "",
-      malanno: {
-        ok: ["Mal di schiena: il riccio si arrotola sulla schiena di {A} e fa l'agopuntura più gentile del mondo.",
-          "Vescica al piede: il riccio la punzecchia piano con un aculeo, esce l'acqua e {A} torna a camminare."],
-        scappa: ["Mentre {A} ha la febbre, il riccio si arrotola a palla, rotola giù dalla collina e non torna."],
-        ferito: ["Per consolare {A} dal mal di testa, il riccio si accoccola sulla sua pancia: punture ovunque."],
-        male: ["Per il raffreddore {A} fa un pisolino e il riccio va in letargo sul piede. Nessuno osa muoversi per mesi."]
-      },
-      indigeni: {
-        ok: ["Il riccio raccoglie sulle spine le bacche cadute del capo e gliele riporta: a {A} offrono la cena.",
-          "La nonna ha perso il puntaspilli: il riccio fa il sostituto, lei cuce felice e {A} riceve un dolce."],
-        scappa: ["La nonna gli prepara una cuccia di foglie con il latte. Il riccio sceglie lei e ignora {A}."],
-        ferito: ["Il capo vuole vedere il riccio da vicino: {A} glielo porge a mani aperte e si punge tutte le dita."],
-        male: ["Il riccio si piazza sul cuscino del capo, che ci si siede. Paga {A}: un anno a sbucciare noci di cocco."]
-      } },
-    "Il Collezionista di Francobolli": { tag: "",
-      malanno: {
-        ok: ["Mal di testa: il collezionista mostra a {A} i francobolli uno per uno. In dieci minuti dorme, e passa.",
-          "Scheggia nel dito: il collezionista la sfila con la sua pinzetta da francobolli, a {A} non fa male."],
-        scappa: ["Il collezionista vede una busta portata dal mare e lascia il mal di pancia di {A} per inseguirla."],
-        ferito: ["Il collezionista copre la scottatura di {A} di francobolli, poi li strappa uno a uno: che bruciore."],
-        male: ["Il collezionista incolla sulla fronte di {A} un francobollo «da spedire tra cent'anni» per il raffreddore."]
-      },
-      indigeni: {
-        ok: ["Il capo mostra un francobollo antico: il collezionista quasi sviene, il capo ride e offre a {A} lo stufato.",
-          "Il collezionista fa il timbro su foglia per il villaggio: nasce la posta, e {A} incassa un cesto."],
-        scappa: ["Il capo apre un baule di vecchie lettere: il collezionista ci si tuffa e non esce più. {A} rinuncia."],
-        ferito: ["Il collezionista fa leccare a {A} la colla di resina per il francobollo del capo: lingua incollata."],
-        male: ["Il collezionista stacca il francobollo dal permesso di partenza di {A}. Senza bollo, il capo non lo accetta."]
-      } },
     "Il Signore col Metal Detector": { tag: "",
       malanno: {
         ok: ["Conchiglia rotta sotto il piede: il detector fa bip, il signore trova la scheggia e {A} torna a correre.",
@@ -6406,21 +3895,6 @@ window.SG_ASTA_NAUFRAGHI = {
         scappa: ["Il capo gli parla di un tesoro di tappi di latta. Il signore parte col detector e lascia {A} qui."],
         ferito: ["Il signore mostra il detector al capo passandolo sopra {A}: al bip, il capo scava e pesta un piede."],
         male: ["Il signore scava e tira fuori la cassetta segreta del capo. Il capo si offende: {A} resta a riempire la buca."]
-      } },
-    "Il Polpo": { tag: "",
-      malanno: {
-        ok: ["Mal di schiena: il polpo massaggia {A} con otto braccia insieme e la schiena torna morbida.",
-          "Colpo di sole: il polpo si stende bagnato sulla fronte di {A} come un impacco fresco. Guarigione completa."],
-        scappa: ["Durante il mal di pancia di {A} il polpo vede un'onda amica, si sfila dal secchio e torna in mare."],
-        ferito: ["Il polpo cura la scottatura di {A} con le ventose: ora la schiena è piena di cerchietti."],
-        male: ["Il polpo si attacca alle caviglie di {A} con la febbre e non molla. Con il polpo addosso nessuno imbarca."]
-      },
-      indigeni: {
-        ok: ["Il polpo suona otto tamburi alla festa del villaggio: il capo, entusiasta, invita {A} al banchetto.",
-          "Il polpo sbuccia frutta per tutta la famiglia del capo in un attimo: a {A} va la prima coppa."],
-        scappa: ["Il capo ha una piscina di scoglio tutta per il polpo. Il polpo ci scivola dentro e ignora {A}."],
-        ferito: ["Il polpo saluta il capo spruzzando inchiostro, ma centra la faccia di {A}: gli occhi bruciano."],
-        male: ["Il polpo si attacca alla barba del capo e non molla. Finché non si stacca, {A} non ha il permesso di partire."]
       } },
     "Il Fissato del Karaoke": { tag: "r",
       malanno: {
@@ -6437,21 +3911,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["Il fissato costringe {A} a un duetto davanti al capo: nota altissima e la gola se ne va."],
         male: ["Il fissato canta al capo usando il corno dei soccorsi di {A} come microfono e lo rompe. Nessuno sentirà."]
       } },
-    "L'Ex Vicino di Casa": { tag: "",
-      malanno: {
-        ok: ["Mal di pancia: l'ex vicino di casa porta il brodo «avanzato» e, per la prima volta, {A} ringrazia.",
-          "Febbre: l'ex vicino bussa sul tronco per tre ore finché {A} suda dalla rabbia. La febbre se ne va."],
-        scappa: ["L'ex vicino trova al villaggio nuovi vicini da spiare e lascia {A} col colpo di sole."],
-        ferito: ["L'ex vicino scuote la sua tovaglia sulla scottatura di {A}: briciole di sabbia ovunque."],
-        male: ["L'ex vicino convoca l'assemblea sul raffreddore di {A}: nessuno parte prima del voto, rinviato ogni volta."]
-      },
-      indigeni: {
-        ok: ["L'ex vicino sa lamentarsi di tutto: il capo lo trova istruttivo e invita a cena anche {A}.",
-          "L'ex vicino insegna al villaggio a dividere i rifiuti: ne sono già maestri, ridono e sfamano pure {A}."],
-        scappa: ["Gli abitanti cercano un amministratore di condominio. L'ex vicino accetta e saluta {A} dal balcone."],
-        ferito: ["L'ex vicino si lamenta col capo del rumore mentre tiene {A} per un braccio: lo stringe troppo."],
-        male: ["L'ex vicino denuncia al capo {A} per i panni stesi. Il capo apre un processo che non finisce mai."]
-      } },
     "La Mamma Ansiosa": { tag: "",
       malanno: {
         ok: ["Febbre alta: la mamma ansiosa mette la mano sulla fronte, poi zuppa e copertina di foglie. {A} guarisce.",
@@ -6467,36 +3926,6 @@ window.SG_ASTA_NAUFRAGHI = {
         ferito: ["Al ballo del capo {A} suda un po': la mamma ansiosa tira via per un braccio e la spalla fa crac."],
         male: ["La mamma ansiosa fa giurare al capo: senza giacca {A} non parte. Sull'isola di giacche non ce n'è."]
       } },
-    "Il Pavone": { tag: "r",
-      malanno: {
-        ok: ["Colpo di sole: il pavone apre la coda sopra {A}, ombra e ventaglio insieme. La testa si schiarisce.",
-          "Testa che martella: il pavone si mette in posa, muto e immobile. A forza di guardarlo, {A} sta meglio."],
-        scappa: ["Mentre {A} ha la febbre, il pavone si specchia in una pozza, poi in un'altra, e non torna più."],
-        ferito: ["Il pavone consola {A} per il mal di pancia con un urlo da pavone nell'orecchio: timpano suonato."],
-        male: ["Il pavone si piazza sul petto di {A}, che ha il raffreddore, e pretende un pubblico. La nave intanto va."]
-      },
-      indigeni: {
-        ok: ["Il pavone apre la coda davanti al capo, che resta senza fiato e offre a {A} il pranzo del giorno di festa.",
-          "Il pavone perde tre piume: il villaggio ci fa un copricapo per il capo e {A} riceve un cesto."],
-        scappa: ["Il capo gli dà un palco con specchio. Il pavone fa la ruota e non si ricorda più di {A}."],
-        ferito: ["Il pavone becca la collana del capo, che {A} indossa in quel momento: beccata sul collo."],
-        male: ["Il pavone strappa il mantello del capo per vanità. {A} deve ricucirlo a punti minuscoli: ci vogliono anni."]
-      } },
-    "L'Assicuratore": { tag: "",
-      malanno: {
-        ok: ["Febbre: l'assicuratore legge a {A} tutta la polizza, riga per riga. Sonno profondo e febbre sparita.",
-          "Spine di riccio: l'assicuratore apre la pratica «piede di {A}» e le sfila una per una con la penna."],
-        scappa: ["L'assicuratore scopre capanne senza polizza e lascia il mal di pancia di {A} per andare a venderle."],
-        ferito: ["L'assicuratore fa firmare a {A}, per la scottatura, venti fogli su foglie taglienti: dita affettate."],
-        male: ["L'assicuratore avvisa che il raffreddore è coperto solo sull'isola. {A} legge la polizza e non parte più."]
-      },
-      indigeni: {
-        ok: ["L'assicuratore assicura la canoa del capo contro i pellicani: per ringraziare, il capo porta a {A} il pesce.",
-          "Il capo compra una polizza contro la noia: l'assicuratore la paga in barzellette e {A} si gode la festa."],
-        scappa: ["Il villaggio ha cento capanne di paglia. L'assicuratore vede cento polizze e saluta {A} di corsa."],
-        ferito: ["L'assicuratore fa provare al capo la «caduta assicurata» usando {A}: gomito sbucciato, non coperto."],
-        male: ["L'assicuratore promette al capo un aiutante in caso di pioggia. Piove: l'aiutante è {A}, a tempo pieno."]
-      } },
     "Quello Sempre a Dieta": { tag: "",
       malanno: {
         ok: ["Mal di pancia: quello a dieta dà a {A} solo brodo e due foglie di insalata. La pancia si sgonfia.",
@@ -6511,36 +3940,6 @@ window.SG_ASTA_NAUFRAGHI = {
         scappa: ["Il villaggio ha una cuoca bravissima. Quello a dieta molla la dieta e resta in cucina, senza {A}."],
         ferito: ["Quello a dieta dà a {A} un assaggio della sua barretta di alghe davanti al capo: nausea."],
         male: ["Quello a dieta rifiuta il dolce della nonna. Offesa del secolo: il capo tiene {A} a lavare i piatti."]
-      } },
-    "Il Ventriloquo": { tag: "",
-      malanno: {
-        ok: ["Mal di pancia: il ventriloquo fa parlare la pancia di {A} in falsetto. Ridendo si scorda del dolore.",
-          "Febbre: il ventriloquo fa dire al cocco «guarisci!» con voce di dottore, {A} ride, dorme e sta bene."],
-        scappa: ["Il ventriloquo sente che i pappagalli parlano davvero e lascia il mal di testa di {A} per studiarli."],
-        ferito: ["Il ventriloquo fa dire «dammi una pacca» alla scottatura di {A}, poi obbedisce: che bruciore."],
-        male: ["Il ventriloquo imita la voce roca di {A} e dice al capitano: «Resto qui!». La barca parte."]
-      },
-      indigeni: {
-        ok: ["Il ventriloquo fa parlare una noce di cocco: il capo ride a crepapelle e invita {A} a cena.",
-          "Il ventriloquo dà la voce al totem del villaggio, che si complimenta con la cuoca: lei sfama {A}."],
-        scappa: ["Il capo lo assume per far parlare il vulcano alle riunioni. Il ventriloquo va sul cratere, senza {A}."],
-        ferito: ["Il ventriloquo fa dire a {A} una battuta sul naso del capo: arriva una manata sulla nuca."],
-        male: ["Il ventriloquo fa dire al totem che {A} è il suo servo. Gli abitanti, devoti, lo mettono per iscritto."]
-      } },
-    "La Diva della Lirica": { tag: "r",
-      malanno: {
-        ok: ["Mal di testa: la diva promette di non fare gli acuti e sussurra un'aria a {A}. Il dolore passa.",
-          "Raffreddore: la diva insegna a {A} i suoi vapori di eucalipto da camerino. Naso libero in un'ora."],
-        scappa: ["La diva sente l'eco perfetto di una baia, lascia il mal di pancia di {A} e va a fare il suo concerto."],
-        ferito: ["La diva prova un acuto accanto a {A} febbricitante: la noce di cocco si spacca e cade sulla testa."],
-        male: ["La diva cura la scottatura di {A}, poi pretende un reggispecchio per le prove. Il contratto è senza scadenza."]
-      },
-      indigeni: {
-        ok: ["La diva canta per il compleanno del capo: lui piange, applaude e fa sedere {A} al posto d'onore.",
-          "La diva fa un acuto e i cocchi piovono giù dalle palme: il villaggio ringrazia e sfama {A}."],
-        scappa: ["Il capo le costruisce un teatro di bambù. La diva sale sul palco e di {A} non vuole più sapere."],
-        ferito: ["La diva si getta tra le braccia di {A} per il gran finale davanti al capo: schiena a terra."],
-        male: ["La diva fa un acuto e rompe tutte le ciotole del capo. Per ripagare, {A} impasta argilla fino a vecchiaia."]
       } },
     "I Gemelli Dispettosi": { tag: "",
       malanno: {
@@ -6571,36 +3970,6 @@ window.SG_ASTA_NAUFRAGHI = {
         scappa: ["Gli abitanti hanno un muro di enigmi mai risolti. Il signore si siede lì davanti e scorda {A}."],
         ferito: ["Il signore lancia la matita in aria per «trovato!» davanti al capo: ricade sul naso di {A}."],
         male: ["Il signore corregge la grammatica al capo. Il capo mette {A} a copiare il regolamento, tutte le 900 pagine."]
-      } },
-    "Lo Spaventapasseri": { tag: "",
-      malanno: {
-        ok: ["Colpo di sole: {A} ruba il cappello di paglia allo spaventapasseri, si ripara all'ombra e guarisce.",
-          "Febbre: {A} si appoggia allo spaventapasseri, la paglia fa da materasso e al mattino è tutto passato."],
-        scappa: ["Una folata porta via lo spaventapasseri mentre {A} ha il mal di pancia: vola oltre la collina."],
-        ferito: ["{A} abbraccia lo spaventapasseri per consolarsi dal mal di testa: la paglia punge tutta la faccia."],
-        male: ["La nave imbarca lo spaventapasseri, con la camicia più bella, scambiandolo per {A} col raffreddore."]
-      },
-      indigeni: {
-        ok: ["Il capo ha l'orto pieno di uccelli: {A} gli presta lo spaventapasseri e la sera si mangia insieme.",
-          "I bambini vestono lo spaventapasseri da capo villaggio: il capo vero ride e offre a {A} la cena."],
-        scappa: ["Il capo vuole lo spaventapasseri nel suo orto: se lo porta via. {A} lo saluta con la mano dal sentiero."],
-        ferito: ["Alle presentazioni col capo il palo dello spaventapasseri cede e casca dritto sul piede di {A}."],
-        male: ["Il capo vede {A} immobile in mezzo all'orto e l'assume come spaventapasseri. Contratto senza scadenza."]
-      } },
-    "La Tifosa Sfegatata": { tag: "r",
-      malanno: {
-        ok: ["Con la pancia in subbuglio: la tifosa intona «Forza pancia!» con tanto di tamburo, {A} ride e il dolore molla.",
-          "Febbre alta: la tifosa avvolge {A} nella sua sciarpa da stadio, cantando piano: al mattino niente febbre."],
-        scappa: ["La tifosa sente che al villaggio c'è la finale di palla di cocco e corre allo stadio, addio {A}."],
-        ferito: ["Scottatura guarita: la tifosa festeggia con una gran pacca sulla schiena di {A}. Di nuovo dolore."],
-        male: ["La tifosa giura che nessuno parte prima della fine del campionato del villaggio. Per {A} sono otto stagioni."]
-      },
-      indigeni: {
-        ok: ["La tifosa urla per la squadra del villaggio, che vince per la prima volta: {A} ha la cena dei campioni.",
-          "La tifosa insegna la ola agli abitanti: il capo si diverte un mondo e offre a {A} il pranzo."],
-        scappa: ["La squadra del villaggio le offre il posto di capotifosa a vita. Lei accetta e saluta {A} con la sciarpa."],
-        ferito: ["La tifosa lancia in aria {A} dalla gioia per il gol del capo: atterraggio sull'osso sacro."],
-        male: ["La tifosa fa un falò di gioia per la vittoria del villaggio e ci butta anche la zattera di {A}."]
       } },
     "Il Fidanzato Geloso": { tag: "",
       malanno: {
@@ -6942,40 +4311,6 @@ window.SG_ASTA_NAUFRAGHI = {
       },
       finale: ["Il lampo di {A} finisce nel binocolo di una guida di uccelli rari: arriva in barca e si torna a casa insieme.",
         "Un velista nota uno sbrilluccichio: «Sarà un tesoro». Trova {A}, resta un po' deluso e porta tutti a casa."] },
-    "Pedali e un'Elica": { tag: "",
-      nave: {
-        ok: ["{A} pedala forte e l'elica fa la schiuma: la nave vede la scia e vira per capire.",
-          "L'elica gira così veloce che la nave scambia {A} per un motoscafo e suona il clacson. Segnati."],
-        perde: ["L'elica si stacca, gira da sola e se ne va al largo. A {A} resta un bel paio di pedali."],
-        ferito: ["{A} pedala due ore e scende con le gambe a forma di parentesi."],
-        male: ["{A} monta i pedali sulla veranda per fare aria fresca: con questo ventilatore chi se ne va più?"]
-      },
-      fuga: {
-        ok: ["Il primo giro di prova fila liscio: {A} raggiunge la boa e la saluta per la prima volta.",
-          "{A} olia la catena con olio di cocco: l'elica canta e la barchetta va come un treno."],
-        perde: ["La catena salta e finisce tra le alghe: i pedali ora girano a vuoto e {A} li appende alla palma."],
-        ferito: ["{A} pizzica il dito nella catena: polpastrello a melanzana per una settimana."],
-        male: ["Il villaggio adotta l'elica per macinare la farina: {A} pedala lì ogni mattina, con stipendio in banane."]
-      },
-      finale: ["La giuria di una regata vede pedalare in mare aperto, ferma la gara e riporta {A} a casa.",
-        "Un regista in vacanza vede pedalare in mezzo al mare, vuole la storia e paga a {A} il volo di ritorno."] },
-    "Il Postino dell'Arcipelago": { tag: "",
-      nave: {
-        ok: ["{A} consegna un biglietto al postino, che rema incontro alla nave e lo infila in mano al capitano.",
-          "Il postino fischia per {A}: la nave si ferma, firma la raccomandata e promette di ripassare."],
-        perde: ["Il postino va in pensione e regala la canoa al nipote. Niente più posta: {A} resta con la busta."],
-        ferito: ["Il postino passa di corsa e lancia il pacco a {A}: era di sassi. Alluce gonfio e una ricevuta firmata."],
-        male: ["Il postino offre a {A} un posto in canoa: di giro in giro impara tutte le isole e non vuole più scendere."]
-      },
-      fuga: {
-        ok: ["Il postino timbra due volte la lettera di {A}: arriva entro la settimana. Garantito.",
-          "{A} paga il francobollo con un cocco e il postino fa la fattura: la busta è partita, con ricevuta."],
-        perde: ["La lettera di {A} finisce nel fondo della canoa: ora è una polpetta di carta e non si spedisce."],
-        ferito: ["{A} corre dietro al postino per aggiungere un P.S. e inciampa nella radice: ginocchio a melanzana."],
-        male: ["{A} legge per sbaglio le cartoline degli altri: storie così belle che resta per sapere come finiscono."]
-      },
-      finale: ["Il postino porta il messaggio a mamma di {A}: lei arriva in barca e grida «A tavola!». Si torna.",
-        "Il postino torna con la risposta degli amici di {A}: hanno fatto la colletta e c'è la barca al molo. A casa!"] },
     "Deltaplano di Bambù": { tag: "",
       nave: {
         ok: ["{A} plana sopra la nave col deltaplano: il capitano alza gli occhi e il cuoco fa volare il cappello.",
@@ -7044,23 +4379,6 @@ window.SG_ASTA_NAUFRAGHI = {
       },
       finale: ["Sull'elicottero si libera un posto per un turista col mal d'aria: {A} sale al volo e atterra in città.",
         "Il pilota conta i posti, uno è di troppo: fa scendere {A} proprio sotto casa. ¦ Tour finito."] },
-    "Traghetto del Giovedì": { tag: "",
-      nave: {
-        ok: ["Passa il traghetto del giovedì e {A} sventola il costume: il bigliettaio grida che la settimana dopo accosta.",
-          "{A} chiede l'orario a squarciagola: dal traghetto rispondono col megafono e lanciano un volantino."],
-        perde: ["Sciopero dei marinai: il traghetto del giovedì viene soppresso e {A} resta col biglietto di conchiglia."],
-        ferito: ["Di corsa sul molo di sassi per prendere il traghetto, {A} inciampa e ora ha le ginocchia a pois."],
-        male: ["Il traghetto passa il giovedì, ma {A} si presenta di venerdì, per abitudine, fino alla pensione."]
-      },
-      fuga: {
-        ok: ["{A} costruisce un pontile di tronchi al punto giusto: ora il traghetto ha dove fermarsi.",
-          "È giovedì: {A} conta i giorni sul tronco e si piazza sul molo all'ora esatta. Il fischio si sente già."],
-        perde: ["La compagnia cambia rotta per risparmiare gasolio: del traghetto del giovedì {A} vede solo il fumo."],
-        ferito: ["{A} aspetta il traghetto dall'alba sotto il sole: la fronte sfrigola come una piadina."],
-        male: ["Il traghetto attracca, ma c'è la festa al villaggio: {A} dice «prendo il prossimo» ogni settimana."]
-      },
-      finale: ["Il giovedì giusto il traghetto accosta, il bigliettaio riconosce il costume e {A} torna a casa in cabina.",
-        "Con lo sconto residenti {A} sale sul traghetto, ordina un panino gommoso e sbarca nel porto di casa."] },
     "Nave Cargo delle Banane": { tag: "",
       nave: {
         ok: ["{A} sbuccia una banana e la sventola: il mozzo del cargo, fiero del suo carico, la riconosce e saluta.",
@@ -7095,91 +4413,6 @@ window.SG_ASTA_NAUFRAGHI = {
       },
       finale: ["Il galeone entra in porto cigolando: un museo compra il relitto e {A} torna a casa con la mancia.",
         "La troupe di un film pirata vede il galeone, lo filma tutto e per ringraziare riporta {A} a casa."] },
-    "Foto dal Satellite": { tag: "",
-      nave: {
-        ok: ["Mentre la nave passa, il satellite scatta: {A} è al centro con le braccia a V e la foto arriva ai soccorsi.",
-          "{A} scrive con gli asciugamani un messaggio enorme per il satellite: lo legge anche l'ufficiale di bordo."],
-        perde: ["Il satellite cambia orbita per inquadrare un matrimonio: della foto di {A} non si parla più."],
-        ferito: ["{A} fissa il cielo per farsi riconoscere nella foto: torcicollo con il mento puntato alle nuvole."],
-        male: ["La foto arriva sgranata: gli esperti scambiano {A} per un tronco e archiviano l'isola come deserta."]
-      },
-      fuga: {
-        ok: ["{A} traccia una freccia di conchiglie lunga mezza spiaggia: a mezzogiorno il satellite la fotografa.",
-          "Un foglio di alluminio trovato a riva diventa specchio: {A} lo punta al cielo e il satellite vede il lampo."],
-        perde: ["Il satellite va in pensione quella mattina e fa l'ultima foto a una mucca. Niente più scatti per {A}."],
-        ferito: ["{A} passa ore al sole con due liane incrociate sulla pancia per la foto: ora ha una X bianca stampata."],
-        male: ["La foto mostra {A} sull'amaca col cocktail di cocco: la famiglia decide che sta benone e non manda nessuno."]
-      },
-      finale: ["Uno zio sfoglia le mappe online, riconosce le ciabatte di {A} dal satellite e manda un motoscafo.",
-        "Il satellite manda la foto al telegiornale: parte la gara di salvataggio e {A} torna a casa in diretta."] },
-    "Drone con la Lettera": { tag: "",
-      nave: {
-        ok: ["{A} manda il drone sul ponte della nave con un biglietto: il cameriere lo prende e risponde «Ricevuto».",
-          "Il drone ronza davanti all'oblò del comandante, con la lettera che sbatte: la nave segna l'isola di {A}."],
-        perde: ["Un gabbiano scambia il drone per un rivale, lo abbatte e porta la lettera al suo nido. {A} guarda."],
-        ferito: ["Il drone torna troppo in fretta e atterra sul naso di {A}: adesso sembra una prugna."],
-        male: ["Il drone torna col biglietto del comandante: «Posto esaurito». {A} ci ride su e mette radici sull'isola."]
-      },
-      fuga: {
-        ok: ["{A} lascia il drone al sole sul tetto di foglie: decolla e rientra con la mappa del mare attorno.",
-          "Prova di volo con la lettera: il drone arriva fino a un faro e torna con un timbro del guardiano per {A}."],
-        perde: ["Il drone parte verso casa di {A} e sbaglia continente: ciao lettera, ciao macchinetta volante."],
-        ferito: ["{A} lega la lettera con lo spago al drone mentre le eliche girano: ora ha un taglietto per dito."],
-        male: ["Il drone porta la spesa al villaggio in cinque minuti: {A} apre le consegne e di partire non parla più."]
-      },
-      finale: ["Il drone infila la lettera nella buca di casa: la mamma di {A} noleggia un aereo e viene di persona.",
-        "Il postino sulla terraferma legge la lettera del drone ad alta voce al bar: parte un peschereccio per {A}."] },
-    "Sirena del Porto": { tag: "r",
-      nave: {
-        ok: ["{A} gira la manovella della sirena: l'urlo fa saltare i pesci e la nave risponde con tre fischi.",
-          "La sirena ulula proprio mentre passa la nave: dal ponte si tappano le orecchie e segnano dov'è {A}."],
-        perde: ["{A} gira la manovella con troppa foga: la sirena sputa un bullone, fa «mee» e tace per sempre."],
-        ferito: ["{A} mette l'orecchio nel cono per sentire se funziona e funziona: fischio in testa per tre giorni."],
-        male: ["La nave sente la sirena, pensa al cambio turno in fabbrica e se ne va: {A} resta a terra a vita."]
-      },
-      fuga: {
-        ok: ["{A} olia la sirena col grasso di cocco: il suono ora arriva all'isola di fronte, che risponde col corno.",
-          "{A} suona la sirena al tramonto: un pescatore arriva a protestare e promette di tornare con la guardia."],
-        perde: ["La sirena arrugginita si stacca dal palo, rotola in mare e fa glu glu sotto gli occhi di {A}."],
-        ferito: ["{A} monta la sirena sulla palma più alta e scende scivolando: interno cosce in fiamme."],
-        male: ["Il villaggio adora la sirena come sveglia: {A} suona ogni alba, stipendio a cocchi, e non parte più."]
-      },
-      finale: ["Una motovedetta arriva per multare il baccano: la multa si paga in città, e {A} ci va con la scorta.",
-        "I pompieri dell'isola accanto sentono l'urlo, pensano a un incendio e finiscono per portare a casa {A}."] },
-    "Cavo del Telefono Sottomarino": { tag: "",
-      nave: {
-        ok: ["{A} collega la cornetta al cavo: risponde il centralino, che avvisa la nave di passaggio di guardare.",
-          "{A} chiede al centralino il numero della nave al largo: il capitano risponde e promette un giro di ritorno."],
-        perde: ["Tirando il cavo verso la nave, {A} lo strappa: la linea cade a metà di «pronto» e non torna."],
-        ferito: ["{A} tiene la cornetta in equilibrio sulla spalla mentre sbraccia: collo bloccato a sinistra."],
-        male: ["Il centralino offre a {A} un lavoro da remoto sull'isola: cuffie, amaca e nessuna fretta di partire."]
-      },
-      fuga: {
-        ok: ["{A} ripulisce i contatti del cavo con la sabbia fine: in linea arriva la voce di un tecnico che prende nota.",
-          "Ore di «pronto?» nel cavo, poi finalmente risponde un pizzaiolo: promette di avvertire qualcuno per {A}."],
-        perde: ["Un polpo si innamora del cavo, lo abbraccia tutto e se lo porta nella tana: {A} resta senza linea."],
-        ferito: ["{A} scende a tirare il cavo tra gli scogli e calpesta un riccio: telefonata saltellando."],
-        male: ["In linea risponde l'ex compagno di banco: {A} chiacchiera tanto che dimentica di chiedere aiuto."]
-      },
-      finale: ["Dopo venti minuti di musichetta risponde una persona vera: manda un aliscafo e {A} torna a casa.",
-        "{A} chiama un taxi col cavo sottomarino: il tassista arriva in barca, tassametro acceso, e si rientra."] },
-    "Paracadute Trainato dalla Barca": { tag: "",
-      nave: {
-        ok: ["{A} si fa tirare in alto dalla barchetta e saluta il ponte della nave da venti metri: foto e promesse.",
-          "Il paracadute colorato sale proprio davanti alla nave: il comandante vede {A} e lancia un saluto col cappello."],
-        perde: ["Una raffica ruba il paracadute, che parte da solo verso la nave: la barca rimorchia solo una corda e {A}."],
-        ferito: ["L'imbracatura del paracadute stringe nel punto sbagliato: {A} cammina a gambe larghe per due giorni."],
-        male: ["Da lassù {A} vede l'altro lato dell'isola, una laguna da favola, e si fa calare proprio lì. Per restare."]
-      },
-      fuga: {
-        ok: ["Volo di prova col paracadute: {A} avvista una città a nord e ora sa dove puntare la barca.",
-          "{A} ripara il telo col filo da pesca: si gonfia al primo colpo e solleva anche un bidone di prova."],
-        perde: ["Il paracadute si impiglia in cima alla palma più alta e lì rimane, bandiera che {A} non riprenderà."],
-        ferito: ["Atterraggio di prova in mezzo al cactus: {A} ora è un puntaspilli con le ciabatte."],
-        male: ["Fare i voli per i bambini del villaggio rende benone: {A} inaugura il parco giochi e non parte."]
-      },
-      finale: ["Dal paracadute {A} avvista una crociera, plana sulla piscina di poppa e si fa offrire il ritorno.",
-        "Il paracadute trainato arriva fin sopra lo stabilimento di casa: {A} si sgancia e atterra sugli ombrelloni."] },
     "Sommergibile da Riparare": { tag: "",
       nave: {
         ok: ["Passa una nave: {A} alza il periscopio del sommergibile, ci lega un calzino rosso e dal ponte rispondono.",
@@ -7265,23 +4498,6 @@ window.SG_ASTA_NAUFRAGHI = {
       },
       finale: ["Un radioamatore in pensione sente il Morse di {A}, chiama la guardia costiera e arriva un motoscafo.",
         "Il capitano decifra il Morse, «venitemi a prendere»: gira la nave e {A} sbarca dove abita."] },
-    "Pallone Meteo col Biglietto": { tag: "",
-      nave: {
-        ok: ["{A} manda il pallone meteo sopra la nave con un biglietto: il mozzo lo prende con il retino e risponde.",
-          "Il pallone meteo di {A} si alza rosso in mezzo al cielo: dal ponte lo indicano tutti e avvisano il porto."],
-        perde: ["{A} si distrae a guardare la nave e molla il filo: il pallone meteo vola via e non si vede più."],
-        ferito: ["{A} gonfia il pallone meteo soffiando: alla fine ha le guance dolenti e vede le stelline."],
-        male: ["Il pallone meteo ricade vicino a {A} con dentro un nido di uccellini: per non disturbarli, si resta."]
-      },
-      fuga: {
-        ok: ["{A} lega al pallone meteo una mappa dell'isola: il vento lo porta dritto verso le navi di linea.",
-          "Prova di lancio: il pallone meteo sale altissimo e {A} lo tiene al filo, visibile fino al continente."],
-        perde: ["Una palma spinosa buca il pallone meteo in partenza: fa «pfff» e {A} raccoglie solo gomma."],
-        ferito: ["Il pallone meteo solleva {A} di mezzo metro e poi lo lascia cadere sul sedere in mezzo ai sassi."],
-        male: ["I bambini del villaggio vogliono il pallone ogni giorno: {A} fa l'animatore e rimanda sempre la partenza."]
-      },
-      finale: ["Uno scienziato ritrova il pallone meteo nel suo orto, legge il biglietto e manda un aereo a prendere {A}.",
-        "Il pallone finisce in tv, al meteo: leggono il biglietto di {A} e una motonave parte per il recupero."] },
     "Nave Scuola dei Marinai": { tag: "r",
       nave: {
         ok: ["{A} sale sul pennone della nave scuola e suona il fischietto: la nave di passaggio risponde a bandierine.",
@@ -7350,23 +4566,6 @@ window.SG_ASTA_NAUFRAGHI = {
       },
       finale: ["L'aliante di {A} plana sull'autostrada vicino casa: un camionista offre subito un passaggio.",
         "Con la corrente calda l'aliante supera il mare: {A} atterra nel campo sportivo del paese."] },
-    "Riflettore dello Stadio": { tag: "r",
-      nave: {
-        ok: ["Calata la sera, {A} accende il riflettore sulla nave: il comandante si copre gli occhi e saluta.",
-          "{A} punta il riflettore dello stadio sulle nuvole e fa tre lampi: la nave risponde con tre fischi."],
-        perde: ["{A} sposta il riflettore di corsa verso la nave: cade dal palo, si frantuma e resta una lampadina."],
-        ferito: ["{A} guarda dentro il riflettore per controllare se è acceso: lo è, e vede tutto viola."],
-        male: ["La nave scambia il riflettore per una festa privata e gira al largo: {A} resta sull'isola a ballare."]
-      },
-      fuga: {
-        ok: ["Le batterie del riflettore stanno al sole tutto il giorno: la sera {A} illumina fino al faro sul continente.",
-          "Prova generale: {A} accende il riflettore e l'isola di fronte risponde con una torcia. Si sono visti!"],
-        perde: ["Una scimmia sfila la spina del riflettore e la sotterra chissà dove: {A} resta al buio."],
-        ferito: ["{A} tocca il vetro rovente del riflettore per pulirlo: polpastrelli lessati."],
-        male: ["Sotto il riflettore {A} inventa il teatro delle ombre: lo spettacolo è così bello che non si parte più."]
-      },
-      finale: ["La luce di {A} disturba un aereo di linea: il pilota avvisa la torre e un elicottero offre il ritorno a casa.",
-        "Un allenatore vede le luci, pensa a uno stadio nuovo, arriva in barca e porta {A} a casa."] },
     "Nave Oceanografica": { tag: "",
       nave: {
         ok: ["{A} indica un delfino agli studiosi della nave oceanografica: loro avvisano via radio la nave di passaggio.",
@@ -7384,57 +4583,6 @@ window.SG_ASTA_NAUFRAGHI = {
       },
       finale: ["Finita la ricerca, la nave oceanografica torna in porto con {A} e tre secchi d'acqua da studiare.",
         "La scoperta di un pesce nuovo richiama la tv: {A} sbarca con gli scienziati e torna a casa da star."] },
-    "Giro del Medico dell'Arcipelago": { tag: "",
-      nave: {
-        ok: ["Il medico in visita presta a {A} il megafono dell'ambulatorio: la nave risponde che avvisa il porto.",
-          "{A} sventola le bende bianche del medico come una bandiera: la nave nota il segnale e rallenta."],
-        perde: ["Il medico finisce il giro, risale in barca e cambia arcipelago: {A} resta a guardare la scia."],
-        ferito: ["Mentre passa la nave il medico fa a {A} il vaccino di rito: braccio gonfio e saluto a metà."],
-        male: ["Il dottore visita {A} e consiglia riposo assoluto sull'isola: ricetta firmata, nave rimandata a vita."]
-      },
-      fuga: {
-        ok: ["{A} porta la borsa al medico per tutto il giro: in cambio prende un posto sulla barca del rientro.",
-          "Il medico scrive il certificato «deve tornare a casa»: {A} lo mostra ai pescatori e ottiene un passaggio."],
-        perde: ["{A} finge un mal di mare troppo bene: il medico vieta la partenza e il giro salta per un anno."],
-        ferito: ["Il medico esegue a {A} un controllo dei riflessi col martelletto: ginocchio dolorante e calcio al secchio."],
-        male: ["Il medico ordina a {A} un mese di sabbiature: sotto la sabbia si sta così bene che non si riparte."]
-      },
-      finale: ["Il medico chiude il giro e porta {A} in città per i controlli: da lì al divano sono due passi.",
-        "A bordo del battello del medico c'è un lettino libero: {A} ci dorme sopra e si sveglia al porto di casa."] },
-    "Parabola della Tv": { tag: "",
-      nave: {
-        ok: ["{A} gira la parabola verso il sole e manda un lampo alla nave: il marinaio si volta e suona la campana.",
-          "La parabola della tv diventa uno specchio gigante: {A} acceca il ponte, che risponde «va bene, vi vediamo!»."],
-        perde: ["{A} usa la parabola per salutare la nave: un colpo di vento la fa volare come un piatto in mare."],
-        ferito: ["{A} tiene la parabola alta per un'ora aspettando la nave: spalle indolenzite e braccia a stecca."],
-        male: ["La parabola capta la finale di calcio: {A} si siede a guardarla e la nave scivola via inosservata."]
-      },
-      fuga: {
-        ok: ["{A} collega la parabola alla radiolina: per la prima volta si sente il bollettino e si sa che c'è mare calmo.",
-          "Con la parabola {A} capta il segnale di un faro: adesso sa da che parte sta la costa."],
-        perde: ["{A} fa il bagno alla parabola in mare per pulirla: si arrugginisce e non capta più nulla."],
-        ferito: ["{A} si arrampica sulla palma per sistemare la parabola: scivola e si sbuccia le ginocchia."],
-        male: ["La parabola prende la telenovela di {A}: mancano trecento puntate e prima della fine non si parte."]
-      },
-      finale: ["La parabola intercetta una diretta: {A} ci risponde in video e il conduttore manda un elicottero.",
-        "Un tecnico viene a riprendersi l'antenna, trova {A} sotto la parabola e offre un passaggio a casa."] },
-    "Funivia tra le Isole": { tag: "",
-      nave: {
-        ok: ["{A} sale in funivia fino al punto più alto e sventola l'asciugamano: la nave risponde con la sirena.",
-          "La cabina della funivia passa sopra la nave: {A} lascia cadere un messaggio proprio sul ponte."],
-        perde: ["La funivia si blocca a metà per sciopero: {A} guarda la nave sparire e gli operai smontano la cabina."],
-        ferito: ["{A} si sporge dal finestrino della funivia per farsi vedere: il vento sbatte lo sportello sul naso."],
-        male: ["Il giro in funivia è così bello che {A} lo rifà tutto il giorno: la nave passa sotto e nessuno guarda."]
-      },
-      fuga: {
-        ok: ["{A} olia le carrucole della funivia col grasso di cocco: la cabina arriva sulla seconda isola.",
-          "Corsa di prova in funivia: {A} avvista un porto con le barche e ora sa dove andare."],
-        perde: ["Il cavo della funivia scivola in mare con la cabina di riserva: {A} saluta e il piano finisce lì."],
-        ferito: ["La funivia parte mentre {A} ha ancora un piede a terra: caviglia tirata come un elastico."],
-        male: ["La funivia porta {A} a una terrazza col tramonto più bello del mondo: di scendere e partire non si parla."]
-      },
-      finale: ["L'ultima stazione della funivia è proprio davanti a un porto: {A} scende e compra il biglietto per casa.",
-        "La funivia porta {A} sull'isola grande, dove c'è l'aeroporto: ciabatte al banco e volo per casa."] },
     "Scialuppa della Nave": { tag: "",
       nave: {
         ok: ["{A} rema con la scialuppa verso la nave e alza il remo con una maglietta: dal ponte fanno ciao.",
@@ -7452,23 +4600,6 @@ window.SG_ASTA_NAUFRAGHI = {
       },
       finale: ["La scialuppa di {A} finisce sulla rotta dei pescherecci: uno la traina fino al porto e si rientra.",
         "Remando e cantando, {A} arriva a un faro abitato: il guardiano offre il caffè e la corriera per casa."] },
-    "Consegna del Corriere Espresso": { tag: "",
-      nave: {
-        ok: ["{A} fa suonare il clacson del motoscafo del corriere: la nave accosta per vedere chi ha tanta fretta.",
-          "Il corriere lascia a {A} un razzo nel pacco sbagliato: lo si accende e la nave si gira a guardare."],
-        perde: ["Il corriere suona, ma {A} sta facendo il bagno e non sente: il pacco torna indietro per sempre."],
-        ferito: ["{A} firma la ricevuta di corsa con la nave all'orizzonte: la penna esplode e macchia un occhio."],
-        male: ["Il corriere consegna a {A} un divano gigante: la nave passa e alzarsi da lì è fuori discussione."]
-      },
-      fuga: {
-        ok: ["{A} compila il modulo di ritiro: il corriere promette di passare a prendere il «pacco» a fine settimana.",
-          "{A} si fa timbrare «spedire» sulla fronte: il corriere ride e copia l'indirizzo di casa."],
-        perde: ["Il corriere espresso ferma le consegne sulle isole: lascia a {A} un avviso di mancato ritiro."],
-        ferito: ["{A} si impacchetta per farsi spedire: il nastro adesivo strappa via mezzo sopracciglio."],
-        male: ["Il corriere consegna a {A} un'amaca con baldacchino: provata una volta, di partire non parla più."]
-      },
-      finale: ["{A} si spedisce a casa con lo scatolone e la scritta «fragile»: arriva in due giorni e suona il campanello.",
-        "Il corriere infila {A} tra i resi: scende al molo di casa, con la consegna da pagare alla porta."] },
     "Aquilone con la Scritta «Aiuto»": { tag: "",
       nave: {
         ok: ["L'aquilone di {A} svetta sopra la nave con un «AIUTO» enorme: il mozzo fa ciao e corre dal capitano.",
@@ -7571,40 +4702,6 @@ window.SG_ASTA_NAUFRAGHI = {
       },
       finale: ["Un bagnino in pedalò vede nuotare troppo al largo, fischia, sgrida e riporta {A} fino a casa.",
         "Un traghetto di linea ripesca {A} al quarto scoglio: tè caldo e discesa al porto di casa."] },
-    "Concerto di Tamburi": { tag: "r",
-      nave: {
-        ok: ["{A} batte i tamburi così forte che la nave spegne la radio e ascolta: poi risponde col clacson.",
-          "{A} attacca il ritmo del meteo e il ponte balla: il comandante segna «isola con orchestra»."],
-        perde: ["Il tamburo di {A} si sfonda al terzo colpo e ci si trasferisce subito un granchio. Fine concerto."],
-        ferito: ["{A} suona con le mani fino al tramonto: le dita ora sono salsicciotti rosa e molto offesi."],
-        male: ["Il concerto è così bello che gli abitanti ingaggiano {A} per le nozze di tutto il villaggio. A vita."]
-      },
-      fuga: {
-        ok: ["{A} trova il ritmo «SOS» sul tamburo: tre colpi brevi, tre lunghi. Dal mare arriva un tamburo di risposta.",
-          "Le prove di {A} coinvolgono il coro dei pappagalli: si sente fino all'altra isola, e rispondono."],
-        perde: ["I granchi prendono il tamburo come condominio e non escono più. {A} rinuncia alla musica."],
-        ferito: ["{A} dà un colpo troppo ispirato e si colpisce il ginocchio: esce una nota altissima."],
-        male: ["Il villaggio adora il ritmo di {A} e il comitato feste firma la residenza. A nome di tutti e due i tamburi."]
-      },
-      finale: ["Un batterista in crociera sente il ritmo, applaude e porta {A} fino a casa nella sua tournée.",
-        "Il battito di {A} arriva a un radiotecnico: «Quello è un SOS a tempo!». Elicottero e ritorno a casa."] },
-    "Seguire le Tartarughe": { tag: "",
-      nave: {
-        ok: ["{A} segue una tartaruga fino alla rotta: la nave si ferma per far passare lei, e intanto vede tutto il resto.",
-          "La tartaruga porta {A} dritto davanti alla prua: il capitano rallenta per farle passare. Visti!"],
-        perde: ["La tartaruga si tuffa a fondo e non riemerge più: finita la guida, {A} resta a guardare le bolle."],
-        ferito: ["{A} si mette a pancia in giù dietro la tartaruga sulla sabbia: ginocchia grattugiate."],
-        male: ["La tartaruga porta {A} al suo nido segreto, con la spiaggia più bella. Ci si ferma «un secolo», dice lei."]
-      },
-      fuga: {
-        ok: ["{A} impara il passo lento e la tartaruga indica la buona corrente. Ha l'aria di chi se ne intende.",
-          "La tartaruga accetta un ciuffo d'insalata e domattina aspetta {A} al bagnasciuga. Patto fatto."],
-        perde: ["La tartaruga di {A} cambia idea e va in letargo sotto la sabbia: il piano dorme con lei."],
-        ferito: ["{A} segue la tartaruga in acqua e beve mezzo mare: pancia piena di sale."],
-        male: ["{A} fa amicizia con duecento tartarughe che nascono tutte insieme: qualcuno deve pur badare a loro. Si resta."]
-      },
-      finale: ["Gli studiosi di tartarughe arrivano in barca a contarle, contano anche {A} e riportano tutti a casa.",
-        "La tartaruga ha una targhetta: chi la segue col radar sbarca, trova {A} che le fa da balia e si va a casa."] },
     "Tronco Scavato": { tag: "",
       nave: {
         ok: ["{A} rema nel tronco fino a farsi vedere: il timoniere fa ciao e promette che al ritorno si ferma.",
@@ -7656,23 +4753,6 @@ window.SG_ASTA_NAUFRAGHI = {
       },
       finale: ["I cercatori di vongole, al largo per la bassa marea, trovano {A} sulla secca e offrono il ritorno a casa.",
         "Sulla secca {A} trova un barcone di gitanti incagliato: una spinta tutti insieme e si va a casa."] },
-    "Pallone con l'Indirizzo": { tag: "",
-      nave: {
-        ok: ["Il pallone di {A} vola sul ponte della nave: un bambino ci gioca, legge l'indirizzo e chiama il capitano.",
-          "Il pallone di {A} centra il cappello del comandante: lui legge l'indirizzo e promette di passare."],
-        perde: ["Il pallone colpisce un riccio di mare e finisce con un sospiro: {A} resta con la penna in mano."],
-        ferito: ["{A} dà un calcione al pallone e il piede va su di tre taglie."],
-        male: ["Gli abitanti adottano il pallone di {A} per il campionato: fischietto in regalo e arbitraggio a vita."]
-      },
-      fuga: {
-        ok: ["{A} ripassa l'indirizzo a caratteri cubitali: col pallone nuovo di scritte si legge da lontano.",
-          "Il pallone supera la barriera al primo lancio: {A} esulta come a un gol."],
-        perde: ["Il pallone di {A} scoppia sugli scogli: resta leggibile solo il CAP, che qui non interessa a nessuno."],
-        ferito: ["{A} gonfia il pallone fino a fischiare dalle orecchie: fino a sera sente solo il mare dentro."],
-        male: ["{A} fa due palleggi e il villaggio resta incantato: lezioni ogni pomeriggio, con paga in cocco."]
-      },
-      finale: ["Il pallone arriva alla spiaggia di un lido: il bagnino legge e fa partire il motoscafo per {A}.",
-        "Una nave raccoglie il pallone e viene a restituirlo: {A} ringrazia, sale a bordo e torna a casa."] },
     "Pedalò": { tag: "",
       nave: {
         ok: ["{A} pedala con un asciugamano sventolante: la nave rallenta e il capitano chiede se va forte.",
@@ -7690,23 +4770,6 @@ window.SG_ASTA_NAUFRAGHI = {
       },
       finale: ["{A} pedala col vento in poppa fino alla spiaggia di un hotel: cameriere, asciugamano e volo per casa.",
         "Una nave di turisti vede il pedalò in mezzo al mare: «Serve aiuto!». {A} sale e il viaggio finisce a casa."] },
-    "Fingersi un Resort a Cinque Stelle": { tag: "",
-      nave: {
-        ok: ["{A} stende asciugamani a forma di cigno: la crociera punta il binocolo e chiede se c'è posto.",
-          "{A} accoglie la nave con un cartello «Benvenuti» e un cocktail di cocco: il capitano prenota per domani."],
-        perde: ["Un passeggero legge il cartello del resort di {A}, chiede il wi-fi e la nave cambia rotta offesa."],
-        ferito: ["{A} si mette in posa da receptionist sotto il sole e le guance fanno da tramonto."],
-        male: ["I primi clienti arrivano in canoa e pagano in conchiglie: {A} ormai ha un hotel pieno. Non si parte."]
-      },
-      fuga: {
-        ok: ["{A} arreda la suite di foglie e conchiglie: chiunque passi capirà che qui c'è gente di classe.",
-          "{A} inaugura la spa con fanghi e musica: una barca di turisti curiosa e promette una visita."],
-        perde: ["Una mareggiata porta via reception e sdraio: il resort fallisce. {A} si toglie il papillon."],
-        ferito: ["{A} serve i cocktail camminando sui sassi roventi e balla il resto della sera per i piedi."],
-        male: ["Il resort va così bene che arrivano prenotazioni per l'estate intera: {A} non può certo lasciare."]
-      },
-      finale: ["Un ispettore di guide turistiche scende, vede {A} e offre un viaggio di ritorno come premio.",
-        "La crociera attracca per la suite presidenziale, poi offre a {A} la cabina fino a casa. Affare fatto."] },
     "Fuochi d'Artificio Fatti in Casa": { tag: "r",
       nave: {
         ok: ["{A} accende la miccia: un fiore rosa nel cielo e la nave risponde con un suono di tromba. Visti!",
@@ -7809,23 +4872,6 @@ window.SG_ASTA_NAUFRAGHI = {
       },
       finale: ["La guardia costiera risponde con il faro: un gommone nella notte e {A} è a casa per colazione.",
         "Un pilota segna quella lucina sul diario: la mattina dopo arriva un idrovolante e {A} torna a casa."] },
-    "Lettera al Consolato": { tag: "",
-      nave: {
-        ok: ["La nave raccoglie la lettera di {A}: un commissario la timbra e promette di portarla al console.",
-          "{A} legge la lettera a voce alta col megafono di conchiglie: la nave risponde «Ricevuto, protocollo 12»."],
-        perde: ["Una capra scambia la lettera di {A} per il pranzo e se la mangia: il console non la leggerà mai."],
-        ferito: ["{A} firma con un tratto così forte che si taglia il dito con la carta. Cerotto di foglia."],
-        male: ["Il consolato risponde: residenza assegnata sull'isola, con documento plastificato. {A} si arrende."]
-      },
-      fuga: {
-        ok: ["Un pescatore porta in porto la lettera di {A}: torna la ricevuta col timbro del console.",
-          "{A} riscrive la lettera in bella copia, con ceralacca di resina: l'impiegato non potrà ignorarla."],
-        perde: ["La pioggia fa della lettera di {A} un quadro astratto: il consolato non accetta opere d'arte."],
-        ferito: ["{A} scrive al console con uno scoglio per scrivania: ora il collo è un punto interrogativo."],
-        male: ["La risposta dice «Serve il modulo B, in triplice copia». {A} si mette a compilare e non finisce più."]
-      },
-      finale: ["Il console arriva in persona, in giacca e infradito, e riporta {A} a casa: «Scusi l'attesa».",
-        "L'ufficio finalmente legge la lettera: biglietto, passaporto nuovo e volo diretto per {A}."] },
     "Corda fino all'Altra Isola": { tag: "",
       nave: {
         ok: ["{A} tira la corda fino al largo, proprio sotto la prua: la nave si ferma a chiedere cosa sia.",
@@ -7894,57 +4940,6 @@ window.SG_ASTA_NAUFRAGHI = {
       },
       finale: ["La zattera di bambù si incastra nella rete di un peschereccio: i pescatori ridono e portano {A} a casa.",
         "Una nave da ricerca scambia la zattera per un nido gigante, si avvicina a studiarlo e riporta {A} a casa."] },
-    "Organizzare un Festival": { tag: "r",
-      nave: {
-        ok: ["{A} accende le casse di cocco del festival: la nave crede a un concerto e manda a chiedere il programma.",
-          "Il coro di {A} urla «venite a prenderci» verso la nave: il capitano batte il tempo e segna l'isola."],
-        perde: ["Dal ponte chiedono il biglietto, la band di {A} si offende e si scioglie: resta solo il palco."],
-        ferito: ["{A} canta a squarciagola per farsi sentire dalla nave: ora parla come una porta che cigola."],
-        male: ["Il festival è un successone: ogni sera nuovo concerto, {A} dirige il palco e la nave resta un ricordo."]
-      },
-      fuga: {
-        ok: ["{A} manda i volantini su foglie di banano a tutte le barche: due pescatori confermano la presenza.",
-          "Prova generale coi tamburi di bidone: un traghetto si ferma ad ascoltare e a {A} chiede il bis."],
-        perde: ["La pioggia allaga il palco e la band si scioglie in polemica: {A} smonta anche l'ultimo tronco."],
-        ferito: ["{A} monta il palco senza aiuto e si tira un muscolo: adesso balla a scatti, anche quando dorme."],
-        male: ["Il capo villaggio offre a {A} la direzione artistica del festival: firma, trent'anni rinnovabili."]
-      },
-      finale: ["Un impresario sbarca al festival, vuole {A} in tournée e paga il viaggio fino a casa.",
-        "Il pubblico arrivato in barca chiede il bis e poi, a fine serata, offre a {A} un passaggio fino a casa."] },
-    "Fingere un Matrimonio da Vip": { tag: "",
-      nave: {
-        ok: ["Sul finto altare {A} sventola un velo di foglie: dalla nave spuntano i binocoli dei paparazzi.",
-          "Sfilata in abito di tovaglia mentre passa la nave: i passeggeri gridano «Auguri!» e segnano l'isola di {A}."],
-        perde: ["La nave si avvicina, lo sposo di legno cade in mare a faccia in giù: la farsa di {A} è smascherata."],
-        ferito: ["{A} si incolla le ciglia finte di alghe per le foto: due occhi gonfi da pugile romantico."],
-        male: ["La finta cerimonia viene così bene che il villaggio la fa vera: {A} firma e non si muove più."]
-      },
-      fuga: {
-        ok: ["{A} intreccia cento ghirlande per il finto matrimonio: un drone dei rotocalchi già ronza in cielo.",
-          "Con la torta di sabbia e la lista degli invitati inventata, {A} manda la voce: i giornalisti abboccano."],
-        perde: ["Si scopre la bufala: i paparazzi mandano una lettera di protesta e del matrimonio di {A} non resta nulla."],
-        ferito: ["{A} prova i tacchi di conchiglia sugli scogli: caviglia gonfia a bomboniera."],
-        male: ["Il buffet del finto matrimonio è così buono che {A} si mette a fare ricevimenti, tutti i sabati."]
-      },
-      finale: ["Un fotografo dei vip arriva in elicottero, scopre la farsa e riporta {A} a casa a spiegarla in TV.",
-        "La rivista paga il volo di ritorno per avere l'intervista esclusiva: {A} rientra a casa in prima pagina."] },
-    "Aspettare la Barca del Dentista": { tag: "",
-      nave: {
-        ok: ["Passa la barca del dentista e {A} sorride a trentadue denti: il dottore accosta per il controllo.",
-          "{A} si tiene la guancia e geme forte verso la barca: il dentista vira subito, specchietto in mano."],
-        perde: ["Il dentista va in pensione a metà rotta e la barca fa dietrofront: a {A} resta lo spazzolino di bambù."],
-        ferito: ["Per attirare il dentista {A} finge il mal di denti con un cocco in bocca: ora la mascella è bloccata."],
-        male: ["La barca si ferma, {A} scorge il trapano e corre a nascondersi nella giungla: ci sta ancora."]
-      },
-      fuga: {
-        ok: ["{A} scopre dal calendario del villaggio che il dentista passa mercoledì: si farà trovare sul molo.",
-          "Il dentista lascia a riva un biglietto: «Torno per il controllo». E {A} lo appende alla palma come un trofeo."],
-        perde: ["Il dentista manda una fattura per gli appuntamenti mancati e cambia isola: {A} lo perde di vista."],
-        ferito: ["{A} si esercita a tenere la bocca aperta per il controllo: ora non riesce più a chiuderla."],
-        male: ["Il dentista apre lo studio sotto la palma e assume {A} per reggere la lampada: contratto a vita."]
-      },
-      finale: ["La barca del dentista arriva, controlla un molare e offre il passaggio: {A} torna a casa con la bocca a posto.",
-        "Il dentista trova un'otturazione da rifare urgente in città: carica {A} sulla barca e fa rotta verso casa."] },
     "Canotto con l'Ombrello": { tag: "",
       nave: {
         ok: ["{A} rema sul canotto aprendo e chiudendo l'ombrello: la nave risponde a lampi e promette di ripassare.",
@@ -7962,142 +4957,6 @@ window.SG_ASTA_NAUFRAGHI = {
       },
       finale: ["Un traghetto vede un ombrello che naviga in alto mare e si ferma incredulo: {A} ha il passaggio.",
         "Il vento gonfia l'ombrello e spinge il canotto fino al lungomare: {A} scende davanti alla gelateria di casa."] },
-    "Girare un Documentario": { tag: "",
-      nave: {
-        ok: ["{A} mima il ciak davanti alla nave: il passeggero con la cinepresa filma e manda tutto a un amico.",
-          "La voce narrante di {A} rimbomba sulla spiaggia: la nave si accosta per sapere in che canale va in onda."],
-        perde: ["La nave chiede il permesso per le riprese, {A} non ce l'ha e un marinaio sequestra la cinepresa."],
-        ferito: ["Camminando all'indietro per inquadrare la nave, {A} finisce in un formicaio: schiena a brufoletti."],
-        male: ["Il documentario sulle tartarughe è troppo appassionante: la nave passa e {A} resta a contare le uova."]
-      },
-      fuga: {
-        ok: ["{A} filma la puntata «Come si fugge»: il video finisce in una bottiglia e la corrente è quella giusta.",
-          "Un pescatore si ferma a fare la comparsa: in cambio promette di mostrare il filmato a terra per {A}."],
-        perde: ["L'ultima cassetta del documentario finisce nel fuoco della cena: {A} rimane senza film."],
-        ferito: ["{A} sta in posa sotto il sole per la scena madre: ustione a forma di cappello sulla fronte."],
-        male: ["La serie piace tanto agli abitanti che ordinano la seconda stagione: {A} firma il contratto sul posto."]
-      },
-      finale: ["Il documentario vince un premio e la televisione viene a prendere {A} con la troupe: si torna a casa.",
-        "Un regista trova la bottiglia col filmato e noleggia un aliscafo: {A} va in città a montare la puntata."] },
-    "Murale sulla Scogliera": { tag: "",
-      nave: {
-        ok: ["{A} dipinge in rosso un'enorme freccia sulla scogliera: la nave rallenta per guardare l'opera.",
-          "Sulla scogliera {A} ha dipinto il proprio faccione gigante che grida aiuto: il capitano lo riconosce."],
-        perde: ["La pioggia lava il murale proprio al passaggio della nave: resta una macchia rosa e il sospiro di {A}."],
-        ferito: ["{A} dipinge dondolando da una liana e sbatte di lato sulla roccia: fianco viola fino a domenica."],
-        male: ["La nave scambia il murale per la pubblicità di un villaggio turistico e passa oltre: {A} ci resta."]
-      },
-      fuga: {
-        ok: ["{A} aggiunge al murale la data e l'ora della fuga: un aereo pubblicitario passa e fa la foto.",
-          "Con la terra gialla {A} disegna un gigantesco SOS a puntini: di sera brilla e si vede al largo."],
-        perde: ["Il comitato del villaggio trova il murale abusivo e fa imbiancare la scogliera: {A} depone i pennelli."],
-        ferito: ["{A} mescola colori con le mani tutto il giorno: ora ha i palmi viola e un prurito pazzesco."],
-        male: ["Il murale fa il giro dell'arcipelago e piovono commissioni: {A} ha pareti da dipingere fino a novant'anni."]
-      },
-      finale: ["Un critico d'arte scopre il murale, vuole la firma in galleria e spedisce un motoscafo per {A}.",
-        "Il murale finisce su una guida turistica: arriva un battello di turisti e {A} ci sale per tornare."] },
-    "Invitare Tutti alla Grigliata": { tag: "r",
-      nave: {
-        ok: ["{A} sventola il fumo della griglia verso la nave: il cuoco di bordo fiuta il pesce e chiede il posto.",
-          "Con la brace accesa {A} urla «È pronto!»: dalla nave rispondono che passano al ritorno, affamati."],
-        perde: ["La nave manda un gommone, mangia tutto, ringrazia e riparte: {A} resta con la griglia senza più carbone."],
-        ferito: ["{A} saluta la nave con la mano sbagliata, quella col pesce bollente: palmo tostato."],
-        male: ["La grigliata riesce troppo bene: ogni giorno ci sono ospiti nuovi e {A} non riesce più a partire."]
-      },
-      fuga: {
-        ok: ["{A} manda inviti su conchiglie in tutte le direzioni: un peschereccio conferma con il contorno.",
-          "La grigliata attira tre barche: uno dei capitani si segna il nome di {A} e promette di tornare."],
-        perde: ["La griglia prende fuoco e brucia tutto, inviti compresi: niente festa, e a {A} resta solo il fumo."],
-        ferito: ["{A} assaggia i pesci di tutti gli invitati per cortesia: pancia a pallone e passo da pinguino."],
-        male: ["Il comitato feste affida a {A} la grigliata di ogni venerdì, per sempre: di partire non si parla più."]
-      },
-      finale: ["Un ammiraglio in congedo si presenta alla grigliata, chiede il bis e riporta {A} a casa per ricambiare.",
-        "Tra gli invitati c'è il comandante del traghetto: sazio e grato, carica {A} e fa rotta verso casa."] },
-    "Sci Dietro ai Delfini": { tag: "",
-      nave: {
-        ok: ["{A} scivola sugli assi dietro i delfini davanti alla nave: dal ponte fioccano gli «olè» e le foto.",
-          "I delfini trainano {A} in un giro a otto sotto la prua: il comandante ride e segna l'isola."],
-        perde: ["I delfini vedono la nave, preferiscono le sue onde e se ne vanno a giocare: {A} galleggia sugli assi."],
-        ferito: ["{A} stringe la liana mentre i delfini scartano di colpo: spalla lunga come un elastico."],
-        male: ["I delfini sbagliano direzione e portano {A} in una baia paradisiaca: nessuno ha voglia di tornare."]
-      },
-      fuga: {
-        ok: ["{A} fischia due note e arrivano quattro delfini: giro di prova fino alla barriera, riuscito benissimo.",
-          "Dopo una mattina di pesci in regalo, i delfini accettano le redini di alga: {A} si allena al largo."],
-        perde: ["Il capo dei delfini cambia banco e se li porta tutti dietro: gli sci di {A} restano a riva."],
-        ferito: ["Un delfino saluta con la coda proprio sul sedere di {A}: per sedersi serve il cuscino."],
-        male: ["I bambini del villaggio pagano in cocchi per sciare: {A} fa scuola di delfini e non parte più."]
-      },
-      finale: ["I delfini trascinano {A} fino a un porto turistico: applausi, foto e treno per casa.",
-        "Dei biologi notano un umano trainato dai delfini, accorrono con la nave e sbarcano {A} in città."] },
-    "Mappa del Tesoro in Vendita": { tag: "",
-      nave: {
-        ok: ["{A} sventola la mappa dal molo: dalla nave un collezionista grida che vuole comprarla e segna il posto.",
-          "Con la X in bella vista, {A} apre l'asta alla nave di passaggio: tre offerte col megafono."],
-        perde: ["Il vento soffia la mappa in faccia al capitano della nave, che ringrazia e se la tiene. {A} no."],
-        ferito: ["{A} mostra la mappa per ore sotto il sole di mezzogiorno: insolazione con le stelline."],
-        male: ["La mappa passa di mano in mano e {A} trova davvero il tesoro: ora ha il suo forziere e non si sposta."]
-      },
-      fuga: {
-        ok: ["{A} copia la mappa su tre foglie di banano e le manda al largo: un cercatore di tesori risponde.",
-          "Un pescatore compra la mappa per due pesci e promette, se torna con l'oro, di portare {A} in città."],
-        perde: ["Un pappagallo mangia l'angolo con la X e poi il resto: per {A} il tesoro ora è un mistero."],
-        ferito: ["{A} scava dove dice la mappa per convincere i clienti: vesciche grosse su tutti i palmi."],
-        male: ["La mappa porta a una sorgente di acqua dolce: {A} ci costruisce le terme e si dimentica di casa."]
-      },
-      finale: ["Un miliardario compra la mappa e vuole farsela spiegare a voce: {A} rientra in yacht fino in città.",
-        "Il club dei cercatori di tesori arriva in massa e offre a {A} il volo di ritorno come bonus."] },
-    "Aprire un Ristorante": { tag: "",
-      nave: {
-        ok: ["{A} apparecchia il ristorante sulla spiaggia con le candele: il profumo arriva alla nave, che si avvicina.",
-          "{A} sventola la tovaglia del ristorante: dalla nave un turista chiede di prenotare per la prossima volta."],
-        perde: ["Un'onda entra in sala mentre passa la nave: il ristorante di {A} finisce in mare con tavoli e menù."],
-        ferito: ["{A} corre a salutare la nave con la padella in mano: l'olio schizza e il polso è tutto a bollicine."],
-        male: ["La nave passa ma il ristorante è al completo: {A} non può lasciare la cucina e rimane a cucinare."]
-      },
-      fuga: {
-        ok: ["{A} serve il pranzo ai pescatori di passaggio: tornano domani e offrono un passaggio come mancia.",
-          "Il ristorante di {A} riceve una recensione favolosa: un capitano promette di venire con la barca grande."],
-        perde: ["Le scimmie invadono la cucina e si mangiano tutto: il ristorante di {A} chiude e non attira più barche."],
-        ferito: ["{A} assaggia il sugo bollente davanti ai clienti: lingua gonfia e ordini ripetuti a gesti."],
-        male: ["{A} inventa una crema al cocco così buona che non lascia più l'isola dove crescono quei cocchi."]
-      },
-      finale: ["Un critico famoso arriva in yacht, adora il ristorante e porta {A} in città per aprirne un altro.",
-        "Il fornitore arriva con la spesa, trova il ristorante pieno e accetta di portare {A} fino a casa."] },
-    "Invitare una Squadra in Trasferta": { tag: "r",
-      nave: {
-        ok: ["{A} fa intonare il coro alla squadra in trasferta: il capitano della nave lo riconosce e viene a cantare.",
-          "La squadra fa la ola agli ordini di {A}: la nave si ferma ad applaudire."],
-        perde: ["La squadra si stufa, parte a nuoto e annulla la trasferta: {A} palleggia con un pallone sgonfio."],
-        ferito: ["{A} fa da portiere al rigore mentre passa la nave: pallonata in faccia e naso a patata."],
-        male: ["{A} si appassiona al torneo di rigori con la squadra: la nave passa e nessuno vuole lasciare il dischetto."]
-      },
-      fuga: {
-        ok: ["{A} invita per lettera la squadra vicina: risponde che verrà in barca e porterà un posto libero.",
-          "Amichevole contro il villaggio: la squadra vince e il mister promette a {A} un posto sul traghetto."],
-        perde: ["La squadra in trasferta sbaglia isola e gioca altrove: {A} resta col campo disegnato e niente piano."],
-        ferito: ["{A} si unisce al riscaldamento della squadra: strappo dietro la coscia al primo scatto."],
-        male: ["La squadra insegna a {A} il calcio da spiaggia: piace così tanto che di lasciare l'isola non si parla più."]
-      },
-      finale: ["La squadra riparte dopo la vittoria e porta {A} in pullman fino a casa, con il coro a bordo.",
-        "Il presidente vede {A} segnare di testa e paga il volo: si torna in città con la maglietta della squadra."] },
-    "Gara di Castelli di Sabbia": { tag: "",
-      nave: {
-        ok: ["{A} costruisce un castello di sabbia alto tre metri con bandiera: la nave si avvicina a fare foto.",
-          "{A} scrive AIUTO con le torri di sabbia: il capitano legge dal ponte e saluta col berretto."],
-        perde: ["La scia della nave diventa un'onda gigante e spiana il castello di {A}: gara annullata."],
-        ferito: ["{A} scava il fossato mentre passa la nave: granello di sabbia nell'occhio e lacrime a fiumi."],
-        male: ["{A} si mette a rifinire il castello, torre dopo torre: la nave passa e non si alza nemmeno la testa."]
-      },
-      fuga: {
-        ok: ["Il castello di {A} vince la prima manche: il giudice venuto in barca promette il passaggio al vincitore.",
-          "{A} costruisce una torre-faro di sabbia con dentro uno specchietto: un pescatore la segue fino a riva."],
-        perde: ["Un cane del villaggio si tuffa nel castello e la gara viene cancellata: {A} raccoglie paletta e secchio."],
-        ferito: ["{A} passa la giornata chino a fare merli al castello: la schiena si blocca a forma di L."],
-        male: ["{A} finisce un castello così comodo che ci va ad abitare, con tanto di ponte levatoio."]
-      },
-      finale: ["La gara attira le telecamere: il primo premio per {A} è il volo di ritorno in prima classe.",
-        "Lo sponsor dei secchielli adora il castello e offre a {A} un volo di rientro per la pubblicità."] },
     "Freccia di Ombrelloni": { tag: "",
       nave: {
         ok: ["{A} apre venti ombrelloni a forma di freccia: la nave la nota e vira per seguire dove punta.",
@@ -8115,23 +4974,6 @@ window.SG_ASTA_NAUFRAGHI = {
       },
       finale: ["Un pilota segue la freccia fino in fondo, atterra e riporta {A} a casa con un ombrellone in regalo.",
         "La freccia finisce su una mappa online: un parente la riconosce e viene a riprendersi {A} in gommone."] },
-    "Palla da Discoteca al Sole": { tag: "r",
-      nave: {
-        ok: ["{A} appende la palla da discoteca alla palma: i mille puntini di luce fanno girare la nave a guardare.",
-          "{A} fa ballare il riflesso della palla sul ponte: dalla nave vedono la festa e si avvicinano."],
-        perde: ["{A} fa girare la palla troppo forte verso la nave: si stacca, rotola in mare e affonda."],
-        ferito: ["{A} fissa la palla che brilla per controllare i raggi, non vede più niente e sbatte contro la palma."],
-        male: ["La palla scatena una festa al villaggio: {A} balla fino a notte e la nave è già lontana."]
-      },
-      fuga: {
-        ok: ["{A} lucida ogni specchietto: il riflesso raggiunge un faro lontano che risponde col lampo.",
-          "La palla in cima al palo fa un faro diurno: un piccolo aereo la nota e fa due giri sopra {A}."],
-        perde: ["Una scimmia scambia la palla per un cocco gigante e se la porta in cima alla palma: {A} resta a guardare."],
-        ferito: ["{A} si arrampica con la palla in braccio e scivola: sbucciatura su tutto l'avambraccio."],
-        male: ["La luce della palla attira le lucciole: lo spettacolo è così bello che {A} annulla la partenza."]
-      },
-      finale: ["Un produttore di feste segue il luccichio, trova {A} e offre un passaggio in città con la palla.",
-        "Il riflesso arriva nell'occhio di un capitano: cambia rotta, carica {A} e la palla torna in città."] },
     "Zattera di Porte": { tag: "",
       nave: {
         ok: ["{A} bussa forte sulla zattera di porte: dalla nave rispondono «chi è?» col megafono e si avvicinano.",
@@ -8166,23 +5008,6 @@ window.SG_ASTA_NAUFRAGHI = {
       },
       finale: ["La fila di materassini porta {A} fino alla piscina di un albergo di città: finalmente civiltà.",
         "Un aliscafo trova il trenino in mezzo al mare, ride, e carica {A} fino al suo paese."] },
-    "Camminare sul Fondo da Palombari": { tag: "",
-      nave: {
-        ok: ["{A} cammina sul fondo col secchio in testa e risale sotto la nave: un marinaio vede le bolle e ride.",
-          "{A} scrive AIUTO con le stelle marine in acqua bassa: la nave legge dall'alto e rallenta."],
-        perde: ["Il secchio da palombaro si riempie e va a fondo: {A} risale senza casco, e la passeggiata finisce."],
-        ferito: ["{A} cammina sul fondo verso la nave e mette il piede su un riccio: si torna a riva zoppicando."],
-        male: ["Là sotto c'è un giardino di anemoni così bello che {A} ci resta tutta la mattina: la nave è passata."]
-      },
-      fuga: {
-        ok: ["{A} respira nel tubo di bambù e fa trenta passi sul fondo: la strada verso il largo è libera.",
-          "Con due sassi in tasca {A} trova un passaggio sott'acqua tra gli scogli e lo segna con una boa."],
-        perde: ["Un polpo si prende il casco di latta di {A} come casa: senza casco niente passeggiate sul fondo."],
-        ferito: ["{A} scende troppo in fretta sul fondo: orecchie che fischiano fino a sera."],
-        male: ["Passeggiando sul fondo {A} trova una perla: per cercare le altre si resta sull'isola."]
-      },
-      finale: ["{A} cammina sul fondo per tre giorni e sbuca in una spiaggia affollata, casco in testa: casa!",
-        "Un sottomarino turistico incontra {A} a passeggio sul fondale e offre un passaggio fino a casa."] },
     "Bicicletta sull'Acqua": { tag: "",
       nave: {
         ok: ["{A} pedala sull'acqua accanto alla nave suonando il campanello: un passeggero filma e chiama il capitano.",
@@ -8200,74 +5025,6 @@ window.SG_ASTA_NAUFRAGHI = {
       },
       finale: ["Pedala e pedala, {A} arriva al porto di casa in pieno traffico di barche: un vigile ferma la bici.",
         "Un peschereccio traina la bicicletta per il manubrio e {A} rientra pedalando a vuoto fino al molo."] },
-    "Finto Avvistamento di Ufo": { tag: "",
-      nave: {
-        ok: ["{A} grida «UFO!» agitando un coperchio lucido in aria: sulla nave corrono tutti al parapetto a guardare.",
-          "Con una pentola e due torce {A} fa le luci da alieno: dalla nave fanno video e avvisano i giornali."],
-        perde: ["Il finto disco di {A} vola troppo bene e sparisce nel mare: fine degli ufo, fine del piano."],
-        ferito: ["{A} si spalma di stagnola per fare l'alieno davanti alla nave: scottatura a forma di tuta."],
-        male: ["{A} fa l'alieno così bene da crederci: resta sull'isola ad aspettare l'astronave e la nave va."]
-      },
-      fuga: {
-        ok: ["{A} disegna un cerchio nell'erba lunga: un giornalista in elicottero lo fotografa e promette di tornare.",
-          "Il disco volante di {A} fa tre giri: un pescatore ci crede, avvisa mezza costa e l'isola diventa famosa."],
-        perde: ["Il villaggio scopre il trucco del coperchio e lo usa per cuocere la frittata: addio ufo per {A}."],
-        ferito: ["Il disco finto torna indietro come un boomerang e prende {A} sulla fronte."],
-        male: ["Gli abitanti credono che {A} venga da un altro pianeta e offrono il trono del visitatore: si accetta."]
-      },
-      finale: ["Gli ufologi arrivano in massa, intervistano l'alieno {A} e offrono un posto in aereo per casa.",
-        "La televisione manda un aereo a cercare l'alieno: trova {A} in ciabatte e lo porta in studio."] },
-    "Finto Vulcano in Eruzione": { tag: "r",
-      nave: {
-        ok: ["{A} accende foglie umide dentro un mucchio di terra: il fumo nero sale e la nave gira a controllare.",
-          "Il finto vulcano di {A} sbuffa polvere rossa: il comandante avvisa la costa."],
-        perde: ["{A} esagera con le foglie: il finto vulcano va a fuoco tutto insieme e resta un mucchietto di cenere."],
-        ferito: ["{A} soffia nel cratere per fare più fumo: la faccia è nera come il carbone e tossisce."],
-        male: ["La nave crede all'eruzione vera e scappa: {A} rimane a godersi la spiaggia deserta."]
-      },
-      fuga: {
-        ok: ["{A} fa la prova generale del vulcano: la guardia costiera vede il fumo da lontano e viene a controllare.",
-          "{A} scava il cratere più alto sulla collina: ora il fumo si vede fino al faro dell'isola vicina."],
-        perde: ["Gli abitanti si spaventano e spengono il finto vulcano con dieci secchi: {A} resta senza fumo."],
-        ferito: ["{A} pesta un tizzone rimasto acceso ai piedi del vulcano: ciabatta fumante e pianta bruciacchiata."],
-        male: ["{A} scopre che il finto vulcano scalda la sabbia come un letto termale: ci si stende e non parte più."]
-      },
-      finale: ["Un aereo di studiosi viene a vedere l'eruzione, trova {A} con le foglie in mano e riporta tutti a casa.",
-        "Il telegiornale parla del vulcano: la nave soccorso arriva e carica {A} fino a casa."] },
-    "Ordinare una Pizza": { tag: "",
-      nave: {
-        ok: ["{A} grida alla nave l'ordine di una margherita: il cuoco risponde e si appunta l'indirizzo dell'isola.",
-          "{A} mostra alla nave un cartone di pizza vuoto: un mozzo capisce la fame e avvisa il capitano."],
-        perde: ["La pizzeria risponde che l'isola è fuori zona: {A} strappa il cartone e il piano finisce lì."],
-        ferito: ["{A} sventola il cartone verso la nave con troppa foga: taglio di carta sul dito."],
-        male: ["La nave manda davvero una pizza col gommone: è così buona che {A} si siede ad aspettare la prossima."]
-      },
-      fuga: {
-        ok: ["{A} manda l'ordine in una bottiglia: il pizzaiolo risponde che consegna domani, con la barca.",
-          "Con un piccione addestrato {A} ordina una pizza: il piccione torna con la ricevuta. Funziona!"],
-        perde: ["Il piccione mangia il biglietto e se ne va per i fatti suoi: {A} non ha altri piccioni."],
-        ferito: ["{A} fa la pizza di prova su un sasso rovente e la assaggia subito: palato bruciato."],
-        male: ["{A} costruisce un forno a legna perfetto: con la pizza ogni sera, a casa non ci pensa più."]
-      },
-      finale: ["Il fattorino arriva in motoscafo con la pizza: {A} sale al posto della borsa termica e va a casa.",
-        "La consegna in trenta minuti fallisce e il corriere, per scusarsi, riporta {A} a casa gratis."] },
-    "Concerto di Pentole": { tag: "r",
-      nave: {
-        ok: ["{A} suona pentole e coperchi a ritmo di marcia: sul ponte si mettono a sfilare e il capitano rallenta.",
-          "{A} fa un tale fracasso con due mestoli che il capitano si affaccia col cannocchiale e viene a vedere."],
-        perde: ["{A} picchietta così forte che il manico vola via: pentola in mare e concerto finito per sempre."],
-        ferito: ["{A} sbatte il coperchio sul dito indice nel finale del concerto: dito come un peperone."],
-        male: ["La nave sente il fracasso, crede a un matrimonio e prosegue: {A} finisce a ballare col villaggio."]
-      },
-      fuga: {
-        ok: ["{A} prova il concerto dal promontorio: l'eco arriva fino al porto vicino e un pescatore risponde.",
-          "Il villaggio si unisce con padelle: il concerto di {A} si sente da tre isole e arriva una barca curiosa."],
-        perde: ["Gli abitanti, stufi del baccano, sequestrano tutte le pentole di {A} fino al prossimo anno."],
-        ferito: ["{A} mette la testa dentro il pentolino per provare l'acustica: ora ha le orecchie che suonano."],
-        male: ["{A} compone con le pentole un tormentone: lo canta tutta l'isola e prima del disco finito non si parte."]
-      },
-      finale: ["Un direttore d'orchestra sente il concerto da una crociera e porta {A} in tournée, prima tappa: casa.",
-        "Il baccano arriva a un capitano in ferie: viene a protestare e riporta {A} a casa pur di farlo smettere."] },
     "Barca di Canne": { tag: "",
       nave: {
         ok: ["{A} intreccia una vela di foglie sulla barca di canne: la nave la nota e fa un giro per guardare.",
@@ -8285,40 +5042,6 @@ window.SG_ASTA_NAUFRAGHI = {
       },
       finale: ["La barca di canne trova la corrente buona e arriva a un fiume di città: {A} scende al ponte di casa.",
         "Un archeologo vede la barca di canne, grida al reperto e porta {A} e barca al museo della città."] },
-    "Cartolina ai Parenti": { tag: "",
-      nave: {
-        ok: ["{A} allunga la cartolina alla nave legata a un bastone: il cameriere la prende e promette di imbucarla.",
-          "{A} fa volare la cartolina sul ponte: c'è scritto «venitemi a prendere», e il comandante la legge."],
-        perde: ["Un gabbiano ruba la cartolina al volo e se la porta chissà dove: {A} non ha più francobolli."],
-        ferito: ["{A} lecca il francobollo di foglia mentre passa la nave: lingua pizzicata e gonfia."],
-        male: ["La cartolina di {A} dice solo «sto benissimo»: i parenti rispondono «ottimo» e nessuno si muove."]
-      },
-      fuga: {
-        ok: ["{A} scrive l'indirizzo giusto sulla corteccia: un pescatore promette di spedirla dal porto.",
-          "La cartolina disegnata da {A} ha anche la mappa: la prende il postino in canoa e giura di consegnarla."],
-        perde: ["Il postino in canoa si ferma in vacanza e la cartolina di {A} gli finisce sotto la sdraio."],
-        ferito: ["{A} scrive la cartolina con l'inchiostro di mora e si punge con lo spino usato come penna."],
-        male: ["{A} scrive ai parenti di raggiungere l'isola: arrivano in trenta, piantano le tende e si resta tutti."]
-      },
-      finale: ["La zia legge la cartolina al pranzo di famiglia, piange sul tiramisù e manda subito un aereo per {A}.",
-        "La cartolina arriva dopo un mese: il cugino la vede, noleggia una barca e viene a riportare a casa {A}."] },
-    "Mettere l'Isola in Vendita": { tag: "",
-      nave: {
-        ok: ["{A} issa un cartello «VENDESI» gigante: dalla nave un riccone chiede il prezzo e vuole le carte.",
-          "La nave passa e {A} urla il prezzo dell'isola: un passeggero fa un'offerta al volo col megafono."],
-        perde: ["Il cartello «VENDESI» cade in testa al capo villaggio: furioso, lo brucia e {A} resta senza piano."],
-        ferito: ["{A} pianta il cartello a martellate con un sasso mentre passa la nave: il pollice è viola."],
-        male: ["Un'agenzia di viaggi compra l'isola con tutto quello che c'è sopra: nel contratto c'è anche {A}."]
-      },
-      fuga: {
-        ok: ["{A} porta il compratore a fare il giro: piace la vista, e promette un passaggio per firmare in città.",
-          "{A} disegna la planimetria dell'isola: un'agente immobiliare in canoa la prende e torna col cliente."],
-        perde: ["Il capo villaggio mostra il catasto: l'isola è sua da secoli e il cartello di {A} finisce nel falò."],
-        ferito: ["{A} mostra l'isola al cliente, su e giù tutto il giorno: caviglie gonfie e fiatone."],
-        male: ["Nessuno compra: {A} si affeziona al cartello, lo cambia in «CASA MIA» e resta."]
-      },
-      finale: ["Il compratore vuole firmare dal notaio in città: paga il volo e {A} torna a casa con la penna.",
-        "La vendita finisce in tribunale: {A} va a testimoniare, scende dal traghetto e resta a casa."] },
     "Il Messaggio in Bottiglia": { tag: "",
       nave: {
         ok: ["La bottiglia di {A} urta la nave e un marinaio la ripesca: «C'è posta!». Domani cercano l'isola.",
@@ -8438,23 +5161,6 @@ window.SG_ASTA_NAUFRAGHI = {
       },
       finale: ["Un traghetto accosta al pollice di {A}: «Dove si va?». «A casa!». E si va, coi biscotti.",
         "Una coppia in yacht vede il pollice e frena: {A} sale a bordo col costume e scende davanti a casa."] },
-    "Aspettare l'Autobus": { tag: "",
-      nave: {
-        ok: ["La nave rallenta davanti alla fermata di sabbia: {A} chiede se è la 5. Promettono che la 5 arriva.",
-          "{A} guarda l'ora con aria seccata: un marinaio si scusa per il ritardo e promette il prossimo giro."],
-        perde: ["Una mareggiata porta via la fermata di {A}: palo, panchina e orario. Capolinea per sempre."],
-        ferito: ["{A} aspetta in piedi per ore: le caviglie ora fanno le scarpette."],
-        male: ["{A} fa amicizia con gli altri in fila, una capra e una nonna: si gioca a carte e nessuno parte."]
-      },
-      fuga: {
-        ok: ["{A} dipinge gli orari su una tavola: la fermata è ufficiale e le barche di passaggio la leggono.",
-          "{A} si fa un biglietto di foglia, si mette in coda dietro una tartaruga e protesta perché non avanza."],
-        perde: ["Il villaggio chiude la linea per mancanza di passeggeri: la fermata diventa fioriera, {A} fa spallucce."],
-        ferito: ["{A} si appisola sotto il sole sulla panchina: segni di doghe su tutta la guancia."],
-        male: ["La fermata diventa il salotto dell'isola: {A} ci fa il tè ogni giorno e perde interesse per l'autobus."]
-      },
-      finale: ["Un traghetto accosta proprio alla fermata: «Capolinea?». «Casa mia!». {A} sale e si parte.",
-        "Un pullman anfibio si è perso: {A} indica la strada e l'autista, per grazie, fa il giro fino a casa."] },
     "Il Telefono Fatto coi Cocchi": { tag: "",
       nave: {
         ok: ["{A} grida nel cocco e la nave, per caso, risponde «Pronto?». Nessuno sa come, ma ora sanno dove cercare.",
@@ -8489,40 +5195,6 @@ window.SG_ASTA_NAUFRAGHI = {
       },
       finale: ["Il gabbiano molla il biglietto sulla zuppa di un capitano: parolacce, lettura e {A} torna a casa.",
         "Il gabbiano di {A} bussa da nonna: lei arriva col gommone del vicino e riporta tutti a casa."] },
-    "Il Reclamo all'Agenzia di Viaggi": { tag: "",
-      nave: {
-        ok: ["{A} sbandiera il reclamo scritto su una foglia: il direttore è in crociera proprio lì e lo legge col binocolo.",
-          "{A} strilla il reclamo punto per punto: al sesto la nave chiede scusa col megafono e prende nota."],
-        perde: ["La foglia col reclamo di {A} secca al sole e si sbriciola: di protestare non se ne parla più."],
-        ferito: ["{A} si arrabbia tanto a scrivere il reclamo che alza la pressione: faccia rosso lampone tutto il giorno."],
-        male: ["L'agenzia risponde: «Il soggiorno è prolungato gratuitamente a vita». {A} firma, è gratis."]
-      },
-      fuga: {
-        ok: ["La nave porta in ufficio il reclamo di {A}: arriva la conferma di lettura. Primo passo!",
-          "{A} rilegge il reclamo, lo rende più cattivo e aggiunge una mappa: l'agenzia capirà dove cercare."],
-        perde: ["La pioggia lava il reclamo di {A}: si legge solo «cordiali saluti». Inutile spedirlo."],
-        ferito: ["{A} firma il reclamo con una penna presa a un gabbiano, che non è d'accordo: beccata sul polso."],
-        male: ["L'agenzia offre un buono per un'altra vacanza sull'isola: {A} accetta e si ferma."]
-      },
-      finale: ["L'agenzia manda un idrovolante a riprendere {A}, con tante scuse e un buono per le prossime ferie.",
-        "Il direttore dell'agenzia arriva in persona col biglietto di prima classe: {A} torna a casa col sorriso."] },
-    "Una Canzone Cantata in Coro": { tag: "r",
-      nave: {
-        ok: ["{A} dirige il coro dei pappagalli: la nave accende i riflettori per scoprire chi canta così.",
-          "La canzone di {A} arriva sul ponte: tutti fanno il ritornello e il capitano mette un puntino sulla mappa."],
-        perde: ["Il coro di {A} si scioglie per una lite sui semi: i pappagalli se ne vanno e non tornano più."],
-        ferito: ["{A} prende l'acuto finale e la voce si rompe: ora parla con il tono di una cerniera."],
-        male: ["La canzone di {A} diventa la sigla del villaggio: si canta dal vivo ogni sera. Le navi ascoltano e vanno."]
-      },
-      fuga: {
-        ok: ["{A} insegna il ritornello a tre scimmie e un pappagallo: ora le voci arrivano più lontano.",
-          "{A} canta in una grotta: l'eco fa le altre voci e verso il mare parte un coro di venti persone."],
-        perde: ["Il pappagallo solista parte per la carriera in solitaria: il coro è finito e {A} ripone gli spartiti."],
-        ferito: ["{A} batte il tempo su una coscia per ore: un livido a forma di nota musicale."],
-        male: ["Il coro vince il festival del villaggio: {A} firma il contratto discografico dell'isola e resta."]
-      },
-      finale: ["Un direttore d'orchestra in crociera sente il coro, scende e scrittura {A}: tour fino a casa.",
-        "Una nave di nozze sente il coro e ingaggia {A} per il ballo: si canta fino al porto di casa."] },
     "Il Volantino «Cercasi Nave»": { tag: "",
       nave: {
         ok: ["{A} appende i volantini alle onde: uno si attacca alla prua e il capitano legge «Cercasi nave».",
@@ -8574,23 +5246,6 @@ window.SG_ASTA_NAUFRAGHI = {
       },
       finale: ["Una comitiva di birdwatcher vede {A} sbattere le ali tra i pellicani, sbarca e offre il ritorno a casa.",
         "Un regista di documentari segue i pellicani e trova {A} nel nido: riprese finite, si torna tutti a casa."] },
-    "Il Piano Scritto sul Tovagliolo": { tag: "",
-      nave: {
-        ok: ["{A} legge il tovagliolo e accende il fumo al punto tre: la nave passa giusto lì e saluta.",
-          "{A} segue alla lettera il punto uno, «fare ciao», e il capitano risponde. Il tovagliolo non prevedeva tanto."],
-        perde: ["Il vento porta il tovagliolo in mare: {A} lo insegue, ma lo piglia un pesce. Ora il piano lo sa lui."],
-        ferito: ["{A} si soffia il naso col tovagliolo per sbaglio e raschia il naso sull'inchiostro."],
-        male: ["Il punto sette dice «rilassarsi»: {A} obbedisce fino in fondo e dall'amaca non si muove più."]
-      },
-      fuga: {
-        ok: ["{A} ricopia il piano in bella calligrafia: ora ha una riga in più, «costruire la zattera». Geniale.",
-          "In fondo {A} scopre un punto quattro, «presentarsi bene»: il piano riparte dai capelli."],
-        perde: ["Il piccione mangia il tovagliolo col sugo: il piano è digerito, e {A} saluta il punto uno."],
-        ferito: ["{A} disegna il piano con un coltellino di conchiglia e si graffia il dito col punto due."],
-        male: ["Il tovagliolo di {A} finisce nel menù del villaggio: cucina aperta a vita, niente partenze."]
-      },
-      finale: ["{A} fa i punti del tovagliolo uno a uno: al nove accosta un cameriere in barca, che dà un passaggio a casa.",
-        "Il capitano legge il tovagliolo, ci trova un bel piano e lo esegue: {A} torna a casa a punto dieci."] },
     "Il Desiderio alla Stella Cadente": { tag: "",
       nave: {
         ok: ["{A} esprime il desiderio e in quel momento la nave accende i fari verso l'isola: ora guardano.",
@@ -8625,23 +5280,6 @@ window.SG_ASTA_NAUFRAGHI = {
       },
       finale: ["Il fischio di {A} arriva in capitaneria: «Questo lo conosco!». Parte la lancia e si torna a casa.",
         "Un taxi d'acqua sente il fischio, accosta e chiede dove: {A} dice casa e ci arriva."] },
-    "Il Biglietto di Ritorno": { tag: "",
-      nave: {
-        ok: ["{A} agita il biglietto verso la nave: il controllore si sporge col binocolo, per abitudine, e fischia.",
-          "Il commissario vede il biglietto di {A}: «C'è una prenotazione aperta!». Ripasseranno."],
-        perde: ["Il biglietto di {A} vola col vento e finisce in pancia a un pesce: niente più posto."],
-        ferito: ["{A} controlla il biglietto al sole per ore: scottatura a forma di rettangolo sul petto."],
-        male: ["{A} legge le clausole: «valido anche per restare». Firma sotto e si sistema."]
-      },
-      fuga: {
-        ok: ["{A} stira il biglietto con un sasso caldo e lo ripassa: posto 12, finestrino. Il bagaglio è fatto.",
-          "{A} scrive enorme sulla spiaggia il numero della compagnia: manca solo un gabbiano col telefono."],
-        perde: ["L'acqua cancella il codice sul biglietto di {A}: la compagnia non accetta fogli bianchi."],
-        ferito: ["{A} si mette il biglietto nel costume e la carta graffia tutto il giorno: irritazione a righe."],
-        male: ["{A} scopre che il biglietto vale pure come soggiorno sull'isola e lo usa per un bungalow. Solo andata."]
-      },
-      finale: ["La controllora, in crociera lì davanti, vede sventolare un biglietto non timbrato: sbarca e {A} va a casa.",
-        "Il capitano legge il biglietto, si scusa e riserva a {A} la cabina col balcone fino al porto di casa."] },
     "Il Cartello «Siamo Qui»": { tag: "",
       nave: {
         ok: ["{A} pianta il cartello sulla spiaggia: il capitano lo legge dal binocolo e risponde «lo vediamo».",
@@ -8727,108 +5365,6 @@ window.SG_ASTA_NAUFRAGHI = {
       },
       finale: ["Un idrovolante ammara proprio mentre {A} salta: atterraggio perfetto sul sedile libero, e via a casa.",
         "Dall'elicottero vedono il balzo di {A}, parlano di Olimpiadi e offrono subito un posto in volo."] },
-    "Le Candeline sulla Spiaggia": { tag: "",
-      nave: {
-        ok: ["{A} accende cento candeline a forma di freccia: la nave si avvicina per cantare tanti auguri.",
-          "Passa la nave e {A} soffia sulle candeline una alla volta: il lampeggio viene preso per un segnale."],
-        perde: ["Un soffio di vento spegne tutte le candeline mentre passa la nave: cera sparsa e {A} senza scorte."],
-        ferito: ["{A} si china sulle candeline per farle vedere meglio: ciuffo abbrustolito e odore di arrosto."],
-        male: ["La nave crede a una cena romantica, abbassa le luci e sparisce: per {A} l'isola ora è casa."]
-      },
-      fuga: {
-        ok: ["{A} mette le candeline nei gusci di cocco e le affida al mare: la corrente le porta verso le barche.",
-          "Alle candeline {A} aggiunge un biglietto: un pescatore di notte segue la scia di luci fino a riva."],
-        perde: ["La pioggia ammolla gli stoppini: {A} si ritrova in mano una palla di cera grande come un pompelmo."],
-        ferito: ["{A} accende le candeline con un legnetto e si scotta le dita: sembrano würstel fumanti."],
-        male: ["Le candeline piacciono al villaggio: {A} cura tutte le torte, e qui i compleanni sono ogni giorno."]
-      },
-      finale: ["La crociera in festa vede le candeline di {A}, manda una barchetta con la torta: si rientra brindando.",
-        "Un pilota legge la scritta di candeline «HO FAME DI CASA» e avverte i soccorsi: {A} è sul volo serale."] },
-    "La Valigia Pronta sulla Riva": { tag: "",
-      nave: {
-        ok: ["{A} si siede sulla valigia e saluta col biglietto finto: il capitano pensa a un passeggero in ritardo.",
-          "La nave vede {A} con la valigia sulla riva, come in stazione, e suona due volte per dire «arriviamo»."],
-        perde: ["{A} lancia in aria la valigia per farsi vedere: si apre in volo e le mutande prendono il largo."],
-        ferito: ["{A} solleva la valigia sopra la testa per la nave: strappo alla spalla e braccio a penzoloni."],
-        male: ["La nave pensa che {A} stia per partire da un'altra parte e passa oltre: la valigia si disfa, si resta."]
-      },
-      fuga: {
-        ok: ["{A} ripiega le magliette, mette l'etichetta col nome e porta la valigia nel punto dove attraccano le barche.",
-          "Un pescatore nota la valigia di {A}, capisce l'urgenza e promette un passaggio al prossimo giro."],
-        perde: ["L'alta marea porta via la valigia col pigiama: a {A} non resta più niente da preparare."],
-        ferito: ["{A} si siede sulla valigia per chiuderla: la cerniera gli pizzica la coscia e brucia un sacco."],
-        male: ["{A} disfa la valigia per cercare il costume e riempie l'armadio di bambù: ormai è un trasloco."]
-      },
-      finale: ["Un facchino di crociera scende a terra, vede una valigia pronta, la carica insieme a {A} e via a casa.",
-        "La valigia sulla riva fa tanta pena a un equipaggio di passaggio: {A} sale a bordo col bagaglio già fatto."] },
-    "Il Cuore di Conchiglie": { tag: "",
-      nave: {
-        ok: ["{A} finisce un cuore gigante di conchiglie: il passeggero in luna di miele chiede di tornare a fotografarlo.",
-          "Al passaggio della nave {A} si piazza al centro del cuore e saluta: il capitano annota il posto, commosso."],
-        perde: ["Un'onda ridisegna il cuore a forma di patata e le conchiglie tornano in mare: {A} depone il rastrello."],
-        ferito: ["{A} corre a piedi nudi sulle conchiglie per salutare la nave: piante dei piedi a puntini."],
-        male: ["La nave crede che il cuore sia di una coppia in vacanza e, per pudore, se ne va: {A} resta."]
-      },
-      fuga: {
-        ok: ["{A} aggiunge una freccia al cuore, puntata verso il mare aperto: un aereo di linea la segnala.",
-          "Con le conchiglie bianche {A} fa brillare il cuore al tramonto: un peschereccio si ferma a guardare."],
-        perde: ["I paguri traslocano nelle conchiglie del cuore e se ne vanno in giro: a {A} restano due buche."],
-        ferito: ["{A} raccoglie conchiglie per ore con la testa in giù: la schiena resta a uncino."],
-        male: ["Il villaggio vuole un cuore davanti a ogni capanna: {A} ha lavoro fino alla pensione."]
-      },
-      finale: ["Un'agenzia di viaggi scopre il cuore dall'alto, lo vende come meta di nozze e rimpatria {A} per ringraziare.",
-        "L'ex di {A}, in crociera, vede il cuore, si illude e fa accostare la nave: passaggio per casa trovato."] },
-    "La Lettera a Babbo Natale": { tag: "",
-      nave: {
-        ok: ["{A} legge la lettera a voce altissima verso la nave: un bambino a bordo grida al papà di fermare tutto.",
-          "Con la lettera su un ramo, {A} sbraccia: il mozzo, vestito da Babbo Natale per la serata, la nota."],
-        perde: ["Il vento strappa la lettera al passaggio della nave e la porta dritta in mare: {A} non ha altra carta."],
-        ferito: ["{A} rincorre la lettera tra le ortiche davanti alla nave: gambe piene di bolle pruriginose."],
-        male: ["{A} aveva chiesto a Babbo Natale un posto tranquillo: consegnato. La nave passa, e qui si resta."]
-      },
-      fuga: {
-        ok: ["{A} chiude la lettera dentro un cocco con scritto «urgente»: la corrente lo porta verso le barche.",
-          "{A} consegna la lettera al postino in canoa del villaggio, che ha l'agenda piena ma promette il giro."],
-        perde: ["Un gabbiano scambia la lettera per un tovagliolo e se la porta al nido: addio desideri di {A}."],
-        ferito: ["{A} scrive la lettera con una spina d'agave: puntura sul dito e macchie verdi fino al polso."],
-        male: ["Il postino in canoa risponde che il Natale qui dura tutto l'anno: {A} resta a cantare nel coro."]
-      },
-      finale: ["La lettera finisce a un ufficio postale che si commuove: telefonata alla Capitaneria e motoscafo per {A}.",
-        "Sotto Natale una nave di volontari legge la lettera e fa il giro delle isole: {A} scende a casa col pacco."] },
-    "Il Puzzle della Mappa": { tag: "",
-      nave: {
-        ok: ["{A} incastra gli ultimi pezzi e alza il puzzle: l'ufficiale di rotta riconosce la mappa e rallenta.",
-          "Passa la nave e {A} sventola la cornice del puzzle finito: la luce ci si riflette sopra, come un faro."],
-        perde: ["Il vento soffia sul puzzle mentre {A} saluta la nave: mille pezzi in mare, nessuno che torni."],
-        ferito: ["{A} passa ore sui pezzettini e al fischio della nave si alza di scatto: collo bloccato."],
-        male: ["Fischia la nave ma {A} cerca l'ultimo pezzo di cielo: lo cerca da tre anni, sempre su quest'isola."]
-      },
-      fuga: {
-        ok: ["{A} mette al posto il pezzo con la corrente marina: ora sa da che parte si va verso la città.",
-          "Manca un solo angolo: un pappagallo lo restituisce in cambio di un bottone e il puzzle di {A} indica il porto."],
-        perde: ["Un pesce ingoia un pezzo e il resto non ha più senso: {A} rimette il puzzle nella scatola."],
-        ferito: ["A forza di strizzare gli occhi sui pezzettini azzurri, {A} vede doppio fino a sera."],
-        male: ["Il puzzle finito dice «Siete qui», e il posto è così bello che {A} lo incornicia e ci va ad abitare."]
-      },
-      finale: ["Il puzzle svela un porto vicinissimo: con la bassa marea {A} ci arriva in ciabatte e prende il treno.",
-        "Un cartografo compra il puzzle, ci trova un errore, va a controllare e poi riporta {A} a casa."] },
-    "Il Tappeto da Far Volare": { tag: "",
-      nave: {
-        ok: ["{A} sbatte il tappeto in aria davanti alla nave: la nuvola di sabbia fa fermare il comandante a guardare.",
-          "Col tappeto rosso steso sugli scogli, {A} fa il gesto di decollare: i passeggeri ridono e segnano il posto."],
-        perde: ["Una folata fa volare il tappeto, finalmente, ma senza passeggeri: {A} lo vede sparire all'orizzonte."],
-        ferito: ["{A} scrolla il tappeto in faccia alla nave e la sabbia torna tutta indietro: occhi rossi."],
-        male: ["Il tappeto è così morbido che {A} ci dorme sopra mentre la nave sparisce: residenza confermata."]
-      },
-      fuga: {
-        ok: ["{A} lega il tappeto a un ramo come vela e la piroga fa un tratto di mare tra gli applausi.",
-          "Il tappeto non vola, però galleggia: {A} ne fa una zattera e supera la barriera con un bel soffio."],
-        perde: ["Il tappeto si inzuppa, pesa un quintale e va a fondo come un gelato caduto: {A} lo saluta."],
-        ferito: ["{A} salta dalla roccia col tappeto sperando che voli: atterraggio sui glutei, decollo mai."],
-        male: ["Il tappeto piace al capo villaggio, che offre a {A} una capanna per tenerlo steso: affare fatto, si resta."]
-      },
-      finale: ["Un mercante di tappeti in barca riconosce il pezzo pregiato, lo compra e nel prezzo c'è il viaggio di {A}.",
-        "Un mongolfierista atterra sul tappeto steso come su un bersaglio e, per scusarsi, riporta {A} a casa in volo."] },
     "La Zattera di Biscotti": { tag: "",
       nave: {
         ok: ["Dalla nave sentono il profumo dei biscotti: il pasticciere corre sul ponte e segnala la zattera di {A}.",
@@ -8863,40 +5399,6 @@ window.SG_ASTA_NAUFRAGHI = {
       },
       finale: ["Cinquanta remi spingono la piroga fino al porto: la città applaude e {A} scende sul molo di casa.",
         "Un allenatore di canottaggio di passaggio vuole {A} in nazionale e paga il volo di ritorno a tutti."] },
-    "Il Calendario coi Giorni Cancellati": { tag: "",
-      nave: {
-        ok: ["{A} alza il calendario pieno di crocette: il capitano legge la data, si intenerisce e annota l'isola.",
-          "Passa la nave e {A} indica il giorno cerchiato di rosso: dal ponte capiscono «oggi vi aspettavo»."],
-        perde: ["{A} agita il calendario così forte che il foglio di corteccia vola in mare: che giorno è? Boh."],
-        ferito: ["{A} sbatte il calendario di legno per farsi vedere dalla nave: si spacca e resta una scheggia nel palmo."],
-        male: ["La nave passa di lunedì, giorno di riposo sul calendario di {A}: niente saluti, niente partenza, mai più."]
-      },
-      fuga: {
-        ok: ["Dalle crocette {A} calcola che domani c'è la marea più alta: la piroga potrà scavalcare il corallo.",
-          "{A} scopre nel calendario che ogni nove giorni passa un peschereccio: stavolta ci si fa trovare pronti."],
-        perde: ["Il pappagallo cancella le crocette con la zampa e ne aggiunge altre: la conta di {A} è da buttare."],
-        ferito: ["{A} incide le crocette con una conchiglia affilata: taglietto sul pollice e cerotto di foglia."],
-        male: ["{A} mette l'ultima crocetta, scopre che è domenica tutti i giorni e si adatta: si resta al mare."]
-      },
-      finale: ["La crocetta numero cento coincide col giro della posta: il postino in barca legge e porta {A} a casa.",
-        "Il calendario di {A} finisce al telegiornale con tutte le crocette: parte un aereo dei soccorsi."] },
-    "Schioccare le Dita": { tag: "",
-      nave: {
-        ok: ["{A} schiocca le dita a ritmo dal molo: un pappagallo le ripete a tutta voce e la nave rallenta.",
-          "La nave passa e {A} schiocca così forte che i gabbiani si alzano tutti: il capitano vede il volo."],
-        perde: ["{A} schiocca mille volte sperando che la nave si fermi: il dito fa cilecca e non schiocca più."],
-        ferito: ["{A} schiocca fino a sera verso la nave: pollice gonfio come una salsiccia."],
-        male: ["A forza di schioccare {A} trova un ritmo così bello che balla fino a sera: la nave passa e si resta."]
-      },
-      fuga: {
-        ok: ["{A} allena lo schiocco finché arriva a fare eco sulla collina: dall'altra parte rispondono con un fischio.",
-          "Schiocco dopo schiocco, {A} insegna il segnale a un pappagallo: lui parte verso il porto e lo ripete."],
-        perde: ["{A} vuole dare il segnale alla barca con uno schiocco: il dito scivola, niente suono, e la barca va."],
-        ferito: ["{A} schiocca con le dita sporche di resina: restano incollate e la pelle tira."],
-        male: ["L'eco risponde agli schiocchi di {A}: il duetto è così divertente che della nave si scorda."]
-      },
-      finale: ["Il pappagallo ripete lo schiocco al porto: un marinaio lo segue fino all'isola e porta {A} a casa.",
-        "Un taxi-barca passa e {A} schiocca come al bar: il conducente si ferma e si torna in città."] },
     "Soffiare sulla Vela": { tag: "",
       nave: {
         ok: ["{A} soffia sulla vela come un mantice: la zattera avanza di un metro e dalla nave se ne accorgono.",
@@ -8914,23 +5416,6 @@ window.SG_ASTA_NAUFRAGHI = {
       },
       finale: ["Uno sbuffo di {A} porta la barchetta nella corrente giusta: arriva al porto di casa a fiato corto.",
         "Un capitano vede qualcuno che soffia sulla vela, si commuove e riporta {A} a casa col motore acceso."] },
-    "Contare fino a Dieci a Occhi Chiusi": { tag: "",
-      nave: {
-        ok: ["{A} conta fino a dieci e riapre gli occhi: la nave si è fermata a vedere chi gioca a nascondino.",
-          "{A} conta ad alta voce e un mozzo, curioso, grida «undici!» e poi avvisa il capitano."],
-        perde: ["{A} riapre gli occhi a dieci, la nave è sparita e la voglia di contare pure."],
-        ferito: ["Occhi chiusi contando verso la nave, {A} inciampa in un tronco e sbuccia il ginocchio."],
-        male: ["{A} conta fino a dieci, poi cento, poi mille: quando riapre gli occhi la nave è già in porto."]
-      },
-      fuga: {
-        ok: ["{A} conta a occhi chiusi le onde e scopre che ogni dieci c'è quella buona: domani si parte su quella.",
-          "Al dieci {A} apre gli occhi su un pescatore curioso: promette di ripassare per giocare a nascondino."],
-        perde: ["{A} conta così piano che si addormenta: al risveglio la barca è partita e il piano è saltato."],
-        ferito: ["{A} conta camminando a occhi chiusi: finisce nel cespuglio di ortiche e si gratta tutto il giorno."],
-        male: ["{A} conta per giocare a nascondino coi bambini: la rivincita non finisce mai e la nave va."]
-      },
-      finale: ["Al dieci {A} apre gli occhi: un autobus anfibio suona il clacson, direzione casa.",
-        "Il padre di un bambino sente contare, riconosce l'accento di casa e offre un passaggio a {A}."] },
     "Un Razzo di Carta Stagnola": { tag: "",
       nave: {
         ok: ["{A} lancia il razzo di stagnola con una fionda di elastici: brilla nel sole e la nave lo indica.",
@@ -8948,91 +5433,6 @@ window.SG_ASTA_NAUFRAGHI = {
       },
       finale: ["Il razzo atterra sul cortile di un astronomo, che legge il biglietto e manda un aereo per {A}.",
         "Il razzo di stagnola finisce in tv come ufo artigianale: la troupe arriva, intervista {A} e lo porta via."] },
-    "Il Sogno di Svegliarsi a Casa": { tag: "",
-      nave: {
-        ok: ["{A} russa così forte sognando il divano di casa che il marinaio di vedetta si sveglia e nota l'isola.",
-          "Nel sonno {A} sventola il cuscino per salutare la mamma: la nave vede quel bianco e risponde."],
-        perde: ["{A} si sveglia in piena notte con la nave già andata e il sogno dimenticato: il piano non torna."],
-        ferito: ["{A} sogna di aprire la porta di casa e la apre a testate sul tronco: bernoccolo."],
-        male: ["{A} sogna il divano così bene che la nave passa e nessuno si sveglia."]
-      },
-      fuga: {
-        ok: ["Nel sogno {A} vede la strada per il porto: al mattino la riconosce tra gli scogli.",
-          "{A} si sveglia gridando «scendo qui!» e un battello di passaggio accosta a controllare."],
-        perde: ["{A} fa un incubo col mutuo da pagare: del sogno di tornare a casa non vuole più sentire."],
-        ferito: ["{A} dorme sul sasso caldo per sognare meglio: al risveglio la schiena scrocchia a ogni passo."],
-        male: ["Sogna e sogna, {A} si convince che l'isola è casa sua: appende una foto e non se ne va."]
-      },
-      finale: ["{A} apre gli occhi: un soccorritore scuote l'amaca e dice che è ora di tornare a casa.",
-        "Un russare leggendario arriva a un peschereccio, che viene a controllare e riporta {A} al suo letto."] },
-    "Un Cannocchiale di Cartone": { tag: "",
-      nave: {
-        ok: ["{A} punta il cannocchiale di cartone e vede il capitano che guarda col suo: si salutano.",
-          "{A} legge nel cannocchiale il nome della nave e lo grida: il marinaio, stupito, sbraccia."],
-        perde: ["Uno spruzzo della nave spappola il cannocchiale: a {A} resta un tubo molle e il piano è finito."],
-        ferito: ["{A} guarda la nave col cannocchiale puntato sul sole: ora vede due macchie arancioni."],
-        male: ["{A} scopre nel cannocchiale un nido di pappagalli stupendo e della nave non si ricorda più."]
-      },
-      fuga: {
-        ok: ["{A} aggiunge un fondo di bottiglia al cartone: ora si vede il porto, e la rotta è chiara.",
-          "Col cannocchiale {A} trova la secca tra le onde: il passaggio di uscita è segnato."],
-        perde: ["Una capretta mangia il cartone del cannocchiale a morsi: {A} non vede più oltre il naso."],
-        ferito: ["{A} si appoggia il tubo all'occhio con troppa forza: cerchio viola tipo panda."],
-        male: ["Col cannocchiale {A} scopre che i vicini di capanna litigano: vuole vedere come finisce e non parte più."]
-      },
-      finale: ["Col cannocchiale {A} avvista un traghetto in anticipo, corre al molo e sale a bordo per casa.",
-        "Un capitano incuriosito dal cannocchiale di cartone si avvicina, ride e porta {A} fino a casa."] },
-    "Una Recensione da Una Stella": { tag: "",
-      nave: {
-        ok: ["{A} grida alla nave «una stella! isola pessima!»: il direttore della crociera si ferma a prendere nota.",
-          "{A} scrive sulla sabbia una sola stella enorme: la nave la vede e rallenta per chiedere scusa."],
-        perde: ["Il capo villaggio trova la recensione, la strappa e sequestra a {A} matite e carta: piano finito."],
-        ferito: ["{A} disegna la stella con i sassi appuntiti: unghia scheggiata."],
-        male: ["{A} rilegge la recensione, si sente in colpa verso l'isola e resta per darle una seconda possibilità."]
-      },
-      fuga: {
-        ok: ["{A} incide la recensione su un cocco e lo lascia alla corrente: l'ufficio reclami risponde «arriviamo».",
-          "La recensione di {A}, letta da un pescatore, fa il giro dei porti: l'agenzia promette un rimborso col ritorno."],
-        perde: ["L'ufficio reclami risponde a {A} «grazie del suo parere» e chiude la pratica senza mandare nessuno."],
-        ferito: ["{A} detta la recensione a squarciagola per un'ora: voce da rana e gola in fiamme."],
-        male: ["Il villaggio offre una capanna migliore per farsi cambiare il voto: {A} mette cinque stelle e resta."]
-      },
-      finale: ["La recensione finisce al telegiornale: la compagnia, per scusarsi, manda una nave di lusso a prendere {A}.",
-        "Il capo della crociera legge il voto, si vergogna e viene di persona a riprendere {A} in elicottero."] },
-    "La Danza della Nave": { tag: "",
-      nave: {
-        ok: ["{A} balla la danza della nave sulla spiaggia: sul ponte la imitano e il capitano rallenta.",
-          "Fianchi e braccia a onde, {A} danza davanti alla prua: il capitano applaude e ferma i motori."],
-        perde: ["{A} balla così a lungo che dimentica il passo finale: la nave tira dritto e addio segnale."],
-        ferito: ["{A} fa il giro finale della danza e la caviglia si gira."],
-        male: ["La nave scambia il ballo per una festa e tira dritto: {A} ci prende gusto e balla fino a restare lì."]
-      },
-      fuga: {
-        ok: ["{A} prova la danza con una gonna di foglie: un aereo fa due giri per guardare.",
-          "La danza di {A} attira in riva un guardiano del faro: promette di chiamare subito il porto."],
-        perde: ["La nonna del villaggio dice che la danza porta pioggia e la vieta: {A} non può più provarci."],
-        ferito: ["{A} balla scalzo sulla sabbia rovente: piante dei piedi cotte a puntino."],
-        male: ["{A} inventa un passo nuovo ogni giorno: finché la danza non è perfetta, di partire non parla."]
-      },
-      finale: ["Un impresario vede la danza dal ponte e offre un contratto in città: {A} parte col primo volo.",
-        "La nave fa retromarcia per un bis: {A} balla a bordo per tutto il viaggio di ritorno."] },
-    "Il Cavallo a Dondolo": { tag: "",
-      nave: {
-        ok: ["{A} dondola sul cavallo di legno sventolando il cappello: la nave ride e il comandante alza il berretto.",
-          "{A} sale sul cavallo a dondolo in cima allo scoglio: il marinaio lo vede andare su e giù e saluta."],
-        perde: ["{A} dondola troppo forte verso la nave: il cavallo salta in mare e se ne va galoppando tra le onde."],
-        ferito: ["{A} dondola a razzo e si ribalta all'indietro: coccige dolorante."],
-        male: ["Il dondolio culla {A} fino al sonno: la nave passa e il cavallo resta a tenere compagnia."]
-      },
-      fuga: {
-        ok: ["{A} mette il cavallo a dondolo su due taniche: galleggia e va avanti a ogni spinta.",
-          "Il cavallo di legno, legato a una vela, fa il primo giro di prova con {A} in sella."],
-        perde: ["La marea si porta il cavallo a dondolo al largo, dove trotta da solo: {A} saluta."],
-        ferito: ["{A} si schiaccia il piede sotto il dondolo: unghia nera."],
-        male: ["Il dondolio del cavallo è così dolce che {A} rimanda la partenza a dopo il prossimo giretto."]
-      },
-      finale: ["Il cavallo a dondolo galleggia fino a un porto in festa: {A} sbarca tra gli applausi, casa è a due passi.",
-        "Un antiquario riconosce il cavallo raro, paga il viaggio e porta {A} e il cavallo in città."] },
     "Le Ali di Foglie": { tag: "",
       nave: {
         ok: ["{A} indossa le ali di foglie sullo scoglio e sbatte le braccia: la nave vede il verde volare e rallenta.",
@@ -9050,23 +5450,6 @@ window.SG_ASTA_NAUFRAGHI = {
       },
       finale: ["Con un vento fortunato e le ali larghe, {A} plana sul tetto di un traghetto diretto in città.",
         "Un fotografo scambia {A} per un uccello raro e se lo porta in città: da lì a casa è un attimo."] },
-    "Un Aeroplanino di Carta": { tag: "",
-      nave: {
-        ok: ["{A} lancia un aeroplanino di carta col messaggio: atterra proprio nel cappello del comandante.",
-          "L'aeroplanino di {A} fa tre giri sopra la nave: i passeggeri applaudono e un mozzo risponde «visto!»."],
-        perde: ["L'aeroplanino di {A} plana fino all'acqua e si scioglie: era l'unico foglio."],
-        ferito: ["{A} lancia l'aeroplanino con troppa rincorsa: strappo alla spalla."],
-        male: ["L'aeroplanino torna indietro da sé: {A} lo prende come un segno e decide di restare."]
-      },
-      fuga: {
-        ok: ["{A} piega le ali in un modo nuovo: l'aeroplanino arriva alla boa. Si può mandare lontano!",
-          "Lancio dalla collina: l'aeroplanino di {A} prende il vento e sparisce verso il continente."],
-        perde: ["Una scimmia prende l'aeroplanino al volo, lo mastica e {A} resta senza carta."],
-        ferito: ["{A} si taglia un dito col bordo affilato della carta nuova."],
-        male: ["{A} si fissa di battere il record di lancio con l'aeroplanino: finché non ci riesce, niente partenza."]
-      },
-      finale: ["L'aeroplanino arriva sul davanzale di casa: la mamma lo apre, legge e manda un motoscafo a {A}.",
-        "Un pilota di linea trova la carta sul parabrezza, legge il punto e fa arrivare i soccorsi a {A}."] },
     "Il Tonno con la Sella": { tag: "",
       nave: {
         ok: ["{A} cavalca il tonno sellato accanto alla nave: il comandante non crede ai suoi occhi e si ferma.",
@@ -9083,92 +5466,7 @@ window.SG_ASTA_NAUFRAGHI = {
         male: ["{A} si affeziona alle cavalcate col tonno al tramonto: di lasciare il nuovo amico non se ne parla."]
       },
       finale: ["Il tonno fila fino al porto di casa, {A} smonta sul molo e gli regala la sella.",
-        "Un peschereccio si spaventa a vedere un tonno sellato, carica {A} e lo riporta in città."] },
-    "Il Fantasma del Galeone": { tag: "",
-      nave: {
-        ok: ["{A} convince il fantasma a fare «buuu» dal galeone: la nave si spaventa e avvisa subito il porto.",
-          "Il fantasma accende la lanterna di bordo per {A}: la nave la vede lampeggiare e viene a guardare."],
-        perde: ["Il fantasma si offende perché {A} lo chiama «lenzuolo» e sparisce nella nebbia con tutta la barca."],
-        ferito: ["Il fantasma salta fuori mentre passa la nave: {A} fa un balzo e batte il ginocchio contro l'albero."],
-        male: ["{A} e il fantasma giocano a carte sul galeone: la nave passa e la partita è troppo bella per lasciarla."]
-      },
-      fuga: {
-        ok: ["Il fantasma, gentile, mostra a {A} la vecchia mappa col canale sicuro per uscire.",
-          "{A} chiede al fantasma di spingere la barchetta: con la sua spinta supera la secca al primo colpo."],
-        perde: ["Il fantasma va in pensione dopo trecento anni: chiude il galeone a chiave e lascia {A} fuori."],
-        ferito: ["Il fantasma attraversa {A} per scherzo: brividi e raffreddore per tre giorni."],
-        male: ["Il fantasma offre a {A} la cabina del capitano: letto morbido, vista mare, addio partenza."]
-      },
-      finale: ["Il fantasma guida il galeone fino al porto di casa, saluta {A} con un inchino e svanisce.",
-        "Il fantasma appare in diretta a un telegiornale: la tv accorre sull'isola e offre il volo a {A}."] },
-    "Cercare l'Uscita di Sicurezza": { tag: "",
-      nave: {
-        ok: ["{A} trova un cartello verde «USCITA» sulla spiaggia e lo agita: la nave lo legge e si avvicina incuriosita.",
-          "Cercando l'uscita {A} sbuca sul promontorio più alto proprio davanti alla nave, che saluta."],
-        perde: ["{A} apre la porta trovata nella giungla: dietro c'è solo un armadio, e il piano finisce lì."],
-        ferito: ["Correndo dietro la freccia verde verso la nave, {A} batte lo stinco su una panchina."],
-        male: ["{A} segue le frecce per ore e arriva a un giardino bellissimo con panchine: la nave è già passata."]
-      },
-      fuga: {
-        ok: ["{A} segue le frecce verdi e trova il sentiero segreto fino a una caletta con le barche.",
-          "Dietro un cespuglio {A} scopre una scala di ferro che scende al molo del villaggio. Si parte presto."],
-        perde: ["{A} smonta il cartello «USCITA» per portarselo dietro: senza cartello il percorso si perde."],
-        ferito: ["{A} si infila in un buco scambiato per l'uscita: resta a gambe fuori e si graffia i fianchi."],
-        male: ["{A} segue la freccia «uscita» che gira in tondo e torna sempre in spiaggia: alla fine ci si sdraia e resta."]
-      },
-      finale: ["L'ultima freccia porta a un ascensore del personale: {A} preme il pulsante e sbuca a casa.",
-        "Il capo della sicurezza della nave trova {A} che cerca l'uscita e la indica: di là, verso casa!"] },
-    "Il Genio della Teiera": { tag: "",
-      nave: {
-        ok: ["{A} strofina la teiera e il genio fischia più forte di una sirena: la nave risponde.",
-          "Il genio di {A} sbuca dal beccuccio in una nuvola rosa: il marinaio la vede e grida «Fumo rosa!»."],
-        perde: ["{A} lascia cadere la teiera sugli scogli mentre passa la nave: il genio resta senza casa e sparisce."],
-        ferito: ["{A} strofina la teiera bollente per chiamare il genio: dita scottate."],
-        male: ["Il genio realizza il desiderio sbagliato, «un'isola tutta mia»: {A} ci ride su e resta."]
-      },
-      fuga: {
-        ok: ["Il genio, di buon umore, disegna col vapore la rotta nel cielo: {A} la copia su una foglia.",
-          "{A} chiede al genio un po' di vento: arriva una brezzolina che spinge la barca alla boa."],
-        perde: ["Il genio va in sciopero perché {A} non dice mai «per favore»: chiude il tappo per sempre."],
-        ferito: ["{A} mette l'occhio nel beccuccio per cercare il genio: spruzzo di tè bollente sul naso."],
-        male: ["{A} spreca l'ultimo desiderio per un materasso nuovo: comodissimo, e di partire non parla più."]
-      },
-      finale: ["Il genio, stanco di stare nella teiera, soffia un vento che porta tutti e due fino a casa di {A}.",
-        "Il genio fischia per un taxi volante, {A} sale a bordo con la teiera in braccio e torna a casa."] },
-    "Il Broncio sulla Riva": { tag: "",
-      nave: {
-        ok: ["{A} fa un broncio così lungo sulla riva che il capitano si preoccupa e manda un saluto.",
-          "{A} tiene il muso a braccia conserte: un passeggero si commuove e va a chiamare il comandante."],
-        perde: ["Un pappagallo imita il broncio: {A} scoppia a ridere e il piano del muso lungo è finito."],
-        ferito: ["{A} tiene il broncio al sole cocente senza muoversi: fronte scottata a riquadri."],
-        male: ["Dal broncio {A} passa alla siesta, poi all'amore per l'isola: la nave è passata da un pezzo."]
-      },
-      fuga: {
-        ok: ["Il broncio di {A} è così famoso che un pescatore promette un passaggio a fine mese, pur di vedere un sorriso.",
-          "{A} mette il broncio sul molo: il comandante, per farlo passare, offre un posto sulla sua barca."],
-        perde: ["La nonna del villaggio porta un gelato di cocco: il broncio di {A} si scioglie e addio piano."],
-        ferito: ["{A} sporge il labbro così in fuori che una vespa ci si posa: labbro doppio."],
-        male: ["{A} mette un broncio così ostinato che, arrivata la barca, non vuole più salirci per ripicca."]
-      },
-      finale: ["Il broncio arriva fino a casa via foto: la mamma corre a prendere il muso lungo di {A} in barca.",
-        "Un capitano dal cuore tenero non resiste al broncio di {A}, fa salire a bordo e porta a casa."] },
-    "Fare la Fila al Molo": { tag: "",
-      nave: {
-        ok: ["{A} fa la fila al molo col numerino 1: il capitano lo legge col binocolo e saluta col megafono.",
-          "{A} espone il cartello «Aspetto il mio turno»: dalla nave promettono di tornare a prendere chi aspetta."],
-        perde: ["Il molo crolla sotto i piedi di {A}, che resta a galleggiare col numerino: fine della fila."],
-        ferito: ["{A} aspetta in fila sotto il sole senza spostarsi: collo color aragosta."],
-        male: ["La nave passa mentre {A} è in coda al banco del cocco: perde il turno e si affeziona alla coda."]
-      },
-      fuga: {
-        ok: ["{A} organizza la fila con i sassi numerati: un battello capisce che c'è gente e promette di tornare.",
-          "In fila al molo dall'alba, {A} è al primo posto quando passa il pescatore: affare fatto."],
-        perde: ["Il villaggio prende il molo per il mercato del pesce: {A} non ha più dove fare la fila."],
-        ferito: ["{A} resta in piedi in fila per sei ore: piedi gonfi come panini."],
-        male: ["La fila dietro a {A} diventa un salotto di chiacchiere: è così piacevole che al traghetto si cede il posto."]
-      },
-      finale: ["Arriva il traghetto e chiama il numero di {A}: biglietto timbrato e si torna a casa in ciabatte.",
-        "Un capitano vede qualcuno in fila da settimane, si commuove e porta {A} fino al suo paese."] }
+        "Un peschereccio si spaventa a vedere un tonno sellato, carica {A} e lo riporta in città."] }
   },
 
   // ---------------- quando il posto è vuoto ----------------

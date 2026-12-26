@@ -458,36 +458,6 @@ window.SG_ASTA_MARTE = {
     ]
    }
   },
-  "Ventosa Gigante": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "Il portellone non ha più la maniglia: {A} ci attacca la ventosa gigante, tira e lo apre. Plop!",
-     "Il buco nello scafo fischia: {A} ci piazza la ventosa e il fischio si zittisce con un bacio."
-    ],
-    "perde": [
-     "{A} tappa il buco nello scafo con la ventosa: non si stacca più, ora è un oblò di gomma."
-    ],
-    "ferito": [
-     "La ventosa si attacca alla fronte di {A} mentre si lavora: resta un cerchio viola tondo tondo."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "La ruota è nella sabbia: {A} pianta la ventosa su un sasso liscio e si tira fuori come da un pozzo.",
-     "Il coperchio del motore è finito in una buca: {A} lo ripesca con la ventosa, lo richiude e riparte."
-    ],
-    "perde": [
-     "{A} attacca la ventosa a una roccia per tirare fuori il rover: esce il rover, la ventosa resta lì."
-    ],
-    "ferito": [
-     "La ventosa fa plop sul ginocchio: {A} cammina con un cerchio rosso e un passo da fenicottero."
-    ],
-    "male": [
-     "{A} siede per sbaglio sulla ventosa mentre aggiusta il rover: si stacca quando il razzo è già decollato."
-    ]
-   }
-  },
   "Visore Notturno": {
    "tag": "",
    "atterraggio": {
@@ -518,36 +488,6 @@ window.SG_ASTA_MARTE = {
     ]
    }
   },
-  "Ombrello": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "Il buco nello scafo è in alto: {A} ci apre sotto l'ombrello e la sabbia non piove più sul letto.",
-     "Il portellone è socchiuso: {A} ci infila il manico dell'ombrello, fa leva ed esce sventolandolo."
-    ],
-    "perde": [
-     "{A} fa leva sul portellone con l'ombrello: la porta si apre, l'ombrello si apre in due per sempre."
-    ],
-    "ferito": [
-     "L'ombrello si apre di scatto dentro il razzo storto e schiaccia il naso di {A}: ora è un pomodoro."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "Il rover è fermo sotto il sole: {A} apre l'ombrello, aspetta che il motore si raffreddi e riparte.",
-     "Il tergicristallo si è staccato: {A} guida con la punta dell'ombrello che spazza la sabbia dal vetro."
-    ],
-    "perde": [
-     "Una raffica si porta via l'ombrello nel deserto: {A} lo guarda diventare un puntino nero."
-    ],
-    "ferito": [
-     "Con l'ombrello aperto sul tetto del rover, {A} prende un colpo di vento e resta col ciuffo a tettoia."
-    ],
-    "male": [
-     "Col rover fermo {A} apre l'ombrello e schiaccia un riposino: al risveglio il razzo è già partito."
-    ]
-   }
-  },
   "Aspirapolvere": {
    "tag": "r",
    "atterraggio": {
@@ -575,66 +515,6 @@ window.SG_ASTA_MARTE = {
     ],
     "male": [
      "{A} si mette a pulire il deserto, una duna alla volta. Ha finito la prima: ne mancano due miliardi."
-    ]
-   }
-  },
-  "Materassino Gonfiabile": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "Il razzo è storto e si scivola: {A} mette il materassino sotto il portellone ed esce come su uno scivolo.",
-     "Le valigie cadono dall'alto: {A} le fa atterrare sul materassino, neanche un graffio."
-    ],
-    "perde": [
-     "{A} infila il materassino nel buco dello scafo: tiene benissimo, ma da lì non esce più."
-    ],
-    "ferito": [
-     "Il materassino rimbalza mentre {A} scende dal razzo: atterra di faccia e ha il naso a patata."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "La ruota è nella sabbia: {A} ci infila sotto il materassino sgonfio, lo gonfia e il rover si alza.",
-     "Il motore del rover è muto: {A} alza il materassino come una vela e il vento lo spinge fino a casa."
-    ],
-    "perde": [
-     "Un sasso buca il materassino di {A} mentre regge il rover: pfff, e toppe non ce ne sono."
-    ],
-    "ferito": [
-     "{A} gonfia col pedale il materassino sotto il rover, pompa e pompa: ora ha un crampo da fenicottero."
-    ],
-    "male": [
-     "Il rover è fermo e il materassino è comodissimo: {A} rimanda il ritorno di cinque minuti, da tre mesi."
-    ]
-   }
-  },
-  "Specchio": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "Il razzo storto ha il buio dentro: con lo specchio {A} ci butta il sole e trova la leva del portellone.",
-     "Le valigie sono sotto il razzo: {A} guarda con lo specchio e le tira fuori senza sdraiarsi."
-    ],
-    "perde": [
-     "{A} usa lo specchio come toppa sul buco nello scafo: aderisce e riflette, ma non si stacca più."
-    ],
-    "ferito": [
-     "Il sole rimbalza sullo specchio dritto negli occhi di {A}: sbatte le palpebre come un semaforo."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "Il rover è fermo: con lo specchio {A} lancia lampi alla base e arriva subito un passaggio.",
-     "Sotto il motore c'è qualcosa: {A} guarda con lo specchio, trova il tubo staccato e lo riattacca."
-    ],
-    "perde": [
-     "Lo specchio cade dal sedile e fa sette pezzi: {A} dice che porta bene, intanto è finito."
-    ],
-    "ferito": [
-     "Lo specchio concentra il sole sul naso di {A} durante la riparazione: ora è un bel lampone."
-    ],
-    "male": [
-     "{A} si guarda nello specchio, trova il casco bellissimo e si ammira finché il razzo non è partito."
     ]
    }
   },
@@ -728,36 +608,6 @@ window.SG_ASTA_MARTE = {
     ]
    }
   },
-  "Pentola a Pressione": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "Il portellone è incrostato di ghiaccio: {A} gli punta contro il vapore della pentola e la porta si apre.",
-     "Il buco nello scafo è tondo: {A} ci avvita il coperchio della pentola a pressione e lo chiude ermetico."
-    ],
-    "perde": [
-     "{A} usa la pentola a pressione come tappo dello scafo: tiene benissimo e non si stacca più."
-    ],
-    "ferito": [
-     "{A} apre la pentola per spingere il portellone col vapore: ora ha la faccia rossa da sauna."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "Il motore è gelato: {A} ci soffia sopra il vapore della pentola e il rover si risveglia.",
-     "La ruota scivola nella sabbia: {A} ci incastra sotto il coperchio della pentola e il rover esce."
-    ],
-    "perde": [
-     "Mentre {A} scalda il motore del rover, la pentola a pressione salta come un razzo e sparisce oltre la duna."
-    ],
-    "ferito": [
-     "Il fischio della pentola spacca le orecchie a {A} dentro il rover: sente ancora il treno."
-    ],
-    "male": [
-     "Col rover fermo, {A} mette su lo spezzatino nella pentola: quando è cotto, il razzo è già a metà strada."
-    ]
-   }
-  },
   "Secchio": {
    "tag": "",
    "atterraggio": {
@@ -818,156 +668,6 @@ window.SG_ASTA_MARTE = {
     ]
    }
   },
-  "Lenzuola Annodate": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "Il portellone si apre in alto: {A} si cala con le lenzuola annodate, come in un film.",
-     "Il buco nello scafo è enorme: {A} ci tende le lenzuola annodate e finalmente la sabbia resta fuori."
-    ],
-    "perde": [
-     "{A} lega le lenzuola annodate al portellone per tirarlo: si apre, ma il vento se le porta via."
-    ],
-    "ferito": [
-     "Calandosi dal razzo storto, le lenzuola si sciolgono: {A} atterra di botto e cammina a passettini."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "La ruota è insabbiata: {A} passa le lenzuola annodate sotto e tira come una barca, fuori dalla sabbia.",
-     "Il rover sprofonda in una buca: {A} lega le lenzuola a un masso e si arrampica fino a casa."
-    ],
-    "perde": [
-     "{A} usa le lenzuola per trainare il rover: il nodo si impiglia in un cratere e le lenzuola restano giù."
-    ],
-    "ferito": [
-     "{A} si arrotola nelle lenzuola per la notte fredda del guasto e si sveglia a involtino."
-    ],
-    "male": [
-     "{A} annoda le lenzuola tra il rover e una roccia: è un'amaca. Alla Terra ci si pensa un altro anno."
-    ]
-   }
-  },
-  "Calcolatrice": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "Il razzo è storto di ventidue gradi: {A} fa i conti e capisce da che parte scavare per raddrizzarlo.",
-     "Le valigie sono dappertutto: {A} le conta con la calcolatrice, ne manca una, e la ritrova sul tetto."
-    ],
-    "perde": [
-     "{A} mette la calcolatrice a tenere aperto il portellone: la porta si chiude e la schiaccia piatta."
-    ],
-    "ferito": [
-     "{A} calcola il buco nello scafo per tre ore chinato: ora ha il collo a gru."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "Il rover consuma troppo: {A} fa i conti, toglie un sasso dal bagagliaio e arriva a casa giusto giusto.",
-     "Col rover rotto, {A} calcola quanti passi mancano alla base e a che angolo girare: e ci arriva."
-    ],
-    "perde": [
-     "{A} fa i conti sul cofano rovente e la calcolatrice si scioglie: restano solo i tasti."
-    ],
-    "ferito": [
-     "A furia di calcolare la ruota, {A} ha i numeri in testa: risponde «sette» a tutto."
-    ],
-    "male": [
-     "La calcolatrice dice che col rover rotto si arriva al razzo tra nove anni: {A} rifà il conto, e resta."
-    ]
-   }
-  },
-  "Elastico Gigante": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "Il portellone è incastrato: {A} lega l'elastico alla maniglia, molla e la porta vola.",
-     "Il razzo pende: {A} tende l'elastico gigante tra lo scafo e un sasso, e almeno non rotola più."
-    ],
-    "perde": [
-     "L'elastico gigante di {A} si spezza mentre tiene il portellone: restano due pezzi inutili."
-    ],
-    "ferito": [
-     "L'elastico scappa di mano mentre si apre il portellone e colpisce {A} sul naso: ora è a patata."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "Il rover è bloccato: {A} tende l'elastico tra il paraurti e un masso, molla, e il rover schizza fuori.",
-     "Il rover perde un cofano: {A} lo tiene chiuso con l'elastico gigante e si torna senza rumori."
-    ],
-    "perde": [
-     "{A} tira troppo l'elastico: il rover resta fermo e l'elastico parte verso un'altra galassia."
-    ],
-    "ferito": [
-     "L'elastico che doveva lanciare il rover lancia invece {A}: atterra sul morbido col singhiozzo."
-    ],
-    "male": [
-     "L'elastico lancia il rover, con {A} sopra, fino al lato opposto di Marte: il razzo è di qua."
-    ]
-   }
-  },
-  "Cerniera Lampo": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "Il buco nello scafo è lungo e stretto: {A} ci cuce la cerniera e lo chiude con uno zip.",
-     "Le valigie si sono sventrate: {A} rimette la cerniera alla più grossa e non perde più nulla."
-    ],
-    "perde": [
-     "{A} cuce la cerniera sullo scafo e ci resta: ormai il razzo ha la patta."
-    ],
-    "ferito": [
-     "La cerniera si chiude sul guanto di {A} mentre tappa il buco: ha un dito rosso come un lampone."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "Il telo del rover si è strappato: {A} lo richiude con la cerniera e il motore resta al riparo.",
-     "Il sacco degli attrezzi del rover si era aperto: con la cerniera {A} lo chiude e ritrova la vite persa."
-    ],
-    "perde": [
-     "La cerniera si inceppa per la sabbia: {A} tira forte e resta con il cursore in mano."
-    ],
-    "ferito": [
-     "{A} si chiude il mento nella cerniera per la fretta: ora ha il mento a pallina rossa."
-    ],
-    "male": [
-     "La cerniera del telo del rover non si apre più: {A} resta dentro a bussare e il razzo parte."
-    ]
-   }
-  },
-  "Remo": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "Il portellone è bloccato: {A} ci infila il remo, rema un colpo solo e la porta salta.",
-     "La sabbia blocca l'uscita: {A} la spala via col remo, come una barca in un mare rosso."
-    ],
-    "perde": [
-     "{A} usa il remo per puntellare il razzo storto: il razzo lo preme dentro la sabbia e sparisce."
-    ],
-    "ferito": [
-     "{A} gira il remo nel razzo storto e si dà un colpo sul mento: parla a bocca storta."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "Il rover è nella sabbia: {A} rema nel mucchio dietro la ruota e il rover galleggia fuori.",
-     "Il motore è muto: {A} usa il remo come una pagaia, spinge il rover giù dalla duna e arriva alla base."
-    ],
-    "perde": [
-     "{A} spinge il rover col remo e lo spezza in due: ora ha un cucchiaio di legno senza futuro."
-    ],
-    "ferito": [
-     "{A} rema per un'ora per muovere il rover e adesso ha il braccio sinistro più grosso del destro."
-    ],
-    "male": [
-     "{A} rema nella sabbia per spingere il rover e fa solo cerchi: visti dall'alto sono bellissimi, ma si resta."
-    ]
-   }
-  },
   "Catene da Neve": {
    "tag": "",
    "atterraggio": {
@@ -995,126 +695,6 @@ window.SG_ASTA_MARTE = {
     ],
     "male": [
      "Con le catene il rover scala una montagna e non scende più: {A} vede il razzo partire da lassù."
-    ]
-   }
-  },
-  "Cuscino": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "Il buco nello scafo è morbido da tappare: {A} ci infila il cuscino e si dorme senza spifferi.",
-     "Il portellone si apre in alto: {A} butta il cuscino sotto, salta e atterra come sul divano."
-    ],
-    "perde": [
-     "{A} ficca il cuscino nel buco dello scafo: la tenuta è perfetta, ma il cuscino non torna più."
-    ],
-    "ferito": [
-     "{A} si addormenta sul cuscino nel razzo storto, con la testa all'ingiù: torcicollo serio."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "La ruota è insabbiata: {A} mette il cuscino sotto, il rover ci sale sopra e riparte.",
-     "Il rover salta sulle pietre: {A} ci si siede sopra col cuscino e arriva a casa senza bozzi."
-    ],
-    "perde": [
-     "{A} usa il cuscino per tenere fermo il tubo del motore: il tubo scotta e il cuscino fa puff."
-    ],
-    "ferito": [
-     "{A} fa un pisolino sul cuscino sotto il sole, nel rover fermo: si sveglia con la faccia a righe."
-    ],
-    "male": [
-     "{A} appoggia la testa sul cuscino in attesa del rover: al risveglio c'è una duna sopra, e niente razzo."
-    ]
-   }
-  },
-  "Telecomando della Tv": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "La maniglia del portellone si è rotta: {A} preme la linguetta col telecomando e la porta si apre.",
-     "Il razzo è al buio: {A} toglie le pile al telecomando, le mette nella torcia e trova la leva."
-    ],
-    "perde": [
-     "{A} incastra il telecomando nel portellone per tenerlo aperto: la porta lo schiaccia. Fine dei canali."
-    ],
-    "ferito": [
-     "Nel razzo storto {A} cerca il telecomando sotto il letto e si rialza troppo in fretta: bel bernoccolo."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "La leva del rover non resta giù: {A} ci incastra sotto il telecomando e si torna a casa in prima.",
-     "Il faro del rover è spento: {A} ci mette le pile del telecomando e ritrova la strada di casa."
-    ],
-    "perde": [
-     "{A} lancia il telecomando per spaventare un masso che rotola: il masso vince, addio telecomando."
-    ],
-    "ferito": [
-     "{A} usa il telecomando per tenere giù la leva del rover, ci preme per ore e ora ha il pollice a palla."
-    ],
-    "male": [
-     "{A} cerca il telecomando sotto il sedile del rover per tre giorni e il razzo parte senza guardare."
-    ]
-   }
-  },
-  "Grattugia": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "Il portellone è arrugginito: {A} lo raschia con la grattugia finché la porta finalmente cede.",
-     "La toppa del buco è troppo grossa: {A} la grattugia di misura e la incastra al primo colpo."
-    ],
-    "perde": [
-     "{A} inchioda la grattugia sul buco dello scafo: il buco ora è pieno di buchetti e la grattugia resta lì."
-    ],
-    "ferito": [
-     "{A} si gratta il naso mentre raschia il portellone e si arrossa tutto: naso da clown."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "Il contatto del motore è incrostato: {A} lo pulisce con la grattugia e il rover si sveglia.",
-     "La ruota scivola sul ghiaccio marziano: con la grattugia {A} fa dei trucioli ruvidi e si riparte."
-    ],
-    "perde": [
-     "{A} mette la grattugia sotto la ruota: diventa una frittata di metallo e non gratta più."
-    ],
-    "ferito": [
-     "{A} si graffia i polpastrelli grattando il contatto: per scrivere usa solo i mignoli."
-    ],
-    "male": [
-     "{A} scopre che la sabbia grattugiata sembra parmigiano, apre una mensa e il razzo parte."
-    ]
-   }
-  },
-  "Papillon": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "Il portellone è bloccato: {A} si mette il papillon e chiede gentilmente; un marziano arriva e apre.",
-     "La cinghia delle valigie si è rotta: {A} le lega col papillon e le porta al riparo con classe."
-    ],
-    "perde": [
-     "{A} usa il papillon per tappare un buchetto dello scafo: ci sta bene, ma al collo non torna."
-    ],
-    "ferito": [
-     "{A} stringe troppo il papillon per farsi coraggio davanti al portellone: ha la voce a flauto."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "Il rover ha il tubo rotto: {A} lo stringe col papillon e si torna a casa in abito da sera.",
-     "Con il papillon che sventola dall'antenna del rover, {A} attira il passaggio di un marziano elegante."
-    ],
-    "perde": [
-     "Il papillon finisce nella ruota che gira: {A} rientra a casa, ma il papillon no."
-    ],
-    "ferito": [
-     "{A} spinge il rover in papillon sotto il sole: ha un collo rosso a forma di farfalla."
-    ],
-    "male": [
-     "Un marziano vede il papillon e affida a {A} il suo ristorante. Contratto di dieci anni."
     ]
    }
   },
@@ -1148,216 +728,6 @@ window.SG_ASTA_MARTE = {
     ]
    }
   },
-  "Ciabatta Spaiata": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "Il buco nello scafo è proprio a forma di ciabatta: {A} ce la infila e non fischia più.",
-     "Il portellone sbatte al vento: {A} ci infila sotto la ciabatta e finalmente la porta sta ferma."
-    ],
-    "perde": [
-     "{A} perde la ciabatta tra le valigie nella sabbia: non riemergerà mai, addio compagna."
-    ],
-    "ferito": [
-     "{A} scende dal razzo storto con una sola ciabatta e inciampa: ora zoppica come un pinguino."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "La ruota è nel buco: {A} infila sotto la ciabatta di gomma, fa presa e il rover salta fuori.",
-     "Il cofano del motore sbatte: {A} lo blocca con la ciabatta infilata e si torna senza rumori."
-    ],
-    "perde": [
-     "La ciabatta resta sotto la ruota mentre il rover parte: {A} torna con un solo piede al caldo."
-    ],
-    "ferito": [
-     "{A} spinge il rover con una sola ciabatta: l'altro piede è diventato un pezzo di ghiaccio."
-    ],
-    "male": [
-     "{A} parte a cercare la seconda ciabatta per tutto il deserto e torna dopo il razzo."
-    ]
-   }
-  },
-  "Elastico per Capelli": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "Il cassetto delle viti si apre nel razzo storto: {A} lo chiude con l'elastico e nulla rotola più.",
-     "La leva del portellone è lenta: {A} la tiene tirata con l'elastico e intanto esce con comodo."
-    ],
-    "perde": [
-     "L'elastico si spezza mentre tiene la maniglia del portellone: {A} rientra con i capelli in faccia."
-    ],
-    "ferito": [
-     "{A} si lega i capelli troppo stretti per spingere il portellone e ha le sopracciglia a punto esclamativo."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "La molla del pedale si è staccata: {A} la sostituisce con l'elastico per capelli e riparte.",
-     "Il tubicino della benzina si è sfilato: {A} lo rimette e lo stringe con l'elastico. Riparte!"
-    ],
-    "perde": [
-     "{A} stringe il tubo del rover con l'elastico: cede e finisce in mille filini neri."
-    ],
-    "ferito": [
-     "L'elastico scatta sul polso di {A} mentre lega il tubo: resta un bel braccialetto rosso."
-    ],
-    "male": [
-     "{A} cerca l'elastico caduto nella sabbia per tre giorni: il razzo parte coi capelli al vento."
-    ]
-   }
-  },
-  "Bolle di Sapone": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "Il buco nello scafo è introvabile: {A} soffia le bolle nel razzo e le vede infilarsi proprio lì.",
-     "Il portellone cigola e si blocca: {A} ci versa il sapone delle bolle e scivola aperto come burro."
-    ],
-    "perde": [
-     "{A} usa tutto il sapone per sbloccare il portellone: ora si apre, ma di bolle non ne resta una."
-    ],
-    "ferito": [
-     "Le bolle scoppiano negli occhi di {A} nel razzo storto: lacrima a fontanella."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "La gomma del rover perde aria: {A} ci mette il sapone, vede dove bolle e ci incolla una toppa.",
-     "La ruota stride nella sabbia: {A} la insapona con le bolle e il rover scivola fuori."
-    ],
-    "perde": [
-     "Il barattolo si rovescia sul sedile del rover: {A} fa schiuma fino al casco e finisce il sapone."
-    ],
-    "ferito": [
-     "{A} scivola sulla schiuma accanto al rover e fa una capriola: ora si tiene la schiena."
-    ],
-    "male": [
-     "Il rover è fermo e {A} fa le bolle: i cuccioli marziani ne vogliono ancora. E ancora. Per anni."
-    ]
-   }
-  },
-  "Forchettina da Dolce": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "La serratura del portellone è piccina: {A} ci infila la forchettina e sente clic. Aperto!",
-     "Una valigia si è chiusa storta: {A} apre la zip con la forchettina e salva i calzini puliti."
-    ],
-    "perde": [
-     "{A} usa la forchettina come leva sul portellone: la porta resta lì, la forchettina diventa un uncino."
-    ],
-    "ferito": [
-     "La forchettina scivola mentre si scassina il portellone: {A} si punge e succhia il dito."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "Un sassolino si è infilato nel cingolo: {A} lo sfila con la forchettina e il rover riparte.",
-     "Un filo del motore del rover è finito in fondo: {A} lo pesca con la forchettina, lo riattacca e si va."
-    ],
-    "perde": [
-     "{A} pesca un sassolino nel tubo del rover con la forchettina: va giù fino in fondo e lì resta."
-    ],
-    "ferito": [
-     "La forchettina tocca il filo del rover e fa scintilla: {A} ha i capelli a fontana."
-    ],
-    "male": [
-     "{A} libera il rover con la forchettina, un granello alla volta: fine dei lavori prevista tra vent'anni."
-    ]
-   }
-  },
-  "Fermacarte": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "Il vento entra dal buco e sventola tutto: {A} ferma il telo col fermacarte e torna la calma.",
-     "Il portellone sbatte avanti e indietro: {A} ci mette il fermacarte davanti e resta aperto."
-    ],
-    "perde": [
-     "{A} lancia il fermacarte sul portellone per sbloccarlo: la porta si apre, il fermacarte vola nel cratere."
-    ],
-    "ferito": [
-     "Il razzo è storto, il fermacarte rotola e atterra sul piede di {A}: cammina come un'anatra."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "Il pedale del rover non resta giù: {A} ci posa sopra il fermacarte e si va a casa senza fatica.",
-     "Il rover scivola indietro sulla duna: {A} mette il fermacarte dietro la ruota e lo tiene fermo."
-    ],
-    "perde": [
-     "{A} usa il fermacarte per tenere la ruota: rotola giù dalla duna e non torna più su."
-    ],
-    "ferito": [
-     "{A} lascia il fermacarte sul sedile e ci si siede sopra: salta su e si massaggia a lungo."
-    ],
-    "male": [
-     "Cercando il guasto del rover, {A} sposta il fermacarte dalla mappa: il vento la porta via, addio razzo."
-    ]
-   }
-  },
-  "Portachiavi": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "La maniglia del portellone è sparita: {A} gira il perno con la chiave del portachiavi e apre.",
-     "Le etichette delle valigie sono saltate: {A} riconosce la propria dal portachiavi che luccica."
-    ],
-    "perde": [
-     "Il portachiavi di {A} cade nel buco dello scafo: tintinna laggiù e non si recupera."
-    ],
-    "ferito": [
-     "{A} fa roteare il portachiavi per festeggiare il portellone aperto: se lo dà sul naso."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "Il rover si è spento: tra le chiavi del portachiavi {A} trova quella giusta e il motore parte.",
-     "La strada è persa: il portachiavi con la bussolina indica la base e {A} ci torna."
-    ],
-    "perde": [
-     "{A} usa il portachiavi come perno della ruota: tiene, e il portachiavi è tutt'uno col rover."
-    ],
-    "ferito": [
-     "{A} infila il dito nel cerchio del portachiavi e non lo toglie più: il dito diventa una prugna."
-    ],
-    "male": [
-     "{A} prova le chiavi in tutte le porte marziane finché una si apre: bilocale con vista. E ci resta."
-    ]
-   }
-  },
-  "Trombetta da Stadio": {
-   "tag": "r",
-   "atterraggio": {
-    "ok": [
-     "Il portellone non si muove: {A} suona la trombetta dalla fessura e i vicini accorrono a tirare.",
-     "Valigie perse tra le rocce: {A} suona la trombetta nel razzo e tutti i vicini escono a cercarle."
-    ],
-    "perde": [
-     "{A} usa la trombetta come tappo del buco nello scafo: ci sta, ma suona ogni spiffero e va buttata."
-    ],
-    "ferito": [
-     "La trombetta di {A} rimbomba nel razzo chiuso: fischio alle orecchie tutta la giornata."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "Il rover è fermo tra le dune: {A} suona dalla cabina e la base risponde con un passaggio.",
-     "Il motore è intasato di sabbia: {A} ci spara dentro l'aria della trombetta, la sabbia schizza e si parte."
-    ],
-    "perde": [
-     "{A} suona la trombetta per un'ora: si sfiata per sempre e ora fa solo «pf»."
-    ],
-    "ferito": [
-     "{A} soffia troppo forte nella trombetta nel rover: guance gonfie e voce da fischietto."
-    ],
-    "male": [
-     "La trombetta sveglia tutto il condominio marziano: {A} si scusa finché il razzo è già partito."
-    ]
-   }
-  },
   "Righello Rotto": {
    "tag": "",
    "atterraggio": {
@@ -1385,156 +755,6 @@ window.SG_ASTA_MARTE = {
     ],
     "male": [
      "Col righello rotto {A} misura male sulla mappa e gira col rover nel verso sbagliato: il razzo non aspetta."
-    ]
-   }
-  },
-  "Piumino per la Polvere": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "Il razzo è pieno di sabbia: {A} la spolvera col piumino e sotto ricompaiono le valigie.",
-     "La serratura del portellone è piena di polvere: {A} la libera col piumino, con un solletico."
-    ],
-    "perde": [
-     "{A} infila il piumino nel buco dello scafo come tappo: ci resta, e fa bella figura."
-    ],
-    "ferito": [
-     "{A} spolvera dentro il razzo storto e starnutisce a raffica per il resto della giornata."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "Il pannello del rover è coperto di polvere: {A} ci passa il piumino e la batteria si rianima.",
-     "Il tubo dell'aria è intasato: {A} ci passa il piumino avanti e indietro e il rover respira."
-    ],
-    "perde": [
-     "Il piumino di {A} finisce nella ruota che gira: parte il rover, volano via tutte le piume."
-    ],
-    "ferito": [
-     "{A} si spolvera il casco col piumino e le piume si incollano: cammina come una gallina."
-    ],
-    "male": [
-     "{A} spolvera il rover, poi le rocce, poi il deserto: qui la polvere non finisce mai, e nemmeno il lavoro."
-    ]
-   }
-  },
-  "Dentiera di Scorta": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "La cinghia delle valigie è incastrata: {A} la fa mordere dalla dentiera e si sblocca subito.",
-     "Il portellone è socchiuso: {A} incastra la dentiera nel bordo e la porta non si richiude più."
-    ],
-    "perde": [
-     "{A} mette la dentiera nella fessura dello scafo come tappo: resta lì a sorridere ai marziani."
-    ],
-    "ferito": [
-     "La dentiera scappa di mano e morde il naso di {A}: un bel segno a ferro di cavallo."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "Il tubo del rover scappa: la dentiera lo stringe come una pinza e {A} torna a casa sorridendo.",
-     "La ruota è impigliata in una cinghia: {A} la fa rosicchiare alla dentiera e si riparte."
-    ],
-    "perde": [
-     "{A} fa mordere un sasso alla dentiera: perde tre denti e ora serve solo per spaventare i marziani."
-    ],
-    "ferito": [
-     "{A} si siede sulla dentiera nel rover: salta su e si massaggia tutta la sera."
-    ],
-    "male": [
-     "I marziani vedono la dentiera e vogliono un corso di sorriso: {A} resta a insegnare."
-    ]
-   }
-  },
-  "Matita Colorata": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "La serratura del portellone è secca: {A} ci passa la punta della matita e la chiave gira.",
-     "Il buco nello scafo è piccolo: {A} ci pianta la matita dentro e il fischio si ferma."
-    ],
-    "perde": [
-     "{A} usa la matita come chiodo sul portellone: la punta si spezza e la matita diventa mozzicone."
-    ],
-    "ferito": [
-     "{A} mette la matita nel casco per disegnare lo scafo, sbatte sul portellone e ora ha un punto in fronte."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "La strada del ritorno è confusa: {A} disegna la mappa con la matita e rientra dritto.",
-     "Il contatto del rover è saltato: {A} fa ponte con la punta della matita e il motore si sveglia."
-    ],
-    "perde": [
-     "{A} usa la matita per scalzare la ruota: la matita si sbriciola nella sabbia."
-    ],
-    "ferito": [
-     "{A} disegna sulla mappa leccando la punta: ha la lingua viola fino a domani."
-    ],
-    "male": [
-     "{A} disegna il tramonto mentre aspetta che il rover si raffreddi: lo ritocca tanto che il razzo va via."
-    ]
-   }
-  },
-  "Maschera di Carnevale": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "La sabbia entra dal buco: {A} si mette la maschera di carnevale e lavora senza granelli in faccia.",
-     "Il portellone è bloccato: {A} indossa la maschera, un marziano si ferma a ridere e dà una mano."
-    ],
-    "perde": [
-     "{A} infila la maschera nel buco dello scafo: la sabbia resta fuori, il carnevale pure."
-    ],
-    "ferito": [
-     "La maschera stringe troppo e resta il segno: {A} ha un bel contorno rosso sugli occhi."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "Il rover è fermo: con la maschera {A} fa segno di lontano e arriva un passaggio incuriosito.",
-     "La sabbia vola sul motore: {A} ci tira sopra la maschera come un parasabbia e si riparte."
-    ],
-    "perde": [
-     "Il vento ruba la maschera dalla cabina e la porta in gita: {A} la vede salutare da lontano."
-    ],
-    "ferito": [
-     "{A} porta la maschera sotto il casco mentre ripara: l'elastico lascia il naso schiacciato a patata."
-    ],
-    "male": [
-     "I marziani fanno il carnevale e {A} apre la sfilata con la maschera: il razzo parte nel frattempo."
-    ]
-   }
-  },
-  "Candelina": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "Il portellone cigola e non gira: {A} strofina la cera della candelina sul cardine e scorre.",
-     "Il razzo storto è al buio: {A} accende la candelina e trova la leva del portellone."
-    ],
-    "perde": [
-     "{A} usa la cera della candelina per sigillare il buco nello scafo: tiene, e la candelina è finita."
-    ],
-    "ferito": [
-     "La cera calda cola sul guanto di {A} mentre sigilla il buco: le dita restano appiccicate tutto il giorno."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "Il rover è fermo per il gelo: nella cabina {A} accende la candelina, scalda la leva e parte.",
-     "Il cofano non si apre: {A} passa la cera della candelina sulla cerniera e ci arriva al motore."
-    ],
-    "perde": [
-     "La candelina di {A} si scioglie sul sedile caldo del rover: resta una macchia con lo stoppino."
-    ],
-    "ferito": [
-     "{A} accende la candelina vicino al ciuffo dentro la cabina: ora è un ciuffo arricciato."
-    ],
-    "male": [
-     "{A} soffia sulla candelina nel rover fermo e desidera «un po' di pace»: silenzio, deserto, nessun ritorno."
     ]
    }
   },
@@ -2048,96 +1268,6 @@ window.SG_ASTA_MARTE = {
     ]
    }
   },
-  "Bicicletta": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "Le valigie sono finite lontano dal razzo: {A} le carica in bici e fa dieci viaggi fischiettando.",
-     "Il portellone è bloccato: {A} prende la rincorsa in bici e il portellone si arrende."
-    ],
-    "perde": [
-     "{A} usa la bici come puntello per il razzo storto: regge, ma la bici resta sotto."
-    ],
-    "ferito": [
-     "{A} pedala tra le valigie sparse e vola sul manubrio: ora ha il naso a fragola."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "Il rover si ferma: {A} scarica la bici dal bagagliaio e pedala fino a casa, senza una piega.",
-     "Il motore è muto: {A} attacca la catena della bici al rover e lo rimette in moto pedalando."
-    ],
-    "perde": [
-     "{A} prova a far girare il motore del rover con la catena della bici, che ci resta dentro per sempre."
-    ],
-    "ferito": [
-     "{A} pedala dieci chilometri nel deserto: ora cammina a gambe larghe come chi scende da un cavallo."
-    ],
-    "male": [
-     "Col rover rotto {A} va in bici, trova una discesa bellissima e non frena: risale tra qualche mese."
-    ]
-   }
-  },
-  "Monopattino": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "Le valigie sono volate lontano: {A} le raccoglie in monopattino con un colpo di tacco.",
-     "Il razzo è storto e il pavimento scende: {A} usa il monopattino come scivolo fino all'uscita."
-    ],
-    "perde": [
-     "Il monopattino di {A} rotola giù dal razzo storto, esce dal portellone e se ne va da solo."
-    ],
-    "ferito": [
-     "{A} sale sul monopattino nel razzo inclinato: scivola, sbatte e ha il ginocchio gonfio."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "Il rover è fermo: {A} tira fuori il monopattino e rientra con la tuta che sventola.",
-     "La ruota si è persa: {A} incastra il monopattino al posto e il rover torna zoppo."
-    ],
-    "perde": [
-     "Il monopattino si piega in due sotto il rover: {A} lo lascia lì come un origami."
-    ],
-    "ferito": [
-     "Col rover fermo {A} spinge il monopattino per un'ora: ora una gamba non risponde più e cammina storto."
-    ],
-    "male": [
-     "Il monopattino di {A} si ferma a metà strada: a piedi ci vuole un mese, il razzo parte."
-    ]
-   }
-  },
-  "Fischietto": {
-   "tag": "r",
-   "atterraggio": {
-    "ok": [
-     "Il portellone è bloccato: {A} fischia dentro il razzo e i vicini corrono con le leve.",
-     "Le valigie sono in giro: {A} fischia alla finestrella e due vicini arrivano a raccoglierle."
-    ],
-    "perde": [
-     "{A} infila il fischietto in un buchetto dello scafo: il buco ora fischia a note e nessuno lo sfila più."
-    ],
-    "ferito": [
-     "{A} fischia troppo forte nel razzo chiuso: ha le orecchie a campanello tutta la giornata."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "Il rover è fermo: {A} fischia nella radio del cruscotto e la base capisce subito dove cercare.",
-     "Il rover è perso tra le dune: {A} fischia a ritmo, i vicini riconoscono il motivetto e arrivano."
-    ],
-    "perde": [
-     "Il fischietto finisce nel tubo del rover: ora fischia il motore, non {A}."
-    ],
-    "ferito": [
-     "{A} fischia per tutto il viaggio per farsi compagnia: le labbra a forma di O."
-    ],
-    "male": [
-     "Il fischietto richiama una squadra di arbitri marziani: {A} resta a fare il campionato."
-    ]
-   }
-  },
   "Lampada da Campeggio": {
    "tag": "",
    "atterraggio": {
@@ -2165,186 +1295,6 @@ window.SG_ASTA_MARTE = {
     ],
     "male": [
      "{A} accende la lampada, fa campeggio nel deserto e al mattino il razzo è già partito."
-    ]
-   }
-  },
-  "Skateboard": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "Il razzo pende: {A} monta lo skate, scivola sul pavimento storto e spinge il portellone.",
-     "Le valigie sono sparse: {A} le mette sullo skateboard e le porta al riparo in un viaggio."
-    ],
-    "perde": [
-     "Lo skateboard finisce nel buco dello scafo con un ultimo salto e {A} non lo rivede."
-    ],
-    "ferito": [
-     "{A} fa un numero sullo skate nel razzo storto e atterra di ginocchio: ora zoppica."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "La ruota si è staccata: {A} infila lo skate sotto il rover, fa da ruota e si torna.",
-     "Il motore è muto: {A} molla il rover e scende la duna in skate fino alla base."
-    ],
-    "perde": [
-     "Lo skate si spezza in due sotto il rover: {A} torna con due mezze tavole inutili."
-    ],
-    "ferito": [
-     "{A} scende la duna in skate e finisce a pancia sotto: ha la tuta piena di sabbia e prurito."
-    ],
-    "male": [
-     "In skate {A} infila una discesa infinita e arriva al polo di Marte. Per tornare è tutta salita."
-    ]
-   }
-  },
-  "Phon": {
-   "tag": "r",
-   "atterraggio": {
-    "ok": [
-     "La cerniera del portellone è piena di sabbia: {A} ci soffia il phon e gira liscia.",
-     "Le valigie bagnate dal serbatoio sono un lago: {A} le asciuga col phon, profumate."
-    ],
-    "perde": [
-     "{A} attacca il phon a un filo spellato del razzo storto: fa puff e diventa un tizzone nero."
-    ],
-    "ferito": [
-     "{A} si punta il phon in faccia per gioco: guance rosse e sopracciglia a ventaglio."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "La serratura del cofano è ghiacciata: {A} la scalda col phon, apre e ripara il motore.",
-     "Il motore è pieno di sabbia: {A} gli spara il phon dentro, il rover tossisce e parte."
-    ],
-    "perde": [
-     "Il phon si accende sulla batteria del rover e si brucia: {A} ha in mano un manico."
-    ],
-    "ferito": [
-     "{A} si asciuga il sudore col phon acceso al massimo: la faccia ha il colore di un gamberetto."
-    ],
-    "male": [
-     "{A} si fa la piega nel rover fermo e i marziani fanno la fila: nasce il primo parrucchiere di Marte."
-    ]
-   }
-  },
-  "Telo da Mare": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "La sabbia entra dal buco: {A} ci appende il telo da mare e la base diventa una cabina.",
-     "Le valigie sono sparse: {A} le mette nel telo, fa un fagotto e le porta a spalla."
-    ],
-    "perde": [
-     "{A} usa il telo da mare per tappare sotto il razzo storto: il razzo ci si appoggia e non lo molla più."
-    ],
-    "ferito": [
-     "{A} si stende sul telo mare in tuta ad aspettare che il portellone si apra: si alza con la schiena dura."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "La ruota è insabbiata: {A} stende il telo sotto, ci fa presa e il rover esce al volo.",
-     "Il motore è muto: {A} lega il telo al tetto e il vento spinge il rover come una barca."
-    ],
-    "perde": [
-     "Il telo si sfila dal rover, si apre al vento e se ne va in vacanza senza {A}."
-    ],
-    "ferito": [
-     "{A} si avvolge nel telo come un panino per ripararsi dal sole: cammina a passettini."
-    ],
-    "male": [
-     "Col rover rotto {A} stende il telo, si sdraia a guardare il cielo e il razzo decolla senza salutare."
-    ]
-   }
-  },
-  "Rete da Pesca": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "Le valigie sono finite nel cratere: {A} cala la rete e le tira su tutte insieme.",
-     "Il buco nello scafo è enorme: {A} ci tende la rete, ci impiglia un telo e tiene."
-    ],
-    "perde": [
-     "La rete si impiglia al portellone e si riempie di buchi: {A} ha solo un colabrodo."
-    ],
-    "ferito": [
-     "{A} inciampa nella rete tra le valigie e ci si avvolge come un salmone: il naso diventa rosso."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "La ruota è nella sabbia: {A} ci stende sotto la rete, fa presa e il rover esce.",
-     "Il rover perde pezzi: {A} avvolge il cofano con la rete e li riporta a casa uno per uno."
-    ],
-    "perde": [
-     "La rete si arrotola nella ruota e il rover la fa a fettine: {A} non pesca più."
-    ],
-    "ferito": [
-     "{A} si impiglia nella propria rete davanti al rover: ci vuole un'ora, e il collo duole."
-    ],
-    "male": [
-     "{A} cala la rete per liberare il rover, trova una pozza di pesci marziani e del razzo non si ricorda."
-    ]
-   }
-  },
-  "Chitarra": {
-   "tag": "r",
-   "atterraggio": {
-    "ok": [
-     "Il portellone è bloccato: {A} suona nel razzo e un marziano, di cuore, apre da fuori.",
-     "Le valigie sono in giro: {A} suona un ritornello e i vicini le raccolgono ballando."
-    ],
-    "perde": [
-     "{A} usa la chitarra come leva sul portellone: la porta si apre, la chitarra fa crac."
-    ],
-    "ferito": [
-     "Una corda salta mentre {A} suona nel razzo stretto: segno rosso sul naso."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "Il rover è fermo: {A} strimpella sul tetto e un marziano col carro viene a dare uno strappo.",
-     "La cinghia del motore è rotta: {A} la sostituisce con una corda grossa e il rover canta."
-    ],
-    "perde": [
-     "{A} mette la cassa della chitarra sotto la ruota: il rover esce, la musica resta sepolta."
-    ],
-    "ferito": [
-     "{A} suona al sole mentre aspetta il motore: ha le dita a polpetta."
-    ],
-    "male": [
-     "I marziani adorano la canzone di {A} e chiedono il bis: al decimo bis il razzo è partito."
-    ]
-   }
-  },
-  "Slitta": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "Il razzo è storto: {A} carica le valigie sulla slitta e scende il pendio di sabbia in un colpo.",
-     "Il portellone è alto: {A} mette la slitta sotto e scende come in settimana bianca."
-    ],
-    "perde": [
-     "{A} usa la slitta per puntellare il razzo: il razzo è contento, la slitta è una sogliola."
-    ],
-    "ferito": [
-     "{A} scende dal razzo sulla slitta troppo forte: atterra di schiena e ora cammina da stoccafisso."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "Il rover è muto: {A} si mette sulla slitta, spinge forte e scivola fino alla base.",
-     "La ruota è andata: {A} mette la slitta al suo posto e il rover pattina fino a casa."
-    ],
-    "perde": [
-     "La slitta scappa giù per la duna da sola: {A} la saluta con il braccio."
-    ],
-    "ferito": [
-     "La slitta scende troppo veloce e frena contro un sasso: {A} ha il singhiozzo."
-    ],
-    "male": [
-     "In slitta {A} scende una duna che non finisce mai: dalla base si sente ancora un «uiii» lontano."
     ]
    }
   },
@@ -2378,36 +1328,6 @@ window.SG_ASTA_MARTE = {
     ]
    }
   },
-  "Racchetta da Tennis": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "La sabbia entra dal buco: {A} la setaccia con la racchetta e raccoglie le viti.",
-     "Il portellone è incastrato: {A} infila il manico nella fessura e fa leva, gioco, partita."
-    ],
-    "perde": [
-     "Il portellone resiste, {A} lo colpisce con un dritto e la racchetta diventa un ovale spezzato."
-    ],
-    "ferito": [
-     "{A} fa un rovescio nel razzo stretto e si colpisce il naso con le corde: ora è a quadretti."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "La ruota è nella sabbia: {A} mette sotto la racchetta come un tappetino e il rover esce.",
-     "Un sasso gira nel motore: {A} lo toglie con un colpo preciso di racchetta. Punto."
-    ],
-    "perde": [
-     "{A} colpisce con la racchetta la ruota dura: la ruota vince e la racchetta si sfonda."
-    ],
-    "ferito": [
-     "{A} gioca a muro col rover in attesa dell'aiuto: ha il braccio a gelatina."
-    ],
-    "male": [
-     "Un marziano sfida {A} a tennis e il torneo dura un mese: il razzo parte al primo set."
-    ]
-   }
-  },
   "Cacciavite": {
    "tag": "",
    "atterraggio": {
@@ -2438,126 +1358,6 @@ window.SG_ASTA_MARTE = {
     ]
    }
   },
-  "Spugna": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "Il serbatoio perde nel razzo storto: {A} assorbe l'acqua con la spugna e salva i calzini.",
-     "La sabbia blocca il portellone: {A} la lava via con la spugna e la porta torna a scorrere."
-    ],
-    "perde": [
-     "{A} usa la spugna come tappo nello scafo: ci si gonfia dentro e non esce più."
-    ],
-    "ferito": [
-     "{A} strizza la spugna in faccia per sbaglio: occhi rossi come due pomodorini."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "Il radiatore del rover bolle: {A} ci posa sopra la spugna fresca, aspetta un po' e riparte.",
-     "I vetri sono coperti di sabbia: {A} li pulisce con la spugna e torna vedendo la strada."
-    ],
-    "perde": [
-     "La spugna si secca al sole del motore e diventa una mattonella: {A} la butta."
-    ],
-    "ferito": [
-     "{A} si passa sulla fronte la spugna piena d'olio del motore: ora ha due baffi neri."
-    ],
-    "male": [
-     "{A} lava il rover fermo con la spugna fino a specchiarcisi dentro: intanto il razzo è partito."
-    ]
-   }
-  },
-  "Sci": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "Il razzo è piantato di sbieco: {A} mette gli sci e scende il pendio di sabbia fino alle valigie.",
-     "Il portellone è bloccato: {A} infila uno sci nella fessura, fa leva e si apre."
-    ],
-    "perde": [
-     "{A} usa gli sci per puntellare il razzo storto: tengono, ma sono diventati due stuzzicadenti."
-    ],
-    "ferito": [
-     "{A} prova gli sci nel razzo storto e finisce a zampe all'aria: ora zoppica un po'."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "La ruota è andata: {A} attacca uno sci e il rover torna scivolando sulla sabbia.",
-     "Il motore è muto: {A} si infila gli sci e torna a casa con lo slalom tra i sassi."
-    ],
-    "perde": [
-     "{A} mette gli sci sotto la ruota per farla uscire: il rover parte, gli sci restano là."
-    ],
-    "ferito": [
-     "{A} scende con gli sci e si attorciglia: ha le gambe a nodo, ma si cammina."
-    ],
-    "male": [
-     "{A} trova una duna perfetta e apre una scuola di sci marziana: tutto prenotato per dieci stagioni."
-    ]
-   }
-  },
-  "Orologio a Cucù": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "La leva del portellone è dura: {A} ci appende il peso dell'orologio a cucù e la leva scende cantando.",
-     "Le valigie sono sparse: {A} fa suonare il cucù e i vicini vengono ad aiutare incuriositi."
-    ],
-    "perde": [
-     "{A} usa il cucù come puntello del portellone: la porta lo schiaccia e l'uccellino va in pensione."
-    ],
-    "ferito": [
-     "Il cucù scatta in faccia a {A} mentre lo si usa da zeppa: un becco sul naso."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "Il rover si è fermato: {A} usa la molla del cucù per il pedale e si torna puntuali.",
-     "Persi nel deserto: il cucù suona le ore, la base risponde col gong e {A} segue il suono."
-    ],
-    "perde": [
-     "L'uccellino del cucù salta fuori per una buca del rover e rotola via: a {A} resta la scatola muta."
-    ],
-    "ferito": [
-     "{A} mette l'orecchio sul cucù per sentirlo: DONG, orecchio rosso per un'ora."
-    ],
-    "male": [
-     "Il cucù di {A} è indietro di un giorno intero: quando suona l'ora, il razzo è già partito."
-    ]
-   }
-  },
-  "Spazzolino": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "La sabbia blocca la serratura del portellone: {A} la spazzola con lo spazzolino e apre.",
-     "Le viti del portellone sono piene di polvere: {A} le pulisce una a una e tornano a girare."
-    ],
-    "perde": [
-     "{A} usa lo spazzolino come leva sul portellone: si spezza e restano solo le setole."
-    ],
-    "ferito": [
-     "{A} si lava i denti nel razzo storto, scivola sul pavimento e ci rimedia un bernoccolo sul naso."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "I contatti del rover sono incrostati: {A} li strofina con lo spazzolino e il motore parte.",
-     "La sabbia è entrata nel carburatore: {A} lo pulisce con lo spazzolino, pazienza, e via."
-    ],
-    "perde": [
-     "Lo spazzolino cade nel serbatoio e galleggia lì: {A} si laverà i denti col dito."
-    ],
-    "ferito": [
-     "{A} si strofina il dito invece del contatto: il dito diventa lucido e rosso."
-    ],
-    "male": [
-     "{A} spazzola il rover intero con lo spazzolino, ruota per ruota: finisce quando il razzo è già partito."
-    ]
-   }
-  },
   "Cavatappi": {
    "tag": "",
    "atterraggio": {
@@ -2585,96 +1385,6 @@ window.SG_ASTA_MARTE = {
     ],
     "male": [
      "Col cavatappi {A} stappa una sorgente di limonata marziana: apre un chiosco e del ritorno non parla più."
-    ]
-   }
-  },
-  "Cucchiaino": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "La sabbia copre il portellone: {A} la toglie col cucchiaino, un granello alla volta, e finalmente esce.",
-     "La vite del portellone è piatta: il cucchiaino fa da cacciavite e {A} la svita."
-    ],
-    "perde": [
-     "{A} usa il cucchiaino come chiave sul portellone: si piega in due, non si mangia più la crema."
-    ],
-    "ferito": [
-     "Il cucchiaino rimbalza contro il portellone e finisce sul naso di {A}: un tondo rosso."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "La ruota è affondata: {A} scava col cucchiaino, ci vuole una sera, ma il rover esce.",
-     "Il tappo dell'olio è duro: {A} fa leva col manico del cucchiaino e il tappo salta."
-    ],
-    "perde": [
-     "Il cucchiaino cade nel motore: tintinna per tutto il viaggio e poi {A} non lo sente più."
-    ],
-    "ferito": [
-     "{A} scava tanto col cucchiaino che ora ha il braccio a molla e non lo ferma."
-    ],
-    "male": [
-     "{A} scava col cucchiaino sotto il rover e ci prende gusto: adesso è a metà strada dal centro di Marte."
-    ]
-   }
-  },
-  "Penna Scarica": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "La molla del portellone è scattata: {A} ci infila la penna scarica, fa leva e si apre.",
-     "Le viti del razzo sono finite in una fessura: con la penna {A} le spinge fuori una a una."
-    ],
-    "perde": [
-     "{A} usa la penna come perno del portellone: la porta gira, la penna resta dentro."
-    ],
-    "ferito": [
-     "{A} soffia nella penna scarica per farla scrivere: esce inchiostro secco sul naso."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "Il tasto di avvio è incastrato: {A} lo sblocca con la punta della penna e il rover parte.",
-     "La penna non scrive, ma punge: {A} stacca il sasso dal cingolo e il rover va."
-    ],
-    "perde": [
-     "La penna scarica vola via dal rover in corsa: {A} non la vede più e la piange il minimo."
-    ],
-    "ferito": [
-     "{A} si mette la penna dietro l'orecchio sotto il casco: resta un solco rosso."
-    ],
-    "male": [
-     "{A} disegna la strada per il rover con la penna scarica: il foglio resta bianco e il razzo non aspetta."
-    ]
-   }
-  },
-  "Nano da Giardino": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "Il portellone continua a chiudersi: {A} ci piazza il nano da giardino e resta aperto.",
-     "La sabbia entra dal buco dello scafo: il nano ci sta dentro a misura e {A} saluta la sua barbetta."
-    ],
-    "perde": [
-     "{A} mette il nano sotto il razzo per raddrizzarlo: il razzo è dritto, il nano è tutto piatto."
-    ],
-    "ferito": [
-     "Il nano cade dallo scaffale storto e il suo cappello a punta atterra sul piede di {A}."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "{A} piazza il nano sul tetto del rover, il rosso si vede da lontano: la base manda un passaggio.",
-     "La ruota slitta: {A} mette il nano dietro la gomma, che fa da zeppa, e il rover riparte."
-    ],
-    "perde": [
-     "Un marziano vede il nano, lo scambia per un cugino e se lo porta via: {A} rientra senza."
-    ],
-    "ferito": [
-     "Col rover rotto {A} porta il nano in braccio fino alla base: ora ha le braccia che non si piegano."
-    ],
-    "male": [
-     "Il rover è fermo, {A} e il nano guardano il tramonto. Su Marte ce n'è uno ogni sera: non se ne perdono uno."
     ]
    }
   },
@@ -2738,66 +1448,6 @@ window.SG_ASTA_MARTE = {
     ]
    }
   },
-  "Yo-Yo": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "La leva del portellone è lontana: {A} lancia lo yo-yo, aggancia la leva e la tira.",
-     "Le chiavi sono cadute in una fessura: {A} le aggancia al filo dello yo-yo e le tira su."
-    ],
-    "perde": [
-     "Lo yo-yo si incastra nel buco dello scafo: {A} tira, il filo si rompe e resta un anellino."
-    ],
-    "ferito": [
-     "{A} fa il giro del mondo nel razzo stretto: lo yo-yo torna sul naso."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "La cinghia è rotta: il filo dello yo-yo la sostituisce e {A} riparte a giri.",
-     "Il filo del motore è staccato: con il filo dello yo-yo {A} lo lega al suo posto e va."
-    ],
-    "perde": [
-     "Il filo dello yo-yo si avvolge nel cingolo: il rover se lo mangia e {A} ha solo il disco."
-    ],
-    "ferito": [
-     "{A} gioca con lo yo-yo mentre il motore si raffredda e si aggroviglia un dito: ora è tutto blu."
-    ],
-    "male": [
-     "{A} finalmente riesce a fare il passo del cane con lo yo-yo e, felice, non sente il razzo."
-    ]
-   }
-  },
-  "Calzino Bucato": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "La maniglia del portellone è gelata: {A} infila il calzino bucato come guanto e tira.",
-     "Il buco dello scafo è piccolino: {A} ci stipa il calzino, buco contro buco, e tiene."
-    ],
-    "perde": [
-     "{A} usa il calzino bucato per asciugare il serbatoio che perde: si sfilaccia tutto e non ne resta niente."
-    ],
-    "ferito": [
-     "{A} cammina col calzino bucato sul portellone gelato: l'alluce è rimasto di ghiaccio."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "Il tubo del rover perde: {A} lo fascia col calzino, stretto, e si torna a casa.",
-     "Il rover si è perso: {A} appende il calzino all'antenna e la base lo riconosce subito."
-    ],
-    "perde": [
-     "Il calzino entra nel motore acceso e il rover se lo tiene: {A} gli augura buon viaggio."
-    ],
-    "ferito": [
-     "{A} spinge il rover col piede col calzino bucato: ha un alluce a lampadina."
-    ],
-    "male": [
-     "{A} cerca il calzino gemello per mezzo deserto e torna a razzo partito."
-    ]
-   }
-  },
   "Istruzioni Senza Figure": {
    "tag": "",
    "atterraggio": {
@@ -2825,186 +1475,6 @@ window.SG_ASTA_MARTE = {
     ],
     "male": [
      "{A} legge il capitolo sul rover fino all'indice e, alla fine, il razzo è partito."
-    ]
-   }
-  },
-  "Maracas": {
-   "tag": "r",
-   "atterraggio": {
-    "ok": [
-     "La serratura è bloccata dalla sabbia: {A} scuote le maracas lì accanto e il granello si stacca.",
-     "Le valigie sono in giro: {A} fa una serenata con le maracas e i vicini vengono ad aiutare."
-    ],
-    "perde": [
-     "{A} batte una maraca sul portellone: si apre, ma i semini volano dappertutto."
-    ],
-    "ferito": [
-     "{A} agita le maracas nel razzo stretto e si colpisce la fronte: bernoccolo a tempo."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "Il rover è muto: {A} agita le maracas sul tetto e un marziano col carro arriva curioso.",
-     "Il rover non parte e {A} usa il manico di una maraca per spingere il contatto: clic, si va."
-    ],
-    "perde": [
-     "Una maraca cade dal tetto del rover e si apre: {A} raccoglie semini fino a notte."
-    ],
-    "ferito": [
-     "{A} agita le maracas per un'ora aspettando aiuto: ha le braccia che ballano da sole."
-    ],
-    "male": [
-     "I marziani scoprono le maracas, fanno il carnevale e {A} suona fino a razzo partito."
-    ]
-   }
-  },
-  "Ventaglio": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "Il portellone è bloccato dalla sabbia fine: {A} la sventola via dalla fessura col ventaglio e apre.",
-     "La sabbia copre il tasto del portellone: {A} la soffia via col ventaglio, preme e apre."
-    ],
-    "perde": [
-     "{A} infila il ventaglio nel buco dello scafo come toppa: tiene il vento, ma è fisso lì."
-    ],
-    "ferito": [
-     "{A} si fa aria così forte nel razzo storto che il ventaglio colpisce il naso: rosso."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "Il motore si surriscalda: {A} lo sventola con il ventaglio e il rover riparte fresco.",
-     "La sabbia copre il pannello del rover: {A} la spazza via a colpi di ventaglio e la batteria si riprende."
-    ],
-    "perde": [
-     "Il ventaglio di {A} finisce nella ventola del rover e ne esce in coriandoli: festa breve, addio ventaglio."
-    ],
-    "ferito": [
-     "{A} sventola il motore bollente per un'ora: ora il polso si muove da solo anche a tavola."
-    ],
-    "male": [
-     "{A} sventola il ventaglio sul motore fumante e i marziani lo vogliono uguale: ora ne produce mille al mese."
-    ]
-   }
-  },
-  "Cannuccia": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "La serratura è piena di sabbia: {A} ci soffia con la cannuccia, nella cabina, e scatta.",
-     "La vite del portellone è finita in una fessura piena di sabbia: {A} soffia nella cannuccia e la scopre."
-    ],
-    "perde": [
-     "Il tubo dello scafo perde: {A} ci infila la cannuccia per rattopparlo e la cannuccia resta là dentro."
-    ],
-    "ferito": [
-     "{A} soffia nella cannuccia per liberare la serratura, per ore: ora ha le guance a palla."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "Il tubicino della benzina è tappato: {A} ci infila la cannuccia e lo libera. Si va.",
-     "La valvola della gomma è intasata: {A} la libera grattando con la cannuccia e il rover riparte."
-    ],
-    "perde": [
-     "La cannuccia si scioglie appoggiata al motore: {A} ha in mano un filo di plastica."
-    ],
-    "ferito": [
-     "{A} aspira la benzina per errore con la cannuccia: per un'ora ha il sapore di meccanico."
-    ],
-    "male": [
-     "{A} trova una sorgente di aranciata marziana, ci mette la cannuccia e decide che si sta bene qui."
-    ]
-   }
-  },
-  "Calamita del Frigo": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "La vite del portellone è caduta nel buco: {A} la ripesca con la calamita e la rimonta.",
-     "La chiusura del portellone è di metallo: {A} la sposta da fuori con la calamita e si apre."
-    ],
-    "perde": [
-     "La calamita si attacca allo scafo di metallo e non si stacca: {A} le lascia il posto d'onore."
-    ],
-    "ferito": [
-     "La calamita scatta verso la fibbia di {A} e le dita restano in mezzo: un pizzicotto rosso."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "Il bullone della ruota si è perso nella sabbia: {A} lo trova con la calamita e riparte.",
-     "La strada è persa: la calamita fa da bussola e {A} segue la punta fino a casa."
-    ],
-    "perde": [
-     "La calamita si attacca sotto il rover e resta lì, souvenir di viaggio: {A} la saluta."
-    ],
-    "ferito": [
-     "{A} porta la calamita in tasca e si appiccica al razzo per la fibbia: per staccarsi si strappa un guanto."
-    ],
-    "male": [
-     "La calamita segue una roccia di ferro invece della base: {A} la segue finché il razzo parte."
-    ]
-   }
-  },
-  "Cuffie Senza Cavo": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "Il portellone è bloccato e il rumore confonde: con le cuffie {A} si concentra e trova la leva.",
-     "La leva del portellone è lontana: {A} la aggancia con l'archetto delle cuffie e la tira."
-    ],
-    "perde": [
-     "{A} usa le cuffie per fare presa sul portellone: l'archetto si spezza in due."
-    ],
-    "ferito": [
-     "{A} apre il portellone con l'archetto delle cuffie, che scatta e finisce sul suo naso: rosso."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "Il rover è fermo al buio: {A} sventola le cuffie dal tetto e il riflesso richiama i vicini.",
-     "Il motore fa un rumore strano: {A} poggia un padiglione delle cuffie sul cofano, trova il guasto e riparte."
-    ],
-    "perde": [
-     "Le cuffie volano dal rover in corsa: {A} le vede rimbalzare verso il cratere."
-    ],
-    "ferito": [
-     "{A} mette le cuffie sotto il casco per non sentire il rover che stride: orecchie a sandwich."
-    ],
-    "male": [
-     "{A} infila le cuffie in ascolto del nulla, con gli occhi chiusi, e non sente il razzo che parte."
-    ]
-   }
-  },
-  "Cubo Rompicapo": {
-   "tag": "",
-   "atterraggio": {
-    "ok": [
-     "Il portellone ha la maniglia saltata: {A} incastra il cubo sul perno, lo gira come un pomello e apre.",
-     "Il portellone sbatte al vento: {A} lo ferma incastrando il cubo rompicapo sotto, e finalmente sta aperto."
-    ],
-    "perde": [
-     "{A} usa il cubo come zeppa del portellone: si smonta in ventisette pezzi colorati."
-    ],
-    "ferito": [
-     "{A} gira il cubo con foga nel razzo storto: il pollice si gonfia a ciliegia."
-    ]
-   },
-   "rover": {
-    "ok": [
-     "Il rover ha un bullone perso: {A} lo sostituisce con un pezzo del cubo e riparte.",
-     "Il pedale del rover si è rotto: {A} ci incastra il cubo, che fa da rialzo perfetto, e riparte."
-    ],
-    "perde": [
-     "Il cubo cade sotto il rover in corsa: resta un mucchio di quadratini e {A} non li rimette."
-    ],
-    "ferito": [
-     "{A} si concentra sul cubo col motore acceso e il sole in testa: vede tutto a quadretti."
-    ],
-    "male": [
-     "{A} è a un quadratino dalla soluzione del cubo e non si muove: il razzo, invece, sì."
     ]
    }
   },
@@ -3701,39 +2171,6 @@ window.SG_ASTA_MARTE = {
     ]
    }
   },
-  "Personal Trainer": {
-   "tag": "r",
-   "ossigeno": {
-    "ok": [
-     "La testa gira: il trainer insegna a {A} il respiro da campione, quattro dentro e sei fuori. Passa tutto.",
-     "Il personal trainer fa da pompa umana sulla macchina dell'aria a colpi di squat: {A} fa un sospirone."
-    ],
-    "scappa": [
-     "Il trainer ridà aria, poi scopre marziani senza addominali e va da loro. {A} fa ciao dal tappetino."
-    ],
-    "ferito": [
-     "Il trainer dice che senza aria ci si allena meglio: dopo cento flessioni {A} ha le braccia di gelatina."
-    ],
-    "male": [
-     "Il trainer farà ripartire l'aria solo dopo mille flessioni. {A} ne fa sei e il razzo non aspetta."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani bussano, il trainer li fa saltellare: se ne vanno sudati, felici, e invitano {A} a pranzo.",
-     "I marziani si lamentano del rumore della corda: il trainer li fa provare, ora saltano con {A}."
-    ],
-    "scappa": [
-     "I marziani vogliono la pancia piatta: il trainer fa loro da maestro e si trasferisce. Ciao, {A}."
-    ],
-    "ferito": [
-     "Il trainer mostra ai marziani come si solleva un peso usando {A}: schiena a ponte per giorni."
-    ],
-    "male": [
-     "Il trainer promette ai marziani un corso di tre anni con {A} per assistente. Niente disdetta, niente razzo."
-    ]
-   }
-  },
   "Muratore": {
    "tag": "r",
    "ossigeno": {
@@ -3767,39 +2204,6 @@ window.SG_ASTA_MARTE = {
     ]
    }
   },
-  "Vigile Urbano": {
-   "tag": "r",
-   "ossigeno": {
-    "ok": [
-     "L'aria si blocca: il vigile fischia, fa circolare le molecole e {A} respira in perfetto ordine.",
-     "Il vigile multa la macchina dell'aria per sosta vietata: lei si offende, riparte e {A} respira."
-    ],
-    "scappa": [
-     "Sistemata l'aria, il vigile sente che su Giove ci sono ingorghi. Fischietto in bocca, saluta {A}."
-    ],
-    "ferito": [
-     "Il vigile fischia per dirigere l'aria proprio nell'orecchio di {A}: ora fischia anche lui. ¦ In stereo."
-    ],
-    "male": [
-     "Il vigile cerca aria nei serbatoi e trova il razzo senza bollino: sequestrato. {A} torna alla base."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani bussano, astronavi in doppia fila: il vigile le sistema e a {A} arrivano mille grazie.",
-     "Il vigile chiude un occhio sulla marziana in divieto di sosta e lei invita {A} a cena."
-    ],
-    "scappa": [
-     "I marziani offrono al vigile il comando di tutti gli incroci: accetta subito e lascia {A} col verbale."
-    ],
-    "ferito": [
-     "Il vigile ferma i marziani con la paletta e la sbatte sul naso di {A}: rosso come il semaforo."
-    ],
-    "male": [
-     "Il vigile multa i marziani, che si vendicano bloccando il razzo con le ganasce: {A} resta lì."
-    ]
-   }
-  },
   "Antennista": {
    "tag": "r",
    "ossigeno": {
@@ -3830,72 +2234,6 @@ window.SG_ASTA_MARTE = {
     ],
     "male": [
      "L'antennista monta ai marziani una tv con un pezzo del razzo: partita bellissima, {A} non parte più."
-    ]
-   }
-  },
-  "Barista": {
-   "tag": "",
-   "ossigeno": {
-    "ok": [
-     "La testa gira: il barista soffia col vapore nel tubo dell'aria, lo stura e offre a {A} un cappuccino.",
-     "Il barista usa il frullatore come ventola d'emergenza: {A} respira e ottiene anche un frappè."
-    ],
-    "scappa": [
-     "Il barista stura l'aria con la cannuccia, i marziani lo notano e gli danno un bar. {A} resta senza caffè."
-    ],
-    "ferito": [
-     "Per svegliare {A} dalla testa leggera il barista dà un caffè triplo: occhi a palla tutto il giorno."
-    ],
-    "male": [
-     "Il barista alimenta la macchina dell'aria col carburante del razzo: si respira, ma {A} non parte."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani entrano brontolando. Il barista offre il cornetto, loro sorridono e {A} conquista il quartiere.",
-     "I marziani bussano all'ora dell'aperitivo: il barista shakera succhi di frutta e {A} fa amicizia."
-    ],
-    "scappa": [
-     "I marziani assaggiano il caffè del barista e non lo lasciano più. Lui ci sta, e ciao {A}."
-    ],
-    "ferito": [
-     "Il barista serve ai marziani il caffè bollente e lo rovescia sul piede di {A}. ¦ Con il piattino."
-    ],
-    "male": [
-     "Il barista offre ai marziani il giro, e paga col biglietto di ritorno di {A}. Alla prossima missione!"
-    ]
-   }
-  },
-  "Postina": {
-   "tag": "",
-   "ossigeno": {
-    "ok": [
-     "Fiato corto: la postina ritrova nel sacco una bombola mai consegnata e {A} firma la ricevuta felice.",
-     "La postina infila la mano nella fessura dell'aria, tira fuori una busta che la tappava e {A} respira."
-    ],
-    "scappa": [
-     "La postina libera il tubo dell'aria da una cartolina per Saturno e va a consegnarla. {A} la saluta."
-    ],
-    "ferito": [
-     "La postina ha la testa leggera e timbra la fronte di {A} con un francobollo: va via solo col sapone."
-    ],
-    "male": [
-     "La postina imbuca per sbaglio il biglietto di ritorno di {A} nel tubo dell'aria: ciao razzo."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani suonano due volte: la postina consegna un pacco smarrito e {A} si prende gli abbracci.",
-     "I marziani si lamentano di una bolletta mai arrivata: la postina la trova e loro invitano {A} a pranzo."
-    ],
-    "scappa": [
-     "I marziani non hanno postino da mille anni. La postina accetta subito e lascia {A} con un francobollo."
-    ],
-    "ferito": [
-     "La postina lancia il pacco verso i marziani e colpisce {A} sul naso: naso a patata."
-    ],
-    "male": [
-     "La postina spedisce ai marziani il razzo per posta ordinaria: tempi di consegna, anni. {A} aspetta."
     ]
    }
   },
@@ -3965,105 +2303,6 @@ window.SG_ASTA_MARTE = {
     ]
    }
   },
-  "Detective Privato": {
-   "tag": "",
-   "ossigeno": {
-    "ok": [
-     "La testa di {A} gira: il detective segue un fischio fino al tubo annodato e scioglie il mistero.",
-     "Il detective esamina la macchina dell'aria con la lente, scopre un calzino nel filtro e {A} respira."
-    ],
-    "scappa": [
-     "Caso dell'aria risolto, il detective riceve l'incarico di ritrovare una luna smarrita. Addio {A}."
-    ],
-    "ferito": [
-     "Il detective interroga {A} sull'aria con la lampada in faccia: resta abbagliato mezzo pomeriggio."
-    ],
-    "male": [
-     "Il detective indaga così a lungo sull'aria che il razzo se ne va prima: {A} aspetta la prossima missione."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani dicono che qualcuno ha rubato la loro tazza. Il detective la trova e {A} riceve il premio.",
-     "Bussano i marziani: il detective capisce dalle impronte che cercano solo zucchero, e {A} glielo dà."
-    ],
-    "scappa": [
-     "I marziani non sanno chi ha mangiato l'ultima merendina: il detective indaga là e saluta {A}."
-    ],
-    "ferito": [
-     "Il detective cerca impronte sulla porta e la spalanca in faccia a {A}: naso gonfio davanti ai marziani."
-    ],
-    "male": [
-     "Per il detective il rumore che disturba i marziani è il russare di {A}: niente razzo per punizione."
-    ]
-   }
-  },
-  "Commercialista": {
-   "tag": "",
-   "ossigeno": {
-    "ok": [
-     "L'aria è agli sgoccioli: il commercialista scova un rimborso, ci compra una bombola e salva {A}.",
-     "Il commercialista rivede le bollette dell'aria, trova l'errore e riaccende tutto: {A} si fa una bella boccata."
-    ],
-    "scappa": [
-     "Sistemati i conti dell'aria, il commercialista passa a quelli dei marziani: mai più visto da {A}."
-    ],
-    "ferito": [
-     "Il commercialista mostra la bolletta dell'aria e a {A} viene la pelle d'oca fissa."
-    ],
-    "male": [
-     "Il commercialista taglia le spese: per primo il rientro. L'aria c'è, {A} resta a contare le briciole."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani alla porta hanno le tasse arretrate: il commercialista gliele rateizza e {A} fa un figurone.",
-     "Bussano i marziani e il commercialista li convince che la base è un'associazione senza scopo: {A} a posto."
-    ],
-    "scappa": [
-     "I marziani piangono sul 730: il commercialista si trasferisce da loro. Ricevuta a {A} e via."
-    ],
-    "ferito": [
-     "Il commercialista firma coi marziani e usa il dito di {A} come timbro: resta blu."
-    ],
-    "male": [
-     "Il commercialista calcola che {A} deve ai marziani l'affitto del cratere: lo paga restando."
-    ]
-   }
-  },
-  "Mago": {
-   "tag": "r",
-   "ossigeno": {
-    "ok": [
-     "Sbuffo, tosse, silenzio: il mago tira fuori dal cilindro una bombola d'aria e {A} fa l'inchino.",
-     "Il mago fa abracadabra sul tubo dell'aria e toglie la carta che lo intasava: {A} respira, incantato."
-    ],
-    "scappa": [
-     "Il mago aggiusta l'aria, poi si fa sparire e non ricompare: a {A} resta il coniglio."
-    ],
-    "ferito": [
-     "Per dare aria a {A} il mago fa uscire cento coriandoli dalla manica: starnuti fino a domani."
-    ],
-    "male": [
-     "Il mago fa sparire il razzo per liberare spazio all'aria e non ricorda il trucco inverso: {A} aspetta."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani brontolano alla porta: il mago gli sfila un mazzo di fiori dall'orecchio e {A} li fa entrare.",
-     "Il mago fa un gioco di carte ai marziani: se ne vanno a bocca aperta e {A} incassa i biglietti."
-    ],
-    "scappa": [
-     "I marziani non hanno mai visto un trucco. Il mago riempie il teatro del cratere e saluta {A}."
-    ],
-    "ferito": [
-     "Il mago sega un cuscino per stupire i marziani, ma dentro c'è la manica di {A}: resta col braccio nudo."
-    ],
-    "male": [
-     "Il mago trasforma il biglietto di ritorno di {A} in un asso di picche e scorda il contrario. Si resta."
-    ]
-   }
-  },
   "Gatto di Bordo": {
    "tag": "",
    "ossigeno": {
@@ -4094,39 +2333,6 @@ window.SG_ASTA_MARTE = {
     ],
     "male": [
      "Il gatto si addormenta in casa dei marziani: lo restituiscono solo se {A} resta a servirgli i pasti."
-    ]
-   }
-  },
-  "Parrucchiera": {
-   "tag": "",
-   "ossigeno": {
-    "ok": [
-     "Manca l'aria: la parrucchiera soffia via i capelli dal filtro col phon e a {A} torna il colorito.",
-     "La parrucchiera stacca il casco asciugacapelli dal tubo dell'aria e {A} torna in forma."
-    ],
-    "scappa": [
-     "Aria a posto, la parrucchiera sente di marziane con i tentacoli da pettinare. Forbici e via, ciao {A}."
-    ],
-    "ferito": [
-     "Per dare aria, la parrucchiera punta il phon caldo in faccia a {A}: viso arrossato per due giorni."
-    ],
-    "male": [
-     "La parrucchiera baratta il razzo con una poltrona per la piega: {A} aspetta il prossimo passaggio."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani bussano con le antenne spettinate. La parrucchiera le sistema a tutti e {A} fa colpo.",
-     "La parrucchiera fa la messa in piega alla marziana del cratere: lei è raggiante e {A} riceve dei dolci."
-    ],
-    "scappa": [
-     "La marziana del cratere vuole la parrucchiera tutte le mattine: ci si trasferisce, addio {A}."
-    ],
-    "ferito": [
-     "La parrucchiera prova la tinta verde dei marziani su {A}: ora sembra un cespuglio."
-    ],
-    "male": [
-     "La parrucchiera promette ai marziani messe in piega fino al 2040, con {A} a lavare le teste."
     ]
    }
   },
@@ -4229,39 +2435,6 @@ window.SG_ASTA_MARTE = {
     ]
    }
   },
-  "Il Vicino di Casa": {
-   "tag": "",
-   "ossigeno": {
-    "ok": [
-     "La testa gira: il vicino presta la sua bombola, da restituire piena, e {A} si riprende.",
-     "Il vicino bussa: «La vostra ventola fa schifo». La aggiusta lui e {A} deve pure ringraziare."
-    ],
-    "scappa": [
-     "Il vicino aggiusta l'aria, poi riparte col suo motorino spaziale e saluta {A} con due colpi di clacson."
-    ],
-    "ferito": [
-     "Il vicino passa il suo tubo dell'aria, pieno di polvere: {A} starnutisce a raffica dentro il casco."
-    ],
-    "male": [
-     "Il vicino ripara l'aria e come pagamento si tiene il biglietto di ritorno di {A}: resta tutto in pegno."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani alla porta: il vicino li conosce tutti, li calma con due parole e {A} è a posto.",
-     "Il vicino presta ai marziani lo zucchero in cambio di un barattolo di miele: {A} assaggia e ringrazia."
-    ],
-    "scappa": [
-     "Il vicino fa amicizia coi marziani e si trasferisce nel loro pianerottolo, lasciando {A}."
-    ],
-    "ferito": [
-     "Il vicino fa entrare i marziani senza avvisare e {A} esce dal bagno di corsa, battendo il mignolo."
-    ],
-    "male": [
-     "Il vicino racconta ai marziani che {A} adora le riunioni di condominio: rappresentante a vita."
-    ]
-   }
-  },
   "Il Nonno che Cercava il Bagno": {
    "tag": "",
    "ossigeno": {
@@ -4328,105 +2501,6 @@ window.SG_ASTA_MARTE = {
     ]
    }
   },
-  "Il Poeta": {
-   "tag": "",
-   "ossigeno": {
-    "ok": [
-     "La testa è leggera: il poeta recita versi lentissimi, {A} respira piano e resiste fino alla riparazione.",
-     "Il poeta cerca ispirazione nel condotto dell'aria, ci trova il foglio che lo tappa e {A} rivive."
-    ],
-    "scappa": [
-     "Riparata l'aria, il poeta trova il tramonto blu di Marte, si siede sul cratere e scorda {A}."
-    ],
-    "ferito": [
-     "Il poeta recita «l'aria, l'aria» così vicino all'orecchio di {A} che quello fischia per ore."
-    ],
-    "male": [
-     "Il poeta brucia il carburante del razzo in una lampada «per respirare l'atmosfera»: {A} resta."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani alla porta protestano, il poeta risponde in rima: si commuovono e portano torta a {A}.",
-     "Il poeta dedica alla marziana del cratere due versi sulle antenne: lei arrossisce e regala doni a {A}."
-    ],
-    "scappa": [
-     "La marziana del cratere si innamora delle rime: il poeta parte con lei e saluta {A} in versi."
-    ],
-    "ferito": [
-     "Il poeta declama ai marziani col braccio teso e colpisce {A} in pieno naso."
-    ],
-    "male": [
-     "Il poeta promette ai marziani un poema di mille pagine, con {A} a ricopiarlo. Si resta."
-    ]
-   }
-  },
-  "La Zia con le Polpette": {
-   "tag": "",
-   "ossigeno": {
-    "ok": [
-     "Fiato corto? La zia dice che è fame e accende il forno: parte pure la ventola, e {A} mangia di gusto.",
-     "La zia apre la pentola del sugo sotto il filtro: il profumo sveglia {A}, che trova il tappo e lo toglie."
-    ],
-    "scappa": [
-     "La zia sistema l'aria e va a sfamare la tribù dei marziani che deperisce. Mai più vista da {A}."
-    ],
-    "ferito": [
-     "Manca l'aria e la zia infila una polpetta in bocca a {A} «per respirare meglio»: segue il singhiozzo."
-    ],
-    "male": [
-     "Senza aria la zia accende il fornello col carburante del razzo: polpette ottime, ma {A} non parte."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani alla porta: la zia li fa sedere, «mangiate, siete magri», e tornano con regali per {A}.",
-     "I marziani brontolano e la zia offre una polpetta a testa: silenzio e sorrisi, {A} è a posto."
-    ],
-    "scappa": [
-     "I marziani hanno fame da secoli: la zia li adotta tutti e si trasferisce. Un tupperware per {A}."
-    ],
-    "ferito": [
-     "La zia serve ai marziani polpette bollenti e una vola sul naso di {A}: rosso come il sugo."
-    ],
-    "male": [
-     "La zia promette ai marziani pranzo tutte le domeniche per dieci anni: {A} resta ad apparecchiare."
-    ]
-   }
-  },
-  "Il Manichino": {
-   "tag": "",
-   "ossigeno": {
-    "ok": [
-     "Manca aria per tutti? Il manichino non ne consuma: {A} si prende anche la sua parte e sta benone.",
-     "{A} usa il braccio del manichino per arrivare alla valvola dell'aria in alto: clic, e si respira."
-    ],
-    "scappa": [
-     "Sistemata l'aria, il manichino viene portato via dai marziani per la loro vetrina. {A} saluta."
-    ],
-    "ferito": [
-     "Per tappare la perdita d'aria {A} incolla la mano del manichino, e ci finisce incollata pure la sua."
-    ],
-    "male": [
-     "Per risparmiare aria {A} sta immobile come il manichino: al momento di partire nessuno se ne accorge."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani bussano: il manichino, immobile alla porta, li fa sentire ascoltati. {A} fa un figurone.",
-     "I marziani vengono in visita, {A} mostra il manichino come «il padrone di casa»: se ne vanno soddisfatti."
-    ],
-    "scappa": [
-     "I marziani lo eleggono capo condominio perché non parla mai: il manichino si trasferisce e {A} lo saluta."
-    ],
-    "ferito": [
-     "Il manichino casca addosso ai marziani in visita, e {A} lo riprende con la schiena: ahi."
-    ],
-    "male": [
-     "I marziani in visita scambiano {A} per il manichino: finisce in vetrina per tre anni."
-    ]
-   }
-  },
   "Il Passeggero Addormentato": {
    "tag": "",
    "ossigeno": {
@@ -4457,105 +2531,6 @@ window.SG_ASTA_MARTE = {
     ],
     "male": [
      "Il passeggero russa così bene che i marziani restano a dormire: {A} si appisola pure e il razzo parte."
-    ]
-   }
-  },
-  "L'Orsetto di Peluche": {
-   "tag": "",
-   "ossigeno": {
-    "ok": [
-     "L'aria scarseggia: {A} stringe l'orsetto, si calma, respira piano e arriva fino alla riparazione.",
-     "L'orsetto, infilato nel tubo dell'aria come tappo, ferma la perdita: {A} respira e lo ringrazia."
-    ],
-    "scappa": [
-     "Riparata l'aria, i marziani piccoli portano via l'orsetto per la loro cameretta. {A} saluta."
-    ],
-    "ferito": [
-     "Senza aria {A} affonda la faccia nell'orsetto: un ciuffo nel naso, e giù starnuti."
-    ],
-    "male": [
-     "Per risparmiare aria {A} cede all'orsetto il sedile del razzo: decolla solo il peluche."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani alla porta vedono l'orsetto e si sciolgono: tutti vogliono bene a {A}.",
-     "I marziani hanno il bambino che piange: {A} presta l'orsetto, lui ride e diventano amici."
-    ],
-    "scappa": [
-     "I marziani chiedono l'orsetto in dono per la festa di quartiere: {A} non resiste e lo regala."
-    ],
-    "ferito": [
-     "{A} apre ai marziani abbracciando l'orsetto, non vede lo scalino e si sbuccia il naso."
-    ],
-    "male": [
-     "I marziani eleggono l'orsetto ambasciatore e {A} deve restare su Marte a spazzolargli il pelo."
-    ]
-   }
-  },
-  "Il Venditore di Materassi": {
-   "tag": "",
-   "ossigeno": {
-    "ok": [
-     "C'è una perdita d'aria: il venditore ci preme sopra un materasso, sigilla tutto e {A} si distende.",
-     "Il venditore sfiata un materasso gonfiabile pieno di aria di campionario: {A} respira e prova la molla."
-    ],
-    "scappa": [
-     "Ripresa l'aria, il venditore fa il giro dei crateri coi materassi in offerta: di {A} non si ricorda."
-    ],
-    "ferito": [
-     "Per muovere l'aria il venditore fa rimbalzare {A} sul materasso: testata sul soffitto."
-    ],
-    "male": [
-     "Il venditore baratta il razzo per un materasso a molle gigante. Respira bene, ma {A} non decolla."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani hanno il mal di schiena: il venditore fa provare il memory e {A} diventa popolare.",
-     "Lamentele dei marziani per il rumore: il venditore regala cuscini e tappi, {A} è a posto."
-    ],
-    "scappa": [
-     "I marziani dormono su sassi: il venditore vede il suo paradiso e saluta {A} dal camioncino."
-    ],
-    "ferito": [
-     "Il venditore apre ai marziani col materasso in spalla e, girandosi, stende {A}: collo storto."
-    ],
-    "male": [
-     "Il venditore firma coi marziani una rata da trent'anni a nome di {A}: non si può partire."
-    ]
-   }
-  },
-  "Il Sasso con gli Occhi": {
-   "tag": "",
-   "ossigeno": {
-    "ok": [
-     "Fiato corto: {A} fissa il sasso con gli occhi, si calma e consuma meno aria fino alla riparazione.",
-     "{A} appoggia il sasso sul tasto duro della macchina dell'aria: resta premuto e la ventola gira."
-    ],
-    "scappa": [
-     "Riparata l'aria, il sasso rotola fuori dalla porta verso il deserto dei suoi simili. {A} saluta."
-    ],
-    "ferito": [
-     "{A} scuote il sasso per farsi dare aria e se lo lascia cadere sul piede: alluce a lampadina."
-    ],
-    "male": [
-     "{A} tappa la perdita di aria col sasso, che rotola nel motore del razzo e lo blocca. Si resta."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani vedono il sasso con gli occhi e lo salutano con rispetto: era un loro parente. Applausi per {A}.",
-     "Alla porta i marziani: {A} presenta il sasso come padrone di casa e loro si scusano in silenzio."
-    ],
-    "scappa": [
-     "I marziani riconoscono il sasso come re perduto e se lo portano via in carrozza. {A} lo saluta."
-    ],
-    "ferito": [
-     "Bussano i marziani, {A} corre ad aprire col sasso in mano e se lo lascia cadere sul piede: ahi."
-    ],
-    "male": [
-     "I marziani dicono che il sasso è loro e vogliono un custode. Tocca a {A}, che resta."
     ]
    }
   },
@@ -4622,72 +2597,6 @@ window.SG_ASTA_MARTE = {
     ],
     "male": [
      "L'ipocondriaco dice ai marziani che {A} ha un virus: quarantena di tre anni, niente razzo."
-    ]
-   }
-  },
-  "Il DJ": {
-   "tag": "r",
-   "ossigeno": {
-    "ok": [
-     "La testa gira: il DJ mette un pezzo lentissimo, {A} respira a tempo e resiste fino alla riparazione.",
-     "Il DJ alza i bassi, il tubo dell'aria vibra e sputa fuori la sabbia: {A} respira col ritmo."
-    ],
-    "scappa": [
-     "Il DJ riaccende l'aria e viene ingaggiato nella discoteca del cratere accanto. Saluta {A} in cuffia."
-    ],
-    "ferito": [
-     "Il DJ fa aria col subwoofer a tutta: {A} sente ancora tum tum nella pancia."
-    ],
-    "male": [
-     "Il DJ usa il carburante del razzo per il generatore delle casse: si balla, ma {A} non parte più."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani vengono per il volume. Il DJ passa un lento e se ne vanno ballando, lodando {A}.",
-     "Il DJ mette la playlist dei marziani: loro scatenati, tutti a chiedere il bis e a ringraziare {A}."
-    ],
-    "scappa": [
-     "I marziani non hanno un DJ per la loro festa di paese. Lui accetta e saluta {A} dal palco."
-    ],
-    "ferito": [
-     "Il DJ alza il volume quando arrivano i marziani: {A} ha le orecchie che ronzano."
-    ],
-    "male": [
-     "Il DJ fa ballare i marziani fino a tardi: {A} crolla dal sonno sulla pista e il razzo parte."
-    ]
-   }
-  },
-  "L'Ex Compagno di Banco": {
-   "tag": "",
-   "ossigeno": {
-    "ok": [
-     "Fiato corto: l'ex compagno passa a {A} il suo diario, con scritto come si gira la valvola. Fatta.",
-     "L'ex compagno spara una pallina di carta con la cerbottana, libera il tubo e {A} torna in forma."
-    ],
-    "scappa": [
-     "Aggiustata l'aria, l'ex compagno ritrova una marziana conosciuta al liceo e va da lei. Ciao {A}."
-    ],
-    "ferito": [
-     "L'ex compagno fa il solletico a {A} mentre manca l'aria: resta col singhiozzo per ore."
-    ],
-    "male": [
-     "L'ex compagno usa il biglietto del razzo di {A} come bigliettino per la valvola. Addio decollo."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani protestano: l'ex compagno giustifica tutto col diario di scuola e {A} evita la multa.",
-     "L'ex compagno racconta ai marziani le figuracce di scuola di {A}: ridono tanto che tornano con i dolci."
-    ],
-    "scappa": [
-     "I marziani vogliono sentire le storie di scuola ogni sera: l'ex compagno si trasferisce e {A} lo saluta."
-    ],
-    "ferito": [
-     "L'ex compagno lancia un aeroplanino ai marziani, sbaglia mira e prende {A} in un occhio."
-    ],
-    "male": [
-     "L'ex compagno dice ai marziani che {A} ha bisogno di ripetizioni: resta a studiare il regolamento."
     ]
    }
   },
@@ -4955,39 +2864,6 @@ window.SG_ASTA_MARTE = {
     ]
    }
   },
-  "Saldatore Subacqueo": {
-   "tag": "r",
-   "ossigeno": {
-    "ok": [
-     "L'aria scappa da una crepa: il saldatore la richiude col cannello, pinne ai piedi, e {A} respira.",
-     "Il saldatore tira fuori le bombole da sub e le presta a {A}: aria fresca e un bel po' di bollicine."
-    ],
-    "scappa": [
-     "Saldato il tubo, il saldatore fiuta un lago sotterraneo marziano: maschera e via, ciao {A}."
-    ],
-    "ferito": [
-     "Il saldatore chiude la perdita d'aria con la fiamma a un centimetro da {A}: sopracciglia strinate."
-    ],
-    "male": [
-     "Il saldatore salda il portellone del razzo per tenere dentro l'aria: {A} non ha più modo di partire."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani hanno il serbatoio bucato: il saldatore lo aggiusta e {A} si gode i biscotti di riconoscenza.",
-     "Alla porta i marziani: il saldatore fa un saluto da sub e loro ridono tanto che baciano {A}."
-    ],
-    "scappa": [
-     "I marziani hanno un tubo dell'acqua lungo tutto il pianeta. Il saldatore resta a saldarlo, ciao {A}."
-    ],
-    "ferito": [
-     "Il saldatore accende il cannello per far luce ai marziani e {A} si ritrova le sopracciglia arricciate."
-    ],
-    "male": [
-     "Il saldatore regala ai marziani il razzo come boiler. Loro fanno docce calde, {A} resta qui."
-    ]
-   }
-  },
   "Cane Astronauta": {
    "tag": "r",
    "ossigeno": {
@@ -5117,39 +2993,6 @@ window.SG_ASTA_MARTE = {
     ],
     "male": [
      "Il vigile multa il razzo come impianto non a norma davanti ai marziani: {A} aspetta il controllo."
-    ]
-   }
-  },
-  "Palombaro": {
-   "tag": "",
-   "ossigeno": {
-    "ok": [
-     "L'aria manca: il palombaro collega il suo tubo da fondale alla stanza e {A} respira. ¦ Glu glu.",
-     "Manca il fiato: il palombaro fa provare a {A} il suo casco di ottone, con la bombola piena. Che aria!"
-    ],
-    "scappa": [
-     "Il palombaro ripara l'aria e sente di un oceano sotto la crosta di Marte: ciao {A}, si immerge."
-    ],
-    "ferito": [
-     "Il palombaro offre a {A} il casco di ottone per respirare: non si sfila più per due giorni."
-    ],
-    "male": [
-     "Il palombaro usa il razzo come campana da sub per l'aria: è perfetta, ma {A} non parte più."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani bussano: il palombaro apre in scafandro e loro, ammirati, regalano a {A} una conchiglia.",
-     "I marziani hanno perso un orecchino in una pozza: il palombaro lo ripesca e {A} riceve una perla."
-    ],
-    "scappa": [
-     "I marziani hanno una piscina profonda chilometri. Il palombaro ci si tuffa e {A} vede solo bolle."
-    ],
-    "ferito": [
-     "Il palombaro apre ai marziani con le scarpe di piombo e calpesta il piede di {A}."
-    ],
-    "male": [
-     "Il palombaro regala ai marziani il carburante per il loro acquario. {A} resta a contare i pesci."
     ]
    }
   },
@@ -5285,72 +3128,6 @@ window.SG_ASTA_MARTE = {
     ]
    }
   },
-  "Portiere di Notte": {
-   "tag": "",
-   "ossigeno": {
-    "ok": [
-     "L'aria cala nel buio: il portiere di notte ha le chiavi di tutto, apre la riserva e {A} gli dà la mancia.",
-     "Il portiere di notte fa il giro, trova una finestrella dell'aria chiusa a doppia mandata e la apre per {A}."
-    ],
-    "scappa": [
-     "Il portiere riapre l'aria e riceve una proposta di turno di giorno su Europa: chiavi a {A} e ciao."
-    ],
-    "ferito": [
-     "Il portiere apre la porta dell'aria con un colpo secco: il pomello finisce sul gomito di {A}."
-    ],
-    "male": [
-     "Il portiere di notte chiude a chiave il vano del razzo e dorme: {A} aspetta che si svegli. Anni."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "Bussano i marziani a notte fonda: il portiere li accoglie sottovoce e {A} continua a dormire.",
-     "I marziani hanno smarrito le chiavi. Il portiere ne ha un mazzo, apre e loro portano dolci a {A}."
-    ],
-    "scappa": [
-     "I marziani hanno un palazzo senza portiere. Lui prende la sedia e lascia la guardiola. Ciao {A}."
-    ],
-    "ferito": [
-     "Il portiere suona il campanello di allarme quando arrivano i marziani: {A} cade dal letto."
-    ],
-    "male": [
-     "Il portiere affida ai marziani le chiavi del razzo per la notte: partono loro e {A} resta a terra."
-    ]
-   }
-  },
-  "Bibliotecaria": {
-   "tag": "",
-   "ossigeno": {
-    "ok": [
-     "La macchina dell'aria è ferma: la bibliotecaria trova il manuale, legge «premere qui» e salva {A}.",
-     "La bibliotecaria sventola un'enciclopedia davanti al filtro e l'aria torna: {A} respira in silenzio."
-    ],
-    "scappa": [
-     "Riparata l'aria, la bibliotecaria trova una biblioteca marziana da riordinare: ciao {A}, e shhh."
-    ],
-    "ferito": [
-     "La bibliotecaria cerca il manuale dell'aria e il dizionario casca sul piede di {A}: zoppica."
-    ],
-    "male": [
-     "La bibliotecaria dice che si parte solo dopo aver restituito il libro sull'aria. {A} non lo trova."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani chiedono un libro in prestito: la bibliotecaria li accontenta e {A} fa bella figura.",
-     "I marziani fanno baccano alla porta. La bibliotecaria dice «shhh», tutti zitti: {A} ringrazia."
-    ],
-    "scappa": [
-     "I marziani hanno mille romanzi senza scaffale. La bibliotecaria entra e non esce più. Ciao {A}."
-    ],
-    "ferito": [
-     "La bibliotecaria porge l'atlante ai marziani con troppo slancio e colpisce {A} sul mento."
-    ],
-    "male": [
-     "La bibliotecaria presta ai marziani il manuale del razzo, con dieci anni di prestito. {A} attende."
-    ]
-   }
-  },
   "Veterinaria": {
    "tag": "",
    "ossigeno": {
@@ -5483,72 +3260,6 @@ window.SG_ASTA_MARTE = {
     ]
    }
   },
-  "Fotografo": {
-   "tag": "",
-   "ossigeno": {
-    "ok": [
-     "La testa gira: il fotografo fa fare a {A} un bel respiro lento «e fermi!», e passa tutto.",
-     "Il fotografo usa il ventilatore da set: capelli al vento e {A} respira meglio che mai."
-    ],
-    "scappa": [
-     "Ridata l'aria, il fotografo scopre il tramonto blu e parte per fare l'album di Marte, ciao {A}."
-    ],
-    "ferito": [
-     "Il fotografo scatta col flash sul viso di {A} mentre manca l'aria: macchie verdi per ore."
-    ],
-    "male": [
-     "Il fotografo vuole lo scatto del decollo perfetto, il razzo se ne va: {A} resta in posa."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani alla porta vogliono la foto di famiglia: il fotografo li mette in posa e {A} sorride.",
-     "Bussano i marziani, il fotografo li ritrae con le antenne belle dritte: portano dolci per {A}."
-    ],
-    "scappa": [
-     "I marziani gli commissionano duemila fototessere. Il fotografo resta lì col cavalletto. Ciao {A}."
-    ],
-    "ferito": [
-     "Il fotografo arretra per inquadrare i marziani e pesta il piede di {A}."
-    ],
-    "male": [
-     "Il fotografo vende il biglietto di ritorno di {A} per un obiettivo nuovo: si resta in posa."
-    ]
-   }
-  },
-  "Animatore del Villaggio": {
-   "tag": "r",
-   "ossigeno": {
-    "ok": [
-     "La testa è leggera: l'animatore propone il gioco del respiro lento, chi ride perde, e {A} resiste.",
-     "L'animatore fa un trenino davanti alla ventola, pesta il tasto giusto e {A} fa l'ultimo vagone."
-    ],
-    "scappa": [
-     "Fatta tornare l'aria, l'animatore va a fare il villaggio vacanze dei marziani: ciao {A}, baby dance!"
-    ],
-    "ferito": [
-     "L'animatore obbliga {A} a gridare «aria!» in coro: la voce se ne va per due giorni."
-    ],
-    "male": [
-     "L'animatore organizza un torneo di apnea con finale tra quattro anni: {A} è in gara e il razzo va."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani alla porta protestano: l'animatore li coinvolge nella gara di bocce e invitano {A}.",
-     "Bussano i marziani, l'animatore li fa fare la macarena: a fine canzone abbracciano {A}."
-    ],
-    "scappa": [
-     "I marziani in vacanza vogliono l'animatore tutta l'estate, che lassù dura tre anni. Ciao {A}."
-    ],
-    "ferito": [
-     "L'animatore accoglie i marziani con un gavettone e centra la faccia di {A}."
-    ],
-    "male": [
-     "L'animatore firma coi marziani una tournée di vent'anni col razzo come palco. {A} fa la spalla."
-    ]
-   }
-  },
   "Elettrauto": {
    "tag": "r",
    "ossigeno": {
@@ -5579,39 +3290,6 @@ window.SG_ASTA_MARTE = {
     ],
     "male": [
      "L'elettrauto presta ai marziani l'accensione del razzo e se la tengono. {A} aspetta."
-    ]
-   }
-  },
-  "Bagnino": {
-   "tag": "",
-   "ossigeno": {
-    "ok": [
-     "{A} ansima: il bagnino arriva di corsa col salvagente, fa la respirazione da manuale e passa tutto.",
-     "Il bagnino soffia nel filtro dell'aria come in una ciambella, esce la sabbia e {A} si rianima."
-    ],
-    "scappa": [
-     "Ridata l'aria, il bagnino viene assunto alla piscina dei marziani: fischietto, ciabatte e ciao {A}."
-    ],
-    "ferito": [
-     "Il bagnino gonfia il canotto con l'aria della stanza, accanto a {A}: testa che gira."
-    ],
-    "male": [
-     "Il bagnino issa bandiera rossa: con quest'aria non si parte. {A} aspetta che cambi colore."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani hanno il figlio che non sa nuotare. Il bagnino gli insegna e {A} riceve un cesto di dolci.",
-     "Bussano i marziani: il bagnino presta a tutti la crema solare, e se ne vanno salutando {A}."
-    ],
-    "scappa": [
-     "I marziani hanno un lago senza salvataggio. Il bagnino si siede sulla torretta e saluta {A}."
-    ],
-    "ferito": [
-     "Il bagnino lancia il salvagente ai marziani e colpisce {A} in testa."
-    ],
-    "male": [
-     "Il bagnino vende il razzo per un ombrellone firmato: {A} si mette in costume e aspetta."
     ]
    }
   },
@@ -5648,39 +3326,6 @@ window.SG_ASTA_MARTE = {
     ]
    }
   },
-  "Avvocata": {
-   "tag": "",
-   "ossigeno": {
-    "ok": [
-     "La macchina dell'aria non parte più: l'avvocata trova la garanzia e {A} ne riceve una nuova in giornata.",
-     "L'avvocata intima alla macchina dell'aria di ripartire entro dieci secondi: riparte e {A} respira."
-    ],
-    "scappa": [
-     "Riavuta l'aria, l'avvocata fiuta una causa di confine tra crateri: valigetta, ciao {A}."
-    ],
-    "ferito": [
-     "Per una bombola d'aria l'avvocata fa firmare a {A} duecento fogli: crampo alla mano."
-    ],
-    "male": [
-     "L'avvocata fa causa al fornitore dell'aria: il razzo è sotto sequestro, {A} aspetta la sentenza."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani minacciano denuncia per il rumore: l'avvocata trova un cavillo e invitano {A} a cena.",
-     "Alla porta i marziani col regolamento: l'avvocata lo legge meglio di loro e {A} ha ragione."
-    ],
-    "scappa": [
-     "I marziani hanno cause da mille anni. L'avvocata si trasferisce in tribunale, ciao {A}."
-    ],
-    "ferito": [
-     "L'avvocata sventola i fogli ai marziani e il fermacarte cade sul piede di {A}."
-    ],
-    "male": [
-     "L'avvocata perde la causa coi marziani: la pena è tre anni di permanenza per {A}."
-    ]
-   }
-  },
   "Autista di Autobus": {
    "tag": "",
    "ossigeno": {
@@ -5711,72 +3356,6 @@ window.SG_ASTA_MARTE = {
     ],
     "male": [
      "L'autista regala ai marziani i biglietti di ritorno come gadget, anche quello di {A}."
-    ]
-   }
-  },
-  "Pizzaiolo": {
-   "tag": "r",
-   "ossigeno": {
-    "ok": [
-     "La testa gira: il pizzaiolo sventola l'impasto davanti alla bombola e a {A} arriva aria al basilico.",
-     "Il pizzaiolo libera il condotto con la pala del forno e {A} si gode una ventata alla pizza."
-    ],
-    "scappa": [
-     "Ripresa l'aria, il pizzaiolo apre un forno a legna al cratere dei marziani e di {A} non sa più nulla."
-    ],
-    "ferito": [
-     "Il pizzaiolo cerca aria col forno aperto: {A} si scotta il ciuffo e sa di mozzarella."
-    ],
-    "male": [
-     "Il pizzaiolo usa il carburante del razzo per il forno: {A} ha una margherita e nessun decollo."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani alla porta chiedono una pizza: il pizzaiolo la sforna e {A} si fa un nome nel cratere.",
-     "I marziani protestano per il fumo, ma assaggiano una fetta e tornano con dei regali per {A}."
-    ],
-    "scappa": [
-     "I marziani vogliono la pizza tutte le sere. Il pizzaiolo si mette il grembiule là. Ciao {A}."
-    ],
-    "ferito": [
-     "Il pizzaiolo lancia l'impasto per stupire i marziani, e atterra sulla faccia di {A}: appiccicata."
-    ],
-    "male": [
-     "Il pizzaiolo baratta il razzo con una farina speciale dei marziani: {A} mangia e aspetta."
-    ]
-   }
-  },
-  "Arredatrice": {
-   "tag": "",
-   "ossigeno": {
-    "ok": [
-     "Sa di chiuso: l'arredatrice sposta l'armadio che tappava la presa dell'aria e {A} si gode il fresco.",
-     "L'arredatrice mette una felce nell'angolo giusto e una ventola in più: {A} respira in stile."
-    ],
-    "scappa": [
-     "Sistemata l'aria, l'arredatrice vede le case marziane senza tende: corre ad arredarle, ciao {A}."
-    ],
-    "ferito": [
-     "L'arredatrice sposta il divano per liberare la presa d'aria e lo mette sul piede di {A}."
-    ],
-    "male": [
-     "L'arredatrice trasforma il razzo in salotto per dare aria alla stanza: {A} non parte più."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "Bussano i marziani e restano incantati dal salotto: l'arredatrice li consiglia e {A} fa colpo.",
-     "I marziani in visita: l'arredatrice mette tre cuscini e candeline, e {A} fa un figurone."
-    ],
-    "scappa": [
-     "I marziani le danno carta bianca su tutto il quartiere. L'arredatrice sparisce. Ciao {A}."
-    ],
-    "ferito": [
-     "L'arredatrice appende un quadro per i marziani e il chiodo finisce sul pollice di {A}."
-    ],
-    "male": [
-     "L'arredatrice baratta il razzo per un lampadario marziano: {A} resta ad ammirarlo per anni."
     ]
    }
   },
@@ -5846,72 +3425,6 @@ window.SG_ASTA_MARTE = {
     ]
    }
   },
-  "Il Pesce Rosso": {
-   "tag": "",
-   "ossigeno": {
-    "ok": [
-     "L'aria finisce: {A} si mette calmo guardando il pesce rosso che fa bollicine e respira col suo ritmo.",
-     "Il pesce rosso schizza fuori un sassolino dalla boccia, che colpisce il tasto: l'aria torna e {A} esulta."
-    ],
-    "scappa": [
-     "Il pesce rosso, ridata l'aria, viene adottato da una vasca marziana a cinque stelle. {A} saluta."
-    ],
-    "ferito": [
-     "{A} corre a salvare la boccia mentre manca l'aria e se la rovescia in testa: orecchie piene d'acqua."
-    ],
-    "male": [
-     "{A} travasa il pesce nel serbatoio del razzo, più arioso: il pesce è felice, il razzo non parte."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani alla porta non hanno mai visto un pesce rosso: incantati, portano un regalo a {A}.",
-     "I marziani sbirciano nella boccia: il pesce fa una bolla a forma di cuore, loro lodano {A}."
-    ],
-    "scappa": [
-     "I marziani hanno un lago per pesci. Il pesce rosso fa un salto di felicità e ci resta, addio {A}."
-    ],
-    "ferito": [
-     "{A} mostra la boccia ai marziani e si bagna le ciabatte: scivolone sul corridoio."
-    ],
-    "male": [
-     "I marziani fanno del pesce rosso il loro portafortuna e vogliono un badante: tocca a {A}."
-    ]
-   }
-  },
-  "Il Criceto": {
-   "tag": "",
-   "ossigeno": {
-    "ok": [
-     "L'aria cala: il criceto si infila nel tubo, spinge fuori il sassolino con le guance e {A} respira.",
-     "La ventola è ferma: il criceto la fa girare correndo sulla sua ruota e {A} sta benone. Che motore!"
-    ],
-    "scappa": [
-     "Il criceto rimette in moto l'aria, poi scopre una colonia di criceti marziani. Zampetta via da {A}."
-    ],
-    "ferito": [
-     "Il criceto si rifugia nel casco di {A} mentre manca l'aria: semi e solletico nel colletto."
-    ],
-    "male": [
-     "Il criceto rosicchia i fili del razzo cercando aria fresca: {A} attende un anno di cavi nuovi."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "Il criceto si riempie le guance coi biscottini dei marziani: tutti ridono e {A} fa amicizia.",
-     "I marziani non hanno mai visto un criceto: fanno la fila per accarezzarlo e portano doni a {A}."
-    ],
-    "scappa": [
-     "La marziana del cratere gli offre una ruota a tre piani. Il criceto si trasferisce, ciao {A}."
-    ],
-    "ferito": [
-     "Il criceto scappa dalla porta aperta e {A} lo insegue dietro ai marziani: ginocchio sbucciato."
-    ],
-    "male": [
-     "Il criceto morde l'antenna al capo dei marziani: punizione, {A} lava i vetri per tre anni."
-    ]
-   }
-  },
   "Il Bambino dei Perché": {
    "tag": "r",
    "ossigeno": {
@@ -5975,336 +3488,6 @@ window.SG_ASTA_MARTE = {
     ],
     "male": [
      "Il signore annuncia ai marziani che non parte, la nausea è troppa: {A} resta a fargli compagnia."
-    ]
-   }
-  },
-  "L'Amico del Calcetto": {
-   "tag": "r",
-   "ossigeno": {
-    "ok": [
-     "La testa gira: l'amico del calcetto presta a {A} lo spray del fiato che tiene nel borsone.",
-     "L'amico del calcetto tira in porta la macchina dell'aria: si sblocca e {A} grida «gol!»."
-    ],
-    "scappa": [
-     "Riparata l'aria, l'amico sente che i marziani cercano un portiere: parte coi guanti, ciao {A}."
-    ],
-    "ferito": [
-     "L'amico del calcetto fa un rinvio per muovere l'aria e centra la pancia di {A}."
-    ],
-    "male": [
-     "L'amico del calcetto tira una rovesciata e sfonda il portellone del razzo: {A} aspetta."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani alla porta: l'amico propone una partitella, perde apposta e tornano a festeggiare {A}.",
-     "I marziani litigano per i confini dell'orto, l'amico fa da arbitro e tutti ringraziano {A}."
-    ],
-    "scappa": [
-     "I marziani hanno un campionato senza centravanti. L'amico firma, saluta {A} e va ad allenarsi."
-    ],
-    "ferito": [
-     "L'amico palleggia davanti ai marziani e spara una pallonata sul naso di {A}."
-    ],
-    "male": [
-     "L'amico scommette col capo dei marziani e perde: in palio il biglietto di {A}. Ritorno a data ignota."
-    ]
-   }
-  },
-  "La Gallina": {
-   "tag": "r",
-   "ossigeno": {
-    "ok": [
-     "L'aria finisce: la gallina in tutina becca il chicco incastrato nel filtro e {A} respira.",
-     "La gallina si accovaccia sul tasto di riserva dell'aria, come sulle uova: {A} fa coccodè dalla gioia."
-    ],
-    "scappa": [
-     "La gallina rimette l'aria e va al pollaio dei marziani, che ha il riscaldamento. {A} saluta."
-    ],
-    "ferito": [
-     "La gallina vola in faccia a {A} mentre manca l'aria: piume nel naso e starnuti."
-    ],
-    "male": [
-     "La gallina fa l'uovo nel motore del razzo cercando un posto tiepido: {A} aspetta che si schiuda."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani alla porta: la gallina regala loro un uovo caldo. Mai visto niente di simile, lodano {A}.",
-     "I marziani vengono a protestare, la gallina fa coccodè e loro imitano: si ride insieme a {A}."
-    ],
-    "scappa": [
-     "La marziana del cratere porta la gallina a casa sua, con il nido in velluto. {A} agita il casco."
-    ],
-    "ferito": [
-     "La gallina scappa tra le antenne dei marziani: {A} la rincorre e sbatte la testa."
-    ],
-    "male": [
-     "I marziani si innamorano delle uova e fanno di {A} il custode del pollaio per cinque anni."
-    ]
-   }
-  },
-  "L'Amministratore di Condominio": {
-   "tag": "",
-   "ossigeno": {
-    "ok": [
-     "L'aria si ferma: l'amministratore chiama il tecnico d'urgenza, a rate, e {A} si riprende.",
-     "L'amministratore ha le chiavi del locale caldaia dell'aria: lo apre, soffia la polvere, {A} respira."
-    ],
-    "scappa": [
-     "Riparata l'aria, l'amministratore viene eletto dai marziani per gestire tutto il cratere. Ciao {A}."
-    ],
-    "ferito": [
-     "L'amministratore spiega per ore le spese dell'aria: a {A} le orecchie diventano rosse."
-    ],
-    "male": [
-     "L'amministratore mette i soldi del razzo nelle spese straordinarie dell'aria: {A} non parte."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani hanno sbagliato i conti del condominio: l'amministratore li rifà e loro premiano {A}.",
-     "Bussano i marziani per il rumore: l'amministratore cita il regolamento e si scusano con {A}."
-    ],
-    "scappa": [
-     "I marziani non fanno riunione da secoli: l'amministratore va a mettere ordine e saluta {A}."
-    ],
-    "ferito": [
-     "L'amministratore sbatte il verbale sul tavolo dei marziani, sopra il dito di {A}."
-    ],
-    "male": [
-     "L'amministratore assegna a {A} le scale dei marziani da lavare per due anni: niente razzo."
-    ]
-   }
-  },
-  "Quello delle Barzellette": {
-   "tag": "r",
-   "ossigeno": {
-    "ok": [
-     "La testa gira: il barzellettiere ne attacca una lunghissima e {A}, per ascoltare, consuma pochissimo.",
-     "La macchina dell'aria è muta: il barzellettiere le racconta una freddura, lei sbuffa e riparte per {A}."
-    ],
-    "scappa": [
-     "Aggiustata l'aria, il barzellettiere scopre che i marziani ridono di tutto: va in tournée. Ciao {A}."
-    ],
-    "ferito": [
-     "Il barzellettiere fa ridere {A} col fiato corto: ne esce un singhiozzo che non passa più."
-    ],
-    "male": [
-     "Il barzellettiere trattiene tutti con una storiella e il razzo parte: {A} ride, ma resta a terra."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani hanno il muso lungo: il barzellettiere scherza sulle antenne, ridono e perdonano {A}.",
-     "I marziani non avevano mai riso: il barzellettiere li piega in due e loro regalano frutta a {A}."
-    ],
-    "scappa": [
-     "I marziani assumono il barzellettiere come ministro del buonumore: accetta e {A} lo saluta."
-    ],
-    "ferito": [
-     "Il barzellettiere mostra ai marziani la caduta sulla buccia usando {A}: polso gonfio."
-    ],
-    "male": [
-     "La battuta sui marziani non piace: tocca a {A} scusarsi, e le scuse ufficiali durano tre anni."
-    ]
-   }
-  },
-  "L'Adolescente con le Cuffie": {
-   "tag": "",
-   "ossigeno": {
-    "ok": [
-     "L'aria cala: l'adolescente, senza togliere le cuffie, riattacca la spina. «Fatto». {A} respira.",
-     "L'adolescente cerca un video su come riparare l'aria, lo copia alla lettera e {A} si rimette in forze."
-    ],
-    "scappa": [
-     "L'adolescente rimette l'aria, scopre che i marziani hanno il wi-fi veloce e si trasferisce. Ciao {A}."
-    ],
-    "ferito": [
-     "L'adolescente passa le cuffie a {A} per distrarsi: il volume al massimo, orecchie in fiamme."
-    ],
-    "male": [
-     "L'adolescente scambia il carburante del razzo per la batteria del telefono: {A} aspetta."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani alla porta: l'adolescente condivide la playlist, ballano tutti e adorano {A}.",
-     "I marziani non capiscono il tablet e l'adolescente lo sistema in due secondi: {A} si prende i grazie."
-    ],
-    "scappa": [
-     "I marziani hanno una festa con musica fino all'alba. L'adolescente va e non torna più da {A}."
-    ],
-    "ferito": [
-     "L'adolescente apre ai marziani senza guardare e la porta finisce sul naso di {A}."
-    ],
-    "male": [
-     "«Tanto ci sono io», dice l'adolescente, si addormenta e il razzo parte senza {A}."
-    ]
-   }
-  },
-  "La Tartaruga": {
-   "tag": "",
-   "ossigeno": {
-    "ok": [
-     "L'aria manca: la tartaruga arriva con calma al pulsante, ci si siede sopra e {A} respira. Finalmente.",
-     "{A} copia il respiro lentissimo della tartaruga e l'aria basta finché qualcuno ripara il guasto."
-    ],
-    "scappa": [
-     "La tartaruga ripara l'aria e parte per la base vicina: la si vede ancora all'orizzonte. Ciao {A}."
-    ],
-    "ferito": [
-     "La tartaruga impiega un'ora a portare la bombola e {A}, trattenendo il fiato, si becca il singhiozzo."
-    ],
-    "male": [
-     "La tartaruga doveva premere il tasto del decollo. Arriva tre giorni dopo: {A} aspetta."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani alla porta: la tartaruga fa un passo, uno solo, ed è così solenne che salutano {A}.",
-     "I marziani aspettano che la tartaruga attraversi la stanza: finisce in amicizia e tè per {A}."
-    ],
-    "scappa": [
-     "La marziana del cratere porta la tartaruga nel suo giardino. {A} fa in tempo a salutarla due volte."
-    ],
-    "ferito": [
-     "{A} porta i marziani dalla tartaruga e inciampa nel suo guscio: capitombolo e sabbia nel naso."
-    ],
-    "male": [
-     "I marziani vogliono che qualcuno porti la tartaruga a spasso: ci vorranno anni, tocca a {A}."
-    ]
-   }
-  },
-  "Il Critico Gastronomico": {
-   "tag": "",
-   "ossigeno": {
-    "ok": [
-     "L'aria sa di chiuso: il critico lo nota, apre il filtro sporco, lo cambia e {A} respira.",
-     "Il critico scova col naso un formaggio dimenticato nel filtro, lo toglie e {A} si riprende."
-    ],
-    "scappa": [
-     "Sistemata l'aria, il critico scopre la cucina dei marziani e parte per la guida dei crateri. Ciao {A}."
-    ],
-    "ferito": [
-     "Il critico sventola il menu per fare aria e punge {A} con la forchetta."
-    ],
-    "male": [
-     "Il critico recensisce l'aria con una stella: il fornitore si offende e non torna. {A} aspetta."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani portano un piatto da assaggiare: il critico dà cinque stelle e festeggiano {A}.",
-     "Bussano i marziani offesi: il critico elogia la loro zuppa e se ne vanno ringraziando {A}."
-    ],
-    "scappa": [
-     "I marziani lo invitano a giudicare tutti i ristoranti del pianeta. Accetta e parte: ciao {A}."
-    ],
-    "ferito": [
-     "Il critico serve l'assaggio dei marziani a {A}: la lingua diventa blu per due giorni."
-    ],
-    "male": [
-     "Il critico stronca la torta dei marziani: per scusarsi {A} resta a lavare i loro piatti."
-    ]
-   }
-  },
-  "Il Mimo": {
-   "tag": "",
-   "ossigeno": {
-    "ok": [
-     "La macchina è ferma: il mimo mima la leva giusta, {A} la tira e torna il soffio.",
-     "Il mimo finge di tirare una fune e, per sbaglio, stacca il tappo dell'aria: {A} respira."
-    ],
-    "scappa": [
-     "Ridata l'aria, il mimo entra nella sua scatola invisibile, cammina fino ai marziani e sparisce. Ciao {A}."
-    ],
-    "ferito": [
-     "Il mimo mima una ventata d'aria in faccia a {A}, che ci crede e cade giù: ginocchio rosso."
-    ],
-    "male": [
-     "Il mimo mima il decollo del razzo così bene che il razzo vero parte: {A} resta a guardare."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani alla porta non capiscono una parola: il mimo spiega tutto a gesti e applaudono {A}.",
-     "Il mimo imita le antenne dei vicini e loro ridono tanto da portare un dolce a {A}."
-    ],
-    "scappa": [
-     "I marziani comunicano solo a gesti: il mimo si sente a casa e lascia {A}."
-    ],
-    "ferito": [
-     "Il mimo gesticola davanti ai marziani e ficca un dito nell'occhio di {A}."
-    ],
-    "male": [
-     "Il mimo, col suo «sì» a gesti, accetta di restare coi marziani anche per {A}."
-    ]
-   }
-  },
-  "La Lumaca": {
-   "tag": "",
-   "ossigeno": {
-    "ok": [
-     "L'aria cala: la lumaca lascia la scia sulla crepa del tubo, la sigilla e a {A} torna il sorriso.",
-     "La lumaca si arrampica fino al tasto della ventola e, col suo tempo, ci arriva: {A} respira."
-    ],
-    "scappa": [
-     "La lumaca ripara l'aria e parte verso un campo di insalata marziana. Arriverà domani. Ciao {A}."
-    ],
-    "ferito": [
-     "La lumaca si attacca alla visiera di {A} in cerca d'aria: la scia resta per giorni."
-    ],
-    "male": [
-     "La lumaca si infila nel pulsante del razzo e lo blocca: {A} aspetta che esca, con calma."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani alla porta trovano la lumaca bellissima: le fanno le foto e regalano a {A} una torta.",
-     "La lumaca allunga le antenne e i marziani, con le loro, salutano: amicizia per {A}."
-    ],
-    "scappa": [
-     "La marziana del cratere porta la lumaca in un orto fresco. {A} la saluta con un fazzoletto."
-    ],
-    "ferito": [
-     "{A} segue la lumaca per presentarla ai marziani e scivola sulla scia: gomito ammaccato."
-    ],
-    "male": [
-     "I marziani vogliono la lumaca come mascotte, ma solo se {A} resta a darle l'insalata."
-    ]
-   }
-  },
-  "La Capra": {
-   "tag": "r",
-   "ossigeno": {
-    "ok": [
-     "Fiato corto: la capra mangia il foglio che tappava la presa dell'aria e si prende una grattatina da {A}.",
-     "La capra dà una testata alla macchina dell'aria: quella riparte dallo spavento e {A} respira."
-    ],
-    "scappa": [
-     "La capra, riattivata l'aria, vede le montagne rosse di Marte e si arrampica. {A} saluta col casco."
-    ],
-    "ferito": [
-     "La capra dà un'incornata affettuosa a {A} mentre manca l'aria: pancia un po' indolenzita."
-    ],
-    "male": [
-     "La capra mangia il manuale del razzo e la mappa: {A} non sa più come partire."
-    ]
-   },
-   "marziani": {
-    "ok": [
-     "I marziani alla porta chiedono latte: la capra, gentile, lo dà e invitano {A} a colazione.",
-     "La capra fa «beee» ai vicini brontoloni: loro rispondono e fanno pace con {A}."
-    ],
-    "scappa": [
-     "I marziani hanno un prato verde e grasso. La capra ci si butta e non si volta più verso {A}."
-    ],
-    "ferito": [
-     "La capra si lancia a salutare i marziani e travolge {A}: ginocchio gonfio."
-    ],
-    "male": [
-     "La capra mangia il tappeto ai marziani: per ripagarlo {A} la porta al pascolo per tre anni."
     ]
    }
   },
@@ -7085,117 +4268,6 @@ window.SG_ASTA_MARTE = {
     "In cima alla scala altissima c'è un astronauta che aspetta: porta {A} dritto dritto a casa."
    ]
   },
-  "Fingersi un Hotel di Lusso": {
-   "tag": "",
-   "silenzio": {
-    "ok": [
-     "{A} mette l'annuncio del finto hotel di lusso: la Terra chiede quante stelle ha. Contatto!",
-     "L'insegna del finto hotel di lusso di {A} brilla nella notte: un satellite la manda giù."
-    ],
-    "perde": [
-     "Un marziano controlla le licenze e mette i sigilli al finto hotel di lusso di {A}."
-    ],
-    "ferito": [
-     "{A} fa il portiere del finto hotel di lusso e si inchina tanto che resta con la schiena a uncino."
-    ],
-    "male": [
-     "Il finto hotel di lusso piace troppo ai marziani: pieno fino al 2040. {A} deve restare a rifare i letti."
-    ]
-   },
-   "partenza": {
-    "ok": [
-     "Un miliardario prenota da {A} nel finto hotel di lusso: arriva in razzo, con un posto in più.",
-     "{A} stende la vestaglia buona e prepara il finto hotel di lusso: arriva la conferma di un cliente."
-    ],
-    "perde": [
-     "Il primo cliente del finto hotel di lusso di {A} non trova il bidet e lo dice a tutti: si chiude."
-    ],
-    "ferito": [
-     "{A} porta su trenta valigie al finto hotel di lusso e ha le braccia lunghe come una scimmia."
-    ],
-    "male": [
-     "I clienti del finto hotel di lusso non ripartono più: {A} resta su Marte a servire colazioni."
-    ]
-   },
-   "finale": [
-    "I primi ospiti del finto hotel di lusso ripartono e {A} si infila tra le loro valigie: sbarca a casa.",
-    "Un ispettore di stelle arriva al finto hotel di lusso, si commuove e porta {A} a casa nel suo razzo."
-   ]
-  },
-  "Videogioco Collegato alla Terra": {
-   "tag": "r",
-   "silenzio": {
-    "ok": [
-     "Il videogioco collegato alla Terra ha la chat: {A} scrive «sono su Marte» e un ragazzino ci crede.",
-     "Al videogioco collegato alla Terra {A} fa il record mondiale: tutti vogliono sapere chi c'è su Marte."
-    ],
-    "perde": [
-     "Il videogioco collegato alla Terra di {A} si aggiorna e non riparte più: ora è un fermacarte."
-    ],
-    "ferito": [
-     "A forza di giocare al videogioco collegato alla Terra, {A} ha i pollici gonfi come salsicce."
-    ],
-    "male": [
-     "Nel videogioco collegato alla Terra nessuno crede a {A}, che rimane su Marte. ¦ «Sì, e io su Giove»."
-    ]
-   },
-   "partenza": {
-    "ok": [
-     "Col videogioco collegato alla Terra {A} si allena a guidare l'astronave: tre atterraggi buoni.",
-     "Un compagno del videogioco collegato alla Terra fa il pilota: promette a {A} di passare sabato."
-    ],
-    "perde": [
-     "La connessione del videogioco collegato alla Terra salta, e {A} perde anche il salvataggio."
-    ],
-    "ferito": [
-     "Una notte intera al videogioco collegato alla Terra e {A} ha gli occhi rossi come il pianeta."
-    ],
-    "male": [
-     "Il videogioco collegato alla Terra ha il livello finale impossibile: {A} non stacca e resta su Marte."
-    ]
-   },
-   "finale": [
-    "Il pilota conosciuto al videogioco collegato alla Terra atterra, carica {A} e lo riporta a casa.",
-    "Giocando al videogioco collegato alla Terra {A} comanda un razzo vero: atterra in salotto!"
-   ]
-  },
-  "Concerto Rock": {
-   "tag": "r",
-   "silenzio": {
-    "ok": [
-     "{A} fa un concerto rock con pentole e mestoli davanti alla radio: il baccano arriva sulla Terra.",
-     "Sul palco del concerto rock {A} grida il proprio indirizzo nel ritornello: la Terra lo canta in coro."
-    ],
-    "perde": [
-     "Al concerto rock {A} rompe la chitarra sul sasso per fare scena: fine della band."
-    ],
-    "ferito": [
-     "{A} urla tutto il concerto rock e adesso parla con la voce da paperella raffreddata."
-    ],
-    "male": [
-     "I marziani denunciano il concerto rock per schiamazzi: {A} finisce ai domiciliari su Marte."
-    ]
-   },
-   "partenza": {
-    "ok": [
-     "{A} dà un concerto rock per pagarsi il viaggio: i marziani riempiono il cappello. Metà biglietto c'è!",
-     "Al concerto rock un pilota di astronavi chiede l'autografo a {A}: contatto ottimo!"
-    ],
-    "perde": [
-     "Il concerto rock di {A} finisce in corto circuito: ampli, luci e scaletta vanno in fumo."
-    ],
-    "ferito": [
-     "Al concerto rock {A} si tuffa sul pubblico, ma il pubblico non c'è: sedere ammaccato."
-    ],
-    "male": [
-     "Il concerto rock ha tanto successo che i marziani vogliono il bis per tre anni. {A} resta in tournée."
-    ]
-   },
-   "finale": [
-    "Il concerto rock finisce in diretta mondiale: un'etichetta manda un razzo e {A} torna da star.",
-    "Al concerto rock un fan miliardario si commuove e porta {A} sulla Terra, con la chitarra in braccio."
-   ]
-  },
   "Razzo di Latta": {
    "tag": "",
    "silenzio": {
@@ -7231,43 +4303,6 @@ window.SG_ASTA_MARTE = {
    "finale": [
     "Pieno di buchi ma fiero, il razzo di latta arriva fino alla Terra: {A} apre il tappo e scende.",
     "Contro ogni previsione il razzo di latta resta unito: {A} atterra nell'orto del vicino, a casa."
-   ]
-  },
-  "Annuncio «Vendesi Base»": {
-   "tag": "",
-   "silenzio": {
-    "ok": [
-     "{A} pubblica l'annuncio «Vendesi base» e dalla Terra chiamano in dieci: il segnale c'è!",
-     "Un agente immobiliare legge l'annuncio «Vendesi base» e scrive a {A}: vuole fare una visita."
-    ],
-    "perde": [
-     "L'annuncio «Vendesi base» viene rimosso perché mancano i metri quadri. {A} non lo ripubblica."
-    ],
-    "ferito": [
-     "{A} scrive l'annuncio «Vendesi base» cento volte a mano: ha il crampo al polso."
-    ],
-    "male": [
-     "L'annuncio «Vendesi base» riceve un solo messaggio, «ultimo prezzo?»: {A} resta a viverci, su Marte."
-    ]
-   },
-   "partenza": {
-    "ok": [
-     "Un compratore visita con la sua astronave per l'annuncio «Vendesi base»: {A} gli offre il caffè.",
-     "{A} mette le foto sull'annuncio «Vendesi base» e arrivano tre offerte: una col passaggio incluso."
-    ],
-    "perde": [
-     "All'annuncio «Vendesi base» risponde solo uno che vuole pure il posto di ritorno di {A}. Si straccia."
-    ],
-    "ferito": [
-     "{A} pulisce la base per le visite dell'annuncio «Vendesi base» e si rompe un'unghia sul boiler."
-    ],
-    "male": [
-     "L'annuncio «Vendesi base» funziona, ma nel contratto {A} fa da custode: Marte diventa casa."
-    ]
-   },
-   "finale": [
-    "Chi compra con l'annuncio «Vendesi base» paga con un posto sul suo razzo: {A} parte per la Terra!",
-    "La base va al miglior offerente, che dà a {A} il suo razzo in cambio: casa, dolce casa!"
    ]
   },
   "Trampolino Elastico": {
@@ -7344,43 +4379,6 @@ window.SG_ASTA_MARTE = {
     "Con un mazzo di palloni sonda cuciti insieme, {A} galleggia fino all'orbita e rientra a casa."
    ]
   },
-  "Aspettare la Posta": {
-   "tag": "",
-   "silenzio": {
-    "ok": [
-     "{A} decide di aspettare la posta: il postino spaziale arriva e porta subito il biglietto a Terra.",
-     "Aspettare la posta paga: nella buca c'è una cartolina dalla Terra, «ti abbiamo trovato!» per {A}."
-    ],
-    "perde": [
-     "{A} si stufa di aspettare la posta e smonta la buca per farne uno sgabello."
-    ],
-    "ferito": [
-     "Ad aspettare la posta sul gradino di ferro, a {A} viene il sedere quadrato."
-    ],
-    "male": [
-     "Il postino passa ogni vent'anni: {A} apre la sdraio e resta su Marte ad aspettare la posta."
-    ]
-   },
-   "partenza": {
-    "ok": [
-     "{A} continua ad aspettare la posta e arriva un pacco con la bussola e le istruzioni. Utile!",
-     "A forza di aspettare la posta, {A} trova un volantino: «passaggio per la Terra, chiamare»."
-    ],
-    "perde": [
-     "Il postino cambia giro e non passa più: di aspettare la posta a {A} non resta motivo."
-    ],
-    "ferito": [
-     "Ad aspettare la posta fuori, col naso sul vetro del casco, {A} si prende un bel raffreddore."
-    ],
-    "male": [
-     "Ad aspettare la posta arriva solo pubblicità di materassi: {A} ne compra uno e resta su Marte."
-    ]
-   },
-   "finale": [
-    "Nella posta c'è un biglietto omaggio per la Terra: {A} lo strappa dalla buca e parte subito.",
-    "Aspettare la posta funziona: il postino ha il posto libero e {A} torna sulla Terra col sacco delle lettere."
-   ]
-  },
   "Cento Palloncini": {
    "tag": "",
    "silenzio": {
@@ -7416,80 +4414,6 @@ window.SG_ASTA_MARTE = {
    "finale": [
     "I cento palloncini sollevano {A} fino a un razzo di passaggio: di lì si va sulla Terra.",
     "Con cento palloncini legati in vita, {A} fluttua fino al mare di casa e ci fa un tuffo."
-   ]
-  },
-  "Barca a Vela sulla Sabbia": {
-   "tag": "",
-   "silenzio": {
-    "ok": [
-     "{A} issa la vela della barca a vela sulla sabbia con un SOS dipinto: un satellite la nota.",
-     "La barca a vela sulla sabbia di {A} lascia tracce a forma di AIUTO: dall'alto si leggono bene."
-    ],
-    "perde": [
-     "Una raffica porta via la barca a vela sulla sabbia, e {A} la vede sparire con la vela gonfia."
-    ],
-    "ferito": [
-     "La barca a vela sulla sabbia si inclina e il boma suona un colpo in testa a {A}: vede le stelline."
-    ],
-    "male": [
-     "La barca a vela sulla sabbia gira in tondo per giorni e torna sempre qui: {A} resta su Marte."
-    ]
-   },
-   "partenza": {
-    "ok": [
-     "La barca a vela sulla sabbia scivola fino alla rampa della base: {A} ci arriva in un minuto.",
-     "{A} cuce la vela della barca a vela sulla sabbia: ora cattura anche il soffio più piccolo."
-    ],
-    "perde": [
-     "La barca a vela sulla sabbia di {A} si incaglia su un sasso e si apre in due come un melone."
-    ],
-    "ferito": [
-     "Sulla barca a vela sulla sabbia {A} si prende il mal di mare in mezzo al deserto."
-    ],
-    "male": [
-     "La barca a vela sulla sabbia corre forte, ma il deserto non finisce in Italia: {A} apre l'ombrellone."
-    ]
-   },
-   "finale": [
-    "La barca a vela sulla sabbia prende la rincorsa sul cratere e decolla: {A} approda sulla Terra.",
-    "Il vento solare gonfia la barca a vela sulla sabbia: {A} naviga fino al porto di casa."
-   ]
-  },
-  "Lotteria «Vinci la Terra»": {
-   "tag": "",
-   "silenzio": {
-    "ok": [
-     "{A} compra il biglietto della lotteria «Vinci la Terra» via radio: la ricevitoria risponde!",
-     "La lotteria «Vinci la Terra» estrae il numero di {A} come premio di consolazione: arriva una chiamata."
-    ],
-    "perde": [
-     "{A} lava il biglietto della lotteria «Vinci la Terra» insieme ai calzini: ne esce una pallina."
-    ],
-    "ferito": [
-     "{A} gratta il biglietto della lotteria «Vinci la Terra» con il dito fino a farsi le vesciche."
-    ],
-    "male": [
-     "La lotteria «Vinci la Terra» estrae il numero del vicino, che parte al posto di {A}."
-    ]
-   },
-   "partenza": {
-    "ok": [
-     "Con la lotteria «Vinci la Terra» {A} vince il secondo premio: la tuta buona per il viaggio.",
-     "Alla lotteria «Vinci la Terra» esce un numero buono: {A} è in semifinale, manca poco."
-    ],
-    "perde": [
-     "La lotteria «Vinci la Terra» chiude: {A} ha in mano un biglietto di carta straccia."
-    ],
-    "ferito": [
-     "{A} agita il biglietto della lotteria «Vinci la Terra» per la gioia e si sloga il polso."
-    ],
-    "male": [
-     "La lotteria «Vinci la Terra» la vince un marziano che non vuole partire: a {A} restano i coriandoli."
-    ]
-   },
-   "finale": [
-    "Alla lotteria «Vinci la Terra» esce il numero di {A}: in premio c'è il viaggio, e si torna a casa!",
-    "La lotteria «Vinci la Terra» consegna un assegno gigante e un razzo: {A} atterra col premio in mano."
    ]
   },
   "Statua da Vedere dallo Spazio": {
@@ -7825,43 +4749,6 @@ window.SG_ASTA_MARTE = {
     "La pila di sedie attira un pilota curioso, che scende ridendo e porta {A} sulla Terra."
    ]
   },
-  "Il Buco fino alla Terra": {
-   "tag": "",
-   "silenzio": {
-    "ok": [
-     "Scavando il buco fino alla Terra, {A} trova un vecchio cavo del telefono: c'è linea!",
-     "Nel buco fino alla Terra {A} urla «ci sono!» e l'eco sveglia una sonda lì vicino."
-    ],
-    "perde": [
-     "Il buco fino alla Terra crolla e si porta via la pala. {A} smette di scavare."
-    ],
-    "ferito": [
-     "Dal buco fino alla Terra {A} esce con la sabbia anche dentro le orecchie."
-    ],
-    "male": [
-     "Il buco fino alla Terra sbuca nella cantina di un marziano: {A} chiede scusa e si ferma a cena, per anni."
-    ]
-   },
-   "partenza": {
-    "ok": [
-     "Il buco fino alla Terra porta {A} a una vecchia rimessa con taniche piene: ottimo bottino.",
-     "Scavando il buco fino alla Terra, {A} trova un vecchio razzo da lucidare. Che colpo!"
-    ],
-    "perde": [
-     "Il buco fino alla Terra di {A} si riempie d'acqua: i marziani lo trasformano in piscina."
-    ],
-    "ferito": [
-     "Scava scava il buco fino alla Terra, {A} si riempie le mani di vesciche."
-    ],
-    "male": [
-     "Il buco fino alla Terra è arrivato a tre metri e ne mancano milioni: {A} ne fa la sua cantina."
-    ]
-   },
-   "finale": [
-    "Scavando il buco fino alla Terra, {A} trova un tunnel dei marziani che sbuca nell'orto di casa.",
-    "{A} trova un trenino in fondo al buco fino alla Terra e scende al capolinea: casa."
-   ]
-  },
   "Il Razzo Disegnato sul Muro": {
    "tag": "",
    "silenzio": {
@@ -7973,80 +4860,6 @@ window.SG_ASTA_MARTE = {
     "Il cartello «Siamo qui» compare al telegiornale della Terra: arriva il razzo e {A} torna a casa."
    ]
   },
-  "Soffiare Tutti Insieme": {
-   "tag": "r",
-   "silenzio": {
-    "ok": [
-     "{A} e i marziani soffiano tutti insieme sulla sabbia: un polverone così grande che la Terra se ne accorge.",
-     "L'antenna è coperta di sabbia: {A} e i vicini ci soffiano tutti insieme e torna il segnale della Terra."
-    ],
-    "perde": [
-     "{A} fa soffiare tutti insieme sulla radio: volano via anche gli appunti col piano. Addio piano."
-    ],
-    "ferito": [
-     "A forza di soffiare tutti insieme, {A} resta con le guance a palloncino."
-    ],
-    "male": [
-     "A soffiare tutti insieme si copre di sabbia il condominio: {A} resta a spazzare per un paio d'anni."
-    ]
-   },
-   "partenza": {
-    "ok": [
-     "La rampa è piena di sabbia: {A} chiama i vicini, soffiano tutti insieme e il razzo è libero di muoversi.",
-     "Si soffia tutti insieme dietro la vela e il razzetto di {A} scivola di dieci metri. Bel colpo!"
-    ],
-    "perde": [
-     "Soffiando tutti insieme, {A} e i vicini fanno volare via il telo del razzo. Non torna più."
-    ],
-    "ferito": [
-     "{A} soffia con tutti gli altri fino a vedere le stelle: deve sedersi."
-    ],
-    "male": [
-     "Soffiano tutti insieme, ma un razzo non è una candelina: resta dov'è, e {A} pure."
-    ]
-   },
-   "finale": [
-    "Tutti i vicini soffiano insieme sulla vela del razzetto: {A} prende il largo e arriva fino alla Terra.",
-    "I marziani hanno polmoni enormi: soffiano tutti insieme sulla vela e {A} vola fino a casa, sulla Terra!"
-   ]
-  },
-  "Il Tasto «Indietro»": {
-   "tag": "",
-   "silenzio": {
-    "ok": [
-     "{A} preme il tasto «Indietro» sulla radio: riparte l'ultima chiamata e la Terra risponde.",
-     "Col tasto «Indietro» {A} torna al canale di prima, dove qualcuno stava ancora ascoltando."
-    ],
-    "perde": [
-     "{A} preme il tasto «Indietro» venti volte finché il pulsante schizza via e sparisce."
-    ],
-    "ferito": [
-     "Il tasto «Indietro» è duro: {A} lo pigia col pollice fino a farsi un bollino rosso."
-    ],
-    "male": [
-     "Il tasto «Indietro» riporta {A} alla schermata con scritto «Marte». E lì resta."
-    ]
-   },
-   "partenza": {
-    "ok": [
-     "Il tasto «Indietro» sul computer del razzo ripesca la rotta giusta: {A} la salva subito.",
-     "{A} preme «Indietro» e il motore rifà la sequenza di avvio: stavolta parte la prima spia."
-    ],
-    "perde": [
-     "Il tasto «Indietro» di {A} si incastra: il computer rifà sempre la stessa cosa. Si butta."
-    ],
-    "ferito": [
-     "Premendo il tasto «Indietro» a occhi chiusi, {A} si dà un colpo al gomito."
-    ],
-    "male": [
-     "Il tasto «Indietro» cancella tutto il piano di volo: per rifarlo {A} resta su Marte anni."
-    ]
-   },
-   "finale": [
-    "{A} preme «Indietro» sul navigatore e il razzo ripercorre la strada dell'andata, fino a casa.",
-    "Il tasto «Indietro» fa rotta verso la Terra: {A} scende dove era partito, davanti al portone."
-   ]
-  },
   "La Corda Lanciata in Cielo": {
    "tag": "",
    "silenzio": {
@@ -8156,43 +4969,6 @@ window.SG_ASTA_MARTE = {
    "finale": [
     "Chiedendo indicazioni {A} trova un tassista marziano che va proprio a casa sua, sulla Terra.",
     "Chiedendo indicazioni, {A} trova una marziana che la sa lunga: navetta presa, si torna a casa."
-   ]
-  },
-  "Il Pallone Calciato Fortissimo": {
-   "tag": "",
-   "silenzio": {
-    "ok": [
-     "{A} calcia il pallone fortissimo: vola su Marte leggero e rimbalza su una sonda, che chiama.",
-     "Il pallone calciato fortissimo da {A} con un biglietto addosso finisce nella rete di una stazione."
-    ],
-    "perde": [
-     "Il pallone calciato fortissimo da {A} sparisce dietro un cratere: era l'ultimo."
-    ],
-    "ferito": [
-     "{A} calcia il pallone fortissimo ma prende il sasso accanto: alluce a palloncino."
-    ],
-    "male": [
-     "Il pallone calciato fortissimo fa il giro e torna a sbattere sulla base: {A} fa il portiere qui."
-    ]
-   },
-   "partenza": {
-    "ok": [
-     "Il pallone calciato fortissimo da {A} sblocca il portellone del razzo. Si apre!",
-     "{A} calcia il pallone fortissimo contro la leva lontana: clic, la leva scende. Funziona!"
-    ],
-    "perde": [
-     "Il pallone calciato fortissimo da {A} entra in orbita attorno a Marte. Resta solo il saluto."
-    ],
-    "ferito": [
-     "Calciando il pallone fortissimo, {A} finisce a terra con uno stiramento alla coscia."
-    ],
-    "male": [
-     "Il pallone calciato fortissimo rompe il vetro del razzo: {A} resta su Marte a cercare il vetraio."
-    ]
-   },
-   "finale": [
-    "Il pallone calciato fortissimo colpisce il tasto di un razzo, che si accende: {A} parte per la Terra.",
-    "Il pallone calciato fortissimo richiama un equipaggio tifoso: {A} torna a casa cantando."
    ]
   },
   "Antenna Parabolica Gigante": {
@@ -8539,7 +5315,7 @@ window.SG_ASTA_MARTE = {
      "{A} prova il clacson del razzo a due posti e il razzo si accende e se ne va da solo."
     ],
     "ferito": [
-     "Nel razzo a due posti {A} si siede sul cambio: cammina come un cowboy."
+     "Nel razzo a due posti {A} si siede sul cambio: cammina a gambe larghe fino a sera."
     ],
     "male": [
      "Il razzo a due posti vuole due piloti: {A} resta su Marte a tenere il secondo sedile."
@@ -8824,80 +5600,6 @@ window.SG_ASTA_MARTE = {
     "I segnali di fumo formano una freccia enorme: il razzo atterra accanto a {A} e si torna a casa."
    ]
   },
-  "Aquilone": {
-   "tag": "",
-   "silenzio": {
-    "ok": [
-     "{A} fa volare l'aquilone con una lucina in cima: da un satellite sembra una stella nuova.",
-     "L'aquilone di {A} porta su il biglietto, che finisce nel parabrezza di una sonda."
-    ],
-    "perde": [
-     "L'aquilone di {A} strappa il filo e se ne va oltre il cratere, col biglietto."
-    ],
-    "ferito": [
-     "Il filo dell'aquilone si arrotola intorno alle gambe di {A}: tutta la sera col passo da pinguino."
-    ],
-    "male": [
-     "Senza vento l'aquilone non si alza mai: {A} lo appende sopra il letto della base, che ormai è casa."
-    ]
-   },
-   "partenza": {
-    "ok": [
-     "L'aquilone mostra che il vento è giusto: {A} segna la data sul calendario.",
-     "{A} lega all'aquilone un cavetto e solleva un pezzo leggero fino al razzo. Che trovata!"
-    ],
-    "perde": [
-     "L'aquilone di {A} si impiglia in un satellite e parte con lui: bye bye."
-    ],
-    "ferito": [
-     "Lanciando l'aquilone controvento, {A} se lo prende sulla fronte: segno a forma di rombo."
-    ],
-    "male": [
-     "L'aquilone tira forte, ma non fino alla Terra: {A} resta su Marte a farlo volare."
-    ]
-   },
-   "finale": [
-    "L'aquilone gigante prende il vento solare e trascina {A} fino al parco di casa. Terra!",
-    "Un equipaggio insegue l'aquilone di {A}, atterra e dà un passaggio fino alla Terra."
-   ]
-  },
-  "Concerto di Tamburi": {
-   "tag": "r",
-   "silenzio": {
-    "ok": [
-     "{A} dà un concerto di tamburi sulle pentole: la sonda vicina trema e manda la registrazione.",
-     "Il concerto di tamburi di {A} fa vibrare l'antenna: la Terra sente ritmo e chiede il bis."
-    ],
-    "perde": [
-     "{A} ci dà così dentro col concerto di tamburi che le pentole si sfondano: fine della batteria."
-    ],
-    "ferito": [
-     "Dopo il concerto di tamburi, a {A} fischiano le orecchie come un bollitore."
-    ],
-    "male": [
-     "I marziani sequestrano i tamburi del concerto per schiamazzi: la Terra non sente e {A} resta qui."
-    ]
-   },
-   "partenza": {
-    "ok": [
-     "Il concerto di tamburi scuote la sabbia dal razzo e {A} trova il portellone libero.",
-     "{A} scandisce col concerto di tamburi i passi del collaudo: tutto parte al momento giusto."
-    ],
-    "perde": [
-     "Il concerto di tamburi fa crollare la rastrelliera e l'ultimo tamburo rotola via da {A}."
-    ],
-    "ferito": [
-     "Una bacchettata del concerto di tamburi scivola sul pollice di {A}: gonfio e blu."
-    ],
-    "male": [
-     "Il concerto di tamburi conquista i marziani: {A} deve dirigere la loro banda e resta su Marte."
-    ]
-   },
-   "finale": [
-    "Il concerto di tamburi si sente fino in orbita: un equipaggio scende a ballare e porta {A} a casa.",
-    "Il concerto di tamburi si sente fino a un razzo di passaggio: scende a vedere e riporta {A} sulla Terra."
-   ]
-  },
   "Fionda Gigante": {
    "tag": "",
    "silenzio": {
@@ -8970,43 +5672,6 @@ window.SG_ASTA_MARTE = {
    "finale": [
     "L'Agenzia risponde alla lettera con un razzo vero: {A} firma la ricevuta e torna sulla Terra.",
     "La lettera all'Agenzia Spaziale commuove tutto l'ufficio: mandano a prendere {A} in giornata."
-   ]
-  },
-  "Chiamata in Attesa": {
-   "tag": "",
-   "silenzio": {
-    "ok": [
-     "Dopo ore di chiamata in attesa, risponde un operatore e {A} dà l'indirizzo: Marte, base due.",
-     "La chiamata in attesa passa al numero cinque in coda: {A} sente la voce della Terra in fondo."
-    ],
-    "perde": [
-     "La chiamata in attesa si chiude da sola dopo nove ore e il credito di {A} è finito."
-    ],
-    "ferito": [
-     "La musichetta della chiamata in attesa è entrata in testa a {A}, che ora la canticchia anche dormendo."
-    ],
-    "male": [
-     "La chiamata in attesa dice «lei è il numero 40.000»: {A} si sistema sul divano, su Marte."
-    ]
-   },
-   "partenza": {
-    "ok": [
-     "Alla chiamata in attesa risponde il reparto lanci: {A} prenota il posto finestrino.",
-     "Il nastro della chiamata in attesa dice «prema 1 per tornare»: {A} preme e suona bene."
-    ],
-    "perde": [
-     "{A} sbaglia tasto nella chiamata in attesa e finisce ai reclami: cade la linea e non riprende più."
-    ],
-    "ferito": [
-     "Tenendo la chiamata in attesa con la spalla per ore, {A} ha il collo a virgola."
-    ],
-    "male": [
-     "La chiamata in attesa chiude con «richiami lunedì», ma qui un lunedì dura mesi: {A} resta su Marte."
-    ]
-   },
-   "finale": [
-    "Finalmente la chiamata in attesa passa a un umano, che manda il razzo: {A} torna a casa.",
-    "Il centralino si stufa di tenere {A} in chiamata in attesa e manda un razzo: si torna sulla Terra!"
    ]
   },
   "Razzo ad Acqua": {
@@ -9083,43 +5748,6 @@ window.SG_ASTA_MARTE = {
     "La meteora del passaggio attraversa il cielo di casa: {A} salta giù con l'ombrello aperto."
    ]
   },
-  "Selfie con la Terra": {
-   "tag": "",
-   "silenzio": {
-    "ok": [
-     "{A} scatta un selfie con la Terra sullo sfondo e lo invia: arrivano tre cuoricini e un «dove sei?».",
-     "Il selfie con la Terra di {A} fa il giro del mondo: all'Agenzia zoomano sulla targa della base."
-    ],
-    "perde": [
-     "{A} allunga il braccio per il selfie con la Terra e il telefono vola in un crepaccio."
-    ],
-    "ferito": [
-     "Per il selfie con la Terra {A} fa duecento sorrisi: mascelle bloccate."
-    ],
-    "male": [
-     "Al selfie con la Terra rispondono solo «bella foto»: nessuno capisce, e {A} resta su Marte."
-    ]
-   },
-   "partenza": {
-    "ok": [
-     "{A} guarda il selfie con la Terra e capisce da che parte puntare il razzo.",
-     "{A} posta il selfie con la Terra e un pilota commenta «passo giovedì, preparati»."
-    ],
-    "perde": [
-     "Nel fare il selfie con la Terra {A} fa cadere la memoria: l'unico contatto del pilota era lì."
-    ],
-    "ferito": [
-     "{A} si sporge per il selfie con la Terra e rotola nella sabbia: capelli rossi."
-    ],
-    "male": [
-     "Il selfie con la Terra prende cento cuoricini e zero razzi: {A} mette un filtro e resta su Marte."
-    ]
-   },
-   "finale": [
-    "Il selfie con la Terra diventa virale: un miliardario manda il razzo e {A} torna sulla Terra.",
-    "La mamma riconosce il selfie con la Terra e sveglia l'Agenzia: {A} rientra a casa."
-   ]
-  },
   "Pista di Atterraggio Dipinta": {
    "tag": "",
    "silenzio": {
@@ -9155,43 +5783,6 @@ window.SG_ASTA_MARTE = {
    "finale": [
     "Un equipaggio atterra preciso sulla pista di atterraggio dipinta e porta {A} sulla Terra.",
     "La pista di atterraggio dipinta accoglie il razzo come un tappeto: {A} sale e si parte per casa."
-   ]
-  },
-  "Festa per i Vicini": {
-   "tag": "r",
-   "silenzio": {
-    "ok": [
-     "{A} dà una festa per i vicini e uno porta la radio potente: tra un pasticcino e l'altro si chiama casa.",
-     "Alla festa per i vicini {A} conosce la marziana che lavora al centralino: la Terra risponde."
-    ],
-    "perde": [
-     "La festa per i vicini finisce con la base ko: {A} giura di non darne più."
-    ],
-    "ferito": [
-     "Alla festa per i vicini {A} balla il limbo sotto il tavolo: schiena a ponte."
-    ],
-    "male": [
-     "La festa per i vicini piace tanto che {A} deve darla ogni sabato: partire non si può più."
-    ]
-   },
-   "partenza": {
-    "ok": [
-     "Alla festa per i vicini un meccanico marziano aggiusta il portellone: {A} gli dà il bis di torta.",
-     "{A} raccoglie alla festa per i vicini una colletta: ci scappa il pieno."
-    ],
-    "perde": [
-     "Alla festa per i vicini qualcuno si porta via i pezzi del razzo come souvenir. {A} lascia perdere."
-    ],
-    "ferito": [
-     "Dopo la festa per i vicini {A} ha il singhiozzo da aranciata che non smette."
-    ],
-    "male": [
-     "La festa per i vicini dura fino a lunedì: {A} perde la finestra di lancio e resta su Marte."
-    ]
-   },
-   "finale": [
-    "Alla festa per i vicini c'è un pilota che ha un posto libero: {A} sale e si va sulla Terra!",
-    "Alla festa per i vicini i marziani salutano {A}, che sale sulla navetta per la Terra."
    ]
   },
   "Scivolo di Lancio": {
@@ -9303,80 +5894,6 @@ window.SG_ASTA_MARTE = {
    "finale": [
     "Col motorino volante carico di bagagli, {A} rientra sulla Terra e parcheggia sotto casa.",
     "Il motorino volante ruggisce e {A} arriva sulla Terra, col casco storto e il sorriso."
-   ]
-  },
-  "Girare un Film": {
-   "tag": "",
-   "silenzio": {
-    "ok": [
-     "{A} si mette a girare un film su Marte: il trailer arriva in TV e qualcuno chiama.",
-     "Girando un film di naufraghi spaziali, {A} finisce su un canale: la Terra crede sia tutto vero."
-    ],
-    "perde": [
-     "{A} finisce il nastro per girare un film e la telecamera si spegne: era l'ultima."
-    ],
-    "ferito": [
-     "Girando un film, {A} fa la scena della caduta per davvero: caviglia gonfia."
-    ],
-    "male": [
-     "Il film che {A} si mette a girare sembra finto: la Terra ride, nessuno parte e si resta su Marte."
-    ]
-   },
-   "partenza": {
-    "ok": [
-     "Per girare un film {A} affitta la navetta di un attore marziano: fa il giro di prova.",
-     "{A} decide di girare un film e il produttore, dalla Terra, manda i soldi del viaggio."
-    ],
-    "perde": [
-     "A girare un film {A} spende tutto il budget, razzo di scena compreso."
-    ],
-    "ferito": [
-     "Sul set, per girare un film, {A} si trucca da alieno e il verde non va più via."
-    ],
-    "male": [
-     "Per girare un film {A} resta a fare la comparsa dei marziani: contratto di dieci anni."
-    ]
-   },
-   "finale": [
-    "Il film di {A} vince un premio e la Terra manda a prendere tutta la troupe: si va a casa.",
-    "Girare un film funziona: il produttore spedisce un razzo e {A} torna sulla Terra con la pellicola."
-   ]
-  },
-  "Coro degli Astronauti": {
-   "tag": "r",
-   "silenzio": {
-    "ok": [
-     "{A} dirige il coro degli astronauti a squarciagola: la radio accesa lo fa sentire fin sulla Terra.",
-     "Il coro degli astronauti canta così forte che un satellite lo registra: {A} ha la parte del basso."
-    ],
-    "perde": [
-     "Il coro degli astronauti si scioglie per litigi sull'ultima strofa: {A} brucia gli spartiti."
-    ],
-    "ferito": [
-     "{A} prende la nota più alta del coro degli astronauti e perde la voce: resta uno squittio."
-    ],
-    "male": [
-     "Il coro degli astronauti piace ai marziani, che vogliono repliche ogni sera: {A} resta su Marte."
-    ]
-   },
-   "partenza": {
-    "ok": [
-     "Il coro degli astronauti canta mentre si spinge il razzo: {A} vede le ruote muoversi.",
-     "{A} porta il coro degli astronauti a fare serenata a un capitano: passaggio promesso."
-    ],
-    "perde": [
-     "Il coro degli astronauti canta tanto forte che spacca il vetro del razzo: {A} scioglie il coro."
-    ],
-    "ferito": [
-     "Dopo tre ore di coro degli astronauti, {A} ha il singhiozzo intonato."
-    ],
-    "male": [
-     "Il coro degli astronauti va in tournée sulla Terra: a custodire gli spartiti resta {A}."
-    ]
-   },
-   "finale": [
-    "La Terra sente il coro degli astronauti e manda un razzo: {A} canta per tutto il viaggio di ritorno.",
-    "Con il coro degli astronauti in diretta, {A} torna a casa tra i fan in aeroporto."
    ]
   },
   "Bicicletta a Razzo": {
@@ -9564,80 +6081,6 @@ window.SG_ASTA_MARTE = {
     "Un bambino raccoglie l'aeroplanino di carta, chiama la zia astronauta e {A} torna a casa."
    ]
   },
-  "Il Tappeto da Far Volare": {
-   "tag": "",
-   "silenzio": {
-    "ok": [
-     "{A} sventola il tappeto da far volare dal tetto: la polvere rossa si alza e un satellite guarda.",
-     "Sul tappeto da far volare {A} scrive il messaggio col gesso: un drone di passaggio lo fotografa."
-    ],
-    "perde": [
-     "{A} sbatte il tappeto da far volare e il vento se lo porta via, senza nessuno sopra."
-    ],
-    "ferito": [
-     "{A} si siede sul tappeto da far volare e starnutisce per la polvere accumulata."
-    ],
-    "male": [
-     "Il tappeto da far volare non si stacca da terra: {A} ci si stende sopra e si fa un pisolino di anni."
-    ]
-   },
-   "partenza": {
-    "ok": [
-     "{A} mette sotto il tappeto da far volare due ventole del rover: si alza di un dito!",
-     "Arrotolato come un sacco a pelo, il tappeto da far volare tiene al caldo i cavi di {A} fino al lancio."
-    ],
-    "perde": [
-     "Un marziano si innamora del tappeto da far volare e {A} glielo lascia in cambio di biscotti."
-    ],
-    "ferito": [
-     "{A} salta sul tappeto da far volare, che non vola: ginocchia sbucciate."
-    ],
-    "male": [
-     "Il tappeto da far volare non ne vuole sapere di volare: {A} lo mette in salotto e resta su Marte."
-    ]
-   },
-   "finale": [
-    "Contro ogni logica, il tappeto da far volare si impiglia al razzo di passaggio e porta {A} a casa.",
-    "Il tappeto da far volare, trainato da un cargo, scivola fino alla Terra: {A} scende sul balcone."
-   ]
-  },
-  "Il Reclamo all'Agenzia di Viaggi": {
-   "tag": "",
-   "silenzio": {
-    "ok": [
-     "{A} spedisce il reclamo all'agenzia di viaggi: per non pagare i danni rispondono in un attimo.",
-     "{A} spedisce da Marte il reclamo all'agenzia di viaggi: scatta subito l'ufficio emergenze."
-    ],
-    "perde": [
-     "L'agenzia di viaggi chiude i battenti: il reclamo di {A} non ha più nessuno che lo legga."
-    ],
-    "ferito": [
-     "Scrivendo il reclamo all'agenzia di viaggi, {A} si infiamma tanto che ha le orecchie bollenti."
-    ],
-    "male": [
-     "Al reclamo all'agenzia di viaggi rispondono con un buono per l'anno prossimo: {A} resta su Marte."
-    ]
-   },
-   "partenza": {
-    "ok": [
-     "Il reclamo all'agenzia di viaggi funziona: mandano a {A} un voucher per il ritorno.",
-     "{A} rilegge al telefono il reclamo all'agenzia di viaggi e l'impiegato cede: si controlla il volo."
-    ],
-    "perde": [
-     "L'agenzia rigetta il reclamo all'agenzia di viaggi: {A} ha firmato la clausola «niente rimborso»."
-    ],
-    "ferito": [
-     "A battere il reclamo all'agenzia di viaggi sulla tastiera, {A} si sloga l'indice."
-    ],
-    "male": [
-     "Il reclamo all'agenzia di viaggi passa di ufficio in ufficio: {A} aspetta la prossima missione."
-    ]
-   },
-   "finale": [
-    "Il reclamo all'agenzia di viaggi va in tribunale: per evitare guai mandano un razzo per {A}.",
-    "Il reclamo all'agenzia di viaggi è così furioso che per scusarsi mandano {A} a casa in prima classe."
-   ]
-  },
   "Fischiare con Due Dita": {
    "tag": "r",
    "silenzio": {
@@ -9673,43 +6116,6 @@ window.SG_ASTA_MARTE = {
    "finale": [
     "Un pilota sente {A} fischiare con due dita come un taxi, frena e dà un passaggio a casa.",
     "{A} fischia con due dita e un razzo si ferma come un taxi: «Dove la porto?». Sulla Terra!"
-   ]
-  },
-  "La Valigia Pronta sulla Porta": {
-   "tag": "",
-   "silenzio": {
-    "ok": [
-     "{A} lascia la valigia pronta sulla porta col nome sopra: una sonda la fotografa e la segnala.",
-     "Con la valigia pronta sulla porta, {A} fa capire al satellite che qui si vuole partire."
-    ],
-    "perde": [
-     "Il servizio rifiuti marziano si porta via la valigia pronta sulla porta di {A}: addio calzini."
-    ],
-    "ferito": [
-     "{A} inciampa nella valigia pronta sulla porta e atterra sul ginocchio: rosso come un pomodoro."
-    ],
-    "male": [
-     "La valigia è pronta sulla porta, ma non passa nessuno a prenderla: dopo un anno {A} rimette via i calzini."
-    ]
-   },
-   "partenza": {
-    "ok": [
-     "Un capitano nota la valigia pronta sulla porta e aggiunge {A} tra i passeggeri.",
-     "{A} tiene la valigia pronta sulla porta: quando passa un cargo, basta un minuto per caricarla."
-    ],
-    "perde": [
-     "{A} disfa la valigia pronta sulla porta per cercare un calzino e non la rifà più."
-    ],
-    "ferito": [
-     "Trascinando la valigia pronta sulla porta strapiena, {A} si stira il braccio."
-    ],
-    "male": [
-     "La valigia pronta sulla porta pesa troppo e il pilota dice di no: {A} la disfa, con calma."
-    ]
-   },
-   "finale": [
-    "Un razzo passa di lì, vede la valigia pronta sulla porta e fa salire {A} per la Terra.",
-    "Grazie alla valigia pronta sulla porta, {A} sale in due secondi sul razzo che torna a casa."
    ]
   },
   "Sbattere le Braccia": {
@@ -9786,154 +6192,6 @@ window.SG_ASTA_MARTE = {
     "Alla lettera a Babbo Natale risponde un pilota vestito di rosso: {A} sale e torna sulla Terra."
    ]
   },
-  "Il Monopattino a Spinta": {
-   "tag": "",
-   "silenzio": {
-    "ok": [
-     "{A} parte col monopattino a spinta e disegna la scritta HELP con le ruote nella sabbia.",
-     "Col monopattino a spinta {A} va fino alla base vicina, che ha la radio: la Terra risponde."
-    ],
-    "perde": [
-     "Il monopattino a spinta finisce nel cratere: {A} guarda il manubrio sparire."
-    ],
-    "ferito": [
-     "Col monopattino a spinta {A} prende una pietra e atterra sulle ginocchia."
-    ],
-    "male": [
-     "Col monopattino a spinta {A} arriva al bordo del cratere. La Terra è dopo la salita: niente da fare."
-    ]
-   },
-   "partenza": {
-    "ok": [
-     "Col monopattino a spinta e poca gravità, {A} salta fino al razzo e controlla i pannelli.",
-     "{A} usa il monopattino a spinta per portare il carburante alla rampa in tre viaggi."
-    ],
-    "perde": [
-     "Il monopattino a spinta si spezza sotto il peso del bidone portato da {A}."
-    ],
-    "ferito": [
-     "{A} spinge il monopattino a spinta sempre con la stessa gamba: polpaccio duro come un melone."
-    ],
-    "male": [
-     "Il monopattino a spinta non vola neanche in discesa: {A} ormai ci va a fare la spesa, su Marte."
-    ]
-   },
-   "finale": [
-    "Col monopattino a spinta {A} prende la rincorsa, salta su un razzo e rientra sulla Terra.",
-    "Il monopattino a spinta porta {A} fino alla navetta in partenza, appena in tempo: casa!"
-   ]
-  },
-  "La Bandierina": {
-   "tag": "",
-   "silenzio": {
-    "ok": [
-     "{A} agita la bandierina dal tetto: una sonda la ingrandisce e legge «siamo qui».",
-     "La bandierina di {A} è fosforescente e di notte attira lo sguardo di un astronomo."
-    ],
-    "perde": [
-     "La bandierina di {A} si spezza e il pezzo di stoffa finisce nel filtro dell'aria."
-    ],
-    "ferito": [
-     "{A} agita la bandierina per ore e adesso ha il gomito che scricchiola."
-    ],
-    "male": [
-     "La bandierina è così piccola che dalla Terra la prendono per un granello: {A} resta su Marte."
-    ]
-   },
-   "partenza": {
-    "ok": [
-     "{A} usa la bandierina per dare il via al collaudo: il motore risponde subito.",
-     "Un pilota di passaggio scambia la bandierina per un semaforo: inchioda e saluta {A}."
-    ],
-    "perde": [
-     "La bandierina scappa col vento e si infila sotto un sasso enorme: {A} rinuncia."
-    ],
-    "ferito": [
-     "{A} si infila la bandierina nel naso mentre si gira: starnuti a catena."
-    ],
-    "male": [
-     "La bandierina dà il via, ma non c'è nessun razzo che parta: {A} la rimette nel cassetto."
-    ]
-   },
-   "finale": [
-    "Un equipaggio vede la bandierina di {A}, scende e offre un passaggio fino alla Terra.",
-    "La bandierina sventola forte e un razzo di ritorno si ferma: {A} sale e va a casa."
-   ]
-  },
-  "Chiudere gli Occhi Fortissimo": {
-   "tag": "",
-   "silenzio": {
-    "ok": [
-     "{A} chiude gli occhi fortissimo per concentrarsi e sente un fruscio nelle cuffie: è la Terra che chiama!",
-     "La luce acceca lo schermo della radio: {A} chiude gli occhi fortissimo, ascolta e capisce il messaggio."
-    ],
-    "perde": [
-     "{A} chiude gli occhi fortissimo, si addormenta e la Terra chiama proprio allora. Occasione andata."
-    ],
-    "ferito": [
-     "{A} chiude gli occhi fortissimo tutto il giorno, sperando in un segnale: ora le palpebre tremano da sole."
-    ],
-    "male": [
-     "{A} chiude gli occhi fortissimo e si vede già a casa. Li riapre: sabbia rossa, vicini verdi. Marte."
-    ]
-   },
-   "partenza": {
-    "ok": [
-     "Al conto alla rovescia {A} ha paura e chiude gli occhi fortissimo: così preme il tasto senza tremare.",
-     "Tutti litigano su quale leva tirare: {A} chiude gli occhi fortissimo e sceglie a caso. Era quella buona!"
-    ],
-    "perde": [
-     "{A} chiude gli occhi fortissimo e tira la leva del razzo: resta in mano. Meglio tenerli aperti."
-    ],
-    "ferito": [
-     "{A} chiude gli occhi fortissimo mentre sale sul razzo e centra il portello: fronte gonfia."
-    ],
-    "male": [
-     "{A} chiude gli occhi fortissimo per la partenza. Li riapre: il razzo è partito, e nessuno ha osato disturbare."
-    ]
-   },
-   "finale": [
-    "{A} chiude gli occhi fortissimo al decollo, per la paura, e li riapre quando si ferma: giardino di casa!",
-    "{A} chiude gli occhi fortissimo e tira una leva a caso: li riapre sopra il tetto di casa. Era quella giusta!"
-   ]
-  },
-  "Il Biglietto di Ritorno": {
-   "tag": "",
-   "silenzio": {
-    "ok": [
-     "{A} trova il numero stampato sul biglietto di ritorno: chiama e la Terra risponde.",
-     "Il biglietto di ritorno ha un codice: {A} lo manda via radio e l'ufficio lo riconosce."
-    ],
-    "perde": [
-     "{A} usa il biglietto di ritorno come segnalibro e il libro finisce nel camino."
-    ],
-    "ferito": [
-     "{A} stringe il biglietto di ritorno tutta la notte e si sveglia con la mano rattrappita."
-    ],
-    "male": [
-     "Il biglietto di ritorno è scaduto ieri: {A} lo incornicia e lo appende in cucina, su Marte."
-    ]
-   },
-   "partenza": {
-    "ok": [
-     "Con il biglietto di ritorno {A} fa il check-in online: posto 12B, confermato.",
-     "{A} mostra il biglietto di ritorno a un autista di razzi: «va bene, passo giovedì»."
-    ],
-    "perde": [
-     "Il biglietto di ritorno vola nel ventilatore e torna in coriandoli a {A}."
-    ],
-    "ferito": [
-     "{A} si taglia il dito col bordo del biglietto di ritorno."
-    ],
-    "male": [
-     "Il biglietto di ritorno vale dal 2090: {A} segna la data sul muro e mette su l'orto."
-    ]
-   },
-   "finale": [
-    "Alla fine arriva il volo: {A} mostra il biglietto di ritorno, sale e scende sulla Terra.",
-    "Il biglietto di ritorno è buono davvero: {A} si addormenta a bordo e si sveglia a casa."
-   ]
-  },
   "Le Scarpe con le Molle": {
    "tag": "",
    "silenzio": {
@@ -9969,43 +6227,6 @@ window.SG_ASTA_MARTE = {
    "finale": [
     "Un balzo perfetto con le scarpe con le molle porta {A} dentro il razzo che va a casa.",
     "Con le scarpe con le molle {A} salta fino in orbita, aggancia la navetta e scende sulla Terra."
-   ]
-  },
-  "La Lavatrice che Vibra": {
-   "tag": "r",
-   "silenzio": {
-    "ok": [
-     "{A} avvia la lavatrice che vibra al massimo: il tremore fa suonare l'antenna e qualcuno risponde.",
-     "La lavatrice che vibra fa rumore fino al satellite: {A} la riempie di scarpe per farsi sentire."
-    ],
-    "perde": [
-     "La lavatrice che vibra cammina da sola fino al dirupo e cade: {A} saluta il bucato."
-    ],
-    "ferito": [
-     "{A} si appoggia alla lavatrice che vibra e parla a scatti per un'ora."
-    ],
-    "male": [
-     "La lavatrice che vibra fa solo arrabbiare il condominio: {A} stende i panni e resta su Marte."
-    ]
-   },
-   "partenza": {
-    "ok": [
-     "La lavatrice che vibra scuote la sabbia dal motore: {A} vede le spie accendersi.",
-     "La lavatrice che vibra, messa sotto il razzo, lo libera dalla sabbia: {A} batte le mani."
-    ],
-    "perde": [
-     "La lavatrice che vibra si rompe al centrifugo: {A} trova il cestello sul tetto."
-    ],
-    "ferito": [
-     "{A} si siede sulla lavatrice che vibra per tenerla ferma: sedere intorpidito."
-    ],
-    "male": [
-     "La lavatrice che vibra va fortissimo, ma resta sul posto: e anche {A}."
-    ]
-   },
-   "finale": [
-    "La lavatrice che vibra si fa sentire fino in orbita: scende un equipaggio e riporta {A} a casa.",
-    "La lavatrice che vibra spinge il razzo oltre la sabbia e {A} parte per la Terra col bucato pulito."
    ]
   },
   "Serra di Pomodori": {
@@ -10507,7 +6728,7 @@ window.SG_ASTA_MARTE = {
    "tag": "",
    "tempesta": {
     "ok": [
-     "La sabbia copre le finestre, ma la zuppa di lenticchie copre la noia: {A} è lo chef della tempesta.",
+     "La sabbia copre le finestre, ma la zuppa di lenticchie copre la noia: {A} apre la cucina della tempesta.",
      "Le lenticchie portano fortuna: {A} le serve a tutti e la tempesta si stanca un giorno prima."
     ],
     "perde": [
@@ -11328,39 +7549,6 @@ window.SG_ASTA_MARTE = {
     ]
    }
   },
-  "Riso del Matrimonio": {
-   "tag": "",
-   "tempesta": {
-    "ok": [
-     "La tempesta mette tristezza: {A} organizza un finto matrimonio e lancia il riso. Che festa!",
-     "Chiusi dentro, {A} cuoce il riso raccolto dal tappeto: una cena da sposi per tutta la base."
-    ],
-    "perde": [
-     "La porta si spalanca nella bufera: il riso di {A} vola via come dietro a due sposi."
-    ],
-    "ferito": [
-     "Nella tempesta {A} scivola sul riso sparso: atterraggio goffo e anca dolorante."
-    ],
-    "male": [
-     "{A} raccoglie il riso caduto, chicco per chicco: finisce tra un anno e il razzo parte senza."
-    ]
-   },
-   "notte": {
-    "ok": [
-     "Nel gelo {A} riempie un calzino di riso scaldato: la boule più elegante del pianeta.",
-     "La notte è gelida: {A} fa una minestrina di riso per la coppia della stanza accanto."
-    ],
-    "perde": [
-     "Il riso di {A} gela nel sacchetto: un bel blocco bianco che finisce buttato con la pala."
-    ],
-    "ferito": [
-     "Al freddo {A} sgranocchia riso crudo per passare il tempo: mascella stanca."
-    ],
-    "male": [
-     "Nel gelo {A} aspetta che il riso crudo si cuocia da solo: la pazienza c'è, il razzo no."
-    ]
-   }
-  },
   "Croccantini per Gatti": {
    "tag": "",
    "tempesta": {
@@ -11391,39 +7579,6 @@ window.SG_ASTA_MARTE = {
     ],
     "male": [
      "Nel gelo {A} accoglie i gatti della base: con venti code sulle ginocchia non si parte."
-    ]
-   }
-  },
-  "Torta di Fango": {
-   "tag": "",
-   "tempesta": {
-    "ok": [
-     "La tempesta soffia e {A} fa torte di fango rosso per la mostra d'arte della base.",
-     "Chiusi dentro, {A} stende la torta di fango nelle fessure: la sabbia non entra più."
-    ],
-    "perde": [
-     "Il caldo della base nella bufera cuoce la torta di {A}: si sbriciola e finisce nella scopa."
-    ],
-    "ferito": [
-     "Nella tempesta {A} assaggia la torta di fango per scherzo: denti color mattone."
-    ],
-    "male": [
-     "Dopo la tempesta i marziani comprano le torte di fango come opere: {A} resta per la mostra."
-    ]
-   },
-   "notte": {
-    "ok": [
-     "Nel gelo {A} scalda la torta di fango e la mette ai piedi del letto: borsa dell'acqua calda rossa.",
-     "La notte è gelida: {A} si fa una maschera di fango tiepido e si sveglia splendente."
-    ],
-    "perde": [
-     "Il gelo trasforma la torta di {A} in un mattone: cade, va in cento cocci e finisce nella paletta."
-    ],
-    "ferito": [
-     "Al freddo {A} si addormenta sulla torta di fango: un calco rosso sulla guancia."
-    ],
-    "male": [
-     "{A} decide di scolpire la torta di fango gelata: la statua è a metà quando il razzo decolla."
     ]
    }
   },
@@ -11460,72 +7615,6 @@ window.SG_ASTA_MARTE = {
     ]
    }
   },
-  "Buono Pasto": {
-   "tag": "",
-   "tempesta": {
-    "ok": [
-     "La tempesta chiude tutti: {A} scambia il buono pasto con una minestra del vicino. Affare fatto!",
-     "Chiusi dentro, {A} infila il buono pasto nello spiffero: la sabbia non passa più."
-    ],
-    "perde": [
-     "La porta si apre di colpo: il buono pasto di {A} vola nella tempesta in cerca di un ristorante."
-    ],
-    "ferito": [
-     "Nella bufera {A} legge il buono pasto cento volte per ammazzare il tempo: vista appannata."
-    ],
-    "male": [
-     "Dopo la tempesta {A} scopre che il buono vale solo su Marte: prima lo spende, poi si vedrà."
-    ]
-   },
-   "notte": {
-    "ok": [
-     "Nel gelo il vicino accetta il buono pasto in cambio di una zuppa bollente: {A} si riscalda.",
-     "La notte è gelida: {A} paga col buono un posto accanto alla stufa dei marziani."
-    ],
-    "perde": [
-     "Al freddo {A} brucia il buono pasto per scaldarsi: un secondo di calduccio, e basta."
-    ],
-    "ferito": [
-     "Nel gelo {A} stringe il buono pasto coi guanti bagnati: dita attaccate alla carta."
-    ],
-    "male": [
-     "Nella notte gelida {A} fa la coda alla mensa col buono: la mensa apre tra un anno."
-    ]
-   }
-  },
-  "Volantino della Pizzeria": {
-   "tag": "",
-   "tempesta": {
-    "ok": [
-     "La tempesta fa fame: {A} legge il menù del volantino ad alta voce e tutti cenano di fantasia.",
-     "Chiusi dentro, {A} piega il volantino in una barchetta: regate nel catino per tutta la bufera."
-    ],
-    "perde": [
-     "Uno spiffero della tempesta sfila il volantino a {A}: la pizzeria ormai è solo un ricordo."
-    ],
-    "ferito": [
-     "Nella bufera {A} lecca la foto della margherita per la fame: lingua color carta."
-    ],
-    "male": [
-     "Dopo la tempesta {A} chiama il numero del volantino e aspetta la consegna: sono lenti."
-    ]
-   },
-   "notte": {
-    "ok": [
-     "Nel gelo {A} infila il volantino nel calzino: un isolante che profuma di mozzarella.",
-     "La notte è gelida: {A} racconta le pizze del volantino come favole e tutti sognano il forno."
-    ],
-    "perde": [
-     "Per scaldarsi {A} accende il fuoco col volantino: un secondo di fiamma e addio pizze."
-    ],
-    "ferito": [
-     "Al freddo {A} si addormenta col volantino sul naso: si sveglia con la scritta «capricciosa»."
-    ],
-    "male": [
-     "Nella notte gelida {A} giura di non partire senza pizza: la pizzeria riapre a primavera marziana."
-    ]
-   }
-  },
   "Aranciata Sgasata": {
    "tag": "",
    "tempesta": {
@@ -11556,39 +7645,6 @@ window.SG_ASTA_MARTE = {
     ],
     "male": [
      "Nella notte gelida {A} aspetta davanti alla bottiglia il ritorno delle bollicine: intanto parte il razzo."
-    ]
-   }
-  },
-  "Carbone della Befana": {
-   "tag": "",
-   "tempesta": {
-    "ok": [
-     "La tempesta spegne tutti gli schermi: {A} disegna sui muri col carbone dolce e apre una mostra.",
-     "Chiusi dentro, {A} sgranocchia carbone di zucchero: nero sui denti, ma la base ride."
-    ],
-    "perde": [
-     "La sabbia della bufera seppellisce il sacchetto di {A}: di carbone dolce, più nessuna traccia."
-    ],
-    "ferito": [
-     "Nella tempesta {A} mangia tutto il carbone: lingua nera e mal di pancia."
-    ],
-    "male": [
-     "Dopo la tempesta i marziani vogliono sapere cos'è la Befana: {A} resta a spiegarlo, per anni."
-    ]
-   },
-   "notte": {
-    "ok": [
-     "Nel gelo {A} mette il carbone di zucchero sulla stufa: profumo di caramello e sorrisi.",
-     "La notte è gelida: {A} porta una fetta di carbone dolce a chi sta male e scalda l'umore."
-    ],
-    "perde": [
-     "Il gelo rompe il carbone in mille pezzetti e {A} ne ritrova solo polvere nera."
-    ],
-    "ferito": [
-     "Nel gelo {A} dorme col carbone dolce in tasca: al risveglio ha le mani e il pigiama neri."
-    ],
-    "male": [
-     "Nella notte gelida {A} appende la calza col carbone e aspetta la Befana: passa dopo il decollo."
     ]
    }
   },
@@ -11853,39 +7909,6 @@ window.SG_ASTA_MARTE = {
     ],
     "male": [
      "Il minestrone di {A} cuoce a fiamma minima nel gelo: sarà pronto fra un anno, e lo aspetta."
-    ]
-   }
-  },
-  "Forno per il Pane": {
-   "tag": "",
-   "tempesta": {
-    "ok": [
-     "La tempesta ulula, il forno lavora: {A} sforna pane caldo e la base fa la fila in ciabatte.",
-     "Chiusi dentro, {A} impasta panini a forma di razzo e ognuno porta a casa il suo."
-    ],
-    "perde": [
-     "La sabbia della tempesta intasa il forno di {A}: fumo grigio, e da oggi non scalda più."
-    ],
-    "ferito": [
-     "Nella bufera {A} infila la mano nel forno senza presina: dito bollito."
-    ],
-    "male": [
-     "Dopo la tempesta i marziani vogliono il pane di {A} ogni mattina: con un forno così non si parte."
-    ]
-   },
-   "notte": {
-    "ok": [
-     "Nel gelo il forno è il salotto: {A} accende e tutti ci si mettono attorno con le coperte.",
-     "La notte è gelida: {A} regala pagnotte calde da tenere sotto il maglione."
-    ],
-    "perde": [
-     "Il gelo spacca lo sportello del forno di {A}: il pane resta crudo e il forno va in soffitta."
-    ],
-    "ferito": [
-     "Al freddo {A} si addormenta col forno aperto: faccia color crosta e sopracciglia arruffate."
-    ],
-    "male": [
-     "Nel gelo {A} deve tenere vivo il lievito madre, che ha bisogno di cure per anni: non parte."
     ]
    }
   },
@@ -13044,39 +9067,6 @@ window.SG_ASTA_MARTE = {
     ]
    }
   },
-  "Bomboniera coi Confetti": {
-   "tag": "",
-   "tempesta": {
-    "ok": [
-     "La tempesta fa paura: {A} distribuisce un confetto a testa e la base festeggia come a un matrimonio.",
-     "Chiusi dentro, {A} usa i confetti come pedine della dama e li mangia alla fine."
-    ],
-    "perde": [
-     "Uno scossone della tempesta frantuma la bomboniera di {A}: confetti in ogni buco."
-    ],
-    "ferito": [
-     "Nella bufera {A} rompe un confetto coi denti davanti: un dente dice addio alla forma."
-    ],
-    "male": [
-     "Dopo la tempesta {A} organizza coi confetti un matrimonio marziano: i preparativi durano anni."
-    ]
-   },
-   "notte": {
-    "ok": [
-     "Nel gelo {A} scioglie un confetto in bocca piano piano: un po' di festa nel buio.",
-     "La notte è gelida: {A} regala un confetto a chi trema e la promessa di una festa al ritorno."
-    ],
-    "perde": [
-     "Il gelo incolla i confetti di {A} al velo: strappando resta solo il nastrino."
-    ],
-    "ferito": [
-     "Al freddo {A} mangia cinque confetti: brividi di zucchero e mal di pancia."
-    ],
-    "male": [
-     "Nella notte {A} giura di finire i confetti solo alle nozze d'oro: per ora niente razzo, si aspetta."
-    ]
-   }
-  },
   "Barattolo Vuoto": {
    "tag": "",
    "tempesta": {
@@ -13107,72 +9097,6 @@ window.SG_ASTA_MARTE = {
     ],
     "male": [
      "Nel gelo {A} si addormenta col barattolo come cuscino e il razzo parte mentre russa."
-    ]
-   }
-  },
-  "Libro di Ricette": {
-   "tag": "",
-   "tempesta": {
-    "ok": [
-     "La tempesta fa fame: {A} legge ad alta voce la torta di mele e tutti la sentono in bocca.",
-     "Chiusi dentro, {A} legge a tutti la ricetta della pizza facendo le voci: la fame diventa risate."
-    ],
-    "perde": [
-     "La bufera spalanca il portellone: le pagine di {A} volano sul cratere come gabbiani."
-    ],
-    "ferito": [
-     "Nella bufera {A} legge ricette di cibi che non ha: la pancia brontola fino a far male."
-    ],
-    "male": [
-     "Dopo la tempesta {A} decide di provare tutte le ricette del libro, una al mese: sono cinquecento."
-    ]
-   },
-   "notte": {
-    "ok": [
-     "Nel gelo {A} infila le pagine del libro nella porta: lo spiffero sparisce e restano le ricette.",
-     "La notte è gelida: {A} legge la ricetta del brodo caldo e i vicini la trasformano in realtà."
-    ],
-    "perde": [
-     "Per scaldarsi {A} brucia il capitolo degli antipasti, poi i primi, poi il resto."
-    ],
-    "ferito": [
-     "Al freddo {A} si addormenta col libro sulla faccia: si sveglia col naso schiacciato."
-    ],
-    "male": [
-     "Nella notte {A} si mette a scrivere le ricette marziane: al decollo è ancora agli antipasti."
-    ]
-   }
-  },
-  "Scatola di Stuzzicadenti": {
-   "tag": "",
-   "tempesta": {
-    "ok": [
-     "La tempesta annoia: {A} costruisce una torre di stuzzicadenti e tutta la base trattiene il fiato.",
-     "Chiusi dentro, {A} gioca a Shanghai con gli stuzzicadenti: il vincitore lava i piatti."
-    ],
-    "perde": [
-     "Uno scossone della tempesta rovescia la scatola di {A}: stecchini per tutto il pavimento, persi."
-    ],
-    "ferito": [
-     "Nella bufera {A} si siede su uno stuzzicadenti sfuggito: salto da record."
-    ],
-    "male": [
-     "Dopo la tempesta {A} comincia un modello del razzo con gli stuzzicadenti: ci vuole un anno."
-    ]
-   },
-   "notte": {
-    "ok": [
-     "Nel gelo {A} incastra gli stuzzicadenti nella finestra che sbatte: silenzio e niente spiffero.",
-     "La notte è gelida: {A} infila bocconi caldi sugli stecchini e fa spiedini per tutta la base."
-    ],
-    "perde": [
-     "Per scaldarsi {A} brucia gli stuzzicadenti uno a uno: un fuocherello di un minuto."
-    ],
-    "ferito": [
-     "Al freddo {A} tiene uno stuzzicadenti in bocca e si addormenta: labbro punto."
-    ],
-    "male": [
-     "Nella notte {A} si mette a contare gli stuzzicadenti e perde sempre il conto: intanto parte il razzo."
     ]
    }
   },
@@ -13307,6 +9231,3583 @@ window.SG_ASTA_MARTE = {
      "Nella notte gelida {A} aspetta che il torrone si ammorbidisca da solo: passa prima il razzo."
     ]
    }
+  },
+  "Campionessa di Orientamento": {
+   "tag": "",
+   "ossigeno": {
+    "ok": [
+     "Il tubo dell'aria perde chissà dove: la campionessa segue la polvere, lo riattacca e {A} fa un sospirone.",
+     "Finisce l'aria e la campionessa trova al volo il ripostiglio delle bombole: {A} torna in gran forma. ¦ Terza porta a sinistra."
+    ],
+    "scappa": [
+     "La campionessa riaggiusta l'aria, poi parte a piedi per mappare tutto Marte: {A} vede solo le impronte."
+    ],
+    "ferito": [
+     "In cerca d'aria la campionessa fa correre {A} carponi nei cunicoli: ginocchia rosse come il pianeta."
+    ],
+    "male": [
+     "La scorciatoia della campionessa per trovare aria dura tre giorni: {A} arriva al razzo e c'è solo la rampa."
+    ]
+   },
+   "marziani": {
+    "ok": [
+     "Bussano marziani che si sono persi: la campionessa disegna la strada di casa e loro portano dolci a {A}.",
+     "I marziani cercano il gattino sparito e la campionessa lo trova in dieci minuti: festa grande per {A}."
+    ],
+    "scappa": [
+     "I marziani hanno perso le chiavi da un secolo: la campionessa parte a cercarle e {A} resta a fare il tè."
+    ],
+    "ferito": [
+     "I marziani chiedono la strada: la campionessa srotola di scatto la mappa e centra il naso di {A}."
+    ],
+    "male": [
+     "La campionessa indica ai marziani il razzo come parcheggio: ci si stabiliscono in venti e {A} non parte più."
+    ]
+   }
+  },
+  "Soccorritore del Deserto": {
+   "tag": "",
+   "ossigeno": {
+    "ok": [
+     "L'aria manca: il soccorritore stende {A} all'ombra del tavolo, apre la bombola d'emergenza e via il capogiro.",
+     "Il soccorritore avvolge la pompa dell'aria nel telo termico, e la pompa riprende a soffiare caldo su {A}."
+    ],
+    "scappa": [
+     "Sistemata l'aria, il soccorritore parte per salvare i dispersi del polo: a {A} lascia un cerotto."
+    ],
+    "ferito": [
+     "Per il fiato corto il soccorritore impacchetta {A} nella coperta dorata: esce con la faccia a peperone."
+    ],
+    "male": [
+     "Il soccorritore vieta a {A} ogni viaggio finché l'aria fa i capricci: il razzo parte con un posto vuoto."
+    ]
+   },
+   "marziani": {
+    "ok": [
+     "I marziani arrivano assetati dal deserto: il soccorritore offre la borraccia e loro adorano {A}.",
+     "Alla porta un marziano con l'antenna storta: il soccorritore la stecca e {A} riceve un cesto di funghi blu."
+    ],
+    "scappa": [
+     "I marziani si perdono sempre tra le dune: il soccorritore va a lavorare da loro e {A} eredita la coperta."
+    ],
+    "ferito": [
+     "Il soccorritore mostra ai marziani come si porta un infortunato, con {A} a fare da sacco: giramento di testa."
+    ],
+    "male": [
+     "Il soccorritore presta ai marziani l'unica tanica di carburante: {A} disfa lo zaino, qui si resta."
+    ]
+   }
+  },
+  "Vulcanologa": {
+   "tag": "",
+   "ossigeno": {
+    "ok": [
+     "Il tubo dell'aria fa «glub» come un cratere: la vulcanologa lo stappa e {A} si gode la brezza.",
+     "Senza aria, la vulcanologa tira fuori le maschere da cratere: {A} respira profumato di zolfo e sta benone."
+    ],
+    "scappa": [
+     "La vulcanologa ripara l'aria, vede fumare un vulcano e scappa a studiarlo: {A} sventola un fazzoletto."
+    ],
+    "ferito": [
+     "La vulcanologa scalda il tubo gelato col suo fornellino: l'aria torna, ma {A} resta senza sopracciglia."
+    ],
+    "male": [
+     "La vulcanologa vede fumare un cratere e vieta ogni decollo per dieci anni: {A} si mette le pantofole."
+    ]
+   },
+   "marziani": {
+    "ok": [
+     "I marziani vengono a chiedere se il vulcano è pericoloso: la vulcanologa li rassicura e {A} ha una torta.",
+     "I marziani hanno sempre i piedi freddi: la vulcanologa regala un sasso di lava e loro un dolce a {A}."
+    ],
+    "scappa": [
+     "I marziani abitano sul cratere: la vulcanologa si presenta con la valigia già fatta. A {A} lascia un sasso."
+    ],
+    "ferito": [
+     "Per stupire i marziani la vulcanologa fa un'eruzione col bicarbonato: {A} ha i capelli di schiuma."
+    ],
+    "male": [
+     "La vulcanologa racconta ai marziani di lave ed eruzioni: parlano tre anni e {A} perde il razzo ad ascoltare."
+    ]
+   }
+  },
+  "Paracadutista": {
+   "tag": "r",
+   "ossigeno": {
+    "ok": [
+     "Il paracadutista usa il telo come un mantice: folate fresche e capelli di {A} al vento.",
+     "Manca l'aria: il paracadutista tira fuori dallo zaino la bombola di riserva e {A} sta bene. ¦ Sempre due!"
+    ],
+    "scappa": [
+     "Sistemata l'aria, il paracadutista trova un burrone altissimo: si butta, e a {A} arriva una cartolina."
+    ],
+    "ferito": [
+     "Il paracadutista apre il paracadute dentro la base per far vento: {A} finisce incartato e starnutisce."
+    ],
+    "male": [
+     "In cerca d'aria il paracadutista si lancia con {A} da una duna: atterrano lontanissimo, a razzo partito."
+    ]
+   },
+   "marziani": {
+    "ok": [
+     "Bussano i marziani e il paracadutista piomba dal soffitto urlando «Benvenuti!»: ridono e invitano {A}.",
+     "I marziani chiedono di provare il paracadute: volano dal tetto felici e portano a {A} un dolce al muschio."
+    ],
+    "scappa": [
+     "Al campionato marziano manca un istruttore: il paracadutista salta nel furgoncino, {A} resta col telo."
+    ],
+    "ferito": [
+     "Il paracadutista mostra ai marziani l'atterraggio perfetto proprio sui piedi di {A}. Ahi, le dita!"
+    ],
+    "male": [
+     "Il paracadutista cuce tende ai marziani col rivestimento del razzo: {A} resta a fare le asole."
+    ]
+   }
+  },
+  "Scimmia Astronauta": {
+   "tag": "r",
+   "ossigeno": {
+    "ok": [
+     "La macchina dell'aria si spegne: la scimmia prende a calcetti il tasto giusto e {A} ringrazia con una banana.",
+     "La scimmia si arrampica nel condotto, stappa il calzino che lo chiudeva e {A} respira come in un bosco."
+    ],
+    "scappa": [
+     "La scimmia ripara l'aria, poi salta in una navetta marziana: {A} la vede fare ciao con la buccia."
+    ],
+    "ferito": [
+     "Per dare aria a {A} la scimmia sventola una buccia di banana e la stampa sul naso: è gonfio e giallo."
+    ],
+    "male": [
+     "La scimmia schiaccia tutti i tasti per trovare quello dell'aria: parte il razzo, vuoto, senza {A}."
+    ]
+   },
+   "marziani": {
+    "ok": [
+     "I marziani bussano e la scimmia fa la verticale col tè in mano: impazziscono e adorano {A}.",
+     "La scimmia spulcia con cura un marziano: lui scoppia a ridere e regala a {A} una crema di bacche."
+    ],
+    "scappa": [
+     "Un albero di banane viola in giardino: la scimmia sceglie i marziani e a {A} lascia le bucce."
+    ],
+    "ferito": [
+     "La scimmia saluta i marziani tirando i capelli a {A} come una campanella: testa dolorante."
+    ],
+    "male": [
+     "La scimmia fa il trucco delle chiavi ai marziani: sparisce la chiave del razzo e {A} resta a terra."
+    ]
+   }
+  },
+  "Esperta di Serre": {
+   "tag": "",
+   "ossigeno": {
+    "ok": [
+     "L'aria manca e l'esperta porta dentro venti piantine: {A} si ritrova in un bosco profumato.",
+     "Manca l'aria: l'esperta mette {A} a sedere tra i basilici, e torna un bel colorito. ¦ Che profumo."
+    ],
+    "scappa": [
+     "Rimessa l'aria, l'esperta fa lo zaino di semi per la base vicina e a {A} affida un basilico."
+    ],
+    "ferito": [
+     "Per fare aria l'esperta riempie la stanza di felci: {A} ha gli starnuti a raffica."
+    ],
+    "male": [
+     "L'esperta attacca le lampade delle piante alla batteria del razzo: insalata splendida, {A} non decolla."
+    ]
+   },
+   "marziani": {
+    "ok": [
+     "I marziani arrivano con un cactus moribondo: l'esperta lo salva e loro portano la cena a {A}.",
+     "Bussano i marziani: l'esperta offre un rametto di menta e li conquista. {A} fa amicizia con tutta la via."
+    ],
+    "scappa": [
+     "I marziani hanno un orto immenso: l'esperta ci si trasferisce per sempre e a {A} lascia l'annaffiatoio."
+    ],
+    "ferito": [
+     "L'esperta fa assaggiare ai marziani un peperoncino usando {A} come cavia: lingua in fiamme."
+    ],
+    "male": [
+     "L'esperta regala ai marziani un seme speciale: lo coltivano sopra il razzo e {A} non può più partire."
+    ]
+   }
+  },
+  "Alpinista degli Ottomila": {
+   "tag": "",
+   "ossigeno": {
+    "ok": [
+     "La macchina dell'aria si ferma: l'alpinista tira fuori le bombole da vetta e {A} respira come in pianura.",
+     "L'alpinista insegna a {A} il respiro d'alta quota, con calma ripara la pompa e il capogiro sparisce. ¦ Passo dopo passo."
+    ],
+    "scappa": [
+     "Sistemata l'aria, l'alpinista vede il monte più alto di Marte e parte: a {A} resta un nodo di corda."
+    ],
+    "ferito": [
+     "L'alpinista lega {A} in cordata per cercare l'aria: a ogni passo uno strattone, fianchi a righe."
+    ],
+    "male": [
+     "L'alpinista porta {A} in cima per trovare aria fina: la discesa dura un mese e il razzo è già volato."
+    ]
+   },
+   "marziani": {
+    "ok": [
+     "I marziani hanno un gattino sul tetto del cratere: l'alpinista lo recupera e loro portano una torta a {A}.",
+     "Bussano i marziani: l'alpinista racconta la sua vetta più dura, restano a bocca aperta e invitano {A}."
+    ],
+    "scappa": [
+     "I marziani cercano un capocordata per la vetta più alta: l'alpinista parte e a {A} affida un moschettone."
+    ],
+    "ferito": [
+     "L'alpinista mostra ai marziani come si scala usando la schiena di {A}: impronte di scarponi dappertutto."
+    ],
+    "male": [
+     "L'alpinista usa i serbatoi del razzo come zaini per l'escursione coi marziani: {A} resta senza volo."
+    ]
+   }
+  },
+  "Biologa": {
+   "tag": "",
+   "ossigeno": {
+    "ok": [
+     "La macchina dell'aria si spegne: la biologa trova un'alga golosa di puzza, la mette nel tubo e {A} rinasce.",
+     "La biologa mette i suoi funghi spazzini nel filtro intasato: fanno «gnam» e per {A} l'aria torna buona. ¦ Paga: una briciola."
+    ],
+    "scappa": [
+     "Sistemata l'aria, la biologa insegue una muffa che cammina e non torna più: {A} le prepara la valigia."
+    ],
+    "ferito": [
+     "La biologa mette sul naso di {A} un'alga che fa ossigeno: l'aria arriva, ma il naso resta verde."
+    ],
+    "male": [
+     "La biologa scopre un germe nell'aria e mette tutti in quarantena: il razzo parte senza {A}."
+    ]
+   },
+   "marziani": {
+    "ok": [
+     "Bussano i marziani col raffreddore: la biologa studia lo starnuto, li cura e loro portano la torta a {A}.",
+     "I marziani portano un fiore che morde: la biologa sa fargli le carezze e tutti brindano a {A}."
+    ],
+    "scappa": [
+     "I marziani invitano la biologa a studiare i loro funghi parlanti: lei parte e {A} eredita il microscopio."
+    ],
+    "ferito": [
+     "La biologa fa assaggiare a {A} il regalo dei marziani «per scienza»: la lingua resta viola."
+    ],
+    "male": [
+     "I marziani sono rarissimi: la biologa annulla il volo per studiarli e {A} resta a prendere appunti."
+    ]
+   }
+  },
+  "Programmatrice": {
+   "tag": "",
+   "ossigeno": {
+    "ok": [
+     "La macchina dell'aria si blocca: la programmatrice corregge un errore nel codice e {A} torna a respirare.",
+     "La programmatrice spegne e riaccende la macchina come il wifi: l'aria torna a tutte tacche e {A} respira."
+    ],
+    "scappa": [
+     "Sistemata l'aria, la programmatrice trova i vecchi computer marziani e va con loro: a {A} resta il mouse."
+    ],
+    "ferito": [
+     "L'aria esce a scatti dopo l'aggiornamento della programmatrice: {A} ha il singhiozzo digitale."
+    ],
+    "male": [
+     "La programmatrice cancella i «file inutili», anche la rotta del razzo: non si parte e {A} resta su Marte."
+    ]
+   },
+   "marziani": {
+    "ok": [
+     "I marziani hanno il computer bloccato: la programmatrice lo riavvia e loro stampano un diploma per {A}.",
+     "Bussano i marziani: la programmatrice traduce i loro bip e scopre che portano biscotti per {A}."
+    ],
+    "scappa": [
+     "I marziani offrono una sala server al fresco: la programmatrice clicca «accetto», e {A} resta offline."
+    ],
+    "ferito": [
+     "La programmatrice fa provare ai marziani la sua app di abbracci su {A}: costole strizzate."
+    ],
+    "male": [
+     "Per un bug la programmatrice spedisce il razzo ai marziani: consegna riuscita, {A} resta a piedi."
+    ]
+   }
+  },
+  "Nostromo di Astronave": {
+   "tag": "r",
+   "ossigeno": {
+    "ok": [
+     "Il nostromo fischia «tutti alle pompe!» e l'aria torna a ondate, con {A} che canta il ritmo.",
+     "Il nostromo apre un boccaporto segreto pieno di bombole: a {A} tornano le guance rosa."
+    ],
+    "scappa": [
+     "Rimessa l'aria, il nostromo sente fischiare un'astronave e salta a bordo: a {A} lascia il fischietto."
+    ],
+    "ferito": [
+     "Per chiamare aiuto il nostromo fischia nell'orecchio di {A}: ora risponde «eh?» a qualsiasi cosa."
+    ],
+    "male": [
+     "Per risparmiare aria il nostromo butta giù la «zavorra», cioè il carburante del razzo: {A} resta a terra."
+    ]
+   },
+   "marziani": {
+    "ok": [
+     "Alla porta i marziani: il nostromo fa il saluto col fischietto, loro ballano e invitano {A} a cena.",
+     "I marziani chiedono un nodo per le loro tende: il nostromo ne fa dieci e {A} riceve un cesto di frutta."
+    ],
+    "scappa": [
+     "I marziani hanno una nave senza nostromo: lui sale urlando «si salpa!» e {A} sventola un calzino."
+    ],
+    "ferito": [
+     "Il nostromo mostra ai marziani un nodo usando le gambe di {A}, che per tutta la sera cammina a saltelli."
+    ],
+    "male": [
+     "Il nostromo si gioca il razzo a braccio di ferro coi marziani e perde: {A} disfa lo zaino."
+    ]
+   }
+  },
+  "Dottoressa dei Robot": {
+   "tag": "",
+   "ossigeno": {
+    "ok": [
+     "La pompa dell'aria fa rumori strani: la dottoressa le ausculta il motore, stringe un bullone e {A} sta bene.",
+     "La dottoressa opera la pompa col cacciavite come un chirurgo: «È salva!», e anche {A}."
+    ],
+    "scappa": [
+     "Guarita la pompa, la dottoressa sente che il rover vicino tossisce e corre là: {A} saluta dall'oblò."
+    ],
+    "ferito": [
+     "La dottoressa ausculta {A} come un robot e spruzza l'olio nelle giunture: ora cammina scivolando."
+    ],
+    "male": [
+     "La dottoressa smonta mezzo razzo per curare la pompa: l'aria è ottima, ma {A} non ha più come partire."
+    ]
+   },
+   "marziani": {
+    "ok": [
+     "Il robot di casa dei marziani starnutisce bulloni: la dottoressa lo cura e loro abbracciano {A}.",
+     "I marziani portano il loro tostapane parlante, depresso: la dottoressa lo tira su e {A} ha il pane caldo."
+    ],
+    "scappa": [
+     "Un ospedale di robot è senza medico: la dottoressa resta là e a {A} lascia in regalo il suo stetoscopio."
+    ],
+    "ferito": [
+     "La dottoressa prova il martelletto sul ginocchio di {A}: il calcio va al muro e l'alluce si gonfia."
+    ],
+    "male": [
+     "La dottoressa dona ai marziani il computer del razzo per salvare il loro robot: {A} resta a terra."
+    ]
+   }
+  },
+  "Esperto di Batterie": {
+   "tag": "",
+   "ossigeno": {
+    "ok": [
+     "La macchina dell'aria è scarica: l'esperto collega una batteria di scorta e {A} torna a respirare.",
+     "La macchina dell'aria sbuffa: l'esperto di batterie ne collega cinque in fila e {A} si sente un leone."
+    ],
+    "scappa": [
+     "Ricaricata l'aria, l'esperto sente di una montagna di pile usate e corre là: a {A} lascia il caricatore."
+    ],
+    "ferito": [
+     "L'esperto ricarica l'aria, e {A} tocca il filo sbagliato: ciuffo dritto come un'antenna."
+    ],
+    "male": [
+     "L'esperto dà alla macchina dell'aria la batteria del razzo: si respira benone, ma {A} non decolla."
+    ]
+   },
+   "marziani": {
+    "ok": [
+     "I marziani hanno il tostapane spento: l'esperto ricarica la pila e {A} riceve un pane blu croccante.",
+     "Bussano i marziani al buio: l'esperto riaccende le loro lanterne e tutta la via saluta {A}."
+    ],
+    "scappa": [
+     "I marziani hanno le lampadine spente: l'esperto va a fargli da elettricista e lascia a {A} una torcia."
+    ],
+    "ferito": [
+     "L'esperto insegna ai marziani a provare le pile: ne mette una sulla lingua di {A}. Che scossa!"
+    ],
+    "male": [
+     "L'esperto vende ai marziani tutte le pile del razzo per due biscotti: {A} guarda il motore spento."
+    ]
+   }
+  },
+  "Collaudatore di Tute": {
+   "tag": "",
+   "ossigeno": {
+    "ok": [
+     "L'aria manca e il collaudatore infila a {A} una tuta di prova con doppia riserva: che bei respiri.",
+     "Il collaudatore scova il buco da cui scappa l'aria, ci incolla una toppa e {A} smette di boccheggiare."
+    ],
+    "scappa": [
+     "Sistemata l'aria, il collaudatore va a provare tute pagate meglio: {A} si tiene quella con la toppa."
+    ],
+    "ferito": [
+     "Il collaudatore fa indossare a {A} la tuta nuova: stretta così tanto che cammina come un pinguino."
+    ],
+    "male": [
+     "Il collaudatore boccia la tuta di volo di {A}: senza il bollino, niente razzo."
+    ]
+   },
+   "marziani": {
+    "ok": [
+     "I marziani provano una tuta umana e ridono come matti: il collaudatore li fotografa e adorano {A}.",
+     "Il collaudatore regala ai marziani un giubbotto con le tasche: se lo litigano e ne portano dolci a {A}."
+    ],
+    "scappa": [
+     "Nessun marziano trova una tuta a sei braccia: il collaudatore resta a cucirne e saluta {A}."
+    ],
+    "ferito": [
+     "Per stupire i marziani il collaudatore gonfia la tuta di {A} come un canotto: rimbalzo e bernoccolo."
+    ],
+    "male": [
+     "Il collaudatore presta ai marziani l'unica tuta da volo di {A}: la restituiscono tra cinque anni."
+    ]
+   }
+  },
+  "Maestra di Sopravvivenza": {
+   "tag": "",
+   "ossigeno": {
+    "ok": [
+     "Con calzini e carbone la maestra fa un filtro da campeggio: {A} tira un bel sospirone.",
+     "La maestra insegna a {A} a respirare piano come una lumaca, intanto ripara la pompa: tutto a posto."
+    ],
+    "scappa": [
+     "Sistemata l'aria, la maestra trova la base troppo comoda e va in tenda nel deserto: {A} saluta in ciabatte."
+    ],
+    "ferito": [
+     "La maestra cerca aria facendo strisciare {A} sotto i letti: gomiti e ginocchia a fragola."
+    ],
+    "male": [
+     "Per non consumare aria la maestra manda {A} in letargo da campeggio: si sveglia a razzo già partito."
+    ]
+   },
+   "marziani": {
+    "ok": [
+     "Arrivano i marziani a cena senza preavviso: la maestra frigge il muschio e loro lodano la casa di {A}.",
+     "I marziani si sono persi senza fuoco: la maestra ne accende uno con due sassi e riempiono {A} di regali."
+    ],
+    "scappa": [
+     "I marziani non sanno accendere il fuoco: la maestra apre un corso da loro e {A} si arrangia con un fiammifero."
+    ],
+    "ferito": [
+     "La maestra mostra ai marziani una trappola: il laccio appende {A} per un piede. Che caviglia gonfia!"
+    ],
+    "male": [
+     "La maestra spiega ai marziani come si resiste anni e usa {A} come esempio: il razzo se ne va."
+    ]
+   }
+  },
+  "Contadino": {
+   "tag": "",
+   "ossigeno": {
+    "ok": [
+     "Il contadino prende a manate la pompa dell'aria come un vecchio trattore: riparte e {A} si gonfia il petto.",
+     "Il contadino apre le finestre della serra piena di insalata: aria di campagna sulle guance di {A}."
+    ],
+    "scappa": [
+     "Rimessa l'aria, il contadino scopre terra gratis e va ad arare il cratere: {A} riceve un cetriolo d'addio."
+    ],
+    "ferito": [
+     "Per muovere l'aria il contadino sventola il forcone e punge {A} sul sedere: ora si mangia in piedi."
+    ],
+    "male": [
+     "Il contadino semina zucche attorno al razzo: crescono in una notte, lo abbracciano e {A} non parte più."
+    ]
+   },
+   "marziani": {
+    "ok": [
+     "I marziani hanno un orto che non cresce: il contadino zappa di lena e loro regalano a {A} un cocomero viola.",
+     "Bussano i marziani: il contadino offre pane e cipolla, loro si commuovono e abbracciano {A}."
+    ],
+    "scappa": [
+     "I marziani hanno una stalla di lumaconi senza padrone: il contadino corre a mungerli e saluta {A}."
+    ],
+    "ferito": [
+     "Il contadino, felice dei complimenti dei marziani, dà a {A} una pacca che lascia l'impronta per giorni."
+    ],
+    "male": [
+     "Il contadino baratta il razzo per una capra verde a sei zampe: ora {A} ha da mungere, altro che partire."
+    ]
+   }
+  },
+  "Falegname": {
+   "tag": "",
+   "ossigeno": {
+    "ok": [
+     "Il falegname intaglia un tappo su misura per il tubo dell'aria: due colpi di martello e {A} fa un bel sospiro.",
+     "Il falegname costruisce un ventaglio gigante a pedali: pedala {A} e l'aria torna in tutta la stanza."
+    ],
+    "scappa": [
+     "Aggiustata l'aria, il falegname va a piallare tavoli dai marziani: a {A} lascia un mucchio di trucioli."
+    ],
+    "ferito": [
+     "Il falegname inchioda la toppa sul tubo dell'aria e centra il pollice di {A}: gonfio come un fungo."
+    ],
+    "male": [
+     "Il falegname usa il razzo come trave per la pompa: ora c'è aria a volontà, ma {A} non decolla."
+    ]
+   },
+   "marziani": {
+    "ok": [
+     "I marziani hanno la porta di casa sbilenca: il falegname la pialla e loro portano dolci a {A}.",
+     "Bussano i marziani: il falegname regala a tutti uno sgabello, si siedono e invitano {A} al pranzo."
+    ],
+    "scappa": [
+     "I marziani vogliono un tetto per tutto il quartiere: il falegname parte con le assi e molla {A} coi chiodi."
+    ],
+    "ferito": [
+     "Il falegname mostra un'asse ai marziani girandosi di scatto: bernoccolo sulla fronte di {A}."
+    ],
+    "male": [
+     "Il falegname scambia i pezzi del razzo per legna marziana: al posto del razzo c'è una credenza, e {A} resta."
+    ]
+   }
+  },
+  "Farmacista": {
+   "tag": "",
+   "ossigeno": {
+    "ok": [
+     "La macchina dell'aria si ferma: la farmacista la cura con una pasticca frizzante, fa «pshh» e {A} rinasce.",
+     "La farmacista dà a {A} una mentina così forte che spalanca il naso e l'aria basta per due."
+    ],
+    "scappa": [
+     "Rimessa l'aria, la farmacista vede i marziani senza farmacia: apre il banco là, e {A} tiene i cerotti."
+    ],
+    "ferito": [
+     "La farmacista dà a {A} lo sciroppo per l'aria, quello sbagliato: sbadigli a catena fino a cena."
+    ],
+    "male": [
+     "La farmacista scrive una ricetta: «riposo assoluto fino alla prossima missione». {A} ubbidisce."
+    ]
+   },
+   "marziani": {
+    "ok": [
+     "I marziani hanno il mal di pancia da troppe bacche: la farmacista offre una tisana e {A} fa un figurone.",
+     "Bussano i marziani con le antenne screpolate: la farmacista spalma una crema e loro baciano il casco a {A}."
+    ],
+    "scappa": [
+     "I marziani le offrono una farmacia con la croce luminosa: la farmacista non resiste, e {A} legge i bugiardini."
+    ],
+    "ferito": [
+     "La farmacista prova sul braccio di {A} la crema per i marziani: ora ha il braccio verde menta."
+    ],
+    "male": [
+     "La farmacista regala ai marziani la scorta per il viaggio: senza pasticche anti-nausea {A} non parte."
+    ]
+   }
+  },
+  "Il Cognato": {
+   "tag": "r",
+   "ossigeno": {
+    "ok": [
+     "La macchina dell'aria si blocca: il cognato dice «faccio io», le molla un calcio e {A} respira. Miracolo.",
+     "Era la griglia del cognato a mangiare tutta l'aria: spenta, e a {A} passa il capogiro."
+    ],
+    "scappa": [
+     "Rimessa l'aria, il cognato trova un marziano per un affare sicurissimo: {A} resta col suo barbecue."
+    ],
+    "ferito": [
+     "Il cognato «aggiusta» l'aria con la carbonella: {A} tossisce con la faccia nera da spazzacamino."
+    ],
+    "male": [
+     "Il cognato dà al vicino il carburante del razzo per una bombola «a buon prezzo»: {A} non decolla più."
+    ]
+   },
+   "marziani": {
+    "ok": [
+     "Bussano i marziani e il cognato li invita a un barbecue: mangiano tutto, poi portano il dolce a {A}.",
+     "I marziani protestano per il fumo: il cognato offre una salsiccia, loro si sciolgono e abbracciano {A}."
+    ],
+    "scappa": [
+     "La sagra marziana non ha un grigliatore: il cognato si mette il grembiule e a {A} restano le braci."
+    ],
+    "ferito": [
+     "Il cognato dà ai marziani la mano e a {A} la pacca: il livido ha la forma delle cinque dita."
+    ],
+    "male": [
+     "Il cognato scommette il razzo a briscola coi marziani, perde e dice a {A} «ci rifacciamo l'anno prossimo»."
+    ]
+   }
+  },
+  "Quello della Terra Piatta": {
+   "tag": "r",
+   "ossigeno": {
+    "ok": [
+     "Per il terrapiattista l'aria non manca affatto: sbuffa sulla ventola, che riparte davanti a {A}.",
+     "Quello della Terra piatta stende la mappa sul buco: non esce un filo d'aria, e {A} tira un sospirone."
+    ],
+    "scappa": [
+     "Rimessa l'aria, quello della Terra piatta va a cercare il bordo di Marte: {A} gli lascia il lume acceso."
+    ],
+    "ferito": [
+     "Quello della Terra piatta spiega la sua teoria mentre l'aria cala: {A} ha mal di testa garantito."
+    ],
+    "male": [
+     "Il terrapiattista giura che la Terra è dietro la duna: {A} ci va a piedi e il razzo parte intanto."
+    ]
+   },
+   "marziani": {
+    "ok": [
+     "I marziani ascoltano la teoria della Terra piatta, ridono fino a piangere e portano una torta a {A}.",
+     "Il terrapiattista chiede se Marte è piatto: i marziani dicono di sì per cortesia e invitano {A} a cena."
+    ],
+    "scappa": [
+     "I marziani lo vogliono conferenziere fisso: quello della Terra piatta firma e a {A} lascia una mappa."
+    ],
+    "ferito": [
+     "Il terrapiattista usa un vassoio per spiegare il mondo ai marziani e lo sbatte in testa a {A}."
+    ],
+    "male": [
+     "Il terrapiattista convince i marziani che il razzo è finto: lo smontano e {A} guarda i pezzi."
+    ]
+   }
+  },
+  "L'Assistente Vocale che Capisce Male": {
+   "tag": "r",
+   "ossigeno": {
+    "ok": [
+     "{A} dice «manca l'aria», l'assistente capisce «manca l'aria di mare» e accende il ventilatore: perfetto.",
+     "L'aria si ferma: l'assistente capisce «apri la sbarra», spalanca l'armadio delle bombole e {A} rinasce."
+    ],
+    "scappa": [
+     "L'assistente capisce «addio» al posto di «aria» e si spegne salutando: a {A} non risponde più."
+    ],
+    "ferito": [
+     "{A} chiede «aria», l'assistente accende la sirena antincendio: orecchie che fischiano fino a cena."
+    ],
+    "male": [
+     "{A} urla «aiuto, l'aria», l'assistente capisce «annulla il volo» e lo annulla, confermato."
+    ]
+   },
+   "marziani": {
+    "ok": [
+     "I marziani dicono «buongiorno», l'assistente capisce «un toast»: ne prepara venti e {A} li conquista.",
+     "Bussano i marziani e l'assistente traduce tutto al contrario, ma così dolce che adorano {A}."
+    ],
+    "scappa": [
+     "I marziani parlano chiaro e l'assistente capisce ogni parola: trasloca felice, senza avvisare {A}."
+    ],
+    "ferito": [
+     "{A} dice «offri il tè», l'assistente capisce «tira il tè»: caldo sulle ciabatte e dita rosse."
+    ],
+    "male": [
+     "I marziani chiedono un passaggio, l'assistente risponde «sì grazie» per {A}: salgono loro sul razzo."
+    ]
+   }
+  },
+  "Il Fan di Fantascienza": {
+   "tag": "",
+   "ossigeno": {
+    "ok": [
+     "Il fan l'ha visto nell'episodio 42: tira la leva viola, e {A} si riempie i polmoni come in astronave.",
+     "Il fan si fa chiamare «Capitano», schiaccia il pilota automatico dell'aria e {A} fa il saluto militare."
+    ],
+    "scappa": [
+     "Sistemata l'aria, il fan incontra marziani veri e va a vivere con loro: a {A} lascia la maglietta autografata."
+    ],
+    "ferito": [
+     "Il fan fa il «teletrasporto» nella macchina dell'aria con {A} dentro: capelli dritti come spaghetti."
+    ],
+    "male": [
+     "Il fan preme il «tasto autodistruzione» del razzo per prova: non scoppia, ma si spegne e {A} resta."
+    ]
+   },
+   "marziani": {
+    "ok": [
+     "Bussano i marziani veri: il fan si inginocchia, loro si commuovono e invitano {A} a cena.",
+     "Il fan saluta i marziani con la mano a V: era il loro saluto, e adesso {A} è di casa."
+    ],
+    "scappa": [
+     "I marziani gli mostrano l'astronave vera: il fan sviene, si sveglia a bordo e di {A} non si ricorda più."
+    ],
+    "ferito": [
+     "Il fan sfodera la sua spada finta davanti ai marziani e la dà sul cranio di {A}: bozzo."
+    ],
+    "male": [
+     "Il fan cede ai marziani il posto di {A} sul razzo per un autografo: con dedica, però si resta qui."
+    ]
+   }
+  },
+  "La Nonna Freddolosa": {
+   "tag": "",
+   "ossigeno": {
+    "ok": [
+     "La nonna sigilla ogni spiffero con calze di lana e spegne lo scaldino: {A} respira sotto il plaid.",
+     "La nonna mette un calzino di lana sul tubo gelato: la pompa si scalda, riparte e {A} si gode il tepore."
+    ],
+    "scappa": [
+     "Sistemata l'aria, la nonna va a vivere dai marziani col pavimento caldo: {A} riceve una sciarpa d'addio."
+    ],
+    "ferito": [
+     "La nonna mette a {A} cinque maglioni per risparmiare aria: caldo da svenire e naso rosso."
+    ],
+    "male": [
+     "La nonna porta tutta la corrente del razzo nella coperta termica: {A} ha i piedi caldi e non parte."
+    ]
+   },
+   "marziani": {
+    "ok": [
+     "I marziani bussano infreddoliti: la nonna dona le babbucce fatte a ferri e loro adorano {A}.",
+     "La nonna offre ai marziani il brodo: due scodelle, occhi lucidi e torte in regalo a {A}."
+    ],
+    "scappa": [
+     "Sei antenne e nessun berretto: la nonna va a sferruzzare dai marziani e {A} resta col gomitolo."
+    ],
+    "ferito": [
+     "La nonna, per i marziani, rimpinza {A} di biscotti fatti in casa: pancia che scoppia."
+    ],
+    "male": [
+     "La nonna dice che con quel freddo non si viaggia: {A} resta sotto il plaid finché viene primavera."
+    ]
+   }
+  },
+  "Semi di Ogni Tipo": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "La tempesta chiude tutti dentro: {A} pianta i semi nelle tazze e l'intera base tifa per il primo germoglio.",
+     "Chiusi dentro per la tempesta, {A} semina il crescione nel cotone: dopo pochi giorni ecco l'insalata."
+    ],
+    "perde": [
+     "Una folata dal portellone si porta via il sacchetto: i semi di {A} si perdono tra le dune."
+    ],
+    "ferito": [
+     "Per non aspettare l'orto {A} si mangia una manciata di semi secchi: viene un singhiozzo che scrocchia."
+    ],
+    "male": [
+     "{A} non lascia il primo pomodorino finché non diventa rosso: il razzo parte molto prima."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Notte gelida: {A} tosta una manciata di semi sul fornello, profumo di festa e mani calde.",
+     "Nella notte gelida {A} mastica semi tostati sotto la coperta: croccanti, caldi e la notte passa."
+    ],
+    "perde": [
+     "Il freddo spacca il sacchetto: i semi di {A} gelano in un mattone che non si mangia né si pianta."
+    ],
+    "ferito": [
+     "Nella notte fredda {A} sgranocchia semi al buio e uno finisce nel naso: starnuti fino all'alba."
+    ],
+    "male": [
+     "{A} cova i semi come una chioccia e non si alza nemmeno per il razzo: partono tutti gli altri."
+    ]
+   }
+  },
+  "Pesche Sciroppate": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "La tempesta urla fuori: {A} apre il barattolo, una pesca al giorno e sembra estate. ¦ Sciroppo compreso.",
+     "Chiusi dentro, {A} offre pesche sciroppate ai vicini: tutti contenti e la base fa festa."
+    ],
+    "perde": [
+     "Nell'ultima ora di tempesta {A} rovescia il barattolo: le pesche scivolano sotto il pavimento."
+    ],
+    "ferito": [
+     "In tre giorni di sabbia {A} beve tutto lo sciroppo di fila: pancia che fa «glu glu»."
+    ],
+    "male": [
+     "Lo sciroppo incolla {A} alla sedia durante la tempesta: ci si stacca dopo una settimana, a razzo partito."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Nella notte gelida {A} scalda lo sciroppo in pentola: una bevanda dolce che arriva fino ai piedi.",
+     "Le pesche di {A} si ghiacciano di notte e diventano il gelato più buono mai assaggiato."
+    ],
+    "perde": [
+     "Il gelo fa saltare il coperchio: di notte le pesche di {A} si incollano al soffitto, addio."
+    ],
+    "ferito": [
+     "{A} lecca il barattolo gelato per non sprecare niente: la lingua resta attaccata."
+    ],
+    "male": [
+     "Il vicino marziano ha un secondo barattolo di pesche: {A} trasloca da lui, e il razzo parte più leggero."
+    ]
+   }
+  },
+  "Spaghetti per un Reggimento": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "La tempesta dura cinque giorni: {A} fa spaghetti per tutta la base e riceve cinque giorni di applausi.",
+     "Chiusi dentro, {A} fa le gare a chi arrotola più spaghetti: nessuno pensa alla sabbia."
+    ],
+    "perde": [
+     "Nella tempesta {A} cucina tutto in un colpo: il reggimento si presenta e non resta un filo."
+    ],
+    "ferito": [
+     "Tre giorni di spaghetti a ogni pasto: {A} ha la pancia a forma di pentola."
+    ],
+    "male": [
+     "{A} promette ai vicini una spaghettata al giorno e loro nascondono il biglietto del razzo: si resta qui."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "La notte è gelida: {A} mette su l'acqua, il vapore scalda la stanza e a mezzanotte si cena.",
+     "{A} dorme abbracciando la pentola di spaghetti caldi: una borsa dell'acqua calda con sugo."
+    ],
+    "perde": [
+     "Di notte la pentola gela: gli spaghetti di {A} diventano un tappeto duro che finisce davanti alla porta."
+    ],
+    "ferito": [
+     "Per scaldarsi {A} succhia uno spaghetto bollente lunghissimo: labbra a salsiccia."
+    ],
+    "male": [
+     "Il sugo deve cuocere fino a domani e {A} non lascia la pentola: il razzo decolla con una sedia vuota."
+    ]
+   }
+  },
+  "Carne alla Griglia": {
+   "tag": "r",
+   "tempesta": {
+    "ok": [
+     "Mentre fuori soffia la sabbia, {A} griglia in cucina: il profumo tiene su il morale a tutti.",
+     "La tempesta ferma tutto: {A} organizza la grigliata d'interni e nessuno vuole uscire più."
+    ],
+    "perde": [
+     "La griglia accesa fa scattare l'antincendio: la schiuma rovina tutta la carne di {A}."
+    ],
+    "ferito": [
+     "{A} gira la carne a mani nude per la fretta della tempesta: dita color bistecca."
+    ],
+    "male": [
+     "Il fumo della grigliata intasa il filtro della base: {A} è di turno a pulirlo fino all'anno nuovo."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Gelo fuori, brace accesa dentro: {A} si scalda davanti alle costine come davanti a un camino.",
+     "Nella notte {A} infila una salsiccia calda nella tuta: un termosifone profumato."
+    ],
+    "perde": [
+     "Di notte un marziano affamato segue l'odore e si porta via tutta la carne di {A}."
+    ],
+    "ferito": [
+     "{A} dorme troppo vicino alla brace: ciuffo arrostito a puntino."
+    ],
+    "male": [
+     "{A} arrostisce per tutto il vicinato fino all'alba: i marziani nascondono il razzo per avere il bis."
+    ]
+   }
+  },
+  "Scorta di Vitamine": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "Chiusi dentro dalla tempesta, {A} mastica una vitamina all'arancia e ha energia per fare il karaoke.",
+     "{A} butta giù una vitamina della scorta: le pulizie della base finiscono in un lampo."
+    ],
+    "perde": [
+     "Il barattolo cade dal tavolo nella polvere rossa: le vitamine di {A} finiscono tutte sotto la cucina."
+    ],
+    "ferito": [
+     "{A} prende le vitamine come caramelle durante la tempesta: occhi spalancati tre notti."
+    ],
+    "male": [
+     "Con tutte quelle vitamine {A} riordina la base, poi il cratere, poi Marte: per la Terra non c'è tempo."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Notte gelida: {A} ingoia la vitamina del calore e fa le flessioni finché la finestra si appanna.",
+     "Notte gelida: per ogni vitamina {A} fa dieci salti di gioia, e a forza di salti si scalda."
+    ],
+    "perde": [
+     "Il freddo crepa il tappo e al mattino le vitamine di {A} sono una polvere gelata."
+    ],
+    "ferito": [
+     "{A} ne prende una di troppo contro il freddo: guance rosse che pulsano come un semaforo."
+    ],
+    "male": [
+     "Troppe vitamine: {A} non dorme per cinque notti, poi crolla di colpo. Il razzo parte, e non sente niente."
+    ]
+   }
+  },
+  "Cassa di Carote": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "Nella tempesta {A} sgranocchia carote e trova al buio la leva della luce: applausi di tutta la base.",
+     "Chiusi dentro, {A} e i vicini giocano a chi fa il crunch più forte: allegria assicurata."
+    ],
+    "perde": [
+     "Il portellone si apre per la bufera e la cassa di {A} rotola fuori: carote piantate nella sabbia."
+    ],
+    "ferito": [
+     "Dopo una settimana di carote {A} ha la pelle color tramonto marziano."
+    ],
+    "male": [
+     "{A} pianta le carote rimaste nella sabbia della serra e non vuole partire prima di vederle spuntare."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Nella notte gelida {A} cuoce una minestra di carote: calda, dolce e il naso ringrazia.",
+     "{A} usa due carote calde come scaldamani tutta la notte, e a colazione se le mangia."
+    ],
+    "perde": [
+     "Il gelo trasforma la cassa in un unico blocco arancione: {A} non ne stacca nemmeno una."
+    ],
+    "ferito": [
+     "{A} morde una carota dura come il marmo per il gelo: un dente che fa male."
+    ],
+    "male": [
+     "Di notte {A} intaglia nelle carote una banda intera e la dirige fino all'alba: il razzo parte."
+    ]
+   }
+  },
+  "Cassa di Tonno": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "La tempesta non finisce: {A} apre una scatoletta al giorno e la base fa insalata di riso.",
+     "Con le lattine di tonno {A} fa un muro antispiffero: la sabbia resta fuori e la casa al caldo."
+    ],
+    "perde": [
+     "La tempesta fa crollare la pila di scatolette nel pozzetto: il tonno di {A} non esce più."
+    ],
+    "ferito": [
+     "{A} apre tutte le scatolette con le dita per la fretta: cerotti da guinness."
+    ],
+    "male": [
+     "Il profumo di tonno attira un gatto marziano: {A} lo sfama ogni giorno e non può più partire."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "{A} accende una lattina come candela: luce e calduccio, e una cena di lusso.",
+     "Nella notte gelida {A} scalda il tonno sul motore del frigo: pasta calda al tonno e sorrisi."
+    ],
+    "perde": [
+     "Il gelo gonfia le lattine che saltano come popcorn: il tonno di {A} finisce sul soffitto."
+    ],
+    "ferito": [
+     "Per fare la guardia al tonno {A} dorme sopra le scatolette: la schiena resta stampata a cerchi."
+    ],
+    "male": [
+     "{A} conta le scatolette ogni ora per paura dei ladri: ne manca una, e senza trovarla non si parte."
+    ]
+   }
+  },
+  "Pannocchie": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "Chiusi dentro dalla tempesta, {A} fa scoppiare i chicchi: popcorn per tutti e serata cinema.",
+     "La tempesta ulula e {A} arrostisce pannocchie, cantando canzoni da falò."
+    ],
+    "perde": [
+     "Il vento sfonda la dispensa e le pannocchie di {A} spariscono nella nuvola di sabbia."
+    ],
+    "ferito": [
+     "{A} rosicchia pannocchie dalla mattina alla sera: un chicco incastrato tra i denti da record."
+    ],
+    "male": [
+     "{A} mura di pannocchie ogni spiffero, portellone compreso: mentre libera l'uscita, il razzo se ne va."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Nella notte gelida {A} dorme su un materasso di foglie di pannocchia, caldo come un nido.",
+     "{A} fa lessare le pannocchie e il vapore disgela il vetro: alba con vista e colazione."
+    ],
+    "perde": [
+     "Di notte {A} butta le pannocchie nella stufa per scaldarsi: in un'ora ardono tutte."
+    ],
+    "ferito": [
+     "{A} mette una pannocchia bollente sotto la maglia per scaldarsi: ombelico da peperone."
+    ],
+    "male": [
+     "I popcorn scoppiano sul fornello tutta la notte e coprono la sveglia: {A} dorme e il razzo va."
+    ]
+   }
+  },
+  "Uova Fresche": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "Fuori la sabbia, dentro la frittata: {A} la gira in aria e la base applaude il volo.",
+     "La tempesta dura, e da un uovo tiepido in tasca a {A} esce un pulcino: tutti a fargli festa."
+    ],
+    "perde": [
+     "Una scossa di bufera fa cadere il cartone: le uova di {A} diventano la mappa del pavimento."
+    ],
+    "ferito": [
+     "{A} mangia sei uova sode di fila per la noia: un singhiozzo al tuorlo."
+    ],
+    "male": [
+     "Dall'uovo in tasca esce un pulcino che chiama {A} «mamma»: ai pulcini il razzo fa paura, si resta."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Notte gelida: {A} fa un uovo al tegamino e la padella scalda pure le mani.",
+     "{A} mette le uova sode appena fatte nelle calze: calore e spuntino in una mossa."
+    ],
+    "perde": [
+     "Il gelo crepa i gusci: al mattino le uova di {A} sono dieci ghiaccioli gialli."
+    ],
+    "ferito": [
+     "{A} sbuccia l'uovo bollente al volo: polpastrelli a forma di palloncino."
+    ],
+    "male": [
+     "{A} passa la notte a covare le uova: nessuna si schiude in tempo, e il nido non si abbandona."
+    ]
+   }
+  },
+  "Burro di Arachidi": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "La tempesta dura a oltranza: {A} spalma burro di arachidi sulle gallette, sul pane e sulla noia.",
+     "Uno spiffero soffia sabbia: {A} lo stucca col burro di arachidi e la base è a tenuta."
+    ],
+    "perde": [
+     "Nel buio della tempesta {A} lecca l'ultimo cucchiaio per sbaglio: barattolo lucido."
+    ],
+    "ferito": [
+     "{A} si mette in bocca un cucchiaio pieno: resta con la lingua incollata al palato."
+    ],
+    "male": [
+     "Il barattolo si apre in tasca e incolla {A} alla poltrona per tutta la tempesta: il razzo parte senza."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Nel gelo {A} scioglie burro di arachidi in acqua calda: ne esce una zuppa strana che scalda.",
+     "{A} si sveglia gelando alle tre di notte: un cucchiaio di burro di arachidi e torna il calore."
+    ],
+    "perde": [
+     "Il gelo pietrifica il burro e il cucchiaio di {A} si spezza dentro: barattolo da museo."
+    ],
+    "ferito": [
+     "{A} scalda il barattolo sulla stufa e lecca subito: lingua scottata, parla solo con la zeta."
+    ],
+    "male": [
+     "{A} si addormenta con la mano nel barattolo, che gela sul tavolo: al decollo è ancora lì a tirare."
+    ]
+   }
+  },
+  "Polenta": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "La tempesta urla e {A} gira la polenta nel paiolo: la base mangia in piatti fumanti e felice.",
+     "La polenta di {A} è così densa che chiude lo spiffero: la sabbia resta fuori, la cena dentro."
+    ],
+    "perde": [
+     "{A} lascia il paiolo aperto nella bufera: un turbine di sabbia e la polenta è persa."
+    ],
+    "ferito": [
+     "{A} mescola la polenta senza fermarsi per tre giorni: braccio destro da campione di braccio di ferro."
+    ],
+    "male": [
+     "La polenta di {A} cade sul portellone del razzo e si indurisce: per scalpellarla ci vorrà un anno."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Nel gelo {A} serve la polenta calda con il burro: fuori cento sotto zero, dentro una baita.",
+     "{A} si stende sul tagliere di polenta tiepida: il materasso più caldo di Marte."
+    ],
+    "perde": [
+     "Il gelo trasforma la polenta di {A} in un lastrone: parte come una slitta e sparisce tra le dune."
+    ],
+    "ferito": [
+     "{A} affonda il dito nella polenta bollente per assaggiare: cerotto e broncio."
+    ],
+    "male": [
+     "{A} promette di non partire finché il paiolo di polenta non è vuoto. ¦ Era un paiolo molto grande."
+    ]
+   }
+  },
+  "Mucca da Latte": {
+   "tag": "r",
+   "tempesta": {
+    "ok": [
+     "La mucca al riparo fa latte per tutta la tempesta: {A} serve cappuccini a tutta la base.",
+     "Con la tempesta {A} si accoccola contro la mucca, che muggisce la ninna nanna: che dormita."
+    ],
+    "perde": [
+     "La tempesta spaventa la mucca, che sfonda la porta e galoppa dai marziani: a {A} resta il secchio."
+    ],
+    "ferito": [
+     "{A} munge al buio durante la tempesta e la coda della mucca lascia un occhio gonfio e viola."
+    ],
+    "male": [
+     "La mucca si incastra nel portellone durante la tempesta: {A} la consola e il razzo parte senza."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Notte gelida: {A} dorme contro il fianco della mucca, che scalda meglio di una trapunta.",
+     "La mucca fa latte caldo alle quattro del mattino e {A} beve ringraziando il cielo."
+    ],
+    "perde": [
+     "Per il freddo la mucca si trasferisce nella base riscaldata dei marziani: {A} dice addio al latte."
+    ],
+    "ferito": [
+     "La mucca si sdraia sui piedi di {A} per scaldarsi: piedi addormentati fino a mezzogiorno."
+    ],
+    "male": [
+     "La mucca ha freddo e {A} le dà la tuta di volo: senza tuta, niente razzo."
+    ]
+   }
+  },
+  "Casco di Banane": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "Chiusi dentro per la tempesta, {A} prepara banane al caramello: la base fa la fila col cucchiaino.",
+     "{A} usa due banane come telefoni per chiamare i vicini: risate fino a fine tempesta."
+    ],
+    "perde": [
+     "Il portellone si spalanca nella bufera e le banane di {A} volano tutte oltre il cratere."
+    ],
+    "ferito": [
+     "{A} scivola sulla buccia che ha lasciato nel corridoio: coccige a forma di banana."
+    ],
+    "male": [
+     "Il profumo di banana attira le scimmie dei marziani: tocca a {A} fare da babysitter, e non si parte."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Nel gelo {A} arrostisce banane sul fornello: dolci, calde, e il freddo sembra lontano.",
+     "Le banane di {A} gelano e diventano gelati naturali: cena dolce sotto le coperte."
+    ],
+    "perde": [
+     "Il gelo scurisce le banane fino al nero: {A} le guarda e butta l'intero casco."
+    ],
+    "ferito": [
+     "{A} usa una banana gelata come telefono per scherzare: orecchio congelato."
+    ],
+    "male": [
+     "I marziani offrono a {A} banane blu grosse come canoe: tanto buone che al razzo dice «no, grazie»."
+    ]
+   }
+  },
+  "Crostata Fatta in Casa": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "La tempesta urla e {A} taglia la crostata a fette sottilissime: un momento felice ogni sera.",
+     "Chiusi dentro, {A} scambia una fetta con tre vicini: tornano con caffè e compagnia."
+    ],
+    "perde": [
+     "Il portellone sbatte per la bufera e la crostata di {A} si spiaccica sulla finestra: solo briciole."
+    ],
+    "ferito": [
+     "{A} divora tutta la crostata nella bufera e si prende sul naso il bottone sparato dalla pancia."
+    ],
+    "male": [
+     "{A} chiude la crostata in cassaforte, dimentica la combinazione e non parte senza averla aperta."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Gelo di notte: al profumo della crostata di {A} arrivano i vicini, con le coperte in cambio di fette.",
+     "{A} usa la teglia calda come scaldapiedi e la crostata come cena. Perfetto."
+    ],
+    "perde": [
+     "Il gelo indurisce la crostata come un frisbee: cade e si spezza in mille pezzi ai piedi di {A}."
+    ],
+    "ferito": [
+     "{A} azzanna la crostata gelata senza aspettare: dente che balla e marmellata nel naso."
+    ],
+    "male": [
+     "{A} dà ai marziani l'ultima fetta per una coperta, ma il biglietto del razzo era dentro la crostata."
+    ]
+   }
+  },
+  "Sale e Spezie": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "La tempesta mette tristezza: due pizzichi di spezie di {A} nella solita zuppa, e pare un banchetto.",
+     "Uno sbuffo di peperoncino e tutti ridono: {A} trasforma la tempesta in una festa piccante."
+    ],
+    "perde": [
+     "Una raffica di vento rovescia il barattolo e le spezie di {A} si mescolano alla sabbia rossa."
+    ],
+    "ferito": [
+     "Nella tempesta {A} annusa il pepe per passare il tempo: duecento starnuti, naso a peperone."
+    ],
+    "male": [
+     "Il curry di {A} fa tanto fumo che il razzo non trova la base, fa due giri e se ne torna sulla Terra vuoto."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Nel gelo {A} fa un brodo speziato così piccante che si scalda anche la finestra.",
+     "Un pizzico di peperoncino nella borraccia e {A} passa la notte gelida a sventolarsi."
+    ],
+    "perde": [
+     "Il gelo crepa i vasetti e al mattino {A} trova le spezie sparse nel ghiaccio."
+    ],
+    "ferito": [
+     "{A} si strofina il sale sul naso gelato per scaldarlo: rosso come un pomodoro."
+    ],
+    "male": [
+     "{A} scambia il posto sul razzo con un marziano per una bustina di zafferano. Pare rarissimo."
+    ]
+   }
+  },
+  "Anguria": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "La tempesta secca la gola a tutti: {A} affetta l'anguria e i vicini fanno la fila col piattino.",
+     "Con la sabbia fuori, {A} fa la gara di sputo dei semi nel corridoio: la base ride un'ora."
+    ],
+    "perde": [
+     "Il vento sbatte il portellone e l'anguria rotola fuori sulle dune: {A} saluta la palla verde."
+    ],
+    "ferito": [
+     "{A} divora l'anguria in un solo pomeriggio di tempesta: corse al bagno e pancia tonda."
+    ],
+    "male": [
+     "{A} si mette mezza anguria in testa e non viene più via: senza casco vero, niente razzo."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Nel gelo l'anguria diventa un sorbetto: {A} la mangia sotto le coperte come al luna park.",
+     "{A} svuota la buccia, ci mette una candela e fa una lampada calda e profumata."
+    ],
+    "perde": [
+     "L'anguria si congela e scoppia con un botto: {A} raccoglie pezzi di ghiaccio rosso dal soffitto."
+    ],
+    "ferito": [
+     "{A} morde l'anguria ghiacciata: brividi e mal di testa a picco tutta la notte."
+    ],
+    "male": [
+     "{A} difende l'anguria dai golosi tutta la notte e crolla all'alba: l'anguria è salva, il posto sul razzo no."
+    ]
+   }
+  },
+  "Ostriche": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "Mentre fuori vola la sabbia, {A} organizza una cena elegante: ostriche, tovaglia e applausi.",
+     "Dentro un'ostrica {A} trova una perla: per tutta la tempesta la ammira come una luna in miniatura."
+    ],
+    "perde": [
+     "Il portellone si apre per la bufera e il secchio di ostriche di {A} vola sulle dune."
+    ],
+    "ferito": [
+     "{A} apre le ostriche col dito per la fretta: un cerotto per ognuna."
+    ],
+    "male": [
+     "Le ostriche di {A} avevano tre settimane: al momento del decollo la porta del bagno è ancora chiusa."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Nella notte gelida {A} gratina le ostriche: caldo, sale, e un gusto da mare lontano.",
+     "{A} apre un'ostrica ai vicini infreddoliti: odore di mare, un brindisi d'acqua e la notte vola."
+    ],
+    "perde": [
+     "Il gelo chiude le valve per sempre: le ostriche di {A} non si aprono neanche con lo scalpello."
+    ],
+    "ferito": [
+     "Un'ostrica si chiude sul naso di {A} che la annusava: naso rosso e grande."
+    ],
+    "male": [
+     "{A} apre ostriche ai marziani, che prenotano ogni sera per dieci anni: sulla Terra ci va una cartolina."
+    ]
+   }
+  },
+  "Cestino di Fragole": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "Chiusi dentro, {A} distribuisce una fragola a testa e la tempesta diventa primavera.",
+     "{A} fa marmellata sul fornello mentre fuori fischia: la base profuma di festa."
+    ],
+    "perde": [
+     "La tempesta fa tremare la base e le fragole di {A} saltano nel condotto dell'aria."
+    ],
+    "ferito": [
+     "{A} mangia tutte le fragole aspettando la fine della tempesta: la pancia brontola come un vulcano."
+    ],
+    "male": [
+     "{A} offre l'ultima fragola a un marziano: per loro è una proposta di matrimonio. Addio Terra, viva gli sposi!"
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Notte gelida: {A} fa una tisana di fragole fumante e il naso torna roseo.",
+     "Le fragole, ghiacciate, sono caramelle: {A} le succhia sotto le coperte fino al mattino."
+    ],
+    "perde": [
+     "Il gelo fa delle fragole dei sassolini rossi: {A} ci gioca a biglie e finiscono tutte nello scarico."
+    ],
+    "ferito": [
+     "{A} si sdraia accanto al cestino per scaldare le fragole e al mattino ha il collo storto."
+    ],
+    "male": [
+     "{A} mette le fragole sul motore caldo del razzo e la marmellata lo blocca: niente partenza."
+    ]
+   }
+  },
+  "Broccoli": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "La tempesta trattiene tutti: {A} fa broccoli gratinati e anche il più schizzinoso fa il bis.",
+     "Chiusi dentro, {A} fa una foresta di broccoli in miniatura coi pupazzetti: la base gioca."
+    ],
+    "perde": [
+     "La bufera spalanca il frigo: i broccoli di {A} rotolano sotto il pavimento."
+    ],
+    "ferito": [
+     "{A} mangia broccoli a ogni pasto per la tempesta: la pancia fa la banda del paese."
+    ],
+    "male": [
+     "Il profumo di broccoli lessi fa evacuare la base: {A} resta a ventilare, e il razzo parte."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Notte gelida: una zuppa di broccoli fumante e {A} si addormenta col naso caldo.",
+     "{A} lessa i broccoli e il vapore appanna i vetri: la base sembra un bagno turco."
+    ],
+    "perde": [
+     "Il gelo trasforma i broccoli in alberelli di ghiaccio: {A} non ne salva nemmeno uno."
+    ],
+    "ferito": [
+     "{A} si abbraccia il sacchetto di broccoli congelati pensando fosse la borsa calda: brividi."
+    ],
+    "male": [
+     "{A} mescola il minestrone fino all'alba: la ricetta dice «ancora due mesi», e le ricette si rispettano."
+    ]
+   }
+  },
+  "Castagne": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "La tempesta fischia: {A} arrostisce castagne e la base sembra un paese d'autunno.",
+     "Con le castagne {A} organizza il torneo di biglie in corridoio: nessuno si annoia più."
+    ],
+    "perde": [
+     "Un colpo di vento apre la porta e le castagne di {A} rotolano fuori, fino all'orizzonte."
+    ],
+    "ferito": [
+     "{A} sbuccia le castagne bollenti di fretta: dieci dita scottate e gonfie come salsicciotti."
+    ],
+    "male": [
+     "{A} butta un sacco di castagne nella stufa del razzo: scoppiano tutte, si rompe e il volo salta."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Notte fredda: {A} si mette due castagne calde in tasca e dorme come un ghiro.",
+     "{A} fa caldarroste nel forno e il loro profumo scalda la base intera."
+    ],
+    "perde": [
+     "Il gelo indurisce le castagne come sassi: {A} le butta e ne tiene solo il ricordo."
+    ],
+    "ferito": [
+     "Una castagna non incisa scoppia nella stufa e {A} ha l'orecchio che fischia."
+    ],
+    "male": [
+     "{A} si gioca a castagne pure il posto sul razzo e perde: sulla Terra ci va il vicino, con le bucce in tasca."
+    ]
+   }
+  },
+  "Pretzel": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "La tempesta non smette: {A} spartisce i pretzel e il sale tiene viva la chiacchiera.",
+     "{A} organizza il tiro agli anelli coi pretzel sulle antenne dei caschi: un campionato memorabile."
+    ],
+    "perde": [
+     "{A} appende i pretzel fuori dal portellone come festoni: la bufera li strappa e li semina ovunque."
+    ],
+    "ferito": [
+     "{A} mangia pretzel senza bere durante la tempesta: lingua come carta vetrata."
+    ],
+    "male": [
+     "{A} incastra un pretzel nella serratura del portellone per prova: la porta non si apre più, niente razzo."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Nel gelo {A} scalda i pretzel sulla stufa: croccanti, salati, e un sorso di tè accanto.",
+     "{A} si infila due pretzel al posto degli occhiali: i vicini ridono e la notte vola."
+    ],
+    "perde": [
+     "Il gelo rende i pretzel fragili come vetro: il sacchetto di {A} è ormai solo sale e briciole."
+    ],
+    "ferito": [
+     "{A} morde un pretzel gelato: un dente dolorante e la voce da topolino."
+    ],
+    "male": [
+     "I marziani incoronano {A} con una collana di pretzel: chi ha la corona non può lasciare Marte. ¦ È la legge."
+    ]
+   }
+  },
+  "Kebab": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "Con la tempesta fuori, {A} affetta il kebab e prepara piadine per tutti: festa grande.",
+     "Il profumo del kebab di {A} riempie la base: nessuno pensa più alla sabbia."
+    ],
+    "perde": [
+     "La tempesta stacca la corrente e lo spiedo si ferma: il kebab di {A} va a male e finisce nel riciclo."
+    ],
+    "ferito": [
+     "{A} mette troppa salsa piccante per scacciare la noia: fiamme in bocca per due giorni."
+    ],
+    "male": [
+     "Il profumo richiama i marziani, che vogliono il kebab di {A} ogni giorno: contratto di due anni."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Nella notte gelida {A} scalda il kebab e lo mangia in tuta: caldo dalla testa agli scarponi.",
+     "{A} dorme accanto allo spiedo acceso: un bel tepore, un buon profumo e lo spuntino a portata di mano."
+    ],
+    "perde": [
+     "Di notte il kebab si congela e diventa una colonna di ghiaccio che {A} non riesce a tagliare."
+    ],
+    "ferito": [
+     "{A} scalda il kebab troppo e lo azzanna: bocca scottata e voce da paperella."
+    ],
+    "male": [
+     "{A} fa il turno di notte alla base vicina per pagare la salsa: al decollo lavora ancora."
+    ]
+   }
+  },
+  "Gamberetti": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "La tempesta urla e {A} frigge gamberetti: la base si riempie di profumo di vacanza.",
+     "{A} organizza la gara di chi sguscia più gamberetti: la bufera passa senza che se ne accorga nessuno."
+    ],
+    "perde": [
+     "La bufera fa saltare la corrente del freezer: i gamberetti di {A} vanno tutti buttati."
+    ],
+    "ferito": [
+     "{A} si punge con le zampette sgusciando in fretta: dita coi puntini rossi."
+    ],
+    "male": [
+     "I gamberetti fritti piacciono tanto ai marziani che {A} firma un contratto da cuoco: niente volo."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Notte gelida: {A} salta i gamberetti con l'aglio e il profumo fa passare il freddo.",
+     "{A} mette i gamberetti caldi nella pasta e tutta la base fa la fila col piatto."
+    ],
+    "perde": [
+     "Di notte i gamberetti di {A} diventano un iceberg: nemmeno il piccone ci riesce, addio cena."
+    ],
+    "ferito": [
+     "{A} mangia un gamberetto bollente intero: la lingua si gonfia e ogni parola esce storta."
+    ],
+    "male": [
+     "{A} scongela i gamberetti uno a uno col fiato, tutta la notte: ne mancano trecento, e il razzo ha fretta."
+    ]
+   }
+  },
+  "Muffin": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "{A} mette un muffin al centro del tavolo: tutti aspettano la fetta e la tempesta vola via.",
+     "Chiusi dentro, {A} mette candeline su un muffin e festeggia un compleanno a caso."
+    ],
+    "perde": [
+     "La tempesta fa oscillare la base e il muffin di {A} cade nel secchio del bucato."
+    ],
+    "ferito": [
+     "{A} ingoia il muffin intero per l'ansia da sabbia: un singhiozzo al cioccolato."
+    ],
+    "male": [
+     "{A} offre l'ultimo muffin al capo marziano, che assume al volo un nuovo pasticciere: addio Terra."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Notte gelida: {A} scalda il muffin sul termosifone e il profumo è una coperta.",
+     "{A} divide il muffin con un vicino che batte i denti: nasce l'amicizia del secolo."
+    ],
+    "perde": [
+     "Il gelo fa diventare il muffin un sasso: {A} lo usa per fermare la porta, per sempre."
+    ],
+    "ferito": [
+     "{A} azzanna il muffin gelato di notte: un dente che balla il valzer."
+    ],
+    "male": [
+     "{A} dorme sopra il muffin nascosto nella tuta: la cerniera si incrosta e senza tuta non si parte."
+    ]
+   }
+  },
+  "Mango": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "Fuori la sabbia, dentro il mango: {A} lo affetta e tutti sognano le spiagge.",
+     "La tempesta annoia, {A} spalma polpa di mango sulla fronte come maschera: la base imita."
+    ],
+    "perde": [
+     "Il mango di {A} rotola sotto il portellone nel trambusto della bufera e sparisce nella sabbia."
+    ],
+    "ferito": [
+     "{A} mangia il mango con la buccia per non perdere nulla: labbra che prudono."
+    ],
+    "male": [
+     "{A} pianta il nocciolo del mango in una pentola e non parte finché non vede il primo frutto."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Nel gelo {A} scalda il mango alla piastra: dolce, caldo e un po' di estate.",
+     "{A} strofina la buccia di mango sul naso gelato: profuma e la notte passa allegra."
+    ],
+    "perde": [
+     "Il gelo fa il mango duro come pietra: {A} lo usa per giocare a bocce e lo perde."
+    ],
+    "ferito": [
+     "{A} addenta il mango congelato senza aspettare: un dente resta dolorante per tutta la notte."
+    ],
+    "male": [
+     "I marziani adorano il mango di {A} e vogliono coltivarlo: serve un giardiniere fisso, niente razzo."
+    ]
+   }
+  },
+  "Treccia d'Aglio": {
+   "tag": "r",
+   "tempesta": {
+    "ok": [
+     "La tempesta costringe dentro: {A} fa un sugo all'aglio da leccarsi i baffi e niente raffreddori.",
+     "La porta fa spifferi: {A} li tappa con la treccia d'aglio e la sabbia resta fuori, con la puzza dentro."
+    ],
+    "perde": [
+     "Il vento sfila la treccia dal gancio e la porta via: l'aglio di {A} è in orbita."
+    ],
+    "ferito": [
+     "{A} mastica aglio crudo per passare il tempo: lingua in fiamme e lacrimoni a fontana."
+    ],
+    "male": [
+     "I marziani vietano il razzo a chi sa d'aglio: {A} resta a profumare la base."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Nel gelo {A} fa una minestra d'aglio che scalda fino alle unghie: nessun brivido.",
+     "{A} mette uno spicchio d'aglio sotto il naso di chi dorme nel gelo: tutti svegli, vivaci e caldi."
+    ],
+    "perde": [
+     "Il gelo fa marcire gli spicchi e al mattino la treccia di {A} finisce tutta nel riciclo."
+    ],
+    "ferito": [
+     "{A} si strofina l'aglio sul petto per scaldarsi: la pelle pizzica tutta la notte."
+    ],
+    "male": [
+     "Il profumo d'aglio fa scappare il pilota del razzo, che parte da solo senza {A}."
+    ]
+   }
+  },
+  "Osso per il Brodo": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "La tempesta dura: {A} mette l'osso in pentola e in tre ore c'è un brodo che resuscita il morale.",
+     "Uno spiffero soffia sabbia: {A} ci infila l'osso come tappo, e il buco è chiuso."
+    ],
+    "perde": [
+     "Il cane robot del vicino, in tempesta, ruba l'osso di {A} e lo seppellisce su Marte."
+    ],
+    "ferito": [
+     "{A} succhia l'osso bollente per non perdere una goccia: labbra che fanno il broncio."
+    ],
+    "male": [
+     "I marziani mettono l'osso in museo e cercano un custode per anni: {A} non sa dire di no."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Notte gelida: {A} fa un brodo caldo e ne porta una scodella al vicino che batte i denti.",
+     "{A} fa bollire l'osso e il profumo di nonna scalda la base intera."
+    ],
+    "perde": [
+     "Il brodo si congela con l'osso dentro: il cubetto di {A} non si scioglie più."
+    ],
+    "ferito": [
+     "{A} tira l'osso fuori dalla pentola a mani nude: polpastrelli rossi."
+    ],
+    "male": [
+     "{A} fa sobbollire il brodo fino all'alba e il profumo addormenta chi doveva pilotare."
+    ]
+   }
+  },
+  "Camomilla": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "La tempesta agita tutti: {A} prepara camomilla e la base si calma come in un asilo.",
+     "{A} offre camomilla ai vicini: la sabbia fischia e tutti russano in coro."
+    ],
+    "perde": [
+     "Il vento entra da una fessura e le bustine di camomilla di {A} volano in mille direzioni."
+    ],
+    "ferito": [
+     "{A} beve sette tazze di camomilla, si addormenta in piedi e batte il naso contro il muro."
+    ],
+    "male": [
+     "{A} beve otto tazze di camomilla durante la tempesta: si sveglia in splendida forma, tre anni dopo."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Notte gelida: una tazza fumante di camomilla e {A} dorme come un angioletto al caldo.",
+     "{A} riempie una borsa dell'acqua calda di camomilla: sogni profumati fino all'alba."
+    ],
+    "perde": [
+     "La camomilla si congela nella bustina e {A} la trova dura come un sasso, inservibile."
+    ],
+    "ferito": [
+     "{A} si scotta il naso nella tazza di camomilla: rosso come un faro."
+    ],
+    "male": [
+     "La camomilla di {A} addormenta anche il pilota: il volo è rinviato alla prossima missione."
+    ]
+   }
+  },
+  "Melanzane Sott'Olio": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "La tempesta stanca: {A} apre il barattolo di melanzane e fa bruschette per tutti, con le gallette.",
+     "Chiusi dentro, {A} usa l'olio del barattolo per la porta che cigola: finalmente si dorme."
+    ],
+    "perde": [
+     "Una scossa di vento fa cadere il barattolo: melanzane e olio di {A} sul pavimento, un disastro."
+    ],
+    "ferito": [
+     "{A} mangia melanzane unte a volontà: scivola sull'olio e si fa il sedere blu."
+    ],
+    "male": [
+     "L'olio di {A} finisce sul quadro comandi durante la tempesta: razzo scivoloso e rinviato."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Nel gelo {A} fa una bruschetta calda con melanzane: un pezzo di estate sotto le stelle.",
+     "{A} scalda l'olio del barattolo e ci intinge il pane: calorie e sorrisi."
+    ],
+    "perde": [
+     "Il gelo crea un blocco di olio bianco: {A} lo butta col barattolo intero."
+    ],
+    "ferito": [
+     "{A} beve un sorso d'olio gelido per scaldarsi: mal di pancia che brontola tutta la notte."
+    ],
+    "male": [
+     "Un marziano assaggia le melanzane di {A} e apre una scuola di cucina: chi insegna non può partire."
+    ]
+   }
+  },
+  "Arancini": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "La tempesta ulula e {A} tira fuori gli arancini: festa siciliana a novanta milioni di chilometri.",
+     "Chiusi dentro, {A} fa la gara di arancini coi vicini: la base applaude e si lecca le dita."
+    ],
+    "perde": [
+     "Nella foga di spartire, gli arancini di {A} rotolano tutti sotto il generatore."
+    ],
+    "ferito": [
+     "{A} mangia arancini senza sosta: pancia tonda come un arancino gigante."
+    ],
+    "male": [
+     "Gli arancini di {A} sono così buoni che i marziani offrono un posto fisso da chef: resta."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Nel gelo {A} scalda gli arancini: il ripieno fumante fa passare la notte come niente.",
+     "{A} mette un arancino caldo nel guanto: mano calda e spuntino pronto."
+    ],
+    "perde": [
+     "Il gelo stringe gli arancini in una palla di ghiaccio: {A} la prova, poi la butta nel riciclo."
+    ],
+    "ferito": [
+     "{A} addenta un arancino rovente dentro: lingua color peperone."
+    ],
+    "male": [
+     "I marziani adorano gli arancini di {A} e si prendono il razzo per friggere nei serbatoi: si resta qui."
+    ]
+   }
+  },
+  "Pastina con le Stelline": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "La tempesta spaventa i più piccoli: {A} fa la pastina con le stelline e nessuno trema più.",
+     "{A} fa la pastina e conta le stelline coi vicini: l'universo in un piatto e tutti ridono."
+    ],
+    "perde": [
+     "Il sacchetto si apre nel trambusto della bufera: le stelline di {A} volano in ogni angolo."
+    ],
+    "ferito": [
+     "{A} ingoia la pastina bollente senza soffiare: lingua in fiamme."
+    ],
+    "male": [
+     "{A} si incanta a fare disegni con le stelline e quando alza la testa il razzo è già lontano."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Notte gelida: {A} si fa la pastina calda e torna a sentirsi come a casa dalla mamma.",
+     "{A} prepara pastina col formaggino: tutti in pigiama attorno al pentolino."
+    ],
+    "perde": [
+     "Il gelo crea un blocco stellato: {A} non riesce a staccarlo dalla pentola."
+    ],
+    "ferito": [
+     "{A} rovescia la pastina bollente nella ciabatta: piede rosso e una stellina tra le dita."
+    ],
+    "male": [
+     "{A} soffia sulla pastina un cucchiaino alla volta per non scottarsi: finisce a razzo partito."
+    ]
+   }
+  },
+  "Pasta Scotta": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "La pasta di {A} è una colla perfetta: con un mestolo sigilla lo spiffero e la tempesta resta fuori.",
+     "Chiusi dentro, {A} modella la pasta scotta in pupazzi: i vicini vengono a vederli e ridono."
+    ],
+    "perde": [
+     "Nella tempesta {A} dimentica la pentola: la pasta si fonde col fondo e va buttata insieme."
+    ],
+    "ferito": [
+     "{A} mangia pasta molla tre giorni di fila: stomaco pesante come un mattone."
+    ],
+    "male": [
+     "La pasta incolla la porta della base: {A} finisce di staccarla a primavera, quando il razzo è già sulla Terra."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "La notte è gelida: {A} si fa un cuscino di pasta calda, morbido come un sogno.",
+     "{A} stende la pasta scotta sul pavimento per non sentire il gelo: un tappeto tiepido fino all'alba."
+    ],
+    "perde": [
+     "Il gelo trasforma pasta e pentola in un blocco solo: {A} lo usa come fermaporta."
+    ],
+    "ferito": [
+     "{A} si mette la pasta bollente sulla pancia per scaldarsi: segni rossi a forma di spaghetti."
+    ],
+    "male": [
+     "{A} rifà la pasta perché è scotta, poi ancora, e ancora: l'equipaggio, a digiuno, decolla e cena a casa."
+    ]
+   }
+  },
+  "Una Patatina": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "Nella tempesta {A} gioca a chi fa durare di più l'unica patatina: cinque ore di suspense.",
+     "{A} mostra la patatina ai vicini come un gioiello: tutti la ammirano e la bufera passa."
+    ],
+    "perde": [
+     "Un soffio di vento da uno spiffero porta via la patatina di {A}: un attimo di silenzio."
+    ],
+    "ferito": [
+     "{A} scuote il sacchetto per cercarne un'altra: il sale vola e gli occhi pizzicano."
+    ],
+    "male": [
+     "{A} fonda un culto della patatina superstite e la custodisce in una teca: non si parte."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Notte gelida: {A} annusa la patatina e sogna una friggitoria: pancia e cuore al caldo.",
+     "{A} scalda l'unica patatina sulla lampada e la mangia a morsi microscopici: deliziosa."
+    ],
+    "perde": [
+     "Il gelo rende la patatina così fragile che si sbriciola in polvere tra le dita di {A}."
+    ],
+    "ferito": [
+     "{A} morde la patatina di traverso e una scheggia resta in gola: tosse comica."
+    ],
+    "male": [
+     "{A} fa la guardia all'ultima patatina e non apre a nessuno: nemmeno a chi bussa per dire che si parte."
+    ]
+   }
+  },
+  "Pizza con l'Ananas": {
+   "tag": "r",
+   "tempesta": {
+    "ok": [
+     "La tempesta non finisce mai e {A} serve pizza con l'ananas: litigano tutti e le ore volano.",
+     "{A} mette la pizza in mezzo: chi è pro e chi contro, ore di dibattito e la sabbia è dimenticata."
+    ],
+    "perde": [
+     "Un vicino, indignato dall'ananas, butta la pizza di {A} nell'inceneritore."
+    ],
+    "ferito": [
+     "{A} mangia fette di ananas una dopo l'altra: bocca che pizzica come un riccio."
+    ],
+    "male": [
+     "{A} difende la pizza con l'ananas al comizio dei marziani: il dibattito dura anni."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Nel gelo {A} scalda la pizza: l'ananas sembra estate e un marziano fa il bis.",
+     "{A} usa la pizza calda come coperta per le ginocchia: ananas compreso."
+    ],
+    "perde": [
+     "Il gelo salda la pizza al tavolo: {A} tira, la sbriciola in cento pezzi e l'ananas finisce nel tombino."
+    ],
+    "ferito": [
+     "{A} morde l'ananas ghiacciato: denti che fischiano come una teiera."
+    ],
+    "male": [
+     "{A} difende tutta la notte l'ananas sulla pizza: l'equipaggio, offeso, parte con una margherita."
+    ]
+   }
+  },
+  "Zuppa Fredda": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "La tempesta fischia e la zuppa fredda di {A} diventa gazpacho di moda: la base brinda.",
+     "Chiusi dentro, {A} inventa mille modi di condire la zuppa fredda: la base assaggia, bendata, e vota."
+    ],
+    "perde": [
+     "Il portellone sbatte per la bufera e la zuppa di {A} si rovescia sul pavimento."
+    ],
+    "ferito": [
+     "La zuppa gelata, bevuta d'un fiato, regala a {A} un mal di testa da sorbetto."
+    ],
+    "male": [
+     "{A} svuota la pentola di zuppa nel lavandino e intasa tutta la base: tre mesi di secchi e niente Terra."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "{A} scalda la zuppa sulla stufa e ci mette accanto pure i piedi: cena e termosifone insieme.",
+     "La zuppa sul davanzale gela e diventa un gelato salato: {A} lo offre e la base ride."
+    ],
+    "perde": [
+     "Il gelo fa della zuppa un disco di ghiaccio: {A} ci può giocare a hockey, non più cenare."
+    ],
+    "ferito": [
+     "A mezzanotte la zuppa fredda fa battere i denti a {A}: voce tremolante fino all'alba."
+    ],
+    "male": [
+     "Il microonde è rotto e {A} aspetta lì davanti che la cena si scaldi. ¦ Tra un paio d'anni passa il tecnico."
+    ]
+   }
+  },
+  "Cicoria Amara": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "La cicoria di {A} è così amara che chiunque la assaggia ride per la smorfia: tempesta allegra.",
+     "Chiusi dentro, {A} fa la gara di smorfie con la cicoria: vincono tutti e nessuno si annoia."
+    ],
+    "perde": [
+     "Il vento della tempesta spalanca il portellone e la cicoria di {A} vola via come un aquilone."
+    ],
+    "ferito": [
+     "{A} mangia cicoria a colazione, pranzo e cena: la faccia resta storta tutta la settimana."
+    ],
+    "male": [
+     "La cicoria fa così bene che {A} apre un'erboristeria alla base e rinuncia al biglietto."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Notte fredda: {A} beve l'acqua amara della cicoria e il brivido, spaventato, se ne va.",
+     "Il minestrone di cicoria di {A} è così amaro che tutti saltano dalla sedia e si scaldano."
+    ],
+    "perde": [
+     "Il gelo trasforma la cicoria di {A} in erba di vetro: al primo tocco va in briciole."
+    ],
+    "ferito": [
+     "{A} si mette la cicoria sulla fronte contro il freddo: ora è verde e prude."
+    ],
+    "male": [
+     "{A} non parte finché la cicoria non diventa dolce: la cicoria, da che mondo è mondo, resta amara."
+    ]
+   }
+  },
+  "Crosta del Formaggio": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "La tempesta ulula e {A} rosicchia la crosta di formaggio per ore: un passatempo perfetto.",
+     "{A} fa sciogliere la crosta nella padella: un profumo di casa e i vicini corrono col pane."
+    ],
+    "perde": [
+     "Un topolino marziano, spinto dalla tempesta, ruba la crosta di {A} e scappa a gambe levate."
+    ],
+    "ferito": [
+     "{A} mastica la crosta per tre giorni: mascella che scricchiola."
+    ],
+    "male": [
+     "Il topolino marziano nomina {A} fornitore di croste: contratto firmato, per ora niente Terra."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "La notte è gelida: la crosta fumante scalda e {A} sogna una fonduta.",
+     "{A} mette la crosta in cima al brodo caldo: notte salata e felice."
+    ],
+    "perde": [
+     "Il gelo indurisce la crosta: {A} la usa per bloccare la finestra e non la riprende."
+    ],
+    "ferito": [
+     "{A} addenta al buio una crosta dura come un sasso: un dente scheggiato."
+    ],
+    "male": [
+     "Un marziano vende a {A} una forma di formaggio grande come una luna: costa un biglietto per la Terra."
+    ]
+   }
+  },
+  "Sacchetto di Briciole": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "La tempesta dura: {A} sparge briciole sul davanzale e un piccolo marziano viene a fare amicizia.",
+     "Con le briciole pressate {A} fa una torta per tutta la base: bruttina, ma sparisce in un minuto."
+    ],
+    "perde": [
+     "Il vento entra da una fessura e il sacchetto di {A} si svuota in un turbine dorato."
+    ],
+    "ferito": [
+     "{A} inala una briciola mentre ride: tosse per tutta la tempesta."
+    ],
+    "male": [
+     "Le briciole attirano le formiche marziane, che affidano la loro dispensa a {A}: niente razzo."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Nel gelo {A} mette le briciole in un brodo caldo: ne esce una zuppetta che consola.",
+     "{A} tosta le briciole sulla stufa: profumo di panettiere e il freddo si arrende."
+    ],
+    "perde": [
+     "Di notte un topolino marziano svuota il sacchetto di {A} e lascia un biglietto di ringraziamento."
+    ],
+    "ferito": [
+     "{A} dorme sul sacchetto di briciole per tenerle al caldo: la schiena pizzica."
+    ],
+    "male": [
+     "{A} divide le briciole in razioni per farle durare: i conti dicono undici anni su Marte, e così sia."
+    ]
+   }
+  },
+  "Liquirizia": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "{A} intreccia rotelle di liquirizia a mo' di corda e i vicini giocano a tiro alla fune in corridoio.",
+     "La tempesta passa a colpi di liquirizia: {A} ha la lingua nera e tutti ridono."
+    ],
+    "perde": [
+     "{A} annoda la liquirizia alla porta per tappare lo spiffero: la sabbia se la porta via."
+    ],
+    "ferito": [
+     "{A} mastica troppa liquirizia: bocca nera e singhiozzo al gusto anice."
+    ],
+    "male": [
+     "{A} ripara un cavo del razzo con la liquirizia: al lancio il cavo molla e il razzo resta a terra."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Nel gelo {A} scioglie la liquirizia in acqua calda: la tisana nera scalda fino alle ginocchia.",
+     "{A} ciuccia una rotella di liquirizia sotto le coperte: il gelo resta fuori e il sorriso è nero."
+    ],
+    "perde": [
+     "Il gelo indurisce la rotella: al primo morso di {A} si frantuma in mille schegge, giù per le fessure."
+    ],
+    "ferito": [
+     "{A} si addormenta col naso sulla rotella di liquirizia, che si incolla: baffi neri per giorni."
+    ],
+    "male": [
+     "{A} segna la strada nel gelo con la liquirizia, poi se la mangia: il razzo per la Terra non si ritrova più."
+    ]
+   }
+  },
+  "Semi di Girasole": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "La tempesta non finisce: {A} sgranocchia semi e la base gioca a lanciarne i gusci nel cestino.",
+     "{A} pianta un seme sotto la lampada: al terzo giorno di bufera spunta un germoglio e tutti esultano."
+    ],
+    "perde": [
+     "Il portellone si spalanca per la bufera e il sacchetto di {A} semina girasoli per tutto Marte."
+    ],
+    "ferito": [
+     "{A} apre i semi coi denti per ore: labbra gonfie di sale."
+    ],
+    "male": [
+     "{A} non parte finché non vede fiorire il suo girasole, che su Marte ci mette anni."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Notte gelida: {A} tosta i semi nel padellino e la base profuma di bar di paese.",
+     "{A} si tiene i semi caldi nel guanto: mano tiepida e spuntino sempre pronto."
+    ],
+    "perde": [
+     "Il gelo inzuppa di brina il sacchetto: i semi di {A} diventano una poltiglia da buttare."
+    ],
+    "ferito": [
+     "{A} annusa i semi tostati troppo da vicino e uno salta nel naso: fischia a ogni respiro."
+    ],
+    "male": [
+     "{A} sguscia semi tutta la notte e una montagna di gusci blocca la porta: il razzo non aspetta."
+    ]
+   }
+  },
+  "Pane Duro": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "La tempesta apre una fessura: {A} la tappa col pane duro come un mattone, e funziona.",
+     "Chiusi dentro, {A} fa il pancotto col pane raffermo e si scopre che è una delizia."
+    ],
+    "perde": [
+     "{A} lancia il pane al topolino marziano sulla porta: il topolino lo prende al volo e se lo porta via."
+    ],
+    "ferito": [
+     "{A} morde il pane duro in tempesta: un dente in bilico."
+    ],
+    "male": [
+     "{A} incastra il pane duro nella porta per gli spifferi: non si sfila più, e il razzo è dall'altra parte."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "La notte è gelida: {A} scalda il pane sulla stufa, lo strofina d'olio e dorme di gusto.",
+     "{A} mette il pane bollente sotto le coperte come mattone del nonno: caldo tutta notte."
+    ],
+    "perde": [
+     "Il gelo spacca il pane in briciole finissime: l'aspirapolvere della base se le mangia e {A} sospira."
+    ],
+    "ferito": [
+     "{A} si siede per sbaglio sul pane bollente: ora dorme in piedi."
+    ],
+    "male": [
+     "{A} intinge il pane duro nel brodo e aspetta che si ammorbidisca. Per la Terra se ne parla tra tre anni."
+    ]
+   }
+  },
+  "Mazzetto di Prezzemolo": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "Il prezzemolo di {A} rende buono pure il rancio della base: la tempesta ha finalmente un sapore.",
+     "{A} trapianta il prezzemolo in un bicchiere e la base guarda crescere le foglie per passare il tempo."
+    ],
+    "perde": [
+     "La bufera strappa il prezzemolo di mano a {A}: foglie verdi che spariscono nella sabbia rossa."
+    ],
+    "ferito": [
+     "{A} mangia prezzemolo per pulirsi il fiato: un filo resta tra i denti per tre giorni."
+    ],
+    "male": [
+     "I marziani vogliono un coltivatore di prezzemolo a tempo pieno: {A} firma e saluta il razzo."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Nel gelo {A} fa un brodo col prezzemolo: un profumo verde e caldo che consola.",
+     "{A} infila il mazzetto nel colletto: il profumo di primavera fa dimenticare il freddo."
+    ],
+    "perde": [
+     "Il gelo brucia il prezzemolo: al mattino {A} trova una statuina nera che si sbriciola."
+    ],
+    "ferito": [
+     "{A} si mette il prezzemolo sugli occhi gelati per riposare: prurito fino a colazione."
+    ],
+    "male": [
+     "{A} sveglia il prezzemolo ogni ora per non farlo gelare: di giorno dorme, e il razzo parte di giorno."
+    ]
+   }
+  },
+  "Torsolo di Mela": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "La tempesta fischia: {A} pianta il torsolo in una tazza e la base fa il tifo per la prima foglia.",
+     "{A} usa il torsolo come palla in corridoio: un campionato di rigori per passare il tempo."
+    ],
+    "perde": [
+     "Il torsolo di {A} rotola nel condotto dell'aria, spinto da un soffio di bufera."
+    ],
+    "ferito": [
+     "{A} succhia il torsolo fino al picciolo e lo manda di traverso: singhiozzo da mela."
+    ],
+    "male": [
+     "Nella tazza il torsolo mette una foglia: {A} decide di aspettare il melo, serviranno anni."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Nel gelo {A} mette il torsolo nella tisana: un profumo di mela che scalda il cuore.",
+     "{A} mostra il torsolo a un marziano: non l'ha mai visto, in cambio porta una coperta."
+    ],
+    "perde": [
+     "Il gelo trasforma il torsolo in ghiacciolo: {A} lo lecca e si sbriciola."
+    ],
+    "ferito": [
+     "{A} si attacca il torsolo gelato alle labbra: non riesce a dire «mela»."
+    ],
+    "male": [
+     "{A} veglia il torsolo perché non geli, gli canta una canzone: il razzo parte al ritornello."
+    ]
+   }
+  },
+  "Yogurt Esploso": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "Lo yogurt di {A} ha coperto il muro: nella tempesta diventa un quadro astratto da ammirare.",
+     "{A} raccoglie lo yogurt col cucchiaio e ne fa maschere di bellezza: tutta la base è bianca e felice."
+    ],
+    "perde": [
+     "{A} raschia via lo yogurt con la spatola, ma la sabbia ci si attacca: finisce tutto nel secchio."
+    ],
+    "ferito": [
+     "{A} lecca lo yogurt dal soffitto in piedi su una sedia, che si ribalta: sedere viola."
+    ],
+    "male": [
+     "Lo yogurt cola nei comandi del razzo e li manda in tilt: la partenza salta e {A} resta a raschiare."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Nel gelo lo yogurt appiccicato al muro si fa gelato: {A} lo stacca e festeggia.",
+     "{A} scalda i resti dello yogurt e fa una salsina per le gallette: cena di lusso."
+    ],
+    "perde": [
+     "Il gelo indurisce lo yogurt sul soffitto: {A} ci prova con la scopa, ma ormai fa parte dell'intonaco."
+    ],
+    "ferito": [
+     "Lo yogurt ghiacciato finisce nel ciuffo di {A}: una cresta bianca che non si piega."
+    ],
+    "male": [
+     "{A} promette di ripulire tutto lo yogurt prima del decollo: ne trova ancora quando il razzo è via."
+    ]
+   }
+  },
+  "Gelato Sciolto": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "La tempesta blocca tutti: {A} versa il gelato sciolto nei bicchieri, ed è un frullato per la base.",
+     "{A} offre la pozza di gelato come salsa sui biscotti: un successo da bufera."
+    ],
+    "perde": [
+     "Il barattolo si rovescia nel tremolio della bufera: il gelato di {A} è sul soffitto."
+    ],
+    "ferito": [
+     "{A} beve tutto il gelato d'un fiato: pancia che gorgoglia per la tempesta intera."
+    ],
+    "male": [
+     "La pozza di gelato allaga il quadro elettrico del razzo: {A} fa la pulizia e il volo salta."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "La notte è gelida: il gelato di {A} torna bello sodo, finalmente, e si mangia sotto il plaid.",
+     "{A} scalda il gelato in una tazza: una cioccolata alla crema che fa sorridere."
+    ],
+    "perde": [
+     "Il gelo salda il barattolo al pavimento con tutto il gelato dentro: {A} tira, tira e ci rinuncia."
+    ],
+    "ferito": [
+     "{A} mangia il gelato ricongelato in tuta: brividi e naso blu."
+    ],
+    "male": [
+     "I marziani scoprono il gelato di {A}: fila fino al cratere, gelateria, e il biglietto per la Terra fa da cono."
+    ]
+   }
+  },
+  "Monete di Cioccolato": {
+   "tag": "",
+   "tempesta": {
+    "ok": [
+     "La tempesta dura a oltranza: {A} organizza la tombola con le monete di cioccolato e tutti esultano.",
+     "{A} paga in monete di cioccolato il turno in bagno e la coda si addolcisce: tutti fanno largo."
+    ],
+    "perde": [
+     "{A} scommette le monete a carte coi vicini durante la bufera e perde fino all'ultima."
+    ],
+    "ferito": [
+     "{A} morde una moneta per vedere se è vera e mastica la stagnola: brividi ai denti per ore."
+    ],
+    "male": [
+     "I marziani scambiano le monete per soldi veri e danno a {A} la fascia da sindaco: quattro anni."
+    ]
+   },
+   "notte": {
+    "ok": [
+     "Nel gelo {A} scioglie le monete nel latte caldo: una cioccolata che risveglia le dita.",
+     "{A} stacca la stagnola e riempie i guanti di cioccolato tiepido: mani al caldo e al dolce."
+    ],
+    "perde": [
+     "{A} lascia le monete sul termosifone per la notte: al mattino sono una pozza marrone sul pavimento."
+    ],
+    "ferito": [
+     "{A} mangia le monete con tutta la stagnola: un fischio ogni volta che parla."
+    ],
+    "male": [
+     "{A} paga il posto sul razzo in monete di cioccolato: il pilota le scarta, le mangia e parte senza."
+    ]
+   }
+  },
+  "Ruota di Scorta": {
+   "tag": "",
+   "atterraggio": {
+    "ok": [
+     "Il portellone è incastrato: {A} ci tira contro la ruota di scorta, che rimbalza, e quello si spalanca.",
+     "Il razzo dondola sulla sabbia: {A} ficca la ruota di scorta sotto il lato basso e il dondolio finisce."
+    ],
+    "perde": [
+     "La ruota di scorta di {A} rotola fuori dal portellone, prende la discesa e nessuno la rivede."
+    ],
+    "ferito": [
+     "La ruota di scorta scivola dalle valigie sul piede di {A}: per un po' si va a saltelli."
+    ]
+   },
+   "rover": {
+    "ok": [
+     "Gomma a terra in mezzo al nulla: {A} monta la ruota di scorta e riparte prima che il tè si freddi.",
+     "La ruota del rover affonda: {A} ci stende davanti quella di scorta, il rover ci sale sopra ed è fuori."
+    ],
+    "perde": [
+     "{A} appoggia la ruota di scorta su una duna per prendere il cric: parte da sola verso l'orizzonte."
+    ],
+    "ferito": [
+     "Stringendo i bulloni della ruota di scorta, {A} si blocca a forma di squadra: che mal di schiena."
+    ],
+    "male": [
+     "La ruota di scorta è sgonfia pure lei: {A} aspetta il carro attrezzi nel deserto. Arriva fra sei anni."
+    ]
+   }
+  },
+  "Gru Pieghevole": {
+   "tag": "",
+   "atterraggio": {
+    "ok": [
+     "Il razzo è piantato storto: {A} apre la gru pieghevole e lo rimette in piedi come un birillo.",
+     "Valigie sparse per tutto il cratere: con la gru pieghevole {A} le pesca una a una e le impila."
+    ],
+    "perde": [
+     "{A} tiene aperto il portellone con la gru pieghevole: quello si richiude e la riduce a una fisarmonica."
+    ],
+    "ferito": [
+     "{A} si arrampica sulla gru pieghevole per vedere il buco nello scafo: si chiude a libro, ahia il sedere."
+    ]
+   },
+   "rover": {
+    "ok": [
+     "La ruota è nella buca: la gru pieghevole solleva il rover e {A} lo appoggia sulla sabbia dura.",
+     "Il motore è muto: {A} alza il muso del rover con la gru, libera il tubo sotto e si riparte."
+    ],
+    "perde": [
+     "{A} usa la gru pieghevole come cric: si piega tutta su se stessa e non si riapre più."
+    ],
+    "ferito": [
+     "Il gancio della gru dondola mentre {A} aggiusta il rover: colpo sul casco, orecchie che ronzano."
+    ],
+    "male": [
+     "La gru si inceppa col rover per aria: {A} resta lì sotto a fare la guardia fino alla prossima missione."
+    ]
+   }
+  },
+  "Laser di Precisione": {
+   "tag": "",
+   "atterraggio": {
+    "ok": [
+     "Il portellone è incastrato: {A} col laser taglia solo il chiavistello, preciso come un chirurgo.",
+     "Sul buco nello scafo {A} salda una toppa col laser e ci incide pure un cuoricino. ¦ Riparato con stile."
+    ],
+    "perde": [
+     "Le valigie sono incastrate: {A} spara il laser al massimo per liberarle e il laser si fonde a ricciolo."
+    ],
+    "ferito": [
+     "{A} prova il laser, il raggio rimbalza sul portellone lucido e taglia mezzo ciuffo."
+    ]
+   },
+   "rover": {
+    "ok": [
+     "Un sasso blocca la ruota del rover: col laser {A} lo taglia a fette e si riparte.",
+     "Un filo del motore si è staccato: {A} lo risalda col laser in un puntino e il rover fa le fusa."
+    ],
+    "perde": [
+     "Ruota tra i sassi: {A} li taglia col laser, il rover esce ma il laser si fonde come un gelato."
+    ],
+    "ferito": [
+     "{A} guarda il puntino del laser mentre ripara il rover: ora vede pallini rossi dappertutto."
+    ],
+    "male": [
+     "{A} incide col laser il proprio ritratto su una roccia: viene benissimo, e resta lassù a farne altri cento."
+    ]
+   }
+  },
+  "Estintore": {
+   "tag": "r",
+   "atterraggio": {
+    "ok": [
+     "Il motore del razzo fuma dopo l'atterraggio: {A} spruzza l'estintore e salva tutte le valigie.",
+     "Il portellone è incollato dal caldo: {A} lo raffredda con l'estintore e si apre con un sospiro."
+    ],
+    "perde": [
+     "{A} spruzza l'estintore intero nel buco dello scafo: spiffero finito, bombola pure."
+    ],
+    "ferito": [
+     "L'estintore parte al contrario mentre {A} scende: faccia da pupazzo di neve e starnuti a catena."
+    ]
+   },
+   "rover": {
+    "ok": [
+     "Il motore del rover scotta e si ferma: {A} lo raffredda con l'estintore e quello riparte.",
+     "Il rover è piantato: {A} punta l'estintore indietro, parte un soffio e il rover schizza fuori."
+    ],
+    "perde": [
+     "{A} usa l'estintore per soffiare via la sabbia dalla ruota: esce l'ultimo sbuffo e la bombola è finita."
+    ],
+    "ferito": [
+     "L'estintore scappa di mano e gira come una trottola: {A} lo rincorre e resta con la testa che gira."
+    ],
+    "male": [
+     "{A} sommerge il rover di schiuma, non trova più il volante e resta lì fino alla prossima missione."
+    ]
+   }
+  },
+  "Airbag Gigante": {
+   "tag": "r",
+   "atterraggio": {
+    "ok": [
+     "Il portellone è troppo in alto: {A} gonfia l'airbag sotto e si tuffa come al luna park.",
+     "Il razzo sta per piegarsi su un fianco: {A} apre l'airbag gigante e il razzo si appisola sul morbido."
+    ],
+    "perde": [
+     "L'airbag di {A} si gonfia dentro il buco dello scafo: tappa benissimo, ma di lì non esce più."
+    ],
+    "ferito": [
+     "{A} inciampa nelle valigie e preme il bottone dell'airbag: botto, e il naso diventa un peperone."
+    ]
+   },
+   "rover": {
+    "ok": [
+     "Il rover è insabbiato: {A} gonfia l'airbag sotto la pancia, il rover si solleva e scappa fuori.",
+     "Il motore tace in cima alla duna: {A} gonfia l'airbag sul muso, spinge, e si scende rimbalzando a casa."
+    ],
+    "perde": [
+     "{A} gonfia l'airbag sotto il rover per tirarlo su dalla buca: il rover esce, l'airbag scoppia."
+    ],
+    "ferito": [
+     "L'airbag parte proprio sotto la ruota dove lavora {A}: volo di tre metri e singhiozzo fino a cena."
+    ],
+    "male": [
+     "L'airbag si gonfia in cabina e non si sgonfia più: {A} aspetta lì sotto fino alla prossima missione."
+    ]
+   }
+  },
+  "Carrucola": {
+   "tag": "",
+   "atterraggio": {
+    "ok": [
+     "Il portellone pesa una tonnellata: {A} monta la carrucola e lo tira su con due dita.",
+     "Le valigie sono in fondo a una buca: {A} appende la carrucola a una roccia e risalgono tutte."
+    ],
+    "perde": [
+     "{A} usa la carrucola per raddrizzare il razzo storto: la rotella si spacca e schizza via."
+    ],
+    "ferito": [
+     "La corda della carrucola scorre veloce e brucia i guanti di {A}: mani bollenti fino a sera."
+    ]
+   },
+   "rover": {
+    "ok": [
+     "Il rover è in fondo a un fosso: {A} monta la carrucola e lo tira fuori senza sudare.",
+     "La ruota si è incastrata tra due sassi: con la carrucola {A} alza il rover quel tanto che basta."
+    ],
+    "perde": [
+     "{A} aggancia la carrucola a un masso per trainare il rover: il masso rotola e se la prende."
+    ],
+    "ferito": [
+     "{A} si appende alla corda della carrucola per far peso: un volo in aria e un singhiozzo da record."
+    ],
+    "male": [
+     "{A} issa il rover in cima a una rupe con la carrucola e non sa più tirarlo giù: addio razzo."
+    ]
+   }
+  },
+  "Escavatore": {
+   "tag": "r",
+   "atterraggio": {
+    "ok": [
+     "{A} scava con l'escavatore dal lato giusto, e il razzo piantato storto si raddrizza come un fuso.",
+     "Le valigie sono volate ovunque: {A} le raccoglie tutte nella benna e le scarica davanti alla base."
+    ],
+    "perde": [
+     "L'escavatore di {A} scende dalla stiva storta, affonda in una buca e sparisce fino all'ultima leva."
+    ],
+    "ferito": [
+     "Il portellone forzato con l'escavatore rimbalza sul naso di {A}: rosso come un peperone."
+    ]
+   },
+   "rover": {
+    "ok": [
+     "La ruota del rover è sepolta: {A} arriva con l'escavatore, due palate, e il rover è libero.",
+     "Il rover non parte: {A} lo carica nella benna dell'escavatore e lo riporta alla base come un bebè."
+    ],
+    "perde": [
+     "Scavando intorno al rover, {A} apre una grotta: l'escavatore ci cade dentro e saluta con la benna."
+    ],
+    "ferito": [
+     "L'escavatore sobbalza come un toro meccanico: {A} scende con le gambe a parentesi."
+    ],
+    "male": [
+     "Una città sepolta sotto il rover! {A} accende l'escavatore: trent'anni di scavi, e ciao Terra."
+    ]
+   }
+  },
+  "Binocolo": {
+   "tag": "",
+   "atterraggio": {
+    "ok": [
+     "Col razzo storto non si trova la base: {A} la scova col binocolo, proprio dietro una duna.",
+     "Le valigie sono sparse ovunque: {A} le conta col binocolo e nessuna resta nel deserto."
+    ],
+    "perde": [
+     "Il binocolo di {A} scivola nel buco dello scafo, dove ora guarda solo il buio."
+    ],
+    "ferito": [
+     "{A} scende guardando nel binocolo, il gradino è più vicino di quanto sembra: caviglia gonfia."
+    ]
+   },
+   "rover": {
+    "ok": [
+     "Il rover è fermo: col binocolo {A} trova un marziano col carro attrezzi e gli fa grandi segni.",
+     "La gomma è bucata: col binocolo {A} trova tra i rottami una ruota che fa proprio al caso suo."
+    ],
+    "perde": [
+     "{A} lascia il binocolo sul cofano del rover: al primo scossone cade in un crepaccio."
+    ],
+    "ferito": [
+     "{A} guarda il sole col binocolo cercando aiuto per il rover: vede pallini viola per ore."
+    ],
+    "male": [
+     "Col binocolo {A} vede un'oasi con le amache: ci va, si sdraia e del ritorno non parla più."
+    ]
+   }
+  },
+  "Sonda Geologica": {
+   "tag": "",
+   "atterraggio": {
+    "ok": [
+     "Il razzo scivola: con la sonda geologica {A} trova la roccia dura, ci pianta un palo e ci lega il razzo.",
+     "Dopo l'atterraggio storto la sonda geologica fruga il terreno e trova acqua: {A} brinda col tè."
+    ],
+    "perde": [
+     "{A} usa l'asta della sonda geologica come leva sul portellone: si apre, e la sonda fa crac."
+    ],
+    "ferito": [
+     "La sonda geologica si mette a trivellare sotto il sedere di {A}: per un'ora i denti battono da soli."
+    ]
+   },
+   "rover": {
+    "ok": [
+     "La sonda geologica tasta la sabbia e indica il terreno duro: {A} guida il rover dritto a casa.",
+     "La sonda geologica suona sopra un bidone di carburante lasciato da vecchie missioni: {A} fa il pieno."
+    ],
+    "perde": [
+     "{A} infila la sonda geologica sotto la ruota per fare presa: la ruota esce, la sonda resta giù."
+    ],
+    "ferito": [
+     "La sonda geologica spara un campione di roccia dritto sul casco: a {A} fischiano le orecchie."
+    ],
+    "male": [
+     "La sonda geologica trova un sasso rarissimo: {A} resta a studiarlo e rinvia il ritorno di dieci anni."
+    ]
+   }
+  },
+  "Stivali Magnetici": {
+   "tag": "",
+   "atterraggio": {
+    "ok": [
+     "Il razzo è inclinato come uno scivolo: con gli stivali magnetici {A} ci cammina sopra fischiettando.",
+     "Il buco nello scafo è altissimo: {A} sale la parete a passi magnetici e lo tappa comodamente."
+    ],
+    "perde": [
+     "Gli stivali magnetici restano incollati al portellone: {A} esce in ciabatte e li lascia lì."
+    ],
+    "ferito": [
+     "Con gli stivali magnetici {A} attira ogni bullone volato in giro: ora ha le caviglie doloranti."
+    ]
+   },
+   "rover": {
+    "ok": [
+     "Il rover si è perso: con gli stivali magnetici {A} sale sul tetto senza scivolare e avvista la base.",
+     "Nella sabbia è caduto un bullone importante: {A} ci passa sopra con gli stivali e lo ripesca."
+    ],
+    "perde": [
+     "{A} mette uno stivale magnetico sotto la ruota per fare presa: il rover parte e se lo porta via."
+    ],
+    "ferito": [
+     "Uno stivale magnetico acchiappa la portiera del rover: {A} fa la spaccata come una ballerina."
+    ],
+    "male": [
+     "Gli stivali magnetici incollano {A} al rover rotto e non mollano più: Marte diventa l'indirizzo fisso."
+    ]
+   }
+  },
+  "Corda da Alpinismo": {
+   "tag": "",
+   "atterraggio": {
+    "ok": [
+     "Il portellone è a tre metri da terra: {A} si cala con la corda da alpinismo, come in montagna.",
+     "Il razzo pende: {A} lo lega a due rocce con la corda da alpinismo e finalmente si dorme."
+    ],
+    "perde": [
+     "{A} lega il portellone a un masso con la corda: il nodo viene così bene che non si scioglie più."
+    ],
+    "ferito": [
+     "{A} si cala dal razzo storto, la corda si avvita e arriva a terra con lo stomaco sottosopra."
+    ]
+   },
+   "rover": {
+    "ok": [
+     "Il rover è scivolato in un canalone: {A} lo lega con la corda e lo tira su, un passo alla volta.",
+     "La tempesta cancella le tracce: {A} torna alla base seguendo la corda srotolata alla partenza."
+    ],
+    "perde": [
+     "La corda da alpinismo si sfilaccia su una roccia mentre {A} traina il rover: due pezzi inutili."
+    ],
+    "ferito": [
+     "{A} tira il rover con la corda a tracolla: ora ha la schiena come un punto di domanda."
+    ],
+    "male": [
+     "{A} scala con la corda una montagna in cerca di segnale, lassù sta bene e non scende neanche per il razzo."
+    ]
+   }
+  },
+  "Bussola Marziana": {
+   "tag": "",
+   "atterraggio": {
+    "ok": [
+     "Le valigie sono volate lontano: la bussola marziana le indica una per una e {A} le recupera tutte.",
+     "Dal razzo storto non si vede la base: la bussola marziana la indica e {A} ci arriva per pranzo."
+    ],
+    "perde": [
+     "La bussola marziana di {A} scivola nel buco dello scafo, gira felice e resta laggiù."
+    ],
+    "ferito": [
+     "{A} esce dal portellone fissando la bussola marziana e centra un sasso: alluce a polpetta."
+    ]
+   },
+   "rover": {
+    "ok": [
+     "Il rover si è perso nel deserto: la bussola marziana segna casa e {A} rientra senza un giro in più.",
+     "La ruota è nella sabbia: la bussola marziana indica un marziano col trattore, e {A} si fa trainare."
+    ],
+    "perde": [
+     "Il rover di {A} si piega di lato e la bussola marziana rotola in un crepaccio, sempre puntando nord."
+    ],
+    "ferito": [
+     "La bussola marziana gira in tondo e {A} le va dietro spingendo il rover: che capogiro."
+    ],
+    "male": [
+     "La bussola marziana porta sempre a un condominio marziano: {A} ci prende casa e alla Terra non pensa più."
+    ]
+   }
+  },
+  "Pompa dell'Acqua": {
+   "tag": "",
+   "atterraggio": {
+    "ok": [
+     "Il razzo è pieno di sabbia: {A} attacca la pompa dell'acqua a una tanica e lava via ogni granello.",
+     "Si è rotto il serbatoio nell'atterraggio: con la pompa {A} recupera l'acqua fino all'ultima goccia."
+    ],
+    "perde": [
+     "{A} usa la pompa per tappare il buco nello scafo: entra perfetta e da lì non esce più."
+    ],
+    "ferito": [
+     "La pompa dell'acqua parte mentre {A} è nel razzo: doccia gelata e raffreddore da record."
+    ]
+   },
+   "rover": {
+    "ok": [
+     "La gomma è a terra: {A} la riempie d'acqua con la pompa, l'acqua gela e il rover torna a casa.",
+     "La ruota è nel fango ghiacciato: la pompa di {A} spara un getto e il rover esce pulito."
+    ],
+    "perde": [
+     "{A} usa la pompa come leva sotto il rover: si piega in due e non pompa mai più."
+    ],
+    "ferito": [
+     "La pompa si inceppa sul rover, {A} tira forte e si ritrova un gomito dolorante."
+    ],
+    "male": [
+     "La pompa trova una falda, nasce un lago: {A} apre un noleggio di pedalò, pieno di prenotazioni per dieci anni."
+    ]
+   }
+  },
+  "Guanto Potenziato": {
+   "tag": "",
+   "atterraggio": {
+    "ok": [
+     "Il portellone è bloccato: {A} infila il guanto potenziato e lo apre come un barattolo di sugo.",
+     "Il razzo pende: col guanto potenziato {A} lo raddrizza con una pacca, come un quadro in salotto."
+    ],
+    "perde": [
+     "{A} tira la maniglia col guanto potenziato: la porta si apre, il guanto resta attaccato alla maniglia."
+    ],
+    "ferito": [
+     "Il guanto potenziato dà il cinque a {A} per errore: orecchio rosso che suona come una campana."
+    ]
+   },
+   "rover": {
+    "ok": [
+     "La ruota è nella buca: col guanto potenziato {A} solleva il rover con una mano sola.",
+     "Il motore è muto: col guanto potenziato {A} gira la manovella così forte che il rover parte a razzo."
+    ],
+    "perde": [
+     "{A} dà un colpo al motore col guanto potenziato: il rover riparte, ma il guanto si spacca."
+    ],
+    "ferito": [
+     "Il guanto potenziato stringe un po' troppo il volante e {A} ora ha le dita a salsicciotto."
+    ],
+    "male": [
+     "Il guanto potenziato stacca il volante del rover: {A} torna a piedi e arriva che il razzo è un puntino."
+    ]
+   }
+  },
+  "Scudo Termico": {
+   "tag": "",
+   "atterraggio": {
+    "ok": [
+     "La luce del sole brucia il portellone: {A} lo copre con lo scudo termico e si lavora al fresco.",
+     "Sul buco nello scafo {A} inchioda lo scudo termico: a prova di fuoco, e pure di spifferi."
+    ],
+    "perde": [
+     "Lo scudo termico di {A} usato come slitta per le valigie prende la discesa e sparisce."
+    ],
+    "ferito": [
+     "{A} trasporta lo scudo termico sulla testa fuori dal razzo: torcicollo da portatore di piano."
+    ]
+   },
+   "rover": {
+    "ok": [
+     "Il motore è congelato: {A} mette lo scudo termico sopra, il calore resta dentro e il rover riparte.",
+     "La ruota affonda nella sabbia: {A} infila lo scudo termico sotto e il rover sale come su una rampa."
+    ],
+    "perde": [
+     "{A} spala la sabbia con lo scudo termico: il primo colpo di vento glielo strappa e lo porta via."
+    ],
+    "ferito": [
+     "{A} aggiusta il rover sotto lo scudo termico come in una sauna: la faccia diventa un pomodoro."
+    ],
+    "male": [
+     "La tenda fatta con lo scudo termico è così comoda che il razzo parte e {A} non si sveglia."
+    ]
+   }
+  },
+  "Manuale del Razzo": {
+   "tag": "",
+   "atterraggio": {
+    "ok": [
+     "Il portellone non si apre: a pagina 3 del manuale c'è scritto «tirare», e {A} tira. Fatta!",
+     "C'è un buco nello scafo: {A} apre il manuale del razzo e trova una toppa incollata all'ultima pagina."
+    ],
+    "perde": [
+     "{A} strappa le pagine del manuale del razzo per tappare il buco: copertina compresa."
+    ],
+    "ferito": [
+     "{A} esce dal portellone leggendo il manuale del razzo, inciampa e si ritrova un ginocchio a melone."
+    ]
+   },
+   "rover": {
+    "ok": [
+     "Il motore tace: nel manuale del razzo c'è un capitolo sui rover, e {A} lo rimette in moto.",
+     "Il rover è insabbiato: {A} mette il manuale del razzo, grosso com'è, sotto la ruota e riparte."
+    ],
+    "perde": [
+     "{A} apre il manuale sotto la ruota: il rover esce, ma le pagine volano via su tutto Marte."
+    ],
+    "ferito": [
+     "A forza di leggere le scritte piccole del manuale sul rover, {A} ha gli occhi a fessura."
+    ],
+    "male": [
+     "In fondo al manuale {A} trova il capitolo «Arredare Marte»: parte dalle tende e non torna più sulla Terra."
+    ]
+   }
+  },
+  "Gomitolo di Spago": {
+   "tag": "",
+   "atterraggio": {
+    "ok": [
+     "Le valigie sono sparse in giro: {A} le lega in fila con lo spago e le tira dentro come un trenino.",
+     "Il portellone sbatte al vento: {A} lo lega con un bel fiocco di spago, e finalmente si cena in pace."
+    ],
+    "perde": [
+     "{A} rattoppa il buco nello scafo ficcandoci dentro tutto il gomitolo. Tiene! E lì resta."
+    ],
+    "ferito": [
+     "Le valigie scappano: {A} le tira tutte con lo spago, e sulle mani restano le righe di un quaderno."
+    ]
+   },
+   "rover": {
+    "ok": [
+     "La ruota si è staccata: {A} la lega con cento giri di spago e il rover torna a casa zoppicando.",
+     "Il rover si è perso: {A} aveva legato lo spago alla base, lo segue e ritrova la porta di casa. ¦ Furbata."
+    ],
+    "perde": [
+     "{A} lega lo spago al rover per trainarlo: il gomitolo si srotola tutto e il vento se lo porta."
+    ],
+    "ferito": [
+     "Tirando il rover con lo spago, a {A} restano le dita a righe come un codice a barre."
+    ],
+    "male": [
+     "Il gomitolo di {A} rotola in un villaggio marziano: tutti fanno la maglia, e la missione finisce lì."
+    ]
+   }
+  },
+  "Mollette per i Panni": {
+   "tag": "",
+   "atterraggio": {
+    "ok": [
+     "Le cerniere delle valigie sono rotte: {A} le chiude con le mollette e nessun calzino scappa.",
+     "Il telo del buco nello scafo sventola: {A} lo fissa con venti mollette, come il bucato."
+    ],
+    "perde": [
+     "{A} usa le mollette per tenere chiuso il portellone: il vento le strappa una a una."
+    ],
+    "ferito": [
+     "Una molletta scappa mentre {A} fissa il telo del razzo e si chiude sul naso: voce da raffreddore."
+    ]
+   },
+   "rover": {
+    "ok": [
+     "Si sono staccati i fili del rover: {A} li tiene insieme con una molletta e il motore si riaccende.",
+     "Il telo anti sabbia del rover si apre: {A} lo chiude con le mollette e nessun granello entra più."
+    ],
+    "perde": [
+     "{A} mette le mollette sotto la ruota per fare presa: la sabbia se le mastica tutte."
+    ],
+    "ferito": [
+     "Una molletta si chiude sul dito di {A} mentre ripara il rover: il dito esce piatto come una sogliola."
+    ],
+    "male": [
+     "{A} stende il bucato sul rover e non parte finché non asciuga: a cento sotto zero non asciuga mai."
+    ]
+   }
+  },
+  "Pinzatrice": {
+   "tag": "",
+   "atterraggio": {
+    "ok": [
+     "La tenda della base si è strappata nell'urto: {A} la pinza con cento punti fitti e non entra più sabbia.",
+     "Le valigie si sono spaccate nell'urto: {A} le richiude a colpi di pinzatrice e non scappa un calzino."
+    ],
+    "perde": [
+     "{A} pinza un telo sopra il buco nello scafo: tiene, ma la pinzatrice resta senza punti e senza molla."
+    ],
+    "ferito": [
+     "La pinzatrice scatta mentre {A} ripara una valigia: il pollice pizzicato diventa una prugna."
+    ]
+   },
+   "rover": {
+    "ok": [
+     "La cinghia del motore si è rotta: {A} la unisce con dieci punti e il rover riparte piano piano.",
+     "Si è staccato il telo del rover: {A} lo pinza al suo posto e rientra senza sabbia negli occhi."
+    ],
+    "perde": [
+     "{A} mette la pinzatrice sotto la ruota per fare presa: il rover esce, lei resta piatta come una moneta."
+    ],
+    "ferito": [
+     "{A} si pinza la manica al sedile del rover e, tirando per staccarsi, si stira la spalla."
+    ],
+    "male": [
+     "{A} chiude la gomma con mille punti, si addormenta a novecento e si sveglia che il razzo è partito."
+    ]
+   }
+  },
+  "Molla Arrugginita": {
+   "tag": "",
+   "atterraggio": {
+    "ok": [
+     "Il portellone resta socchiuso: {A} ci ficca la molla arrugginita e quello scatta aperto. Boing!",
+     "Al portellone manca una vite: {A} ci avvita a forza la molla arrugginita, e quello regge benissimo."
+    ],
+    "perde": [
+     "{A} prova a tappare il buco nello scafo con la molla arrugginita: scatta e rimbalza fino a un cratere."
+    ],
+    "ferito": [
+     "La molla arrugginita schizza dal portellone e si annoda al ciuffo di {A}, che ora fa boing a ogni passo."
+    ]
+   },
+   "rover": {
+    "ok": [
+     "Il pedale del rover è rimasto giù: {A} ci mette sotto la molla arrugginita e riparte di scatto.",
+     "Al motore muto manca un pezzetto, ed era proprio una molla: {A} infila la sua e il motore frulla."
+    ],
+    "perde": [
+     "{A} monta la molla arrugginita sul motore del rover: fa crac in due e finisce nella sabbia."
+    ],
+    "ferito": [
+     "Sotto il rover la molla arrugginita scatta e pizzica il naso di {A}, che diventa rosso peperone."
+    ],
+    "male": [
+     "La molla fa saltare il rover come un canguro fino all'altra faccia di Marte: {A} non torna in tempo."
+    ]
+   }
+  },
+  "Puntina da Disegno": {
+   "tag": "",
+   "atterraggio": {
+    "ok": [
+     "La mappa sta per volare via dal razzo storto: {A} la ferma con la puntina e trova subito la base.",
+     "Il fusibile del portellone è saltato: {A} lo sostituisce con la puntina e la porta si apre."
+    ],
+    "perde": [
+     "Lo scafo ha un foro piccolissimo: {A} lo tappa con la puntina e l'aria resta dentro, la puntina pure."
+    ],
+    "ferito": [
+     "{A} si siede sulla puntina scivolata sul portellone: da oggi cena in piedi."
+    ]
+   },
+   "rover": {
+    "ok": [
+     "Il tubo del rover è intasato di sabbia: {A} lo stura con la puntina, granello per granello.",
+     "Il bottone del rover è incastrato: {A} lo stacca con la punta della puntina e il motore parte."
+    ],
+    "perde": [
+     "{A} appunta la mappa sul rover con la puntina, per segnare la buca: il vento porta via tutto."
+    ],
+    "ferito": [
+     "Riparando la gomma, {A} si punge con la puntina attraverso il guanto: dito gonfio come un fico."
+    ],
+    "male": [
+     "La puntina scivola di tasca a {A} e buca l'ultima gomma: a piedi si arriva al razzo un mese dopo."
+    ]
+   }
+  },
+  "Teletrasporto Sperimentale": {
+   "tag": "",
+   "silenzio": {
+    "ok": [
+     "{A} spedisce col teletrasporto un biglietto «siamo vivi»: a Terra lo trovano nel frigo di un tecnico.",
+     "Col teletrasporto {A} manda un calzino con l'indirizzo sulla scrivania del direttore: ora sanno dov'è."
+    ],
+    "perde": [
+     "{A} manda un messaggio col teletrasporto e parte pure la cabina: resta il tappetino."
+    ],
+    "ferito": [
+     "Per salutare la Terra {A} infila la mano nel teletrasporto: torna dopo un minuto e formicola tantissimo."
+    ],
+    "male": [
+     "Il teletrasporto manda l'SOS a una pizzeria marziana: {A} riceve due margherite e nessun soccorso."
+    ]
+   },
+   "partenza": {
+    "ok": [
+     "Col teletrasporto {A} spedisce un panino sulla Terra: arriva intero, con la maionese al suo posto.",
+     "Primo test: {A} manda il cuscino col teletrasporto, e dalla Terra arriva la ricevuta firmata."
+    ],
+    "perde": [
+     "Il teletrasporto sperimentale parte vuoto con un «puf» e sparisce: a {A} resta il libretto."
+    ],
+    "ferito": [
+     "{A} entra nel teletrasporto, esce tre metri più in là con le sopracciglia scambiate: che prurito."
+    ],
+    "male": [
+     "{A} entra nel teletrasporto e si ritrova nella base accanto: la prossima prova è tra otto anni."
+    ]
+   },
+   "finale": [
+    "{A} preme il pulsante del teletrasporto, un lampo, e si ritrova nella propria cucina, sulla Terra!",
+    "Il teletrasporto sperimentale funziona al primo colpo: {A} ricompare sulla Terra, con le ciabatte."
+   ]
+  },
+  "Faro Rosso sulla Montagna": {
+   "tag": "",
+   "silenzio": {
+    "ok": [
+     "{A} accende il faro rosso sulla montagna: un satellite lo vede e la Terra manda un «eccovi!».",
+     "Il faro rosso sulla montagna lampeggia il nome di {A}: un astronomo in pigiama lo legge e telefona."
+    ],
+    "perde": [
+     "{A} lascia il faro rosso acceso tutta la notte: la lampadina fa «poc» e la montagna torna buia."
+    ],
+    "ferito": [
+     "{A} sale sulla montagna a pulire il faro rosso e rotola giù per un pezzo: ginocchia a cotoletta."
+    ],
+    "male": [
+     "Le navi scambiano il faro rosso per un divieto di sosta e tirano dritto: {A} lo lucida ancora, da anni."
+    ]
+   },
+   "partenza": {
+    "ok": [
+     "{A} guida la navetta di prova col faro rosso sulla montagna: atterra senza sbagliare di un metro.",
+     "{A} punta il faro rosso sulla rampa: il motore si accende e la spia resta verde per tre secondi."
+    ],
+    "perde": [
+     "Il faro rosso si stacca dalla cima, rotola e finisce in un crepaccio: {A} saluta la luce."
+    ],
+    "ferito": [
+     "{A} guarda il faro rosso troppo da vicino: per ore vede un pallino rosso dappertutto."
+    ],
+    "male": [
+     "La nave atterra al faro rosso, ma a piedi {A} ci mette tre giorni: la nave non aspetta."
+    ]
+   },
+   "finale": [
+    "La nave vede il faro rosso sulla montagna, atterra lì accanto e riporta {A} sulla Terra. A casa!",
+    "Grazie al faro rosso sulla montagna la nave soccorso non sbaglia: {A} è sulla Terra per cena!"
+   ]
+  },
+  "Fuochi d'Artificio": {
+   "tag": "r",
+   "silenzio": {
+    "ok": [
+     "{A} lancia i fuochi d'artificio a forma di SOS: un telescopio li vede e la Terra risponde «arriviamo».",
+     "Un botto rosa illumina il cielo: i fuochi d'artificio di {A} finiscono nel telegiornale serale."
+    ],
+    "perde": [
+     "{A} accende i fuochi d'artificio in fretta: partono tutti insieme e resta solo la scatola."
+    ],
+    "ferito": [
+     "Un petardo parte di lato e fa saltare {A} nella sabbia: orecchie che suonano la marcetta."
+    ],
+    "male": [
+     "I fuochi d'artificio brillano di giorno e non li vede nessuno: {A} mette il pigiama e resta."
+    ]
+   },
+   "partenza": {
+    "ok": [
+     "{A} lega un fuoco d'artificio alla sedia per collaudo: la sedia finisce sul tetto, il motore va!",
+     "Con un fuoco d'artificio {A} segnala la pista: la navetta di passaggio la vede e rallenta."
+    ],
+    "perde": [
+     "{A} prova i fuochi d'artificio come motore: scoppiano tutti insieme e non ne resta nemmeno uno."
+    ],
+    "ferito": [
+     "La miccia dei fuochi d'artificio è corta: {A} scappa e inciampa, gomito grande come un'arancia."
+    ],
+    "male": [
+     "{A} lega la tuta ai fuochi d'artificio, ma la miccia fa solo «pfff»: si resta su Marte a ridere."
+    ]
+   },
+   "finale": [
+    "Cento fuochi d'artificio legati a una cassa spingono {A} fino alla Terra: atterraggio a Capodanno!",
+    "La nave soccorso vede i fuochi d'artificio di {A} e corre: a cena si festeggia a casa, sulla Terra."
+   ]
+  },
+  "Traghetto Spaziale": {
+   "tag": "r",
+   "silenzio": {
+    "ok": [
+     "Il traghetto spaziale passa e suona la sirena: il capitano avvisa la Terra che {A} è lì.",
+     "{A} sventola il biglietto del traghetto spaziale e il capitano chiama la Terra con la sua radio."
+    ],
+    "perde": [
+     "{A} tira un sasso col messaggio sul traghetto spaziale: il capitano si offende e non passa mai più."
+    ],
+    "ferito": [
+     "La sirena del traghetto spaziale suona sopra la testa di {A}: orecchie come due campanacci."
+    ],
+    "male": [
+     "D'inverno il traghetto spaziale salta Marte: {A} compra un maglione e si prepara a svernare."
+    ]
+   },
+   "partenza": {
+    "ok": [
+     "Il traghetto spaziale fa una sosta di prova: {A} impara a salire dalla passerella. Ce la si fa!",
+     "Il capitano del traghetto spaziale segna {A} sulla lista: c'è il posto, parte giovedì."
+    ],
+    "perde": [
+     "Il traghetto spaziale salpa in anticipo: {A} vede la scia e resta con il biglietto."
+    ],
+    "ferito": [
+     "{A} salta sulla passerella del traghetto spaziale che traballa: caviglia a polpettone."
+    ],
+    "male": [
+     "Sul traghetto spaziale si sale con una valigia sola: {A} ne ha sette, non ne molla una e resta lì."
+    ]
+   },
+   "finale": [
+    "{A} sale sul traghetto spaziale, mangia un panino al bar di bordo e sbarca sulla Terra. A casa!",
+    "Il traghetto spaziale molla gli ormeggi con {A} a poppa: tra poco si vede la Terra, casa!"
+   ]
+  },
+  "Sonda con la Lettera": {
+   "tag": "",
+   "silenzio": {
+    "ok": [
+     "La sonda con la lettera arriva sulla Terra e finisce in prima pagina: ora tutti sanno dove sta {A}.",
+     "{A} infila nella sonda con la lettera anche una foto col pollice in su: la Terra la mostra in TV."
+    ],
+    "perde": [
+     "La sonda con la lettera parte storta e va in pezzi contro un sasso: {A} recupera solo il francobollo."
+    ],
+    "ferito": [
+     "La sonda con la lettera parte a un pelo da {A}: il ciuffo vola dritto in alto e non scende più."
+    ],
+    "male": [
+     "La sonda con la lettera arriva, ma il francobollo costa poco: torna a {A} con la multa, e nessun razzo."
+    ]
+   },
+   "partenza": {
+    "ok": [
+     "La sonda torna con la risposta: «partite martedì». {A} segna il giorno sul calendario.",
+     "La sonda con la lettera torna con la rotta disegnata sul retro: {A} la studia, manca poco!"
+    ],
+    "perde": [
+     "{A} preme il tasto sbagliato: la sonda con la lettera parte verso Giove e non torna più."
+    ],
+    "ferito": [
+     "{A} lecca cento francobolli per la sonda con la lettera: ora la lingua è azzurra e sa di colla."
+    ],
+    "male": [
+     "La sonda con la lettera si mette in coda alla posta spaziale: {A} avrà risposta tra undici anni."
+    ]
+   },
+   "finale": [
+    "La lettera arriva a destinazione e il direttore manda un razzo: {A} rientra sulla Terra!",
+    "La sonda con la lettera torna con un razzo al seguito: {A} sale a bordo e stasera cena sulla Terra."
+   ]
+  },
+  "Gru Orbitale": {
+   "tag": "",
+   "silenzio": {
+    "ok": [
+     "La gru orbitale cala il gancio davanti alla base: {A} ci attacca un biglietto e la Terra risponde.",
+     "{A} fa lampeggiare la gru orbitale in cielo: dalla Terra qualcuno dice «vi prendiamo, calma»."
+    ],
+    "perde": [
+     "La gru orbitale aggancia l'antenna di {A}, si ingarbuglia e precipita dietro le dune: non si rialza."
+    ],
+    "ferito": [
+     "Il gancio della gru orbitale sfiora la testa di {A}: casco storto e orecchie che fischiano."
+    ],
+    "male": [
+     "La gru orbitale va in pausa pranzo per undici anni: {A} resta lì sotto a controllare l'ora."
+    ]
+   },
+   "partenza": {
+    "ok": [
+     "La gru orbitale solleva {A} di qualche metro per prova, poi giù piano: si fa sul serio!",
+     "Il gancio della gru orbitale arriva proprio sulla rampa: {A} si allena a centrarlo."
+    ],
+    "perde": [
+     "La gru orbitale si ingrippa e lascia cadere il gancio nel cratere: {A} non lo vede più."
+    ],
+    "ferito": [
+     "{A} si aggrappa al gancio della gru orbitale per prova e gira come un'altalena: capogiro."
+    ],
+    "male": [
+     "La gru orbitale carica un bidone al posto di {A}, lo porta sulla Terra e non torna a prendere altro."
+    ]
+   },
+   "finale": [
+    "La gru orbitale prende {A} col gancio, delicatamente, e atterra in giardino, sulla Terra. Casa!",
+    "Il gancio della gru orbitale tira su {A} fino a casa, sulla Terra, come un peluche vinto al luna park."
+   ]
+  },
+  "Aereo a Razzo": {
+   "tag": "r",
+   "silenzio": {
+    "ok": [
+     "{A} scrive SOS con la scia dell'aereo a razzo: un satellite la fotografa e avvisa la Terra.",
+     "La radio dell'aereo a razzo è più forte di quella della base: a {A} rispondono «vi sentiamo»."
+    ],
+    "perde": [
+     "{A} accende l'aereo a razzo per farsi vedere: quello parte senza pilota e non torna più."
+    ],
+    "ferito": [
+     "Il rombo dell'aereo a razzo fa tremare la cabina: {A} ora ha il singhiozzo a motore."
+    ],
+    "male": [
+     "{A} scrive con l'aereo a razzo, ma invece di SOS esce «OK»: la Terra è contenta e non manda nessuno."
+    ]
+   },
+   "partenza": {
+    "ok": [
+     "L'aereo a razzo decolla di dieci metri e atterra dolce: {A} scende e fa l'inchino alla duna.",
+     "Il motore dell'aereo a razzo si accende per tre secondi, e tre secondi fa non andava: {A} canta."
+    ],
+    "perde": [
+     "L'aereo a razzo si stacca da terra prima che {A} salga e fa il giro dell'universo da solo."
+    ],
+    "ferito": [
+     "La cloche dell'aereo a razzo scatta di colpo e centra {A} sul naso, che diventa viola."
+    ],
+    "male": [
+     "L'aereo a razzo gira in tondo e torna sempre alla base: {A} rimette le pantofole per anni."
+    ]
+   },
+   "finale": [
+    "L'aereo a razzo taglia le nuvole e {A} atterra sulla pista sotto casa, tra i vicini al balcone.",
+    "Con l'aereo a razzo {A} tira dritto fino alla Terra e parcheggia davanti al bar. A casa!"
+   ]
+  },
+  "Rover fino alla Base Vicina": {
+   "tag": "",
+   "silenzio": {
+    "ok": [
+     "{A} va col rover fino alla base vicina e usa la loro radio: dalla Terra rispondono «ricevuto».",
+     "Alla base vicina c'è l'antenna buona: {A} ci arriva col rover e parla con la Terra per un'ora."
+    ],
+    "perde": [
+     "Il rover si scarica a metà strada per la base vicina: {A} torna a piedi e lo lascia là."
+    ],
+    "ferito": [
+     "{A} guida il rover fino alla base vicina su tutti i sassi: schiena che scricchiola."
+    ],
+    "male": [
+     "Alla base vicina c'è il cartello «chiuso per ferie»: {A} torna indietro col rover e resta su Marte."
+    ]
+   },
+   "partenza": {
+    "ok": [
+     "{A} arriva col rover alla base vicina e prenota il loro razzo: c'è posto, parte venerdì.",
+     "Il rover fa il tragitto di prova fino alla base vicina in un'ora: {A} segna il record."
+    ],
+    "perde": [
+     "Sulla strada per la base vicina il rover perde tutte le ruote: {A} lo lascia lì a fare da panchina."
+    ],
+    "ferito": [
+     "{A} si sporge dal rover per salutare la base vicina e il casco prende un palo: testa che rimbomba."
+    ],
+    "male": [
+     "Il razzo della base vicina parte mentre {A} è ancora per strada col rover: il prossimo tra nove anni."
+    ]
+   },
+   "finale": [
+    "Alla base vicina c'è un razzo con un posto libero: {A} sale e torna sulla Terra. A casa!",
+    "Col rover {A} raggiunge la base vicina, sale sul razzo di tutti e in tre giorni è sulla Terra!"
+   ]
+  },
+  "Razzo da Montare": {
+   "tag": "",
+   "silenzio": {
+    "ok": [
+     "Con il pezzo più lungo del razzo da montare {A} fa un'antenna: la Terra risponde «che fate?».",
+     "{A} monta la radio del razzo da montare, pagina 12: per la prima volta si sente una voce dalla Terra."
+    ],
+    "perde": [
+     "{A} lancia il razzo da montare per farsi notare: era a metà e i pezzi piovono ovunque."
+    ],
+    "ferito": [
+     "{A} monta il razzo senza istruzioni e si avvita la manica al tavolo: che strappo al braccio."
+    ],
+    "male": [
+     "Mancano tre viti al razzo da montare: {A} le ordina per posta, arrivano tra un anno."
+    ]
+   },
+   "partenza": {
+    "ok": [
+     "{A} monta l'ultimo pezzo del razzo da montare: avanzano solo due viti, segno che va bene!",
+     "Il razzo da montare si regge in piedi: {A} accende i motori di prova e ronzano tutti."
+    ],
+    "perde": [
+     "Il razzo da montare crolla al primo soffio di vento e {A} si ritrova col sedere tra le viti."
+    ],
+    "ferito": [
+     "{A} incastra il pezzo A nel pezzo B e il suo pollice nel pezzo C: che livido."
+    ],
+    "male": [
+     "{A} monta il razzo al contrario: lo accende, si pianta sottoterra e il viaggio finisce lì."
+    ]
+   },
+   "finale": [
+    "L'ultima vite va al suo posto, il razzo da montare parte e {A} atterra sulla Terra. Incredibile!",
+    "Il razzo da montare regge fino a casa, anche se storto: {A} scende sulla Terra a braccia alzate."
+   ]
+  },
+  "Videochiamata con la Terra": {
+   "tag": "",
+   "silenzio": {
+    "ok": [
+     "La videochiamata con la Terra si sblocca: {A} vede la zia che urla «vi vedo tutti!».",
+     "{A} avvia la videochiamata con la Terra, tre secondi di silenzio e poi: «si sente, parlate»."
+    ],
+    "perde": [
+     "La videochiamata con la Terra si blocca sulla faccia di un direttore e non riparte più: {A} la chiude."
+    ],
+    "ferito": [
+     "{A} urla nella videochiamata con la Terra per farsi sentire: voce da anatra."
+    ],
+    "male": [
+     "La videochiamata dice «connessione persa» ogni volta che {A} apre bocca: niente soccorsi."
+    ]
+   },
+   "partenza": {
+    "ok": [
+     "In videochiamata la Terra mostra a {A} la mappa del rientro: sullo schermo c'è pure la data.",
+     "Alla videochiamata un ingegnere dice a {A} come accendere il motore: funziona per tre secondi."
+    ],
+    "perde": [
+     "La batteria finisce e la videochiamata si spegne: a {A} resta uno schermo nero per specchiarsi."
+    ],
+    "ferito": [
+     "{A} si sporge tanto nella videochiamata con la Terra che sbatte la fronte sullo schermo: che gonfiore."
+    ],
+    "male": [
+     "In videochiamata la Terra chiede a {A} di richiamare dopo le ferie: durano diciassette anni."
+    ]
+   },
+   "finale": [
+    "In videochiamata la Terra organizza tutto: un razzo scende, {A} sale e torna a casa!",
+    "Dopo la videochiamata con la Terra parte la nave soccorso: {A} atterra e abbraccia la zia."
+   ]
+  },
+  "Nave dei Minatori": {
+   "tag": "",
+   "silenzio": {
+    "ok": [
+     "La nave dei minatori passa sopra la base: {A} si sbraccia e il capitano avvisa la Terra.",
+     "I minatori prestano a {A} la loro radio potente: dalla Terra risponde subito una voce."
+    ],
+    "perde": [
+     "{A} saluta con la mano la nave dei minatori: loro pensano che vada tutto bene e riprendono il viaggio."
+    ],
+    "ferito": [
+     "La nave dei minatori suona la sirena proprio sopra {A}: nelle orecchie un concerto di campane."
+    ],
+    "male": [
+     "La nave dei minatori è al completo di sassi preziosi: per {A} il prossimo passaggio è tra sei anni."
+    ]
+   },
+   "partenza": {
+    "ok": [
+     "La nave dei minatori lascia cadere a {A} un pacco: dentro c'è il biglietto per sabato.",
+     "I minatori aiutano {A} a preparare la rampa: dopo una giornata, è liscia come un biliardo."
+    ],
+    "perde": [
+     "La nave dei minatori si carica di rocce fino al tetto: {A} la vede ripartire senza fermarsi."
+    ],
+    "ferito": [
+     "{A} scava coi minatori per pagare il passaggio: schiena piegata come un punto interrogativo."
+    ],
+    "male": [
+     "I minatori imbarcano solo chi scava bene: il buco di {A} basta appena per un geranio, e la nave va."
+    ]
+   },
+   "finale": [
+    "La nave dei minatori carica {A} tra le pietre preziose e scarica tutto il bottino sulla Terra. Casa!",
+    "{A} fa merenda coi minatori per tutto il viaggio e scende dalla loro nave sulla Terra. A casa!"
+   ]
+  },
+  "Razzo di Bottiglie": {
+   "tag": "",
+   "silenzio": {
+    "ok": [
+     "{A} lancia il razzo di bottiglie con un biglietto dentro: torna la risposta «vi abbiamo visti».",
+     "Il razzo di bottiglie fa un arco luccicante: un satellite lo fotografa e la Terra richiama {A}."
+    ],
+    "perde": [
+     "{A} spara il razzo di bottiglie per farsi notare: parte dritto oltre le nuvole e non si vede più."
+    ],
+    "ferito": [
+     "Un tappo del razzo di bottiglie colpisce il casco di {A}: ora sente suonare le campane."
+    ],
+    "male": [
+     "Le bottiglie del razzo finiscono nel bidone sbagliato: per pagare la multa {A} lavora quassù dieci anni."
+    ]
+   },
+   "partenza": {
+    "ok": [
+     "Con la sedia legata al razzo di bottiglie {A} fa un salto di tre metri: la prova è riuscita!",
+     "{A} riempie di gas l'ultima bottiglia del razzo, e tutta la cabina frizza: è la prima spinta vera."
+    ],
+    "perde": [
+     "Il razzo di bottiglie scoppia in una schiuma allegra: {A} resta con una pila di vetri."
+    ],
+    "ferito": [
+     "{A} agita il razzo di bottiglie prima di accendere: spruzzo in faccia e naso frizzantino."
+    ],
+    "male": [
+     "Il razzo di bottiglie finisce le bollicine a metà rampa: {A} brinda alla prossima missione."
+    ]
+   },
+   "finale": [
+    "Mille bottiglie scoppiettano insieme e il razzo porta {A} fino alla Terra: atterra sul tetto di casa.",
+    "Il razzo di bottiglie frizza fino alla Terra, e {A} atterra a casa brindando con la spremuta."
+   ]
+  },
+  "Proiettore nel Cielo": {
+   "tag": "",
+   "silenzio": {
+    "ok": [
+     "{A} proietta AIUTO sulle nuvole col proiettore nel cielo: dalla Terra rispondono con un razzetto.",
+     "Il proiettore nel cielo manda la foto di {A} in mondovisione: la Terra risponde «che bel casco»."
+    ],
+    "perde": [
+     "{A} lascia il proiettore nel cielo acceso tutta la notte: la lampada esplode in un coriandolo."
+    ],
+    "ferito": [
+     "{A} guarda nell'obiettivo del proiettore nel cielo appena acceso: vede stelline per ore."
+    ],
+    "male": [
+     "Il proiettore manda in cielo il filmino delle vacanze di {A}: la Terra ride e non pensa ai soccorsi."
+    ]
+   },
+   "partenza": {
+    "ok": [
+     "{A} proietta una pista nel cielo: la navetta di prova la segue e scende giusta.",
+     "Col proiettore nel cielo {A} manda l'ora della partenza: la nave di passaggio fa il segno OK."
+    ],
+    "perde": [
+     "Il proiettore nel cielo fa fumo, poi buio: a {A} ora serve solo come sgabello."
+    ],
+    "ferito": [
+     "{A} porta il proiettore nel cielo in cima al cratere: braccia di pasta frolla."
+    ],
+    "male": [
+     "Il proiettore scrive in cielo «PARTENZA» al contrario: la nave lo prende per un addio e lascia lì {A}."
+    ]
+   },
+   "finale": [
+    "La Terra vede il proiettore nel cielo, manda un razzo e {A} torna a casa in prima fila!",
+    "Il proiettore nel cielo disegna una freccia, la nave arriva, {A} sale e atterra sulla Terra."
+   ]
+  },
+  "Antenna di Forchette": {
+   "tag": "",
+   "silenzio": {
+    "ok": [
+     "{A} alza l'antenna di forchette e capta una ricetta dalla Terra: poi arriva un «ci siete?».",
+     "L'antenna di forchette trema, fischia e parla: dall'altra parte la Terra saluta {A}."
+    ],
+    "perde": [
+     "I vicini marziani smontano l'antenna di forchette per apparecchiare: a {A} resta un cucchiaio."
+    ],
+    "ferito": [
+     "{A} appoggia la guancia all'antenna di forchette e si ritrova quattro puntini rossi in faccia."
+    ],
+    "male": [
+     "L'antenna di forchette prende solo ricette marziane: {A} ci si appassiona e di tornare non parla più."
+    ]
+   },
+   "partenza": {
+    "ok": [
+     "Con l'antenna di forchette {A} guida un razzo di prova: atterra proprio nel cerchio disegnato.",
+     "{A} punta l'antenna di forchette verso il cielo: la navetta dice «vi ho trovati»."
+    ],
+    "perde": [
+     "L'antenna di forchette si smonta al primo botto di motore: {A} raccoglie le posate."
+    ],
+    "ferito": [
+     "{A} trasporta l'antenna di forchette in spalla e si ritrova una schiena a puntini."
+    ],
+    "male": [
+     "L'antenna di forchette attira un fulmine di sabbia e si fonde: {A} aspetta la prossima missione."
+    ]
+   },
+   "finale": [
+    "L'antenna di forchette indica la rotta giusta e una nave porta {A} sulla Terra, in tempo per cena.",
+    "Grazie all'antenna di forchette la nave soccorso trova il cratere: {A} rientra sulla Terra!"
+   ]
+  },
+  "Il Piano Scritto sul Tovagliolo": {
+   "tag": "",
+   "silenzio": {
+    "ok": [
+     "{A} legge il piano sul tovagliolo: punto uno, «chiamare la Terra». Chiama, e rispondono!",
+     "{A} sventola il tovagliolo col piano davanti all'oblò: un satellite lo legge a fatica e avvisa."
+    ],
+    "perde": [
+     "{A} usa il tovagliolo col piano per soffiarsi il naso: addio strategia."
+    ],
+    "ferito": [
+     "{A} legge il piano sul tovagliolo scritto piccolissimo: occhi a fessura e mal di testa."
+    ],
+    "male": [
+     "Il punto due del piano sul tovagliolo è sotto il sugo: {A} lo salta, fonde il motore e non si parte più."
+    ]
+   },
+   "partenza": {
+    "ok": [
+     "Il piano sul tovagliolo dice «premi il verde»: {A} preme, e il motore tossisce per la prima volta.",
+     "{A} segue il piano sul tovagliolo: tre mosse riuscite su tre, una prova da manuale."
+    ],
+    "perde": [
+     "Il tovagliolo col piano vola via nel momento clou: {A} va a braccio e sbaglia pulsante."
+    ],
+    "ferito": [
+     "{A} segue il piano sul tovagliolo alla lettera, «saltare»: salta nella buca e si storce una caviglia."
+    ],
+    "male": [
+     "Il piano sul tovagliolo finisce a «poi vediamo»: {A} vede il razzo andarsene."
+    ]
+   },
+   "finale": [
+    "Punto per punto il piano sul tovagliolo funziona: {A} sale sul razzo e torna sulla Terra!",
+    "{A} segue il piano sul tovagliolo fino all'ultima riga: «scendi a casa». E scende, sulla Terra!"
+   ]
+  },
+  "Il Razzo Gonfiabile": {
+   "tag": "",
+   "silenzio": {
+    "ok": [
+     "{A} gonfia il razzo gonfiabile e lo lega alla base: si vede da lontano e la Terra chiama.",
+     "Il razzo gonfiabile diventa un palo per l'antenna di {A}: dalla Terra si sente «forte e chiaro»."
+    ],
+    "perde": [
+     "{A} fa volare il razzo gonfiabile per farsi notare: una roccia appuntita lo buca, «pfff»."
+    ],
+    "ferito": [
+     "{A} gonfia il razzo gonfiabile con il fiato finché vede le stelle: che capogiro."
+    ],
+    "male": [
+     "Il razzo gonfiabile sembra un pallone da spiaggia: la Terra pensa a una vacanza e lascia lì {A}."
+    ]
+   },
+   "partenza": {
+    "ok": [
+     "{A} prova il razzo gonfiabile: si alza come una mongolfiera di due metri, che meraviglia!",
+     "Il razzo gonfiabile si riempie fino a diventare sodo: {A} si siede dentro e fa la prova dei sedili."
+    ],
+    "perde": [
+     "Il razzo gonfiabile si buca su un sasso e schizza per tutto il cratere: {A} ritrova solo uno straccio."
+    ],
+    "ferito": [
+     "Il razzo gonfiabile rimbalza contro {A}, che vola a sedere e cammina da pinguino."
+    ],
+    "male": [
+     "Il razzo gonfiabile ha un buchino: {A} lo rattoppa, il razzo perde, e va avanti così per anni."
+    ]
+   },
+   "finale": [
+    "Il razzo gonfiabile si riempie, parte come un palloncino e porta {A} fino alla Terra!",
+    "{A} atterra col razzo gonfiabile in piscina, rimbalza tre volte e saluta: è sulla Terra, a casa!"
+   ]
+  },
+  "Un Palloncino Solo": {
+   "tag": "",
+   "silenzio": {
+    "ok": [
+     "{A} lega al palloncino un biglietto: sale alto, un satellite lo vede e la Terra richiama.",
+     "Il palloncino rosso di {A} galleggia davanti a un telescopio: sulla Terra chiedono di chi è."
+    ],
+    "perde": [
+     "Il palloncino di {A} scappa dalle dita e diventa un puntino rosso fra le stelle."
+    ],
+    "ferito": [
+     "{A} gonfia il palloncino troppo vicino alla faccia: scoppia, e il naso diventa rosso fuoco."
+    ],
+    "male": [
+     "Il palloncino di {A} sale, sale e scoppia a metà: nessun messaggio arriva alla Terra."
+    ]
+   },
+   "partenza": {
+    "ok": [
+     "{A} attacca il palloncino al sedile per provare il peso: si alza, poco ma si alza!",
+     "Il palloncino fa da manica a vento: {A} trova il momento giusto per la prova di lancio."
+    ],
+    "perde": [
+     "Il palloncino di {A} fa un fischio, sgonfiandosi, e plana via dal cratere."
+    ],
+    "ferito": [
+     "{A} si attorciglia il filo del palloncino al dito, che diventa viola come una prugna."
+    ],
+    "male": [
+     "{A} si appende al palloncino per raggiungere la nave, non si alza di un dito e la nave parte."
+    ]
+   },
+   "finale": [
+    "Il palloncino di {A} guida la nave fino alla base: si sale a bordo e si parte per la Terra!",
+    "{A} si tiene al palloncino, il vento solare lo gonfia e si torna a casa, sulla Terra!"
+   ]
+  },
+  "La Rincorsa": {
+   "tag": "",
+   "silenzio": {
+    "ok": [
+     "{A} prende la rincorsa e salta altissimo sventolando le braccia: un satellite lo fotografa.",
+     "Con una rincorsa {A} salta fino all'antenna, la raddrizza e la Terra risponde."
+    ],
+    "perde": [
+     "{A} prende la rincorsa verso l'antenna, inciampa e giura di non correre mai più."
+    ],
+    "ferito": [
+     "{A} prende la rincorsa e atterra contro un masso: naso schiacciato e voce da paperella."
+    ],
+    "male": [
+     "{A} fa la rincorsa e salta altissimo, ma la Terra guardava da un'altra parte. Niente soccorsi, solo fiatone."
+    ]
+   },
+   "partenza": {
+    "ok": [
+     "{A} prova la rincorsa: sette metri di salto in un colpo solo. Al razzo si arriva di corsa!",
+     "Una rincorsa lunga e {A} arriva di slancio in cima alla scaletta del razzo: prova riuscita."
+    ],
+    "perde": [
+     "La rincorsa di {A} finisce nella sabbia molle: le gambe affondano e il piano anche."
+    ],
+    "ferito": [
+     "{A} fa una rincorsa lunga mezzo cratere e arriva con la milza che punge e il fischio da teiera."
+    ],
+    "male": [
+     "{A} fa una rincorsa perfetta e un salto perfetto, poi ricade su Marte: la Terra è troppo lontana."
+    ]
+   },
+   "finale": [
+    "{A} prende la rincorsa, salta dentro la nave in partenza e torna sulla Terra. A casa!",
+    "Con un'ultima rincorsa {A} afferra la scaletta del razzo e sale: destinazione Terra!"
+   ]
+  },
+  "Il Carrello della Spesa a Razzo": {
+   "tag": "",
+   "silenzio": {
+    "ok": [
+     "{A} mette la radio nel carrello della spesa a razzo e lo manda in alto: la Terra risponde!",
+     "Il carrello a razzo di {A} scrive SOS col fumo: lo vede un signore sulla Terra dal suo balcone."
+    ],
+    "perde": [
+     "Il carrello della spesa a razzo parte da solo, con la spesa, e a {A} lascia la moneta."
+    ],
+    "ferito": [
+     "{A} rincorre il carrello a razzo, che fa retromarcia sul ginocchio: gonfio come un melone."
+    ],
+    "male": [
+     "Il carrello a razzo ha la ruota storta: gira in tondo col messaggio, e {A} resta su Marte per sempre."
+    ]
+   },
+   "partenza": {
+    "ok": [
+     "{A} spinge il carrello della spesa a razzo sulla rampa: fa dieci metri dritto, che spettacolo!",
+     "Il carrello a razzo si accende con la monetina: {A} fa il giro di prova del cratere."
+    ],
+    "perde": [
+     "Il carrello a razzo urta un masso: le ruote vanno da una parte e {A} resta col manubrio in mano."
+    ],
+    "ferito": [
+     "{A} prova il carrello a razzo, prende una buca e si ritrova il sedere stampato a quadretti."
+    ],
+    "male": [
+     "Il carrello a razzo finisce il gas dopo due metri di rampa: {A} lo usa per la spesa, su Marte."
+    ]
+   },
+   "finale": [
+    "{A} sale nel carrello a razzo, mette la monetina e sfreccia fino alla Terra: parcheggio a casa!",
+    "Il carrello della spesa a razzo atterra davanti al supermercato sotto casa: {A} è sulla Terra!"
+   ]
   }
  },
  "senza": {
@@ -13819,22 +13320,22 @@ window.SG_ASTA_MONDI.marte = {
   "chiude": 0.65,
   "peso": {
    "pochi": {
-    "compagno": 0.747,
-    "provviste": 0.937,
-    "attrezzo": 1.966,
-    "piano": 0.59
+    "compagno": 0.72,
+    "provviste": 0.913,
+    "attrezzo": 1.979,
+    "piano": 0.628
    },
    "medi": {
-    "compagno": 0.793,
-    "provviste": 1.042,
-    "attrezzo": 1.718,
-    "piano": 0.687
+    "compagno": 0.778,
+    "provviste": 1.062,
+    "attrezzo": 1.673,
+    "piano": 0.727
    },
    "tanti": {
-    "compagno": 0.887,
-    "provviste": 1.296,
-    "attrezzo": 1.308,
-    "piano": 0.75
+    "compagno": 0.83,
+    "provviste": 1.264,
+    "attrezzo": 1.413,
+    "piano": 0.733
    }
   },
   "fasi": 10,

@@ -1,6 +1,6 @@
 // =========================================================================================================================
 // 🚀 L'Asta · Bloccati su Marte (25 dic 2026), IN PROVA: lo vede solo IL PAPPONE (chi lo vede: se3 in asta-superpoteri.js). Dopo preferiti/asta.js.
-// ma0 Senza telefoni: le frasi dei 400 oggetti, senza oggetto, finale ed eventi; 3.000 racconti (2-10). ma7 Niente spoiler in alto: 200 racconti.
+// ma0 Senza telefoni: le frasi degli oggetti, senza oggetto, finale ed eventi; 3.000 racconti (2-10). ma7 Niente spoiler in alto: 200 racconti.
 // ma1 Stesso telefono in 3: l'asta, il racconto a giorni, la classifica («☕ Prossima missione · Giorno 15»).
 // =========================================================================================================================
 (function () {
@@ -39,7 +39,7 @@
   function kitCaso(tm, rnd) { var pesca = function (l) { return l[Math.floor(rnd() * l.length)]; }; return tm.round.map(function (r) { var k = pesca(["A", "B", "C"]), c = pesca(r[k]); return { nome: c.nome, emoji: c.emoji, tier: k }; }); }
 
   // ===================================================================== nf0
-  COPIONE.aggiungi("ma0", { nome: "🚀 Le frasi dei 400 oggetti e 3.000 racconti col motore vero (e lo zombie uguale a prima)", fai: async function () {
+  COPIONE.aggiungi("ma0", { nome: "🚀 Le frasi degli oggetti e 3.000 racconti col motore vero (e lo zombie uguale a prima)", fai: async function () {
     var X = await datiGioco(), tm = X.tema, F = X.F, MO = X.MO, x = [];
     // il mondo: i posti nell'ordine dei round, le emergenze col loro posto
     if (MO.posti.join() !== POSTI.join()) no("i posti del mondo sono " + MO.posti.join());
@@ -58,7 +58,7 @@
         }); });
       }); });
     });
-    if (n !== 400) no("gli oggetti del tema sono " + n + " (attesi 400)");
+    if (n !== 383) no("gli oggetti del tema sono " + n + " (attesi 383)");
     // senza oggetto e il finale
     var S = F.senza || {}, nS = 0;
     Object.keys(EM).forEach(function (p) { EM[p].forEach(function (e) { ["ok", "ferito", "male"].forEach(function (s) {

@@ -7,10 +7,10 @@
    - I punti: il valore resta FERMO a 500 per i primi secondi, poi scende (si vede il numero d'oro che scende, niente barra:
      il proprietario, 5 dic 2026 sera). Giusta = + il valore, SBAGLIATA = − il valore. Il totale può andare sotto zero.
      ½ Dal 13 dic 2026 (META) il valore scende fino alla METÀ, non a 0, e chi non risponde perde la metà: vedi META qui sotto.
-   - I MALUS (per chi gioca «i poteri»): dal 13 dic 2026 (UNO_PER_CAT) tutti e 8 a testa per tutta la partita, in mano dall'inizio, e se ne
-     tira UNO PER CATEGORIA (prima: 4 a caso dei 6, 3 nella Corta, uno a domanda). Si tirano nella SCHERMATA DEI POTERI (5 dic 2026 sera, il
-     proprietario: «facciamo vedere bene in grande i poteri con una descrizione»): 8 s prima di ogni domanda tranne la prima della partita, 9
-     riquadri uguali (gli 8 poteri e «Non tiro»); chi ha già tirato nella categoria guarda in grande chi manda cosa; si va avanti prima se
+   - I MALUS (per chi gioca «i poteri»): dal 26 dic 2026 (MANO_L) POCHI, a caso e diversi da persona a persona, per tutta la partita: 4 nella
+     Normale, 3 nella Corta, 5 nella Lunga (dal 13 al 26 dic 2026 tutti e 8); se ne tira UNO PER CATEGORIA (UNO_PER_CAT). Si tirano nella SCHERMATA DEI POTERI (5 dic 2026 sera, il
+     proprietario: «facciamo vedere bene in grande i poteri con una descrizione»): 8 s prima di ogni domanda tranne la prima della partita, una
+     fila di riquadri uguali (i poteri che ho ancora e «Non tiro»), grandi uguali dall'inizio alla fine; chi ha già tirato nella categoria guarda in grande chi manda cosa; si va avanti prima se
      hanno deciso tutti, e se nessuno può più tirare non c'è. Sulla stessa persona al massimo 3 insieme, tutti diversi. Niente poteri per
      sé stessi (niente scudi né punti doppi: il proprietario, 13 dic 2026). Restano nei riquadri delle risposte e un malus non fa MAI
      toccare una risposta per sbaglio: la bomba presa scoppia (fumo, niente risposte per 1,5 s), al Buio vale solo il tocco secco.
@@ -67,18 +67,22 @@
     return { fermo: Math.round(T.fermo * (d + 2) / 4), scende: Math.round(T.scende * max / PUNTI), fermoF: T.fermoF, scendeF: T.scendeF, fumo: T.fumo, max: max, d: d, meta: T.meta === true };   // (½ meta: un host con l'app di prima non la manda = regola di prima)
   }
   var LUNGHEZZE = { corta: 4, normale: 5, lunga: 7 };   // quante categorie (da 3 domande)
-  var MANO_L = { corta: 3, normale: 4, lunga: 4 };       // i malus a testa per tutta la partita (prima del 13 dic 2026: con UNO_PER_CAT tutti e 8)
+  // 🖐️ POCHI POTERI A TESTA (26 dic 2026, il proprietario dopo una partita con la fidanzata: «sono fastidiosi perché sono troppi. Uno che ci gioca
+  //    per la prima volta e legge tutte quelle cose impazzisce, quindi facciamo che tu hai solo 4 poteri da lanciare per 5 round. I poteri che ti
+  //    escono sono casuali per tutti»): sempre meno delle categorie (4 per 5; Corta 3 per 4, Lunga 5 per 7), di tipi diversi, e mai la stessa
+  //    mano di un altro. INTERRUTTORE: TUTTI_IN_MANO true = tutti e 8 a testa (dal 13 al 26 dic 2026).
+  var MANO_L = { corta: 3, normale: 4, lunga: 5 }, TUTTI_IN_MANO = false;
   // ⚡ UN POTERE PER CATEGORIA (13 dic 2026, il proprietario dopo una partita in 7: «io avevo chiesto che si poteva mandare un malus per categoria…
   //    ho notato che io potevo lanciare i poteri più volte nella stessa categoria»; poi «mi piacciono le regole che hai detto tu»). Ognuno ha in
-  //    mano TUTTI i poteri per tutta la partita (ognuno si usa una volta) e ne tira UNO SOLO per categoria: decide lui a quale domanda e a chi.
+  //    mano i suoi poteri per tutta la partita (ognuno si usa una volta) e ne tira UNO SOLO per categoria: decide lui a quale domanda e a chi.
   //    «Non tiro» vale per quella domanda: alla domanda dopo della stessa categoria può ancora tirare. La schermata dei poteri c'è prima di ogni
   //    domanda (tranne la prima della partita) solo se qualcuno può ancora tirare; chi ha già tirato vede in grande chi ha mandato cosa a chi.
   //    Il limite «la stessa persona una volta per categoria» non serve più (un tiro solo); resta il massimo di 3 poteri diversi sulla stessa persona.
   //    Un potere che torna indietro (chi doveva riceverlo è uscito) ridà anche il tiro della categoria. Lo controlla chi tiene la partita.
   //    🙅 NIENTE POTERI PER SÉ (deciso apposta: «è più figo che uno lancia i poteri all'altro… così sei quasi obbligato a lanciarlo»): niente
-  //    scudi, doppi punti o simili. INTERRUTTORE: false = come prima (3-4 poteri a caso, uno a domanda).
+  //    scudi, doppi punti o simili. INTERRUTTORE: false = come prima (uno a domanda).
   var UNO_PER_CAT = true;
-  function manoN(lung) { return UNO_PER_CAT ? TIPI.length : MANO_L[lung] || 4; }
+  function manoN(lung) { return TUTTI_IN_MANO ? TIPI.length : MANO_L[lung] || 4; }
   var NOMI_L = { corta: "Corta", normale: "Normale", lunga: "Lunga" };
   // i tempi in ms (le prove li accorciano con window.__QUIZ_TEMPI sul telefono di chi tiene la partita)
   //   fermo = i secondi in cui la domanda MEDIA vale 500 (il tempo di leggere), scende = poi da 500 a 0 (la facile e la difficile: tDom); F = con la Fretta
@@ -105,16 +109,16 @@
   //    - un malus non fa MAI toccare una risposta per sbaglio.
   //    (La Fretta non ha un posto: cambia solo il tempo e il colore del numero.) Prova quiz-b8.
   var MALUS = {
-  //    (c: la riga corta sotto il nome, nei 9 riquadri della schermata dei poteri; desc: la frase intera, quando lo scegli e nelle regole)
-    melma: { e: "🟢", f: "1f7e2", art: "la", nome: "Melma", c: "Copre le risposte: va strofinata via", desc: "Una chiazza su ogni risposta: strofina il centro di un riquadro per leggerla." },
-    bombe: { e: "💣", f: "1f4a3", art: "le", nome: "Bombe", c: "Se ne tocca una, fumo: fermo 1,5 secondi", desc: "Bombe velocissime rimbalzano su tutte le risposte: se ne prendi una scoppia, e col fumo niente risposte per 1,5 secondi." },
-    ghiaccio: { e: "🧊", f: "1f9ca", art: "il", nome: "Ghiaccio", c: "Risposte nel ghiaccio: 4 colpi per romperlo", desc: "Ogni risposta ha la sua lastra di ghiaccio: 4 tocchi la rompono, solo quella." },
-    giostra: { e: "🎠", f: "1f3a0", art: "la", nome: "Giostra", c: "Le risposte cambiano posto di continuo", desc: "Le risposte girano come su una giostra: ogni 2 secondi cambiano posto." },
+  //    (c: la riga corta accanto all'immagine nella schermata dei poteri, UNA riga sola anche a 360 px: al massimo 35 lettere; desc: la frase intera, quando lo scegli e nelle regole)
+    melma: { e: "🟢", f: "1f7e2", art: "la", nome: "Melma", c: "Copre le risposte: si strofina via", desc: "Una chiazza su ogni risposta: strofina il centro di un riquadro per leggerla." },
+    bombe: { e: "💣", f: "1f4a3", art: "le", nome: "Bombe", c: "Se ne tocca una, fermo 1,5 secondi", desc: "Bombe velocissime rimbalzano su tutte le risposte: se ne prendi una scoppia, e col fumo niente risposte per 1,5 secondi." },
+    ghiaccio: { e: "🧊", f: "1f9ca", art: "il", nome: "Ghiaccio", c: "Risposte gelate: 4 colpi l'una", desc: "Ogni risposta ha la sua lastra di ghiaccio: 4 tocchi la rompono, solo quella." },
+    giostra: { e: "🎠", f: "1f3a0", art: "la", nome: "Giostra", c: "Le risposte cambiano sempre posto", desc: "Le risposte girano come su una giostra: ogni 2 secondi cambiano posto." },
     tarlo: { e: "🐛", f: "1f41b", art: "il", nome: "Tarlo", c: "Mangia le lettere delle risposte", desc: "Il tarlo morde le risposte: qualche lettera si vede solo a metà." },
     // (🪞 lo Specchio non c'è più dal 5 dic 2026 sera, il proprietario: «l'unica cosa che toglierei è lo specchio»)
-    fretta: { e: "⏱️", f: "23f1", art: "la", nome: "Fretta", c: "I punti scendono molto più in fretta", desc: "I tuoi punti scendono molto più in fretta: corri!" },
+    fretta: { e: "⏱️", f: "23f1", art: "la", nome: "Fretta", c: "I suoi punti scendono più in fretta", desc: "I tuoi punti scendono molto più in fretta: corri!" },
     // 🔦👻 (13 dic 2026, il proprietario: «buio e una alla volta mi piacciono come malus»)
-    buio: { e: "🔦", f: "1f526", art: "il", nome: "Buio", c: "Risposte al buio: vede solo una lucina", desc: "Le risposte sono al buio: una piccola luce segue il dito. Per rispondere, un tocco secco." },
+    buio: { e: "🔦", f: "1f526", art: "il", nome: "Buio", c: "Risposte al buio: vede una lucina", desc: "Le risposte sono al buio: una piccola luce segue il dito. Per rispondere, un tocco secco." },
     fantasma: { e: "👻", f: "1f47b", art: "", nome: "Una alla volta", c: "Vede una risposta sola per volta", desc: "Si vede una risposta sola per volta e cambia veloce: le altre sono vuote, ma si toccano lo stesso." }
   };
   function conArt(tipo) { var M = MALUS[tipo]; return (M.art ? M.art + " " : "") + M.nome; }   // «la Melma», «Una alla volta»
@@ -260,6 +264,9 @@
         var altro = TIPI.filter(function (x) { return m.indexOf(x) < 0 && m0.indexOf(x) < 0; })[0];
         function pulisci(l) { return l.map(function (x) { return MALUS[x] ? x : altro; }).filter(function (x, i, a) { return x && a.indexOf(x) === i; }); }
         H.mani[id] = pulisci(m); H.mani0[id] = pulisci(m0);
+        // 🖐️ (26 dic 2026) una partita cominciata con l'app di prima (8 poteri a testa): ne restano quanti ne avrebbe adesso, quelli già usati contano
+        var nM = manoN(H.lung);
+        if (H.mani0[id].length > nM && H.mani[id].length) { var usati = Math.max(0, H.mani0[id].length - H.mani[id].length); H.mani[id] = mescola(H.mani[id]).slice(0, Math.max(0, nM - usati)); H.mani0[id] = H.mani[id].slice(); }
       });
       H.colpi = H.colpi.filter(function (c) { return c && MALUS[c.m]; }); H.colpiOra = H.colpiOra.filter(function (c) { return c && MALUS[c.m]; });
       H.players.forEach(function (p) {
@@ -422,10 +429,16 @@
         colpiti: (H.colpitiCat[id] || []).slice(), giro: H.giro, partita: H.partita };
     }
     function daiMano(id) {
-      var n = manoN(H.lung), m = mescola(TIPI).slice(0, n), b = pById(id);
-      if (b && b.bot) {   // 🧪 ogni Bot ha uno dei malus che si vedono di più (melma, bombe, ghiaccio), così tra tutti ci sono tutti e tre
-        var forte = BOT_VISTOSI[(+String(id).slice(3) - 1) % BOT_VISTOSI.length] || BOT_VISTOSI[0];
-        m = [forte].concat(mescola(TIPI.filter(function (x) { return x !== forte; })).slice(0, n - 1));
+      var n = manoN(H.lung), m, b = pById(id);
+      function chiave(l) { return l.slice().sort().join(","); }
+      var altre = Object.keys(H.mani0).filter(function (x) { return x !== id; }).map(function (x) { return chiave(H.mani0[x] || []); });
+      for (var giri = 0; giri < 30; giri++) {   // 🖐️ (26 dic 2026) mai gli stessi poteri di un altro
+        m = mescola(TIPI).slice(0, n);
+        if (b && b.bot) {   // 🧪 ogni Bot ha uno dei malus che si vedono di più (melma, bombe, ghiaccio), così tra tutti ci sono tutti e tre
+          var forte = BOT_VISTOSI[(+String(id).slice(3) - 1) % BOT_VISTOSI.length] || BOT_VISTOSI[0];
+          m = [forte].concat(mescola(TIPI.filter(function (x) { return x !== forte; })).slice(0, n - 1));
+        }
+        if (n >= TIPI.length || altre.indexOf(chiave(m)) < 0) break;
       }
       H.mani[id] = m; H.mani0[id] = m.slice(); privato(id, manoMsg(id));
     }
@@ -569,7 +582,7 @@
       H.qui = []; H.mani = {}; H.colpi = []; H.colpiOra = []; H.tirato = {}; H.colpitiCat = {}; H.dom = null; H.ris = null; H.risp = {};
       H.passa = {}; H.mani0 = {}; H.ndP = 0; H.sm = null; H.smFatto = false; H.ab = null; H.sfFatte = {}; H.sfPiano = pianoSfide();   // 🔀🔗
       H.stat = {}; H.gCat = {}; H.statFine = null; H.pid = (H.codice || "q") + "-" + H.partita + "-" + Date.now().toString(36);   // 🏆 i numeri dei trofei
-      presenti().forEach(function (p) { daiMano(p.id); });   // 4 malus a testa (3 nella Corta), a caso e diversi, per tutta la partita
+      presenti().forEach(function (p) { daiMano(p.id); });   // 4 malus a testa (3 nella Corta, 5 nella Lunga), a caso e diversi, per tutta la partita
       nuovoGiro();
     }
     function nuovoGiro() {
@@ -3175,11 +3188,17 @@
     var k = [vm.partita, vm.nq, st, tutte.join(","), MIA.mano.join(","), !!vm.uno].join("|");
     if (v.kC === k) return;
     v.kC = k; vuota(v.carte);
+    // 🖐️ (26 dic 2026, il proprietario: «appena si apre la schermata sono tutti piccolini con le descrizioni piccoline. Appena lancio un potere poi
+    //    diventano più grandi e visti meglio»): una FILA di riquadri uguali, uno per riga: immagine, nome, una riga corta. Solo i poteri che ho
+    //    ancora (quelli usati spariscono) e «Non tiro»; la griglia tiene le righe della mano piena, così la misura non cambia mai da 4 a 1.
+    //    I 9 riquadri della schermata di prima (n9) restano solo per chi tiene la partita con l'app di prima (8 poteri in mano).
     // ⚡ (13 dic 2026, il proprietario: «fare i quadratini dei poteri un po' più piccoli, perché quando non vuoi usare nessun potere c'è in
     //    piccolo sotto, ma è scomodo da cliccare. Quindi facciamo delle caselle tutte uguali»): con un potere per categoria 8 poteri + «Non
     //    tiro» = 9 riquadri uguali, 3 per riga; sotto il nome la riga corta (c), la frase intera quando lo scegli
-    var nove = !!vm.uno;
-    v.carte.className = "quiz-pcarte " + (nove ? "n9" : "n" + Math.min(4, Math.max(1, tutte.length)));
+    var nove = !!vm.uno, fila = nove && (+vm.mano || tutte.length) <= 6;
+    v.carte.className = "quiz-pcarte " + (fila ? "fila" + (+vm.mano > 4 ? " tante" : "") : nove ? "n9" : "n" + Math.min(4, Math.max(1, tutte.length)));
+    v.carte.style.setProperty("--righe", fila ? Math.max(+vm.mano || 0, MIA.mano.length) + 1 : 1);
+    if (fila) tutte = tutte.filter(function (tp) { return MIA.mano.indexOf(tp) >= 0; });
     tutte.forEach(function (tp) {
       var usata = MIA.mano.indexOf(tp) < 0, attiva = st === "scegli" && !usata, M = MALUS[tp];
       v.carte.appendChild(el("button", { class: "quiz-pcarta" + (usata ? " usata" : attiva ? "" : " spenta"), "data-m": tp, disabled: attiva ? null : "disabled", onclick: function () {
@@ -3261,9 +3280,16 @@
       if (sc.length) v.tiri.appendChild(el("span", { class: "t att", text: tanti && sc.length > 3 ? "⏳ Scelgono ancora in " + sc.length : "⏳ Scelgono: " + sc.join(", ") }));
       return;
     }
-    colpi.filter(function (c) { return c.da !== my; }).forEach(function (c) {   // (il mio lo dice già la riga sopra)
-      v.tiri.appendChild(el("span", { class: "t" }, [icoP(el, c.m), el("span", { text: chiDa(c.da) + " → " + nomeIn(vm, c.a, my) })]));
-    });
+    // (il mio lo dice già la riga sopra. 26 dic 2026: UNA riga sola, così i riquadri non si stringono: quelli che arrivano a me, tutti insieme;
+    //  se no l'ultimo tirato, e «e altri N». Tutti gli altri si vedono già sui punteggi in alto)
+    var di = colpi.filter(function (c) { return c.da !== my; }), ame = di.filter(function (c) { return c.a === my; }), u = di[di.length - 1];
+    if (ame.length) {
+      var nn = ame.map(function (c) { return nomeIn(vm, c.da, null); }), ul = nn.pop();
+      v.tiri.appendChild(el("span", { class: "t" }, ame.map(function (c) { return icoP(el, c.m); }).concat([el("span", { text: "a te da " + (nn.length ? nn.join(", ") + " e " : "") + ul })])));
+    } else if (u) {
+      v.tiri.appendChild(el("span", { class: "t" }, [icoP(el, u.m), el("span", { text: nomeIn(vm, u.da, null) + " → " + nomeIn(vm, u.a, my) })]));
+      if (di.length > 1) v.tiri.appendChild(el("span", { class: "t att", text: "e altri " + (di.length - 1) }));
+    }
   }
   // 🏆 la classifica di quel momento (posto, gettone, nome, punti; 👑 al primo; la mia riga in evidenza). Non cambia durante la schermata:
   //    si disegna una volta (chiave: partita, domanda, nomi e punti)
@@ -3644,7 +3670,7 @@
       ".quiz-carta{flex:1 1 0;max-width:118px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px;border-radius:14px;border:1.5px solid rgba(224,34,90,.6);background:rgba(224,34,90,.16);color:#fff;font:inherit;font-weight:800;font-size:.8rem;cursor:pointer;line-height:1.1}",
       ".quiz-carte.due{display:grid;grid-template-columns:repeat(4,1fr)}.quiz-carte.due .quiz-carta{max-width:none;text-align:center}",
       ".quiz-carta img,.quiz-carta .quiz-emo{width:28px;height:28px;font-size:23px;flex:none}",
-      ".quiz-carte.muta .quiz-carta{opacity:.55;cursor:default;border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.06)}",
+      ".quiz-carte.muta .quiz-carta{opacity:.85;text-align:center;cursor:default;border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.06)}",
       ".quiz-bers{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}",
       ".quiz-ber{padding:8px 13px;border-radius:999px;border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;font:inherit;font-weight:800;font-size:.92rem;cursor:pointer}",
       ".quiz-ber.no{padding:8px 12px;color:#cdd1e6}",
@@ -3669,6 +3695,19 @@
       ".quiz-pcarta.spenta{opacity:.5;cursor:default}",
       ".quiz-pcarta.usata{opacity:.3;cursor:default;border-color:rgba(255,255,255,.18);background:rgba(6,7,18,.45);box-shadow:none}",
       ".quiz-pcorpo.sceglie>.quiz-pcarte{visibility:hidden}",
+      // 🖐️ (26 dic 2026) la fila: un potere per riga, immagine a sinistra, nome e una riga corta; righe uguali, tante quante la mano piena (--righe)
+      ".quiz-pcarte.fila{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;grid-template-rows:repeat(var(--righe),minmax(0,var(--alta)));--alta:78px;align-content:center;gap:9px;width:100%;max-width:560px;align-self:center}",
+      ".quiz-pcarte.fila>.quiz-pcarta{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center;justify-items:start;gap:3px 13px;padding:4px 12px;border-radius:17px;text-align:left}",
+      ".quiz-pcarte.fila .quiz-pimg{grid-row:1/3;width:56px;height:56px;font-size:44px}",
+      ".quiz-pcarte.fila b{align-self:end;font-size:1.12rem;line-height:1.1}.quiz-pcarte.fila .d{align-self:start;font-size:.86rem;line-height:1.2}",
+      ".quiz-vpot.stretta .quiz-pcarte.fila{gap:8px}.quiz-vpot.stretta .quiz-pcarte.fila>.quiz-pcarta{gap:2px 11px;padding:3px 10px}.quiz-vpot.stretta .quiz-pcarte.fila .quiz-pimg{width:46px;height:46px;font-size:36px}.quiz-vpot.stretta .quiz-pcarte.fila b{font-size:1.05rem}.quiz-vpot.stretta .quiz-pcarte.fila .d{font-size:.84rem}",
+      ".quiz-vpot.strettissima .quiz-pcarte.fila{gap:7px}.quiz-vpot.strettissima .quiz-pcarte.fila>.quiz-pcarta{gap:0 10px;padding:1px 10px}.quiz-vpot.strettissima .quiz-pcarte.fila .quiz-pimg{width:36px;height:36px;font-size:28px}.quiz-vpot.strettissima .quiz-pcarte.fila b{font-size:1rem}.quiz-vpot.strettissima .quiz-pcarte.fila .d{font-size:.8rem}",
+      ".quiz-pcarte.fila.tante{--alta:70px}",   // (la Lunga: 5 poteri)
+      // (telefoni bassi: righe un po' più basse da subito, così quando i poteri degli altri allungano i punteggi in alto non si stringono a metà)
+      "@media (max-height:700px){.quiz-pcarte.fila{--alta:62px;gap:8px}.quiz-pcarte.fila.tante{--alta:50px;gap:7px}.quiz-pcarte.fila>.quiz-pcarta{gap:2px 11px;padding:2px 10px}.quiz-pcarte.fila .quiz-pimg{width:46px;height:46px;font-size:36px}.quiz-pcarte.fila b{font-size:1.05rem}.quiz-pcarte.fila .d{font-size:.84rem}.quiz-pcarte.fila.tante>.quiz-pcarta{gap:0 11px;padding:0 10px}.quiz-pcarte.fila.tante .quiz-pimg{width:38px;height:38px;font-size:30px}.quiz-pcarte.fila.tante b{font-size:1rem}.quiz-ptoks:not(.tanti){gap:7px}.quiz-ptoks.n4:not(.tanti) .quiz-ptok{padding:6px 4px;gap:3px}.quiz-ptoks.n4:not(.tanti) .quiz-pgt{width:44px;height:44px}}",   // (e in 6-7 su un telefono basso «A chi lo mandi?» sta intero: l'ultima fila si tagliava)
+      ".quiz-scena[data-v=pot] .quiz-chip .mal{margin:-2px 0}",   // (i poteri in arrivo non alzano la riga dei punteggi)
+      // (la riga di chi ha tirato a chi tiene il suo posto da subito, su una riga: se arrivava dopo, i riquadri si stringevano a metà schermata)
+      ".quiz-vpot:not(.guarda) .quiz-ptiri{display:flex;flex-wrap:nowrap;height:22px;align-items:center;overflow:hidden}.quiz-vpot:not(.guarda) .quiz-ptiri .t{min-width:0;flex:0 1 auto}.quiz-vpot:not(.guarda) .quiz-ptiri .t span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.quiz-vpot:not(.guarda) .quiz-ptiri .t.att{flex:none;color:#aab0cc}.quiz-vpot:not(.guarda) .quiz-ptiri img{flex:none}",
       // ⚡ i 9 riquadri uguali (8 poteri + «Non tiro»), 3 per riga, sempre interi (adattaPot li stringe)
       ".quiz-pcarte.n9{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}",
       ".quiz-pcarte.n9>.quiz-pcarta{gap:3px;padding:6px 4px 7px;border-radius:15px;text-align:center}",
@@ -3845,7 +3884,7 @@
       "La domanda si scrive lettera per lettera: quando è finita escono le <b>4 risposte</b>. Rispondete <b>tutti insieme</b>, un tocco solo. La facile vale <b>400</b>, la media <b>500</b>, la difficile <b>600</b>: il valore resta fermo qualche secondo (la difficile di più), poi scende" + (META ? " fino alla metà (200, 250, 300)." : " fino a 0."),
       META ? "<b>Giusta</b>: prendi quello che vale in quel momento. <b>Sbagliata</b>: lo perdi! E <b>se non rispondi perdi la metà</b>: tanto vale provarci." + (PREMIO_VELOCE > 0 ? " ⚡ Il più veloce a rispondere giusto prende <b>+" + PREMIO_VELOCE + "</b>." : "")
         : "<b>Giusta</b>: prendi quello che vale in quel momento. <b>Sbagliata</b>: lo perdi! Se non sai, non rispondere: 0 punti." + (PREMIO_VELOCE > 0 ? " ⚡ Il più veloce a rispondere giusto prende <b>+" + PREMIO_VELOCE + "</b>." : ""),
-      UNO_PER_CAT ? "Hai <b>" + TIPI.length + " poteri</b> per tutta la partita, ognuno si usa una volta. Prima di ogni domanda (tranne la prima) c'è la <b>schermata dei poteri</b>: tocca un potere, poi a chi mandarlo. <b>Uno per categoria</b>: decidi tu a quale domanda e a chi. Con «Non tiro» aspetti la domanda dopo."
+      UNO_PER_CAT ? (TUTTI_IN_MANO ? "Hai <b>" + TIPI.length + " poteri</b> per tutta la partita, ognuno si usa una volta." : "Hai <b>" + MANO_L.normale + " poteri a caso</b> per tutta la partita (" + MANO_L.corta + " nella Corta, " + MANO_L.lunga + " nella Lunga), a ognuno escono i suoi: ogni potere si usa una volta.") + " Prima di ogni domanda (tranne la prima) c'è la <b>schermata dei poteri</b>: tocca un potere, poi a chi mandarlo. <b>Uno per categoria</b>: decidi tu a quale domanda e a chi. Con «Non tiro» aspetti la domanda dopo."
         : "Hai <b>4 poteri</b> per tutta la partita. Prima di ogni domanda (tranne la prima) c'è la <b>schermata dei poteri</b>: tocca un potere, poi a chi mandarlo. Uno a domanda.",
       TIPI.map(function (tp) { return MALUS[tp].e + " " + MALUS[tp].nome; }).join(" · ") + ": sono dispetti per gli altri e colpiscono solo le risposte, la domanda resta pulita. 💣 Se prendi una bomba, fumo e niente risposte per 1,5 secondi. 🔦 Al buio si risponde con un tocco secco. Sulla stessa persona al massimo <b>3</b> insieme" + (UNO_PER_CAT ? "." : ", e la colpisci una volta sola per categoria."),
       "A metà partita arriva una <b>sfida a sorpresa</b> (nella Lunga due): una delle due, a caso. Giusta <b>+100</b>, sbagliata <b>−100</b>, chi è veloce ne fa di più; le parole e le coppie sono le stesse per tutti, ma ognuno le vede in un ordine diverso.",
@@ -3859,7 +3898,7 @@
       ["corta", "normale", "lunga"].forEach(function (k) {
         var b = el("button", { class: "modo-chip" + (k === "normale" ? " attiva" : ""), style: "justify-content:center;flex-direction:column", onclick: function () {
           dove.lung = k; [].forEach.call(g.children, function (c) { c.classList.remove("attiva"); }); b.classList.add("attiva");
-        } }, [el("div", { class: "mt", text: NOMI_L[k] }), el("div", { class: "md", text: UNO_PER_CAT ? LUNGHEZZE[k] + " categorie · " + LUNGHEZZE[k] * DOM_GIRO + " domande" : LUNGHEZZE[k] * DOM_GIRO + " domande · " + MANO_L[k] + " poteri" })]);
+        } }, [el("div", { class: "mt", text: NOMI_L[k] }), el("div", { class: "md", text: UNO_PER_CAT ? LUNGHEZZE[k] + " categorie · " + LUNGHEZZE[k] * DOM_GIRO + " domande" + (TUTTI_IN_MANO ? "" : " · " + MANO_L[k] + " poteri") : LUNGHEZZE[k] * DOM_GIRO + " domande · " + MANO_L[k] + " poteri" })]);
         g.appendChild(b);
       });
       box.appendChild(g);
