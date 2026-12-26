@@ -280,9 +280,9 @@
         if (Date.now() - capDa > 2600) giocano.forEach(function (n) { var x = modo === "online" ? W.finestra(n) : wP; if (!x || morto[n]) return; var hb = x.document.querySelector(".ru-spg.on .ru-btn.gira"); if (hb && !hb.disabled) tocca(x, hb); });
         await W.dorme(200); continue;
       }
-      if (f === "finemanche") {   // ⏩ «Avanti» dopo 3 s su ogni telefono che gioca (online a maggioranza)
+      if (f === "finemanche") {   // 🏁 dopo 3 s chi ha i tasti sceglie «Un'altra manche», alla quarta (o.manche) «Fine partita»
         var km = "fm" + Q.manche; if (!avDa[km]) avDa[km] = Date.now();
-        if (Date.now() - avDa[km] > 3000 && !avDa[km + "x"]) { avDa[km + "x"] = 1; giocano.forEach(function (n) { var x = modo === "online" ? W.finestra(n) : wP; if (!x || morto[n]) return; var b = tasto(x, /Avanti/); if (b) tocca(x, b); }); }
+        if (Date.now() - avDa[km] > 3000 && !avDa[km + "x"]) { avDa[km + "x"] = 1; giocano.forEach(function (n) { var x = modo === "online" ? W.finestra(n) : wP; if (!x || morto[n]) return; var b = tasto(x, Q.manche >= (o.manche || 4) ? /Fine partita/ : /Un'altra manche/); if (b) tocca(x, b); }); }
         await W.dorme(200); continue;
       }
       var k = [f, Q.manche, Q.giroN, att, Object.keys(Q.chiamate).length, L ? L.n + ":" + L.prove : ""].join("|");

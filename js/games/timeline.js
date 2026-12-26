@@ -18,7 +18,6 @@
   var VELOCE = 50;             // in più al più veloce di chi l'ha messa giusta
   var INTRO_T = 2200;          // "Carta 3 di 10": il tempo parte dopo
   // (quanto resta il risultato: durataEsito e durataEsitoT, 14 dic 2026: 8 secondi da quando si è visto l'esito)
-  var TANTI = 5;               // online da 5 in su la partita parte "⚡ Tutti insieme" (regola «✨ Decide il gioco»)
   // «🧍 Ognuno la sua linea» (26 ott 2026, come Hitster ma tutti insieme): ognuno ha la SUA linea, esce una carta per tutti e
   // ognuno la mette nella sua. Vince chi arriva per primo a VINCI carte messe bene (le carte di partenza non contano)
   var VINCI = 10, VINCI_MIN = 5, VINCI_MAX = 15;
@@ -1922,7 +1921,7 @@
       var cats = window.SG_CATEGORIE || [], scelte = imp.categorie;
       var nomi = cats.filter(function (c) { return !scelte || scelte.indexOf(c.id) >= 0; }).map(function (c) { return c.nome; });
       var testo = imp.gara === "insieme" ? "⚡ Tutti insieme · " + (imp.carte || 10) + " carte"
-        : (imp.carte || 5) + " carte a testa" + (imp.gara === "auto" ? " (da " + TANTI + " in su ⚡ tutti insieme)" : "");
+        : (imp.carte || 5) + " carte a testa";
       // «🧍 Ognuno la sua linea»: niente anno né ricordi
       if (imp.linee) testo = "🧍 Ognuno la sua linea · vince chi arriva a " + vinciDi(imp) + " carte";
       if (imp.anno !== false && !imp.linee) testo += " · 📅\u00a0l'anno";
@@ -1947,7 +1946,7 @@
       "Le carte già uscite non tornano per un bel po': prima escono quelle che non avete mai visto.",
       "Sullo stesso telefono si ruba <b>tutti insieme</b> (chi vuole tocca il suo avatar e poi il posto), <b>uno alla volta</b> (in segreto, passandosi il telefono) o si gioca <b>senza</b>: si sceglie prima di cominciare.",
       "La <b>classifica</b> è sempre in alto. Vince chi ha più punti quando tutti hanno finito le carte.",
-      "Online c'è anche <b>⚡ Tutti insieme</b> (da " + TANTI + " giocatori in su si parte così): esce una carta e la piazzate <b>tutti nello stesso momento</b>, ognuno dal suo telefono (" + TEMPO_T + " secondi). Chi la mette giusta prende <b>100 punti</b>, il più veloce dei giusti <b>50 in più</b>, e il bonus dell'anno va a chi ci va più vicino; chi sbaglia non perde niente. Poi la carta entra nella linea per tutti. L'<b>ultima carta vale doppio</b>!",
+      "Online c'è anche <b>⚡ Tutti insieme</b> (si sceglie nelle regole, prima di cominciare): esce una carta e la piazzate <b>tutti nello stesso momento</b>, ognuno dal suo telefono (" + TEMPO_T + " secondi). Chi la mette giusta prende <b>100 punti</b>, il più veloce dei giusti <b>50 in più</b>, e il bonus dell'anno va a chi ci va più vicino; chi sbaglia non perde niente. Poi la carta entra nella linea per tutti. L'<b>ultima carta vale doppio</b>!",
       "🧍 <b>Ognuno la sua linea</b> (si sceglie in «🎲 Che partita?»): ognuno parte con <b>due carte sue</b>, già girate. A ogni giro esce una carta, <b>la stessa per tutti</b>, e ognuno la mette nella <b>sua</b> linea, in segreto (online tutti insieme, ognuno dal suo telefono; sullo stesso telefono ve lo passate). Poi la carta si gira: se è al posto giusto entra nella tua linea, se no per te va via.",
       "🏁 Vince chi arriva per primo a <b>10 carte</b> messe bene (le 2 carte di partenza non contano; nelle regole scegli da " + VINCI_MIN + " a " + VINCI_MAX + " con la lineetta). La partita continua finché c'è il <b>podio</b>. Se in tanti arrivano insieme al primo posto c'è lo <b>⚔️ spareggio</b>: le carte dopo le giocano solo loro, finché uno solo la mette giusta.",
       "👀 Chi ha finito (e chi guarda) tocca gli avatar di chi gioca ancora e vede la <b>sua linea</b> e dove mette la carta. Niente suggerimenti! 🤫"
@@ -2066,9 +2065,9 @@
       }
       contaEpoca();
 
-      // online: a turno (uno piazza, gli altri votano), tutti insieme (la stessa carta per tutti, nessuno aspetta)
-      // o «✨ Decide il gioco» (di partenza): fino a 4 a turno, da 5 in su tutti insieme (in tanti a turno si aspetta troppo)
-      dove.gara = dove.modo === "online" ? "auto" : "turno";
+      // online: a turno (di partenza SEMPRE, in qualsiasi numero: 26 dic 2026, il proprietario «tra amici bisogna giocarlo così»)
+      // o, a scelta, tutti insieme (la stessa carta per tutti; servirà anche quando ci sarà «Trova la partita»)
+      dove.gara = "turno";
       var garaBox = el("div"), bottoniGara = {};
       garaBox.hidden = dove.modo !== "online";
       garaBox.appendChild(el("div", { class: "etichetta", text: "Come si gioca online" }));
@@ -2084,8 +2083,7 @@
         if (dopoGara) dopoGara();
       }
       [["turno", "🎯", "A turno", "Uno piazza, gli altri possono rubargliela"],
-       ["insieme", "⚡", "Tutti insieme", "La stessa carta per tutti: nessuno aspetta"],
-       ["auto", "✨", "Decide il gioco", "Fino a 4 a turno, da " + TANTI + " in su ⚡ tutti insieme"]].forEach(function (o) {
+       ["insieme", "⚡", "Tutti insieme", "La stessa carta per tutti: nessuno aspetta"]].forEach(function (o) {
         var b = bottoniGara[o[0]] = el("button", { class: "modo-chip" + (o[0] === dove.gara ? " attiva" : ""), onclick: function () { scegliGara(o[0]); } },
           [ el("span", { class: "mi", text: o[1] }), el("div", {}, [ el("div", { class: "mt", text: o[2] }), el("div", { class: "ms", text: o[3] }) ]) ]);
         mg.appendChild(b);
@@ -2094,7 +2092,7 @@
       box.appendChild(garaBox);
       garaBox._soloOnline = true; nascondiL.push(garaBox);
       var dopoGara = null;
-      dopoModo = function (m) { scegliGara(m === "online" ? "auto" : "turno"); aggiornaL(); if (dopoOnline) dopoOnline(m); };
+      dopoModo = function (m) { if (m !== "online") scegliGara("turno"); aggiornaL(); if (dopoOnline) dopoOnline(m); };
       var dopoOnline = null;
 
       dove.carte = link.carte ? Math.max(3, Math.min(8, link.carte)) : 5;
@@ -2555,7 +2553,7 @@
       linee: !!st.linee, vinci: st.vinci || VINCI, lin: st.linee ? linVm(st.lin) : null,
       spar: st.spar ? { ids: st.spar.ids.slice(), posto: st.spar.posto } : null, esitoL: st.esitoL || null,
       // servono agli ospiti per i trofei e alla saletta (in saletta: le carte vere, se il mazzo non basta per tutti)
-      carte: st.linee ? st.vinci : st.iniziata ? st.carte : (insiemeOra(st) ? carteInsieme(carteDi(st, true), st.mazzo.length) : carteGiuste(st.carte, st.mazzo.length, g.length)), tutteCat: st.tutteCat, nCat: st.nCat
+      carte: st.linee ? st.vinci : st.iniziata ? st.carte : (insiemeOra(st) ? carteInsieme(st.carte, st.mazzo.length) : carteGiuste(st.carte, st.mazzo.length, g.length)), tutteCat: st.tutteCat, nCat: st.nCat
     };
   }
   // le linee nella foto: anno, titolo e categoria (la spiegazione la ritrova ogni telefono da sé: la foto resta piccola)
@@ -2570,15 +2568,9 @@
     if (!FATTI) { FATTI = {}; pescaDati(null).forEach(function (x) { FATTI[chiaveEv(x)] = x.fatto || ""; }); }
     return FATTI[(e.cat || e._cat || "") + "|" + e.titolo] || "";
   }
-  // «✨ Decide il gioco»: da 5 in su si gioca tutti insieme (in saletta lo si dice già con quelli che ci sono)
+  // «⚡ Tutti insieme» solo se è stato scelto nelle regole (il vecchio «✨ Decide il gioco», "auto", ora vale a turno)
   // («🧍 Ognuno la sua linea» non è mai tutti insieme: ha le sue fasi)
-  function insiemeOra(st) { return st.linee ? false : st.iniziata ? !!st.insieme : (st.gara === "insieme" || (st.gara === "auto" && st.giocatori.length >= TANTI)); }
-  // le carte della partita: a turno "a testa"; tutti insieme "in tutto" (scelte apposta, o il doppio di quelle a testa)
-  function carteDi(st, insieme) {
-    if (!insieme) return st.carte;
-    if (st.gara === "insieme") return st.carte;
-    return Math.max(5, Math.min(15, st.carte * 2));
-  }
+  function insiemeOra(st) { return st.linee ? false : st.iniziata ? !!st.insieme : st.gara === "insieme"; }
   function contaRicordi(st) {
     if (st.ricordiOn === false) return 0;
     var n = 0, k; for (k in (st.ricordi || {})) n += st.ricordi[k].length;
@@ -2806,12 +2798,10 @@
     function comincia() {
       if (st.iniziata || st.giocatori.length < 1) return;
       if (st.linee) return cominciaL();
-      // «✨ Decide il gioco»: da 5 in su tutti insieme (le carte "a testa" diventano il doppio "in tutto")
-      var ins = insiemeOra(st), carteIns = carteDi(st, ins);
-      st.insieme = ins;
+      st.insieme = insiemeOra(st);
       st.iniziata = true; st.giro = 0; st.mosse = {}; st.avanti = {}; st.esitoT = null;
       st.annoDetto = null; st.doppio = false;
-      st.carte = st.insieme ? carteInsieme(carteIns, st.mazzo.length) : carteGiuste(st.carte, st.mazzo.length, st.giocatori.length);
+      st.carte = st.insieme ? carteInsieme(st.carte, st.mazzo.length) : carteGiuste(st.carte, st.mazzo.length, st.giocatori.length);
       st.giocatori.forEach(function (g) { g.restano = st.carte; g.punti = 0; g.via = false; g.cambio = false; });
       riordinaAmici(st.mazzo);   // 👥 quelle viste dagli amici sotto
       st.linea = cartePartenza(st.mazzo);

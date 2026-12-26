@@ -108,7 +108,7 @@
     // si risolve: chi è di turno scrive la frase giusta (i totali li rimette l'host: chi risolve incassa i soldi della manche)
     var chi = ID[vm(C).turno]; az(chi, "risolvi"); await W.dorme(300); az(chi, "soluzione", Q.frase);
     await finche(function () { return vm(C).fase === "finemanche"; }, 10000, "la manche non finisce");
-    var kAv = vm(C).kAv; nomi.forEach(function (n) { az(n, "avanti", kAv); });
+    var kAv = vm(C).kAv; az("Paky", "scelta", { k: kAv, c: "fine" });
     await finche(function () { return vm(C).fase === "fine"; }, 15000, "la partita non finisce");
     var t0 = Date.now(), cl = vm(C).classifica.slice(), atteso = cl.slice(1).reverse().map(function (r) { return r.nome; });
     var visto = {}, tempi = {}, vince = {}, lista = {}, fotoR = false;
