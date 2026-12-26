@@ -674,7 +674,7 @@
       ".pza-lane .nm{flex:0 0 64px;min-width:0;font-weight:800;font-size:12.5px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       ".pza-trk{position:relative;flex:1;height:68%;border-radius:99px;background:repeating-linear-gradient(90deg,#2f9e44 0 14px,#37b24d 14px 28px);box-shadow:inset 0 2px 4px rgba(0,0,0,.35)}",
       ".pza-buca{position:absolute;right:4px;top:50%;width:13px;height:9px;margin-top:-4.5px;border-radius:50%;background:#05030f;box-shadow:0 0 0 2px rgba(255,255,255,.35)}",
-      ".pza-buca:after{content:'⛳';position:absolute;left:3px;bottom:2px;font-size:13px;line-height:1}",
+      ".pza-buca:after{content:'';position:absolute;left:3px;bottom:2px;width:14px;height:15px;background:url(carte/asta-faccine/buca.webp?v=2) 0 100%/contain no-repeat}",
       ".pza-palla{position:absolute;left:1px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#dee2e6 70%);box-shadow:0 0 0 2px var(--col,#fff),0 2px 3px rgba(0,0,0,.45);will-change:transform;transition:transform 1.8s cubic-bezier(.15,.75,.3,1)}",
       ".pza-palla.dentro{opacity:.35;box-shadow:0 0 0 2px var(--col,#fff),0 0 12px var(--o-oro)}",
       ".pza-lab{flex:0 0 30px;text-align:right;font-weight:900;font-size:13px;color:var(--o-oro-testo)}",
