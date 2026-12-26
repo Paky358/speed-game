@@ -132,7 +132,7 @@
     await finche(function () { var q = Q(); if (q && q.fase === "spiega") az("Paky", "avanti", vm(C).kAv), az("Luca", "avanti", vm(C).kAv), az("Giulia", "avanti", vm(C).kAv); return q && q.fase === "gira" && q.manche === 1 && !vm(C).sigla; }, null, 60000, "la prima manche non comincia");
     var chi = nomeDi(Q().giocatori[Q().turno].id); az(chi, "risolvi"); await W.dorme(300); az(chi, "soluzione", Q().frase);
     await finche(function () { return Q().fase === "finemanche"; }, null, 8000, "la prima manche non finisce");
-    var kAv = vm(C).kAv; az("Luca", "avanti", kAv); az("Giulia", "avanti", kAv); az("Paky", "avanti", kAv);
+    var kAv = vm(C).kAv; az("Paky", "scelta", { k: kAv, c: "altra" });
     // manche 2: la finestra del CruciRuota
     await finche(function () { return Q().manche === 2 && Q().fase === "spiega"; }, null, 15000, "non arriva la finestra della manche 2");
     var box = await W.aspetta(function () { var b = Gw.document.querySelector(".ru-spg.on"); return b && /CruciRuota/.test(b.textContent) ? b : null; }, 6000);
@@ -325,7 +325,7 @@
     var chi = ID[vm(C).turno], fr = P.__RUOTA.ultima.frase;
     az(chi, "risolvi"); await W.dorme(300); az(chi, "soluzione", fr);
     await finche(function () { return vm(C).fase === "finemanche"; }, null, 8000, "la manche non finisce");
-    var kAv = vm(C).kAv; az("Luca", "avanti", kAv); az("Giulia", "avanti", kAv); az("Paky", "avanti", kAv);
+    var kAv = vm(C).kAv; az("Paky", "scelta", { k: kAv, c: "fine" });
     await finche(function () { var f = vm(C).fase; return f === "flettere" || f === "ftempo"; }, null, 20000, "con la finale accesa non arriva la finale");
     await W.dorme(2600);   // (la partita si ricorda ogni 2 secondi)
     var tot = {}; (vm(C).giocatori || []).forEach(function (x) { tot[x.nome] = x.totale; });

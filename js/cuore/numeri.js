@@ -327,6 +327,15 @@
     } catch (e) {}
   }
 
+  // 🎡 (26 dic 2026) i giochi a manche: persone arrivate alla fine della manche 1, 2, 3, 4, 5 (5 = dalla quinta in poi), una al giorno a
+  // testa come «cominciano». Sta tra i giochi («g.<gioco>_<o|l|b>_m1»), quindi la regola di Firebase lo accetta già
+  function manche(gid, n) {
+    try {
+      if (spento() || !ctx || ctx.g !== chiave(gid) || !(n >= 1)) return;
+      unaVoltaOggi("g." + ctx.g + "_" + ctx.m + "_m" + Math.min(5, Math.floor(n)));
+    } catch (e) {}
+  }
+
   // =========================================================
   //  📊 LA PAGINA DEI NUMERI (solo IL PAPPONE)
   // =========================================================
@@ -421,6 +430,12 @@
       });
       var cel = function (G, mo) { var cc = n(G[mo + "c"]), ff = n(G[mo + "f"]); return cc || ff ? cifre(cc) + " → " + cifre(ff) : "·"; };
       corpo.appendChild(riquadro("🎮 Partite: persone che cominciano → finiscono", ids.length ? ids.map(function (id) { var G = giochi[id]; return { c: [nomeGioco(id), cel(G, "o"), cel(G, "l"), cel(G, "b")] }; }) : [ { c: ["Ancora nessuna", "", "", ""] } ], ["Gioco", "🌐", "📱", "🤖"]));
+      ids.forEach(function (id) {   // 🎡 fin dove arrivano nei giochi a manche
+        var G = giochi[id], qui = function (t) { return ["o", "l", "b"].map(function (mo) { return n(G[mo + t]); }); };
+        if (!["o", "l", "b"].some(function (mo) { return G[mo + "m1"]; })) return;
+        corpo.appendChild(riquadro(nomeGioco(id) + ": fin dove arrivano", [ { c: ["Cominciano"].concat(qui("c")) } ].concat([1, 2, 3, 4, 5].map(function (q) {
+          return { c: [q < 5 ? "Finiscono la manche " + q : "Dalla quinta in poi"].concat(qui("m" + q)) }; }), [ { c: ["Arrivano alla classifica"].concat(qui("f")) } ]), ["Persone", "🌐", "📱", "🤖"]));
+      });
       var pf = 0, po = 0, sal = 0, oc = 0;
       ids.forEach(function (id) { var G = giochi[id]; pf += (G.on || 0) + (G.ln || 0) + (G.bn || 0); po += G.on || 0; sal += G.os || 0; oc += G.oc || 0; });
       corpo.appendChild(riquadro("🏁 Partite finite e prime volte", [
@@ -498,6 +513,7 @@
   cuore.numeriApre = NUMERI ? apre : function () {};
   cuore.numeriFase = NUMERI ? fase : function () {};
   cuore.numeriFine = NUMERI ? finita : function () {};
+  cuore.numeriManche = NUMERI ? manche : function () {};
   // 🔎 (19 dic 2026, chat «Trova la partita») i conti di «Trova la partita» della Mini Asta: tp_cerca, tp_utenti (una volta al giorno),
   // tp_via_1…tp_via_4 (partite partite con N persone vere), tp_fine, tp_altra («Un'altra partita»), tp_esce, tp_unione, tp_posto_bot,
   // tp_senza_rete, tp_annulla. Solo «+1», come gli altri (nel foglio del giorno sotto «tp»: la pagina li mostra nel riquadro «🔎 Trova la partita»)
