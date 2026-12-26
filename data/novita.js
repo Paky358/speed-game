@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 816,
+    data: "26 dicembre 2026",
+    titolo: "⚽ Mini Asta: il pallone si vede meglio",
+    descrizione: [
+      "⚽ Nella giornata il pallone è un po’ più grande, col classico disegno a spicchi, e gira mentre corre: non si perde più in campo.",
+      "🌑 Quando si alza (cross, tiri alti, parabole) la sua ombra resta a terra e si stacca, così si capisce quanto è alto; sui tiri forti lascia una scia corta."
+    ]
+  },
+  {
     v: 815,
     data: "26 dicembre 2026",
     titolo: "🔥 L'Asta si scalda: ecco la scia dei rilanci",
