@@ -2409,7 +2409,7 @@ window.SG_ASTA_SUPERPOTERI = {
         ok: ["«Perché era sul luogo dell'attacco?» {A} mostra la prima pagina con la sua firma: era lì per lavoro.",
           "«Chi scrive degli eroi?» In redazione si alzano in trenta, e {A} è tra loro. Nox non sa chi portare via."],
         perde: ["Per salvare le sue fonti {A} brucia l'archivio e scappa dalla tipografia. Quella firma non uscirà mai più."],
-        ferito: ["Nox fa saltare le rotative per far parlare la redazione. Una scheggia apre un braccio a {A}, ma nessuno parla."],
+        ferito: ["{A} butta il taccuino nelle rotative prima che Nox lo legga. Le fonti sono salve, due dita sono rotte."],
         male: ["Dieci articoli raccontano cose che solo un eroe può sapere. Nox li ha letti, e {A} non ne scriverà altri."]
       } },
     "Chirurgo": { tag: "",
@@ -2417,14 +2417,14 @@ window.SG_ASTA_SUPERPOTERI = {
         ok: ["«Qui dentro c'è un cuore, vive quattro ore.» {A} solleva la borsa termica, e i soldati fermano il traffico.",
           "Il capitano del blocco ha le labbra viola. {A} dice «ospedale, subito», e ci vanno insieme, a sirena accesa."],
         perde: ["Nox vieta di curare i ribelli. {A} ne opera uno in coda al blocco: lui vive, ma quel volto è ricercato."],
-        ferito: ["Un soldato non crede al camice e torce un braccio a {A}. Il polso si rompe, ma il tesserino è vero: si passa."],
+        ferito: ["Un soldato torce il polso a {A} e lo rompe. La diagnosi arriva subito, in latino: chirurgia vera, si passa."],
         male: ["I soldati chiamano l'ospedale: {A} manca dalla notte dell'attacco. Un camice bianco si centra anche al buio."]
       },
       interrogatorio: {
         ok: ["Nox entra in sala operatoria. {A} opera un suo capitano, a petto aperto, e non si ferma. Nox esce in silenzio.",
           "I soldati cercano una ferita alla spalla. {A} l'ha ricucita allo specchio, così bene che non la trova nessuno."],
         perde: ["I soldati portano via un'infermiera al posto di {A}, che li ferma e la libera. In corsia resta solo il camice."],
-        ferito: ["Nox stringe la mano di {A} finché due ossa si rompono. Un eroe avrebbe reagito, pensa, e passa al prossimo."],
+        ferito: ["{A} continua a operare anche quando Nox rompe una costola. Il paziente vive, e conferma l'alibi."],
         male: ["Un paziente si sveglia e sorride a {A}: «È l'eroe che mi ha salvato». Dietro la tenda Nox ha sentito, e spara."]
       } },
     "Investigatore Privato": { tag: "",
@@ -2454,7 +2454,7 @@ window.SG_ASTA_SUPERPOTERI = {
         ok: ["Trecento invitati giurano che {A} era alla festa in villa. Hanno visto un sosia, da lontano, e ben pagato.",
           "I soldati cercano chi ha ordinato quel costume. {A} ha comprato la fabbrica un'ora prima, registri compresi."],
         perde: ["Nox tiene cento ostaggi. Per farli uscire {A} cede banche, case e fabbriche: del miliardario non resta niente."],
-        ferito: ["I soldati fanno saltare la cassaforte. Una scheggia apre un fianco a {A}, ma dentro ci sono solo gioielli."],
+        ferito: ["{A} chiude i soldati nella stanza blindata della villa. Un colpo passa prima della porta, e prende un fianco."],
         male: ["Nox sposta un libro e la parete si apre: c'è il costume. La villa ha venti uscite, {A} non ne raggiunge una."]
       } },
     "Autista di Ambulanze": { tag: "",
@@ -2469,7 +2469,7 @@ window.SG_ASTA_SUPERPOTERI = {
         ok: ["La centrale registra tutto. Quella notte la voce di {A} dice «arrivo» diciannove volte, e ai soldati basta.",
           "Durante le domande un soldato si accascia: è il cuore. {A} lo rianima in due minuti, e nessuno chiede altro."],
         perde: ["L'ambulanza era sul luogo dell'attacco prima della chiamata, e Nox lo scopre. {A} fugge e perde divisa e nome."],
-        ferito: ["I soldati frugano l'ambulanza e una bombola d'ossigeno cade su {A}. Un piede è rotto, ma prove non ce ne sono."],
+        ferito: ["{A} nasconde il costume sotto un ferito e giura che è contagioso. Un pugno rompe il naso, poi se ne vanno."],
         male: ["Quella notte la centrale ha chiamato {A} per due ore. Sul nastro c'è solo silenzio. Poi, il raggio nero."]
       } },
     "Vigile del Fuoco": { tag: "",
@@ -2544,7 +2544,7 @@ window.SG_ASTA_SUPERPOTERI = {
         ok: ["Quella notte {A} versava acqua di mare sugli incendi. Dodici palazzi ancora in piedi valgono come alibi.",
           "I soldati fanno domande sotto le pale in moto. {A} indica le cuffie, annuisce tre volte e decolla. ¦ Nel verbale scrivono: collabora."],
         perde: ["Nox vuole l'elicottero per cercare gli eroi. {A} lo porta al largo, si butta e lo lascia affondare per sempre."],
-        ferito: ["Un soldato in cabina tocca la leva sbagliata. {A} salva tutti e due con un polso rotto. Niente più domande."],
+        ferito: ["{A} porta in volo il soldato e gira finché passa la voglia di chiedere. Un polso si rompe nell'atterraggio."],
         male: ["Il contatore segna tre ore di volo in più, quelle dell'attacco. {A} corre verso la pista, e non ci arriva."]
       } },
     "Giudice di Tribunale": { tag: "",
@@ -2552,14 +2552,14 @@ window.SG_ASTA_SUPERPOTERI = {
         ok: ["Il capitano del blocco ha un processo in corso. {A} legge il nome sulla divisa, e lui apre senza una parola.",
           "L'auto del tribunale ha la scorta e i vetri blindati. I soldati vedono {A} in toga e fanno segno di andare."],
         perde: ["Con una firma {A} libera dodici persone ferme al blocco. Nox legge quel nome: in tribunale non si torna più."],
-        ferito: ["Il soldato al blocco deve a {A} sei anni di cella. Colpisce col fucile, una costola cede, poi alza la sbarra."],
+        ferito: ["{A} pretende di leggere il mandato: non ha la firma. Il fucile rompe una costola, ma la sbarra si alza."],
         male: ["Nox ha aperto le prigioni, e al blocco ci sono i condannati di {A}. Non chiedono i documenti: sparano."]
       },
       interrogatorio: {
         ok: ["Gli uomini di Nox fanno una domanda, {A} ne fa sei. Dopo un'ora sono loro a dire dov'erano quella notte. ¦ L'udienza è tolta.",
           "Quella notte {A} decideva una sentenza: porta chiusa, cinque colleghi, verbale firmato. Nox chiude la pratica."],
         perde: ["Nox vuole una firma sotto la condanna degli eroi. {A} strappa il foglio e fugge: la toga resta sulla sedia."],
-        ferito: ["Il pugno di Nox spezza il banco e due dita di {A}. La voce però non trema, e Nox non trova quello che cerca."],
+        ferito: ["{A} non firma la condanna degli eroi, e Nox spezza due dita. Con quella mano, ormai, non si firma più niente."],
         male: ["In aula {A} non ha mai mentito. «Lei è uno di loro?» chiede Nox. Il silenzio è una condanna, eseguita subito."]
       } },
     "Agente di Polizia": { tag: "",
@@ -2612,14 +2612,14 @@ window.SG_ASTA_SUPERPOTERI = {
         ok: ["In aeroporto gli equipaggi hanno un varco loro. {A} ci passa in divisa, e i soldati frugano i passeggeri.",
           "Ogni strada è sbarrata. {A} decolla con duecento sfollati, e il blocco diventa un punto sotto le ali."],
         perde: ["Nox vieta tutti i voli. {A} porta via lo stesso i malati dell'ospedale: loro sono salvi, la carriera è finita."],
-        ferito: ["Un drone colpisce il motore. {A} atterra in un campo oltre il blocco: tutti vivi, una clavicola rotta."],
+        ferito: ["Un drone colpisce il motore. {A} plana senza spinta fin oltre il blocco: tutti vivi, una clavicola rotta."],
         male: ["{A} prova a superare il blocco in aereo. Nox aspetta in fondo alla pista, e il raggio centra la cabina."]
       },
       interrogatorio: {
         ok: ["«Dov'era quella notte?» {A} apre il registro di volo: undicimila metri di quota, e 180 testimoni.",
           "Nox aspetta che la voce di {A} tremi. È la voce che calma duecento persone nella tempesta: non trema."],
         perde: ["Nox ascolta la scatola nera: quella notte ai comandi c'era un'altra voce. {A} fugge, e non volerà più."],
-        ferito: ["I soldati frugano l'aereo e uno scivolo scatta da solo: braccio rotto per {A}, ma il costume non lo trovano."],
+        ferito: ["{A} fa scattare lo scivolo d'emergenza e i soldati volano fuori dall'aereo. Nella spinta si rompe un braccio."],
         male: ["«Ero in volo», dice {A}. Quella notte Nox aveva chiuso l'aeroporto. È l'ultima bugia, e il raggio la spegne."]
       } },
     "Scienziata": { tag: "",
@@ -2664,7 +2664,7 @@ window.SG_ASTA_SUPERPOTERI = {
         ok: ["I soldati salgono a prendere {A}, che suona la campanella: mille ragazzi sulle scale, e in mezzo si sparisce.",
           "Nox interroga il preside a porta chiusa. Lì davanti {A} passa lo straccio, piano, e sente ogni parola."],
         perde: ["Uno studente ha disegnato l'eroe con la faccia di {A}. Nox si ferma davanti al foglio, e resta solo la fuga."],
-        ferito: ["I soldati staccano una lavagna per guardarci dietro. Cade su un piede di {A}: rotto, ma dietro c'è solo muro."],
+        ferito: ["{A} suona la campanella e la scuola corre fuori, addosso ai soldati. Nella ressa si rompe un piede."],
         male: ["La notte dell'attacco la gente bussava alla scuola, e le chiavi le aveva {A}. Dov'era? Nox lo sa già, e spara."]
       } },
     "Barista": { tag: "",
@@ -2672,14 +2672,14 @@ window.SG_ASTA_SUPERPOTERI = {
         ok: ["I soldati sono in piedi da dodici ore. {A} porta il caffè a tutto il blocco, e nessuno chiede i documenti.",
           "Due soldati, al banco, si sono detti la parola d'ordine. {A} asciugava i bicchieri, e al blocco la ripete."],
         perde: ["Per farsi lasciare andare, un cliente fa ai soldati il nome di {A}. Sulla porta del bar ci sono già i sigilli."],
-        ferito: ["Un soldato rovescia il thermos per controllare. Il caffè bollente ustiona un braccio, ma {A} passa."],
+        ferito: ["{A} offre caffè a tutto il blocco e la sbarra si alza. Il thermos si rovescia, e un braccio è ustionato."],
         male: ["«Vado ad aprire il bar», dice {A}. Ma il bar è bruciato nell'attacco. I soldati lo sanno, e aprono il fuoco."]
       },
       interrogatorio: {
         ok: ["«Chi serviva qui, quella notte?» I venti clienti al banco rispondono insieme: {A}. Non è vero, ma basta.",
           "Gli uomini di Nox bevono e fanno domande. Al terzo giro parlano solo loro, e {A} scopre dove colpiranno."],
         perde: ["Un soldato cerca il bagno, apre il magazzino e trova il costume. {A} esce dal retro, e quel bar non riapre."],
-        ferito: ["I soldati spaccano i bicchieri per fare paura. {A} raccoglie i vetri in silenzio, col palmo tagliato a fondo."],
+        ferito: ["{A} fa cadere una bottiglia sul nome scritto nel conto. L'inchiostro sparisce, il palmo è tagliato a fondo."],
         male: ["Nox scorre gli scontrini: tre ore vuote, le stesse dell'attacco. Posa la tazza, e {A} non ne serve altre."]
       } },
     "Idraulico": { tag: "",
@@ -2694,7 +2694,7 @@ window.SG_ASTA_SUPERPOTERI = {
         ok: ["Dal tubo del lavandino {A} sente i soldati, di sopra, scegliere le domande. Le risposte sono già pronte.",
           "Quella notte {A} riparava una perdita. La cliente mostra la fattura, e i soldati se la passano, increduli. ¦ Non ne avevano mai vista una."],
         perde: ["I soldati smontano i tubi della bottega: in uno c'è il costume. {A} fugge dalle fogne, e il furgone resta lì."],
-        ferito: ["Un soldato spara alla caldaia per fare paura. Il getto bollente ustiona un braccio, ma {A} non dice niente."],
+        ferito: ["{A} apre la valvola della caldaia: il vapore riempie la stanza e i soldati escono. Un braccio è ustionato."],
         male: ["Nella cassetta di {A} c'è un posto vuoto. Nox ci posa la chiave trovata all'attacco: entra giusta. E spara."]
       } },
     "Bibliotecaria": { tag: "",
@@ -2709,7 +2709,7 @@ window.SG_ASTA_SUPERPOTERI = {
         ok: ["Nox chiede chi ha preso in prestito le piante del suo palazzo. {A} cerca a lungo, poi dà il nome di un morto.",
           "I soldati cercano il diario di un eroe. È lì, in mezzo a duecentomila libri, e solo {A} sa su quale scaffale."],
         perde: ["Nox vuole bruciare la biblioteca. {A} apre le porte e la gente salva i libri, ma lì dentro non si torna più."],
-        ferito: ["I soldati rovesciano uno scaffale e una gamba di {A} resta sotto, rotta. Il costume era in quello accanto."],
+        ferito: ["{A} rovescia lo scaffale davanti alla stanza col costume. Una gamba si rompe, ma lì dietro nessuno guarda."],
         male: ["Nel silenzio della biblioteca gracchia la radio nascosta di {A}. Nox si volta e spara. Poi torna il silenzio."]
       } },
     "Farmacista": { tag: "",
@@ -2724,7 +2724,7 @@ window.SG_ASTA_SUPERPOTERI = {
         ok: ["I soldati prendono dal banco il siero della verità e lo danno a {A}. L'etichetta è giusta, dentro è camomilla.",
           "Nox vuole sapere chi cura gli eroi. {A} consegna tutte le ricette, scritte a mano dai medici. ¦ Le stanno ancora leggendo."],
         perde: ["Davanti ai soldati una cliente ringrazia {A} per avere curato l'eroe. La croce verde si spegne per sempre."],
-        ferito: ["I soldati rovesciano una vetrina su {A}: taglio lungo a un braccio. Lì in mezzo, almeno, le bende ci sono."],
+        ferito: ["{A} rompe un flacone di ammoniaca, e i soldati escono tossendo. Il vetro apre un taglio lungo nel braccio."],
         male: ["Manca un sonnifero, lo stesso che ha steso le guardie di Nox. Sul registro c'è la firma di {A}: è l'ultima."]
       } },
     "Meccanico": { tag: "",
@@ -2739,7 +2739,7 @@ window.SG_ASTA_SUPERPOTERI = {
         ok: ["Fra una domanda e l'altra {A} controlla i freni ai soldati. Ripartono contenti, con un microfono a bordo. ¦ Il controllo era gratis.",
           "«È il mestiere», dice {A}, e mostra tagli e bruciature sulle mani. Sono dell'attacco, ma i soldati ci credono."],
         perde: ["In officina c'è l'auto dell'eroe, sotto un telo. I soldati lo alzano: {A} salta al volante e non torna più."],
-        ferito: ["Un soldato dà un calcio al cric per fare paura. L'auto scende sulla mano di {A}, che risponde lo stesso."],
+        ferito: ["{A} abbassa il cric sul costume mentre entrano i soldati. L'auto lo copre tutto, e schiaccia anche due dita."],
         male: ["Sul banco c'è un drone di Nox, fatto a pezzi. Lui abbassa la serranda, e {A} non esce più dall'officina."]
       } },
     "Elettricista": { tag: "",
@@ -2784,7 +2784,7 @@ window.SG_ASTA_SUPERPOTERI = {
         ok: ["{A} conosce i rifiuti del capitano: lettere, bottiglie, ricevute. Ne cita due, e le domande finiscono.",
           "Nox cerca il costume strappato che l'eroe ha buttato via. I rifiuti di quella via li ritira {A}: è già cenere."],
         perde: ["Nello spogliatoio, sotto la tuta arancione, i soldati trovano il costume. {A} scappa e lascia lì il camion."],
-        ferito: ["I soldati aprono i sacchi a calci in cerca di prove. Un vetro taglia una gamba a {A}, ma prove non ne escono."],
+        ferito: ["Il costume è nel sacco più sporco. {A} lo apre, e i soldati si voltano. Un vetro taglia la mano a fondo."],
         male: ["Dopo l'attacco una sola via aveva ancora i sacchi in strada. Nox legge i turni: toccava a {A}. E spara."]
       } },
     "Rider delle Consegne": { tag: "",
@@ -2829,7 +2829,7 @@ window.SG_ASTA_SUPERPOTERI = {
         ok: ["I soldati vogliono l'indirizzo di un eroe. {A} conosce ogni porta, e li manda in una casa vuota da dieci anni.",
           "I soldati aspettano per posta la foto dell'eroe. La busta è nella borsa di {A}, e nessuno la vedrà mai."],
         perde: ["Tra le buste da consegnare {A} trova un ordine d'arresto col proprio nome. La borsa resta lì, sul marciapiede."],
-        ferito: ["I soldati buttano giù {A} dal motorino e frugano la borsa. Solo lettere: un gomito rotto, nessuna prova."],
+        ferito: ["{A} ha spedito il costume a un indirizzo inventato. I soldati rompono un gomito, ma la borsa è pulita."],
         male: ["Dopo l'attacco la posta non è arrivata a nessuno. Nox va da {A} a chiedere perché, ed è l'ultima visita."]
       } },
     "Muratore": { tag: "",
@@ -2844,7 +2844,7 @@ window.SG_ASTA_SUPERPOTERI = {
         ok: ["Il costume è murato in una parete del cantiere. I soldati fanno domande a {A} con la schiena appoggiata lì.",
           "«Dov'era quella notte?» {A} indica un solaio, con la data incisa nel cemento ancora fresco. Nox passa oltre."],
         perde: ["I soldati abbattono un muro ancora fresco e trovano il costume. {A} salta dal ponteggio e non torna più."],
-        ferito: ["Nox piega un palo del ponteggio per avere una risposta. {A} cade di un piano: spalla rotta, nessuna risposta."],
+        ferito: ["{A} mura il costume mentre i soldati salgono. Loro bussano su ogni parete, poi rompono una spalla e vanno via."],
         male: ["Il muro di quella notte è storto: chi lavorava aveva fretta di andare altrove. Nox lo capisce, e {A} cade lì."]
       } },
     "Panettiere": { tag: "",
@@ -2919,7 +2919,7 @@ window.SG_ASTA_SUPERPOTERI = {
         ok: ["{A} mostra la diretta di quella notte: sei ore di consigli sulla pelle. Era registrata, ma Nox non lo sa.",
           "I soldati minacciano {A} e non vedono il telefono acceso sulla mensola. Li guardano in tre milioni: escono."],
         perde: ["Un ammiratore nota la stessa cicatrice sull'eroe e nei video. {A} chiude ogni profilo e fa perdere le tracce."],
-        ferito: ["I soldati spaccano tutto lo studio, e un riflettore cade su {A}. Spalla rotta, ma il costume non lo trovano."],
+        ferito: ["{A} va in diretta appena entrano i soldati. Un pugno rompe il naso, ma con un milione di testimoni escono."],
         male: ["{A} racconta ogni minuto della sua vita. Mancano solo le tre ore dell'attacco. Nox le ha contate, e spara."]
       } },
     "Cantante Famosa": { tag: "r",
@@ -2934,7 +2934,7 @@ window.SG_ASTA_SUPERPOTERI = {
         ok: ["Quarantamila persone hanno sentito cantare {A}, quella notte. Era un disco, dietro un telo, e Nox non lo sa.",
           "In camerino {A} si tocca la gola e scrive: «Devo riposare la voce». Al quarto biglietto i soldati se ne vanno."],
         perde: ["Un tecnico confessa: quella notte la voce era registrata. {A} esce dal retro, e non sale più su un palco."],
-        ferito: ["Nox fa esplodere le casse per avere un nome. {A} perde l'udito da un orecchio, ma dalla bocca non esce niente."],
+        ferito: ["{A} tiene un acuto finché i vetri scoppiano e i soldati scappano. Una scheggia apre un taglio nel braccio."],
         male: ["Quella notte {A} lasciò il palco per un'ora: «guasto tecnico». Nox ha ancora il biglietto in tasca, e spara."]
       } },
     "Calciatore Famoso": { tag: "r",
@@ -3084,7 +3084,7 @@ window.SG_ASTA_SUPERPOTERI = {
         ok: ["«Sorrida», ordina Nox, e cerca la bugia. {A} fa lo stesso sorriso da dieci anni, e non ci si legge niente.",
           "Quella notte {A} posava in studio: ottocento scatti, tutti con l'orario. I soldati li scorrono, e ci credono."],
         perde: ["Per contratto {A} non può avere un graffio. Nox ne conta sei, dell'attacco: niente più foto, solo la fuga."],
-        ferito: ["Un soldato spacca lo specchio per fare paura. Una scheggia apre la guancia di {A}, che non cambia espressione."],
+        ferito: ["«Fermi tutti e nessuna paura»: {A} posa così da anni. La lama di Nox apre una guancia, e il volto non cambia."],
         male: ["Nel manifesto nuovo, sotto la giacca di {A}, spunta il costume. È alto sei metri: lo vede anche Nox, e spara."]
       } },
     "Disoccupato sul Divano": { tag: "",
@@ -3099,7 +3099,7 @@ window.SG_ASTA_SUPERPOTERI = {
         ok: ["«Dov'era quella notte?» {A} indica il divano: c'è un'impronta profonda, della misura giusta. Ai soldati basta. ¦ Un alibi di tre cuscini.",
           "I soldati cercano un eroe e trovano {A}: tuta, briciole, telecomando. Cancellano il nome e vanno via."],
         perde: ["I soldati alzano un cuscino e trovano la maschera. {A} salta dal balcone: a quel divano non si torna più."],
-        ferito: ["I soldati ribaltano il divano per cercare un costume, con {A} sopra. Un polso rotto, e sotto solo monete."],
+        ferito: ["I soldati ribaltano il divano con {A} sopra. Il polso si rompe, ma chi sta lì da mesi non può essere un eroe."],
         male: ["«Un collega, un capo: chi può confermare?» {A} non ha né l'uno né l'altro. Nox ha già finito, e spara."]
       } },
     "Studente Fuori Corso": { tag: "",
@@ -3114,7 +3114,7 @@ window.SG_ASTA_SUPERPOTERI = {
         ok: ["I soldati chiedono di {A} ai professori. Nessuno ha mai sentito quel nome: pensano a un errore e vanno via.",
           "{A} sa parlare venti minuti di una cosa che non ha studiato. I soldati prendono appunti e ringraziano. ¦ Voto: diciotto."],
         perde: ["I coinquilini cedono: quella notte la stanza era vuota. {A} scende dalla grondaia, e la laurea non arriverà."],
-        ferito: ["I soldati sfondano la porta, e dietro c'è il letto di {A}. Naso rotto, ma un eroe, pensano, non dormirebbe."],
+        ferito: ["{A} mostra undici anni di esami mai dati. I soldati ridono e rompono il naso: un eroe, dicono, li finisce."],
         male: ["«Quella notte studiavo», dice {A}. Nox prende il libro: è ancora nella plastica. Niente secondo appello."]
       } },
     "Campionessa Olimpica": { tag: "",
@@ -3295,13 +3295,19 @@ window.SG_ASTA_SUPERPOTERI = {
   eventi: {
     incontro: {
       intro: ["{B} vuole attaccare Nox subito. {A} vuole prima portare via la gente. Uno dei due piani esclude l'altro.",
-        "{A} e {B} trovano la mappa della bomba nello stesso momento. È una sola, e nessuno si fida.",
+        "C'è una mappa sola della bomba. {A} vuole bruciarla prima che la prenda Nox, {B} vuole seguirla. Volano i pugni.",
         "Qualcuno sta passando a Nox i nomi degli eroi. {B} ha una prova, e nella prova c'è {A}.",
         "{B} ha perso amici nell'ultimo attacco e accusa {A}: «Tu eri lì, e hai scelto di scappare».",
-        "Per colpire Nox a {B} serve qualcosa che ha {A}. Lo chiede una volta. La seconda alza i pugni.",
+        "{B} vuole far saltare il ponte per fermare Nox. Sul ponte ci sono ancora persone, e {A} si mette in mezzo.",
         "Sul tetto della stazione {B} aspetta {A}: «Hai le cose migliori e le stai sprecando. Dammele, o me le prendo».",
         "Nox ha offerto un patto agli eroi: chi ne consegna uno vive. {A} e {B} lo hanno sentito tutti e due.",
-        "{A} ha lasciato andare un soldato di Nox, e quel soldato ha portato gli altri. {B} vuole una risposta."],
+        "{A} ha lasciato andare un soldato di Nox, e quel soldato ha portato gli altri. {B} vuole una risposta.",
+        "Nox tiene prigioniera la sorella di {B}, e in cambio vuole {A}. {B} arriva sul tetto con le manette.",
+        "{A} ha spento la radio per nascondersi, e la squadra di {B} è caduta aspettando aiuto. Adesso {B} vuole i conti.",
+        "Resta una dose sola di antidoto al raggio nero. {B} la vuole usare subito, {A} la tiene per un ragazzo ferito.",
+        "{B} tiene un generale di Nox sul bordo del tetto. {A} lo vuole vivo, perché sa dov'è la bomba.",
+        "{A} ha promesso di coprire il fianco a {B}, e non c'era. {B} arriva con una ferita e una domanda sola.",
+        "Nox manda a {B} un filmato: {A} entra nella sua torre, e ne esce senza un graffio. Serve una spiegazione."],
       ruba: {
         potere: ["Finisce a colpi. {B} ha un guanto strappato a Nox, di quelli che rubano i poteri: quello di {A} cambia padrone.",
           "{A} abbassa la guardia un attimo prima. {B} usa il guanto preso a Nox, e il potere passa da una mano all'altra.",
