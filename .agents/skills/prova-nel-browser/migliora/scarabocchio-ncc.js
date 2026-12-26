@@ -9,11 +9,11 @@
 // sb3: chi rientra: chi disegna ricarica la pagina mentre sceglie e ritrova le 3 parole col 📝; chi ha indovinato ricarica e
 //      ritrova la parola.
 // nc1: online in 3, ✋ STOP: «✋ STOP 0/5» spento, con una lettera sbagliata «4/5», tutte buone «✋ STOP!»; toccato: agli altri
-//      restano 10 secondi (scritta grande col conto, il loro STOP sparisce), il tabellone segna «✋ STOP»; partita fino alla fine.
+//      il tempo scende di 10 secondi (scritta col conto e «−10», il loro STOP resta), il tabellone segna «✋ STOP»; partita fino alla fine.
 // nc2: STOP finto (caselle non tutte buone) = foglio consegnato e basta; regola spenta (⚙️ STOP: No) = niente tasto STOP.
 // nc3: chi rientra durante i 10 secondi dello STOP ritrova il foglio col tempo corto e la scritta grande.
 // nc4: 2 giri: alla classifica del giro «⏩ Avanti» col conto; uno lo tocca «1 su 3», il secondo (più di metà) si parte subito.
-// nc5: sullo stesso telefono con lo STOP: chi fa STOP decide il tempo di chi scrive dopo (il suo + 10 s), «✋ STOP» al tabellone,
+// nc5: sullo stesso telefono con lo STOP: chi fa STOP toglie 10 secondi a chi scrive dopo, «✋ STOP» al tabellone,
 //      partita fino alla classifica; con lo STOP spento si gioca come prima.
 // Le regole si cambiano per la prova con w.__imp (solo l'host le legge). Le liste del profilo finto stanno in BR.mem[nome].liste.
 (function () {
@@ -341,9 +341,9 @@
     }
   }
 
-  COPIONE.aggiungi("nc1", { nome: "Nomi Cose Città online: ✋ STOP (tasto che si accende, 10 secondi agli altri, scritta grande, tabellone)", fai: async function () {
+  COPIONE.aggiungi("nc1", { nome: "Nomi Cose Città online: ✋ STOP (tasto che si accende, −10 secondi agli altri, scritta col conto, tabellone)", fai: async function () {
     var N = [], sent = sentinella(["Paky", "Luca", "Giulia"]);
-    var X = await stanzaNcc({ round: 1, secondi: 120 }), P = X.P, C = X.C, L = W.finestra("Luca"), G = W.finestra("Giulia");
+    var X = await stanzaNcc({ round: 1, secCat: 12 }), P = X.P, C = X.C, L = W.finestra("Luca"), G = W.finestra("Giulia");
     if (!vm(C).stopAcceso) no("lo STOP non è acceso di partenza");
     if (!/STOP/.test(T(L))) no("nella saletta Luca non legge che c'è lo STOP («" + T(L).slice(0, 120) + "»)");
     W.clicca(P, /Via ▶|Comincia/);
@@ -371,25 +371,29 @@
     var t0 = Date.now();
     tocca(L, tastoStop(L));
     if (!await W.aspetta(function () { return vm(C).stopDi === idDi("Luca"); }, 4000)) no("l'host non sa dello STOP di Luca");
-    var rim = vm(C).rimMs;
-    if (!(rim <= 10500 && rim > 3000)) no("dopo lo STOP restano " + rim + " ms invece di circa 10 secondi");
+    var rim = vm(C).rimMs, tolto = ((vm(C).tagli || [])[0] || {}).s;
+    if (tolto !== 10) no("il primo STOP ha tolto " + tolto + " secondi invece di 10");
+    if (!(rim <= 52000 && rim > 38000)) no("dopo lo STOP di Luca (60 s meno 10) restano " + rim + " ms");
     // gli altri: scritta grande col conto, niente più tasto STOP, foglio ancora aperto
     var cart = await W.aspetta(function () { var c = G.document.querySelector(".nc-stop"); return c && /STOP di Luca/.test(c.textContent) ? c : null; }, 3000);
     if (!cart) no("Giulia non vede «✋ STOP di Luca!»");
     var num = +((cart.querySelector(".nc-stop-n") || {}).textContent);
-    if (!(num >= 3 && num <= 10)) no("il conto della scritta di Giulia dice " + num);
+    if (!(num >= 38 && num <= 52)) no("il conto della scritta di Giulia dice " + num);
+    var menoG = cart.querySelector(".nc-stop-meno");
+    if (!menoG || menoG.textContent !== "−10") no("sulla scritta di Giulia non c'è «−10» («" + (menoG ? menoG.textContent : "niente") + "»)");
     if (!P.document.querySelector(".nc-stop")) no("Paky non vede la scritta dello STOP");
-    if (tastoStop(P)) no("dopo lo STOP di Luca, Paky ha ancora il tasto STOP");
+    if (!tastoStop(P)) no("dopo lo STOP di Luca, Paky non ha più il tasto STOP (deve poterlo fare anche lui)");
     if (!foglio(G).length) no("dopo lo STOP il foglio di Giulia si è chiuso subito");
     if (!L.document.querySelector(".nc-stop") || !/Hai fatto STOP/.test(L.document.querySelector(".nc-stop").textContent)) no("Luca non vede «✋ Hai fatto STOP!»");
     // la scritta non copre la lettera del foglio
     var lt = G.document.querySelector(".nc-foglio .nc-lett"), rc = cart.getBoundingClientRect(), rl = lt && lt.getBoundingClientRect();
     if (rl && rl.top < rc.bottom && rl.bottom > rc.top && rl.left < rc.right && rl.right > rc.left) no("la scritta dello STOP copre la lettera del foglio di Giulia");
-    nota(N, "STOP di Luca: restano " + Math.round(rim / 1000) + " s, scritta col conto a Paky e Giulia, il loro STOP sparisce");
-    // dopo i 10 secondi il tabellone, con «✋ STOP» accanto a Luca
-    if (!await W.aspetta(function () { return vm(C).fase === "tabellone"; }, 16000)) no("dopo lo STOP non si va al tabellone (fase " + vm(C).fase + ")");
+    nota(N, "STOP di Luca: −10, restano " + Math.round(rim / 1000) + " s, scritta col conto e «−10» a Paky e Giulia, il loro STOP resta");
+    // Paky e Giulia consegnano: il tabellone, con «✋ STOP» accanto a Luca
+    P.__cbH.nomicose.onMsg("host", { t: "risposte", r: [lett + "aky"] }); W.reteDi("Giulia").invia({ t: "risposte", r: [lett + "iulia"] });
+    if (!await W.aspetta(function () { return vm(C).fase === "tabellone"; }, 30000)) no("dopo lo STOP non si va al tabellone (fase " + vm(C).fase + ")");
     var dur = Date.now() - t0;
-    if (dur > 15500) no("dal tocco dello STOP al tabellone " + dur + " ms");
+    if (dur > 28000) no("dal tocco dello STOP al tabellone " + dur + " ms");
     var tab = (vm(C).tab || []).filter(function (x) { return x.id === idDi("Giulia"); })[0];
     if (!tab || tab.parola !== lett + "iulia") no("la parola scritta da Giulia prima dello STOP non c'è al tabellone (" + JSON.stringify(tab) + ")");
     if (!await W.aspetta(function () { return /Luca · ✋ STOP/.test(T(P)); }, 6000)) no("al tabellone di Paky non c'è «Luca · ✋ STOP»");
@@ -438,8 +442,8 @@
     return N.join(" · ");
   } });
 
-  COPIONE.aggiungi("nc3", { nome: "Nomi Cose Città online: chi ricarica durante i 10 secondi dello STOP ritrova il foglio col tempo corto", fai: async function () {
-    var N = [], X = await stanzaNcc({ round: 1, secondi: 120 }), P = X.P, C = X.C, L = W.finestra("Luca");
+  COPIONE.aggiungi("nc3", { nome: "Nomi Cose Città online: chi ricarica dopo lo STOP ritrova il foglio col tempo corto", fai: async function () {
+    var N = [], X = await stanzaNcc({ round: 1, secCat: 12 }), P = X.P, C = X.C, L = W.finestra("Luca");
     W.clicca(P, /Via ▶|Comincia/);
     var c = await aspettaFoglio("Luca", 45000), cG = await aspettaFoglio("Giulia", 15000), lett = vm(C).lettera;
     scrivi(W.finestra("Giulia"), cG[0], lett + "iulia");
@@ -456,10 +460,11 @@
       var v0 = foglio(G)[0].value;
       if (v0 !== lett + "iulia") no("dopo la ricarica il foglio di Giulia non ha la sua parola («" + v0 + "»)");
       var num = +((G.document.querySelector(".nc-stop-n") || {}).textContent);
-      if (!(num > 0 && num <= 10)) no("dopo la ricarica il conto dice " + num);
+      if (!(num > 30 && num <= 52)) no("dopo la ricarica il conto dice " + num);
       nota(N, "Giulia ricarica: foglio con «" + v0 + "», scritta dello STOP a " + num + " s");
     }
-    if (!await W.aspetta(function () { return vm(C).fase === "tabellone"; }, 16000)) no("non si arriva al tabellone");
+    P.__cbH.nomicose.onMsg("host", { t: "risposte", r: [] }); W.reteDi("Giulia").invia({ t: "risposte", r: [lett + "iulia"] });
+    if (!await W.aspetta(function () { return vm(C).fase === "tabellone"; }, 30000)) no("non si arriva al tabellone");
     var tab = (vm(C).tab || []).filter(function (x) { return x.id === idDi("Giulia"); })[0];
     if (!tab || tab.parola !== lett + "iulia") no("al tabellone la parola di Giulia non c'è (" + JSON.stringify(tab) + ")");
     nota(N, "al tabellone c'è la parola di Giulia");
@@ -521,9 +526,9 @@
     return null;
   }
 
-  COPIONE.aggiungi("nc5", { nome: "Nomi Cose Città sullo stesso telefono: ✋ STOP fissa il tempo di chi scrive dopo; spento come prima", fai: async function () {
+  COPIONE.aggiungi("nc5", { nome: "Nomi Cose Città sullo stesso telefono: ✋ STOP toglie 10 secondi a chi scrive dopo; spento come prima", fai: async function () {
     var N = [], sent = sentinella(["Paky"]);
-    var P = await localeNcc({ round: 1, secondi: 60, stop: true });
+    var P = await localeNcc({ round: 1, secCat: 12, stop: true });
     var c1 = await versoFoglio(P, 30000);
     if (!c1) no("non si apre il primo foglio");
     var chi1 = P.document.querySelector(".nc-foglio.on:not(.via) .nc-chi2 > span:not(.fac)").textContent, lett = P.document.querySelector(".nc-foglio.on:not(.via) .nc-lett").textContent;
@@ -539,14 +544,13 @@
     var chi2 = P.document.querySelector(".nc-foglio.on:not(.via) .nc-chi2 > span:not(.fac)").textContent;
     if (chi2 === chi1) no("scrive due volte " + chi1);
     var cart = P.document.querySelector(".nc-stop");
-    if (!cart || !new RegExp(chi1 + " ha fatto STOP in \\d+ secondi: tu ne hai \\d+").test(cart.textContent)) no("a " + chi2 + " non si dice il tempo dello STOP («" + (cart ? cart.textContent : "niente") + "»)");
-    var sec = +(cart.textContent.match(/tu ne hai (\d+)/) || [])[1];
-    if (!(sec >= 11 && sec <= 14)) no("dopo uno STOP in circa 2 secondi " + chi2 + " ha " + sec + " secondi invece di circa 12");
-    if (tastoStop(P)) no("dopo lo STOP di un altro c'è ancora il tasto STOP");
-    nota(N, chi1 + " fa STOP in ~2 s → " + chi2 + " ha " + sec + " s («" + cart.textContent + "»)");
-    var t0 = Date.now();
-    if (!await W.aspetta(function () { return !foglio(P).length; }, (sec + 3) * 1000)) no("il foglio di " + chi2 + " non si chiude da solo a tempo");
-    nota(N, "foglio chiuso da solo dopo " + Math.round((Date.now() - t0) / 1000) + " s");
+    if (!cart || !new RegExp("STOP di " + chi1 + ": tu hai \\d+ secondi \\(−10\\)").test(cart.textContent)) no("a " + chi2 + " non si dice il tempo dello STOP («" + (cart ? cart.textContent : "niente") + "»)");
+    var sec = +(cart.textContent.match(/tu hai (\d+)/) || [])[1];
+    if (sec !== 50) no("dopo lo STOP " + chi2 + " ha " + sec + " secondi invece di 12 × 5 − 10 = 50");
+    if (!tastoStop(P)) no("dopo lo STOP di un altro non c'è più il tasto STOP");
+    nota(N, chi1 + " fa STOP → " + chi2 + " ha " + sec + " s («" + cart.textContent + "»)");
+    W.clicca(P, /Ho finito/, ".st-barra button"); await W.dorme(300); W.clicca(P, /Sì, ho finito/, ".st-barra button");
+    if (!await W.aspetta(function () { return !foglio(P).length; }, 5000)) no("il foglio di " + chi2 + " non si chiude con «Ho finito»");
     if (!await W.aspetta(function () { W.clicca(P, /Avanti ▶/, ".st-barra button"); return /✋ STOP/.test(T(P)) && P.document.querySelector(".nc-tab"); }, 15000)) no("al tabellone non c'è «✋ STOP» accanto a " + chi1);
     // fino alla fine
     var fine = await W.aspetta(function () { W.clicca(P, /Avanti ▶|Calcola i punti/, ".st-barra button"); return /Vince|Pareggio|Classifica|Rivincita|Nuova partita/.test(T(P)) && !P.document.querySelector(".nc-tab"); }, 60000, 400);
@@ -562,38 +566,44 @@
     var vv = sent.stop(); if (vv.length) no("schermate viste: " + vv.join("; "));
     return N.join(" · ");
   } });
-// ⏱️ (26 dic 2026) i tempi nuovi: 15 secondi per categoria; dopo lo STOP ogni foglio consegnato toglie 2 secondi a chi scrive (mai sotto 5)
-  COPIONE.aggiungi("nc6", { nome: "Nomi Cose Città online in 5: 15 s per categoria; dopo lo STOP ogni consegna toglie 2 s (mai sotto 5), «−2» sulla scritta, finiti tutti si chiude", fai: async function () {
+// ⏱️ (27 dic 2026) i tempi decisi dal proprietario: 15 secondi per categoria; ogni STOP TOGLIE secondi (−10 il primo, −5 il secondo,
+  //  −5 il terzo, dal quarto niente); «Ho finito» non toglie niente; finiti tutti si chiude subito
+  COPIONE.aggiungi("nc6", { nome: "Nomi Cose Città online in 5: 15 s per categoria; gli STOP tolgono 10, 5, 5 secondi e poi niente, «−10» e «−5» sulla scritta, finiti tutti si chiude", fai: async function () {
     var N = [], sent = sentinella(["Paky", "Luca", "Giulia", "Marco", "Sara"]);
-    var X = await stanzaNcc({ round: 1 }, ["Luca", "Giulia", "Marco", "Sara"]), P = X.P, C = X.C, L = W.finestra("Luca"), S2 = W.finestra("Sara");
+    var X = await stanzaNcc({ round: 1 }, ["Luca", "Giulia", "Marco", "Sara"]), P = X.P, C = X.C, S2 = W.finestra("Sara");
     W.clicca(P, /Via ▶|Comincia/);
-    var campi = await aspettaFoglio("Luca", 45000); if (!campi) no("a Luca non si apre il foglio");
+    if (!await aspettaFoglio("Luca", 45000)) no("a Luca non si apre il foglio");
+    await aspettaFoglio("Sara", 8000);
     var v0 = vm(C), cats = v0.cats.length, lett = v0.lettera, atteso = 15000 * cats;
     if (!(v0.rimMs > atteso - 4000 && v0.rimMs <= atteso + 1700)) no("il tempo della manche è " + v0.rimMs + " ms invece di 15 s × " + cats + " categorie");
     nota(N, cats + " categorie → " + Math.round(v0.rimMs / 1000) + " s");
-    campi.forEach(function (inp, k) { scrivi(L, inp, lett + "ondra" + k); }); await W.dorme(200);
-    tocca(L, tastoStop(L));
-    if (!await W.aspetta(function () { return vm(C).stopDi === idDi("Luca"); }, 4000)) no("l'host non sa dello STOP di Luca");
-    var r1 = vm(C).rimMs; if (!(r1 <= 10500 && r1 > 8000)) no("dopo lo STOP restano " + r1 + " ms");
-    await aspettaFoglio("Sara", 8000);
-    function consegna(nome) { var r = []; for (var i = 0; i < cats; i++) r.push(lett + nome.toLowerCase() + i); if (nome === "Paky") X.P.__cbH.nomicose.onMsg("host", { t: "risposte", r: r }); else W.reteDi(nome).invia({ t: "risposte", r: r }); }
-    function numSara() { var n = S2.document.querySelector(".nc-stop .nc-stop-n"); return n ? +n.textContent : null; }
-    var n0 = numSara();
-    consegna("Giulia");
-    if (!await W.aspetta(function () { return vm(C).taglio === 1; }, 3000)) no("dopo la consegna di Giulia il tempo non si accorcia (taglio " + vm(C).taglio + ")");
-    var r2 = vm(C).rimMs; if (!(r2 < r1 - 1500)) no("dopo Giulia restano " + r2 + " ms (prima " + r1 + ")");
-    var meno = await W.aspetta(function () { var m = S2.document.querySelector(".nc-stop .nc-stop-meno.on"); return m && m.textContent === "−2" ? m : null; }, 3000);
-    if (!meno) no("a Sara non compare «−2» sulla scritta dello STOP");
-    var n1 = numSara(); if (!(n1 != null && n0 != null && n1 <= n0 - 2)) no("il conto di Sara non scende di 2 (" + n0 + " → " + n1 + ")");
-    nota(N, "STOP di Luca: " + Math.round(r1 / 1000) + " s; Giulia consegna: " + Math.round(r2 / 1000) + " s, a Sara «−2» (" + n0 + "→" + n1 + ")");
-    consegna("Paky"); await W.aspetta(function () { return vm(C).taglio === 2; }, 3000);
-    consegna("Marco"); await W.aspetta(function () { return vm(C).taglio >= 2 && (vm(C).fatti || []).length === 4; }, 3000);
-    var r3 = vm(C).rimMs; if (!(r3 >= 4000 && r3 <= 5600)) no("dopo tre consegne restano " + r3 + " ms invece di 5 s (mai meno)");
-    var fSara = foglio(S2); if (!fSara.length) no("il foglio di Sara si è chiuso prima del tempo");
-    nota(N, "dopo Paky e Marco: " + Math.round(r3 / 1000) + " s (il minimo)");
-    var t0 = Date.now(); consegna("Sara");
+    function parole(nome) { var r = []; for (var i = 0; i < cats; i++) r.push(lett + nome.toLowerCase() + i); return r; }
+    function manda(nome, m) { if (nome === "Paky") X.P.__cbH.nomicose.onMsg("host", m); else W.reteDi(nome).invia(m); }
+    function scadenza() { var v = vm(C); return Date.now() + v.rimMs; }   // (subito dopo la foto: basta per confrontare)
+    var cartS = function () { return S2.document.querySelector(".nc-stop"); };
+    var giri = [["Luca", 10], ["Giulia", 5], ["Paky", 5], ["Marco", 0]];
+    for (var k = 0; k < giri.length; k++) {
+      var nome = giri[k][0], atteso2 = giri[k][1], prima = (vm(C).tagli || []).length;
+      manda(nome, { t: "stop", r: parole(nome) });
+      if (!await W.aspetta(function () { return (vm(C).tagli || []).length === prima + 1; }, 4000)) no("lo STOP di " + nome + " non arriva");
+      var tg = vm(C).tagli[prima];
+      if (tg.s !== atteso2) no("lo STOP n° " + (k + 1) + " (" + nome + ") ha tolto " + tg.s + " secondi invece di " + atteso2);
+      var c = await W.aspetta(function () { var x = cartS(); return x && new RegExp("STOP di " + nome).test(x.textContent) ? x : null; }, 3000);
+      if (!c) no("a Sara la scritta non dice «STOP di " + nome + "» («" + (cartS() ? cartS().textContent : "niente") + "»)");
+      if (atteso2) {
+        var m = await W.aspetta(function () { var x = cartS() && cartS().querySelector(".nc-stop-meno.on"); return x && x.textContent === "−" + atteso2 ? x : null; }, 3000);
+        if (!m) no("a Sara non compare «−" + atteso2 + "» dopo lo STOP di " + nome);
+      }
+      if (!foglio(S2).length) no("dopo lo STOP di " + nome + " il foglio di Sara si è chiuso");
+      nota(N, "STOP di " + nome + ": −" + tg.s + " (restano " + Math.round(vm(C).rimMs / 1000) + " s)");
+      await W.dorme(400);
+    }
+    if (vm(C).rimMs < 20000) no("dopo 4 STOP a Sara restano solo " + vm(C).rimMs + " ms: il quarto non doveva togliere niente");
+    var t0 = Date.now(); manda("Sara", { t: "risposte", r: parole("Sara") });
     if (!await W.aspetta(function () { return vm(C).fase === "tabellone"; }, 4000)) no("finiti tutti non si va subito al tabellone");
     nota(N, "finiti tutti: tabellone dopo " + ((Date.now() - t0) / 1000).toFixed(1) + " s");
+    var stopTab = await W.aspetta(function () { return (T(P).match(/· ✋ STOP/g) || []).length >= 3 ? true : null; }, 6000);
+    if (!stopTab) no("al tabellone non sono segnati tutti quelli che hanno fatto STOP");
     await votaTutto(X, function (v) { return v.fase === "fine"; });
     if (vm(C).fase !== "fine") no("la partita non arriva alla fine");
     var vv = sent.stop(); if (vv.length) no("schermate viste: " + vv.join("; "));

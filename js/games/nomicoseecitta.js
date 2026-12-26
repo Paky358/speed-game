@@ -151,11 +151,14 @@
   function quanteBuone(parole, cats, lettera) { return cats.filter(function (c, k) { return iniziaBene((parole || [])[k], c, lettera); }).length; }
   // ⏱️ I TEMPI (26 dic 2026, il proprietario: «per ogni categoria io direi di mettere almeno 13 secondi… magari ci giocano persone che sono
   //  anche un po' più lente a scrivere… appena uno clicca stop, scala il timer… Trova un metodo bilanciato»). Il tempo della manche è
-  //  SEC_CAT secondi per ogni categoria in gioco (di partenza 15: 5 categorie = 75 s). Online, al primo ✋ STOP agli altri restano al
-  //  massimo GRAZIA_STOP; ogni altro che consegna dopo lo STOP toglie TAGLIO a chi resta, mai sotto MIN_RESTA; finiti tutti si chiude subito.
+  //  SEC_CAT secondi per ogni categoria in gioco (di partenza 15: 5 categorie = 75 s). Ogni ✋ STOP (tutte le caselle con la lettera
+  //  giusta) TOGLIE secondi al tempo che resta: il primo 10, il secondo 5, il terzo 5, dal quarto niente (TAGLI; il proprietario,
+  //  27 dic: «meglio lasciare più tempo alle persone, quindi il primo toglie 10, il secondo 5, il terzo 5 e poi basta»; «uno che è primo
+  //  skippa tutte le categorie e fa restare a tutti a 10 secondi»: per questo NON è un tetto). MIN_RESTA: il minimo tecnico, il conto
+  //  non scende sotto 3 secondi per un taglio. Finiti tutti si chiude subito. «Ho finito» non toglie niente.
   var SEC_CAT = [12, 15, 20], SEC_CAT_BASE = 15;
-  var GRAZIA_STOP = 10000;   // dopo lo STOP, agli altri restano 10 secondi
-  var TAGLIO = 2000, MIN_RESTA = 5000;
+  var TAGLI = [10000, 5000, 5000], MIN_RESTA = 3000, GRAZIA_RIP = 20000;
+  function taglioN(k) { return TAGLI[k] || 0; }   // quanto toglie il k-esimo STOP (da 0)
   function tempoManche(imp, cats) {   // in millisecondi: secondi per categoria × categorie (le regole vecchie col tempo intero valgono ancora)
     var sc = +((imp && imp.secCat) || 0), n = (cats && cats.length) || 5;
     if (SEC_CAT.indexOf(sc) >= 0) return sc * n * 1000;
@@ -182,7 +185,7 @@
       "Poi si <b>vota</b> al tabellone, una categoria alla volta: il tasto <b>👍 / 👎</b> accanto a ogni parola dice se vale. Si cambia idea toccando di nuovo; con <b>⋯</b> ognuno vota per conto suo.",
       "Le parole <b>giuste</b> (con la lettera giusta e che il gioco conosce) partono già con <b>👍 da tutti</b>; quelle con la lettera sbagliata o che il gioco non conosce partono bocciate: basta un tocco per cambiare voto.",
       "Se <b>più della metà</b> approva la parola vale <b>10 punti</b>; se due hanno scritto la <b>stessa</b> parola (anche con o senza articolo) valgono <b>5</b> a testa; se è bocciata o vuota, <b>0</b>.",
-      "✋ <b>STOP</b> (se l'host lo lascia acceso): come sulla carta, chi riempie <b>tutte le caselle</b> con parole che iniziano con la lettera giusta tocca <b>STOP</b> e agli altri restano <b>10 secondi</b>; online, ognuno che consegna dopo toglie 2 secondi a chi scrive ancora (mai meno di 5). Sullo stesso telefono, chi fa STOP decide il tempo di chi scrive dopo di lui: il suo tempo più 10 secondi.",
+      "✋ <b>STOP</b> (se l’host lo lascia acceso): come sulla carta, chi riempie <b>tutte le caselle</b> con parole che iniziano con la lettera giusta tocca <b>STOP</b> e il tempo di chi scrive ancora <b>scende di 10 secondi</b>; il secondo STOP toglie altri 5 secondi, il terzo altri 5, poi basta. Quando hanno finito tutti si passa subito ai voti.",
       "Si gioca un certo numero di giri: alla fine vince chi ha più punti. A pari punti si vince insieme.",
       "<b>Online</b> (ognuno dal suo telefono): si scrive tutti nello stesso momento, poi al tabellone ognuno vota dal suo telefono. Una parola <b>vale</b> se non la boccia almeno metà degli altri."
     ],
@@ -362,7 +365,7 @@
       bS[0] = el("button", { class: "modo-chip attiva", onclick: function () { scegliStop(true); } }, [ el("div", {}, [ el("div", { class: "mt", text: "Sì" }) ]) ]);
       bS[1] = el("button", { class: "modo-chip", onclick: function () { scegliStop(false); } }, [ el("div", {}, [ el("div", { class: "mt", text: "No" }) ]) ]);
       box.appendChild(el("div", { class: "modo-griglia" }, [bS[0], bS[1]]));
-      box.appendChild(el("p", { class: "modulo-nota", text: "Come sulla carta: chi riempie tutte le caselle con la lettera giusta tocca ✋ STOP e agli altri restano 10 secondi. Ognuno dal suo telefono: chi consegna dopo lo STOP toglie 2 secondi agli altri (mai meno di 5). Sullo stesso telefono, chi fa STOP decide il tempo di chi scrive dopo: il suo tempo più 10 secondi." }));
+      box.appendChild(el("p", { class: "modulo-nota", text: "Come sulla carta: chi riempie tutte le caselle con la lettera giusta tocca ✋ STOP e il tempo degli altri scende di 10 secondi. Il secondo STOP toglie altri 5 secondi, il terzo altri 5, poi basta." }));
 
       aggiornaConta();
     },
@@ -516,7 +519,7 @@
       ".nc-voti[hidden]{display:none}",
       // ✋ STOP: il tasto (si accende quando tutte le caselle sono piene con la lettera giusta) e la scritta grande in alto
       ".nc-stop-btn{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0)),rgba(214,60,74,.28)!important;box-shadow:inset 0 0 0 1.5px var(--o-rosso-testo)!important;color:#fff!important;font-weight:900;letter-spacing:.04em}",
-      ".nc-stop-btn.grande{font-size:1.25rem;padding-top:14px;padding-bottom:14px;animation:ncStopPulsa .7s ease-in-out infinite alternate}",
+      ".nc-stop-btn.grande{animation:ncStopPulsa .7s ease-in-out infinite alternate}",
       ".nc-stop-btn:disabled{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0)),var(--o-carta)!important;box-shadow:inset 0 0 0 1px var(--o-filo)!important;color:var(--o-tenue)!important;opacity:1}",
       "@keyframes ncStopPulsa{to{transform:scale(1.04)}}",
       ".nc-stop{position:absolute;left:50%;top:calc(8px + env(safe-area-inset-top));z-index:24;transform:translateX(-50%);display:flex;align-items:center;gap:12px;width:max-content;max-width:94%;box-sizing:border-box;",
@@ -525,8 +528,8 @@
       ".nc-stop-n{flex:0 0 auto;min-width:54px;height:54px;border-radius:50%;background:var(--o-rosso);color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900}",
       ".nc-stop-n:empty{display:none}",
       ".nc-stop-meno{position:absolute;right:6px;bottom:-14px;font-style:normal;font-weight:900;font-size:15px;color:#fff;background:var(--o-rosso);border-radius:99px;padding:1px 8px;opacity:0;pointer-events:none}",
-      ".nc-stop-meno.on{animation:ncMeno 1.6s ease-out both}",
-      "@keyframes ncMeno{0%{opacity:0;transform:translateY(-6px)}15%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(6px)}}",
+      ".nc-stop-meno.on{animation:ncMeno 3.2s ease-out both}",
+      "@keyframes ncMeno{0%{opacity:0;transform:translateY(-6px)}8%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0;transform:translateY(6px)}}",
       "@keyframes ncStopEntra{from{transform:translateX(-50%) scale(.4);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}",
       ".nc-con-stop .nc-foglio{padding-top:calc(84px + env(safe-area-inset-top))}",
       ".nc-con-stop .nc-conto{display:none}",
@@ -566,7 +569,7 @@
   }
   // la scritta grande "✋ STOP di Paky!" in alto con i secondi che restano (non copre la lettera: il foglio scende un po').
   // scade = quando finisce il tempo (Date.now()); conta = false: senza secondi (sullo stesso telefono, il tempo lo dice il foglio)
-  function cartelloStop(S, el, testo, scade, conta) {
+  function cartelloStop(S, el, testo, scade, conta, opz) {
     if (!S || !S.vivo()) return null;
     var vecchio = S.vista.querySelector(".nc-stop"); if (vecchio) vecchio.parentNode.removeChild(vecchio);
     var num = el("b", { class: "nc-stop-n" }), meno = el("i", { class: "nc-stop-meno" }), box = el("div", { class: "nc-stop", role: "status" }, [ el("span", { class: "nc-stop-t", text: testo }), conta === false ? null : num, conta === false ? null : meno ]);
@@ -581,8 +584,10 @@
       if (r <= 0 && !finito) { finito = true; setTimeout(via, 600); }
     }
     passo(); tic = setInterval(passo, 200);
-    // ⏱️ qualcuno ha consegnato dopo lo STOP: il conto scende di colpo e accanto compare «−2» (solo opacità e spostamento: niente lampeggio)
-    function taglia(nuovaScade, quanto) {
+    if (opz && opz.meno) { meno.textContent = "−" + opz.meno; meno.classList.add("on"); }
+    // ⏱️ un altro STOP: il conto scende di colpo e accanto compare «−5» (solo opacità e spostamento: niente lampeggio)
+    function taglia(nuovaScade, quanto, nuovoTesto) {
+      if (nuovoTesto && box.firstChild) box.firstChild.textContent = nuovoTesto;
       if (!box.parentNode || nuovaScade >= scade - 300) return;
       scade = nuovaScade; ultimo = -1; passo();
       meno.textContent = "−" + Math.max(1, Math.round(quanto / 1000));
@@ -611,7 +616,7 @@
     st.voti = st.g.map(function () { return st.cats.map(function () { return st.g.map(function () { return false; }); }); });
     st.votiPronti = {};
     st.fatti = st.g.map(function () { return false; });
-    st.stopDi = null; st.stopMs = null;   // ✋ chi ha fatto STOP in questo giro e in quanto tempo
+    st.stopDi = null; st.stops = [];   // ✋ chi ha fatto STOP in questo giro e in quanto tempo
     st.g.forEach(function (g, i) { ST.puntiLeggio(S, i, g.punti, 0); foglietto(st, i, false); });
     await estraiLettera(st);
     // con lo STOP chi scrive per primo non ha mai il tempo accorciato: a ogni giro si comincia da uno diverso
@@ -660,7 +665,7 @@
     var S = st.S, el = st.t.el;
     ST.fermaTimer(S); ST.vuota(S.sch);
     var fatti = el("div", { class: "nc-fatti" });
-    st.g.forEach(function (g, k) { fatti.appendChild(el("span", { class: st.fatti[k] ? "ok" : "" }, [ fac(el, g), el("span", { text: (st.stopDi === k ? "✋ " : st.fatti[k] ? "✅ " : "") + g.nome }) ])); });
+    st.g.forEach(function (g, k) { fatti.appendChild(el("span", { class: st.fatti[k] ? "ok" : "" }, [ fac(el, g), el("span", { text: (st.stops.indexOf(k) >= 0 ? "✋ " : st.fatti[k] ? "✅ " : "") + g.nome }) ])); });
     S.sch.appendChild(el("div", { class: "nc-estr" }, [
       el("div", { class: "nc-giro", text: "Giro " + (st.giro + 1) + " di " + st.giri }),
       el("div", { class: "nc-grande", text: st.lettera }),
@@ -684,22 +689,23 @@
     ST.accendiSolo(S, i); ST.testoLeggio(S, i, "✍️ scrive");
     await ST.suLeggio(S, i, 400);
     ST.lampo(S);
-    // ✋ STOP sullo stesso telefono: chi lo fa decide il tempo di chi scrive dopo (il suo tempo + 10 secondi)
-    var ms = st.secondi * 1000, limite = st.stopDi != null, cart = null;
-    if (limite) {
-      ms = Math.min(ms, st.stopMs + GRAZIA_STOP);
-      cart = cartelloStop(S, st.t.el, "✋ " + st.g[st.stopDi].nome + " ha fatto STOP in " + Math.max(1, Math.round(st.stopMs / 1000)) + " secondi: tu ne hai " + Math.round(ms / 1000), 0, false);
+    // ✋ STOP sullo stesso telefono (27 dic 2026): si scrive uno alla volta, quindi ogni STOP toglie i suoi secondi (10, 5, 5) al tempo di
+    //  chi scrive DOPO; è lo stesso conto dell'online, dove tutti scrivono insieme sullo stesso orologio
+    var tolti = st.stops.reduce(function (a, x, k) { return a + taglioN(k); }, 0), ms = st.secondi * 1000 - tolti, cart = null;
+    if (st.stops.length) {
+      var chiS = st.stops.length === 1 ? "✋ STOP di " + st.g[st.stops[0]].nome : "✋ " + st.stops.length + " STOP prima di te";
+      cart = cartelloStop(S, st.t.el, chiS + ": tu hai " + Math.round(ms / 1000) + " secondi (−" + Math.round(tolti / 1000) + ")", 0, false);
     }
-    st.risposte[i] = await apriFoglio(S, st.t.el, g, st.lettera, st.cats, ms, { stop: st.stop && !limite });   // la telecamera "entra" nel foglio: si scrive
+    st.risposte[i] = await apriFoglio(S, st.t.el, g, st.lettera, st.cats, ms, { stop: st.stop });   // la telecamera "entra" nel foglio: si scrive
     if (cart) cart.via();
     if (!S.vivo()) return;
     st.fatti[i] = true; foglietto(st, i, true);
-    var fermati = !!st.risposte[i].stop && !limite;
-    if (fermati) { st.stopDi = i; st.stopMs = st.risposte[i].ms || ms; }
+    var fermati = !!st.risposte[i].stop, mioTaglio = fermati ? taglioN(st.stops.length) : 0;
+    if (fermati) { if (st.stopDi == null) st.stopDi = i; st.stops.push(i); }
     ST.testoLeggio(S, i, fermati ? "✋ STOP!" : "✅ fatto"); ST.faccia(S, i, "esulta");
     schermoScrittura(st, i);
     if (fermati && st.fatti.some(function (f) { return !f; })) {
-      ST.terzo(S, i, "✋ STOP di " + g.nome + "!", "Chi scrive dopo ha " + Math.round(Math.min(st.secondi * 1000, st.stopMs + GRAZIA_STOP) / 1000) + " secondi", "✋");
+      ST.terzo(S, i, "✋ STOP di " + g.nome + "!", mioTaglio ? "Chi scrive dopo ha " + Math.round(mioTaglio / 1000) + " secondi in meno" : "Il tempo resta quello", "✋");
       ST.pubblico(S, "applauso");
       await ST.dorme(1800); ST.viaTerzo(S);
     } else await ST.dorme(700);
@@ -858,7 +864,7 @@
           if (tg) { tg.className = "nc-tg " + (ok ? "si" : "no"); tg.textContent = ok ? "👍" : "👎"; tg.setAttribute("aria-label", ok ? "Vale: tocca per bocciarla" : "Non vale: tocca per approvarla"); }
           bottoni.forEach(function (p) { p(); });
         });
-        var su = el("div", { class: "nc-tab-su" }, [ fac(el, g), el("div", { class: "chi" }, [ el("span", { class: "nm", text: g.nome + (st.stopDi === a ? " · ✋ STOP" : "") }),
+        var su = el("div", { class: "nc-tab-su" }, [ fac(el, g), el("div", { class: "chi" }, [ el("span", { class: "nm", text: g.nome + (st.stops.indexOf(a) >= 0 ? " · ✋ STOP" : "") }),
           el("span", { class: "parola" + (testo ? "" : " vuota"), text: testo || "— vuoto" }) ]), esito ]);
         riga.appendChild(su);
         if (testo && votanti > 0) {
@@ -992,7 +998,7 @@
       giro: 0, lettera: null, usate: [], giriFatti: 0, interrotta: false, sigla: false, risultatoDato: false,
       players: [{ id: IO, nome: nomeHost, omino: ST.mioAvatar(nomeHost), punti: 0, _trofei: nuovoProgresso() }],
       risposte: {}, bozze: {}, fatti: {}, voti: {}, ci: 0, pronti: {}, scadenza: 0, tabT0: 0, votoScade: 0, corto: false, ultimo: null, to: null,
-      stop: imp.stop !== false, stopDi: null,   // ✋ STOP acceso? e chi l'ha fatto in questo giro
+      stop: imp.stop !== false, stopDi: null, stops: [], tagli: [],   // ✋ STOP acceso? e chi l'ha fatto in questo giro
       avanti: {},   // alla classifica del giro: chi ha toccato "⏩ Avanti" (più di metà = si parte subito)
       rip: 0,       // quante volte la partita è ripresa (l'host ha ricaricato): chi sta scrivendo ha di nuovo il tempo intero
       guarda: [],   // guarda: nella Sala, chi non è stato scelto per giocare (guarda soltanto)
@@ -1082,7 +1088,7 @@
     function chiaveBozza(id) { return H.sessioneTrofei + "|" + H.giro + "|" + H.lettera + "|" + id; }
     function vm() {
       var o = { sessioneTrofei: H.sessioneTrofei, fase: H.fase, codice: H.codice, pronta: H.pronta, giro: H.giro, giri: H.giri, lettera: H.lettera, secondi: H.secondi, cats: H.cats, rip: H.rip || 0,
-        difficili: H.difficili, interrotta: H.interrotta, giriFatti: H.giriFatti, stopAcceso: H.stop, stopDi: H.stopDi,
+        difficili: H.difficili, interrotta: H.interrotta, giriFatti: H.giriFatti, stopAcceso: H.stop, stopDi: H.stopDi, stops: H.stops || [], tagli: H.tagli || [],
         taglio: H.taglio || 0, players: H.players.map(function (p) { return { id: p.id, nome: p.nome, omino: p.omino || null, punti: p.punti, via: !!p.via, trofei: p._trofei || null }; }),
         fatti: Object.keys(H.fatti), guarda: H.guarda.slice() };
       if (H.prossimi.length) o.prossimi = H.prossimi.map(function (x) { return x.id; });   // chi gioca dal giro dopo
@@ -1116,7 +1122,7 @@
       if (f === "lettera") { bd(); H.to = setTimeout(scrittura, DURATA_LETTERA); return; }
       if (f === "scrittura") {
         H.rip = (H.rip || 0) + 1;
-        var ms = H.stopDi ? GRAZIA_STOP + 5000 : tempoManche(H, H.cats) + ANTICIPO_FOGLIO;   // (dopo uno STOP: i suoi 10 secondi, più un po')
+        var ms = H.stopDi ? GRAZIA_RIP : tempoManche(H, H.cats) + ANTICIPO_FOGLIO;   // (dopo uno STOP: 20 secondi per chiudere)
         H.scadenza = Date.now() + ms; bd();
         H.to = setTimeout(tabellone, ms + GRAZIA); return;
       }
@@ -1143,7 +1149,7 @@
       clearTo();
       entrano();   // chi è arrivato durante il giro di prima gioca da questo
       if (t.aCheSiamo) t.aCheSiamo("Giro " + (H.giro + 1) + " di " + H.giri);   // (nella Sala, per chi è fuori)
-      H.lettera = letteraACaso(H.usate, H.difficili); H.risposte = {}; H.bozze = {}; H.fatti = {}; H.voti = {}; H.ci = 0; H.pronti = {}; H.ultimo = null; H.corto = false; H.stopDi = null; H.avanti = {};
+      H.lettera = letteraACaso(H.usate, H.difficili); H.risposte = {}; H.bozze = {}; H.fatti = {}; H.voti = {}; H.ci = 0; H.pronti = {}; H.ultimo = null; H.corto = false; H.stopDi = null; H.stops = []; H.tagli = []; H.avanti = {};
       H.fase = "lettera"; bd();
       H.to = setTimeout(scrittura, DURATA_LETTERA);
     }
@@ -1160,7 +1166,7 @@
     }
     function risposte(id, r) {
       var p = pById(id); if (!p || p.via || H.fatti[id]) return;
-      if (H.fase === "scrittura") { H.risposte[id] = pulisciR(r); H.fatti[id] = true; accorcia(); controlla(); bd(); return; }
+      if (H.fase === "scrittura") { H.risposte[id] = pulisciR(r); H.fatti[id] = true; controlla(); bd(); return; }
       if (H.fase !== "tabellone" || H.ci !== 0) return;
       if (Date.now() - H.tabT0 < RITARDO_OK) {   // arrivato appena dopo il taglio: vale ancora (il tabellone sui telefoni non è ancora apparso)
         H.risposte[id] = pulisciR(r); H.fatti[id] = true; delete H.voti[id]; votiPartenzaDi(p); bd(); return;
@@ -1168,23 +1174,21 @@
       H.fatti[id] = true;
       privato(id, { t: "tardi", bozza: !!H.bozze[id] });   // troppo tardi: glielo dico
     }
-    // ✋ STOP: le sue parole valgono come consegnate e agli altri restano 10 secondi (mai di più di quelli che avevano).
-    // Se lo STOP non vale (già fatto da un altro, caselle non tutte buone, regola spenta) è un foglio consegnato e basta
+    // ✋ STOP: le sue parole valgono come consegnate e il tempo che resta agli altri si ACCORCIA: −10 il primo, −5 il secondo, −5 il
+    // terzo, poi niente (mai sotto MIN_RESTA). H.tagli = un elemento per ogni STOP: { id, s = secondi tolti davvero } (per la scritta).
+    // Se lo STOP non vale (caselle non tutte buone, regola spenta) è un foglio consegnato e basta
     function stop(id, r) {
       var p = pById(id); if (H.fase !== "scrittura" || !p || p.via || H.fatti[id]) return;
       var rr = pulisciR(r);
-      if (!H.stop || H.stopDi || quanteBuone(rr, H.cats, H.lettera) < H.cats.length) return risposte(id, r);
-      H.risposte[id] = rr; H.fatti[id] = true; H.stopDi = id;
-      var nuova = Date.now() + GRAZIA_STOP;
-      if (nuova < H.scadenza) { H.scadenza = nuova; clearTo(); H.to = setTimeout(tabellone, GRAZIA_STOP + GRAZIA); }
+      if (!H.stop || quanteBuone(rr, H.cats, H.lettera) < H.cats.length) return risposte(id, r);
+      H.risposte[id] = rr; H.fatti[id] = true;
+      if (!H.stopDi) H.stopDi = id;
+      H.stops = (H.stops || []).concat([id]);
+      var ora = Date.now(), giu = taglioN(H.stops.length - 1), nuova = Math.min(H.scadenza, Math.max(ora + MIN_RESTA, H.scadenza - giu));
+      var tolti = Math.max(0, Math.round((H.scadenza - nuova) / 1000));
+      if (tolti > 0) { H.scadenza = nuova; clearTo(); H.to = setTimeout(tabellone, nuova - ora + GRAZIA); }
+      H.tagli = (H.tagli || []).concat([{ id: id, s: tolti }]);
       controlla(); bd();
-    }
-    // ⏱️ dopo lo STOP ogni foglio consegnato toglie TAGLIO a chi scrive ancora (mai sotto MIN_RESTA): H.taglio = quante volte, per la scritta
-    function accorcia() {
-      if (H.fase !== "scrittura" || !H.stopDi) return;
-      var ora = Date.now(), nuova = Math.max(ora + MIN_RESTA, H.scadenza - TAGLIO);
-      if (nuova >= H.scadenza - 300) return;
-      H.scadenza = nuova; H.taglio = (H.taglio || 0) + 1; clearTo(); H.to = setTimeout(tabellone, nuova - ora + GRAZIA);
     }
     function tabellone() {
       clearTo();
@@ -1408,29 +1412,33 @@
     else if (RN.cartStop && vm.fase !== "scrittura") { RN.cartStop.via(); RN.cartStop = null; }
     regiaTickN(RN);
   }
-  // ✋ qualcuno ha fatto STOP: a chi scrive il tempo si accorcia a 10 secondi, su tutti i telefoni la scritta grande col conto
+  // ✋ qualcuno ha fatto STOP: a chi scrive il tempo si accorcia di 10 secondi (poi 5 e 5), su tutti i telefoni la scritta col conto e «−10»
+  function testoStop(R, vm, id) { var p = vm.players[idxN(vm, id)]; return id === R.cb.myId ? "✋ Hai fatto STOP!" : "✋ STOP di " + (p ? p.nome : "…") + "!"; }
   function mostraStop(R, vm) {
     var k = vm.sessioneTrofei + "|" + vm.giro;
     if (R.kStop === k) return tagliStop(R, vm);
     if (!R.S.vivo()) return;
-    R.kStop = k; R.kTaglio = vm.taglio || 0;
-    var S = R.S, i = idxN(vm, vm.stopDi), chi = vm.players[i], io = vm.stopDi === R.cb.myId;
+    var tagli = vm.tagli || [], ult = tagli[tagli.length - 1] || { id: vm.stopDi, s: 0 };
+    R.kStop = k; R.kTaglio = tagli.length;
+    var S = R.S, i = idxN(vm, ult.id), io = ult.id === R.cb.myId;
     var resta = Math.max(0, (vm.rimMs || 0) - (Date.now() - R.vmTs));
     if (S._tempoFoglio) S._tempoFoglio(resta);
-    if (S._spegniStop) S._spegniStop();
-    R.cartStop = cartelloStop(S, R.t.el, io ? "✋ Hai fatto STOP!" : "✋ STOP di " + (chi ? chi.nome : "…") + "!", Date.now() + resta);
+    R.cartStop = cartelloStop(S, R.t.el, testoStop(R, vm, ult.id), Date.now() + resta, true, { meno: ult.s || 0 });
     suonoStop(!io);
     if (i >= 0) { ST.testoLeggio(S, i, "✋ STOP!"); ST.faccia(S, i, "esulta"); setTimeout(function () { if (S.vivo()) ST.faccia(S, i, null); }, 1800); }
-    if (R.chiNodo) R.chiNodo.textContent = io ? "✋ Hai fatto STOP!" : "✋ STOP di " + (chi ? chi.nome : "…") + "!";
+    if (R.chiNodo) R.chiNodo.textContent = testoStop(R, vm, ult.id);
     R.kFatti = null; aggiornaFatti(R, vm);
   }
-  // ⏱️ chi ha consegnato dopo lo STOP ha tolto secondi: il foglio e il cartello si accorciano (il tempo lo dice chi tiene la partita)
+  // ⏱️ un altro STOP: il foglio e la scritta si accorciano dei suoi secondi (il tempo lo dice chi tiene la partita), la scritta dice chi
   function tagliStop(R, vm) {
-    var n = vm.taglio || 0; if (n <= (R.kTaglio || 0) || !R.S.vivo()) return;
-    var quanti = n - (R.kTaglio || 0); R.kTaglio = n;
-    var resta = Math.max(0, (vm.rimMs || 0) - (Date.now() - R.vmTs)), S = R.S;
+    var tagli = vm.tagli || [], n = tagli.length; if (n <= (R.kTaglio || 0) || !R.S.vivo()) return;
+    var nuovi = tagli.slice(R.kTaglio || 0), s = nuovi.reduce(function (a, x) { return a + (x.s || 0); }, 0), ult = nuovi[nuovi.length - 1]; R.kTaglio = n;
+    var resta = Math.max(0, (vm.rimMs || 0) - (Date.now() - R.vmTs)), S = R.S, i = idxN(vm, ult.id);
     if (S._tempoFoglio) S._tempoFoglio(resta);
-    if (R.cartStop && R.cartStop.taglia) R.cartStop.taglia(Date.now() + resta, quanti * TAGLIO);
+    if (R.cartStop && R.cartStop.taglia) R.cartStop.taglia(Date.now() + resta, s * 1000, testoStop(R, vm, ult.id));
+    if (R.chiNodo) R.chiNodo.textContent = testoStop(R, vm, ult.id);
+    if (i >= 0) ST.testoLeggio(S, i, "✋ STOP!");
+    suonoStop(ult.id !== R.cb.myId);
   }
   async function regiaTickN(R) {
     if (R.corre) { R.ancora = true; return; }
@@ -1524,13 +1532,13 @@
     var ora = iniziali, inviata = "", toB = null;
     function mandaBozza() { toB = null; if (!ora || !cb.onBozza) return; var s = JSON.stringify(ora); if (s === inviata) return; inviata = s; cb.onBozza(ora); }
     if (iniziali) mandaBozza();
-    var parole = await apriFoglio(S, el, me, vm.lettera, vm.cats, rim, { iniziali: iniziali, stop: !!R.vm.stopAcceso && !R.vm.stopDi, onCambia: function (r, subito) {
+    var parole = await apriFoglio(S, el, me, vm.lettera, vm.cats, rim, { iniziali: iniziali, stop: !!R.vm.stopAcceso, onCambia: function (r, subito) {
       ora = r; scriviLS(K_BOZZA, { k: chiave, r: r });
       if (subito) { clearTimeout(toB); mandaBozza(); } else if (!toB) toB = setTimeout(mandaBozza, 2000);
     } });
     clearTimeout(toB);
     if (!S.vivo()) return;
-    var fermati = !!parole.stop && !R.vm.stopDi;   // ✋ ho fatto STOP io (se nessuno l'ha fatto prima)
+    var fermati = !!parole.stop;   // ✋ ho fatto STOP io (anche dopo altri: toglie i suoi secondi, se ne restano da togliere)
     (fermati ? cb.onStop : cb.onRisposte)(parole);
     R.inviate = { giro: vm.sessioneTrofei + "|" + vm.giro, r: parole, ts: Date.now(), stop: fermati };   // se l'host non lo riceve, lo rimando
     fogliettoS(S, io, true); ST.testoLeggio(S, io, fermati ? "✋ STOP!" : "✅ fatto"); ST.faccia(S, io, "esulta");
@@ -1545,7 +1553,7 @@
     S.sch.appendChild(el("div", { class: "nc-estr" }, [
       el("div", { class: "nc-giro", text: "Giro " + (vm.giro + 1) + " di " + vm.giri }),
       el("div", { class: "nc-grande", text: vm.lettera }),
-      R.chiNodo = el("div", { class: "nc-chi", text: vm.stopDi ? (vm.stopDi === R.cb.myId ? "✋ Hai fatto STOP!" : "✋ STOP di " + ((vm.players[idxN(vm, vm.stopDi)] || {}).nome || "…") + "!") : "✍️ Scrivono tutti" }),
+      R.chiNodo = el("div", { class: "nc-chi", text: vm.stopDi ? testoStop(R, vm, ((vm.tagli || []).slice(-1)[0] || { id: vm.stopDi }).id) : "✍️ Scrivono tutti" }),
       R.listaFatti
     ]));
     aggiornaFatti(R, vm);
@@ -1557,9 +1565,9 @@
     if (R.listaFatti) {
       ST.vuota(R.listaFatti);
       vm.players.forEach(function (p) { if (p.via) return; var ok = fatti.indexOf(p.id) >= 0;
-        R.listaFatti.appendChild(el("span", { class: ok ? "ok" : "" }, [ fac(el, p), el("span", { text: (p.id === vm.stopDi ? "✋ " : ok ? "✅ " : "") + p.nome }) ])); });
+        R.listaFatti.appendChild(el("span", { class: ok ? "ok" : "" }, [ fac(el, p), el("span", { text: ((vm.stops || []).indexOf(p.id) >= 0 ? "✋ " : ok ? "✅ " : "") + p.nome }) ])); });
     }
-    vm.players.forEach(function (p, i) { if (p.via) return; var ok = fatti.indexOf(p.id) >= 0; fogliettoS(S, i, ok); ST.testoLeggio(S, i, p.id === vm.stopDi ? "✋ STOP!" : ok ? "✅ fatto" : "✍️ scrive"); });
+    vm.players.forEach(function (p, i) { if (p.via) return; var ok = fatti.indexOf(p.id) >= 0; fogliettoS(S, i, ok); ST.testoLeggio(S, i, (vm.stops || []).indexOf(p.id) >= 0 ? "✋ STOP!" : ok ? "✅ fatto" : "✍️ scrive"); });
   }
   // il tabellone: una categoria alla volta, le parole di tutti; io voto le parole degli altri dal mio telefono
   async function tabelloneOnline(R, vm, ridisegna) {
@@ -1585,7 +1593,7 @@
       var p = vm.players[a]; if (!p || p.via) return;
       var riga = el("div", { class: "nc-tab-riga" }), esito = el("span", { class: "nc-esito" });
       riga.style.animationDelay = (a * 0.12) + "s";
-      var su = el("div", { class: "nc-tab-su" }, [ fac(el, p), el("div", { class: "chi" }, [ el("span", { class: "nm", text: (p.id === cb.myId ? "Tu" : p.nome) + (vm.stopDi === p.id ? " · ✋ STOP" : "") }),
+      var su = el("div", { class: "nc-tab-su" }, [ fac(el, p), el("div", { class: "chi" }, [ el("span", { class: "nm", text: (p.id === cb.myId ? "Tu" : p.nome) + ((vm.stops || [vm.stopDi]).indexOf(p.id) >= 0 ? " · ✋ STOP" : "") }),
         el("span", { class: "parola" + (w.parola ? "" : " vuota"), text: w.parola || "— vuoto" }) ]), esito ]);
       riga.appendChild(su);
       if (w.parola && p.id !== cb.myId && io >= 0 && !vm.players[io].via) {   // il mio voto, sulla stessa riga
