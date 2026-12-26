@@ -10789,6 +10789,28 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   // 🧤 (22 nov 2026, ritocchi: il proprietario «a volte il portiere la blocca con la mano ma non è arrivato sul pallone») dove il pallone incontra le
   // mani del portiere in ogni parata: trovati misurando i guanti e il pallone come si disegnano (D:\SG-asta-prove\ritocchi-409\parate.js)
   var PARATE_K = { vbX: 0.044, vbZ: -0.2, paX: 0, paZ: 1.7, paS: 0.22, pbX: 0.02, pbZ: 0.6, puX: 0.035, puZ: 0.2, puS: 0.1, sfX: 0.045, sfZ: 0.6, sfT: 0.025, plX: -0.01, plZ: 2, usX: 0.01, usZ: 0.4, mvX: 0.025, mvZ: 0.15, cvX: 0.03, cvZ: 0.4, ppX: 0.003, ppZ: 0.6, rbX: 0.018, rbZ: 0.8 };
+  // ⚽ (26 dic 2026) il pallone a spicchi, disegnato una volta sola su due tele piccole: [0] il disegno che gira (bianco o arancione con la neve, il
+  // pentagono in mezzo e i cinque a metà sul bordo, le cuciture), [1] la luce e l'ombra della sfera e il bordo scuro, che non girano
+  var PALLONE_SPR = {};
+  function palloneSpr(neve) {
+    var kk = neve ? "n" : "b"; if (PALLONE_SPR[kk]) return PALLONE_SPR[kk];
+    var N = 64, R = 30, c = N / 2;
+    function tela() { var t = document.createElement("canvas"); t.width = t.height = N; return t; }
+    function penta(g, x, y, r, a0) { g.beginPath(); for (var i = 0; i < 5; i++) { var a = a0 + i * Math.PI * 2 / 5; g[i ? "lineTo" : "moveTo"](x + Math.cos(a) * r, y + Math.sin(a) * r); } g.closePath(); }
+    var t0 = tela(), g = t0.getContext("2d");
+    g.save(); g.beginPath(); g.arc(c, c, R, 0, Math.PI * 2); g.clip();
+    g.fillStyle = neve ? "#ff7a1a" : "#ffffff"; g.fillRect(0, 0, N, N);
+    var r0 = R * 0.34, a0 = -Math.PI / 2;
+    g.strokeStyle = neve ? "rgba(90,30,0,.55)" : "rgba(40,40,40,.5)"; g.lineWidth = 1.6;
+    for (var i = 0; i < 5; i++) { var a = a0 + i * Math.PI * 2 / 5, v = [c + Math.cos(a) * r0, c + Math.sin(a) * r0], o = [c + Math.cos(a) * R * 0.86, c + Math.sin(a) * R * 0.86]; g.beginPath(); g.moveTo(v[0], v[1]); g.lineTo(o[0], o[1]); g.stroke(); }   // (le cuciture)
+    g.fillStyle = "#1d1d1f"; penta(g, c, c, r0, a0); g.fill();
+    for (var j = 0; j < 5; j++) { var b = a0 + Math.PI / 5 + j * Math.PI * 2 / 5; penta(g, c + Math.cos(b) * R * 1.02, c + Math.sin(b) * R * 1.02, r0 * 0.95, b + Math.PI / 5); g.fill(); }
+    g.restore();
+    var t1 = tela(), h = t1.getContext("2d"), lg = h.createRadialGradient(c - R * 0.38, c - R * 0.42, R * 0.1, c, c, R);
+    lg.addColorStop(0, "rgba(255,255,255,.35)"); lg.addColorStop(0.55, "rgba(255,255,255,0)"); lg.addColorStop(1, "rgba(0,0,0,.32)");
+    h.beginPath(); h.arc(c, c, R, 0, Math.PI * 2); h.fillStyle = lg; h.fill(); h.lineWidth = 3.2; h.strokeStyle = "#1b1b1b"; h.stroke();
+    return (PALLONE_SPR[kk] = [t0, t1]);
+  }
   function campoAzioni(el, box) {
     var cv = el("canvas", { class: "st-az" }), ctx = cv.getContext("2d"), A = { raf: 0, sc: null, kx: 1, zl: 1 };
     // 📐 LA PROSPETTIVA (A.ps, solo in verticale: A.pv). Il campo resta quello di sempre (pixel del campo intero, la telecamera che segue
@@ -11928,17 +11950,21 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
           for (var rg = 0; rg < 6; rg++) { var an = rg * Math.PI / 3 + 0.3, r1 = u * (0.7 + 1.2 * kp), r2 = r1 + u * 0.45; ctx.beginPath(); ctx.moveTo(sp2[0] + Math.cos(an) * r1, sp2[1] - (qp[3] || 0) * u * ZKU() - u * 0.2 + Math.sin(an) * r1); ctx.lineTo(sp2[0] + Math.cos(an) * r2, sp2[1] - (qp[3] || 0) * u * ZKU() - u * 0.2 + Math.sin(an) * r2); ctx.stroke(); }
           ctx.restore(); if (A.pj) ctx.restore(); }
       }
-      // il pallone: l'ombra a terra e lui in aria (più è alto, più si stacca); la scia quando va forte
-      var zpx = (pb[3] || 0) * u * ZKU(), rs = Math.max(1.6, u * 0.3), rb = rs * (1 + (pb[3] || 0) / 14), k;
+      // ⚽ IL PALLONE (26 dic 2026, il proprietario, guardando i video in grande: il pallone era un puntino bianco che si perdeva; «il punto 1 mi piace
+      // ed è da aggiustare»): un po' più grande (×1,35), il disegno classico a spicchi che gira mentre si muove (PALLONE_SPR, disegnato una volta sola), l'ombra
+      // a terra che si stacca quando sale (più piccola e più chiara, ma sempre visibile) e una scia corta solo quando va forte, uguale per ogni esito
+      var zpx = (pb[3] || 0) * u * ZKU(), rs = Math.max(2.2, u * 0.4), rb = rs * (1 + (pb[3] || 0) / 14), k, hb = rb * 0.6;
       var pv = lungo(sc.palla, Math.max(0, p - 0.012), true) || pb, sv = P(sc, pv[1], pv[2]), vb = Math.sqrt(Math.pow(gp[0] - sv[0], 2) + Math.pow(gp[1] - zpx - sv[1] + (pv[3] || 0) * u * ZKU(), 2));
-      if (vb > u * 0.5) for (k = 7; k >= 1; k--) {   // (la scia: anche nei tiri)
-        var qq = lungo(sc.palla, Math.max(0, p - k * 0.005), true) || pb, ss = P(sc, qq[1], qq[2]);
-        if (A.pj) bb(ss[0], ss[1]); ctx.beginPath(); ctx.arc(ss[0], ss[1] - (qq[3] || 0) * u * ZKU() - rb * 0.6, rb * (1 - k * 0.08), 0, Math.PI * 2); ctx.fillStyle = "rgba(255,255,255," + (0.36 - k * 0.045).toFixed(2) + ")"; ctx.fill(); if (A.pj) ctx.restore();
+      if (vb > u * 0.9) for (k = 4; k >= 1; k--) {   // (la scia: quattro tondi vicini che sfumano, dietro al pallone)
+        var qq = lungo(sc.palla, Math.max(0, p - k * 0.0028), true) || pb, ss = P(sc, qq[1], qq[2]);
+        if (A.pj) bb(ss[0], ss[1]); ctx.beginPath(); ctx.arc(ss[0], ss[1] - (qq[3] || 0) * u * ZKU() - hb, rb * (1 - k * 0.14), 0, Math.PI * 2); ctx.fillStyle = "rgba(255,255,255," + (0.34 - k * 0.07).toFixed(2) + ")"; ctx.fill(); if (A.pj) ctx.restore();
       }
       if (A.pj) bb(gp[0], gp[1]);
-      ctx.beginPath(); ctx.ellipse(gp[0], gp[1], rs * 1.05, rs * 0.45, 0, 0, Math.PI * 2); ctx.fillStyle = "rgba(0,0,0," + (0.34 / (1 + (pb[3] || 0) * 0.25)).toFixed(2) + ")"; ctx.fill();   // (l'ombra: più chiara se il pallone è alto)
-      ctx.beginPath(); ctx.arc(gp[0], gp[1] - zpx - rb * 0.6, rb, 0, Math.PI * 2); ctx.fillStyle = sc.meteo === "neve" ? "#ff7a1a" : "#fff"; ctx.fill(); ctx.lineWidth = Math.max(0.8, rb * 0.25); ctx.strokeStyle = "#1b1b1b"; ctx.stroke();
-      ctx.beginPath(); ctx.arc(gp[0] - rb * 0.1, gp[1] - zpx - rb * 0.7, rb * 0.36, 0, Math.PI * 2); ctx.fillStyle = "#222"; ctx.fill();
+      var zo = pb[3] || 0, ko = 1 / (1 + zo * 0.18);
+      ctx.beginPath(); ctx.ellipse(gp[0], gp[1], rs * 1.1 * (0.55 + 0.45 * ko), rs * 0.46 * (0.55 + 0.45 * ko), 0, 0, Math.PI * 2); ctx.fillStyle = "rgba(0,0,0," + Math.max(0.2, 0.46 * ko).toFixed(2) + ")"; ctx.fill();   // (l'ombra: più piccola e più chiara se il pallone è alto)
+      var spr = palloneSpr(sc.meteo === "neve"), gira = (pb[1] * 1.2 + pb[2] * 1.9) * 26;   // (gira con la strada fatta: sempre lo stesso a parità di posto, uguale su tutti i telefoni)
+      ctx.save(); ctx.translate(gp[0], gp[1] - zpx - hb); ctx.rotate(gira); ctx.drawImage(spr[0], -rb, -rb, 2 * rb, 2 * rb); ctx.restore();
+      ctx.drawImage(spr[1], gp[0] - rb, gp[1] - zpx - hb - rb, 2 * rb, 2 * rb);   // (la luce e il bordo restano fermi: si gira solo il disegno)
       if (A.misuraCb) { var mP = ctx.getTransform(); A.misuraCb("palla", (mP.a * gp[0] + mP.c * (gp[1] - zpx - rb * 0.6) + mP.e) / A.d, (mP.b * gp[0] + mP.d * (gp[1] - zpx - rb * 0.6) + mP.f) / A.d, rb * Math.hypot(mP.a, mP.b) / A.d, null, u * Math.hypot(mP.a, mP.b) / A.d); }   // (solo per le prove: dove è il pallone, disegnato)
       if (A.pj) ctx.restore();
       }
