@@ -6,18 +6,9 @@
      data       -> quando (testo libero)
      titolo     -> il titolo della novità
      descrizione-> elenco di righe: cosa cambia per chi gioca
+   (27 dic 2026: la 830, il corpo nuovo dei calciatori, è stata tolta: qualcuno l'ha già vista, quindi dopo la 829 si scrive la 831)
    ========================================================= */
 window.SG_NOVITA = [
-  {
-    v: 830,
-    data: "27 dicembre 2026",
-    titolo: "🧍 Mini Asta: i calciatori hanno un corpo nuovo",
-    descrizione: [
-      "🧍 I calciatori sono ridisegnati di tre quarti, con una spalla avanti: collo, braccia con gomito e polso, maglia che gira col corpo. Li vedi sulle figurine, nell'album, nei pacchetti, all'asta e sul tabellone quando segnano.",
-      "✋ Mani nuove in tutte le pose: mani sui fianchi, pollice in su, saluto, pugno alzato. Qualcuno tiene il pallone sotto il braccio.",
-      "🧤 Anche i portieri hanno pose nuove coi loro guanti. Le tue figurine restano le stesse: stesso numero e stessa rarità."
-    ]
-  },
   {
     v: 829,
     data: "27 dicembre 2026",
