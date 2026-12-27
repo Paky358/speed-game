@@ -125,7 +125,7 @@
     var nome = nomeCome(P);
     W.clicca(P, /Gioca/, ".bp-gioca");
     if (!await W.aspetta(function () { return P.__tav; }, 15000)) no("la Scopa col Bot non parte («" + T(P).slice(0, 80) + "»)");
-    if (P.document.querySelector(".pw-ricorda")) no("l'invito a salvare c'è già prima di giocare");
+    if (P.document.querySelector(".osp-avviso")) no("l'avviso a salvare c'è già prima di giocare");
     await W.dorme(2500);   // (la partita dura un po': gli XP sono 1 al secondo)
     var cl = [{ nome: nome, pos: 1, punti: 11 }, { nome: "Bot", pos: 2, punti: 4, bot: true }];
     P.__tav.risultato(cl); await W.dorme(200); P.__tav.fine(cl);
@@ -136,13 +136,13 @@
     var xp = o.xpTot;
     // nella home: l'invito e il pallino
     P.SGCuore.tornaHome();
-    var riga = await W.aspetta(function () { var r = P.document.querySelector(".pw-ricorda"); return r && /Salva il profilo/.test(r.textContent) && r; }, 8000);
+    var riga = await W.aspetta(function () { var r = P.document.querySelector(".osp-avviso"); return r && /Salva il tuo profilo/.test(r.textContent) && r; }, 8000);
     if (!riga) no("nella home non arriva l'invito «Salva il profilo» («" + T(P).slice(0, 100) + "»)");
-    if (!P.document.querySelector(".ms-io .pallino")) no("niente pallino sul «Profilo»");
+    if (!P.document.querySelector(".ms-io .osp-segno")) no("niente «!» sul «Profilo»");
     await W.scatta("Osp2", "os2-invito");
     // «Salva»: il nome è già di un altro
     W.contoFinto(nome, "altrui9");
-    W.clicca(P, /Salva/, ".pw-r-si");
+    W.clicca(P, /Salva/, ".osp-av-va");
     var pwd = await W.aspetta(function () { return P.document.querySelector(".bp-salva-ospite input[type=password]"); }, 5000);
     if (!pwd) no("«Salva» non apre la schermata col nome e la password");
     var cn = P.document.querySelector(".bp-salva-ospite input[name=username]");
@@ -377,5 +377,51 @@
       x.push((i ? "mancante" : "vecchio") + ": 2 letture, file " + W.BR.fileLetti);
     }
     return x.join(" · ");
+  } });
+  // os7 (27 dic 2026) L'AVVISO E IL «!»: alla prima apertura niente; dopo una partita, a ogni riapertura l'avviso coi numeri veri sopra le tessere (mai sopra di
+  //     loro) e il «!» sul Profilo; ✕ lo toglie fino alla riapertura; le tessere restano a un tocco; un tocco apre «Salva il profilo»; salvato: niente più. Chi ha il profilo: niente
+  COPIONE.aggiungi("os7", { nome: "L'avviso al rientro e il «!» sul Profilo", fai: async function () {
+    var mis = (W.__pfOpz && W.__pfOpz.misura) || [360, 640], tag = mis.join("x");
+    var P = await W.apriTel("Osp7", { x: 0, profilo: false }); errori(P); if (W.misuraTel) W.misuraTel("Osp7", mis[0], mis[1], 0);
+    function avv(w) { return w.document.querySelector(".osp-avviso"); } function segno(w) { return w.document.querySelector(".menu-sotto .ms-io .osp-segno"); }
+    if (!await W.aspetta(function () { return come(P); }, 8000)) no("non si apre «Come ti chiami?»");
+    W.clicca(P, /Gioca/, ".bp-gioca");
+    if (!await W.aspetta(function () { return home(P); }, 8000)) no("non arriva la home"); await W.dorme(1800);
+    if (avv(P) || segno(P)) no("alla prima apertura c'è già l'avviso o il «!»");
+    await W.scatta("Osp7", "avviso-" + tag + "-0-prima-apertura");
+    // tre partite finite, un livello e un po' di Speed Coins: l'app si chiude e si riapre
+    var o = ospite(P); o.giocato = { astafanta: { p: 2, t: 900, u: Date.now() }, scopa: { p: 1, t: 200, v: 1, u: Date.now() } }; o.level = 3; o.xpTot = 260; o.coins = 1240; P.localStorage.setItem("sg-ospite", JSON.stringify(o));
+    P = (await W.chiudiApp("Osp7")) || W.finestra("Osp7"); P = W.finestra("Osp7") || P; if (W.misuraTel) W.misuraTel("Osp7", mis[0], mis[1], 0);
+    if (!await W.aspetta(function () { return home(P) && avv(P); }, 15000)) no("al rientro niente avviso («" + T(P).slice(0, 100) + "»)");
+    if (mis[0] >= 900) { P.SGCuore.schermataHome(); await W.dorme(300); if (!/questo computer/.test(avv(P).textContent)) no("sul computer dice «telefono»"); }   // (la finestra si è allargata dopo il disegno)
+    errori(P); await W.dorme(1500);
+    var tx = avv(P).textContent.replace(/\s+/g, " ");
+    if (!/Hai 3 partite, il livello 3 e 1\.240 Speed\sCoins solo su questo (telefono|computer)/.test(tx)) no("il testo: «" + tx + "»");
+    if (!vis(segno(P))) no("niente «!» sul Profilo");
+    var ra = avv(P).getBoundingClientRect(), tt = [].filter.call(P.document.querySelectorAll(".home .tessera"), vis), r0 = tt[0].getBoundingClientRect();
+    if (ra.bottom > r0.top) no("l'avviso copre le tessere"); if (ra.height > 76) no("avviso troppo alto: " + Math.round(ra.height)); if (ra.right > P.innerWidth + 1) no("l'avviso esce di lato");
+    if (P.document.documentElement.scrollWidth > P.innerWidth + 1) no("la pagina scorre di lato");
+    if (r0.top + 60 > P.innerHeight) no("la prima tessera è troppo giù");
+    await W.scatta("Osp7", "avviso-" + tag + "-1-rientro");
+    // ✕: via finché non si riapre l'app; il «!» resta
+    P.document.querySelector(".osp-av-x").click(); if (avv(P)) no("il ✕ non toglie l'avviso");
+    W.clicca(P, /Profilo/, ".menu-sotto .ms-io"); await W.dorme(700); if (!segno(P)) no("nel Profilo il «!» sparisce"); P.SGCuore.schermataHome(); await W.dorme(400);
+    if (avv(P)) no("chiuso, torna nella stessa apertura"); if (!segno(P)) no("il «!» sparisce col ✕");
+    // riaperta: di nuovo, e un tocco apre il salvataggio
+    await W.chiudiApp("Osp7"); P = W.finestra("Osp7"); if (W.misuraTel) W.misuraTel("Osp7", mis[0], mis[1], 0);
+    if (!await W.aspetta(function () { return home(P) && avv(P); }, 15000)) no("riaperta l'app l'avviso non torna"); errori(P);
+    P.document.querySelector(".osp-av-va").click();
+    var pwd = await W.aspetta(function () { return P.document.querySelector(".bp-salva-ospite input[type=password]"); }, 5000); if (!pwd) no("il tocco non apre «Salva il profilo»");
+    if (!P.document.querySelector(".bp-salva-ospite input[name=username]").value) no("il nome non è già scritto");
+    await W.dorme(500); await W.scatta("Osp7", "avviso-" + tag + "-2-salva");
+    scrivi(P, pwd, "segreto9"); W.clicca(P, /Salva il profilo/, ".bp-salva-ospite .btn-primario");
+    if (!await W.aspetta(function () { return P.__fp && home(P); }, 8000)) no("il profilo non si salva"); await W.dorme(600);
+    if (avv(P) || segno(P)) no("salvato il profilo restano l'avviso o il «!»");
+    await W.scatta("Osp7", "avviso-" + tag + "-3-salvato");
+    // chi ha il profilo da sempre
+    var G = await W.apriTel("Giulia7", { x: 400 }); if (!await W.aspetta(function () { return home(G); }, 8000)) no("Giulia non arriva alla home"); await W.dorme(1500);
+    if (avv(G) || segno(G)) no("chi ha il profilo vede l'avviso o il «!»");
+    if (errori(P).length) no("errori: " + errori(P).join(" | "));
+    return tag + ": prima apertura niente; al rientro «" + tx + "», alto " + Math.round(ra.height) + ", prima tessera a " + Math.round(r0.top) + "; ✕, riapertura, salvataggio, profilo vero ok";
   } });
 })();

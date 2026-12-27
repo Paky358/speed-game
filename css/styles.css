@@ -5166,6 +5166,28 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .pw-r-si{ background:rgba(224,34,90,.16); color:#ff5c8a; box-shadow:inset 0 0 0 1px rgba(224,34,90,.5); }
 .pw-ricorda button:active{ transform:scale(.96); }
 
+/* 👤 (27 dic 2026) L'OSPITE CHE HA GIOCATO: il «!» lampone sul Profilo del menu, l'avviso in cima alla prima schermata (sopra le categorie, mai
+   sopra le tessere) e l'invito sul podio della Mini Asta (js/cuore/profilo.js: avvisoOspite, segnoOspite, invitoPodio) */
+.osp-segno{ flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:var(--o-guida, #e0225a); color:#fff; }
+.osp-segno svg{ display:block; width:72%; height:72%; }
+.oro .menu-sotto .ms-tab > .osp-segno.ms-segno{ position:absolute; top:2px; left:calc(50% + 5px); width:19px; height:19px; flex-direction:row; gap:0; box-shadow:0 0 0 2px #0d1020; animation:ospSegno .5s cubic-bezier(.3,1.5,.5,1) .3s both; }
+@keyframes ospSegno{ from{ transform:scale(0); } to{ transform:none; } }
+.osp-avviso{ display:flex; align-items:center; border-radius:16px; background:var(--o-carta, rgba(255,255,255,.06)); box-shadow:inset 0 0 0 1px rgba(224,34,90,.55); }
+.osp-av-va{ flex:1 1 auto; min-width:0; min-height:52px; display:flex; align-items:center; gap:10px; padding:8px 4px 8px 12px; border:0; background:none; color:var(--o-testo, #f4f5fb); font:inherit; text-align:left; cursor:pointer; }
+.osp-av-t{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:1px; text-align:left; }
+.osp-av-t b{ font-size:.95rem; font-weight:700; line-height:1.25; }
+.osp-av-t small{ font-size:.82rem; font-weight:500; line-height:1.3; color:var(--o-tenue, #a6acc8); }
+.osp-av-x{ flex:0 0 44px; width:44px; min-height:44px; border:0; background:none; color:var(--o-tenue, #a6acc8); font:inherit; cursor:pointer; }
+.osp-podio{ box-sizing:border-box; width:100%; max-width:560px; min-height:48px; margin:0 auto 6px; display:flex; align-items:center; gap:10px; padding:8px 8px 8px 14px; border:0; border-radius:16px; background:rgba(13,16,32,.92); box-shadow:inset 0 0 0 1px rgba(224,34,90,.7);
+  color:#f4f5fb; font:inherit; cursor:pointer; opacity:0; pointer-events:none; transition:opacity .35s ease; }
+.osp-podio.on{ opacity:1; pointer-events:auto; }
+.osp-podio.fatto{ justify-content:center; box-shadow:inset 0 0 0 1px rgba(255,255,255,.18); }
+.osp-podio .osp-av-t small{ color:#b9bfd8; }
+.osp-pd-va{ flex:0 0 auto; padding:8px 14px; border-radius:12px; font-size:.92rem; font-weight:800; color:#ff7da3; background:rgba(224,34,90,.18); box-shadow:inset 0 0 0 1px rgba(224,34,90,.6); }
+.osp-foglio{ position:fixed; inset:0; z-index:9998; overflow:hidden; background:var(--o-fondo, #0b0f1e); display:flex; justify-content:center; }
+.osp-foglio > .schermata{ width:100%; max-width:var(--col, 600px); }
+@media (prefers-reduced-motion: reduce){ .oro .menu-sotto .ms-tab > .osp-segno.ms-segno{ animation:none; } }
+
 /* 📏 (17 dic 2026) SALETTA: LE MISURE (js/cuore/saletta.js, adattaNome e strettaSaletta).
    - I nomi sul palco interi: se non ci stanno si stringono un poco (dal codice), poi vanno su due righe tra le sillabe.
    - Quando il centro della saletta non ci sta (tanti giocatori e un gioco con tanta roba, es. le squadre di Parole in Codice in 12
