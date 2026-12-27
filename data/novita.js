@@ -10,6 +10,70 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 837,
+    data: "27 dicembre 2026",
+    titolo: "🔤 Mini Asta del Fanta: «gol della Sampdoria», non «del Sampdoria»",
+    descrizione: [
+      "⚽ Nelle scritte della partita ogni squadra ha il suo articolo giusto: «gol della Sampdoria», «della SPAL», «della Salernitana», «della Cremonese», «dello Spezia».",
+      "🕰️ Controllate tutte le squadre di tutte le stagioni, anche quelle passate."
+    ]
+  },
+  {
+    v: 836,
+    data: "27 dicembre 2026",
+    titolo: "🌟 Mini Asta del Fanta: negli anni passati escono i nomi forti",
+    descrizione: [
+      "🕰️ Se giocate una stagione passata, all'asta escono molti più campioni e quasi nessuno sconosciuto: si rigioca un anno proprio per rivedere quei nomi.",
+      "📅 Con la Serie A di oggi non cambia niente."
+    ]
+  },
+  {
+    v: 835,
+    data: "27 dicembre 2026",
+    titolo: "🕰️ Mini Asta del Fanta: tornano 11 campionati di Serie A",
+    descrizione: [
+      "📅 Aprite la Mini Asta e in cima alle regole trovate «Stagione»: oltre a quella di oggi ci sono le 11 passate, dal 2015-16 al 2025-26. Vale per tutti, anche senza profilo.",
+      "⚽ Higuaín al Napoli, Cristiano Ronaldo alla Juve, il Milan di Pioli: calciatori, numeri e maglie sono quelli di quell'anno.",
+      "👥 Si gioca sullo stesso telefono, contro i Bot e online con gli amici: nella saletta tutti leggono che anno si gioca. In «Trova la partita» si gioca sempre la Serie A di oggi.",
+      "🏛️ Il trofeo «Dominio Storico» adesso si vince così: 10 vittorie con una stagione passata."
+    ]
+  },
+  {
+    v: 834,
+    data: "27 dicembre 2026",
+    titolo: "✏️ Disegna e Indovina: la matita è lampone",
+    descrizione: [
+      "✏️ La matita che firma il nome di chi disegna adesso è lampone, come la riga che lascia."
+    ]
+  },
+  {
+    v: 833,
+    data: "27 dicembre 2026",
+    titolo: "🍣 Indovina il Prezzo: tutte le vetrine con la loro icona",
+    descrizione: [
+      "🚜 Ecco le ultime quattro icone disegnate da noi: le terme, il trasloco, la campagna e il sushi.",
+      "🛍️ Ora ogni vetrina finale ha la sua."
+    ]
+  },
+  {
+    v: 832,
+    data: "27 dicembre 2026",
+    titolo: "🏆 Classifica allenatori: ci sei anche se giochi senza profilo",
+    descrizione: [
+      "⚽ Giochi alla Mini Asta del Fanta senza profilo? Adesso fai punti anche tu: li vedi a fine partita e nella Classifica, col tuo gradino.",
+      "💾 Per ora ti vedi solo tu. Salvi il profilo con nome e password ed entri nella classifica di tutti coi punti che hai fatto questo mese.",
+      "❗ Finché non lo salvi, un punto esclamativo sul Profilo e un avviso quando torni ti ricordano che partite, punti e livello stanno solo su quel telefono."
+    ]
+  },
+  {
+    v: 831,
+    data: "27 dicembre 2026",
+    titolo: "🔎 Mini Asta del Fanta: le vostre regole restano le vostre",
+    descrizione: [
+      "👥 Se siete in saletta con gli amici e cercate altri allenatori, finita la partita ritrovate le regole che avevate scelto: le buste, il mercato, la giornata. Prima si perdevano."
+    ]
+  },
+  {
     v: 829,
     data: "27 dicembre 2026",
     titolo: "🛶 Indovina il Prezzo: quasi tutte le vetrine con la loro icona",

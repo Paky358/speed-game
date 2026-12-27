@@ -19,12 +19,12 @@ In AGENTS.md c'è una riga per ognuna; qui il testo intero con le date e le paro
 Deciso dal proprietario il 13 dic 2026 («Sì, prepara i primi due passi»): prima di portare l'app davanti a sconosciuti (leghe del fanta, TikTok) bisogna sapere chi entra e chi torna. Chat «📊 Contare chi entra e chi torna». Piano mandato al Cervello il 13 dic.
 - **Dove**: `js/cuore/numeri.js` (interruttore `NUMERI`, `CAMPIONE` = conta 1 telefono su N) e `pagine/conta.js` (le pagine per Google; il generatore `.agents/skills/pagine-google/fai-pagine.js` lo mette in ogni pagina). Il cuore lo chiama in 5 punti, sempre dentro un `try`: arrivo (`numeriArrivo`, dopo la lettura del link), il primo ingresso (`numeriMuro`), partita aperta (`numeriApre` in `avviaPartita`), la partita online che parte davvero (`numeriFase`, rete.js), partita finita (`numeriFine`, in cima a `premiaPartita`: conta anche senza profilo).
 - **Anonimo**: il telefono si ricorda da solo (`sg-numeri`) il primo e l'ultimo giorno, la fonte del primo arrivo e i segni «già contato oggi». Fuori escono SOLO dei «+1» su `numeri/<AAAA-MM-GG>_<0-3>` (Firestore, scritti con la chiamata REST `commit`, testo semplice, senza accesso): niente nomi, uid o codici del telefono, niente cookie, nessun servizio di altri. Detto in privacy.html («📊 Contiamo in forma anonima»): per il Garante statistiche nostre, anonime e sommate non chiedono banner né consenso.
-- **Pochi invii**: uno poco dopo l'arrivo (quando si sa chi è entrato), poi al massimo uno ogni 3 minuti, e uno quando l'app va in secondo piano. Senza rete la coda resta nel telefono (giorni più vecchi di 40 si buttano). Un invio partito mentre la pagina si chiudeva si dà per arrivato: mai contato due volte (al massimo uno perso).
+- **Pochi invii**: uno poco dopo l'arrivo (quando si sa chi è entrato), poi al massimo uno ogni 10 minuti (dal 20 dic; prima 3), e uno quando l'app va in secondo piano. Senza rete la coda resta nel telefono (giorni più vecchi di 40 si buttano). Un invio partito mentre la pagina si chiudeva si dà per arrivato: mai contato due volte (al massimo uno perso).
 - **Non contano**: IL PAPPONE (un telefono che lo vede anche una volta, o che ha `sg-ultimo-profilo` col suo nome, si segna «non contare» per sempre; `#numeri=no` nel link fa lo stesso per un telefono suo senza profilo), tutto quello che non è revelhouse.it o paky358.github.io (le prove su localhost), i browser comandati (`navigator.webdriver`, prova.js) e i robot (googlebot, bingbot, crawl, spider, headless…). Chi aveva già usato l'app prima (memoria `sg-…` o `firebase:`) NON è «nuovo»: conta come presente, non nei tornati.
 - **Cosa c'è sul foglio del giorno**: `n` nuovi (sito o app) con `f.<fonte>` (`gp_<pagina>` pagina per Google, `ga_<gioco>` link `&da=g`, `sala`, `comp`, `invito`, `da_<segno>` da `?da=` o `#da=`, `sito_<dominio>`, `diretto`); `ia` aprono l'app la prima volta; `a` nell'app oggi (una volta al giorno a testa), `ap` di cui col profilo; `m.v/f/e` il primo ingresso visto / profilo fatto / entrato col suo, `m.o/s` (21 dic 2026) giocano da ospiti / ospiti che poi salvano il profilo, `m.tp_…` (21 dic 2026) i conti di «Trova la partita» (prima stavano sotto `tp`, che la regola NON accetta: il foglio intero veniva rifiutato e quel telefono non mandava più niente); `r1/r7/r28` tornati il giorno dopo / entro 7 / entro 28, scritti sul giorno d'ARRIVO; `g.<gioco>_<o|l|b>_<s|c|f|n>` (online / stesso telefono / Bot; s = entrato in saletta, c = persone che cominciano, f = persone che finiscono, una volta al giorno a testa; n = partite finite, online le conta solo chi ospita); `e1` / `eo` = prima partita finita / prima partita online finita (l'«esordio»: al posto di «partite online con almeno un nuovo», senza toccare i messaggi tra telefoni); `pg.<pagina>` pagine per Google lette.
 - **Online «cominciata»** = quando la partita parte davvero (la fase passa a «gioco»), non quando si entra in saletta; ricaricando non si conta di nuovo (memoria della stanza per un giorno).
 - **🎡 Fin dove arrivano nei giochi a manche** (26 dic 2026): `cuore.numeriManche(gid, n)` alla fine della manche n, su ogni telefono di chi gioca; una al giorno a testa come «cominciano», chiave `g.<gioco>_<o|l|b>_m1`…`_m5` (5 = dalla quinta in poi). Sta dentro `g`: la regola di Firebase non cambia. Lo usa la Ruota; un altro gioco a manche chiama la stessa funzione e il suo riquadro esce da solo.
-- **La pagina «📊 Numeri»**: solo IL PAPPONE, nel Profilo sotto «🤖 I Bot». Schede Oggi / 7 giorni / 28 giorni, tabelle semplici, numeri col punto. Legge 56 giorni × 4 pezzi (circa 224 letture ogni volta che si apre, per un minuto non rilegge).
+- **La pagina «📊 Numeri»**: solo IL PAPPONE, nel Profilo sotto «🤖 I Bot». Dal 27 dic 2026 è un cruscotto (qui sotto). Legge tutti i giorni dal 13 dic (4 letture al giorno contato: 60 il 27 dic, circa 1.500 dopo un anno, su 50.000 gratis al giorno; per un minuto non rilegge, «↻ Aggiorna» sì).
 - **Costi** (Spark gratis: 20.000 scritture al giorno, condivise con profili, XP e trofei): circa 2-3 scritture a persona al giorno. 100 persone ≈ 300, 1.000 ≈ 3.000 (gratis), 10.000 ≈ 30.000 (oltre il gratuito: a quel punto serve comunque Blaze, e i numeri costano circa 1,5-2 € al mese; o `CAMPIONE` più alto).
 - **Prove**: `.agents/skills/prova-nel-browser/numeri/prove.js` (nu1-nu8; `window.__numeriProva` nei telefoni finti manda i «+1» a `W.__NU.invii` al posto di Firebase). Foto in D:/SG-numeri-prove/foto.
 - **La regola di Firebase (la mette il proprietario, una volta): messa il 20 dic 2026** (dalla console, insieme alla regola della classifica degli allenatori; il testo qui sotto). Senza, i telefoni tengono i conti da parte e la pagina dice che manca la regola; niente errori per chi gioca.
@@ -46,6 +46,64 @@ Deciso dal proprietario il 13 dic 2026 («Sì, prepara i primi due passi»): pri
   5. Tocca «Pubblica» (Publish) e aspetta un minuto.
   6. Per controllare: apri l'app come IL PAPPONE → Profilo → «📊 Numeri». Deve mostrare le tabelle (all'inizio quasi vuote), non «manca la regola».
   - Limite onesto: chi conosce il trucco può gonfiare un contatore (le regole non sanno controllare che ogni numero salga di 1). Non può leggere niente e non tocca nient'altro.
+
+## 📊 Il cruscotto (27 dic 2026)
+Il proprietario, dopo aver visto quello del suo amico esperto: «ha detto che praticamente ci serve un gestionale… dobbiamo farlo anche noi». Resta anonimo come il 13 dic: solo «+1», niente nomi né codici. **La regola di Firebase non cambia**: tutti i conti nuovi stanno dentro `m`, dove accetta qualunque chiave.
+- **L'imbuto** («Chi arriva e chi resta», il numero che serve per primo): telefoni nuovi → hanno aperto l'app → hanno cominciato una partita → l'hanno finita → hanno salvato il profilo, con le percentuali sui nuovi, per provenienza (TikTok, Instagram, Google e simili, YouTube, diretto o app, link di un amico, altro) e per giorno o settimana. Ogni telefono conta una volta per passo, sul giorno in cui è ARRIVATO, anche se lo fa dopo (entro `IMBUTO_GIORNI` = 28). Chiavi `m.i_<tk|ig|gg|yt|di|am|al>_<a|c|f|p|e|r1|r7>` (e = entrato con un profilo che aveva già). Conta solo chi arriva da `DAL` (28 dic 2026, il primo giorno intero): prima quei passi non si contavano. Online «cominciata» = quando parte davvero.
+- **Il profilo salvato** si conta da solo dovunque si salvi, purché passi da `SGNube.crea`. Da dove: chi apre la schermata del salvataggio chiama prima `cuore.numeriOspite("apre", "<punto>")` (home, profilo, podio, avviso, segno…): `m.sa_<punto>` = l'hanno aperta, `m.sd_<punto>` = l'hanno salvato da lì.
+- **Tornano** il giorno dopo / entro 7 giorni: tutti, ospiti e profili separati (profilo = salvato lo stesso giorno dell'arrivo, `m.ip_a/r1/r7`), e per provenienza. Si contano solo i giorni che hanno avuto tutto il tempo di tornare; la percentuale è su chi ha aperto l'app (non su chi ha solo letto una pagina per Google).
+- **Le altre chiavi**, una volta al giorno a testa: `m.da_<gruppo>` chi gioca per provenienza (xx = c'era già da prima), `m.d_t/d_c/d_i` telefono / computer / app installata, `m.h_00…h_23` l'ora italiana in cui la aprono (una volta per ora), `m.q_o/t/l/b` con chi giocano (amici online, «Trova la partita», stesso telefono, Bot), `m.q_x` in tutto; `m.min` = i minuti con l'app davanti (e toccata negli ultimi 5).
+- **🔎 «Trova la partita» ha il suo modo** `t` nei giochi (`g.astafanta_t_…`): fino al 27 dic finiva per sbaglio tra «stesso telefono».
+- **Senza segno nel link**, ma con la pagina aperta dentro TikTok o Instagram: la fonte è `app_tiktok` / `app_instagram` (prima «diretto»).
+- **Scritture su Firebase**: quasi uguali. I conti nuovi viaggiano negli stessi invii; i minuti non ne fanno partire uno loro (solo quando l'app va in secondo piano con almeno 5 minuti da parte); un invio in più solo per chi riapre l'app in un'altra ora dello stesso giorno, o fa un passo dell'imbuto in un giorno diverso dall'arrivo.
+- **Chi c'è «adesso»**: nella sezione «🟢 Adesso» qui sotto. Su Firestore NO: un segnale da ogni telefono mangerebbe da un quarto a metà delle scritture gratuite, che servono a profili e punti.
+- **Scelte del proprietario, non fatte**: l'elenco dei profili coi nomi e le ore giocate, le regioni (servirebbe un servizio esterno che guarda l'indirizzo di rete), Discord.
+- Prove nu1-nu13 (nu8 la pagina a parte con le foto, nu9 l'imbuto intero da TikTok, nu10 «Trova la partita» e i minuti, nu11 chi c'era prima, le provenienze, la pagina vuota, nu12 «adesso» con un telefono vero, nu13 revelhouse.it/#numeri). nu6 vuole `senza-lancio.js` prima in `--carica` (il Tris è nascosto).
+
+## 📊 La pagina a parte dei numeri (27 dic 2026, sera)
+Il proprietario: «sono un po' confusionari quei numeri… posso avere una schermata a parte un po' più sistemata e fatta bene… che mi spiega nello specifico ogni cosa e quante persone online ci sono in ogni momento».
+- È il pezzo `numeri` (`js/numeri-pagina.js`, col suo stile dentro): lo scarica solo IL PAPPONE quando la apre, dal Profilo o da **revelhouse.it/#numeri** (sul computer; ricaricando si resta lì). Chi conta resta in `js/cuore/numeri.js`, che le passa `cuore.numeriAiuti`.
+- Dall'alto: **Adesso** · oggi ora per ora (con ieri) · la scelta Oggi / Ieri / 7 giorni / 28 giorni · sei numeri (persone, telefoni nuovi, chi torna, partite cominciate, finite, tempo nell'app) · da dove arrivano · profili salvati (traguardo 12% dei telefoni nuovi) · chi torna il giorno dopo (traguardo 19-22%) · i giochi più giocati · come sta andando · otto dettagli chiusi.
+- **Ogni numero ha sotto la riga che dice cosa conta** (la prova nu8 lo controlla): un numero nuovo senza spiegazione non si aggiunge. Pochi dati = l'etichetta «pochi dati»; robot e giorni mancanti sono detti accanto. Niente sigle né parole inglesi.
+- 7 e 28 giorni finiscono IERI e si confrontano coi 7 o 28 prima; «Oggi» dice ieri e la media, senza freccia (la giornata non è finita). «Telefoni nuovi» = chi ha APERTO l'app la prima volta (`ia`); chi ha letto solo una pagina di Google è a parte.
+- Si aggiorna da sola: i conti di oggi ogni 2 minuti (4 letture), «Adesso» ogni 10 secondi; ferma quando la pagina non si vede.
+- MAI nella pagina, finché il proprietario non dice sì: l'elenco dei profili coi nomi e le regioni.
+
+## 🟢 Adesso: quante persone sono dentro l'app (27 dic 2026) — SPENTO, aspetta le righe del proprietario
+- **Come funziona.** Una bacheca a parte dello stesso Firebase (Realtime Database), che NON consuma le 20.000 scritture e 50.000 letture al giorno di profili e punti. Ogni telefono con l'app davanti ci tiene un biglietto: a che ora (del server), dove sta (app, saletta, cerca, gioco), quale gioco, in che modo, e in «Trova la partita» una sigla del tavolo. Il numero del biglietto è a caso, nuovo a ogni apertura e mai salvato. Si rinnova ogni 90 secondi, si toglie quando l'app va in secondo piano, non conta più dopo 200 secondi. Niente nomi né codici. Li legge solo IL PAPPONE.
+- **Quanto costa.** Con 1.000 persone al giorno da 20 minuti: circa 17.000 messaggi, circa 85 MB al giorno, 2,5 GB al mese nel caso peggiore: **un quarto dei 10 GB gratuiti**. Il conto regge fino a circa 4.000 persone al giorno; oltre quel limite Firebase ferma la bacheca fino al mese dopo (il resto dell'app no). È una stima, non ancora misurata.
+- **Il limite onesto.** Chi se ne intende può gonfiare il numero lasciando biglietti finti, o consumare apposta il gratuito della bacheca: si spegne solo «Adesso», il resto dell'app no. Non può leggere niente. La pagina legge al massimo 1.000 biglietti alla volta.
+- **Marcia indietro in un minuto**: nella scheda «Regole» di Realtime Database rimettere `{ "rules": { ".read": false, ".write": false } }` e «Pubblica». I telefoni smettono dopo tre rifiuti, la pagina torna a «In quest'ora». Poi `ADESSO = ""` e si ripubblica.
+- **Finché è spento** nessun telefono manda niente. La pagina mostra «In quest'ora» e i tavoli veri di «Trova la partita» (dalla bacheca pubblica del gioco: chi cerca gente e i primi 2 minuti di partita).
+- **Minuti insieme per ora**: `m.mh_00…23`, solo quando «adesso» è acceso; viaggiano negli invii che ci sono già.
+- **I passi del proprietario** (console Firebase, progetto speed-game):
+  1. A sinistra «Build» → «Realtime Database» → «Crea database».
+  2. Località **Belgio (europe-west1)** (dopo non si cambia più), poi «Avvia in modalità di blocco».
+  3. Scheda «Regole»: cancellare tutto, incollare le righe qui sotto, «Pubblica».
+  4. Copiare l'indirizzo in alto nella scheda «Dati» (finisce con `firebasedatabase.app`) e mandarlo in chat.
+- **Poi la chat**: indirizzo in `ADESSO` (js/cuore/numeri.js), in `privacy.html` sotto «📊 Contiamo in forma anonima» la frase «Mentre l'app è aperta, il telefono lascia anche un segnale anonimo ("sono qui", e il gioco che è aperto) per sapere quante persone ci sono in quel momento: nessun nome, e sparisce quando la chiudi», prova sul sito vero, si pubblica.
+```
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "adesso": {
+      ".read": "auth != null && auth.token.email === 'il-pappone@sg.local'",
+      ".indexOn": ["t"],
+      "$id": {
+        ".write": "$id.matches(/^[a-z0-9]{16,16}$/)",
+        ".validate": "newData.hasChildren(['t','s'])",
+        "t": { ".validate": "newData.isNumber() && newData.val() >= now - 60000 && newData.val() <= now + 5000" },
+        "s": { ".validate": "newData.isString() && newData.val().matches(/^(app|sala|cerca|gioco)$/)" },
+        "g": { ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9_]{1,30}$/)" },
+        "m": { ".validate": "newData.isString() && newData.val().matches(/^[otlb]$/)" },
+        "v": { ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9]{1,8}$/)" },
+        "$altro": { ".validate": false }
+      }
+    }
+  }
+}
+```
 
 ## 🔒 Quello che scrivono gli altri: solo come testo (22 dic 2026)
 - Tutto quello che arriva da un altro telefono (nomi, emoji, nomi delle squadre, campi delle schede pubbliche, messaggi dell'online, numeri della foto di chi ospita) entra nella pagina **solo come testo**: `el(…, { text })`, oppure, dentro un pezzo `html`, passato da `cuore.testoSicuro(x)` (o dall'`esc` del gioco).

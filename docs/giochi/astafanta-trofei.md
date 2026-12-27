@@ -21,3 +21,5 @@ Spostato da AGENTS.md il 4 dic 2026 parola per parola: niente è stato tolto né
     - tf2: stesso telefono.
     - tf3: la pagina.
     - Senza browser: `D:/SG-asta-prove/trofei/prova-conta.js`.
+- **🏛️ «Dominio Storico» si può vincere** (27 dic 2026, il proprietario col Cervello; novità v835). Chiedeva di vincere una partita da 3 giornate con una stagione passata, ma le 3 giornate sono spente dal 16 nov: era impossibile. Ora è **«Vinci 10 partite con una stagione passata»** (oro come prima): contano tutte le stagioni passate insieme, anche sullo stesso telefono e coi Bot come gli altri trofei delle vittorie. Contatore nuovo `vintePassate` (parte da zero per tutti; il vecchio `dominio` non lo aveva nessuno). Prove: si1 (la vittoria si conta una volta, solo a chi vince) e tf3 (la pagina, 9 / 10 e 10 / 10).
+  - **Restano impossibili**, sempre per le 3 giornate spente, altri quattro: «Muro Invalicabile», «Maratoneta» (4 livelli), «Triplete!» e «Triplete della Vergogna». Non toccati: li decide il proprietario.

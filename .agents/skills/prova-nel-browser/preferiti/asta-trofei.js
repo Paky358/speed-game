@@ -109,9 +109,9 @@
       });
       if ((((S.stat.Paky || {}).astafanta || {}).golA || 0) < 1) no("il gol dell'attaccante di Paky non conta («Bomber di Razza»)");
       if (conta(S, "Bea", "astafanta") || conta(S, "Bea", "asta")) no("Bea guarda e prende i trofei");
-      // 🦅 (tappa 2) i contatori che tiene chi tiene la partita arrivano a tutti: i d'ufficio (l'ultimo di ogni ruolo va da solo) e gli affari a 1
+      // (dal 15 dic 2026 in 2 e in 3 c'è un calciatore in più per ruolo: niente d'ufficio) 🦅 (tappa 2) i contatori che tiene chi tiene la partita arrivano a tutti: i d'ufficio (l'ultimo di ogni ruolo va da solo) e gli affari a 1
       var uff = 0, aff = 0; NOMI.forEach(function (n) { var st2 = (S.stat[n] || {}).astafanta || {}; uff += st2.ufficio || 0; aff += st2.affari || 0; });
-      if (uff < 3) no("d'ufficio contati " + uff + " (almeno uno per ruolo)");
+      if (NOMI.length > 3 && uff < 3) no("d'ufficio contati " + uff + " (almeno uno per ruolo)");
       x.push("d'ufficio " + uff + ", affari a 1 credito " + aff);
       x.push("sul podio un salvataggio a testa (Bea niente); vince " + vince.join(", ") + "; Paky: " + JSON.stringify((S.stat.Paky || {}).astafanta).slice(0, 160));
       var avvisi = NOMI.filter(function (n) { return q(W.finestra(n), ".avviso-trofeo"); });
@@ -171,7 +171,7 @@
     var S = spia(), x = [];
     try {
       var P = await W.apriTel("Paky", { x: 0 });
-      S.stat.Paky = { astafanta: { partite: 1, vinte: 6, golA: 3, legni: 12, fvMax: 12.5, golSqInter: 1, squadreDiverse: 5 } };
+      S.stat.Paky = { astafanta: { partite: 1, vinte: 6, golA: 3, legni: 12, fvMax: 12.5, golSqInter: 1, squadreDiverse: 5, vintePassate: 9 } };
       var C = P.SGCuore; if (!C || !C.schermataSfideGioco) no("non trovo la pagina dei trofei");
       C.schermataSfideGioco("astafanta"); await W.dorme(400);
       if (qa(P, ".tr-scheda, .tr-chip, .tr-chips").length) no("ci sono ancora le schede a famiglie o i chip dei livelli");
@@ -186,6 +186,10 @@
       function num(nome) { var r = riga(nome); return r ? r.querySelector(".tr-num").textContent : "(non c'è)"; }
       if (!riga("Re della Serata II") || !riga("Re della Serata II").classList.contains("fatto") || num("Re della Serata II") !== "5 / 5") no("«Re della Serata II» con 6 vittorie: " + num("Re della Serata II"));
       if (num("Re della Serata III") !== "6 / 15" || riga("Re della Serata III").classList.contains("fatto")) no("«Re della Serata III»: " + num("Re della Serata III"));
+      // 🏛️ (27 dic 2026) «Dominio Storico»: 10 vittorie con una stagione passata (prima una partita da 3 giornate, che non si può più fare)
+      if (num("Dominio Storico") !== "9 / 10" || riga("Dominio Storico").classList.contains("fatto")) no("«Dominio Storico» con 9 vittorie: " + num("Dominio Storico"));
+      if (!/Vinci 10 partite con una stagione passata/.test(riga("Dominio Storico").textContent)) no("la descrizione di «Dominio Storico»: " + riga("Dominio Storico").textContent);
+      S.stat.Paky.astafanta.vintePassate = 10; if (!C.trofeoFatto(P.SGNube.profilo(), righe.filter(function (t) { return t.nome === "Dominio Storico"; })[0])) no("«Dominio Storico» con 10 vittorie non è preso");
       if (!/Vinci 15 Mini Aste/.test(riga("Re della Serata III").textContent)) no("la descrizione di «Re della Serata III» non dice la soglia");
       if (num("Fantavoto Alieno III") !== "12,5 / 14") no("«Fantavoto Alieno III» col record 12,5: " + num("Fantavoto Alieno III"));
       var bisc = riga("Il Morso del Biscione"); if (!bisc || !bisc.classList.contains("fatto") || !/🐍/.test(bisc.querySelector(".tr-ico").textContent)) no("«Il Morso del Biscione» (gol con l'Inter) non è preso con la sua icona");

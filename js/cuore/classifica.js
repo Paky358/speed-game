@@ -101,7 +101,7 @@
   ];
   function sezAllenatori(id, nome, sotto, gioco) {
     return { id: id, nome: nome, sotto: sotto, gioco: gioco, si: function () { return !!(cuore.allenatori && cuore.allenatori.visibile()); },
-      disegna: function (corpo, qui) { cuore.allenatori.sezione(corpo, gioco, qui); }, ospite: function (corpo) { cuore.allenatori.sezioneOspite(corpo); },
+      disegna: function (corpo, qui) { cuore.allenatori.sezione(corpo, gioco, qui); }, ospite: function (corpo) { cuore.allenatori.sezioneOspite(corpo, gioco, function () { var torna = function () { schermataClassifica(id); }; cuore.salvaOspite(torna, torna); }); },
       tasto: { testo: "⚽ Gioca e sali", fai: function () { cuore.allenatori.apriGioco(gioco); } } };
   }
   function serveProfilo(icona, titolo, testo) {
@@ -136,17 +136,20 @@
     var fila = el("div", { class: "am-schede cl-sezioni", role: "group" }), corpi = {}, tasti = {}, mostrata = false;
     s._contenuto.appendChild(fila);
     if (prof) s._piede.appendChild(el("button", { class: "btn btn-primario cl-tasto", onclick: function () { if (ora.tasto) ora.tasto.fai(); } }));
+    else if (cuore.salvaOspite && cuore.allenatori && cuore.allenatori.puntiOspite()) s._piede.appendChild(el("button", { class: "btn btn-primario cl-salva-giu", text: "Salva il profilo", onclick: salva }));   // 👤 (27 dic 2026: negli Allenatori il tasto sta sotto la sua riga)
     else s._piede.appendChild(el("button", { class: "btn btn-primario", text: "👤 Crea / accedi al profilo", onclick: function () { cuore.schermataAccesso(function () { schermataClassifica(ora.id); }); } }));
     vedo.forEach(function (z) {
       tasti[z.id] = el("button", { class: "am-tab", onclick: function () { if (z !== ora) apri(z); } }, [ el("span", { text: z.nome }), el("small", { text: z.sotto }) ]);
       fila.appendChild(tasti[z.id]);
     });
+    function salva() { var torna = function () { schermataClassifica(ora.id); }; cuore.salvaOspite(torna, torna); }
     function apri(z) {   // si cambia solo il pezzo sotto; una sezione già aperta è ancora lì, senza ricaricarla
       if (corpi[ora.id]) corpi[ora.id].hidden = true;
       ora = z; ultimaSezione = z.id;
       vedo.forEach(function (y) { tasti[y.id].classList.toggle("attiva", y === z); tasti[y.id].setAttribute("aria-pressed", y === z ? "true" : "false"); });
       var t = s._piede.querySelector(".cl-tasto");
       if (t) { t.hidden = !z.tasto; if (z.tasto) t.textContent = z.tasto.testo; }
+      var sg = s._piede.querySelector(".cl-salva-giu"); if (sg) sg.hidden = !!z.gioco;
       var c = corpi[z.id];
       if (c) { c.hidden = false; return; }
       c = corpi[z.id] = el("div", { class: "cl-corpo cl-" + z.id }); s._contenuto.appendChild(c);

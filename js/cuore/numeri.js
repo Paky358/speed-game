@@ -8,7 +8,7 @@
      piano. Senza rete restano nel telefono e partono la volta dopo. Se qualcosa si rompe il gioco non se ne accorge.
    - NON contano: IL PAPPONE (un telefono che lo vede anche una volta non conta più), le prove (fuori da revelhouse.it
      e dal vecchio indirizzo), i browser comandati (prova.js) e i robot.
-   - La pagina «📊 Numeri» la vede solo IL PAPPONE (Profilo, sotto «🤖 I Bot»): la regola di Firebase la fa leggere
+   - La pagina «📊 Numeri» (js/numeri-pagina.js) la vede solo IL PAPPONE (Profilo, o revelhouse.it/#numeri): la regola di Firebase la fa leggere
      solo a il-pappone@sg.local. Le decisioni: docs/regole-comuni.md («📊 I numeri»).
    Pezzo del cuore (js/core.js): prende gli aiuti dal cuore («dal cuore») e gli lascia quello che usa («al cuore»).
    ========================================================= */
@@ -21,14 +21,17 @@
   var PEZZI = 4;         // il foglio del giorno è diviso in 4 (con tanta gente le scritture non si pestano i piedi)
   var OGNI = 600000;     // (20 dic: 10 minuti, non 3: Firebase gratis dura di più) al massimo un invio ogni 10 minuti (più quello quando l'app va in secondo piano)
   var K = "sg-numeri";
+  // 📊 (27 dic 2026) IL CRUSCOTTO: i conti nuovi stanno tutti dentro «m» (la regola di Firebase accetta già qualunque chiave lì).
+  // DAL = il primo giorno intero coi conti nuovi: l'imbuto e i ritorni per provenienza contano solo chi è arrivato da qui in poi
+  var DAL = "2026-12-28", PRIMO = "2026-12-13";   // (PRIMO = il primo giorno di tutti i numeri)
+  var IMBUTO_GIORNI = 28;   // (chi comincia, finisce o salva entro 28 giorni dall'arrivo; le code più vecchie di 40 giorni si buttano)
   var PROGETTO = "speed-game-33c5b", CHIAVE = "AIzaSyCxCbBMyn8Y_Xjfl2raDwGw-YmfgVeZj4g";   // (la chiave è pubblica per natura: è quella di nube.js)
   var SITI = /^(www\.)?revelhouse\.it$|^paky358\.github\.io$/i;
   var ROBOT = /googlebot|bingbot|yandex|baiduspider|duckduckbot|applebot|petalbot|ahrefs|semrush|mj12bot|crawl|spider|slurp|lighthouse|headless|inspectiontool|pagespeed|facebookexternalhit|bot\/|bot;|\bbot\b/i;
   var PROPRIETARIO = /^\s*il pappone\s*$/i;
 
   // ---- dal cuore ----
-  var el = cuore.el, schermata = cuore.schermata, mostra = cuore.mostra, cifre = cuore.cifre, giocoDa = cuore.giocoDa,
-      eProprietario = cuore.eProprietario;
+  var el = cuore.el, schermata = cuore.schermata, mostra = cuore.mostra, eProprietario = cuore.eProprietario;
 
   // ---- chi ha già usato l'app prima di questa versione: NON è nuovo (guardato appena il file si carica, prima che l'app scriva) ----
   var VECCHIO = (function () {
@@ -111,6 +114,66 @@
     var k = oggiSegni(); if (k[campo]) return;
     k[campo] = 1; conta(campo);
   }
+  // =========================================================
+  //  IL CRUSCOTTO (27 dic 2026): chi arriva → comincia → finisce → salva il profilo, sul giorno d'ARRIVO e per provenienza
+  //  m.i_<gruppo>_a / _c / _f / _p / _e / _r1 / _r7 = ha aperto l'app / cominciato / finito una partita / salvato un profilo nuovo /
+  //  entrato con un profilo che aveva già / tornato il giorno dopo / entro 7 giorni; m.ip_a / _r1 / _r7 = gli stessi, solo chi il
+  //  giorno dell'arrivo aveva il profilo (gli altri sono ospiti). Una volta sola per telefono: M.ic tiene i passi fatti.
+  // =========================================================
+  function dal() { var P = prova(); return (P && P.dal) || DAL; }
+  function gruppoDi(f) {
+    f = String(f || "");
+    if (!f) return "xx";                                    // (usava l'app prima dei numeri: non si sa)
+    if (f === "diretto") return "di";
+    if (/^(sala|comp|invito)$/.test(f)) return "am";        // (il link di un amico)
+    if (/^g[pa]_/.test(f)) return "gg";                     // (le pagine per Google)
+    var x = f.replace(/^(da|sito|app)_/, "");
+    if (/tiktok|^tt$|^tk$|musical_ly/.test(x)) return "tk";
+    if (/instagram|^ig$|^insta$/.test(x)) return "ig";
+    if (/youtu|^yt$/.test(x)) return "yt";
+    if (/^sito_/.test(f) && /google|bing|duckduckgo|ecosia|yahoo|qwant/.test(x)) return "gg";
+    return "al";
+  }
+  function coorte(passo) {
+    if (spento() || !M.p || M.p < dal() || distanza(M.p, giorno()) > IMBUTO_GIORNI) return;
+    if (!M.ic || typeof M.ic !== "object") M.ic = {};
+    if (M.ic[passo]) return;
+    M.ic[passo] = 1; conta("m.i_" + gruppoDi(M.f) + "_" + passo, M.p);
+  }
+  // il telefono ha un profilo: se è il giorno in cui è arrivato, nei ritorni sta tra i «profili» e non tra gli «ospiti»
+  function conProfilo() {
+    if (spento() || M.pd || !M.p || M.p < dal() || M.p !== giorno()) return;
+    M.pd = 1; conta("m.ip_a", M.p);
+  }
+  function oraRoma() {
+    try { return ("0" + (parseInt(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Rome", hour: "2-digit", hour12: false }).format(new Date()), 10) % 24)).slice(-2); }
+    catch (e) { return ("0" + new Date().getHours()).slice(-2); }
+  }
+  function installata() { try { return !!(navigator.standalone || (window.matchMedia && matchMedia("(display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui)").matches)); } catch (e) { return false; } }
+  function eTelefono() { try { return /android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent || "") || (navigator.maxTouchPoints > 1 && /macintosh/i.test(navigator.userAgent || "")); } catch (e) { return true; } }
+  // ⏱️ i minuti con l'app davanti (e toccata negli ultimi 5 minuti). Non fanno partire invii loro: viaggiano col primo che parte
+  // («M.mi» = minuti da mandare); solo quando l'app va in secondo piano con almeno 5 minuti da parte partono da soli
+  var toccata = 0, mezzi = 0;
+  function orologioMinuti() {
+    var tocco = function () { toccata = Date.now(); };
+    tocco();
+    ["pointerdown", "keydown"].forEach(function (e) { window.addEventListener(e, tocco, { passive: true, capture: true }); });
+    setInterval(function () {
+      try {
+        if (spento() || document.visibilityState === "hidden" || Date.now() - toccata > 300000) return;
+        if (++mezzi < 2) return;
+        mezzi = 0; oggiMinuti(); M.mi.n++;
+        if (adessoSu()) { var hh = oraRoma(); M.mi.h = M.mi.h || {}; M.mi.h[hh] = (M.mi.h[hh] || 0) + 1; }   // (🟢 i minuti di ogni ora: minuti ÷ 60 = quante persone insieme, in media)
+        salva();
+      } catch (e) {}
+    }, 30000);
+  }
+  function oggiMinuti() { var g = giorno(); if (!M.mi) M.mi = { g: g, n: 0 }; if (M.mi.g !== g) { minutiInCoda(); M.mi = { g: g, n: 0 }; } }
+  function minutiInCoda() {
+    if (!M.mi || !(M.mi.n > 0)) return;
+    var q = M.q[M.mi.g] = M.q[M.mi.g] || {}; q["m.min"] = (q["m.min"] || 0) + M.mi.n; M.mi.n = 0;
+    Object.keys(M.mi.h || {}).forEach(function (h) { q["m.mh_" + h] = (q["m.mh_" + h] || 0) + M.mi.h[h]; }); M.mi.h = null;
+  }
   function chiave(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 30); }
 
   // ---- mandare ----
@@ -142,6 +205,7 @@
       if (ePadrone()) return spegni();
       if (fine && negato && Date.now() - negato < 6 * 36e5) return;   // (la regola su Firebase manca: si tiene la coda)
       if (navigator.onLine === false && !prova()) return;
+      if (Object.keys(M.q).length || (fine && M.mi && M.mi.n >= 5)) minutiInCoda();
       var limite = piu(giorno(), -40);
       Object.keys(M.q).forEach(function (g) { if (g < limite || !Object.keys(M.q[g]).length) delete M.q[g]; });   // (più vecchi di 40 giorni: via)
       var giorni = Object.keys(M.q).sort().slice(0, 6);
@@ -181,7 +245,8 @@
         if (ok) {
           if (ePadrone()) return spegni();
           chiSo = true;
-          if (N && N.profilo && N.profilo()) unaVoltaOggi("ap");
+          if (N && N.profilo && N.profilo()) { unaVoltaOggi("ap"); conProfilo(); }
+          adessoParte();
           return programma();
         }
       } catch (e) {}
@@ -199,6 +264,11 @@
     try {
       var r = document.referrer ? new URL(document.referrer) : null;
       if (r && r.hostname && r.hostname !== location.hostname && !SITI.test(r.hostname)) return "sito_" + chiave(r.hostname.replace(/^www\./, ""));
+    } catch (e) {}
+    try {   // (27 dic 2026) senza segno né sito di partenza, ma la pagina è aperta dentro TikTok o Instagram
+      var ua = navigator.userAgent || "";
+      if (/tiktok|musical_ly|bytedance|trill/i.test(ua)) return "app_tiktok";
+      if (/instagram/i.test(ua)) return "app_instagram";
     } catch (e) {}
     return "diretto";
   }
@@ -225,7 +295,7 @@
       if (ePadrone()) return spegni();
       if (M.no || !M.c) return;
       giornoNuovo(fonteDi(lp, da));
-      aspettaChi();
+      aspettaChi(); orologioMinuti();
       document.addEventListener("visibilitychange", function () {
         if (document.visibilityState === "hidden") manda(true);
         else giornoNuovo(null);   // (l'app rimasta aperta oltre la mezzanotte)
@@ -241,45 +311,57 @@
       if (VECCHIO) M.o = 1;
       else { M.p = oggi; M.f = fonte || "diretto"; conta("n"); conta("f." + M.f); }
     }
-    if (!M.ia) { M.ia = 1; if (!M.o) conta("ia"); }   // (la prima volta che apre l'app: magari era arrivato da una pagina per Google)
+    if (!M.ia) { M.ia = 1; if (!M.o) { conta("ia"); coorte("a"); } }   // (la prima volta che apre l'app: magari era arrivato da una pagina per Google)
     if (M.p && M.u && M.u !== oggi) {
       var d = distanza(M.p, oggi);
-      if (d === 1 && !M.r1) { M.r1 = 1; conta("r1", M.p); }
-      if (d >= 1 && d <= 7 && !M.r7) { M.r7 = 1; conta("r7", M.p); }
+      if (d === 1 && !M.r1) { M.r1 = 1; conta("r1", M.p); ritorno("r1"); }
+      if (d >= 1 && d <= 7 && !M.r7) { M.r7 = 1; conta("r7", M.p); ritorno("r7"); }
       if (d >= 1 && d <= 28 && !M.r28) { M.r28 = 1; conta("r28", M.p); }
     }
     M.u = oggi;
+    var primaVolta = !oggiSegni().a;
     unaVoltaOggi("a");
+    if (primaVolta) {   // (una volta al giorno, insieme ad «a»: nessun invio in più)
+      conta("m.da_" + gruppoDi(M.f)); conta(eTelefono() ? "m.d_t" : "m.d_c"); if (installata()) conta("m.d_i");
+    }
+    if (fonte || primaVolta) unaVoltaOggi("m.h_" + oraRoma());   // (a che ora aprono: una volta per ora a testa)
     salva();
   }
+  function ritorno(c) { coorte(c); if (M.pd && M.p >= dal()) conta("m.ip_" + c, M.p); }
 
   // ---- il muro del profilo ----
   function muro() { try { if (spento() || M.mv) return; M.mv = 1; conta("m.v"); } catch (e) {} }
   // 👤 (21 dic 2026) l'ospite: ha toccato «Gioca» col nome (m.o), poi ha salvato il profilo (m.s). Una volta per telefono
-  function ospite(cosa) { try { if (spento()) return; if (cosa === "salva") { if (M.os) return; M.os = 1; conta("m.s"); } else { if (M.oo) return; M.oo = 1; conta("m.o"); } } catch (e) {} }
+  // (27 dic 2026) «apre» + da dove (home, profilo, podio, avviso…): ha aperto la schermata per salvarlo; se poi lo salva conta per quel punto
+  var daDove = null;
+  function ospite(cosa, dove) { try { if (spento()) return; if (cosa === "apre") { daDove = chiave(dove).slice(0, 12) || "altro"; unaVoltaOggi("m.sa_" + daDove); return; } if (cosa === "salva" && daDove) { conta("m.sd_" + daDove); daDove = null; } if (cosa === "salva") { if (M.os) return; M.os = 1; conta("m.s"); } else { if (M.oo) return; M.oo = 1; conta("m.o"); } } catch (e) {} }
   function avvolgi(nome, campo) {
     var N = window.SGNube; if (!N || typeof N[nome] !== "function" || N[nome].__nu) return;
     var f = N[nome];
     N[nome] = function () {
       var r = f.apply(this, arguments);
-      try { if (r && typeof r.then === "function") r.then(function () { try { if (!spento() && M.mv && !M.mr) { M.mr = 1; conta(campo); } } catch (e) {} }, function () {}); } catch (e) {}
+      try { if (r && typeof r.then === "function") r.then(function () { try { if (!spento() && M.mv && !M.mr) { M.mr = 1; conta(campo); } if (!spento() && !ePadrone()) { if (campo === "m.f") coorte("p"); else if (!(M.ic && M.ic.p)) coorte("e"); conProfilo(); } } catch (e) {} }, function () {}); } catch (e) {}
       return r;
     };
     N[nome].__nu = 1;
   }
 
   // ---- le partite ----
-  // ctx: la partita aperta su questo telefono { g gioco, m modo "o" online / "l" stesso telefono / "b" Bot, cod la stanza, f0 }
+  // ctx: la partita aperta su questo telefono { g gioco, m modo "o" online / "t" Trova la partita / "l" stesso telefono / "b" Bot, cod la stanza, f0 }
   var ctx = null;
-  function modoDi(imp, online) { if (online) return "o"; var m = String((imp && imp.modo) || ""); return /^bot/.test(m) ? "b" : "l"; }
+  function modoDi(imp, online) { if (online) return "o"; var m = String((imp && imp.modo) || ""); if (m === "trova") return "t"; return /^bot/.test(m) ? "b" : "l"; }
+  function inRete() { return !!ctx && (ctx.m === "o" || ctx.m === "t"); }   // (🔎 27 dic 2026: «Trova la partita» finiva tra «stesso telefono»)
+  // ha cominciato / finito: per gioco come sempre, più quante persone giocano in ogni modo (m.q_o, m.q_t, m.q_l, m.q_b; m.q_x = in tutto) e l'imbuto
+  function comincia() { unaVoltaOggi("g." + ctx.g + "_" + ctx.m + "_c"); unaVoltaOggi("m.q_" + ctx.m); unaVoltaOggi("m.q_x"); coorte("c"); }
+  function finisce() { comincia(); unaVoltaOggi("g." + ctx.g + "_" + ctx.m + "_f"); coorte("f"); }
   function apre(gid, imp, o) {
     try {
       o = o || {};
       if (spento() || !gid) { ctx = null; return; }
       if (o.guarda) { ctx = null; return; }   // (chi guarda soltanto non gioca)
       ctx = { g: chiave(gid), m: modoDi(imp, o.online), cod: o.stanza ? String(o.stanza).toUpperCase() : null, f0: 0 };
-      if (ctx.m === "o") unaVoltaOggi("g." + ctx.g + "_o_s");   // (entrato nella saletta: la partita comincia dopo)
-      else unaVoltaOggi("g." + ctx.g + "_" + ctx.m + "_c");
+      if (inRete()) unaVoltaOggi("g." + ctx.g + "_" + ctx.m + "_s");   // (entrato nella saletta, o cerca una partita: comincia dopo)
+      else comincia();
     } catch (e) {}
   }
   function stanza(cod) {
@@ -292,10 +374,10 @@
   // la fase di una partita online (dalla saletta si gioca davvero: «cominciata», una volta sola anche ricaricando)
   function fase(gid, cod, f) {
     try {
-      if (spento() || !ctx || ctx.m !== "o" || !cod || ctx.g !== chiave(gid)) return;
+      if (spento() || !inRete() || !cod || ctx.g !== chiave(gid)) return;
       cod = String(cod).toUpperCase(); if (!ctx.cod) ctx.cod = cod;
       var st = stanza(cod); st.vf = 1;
-      if (f === "gioco" && !st.s) { st.s = 1; salva(); unaVoltaOggi("g." + ctx.g + "_o_c"); }
+      if (f === "gioco" && !st.s) { st.s = 1; salva(); comincia(); }
       else if (f === "lobby" && st.s) { st.s = 0; salva(); }
     } catch (e) {}
   }
@@ -304,7 +386,7 @@
     try {
       if (spento() || !ctx || ctx.g !== chiave(gid)) return;
       var ora = Date.now();
-      if (ctx.m === "o") {
+      if (inRete()) {
         if (soloSeCi) {   // (chi entra: solo se nella classifica c'è il mio nome)
           var mio = cod && cuore.nomeStanza ? cuore.nomeStanza(cod) : "";
           if (mio && !(classifica || []).some(function (r) { return r && !r.bot && cuore.stessoNome(r.nome, mio); })) return;
@@ -312,15 +394,13 @@
         var C = String(cod || ctx.cod || "?").toUpperCase(), st = stanza(C);
         if (!(st.s || (!st.vf && ora - (st.f0 || 0) > 60000))) return;   // (la stessa partita detta di nuovo, anche dopo una ricarica)
         st.s = 0; st.f0 = ora; salva();
-        unaVoltaOggi("g." + ctx.g + "_o_c");
-        unaVoltaOggi("g." + ctx.g + "_o_f");
-        if (!cod) conta("g." + ctx.g + "_o_n");   // (le partite le conta chi le tiene)
+        finisce();
+        if (!cod) conta("g." + ctx.g + "_" + ctx.m + "_n");   // (le partite le conta chi le tiene)
         if (!M.eo) { M.eo = 1; conta("eo"); }
       } else {
         if (ora - (ctx.f0 || 0) < 15000) return;   // (risultato + fine della stessa partita)
         ctx.f0 = ora;
-        unaVoltaOggi("g." + ctx.g + "_" + ctx.m + "_c");
-        unaVoltaOggi("g." + ctx.g + "_" + ctx.m + "_f");
+        finisce();
         conta("g." + ctx.g + "_" + ctx.m + "_n");
       }
       if (!M.e1) { M.e1 = 1; conta("e1"); }
@@ -337,170 +417,87 @@
   }
 
   // =========================================================
-  //  📊 LA PAGINA DEI NUMERI (solo IL PAPPONE)
+  //  🟢 ADESSO (27 dic 2026, il proprietario: «quante persone online ci sono in ogni momento»). SPENTO finché ADESSO è vuoto.
+  //  Una bacheca a parte (Firebase Realtime Database: non consuma i salvataggi di profili e punti): ogni telefono con l'app davanti ci
+  //  lascia un biglietto { t ora del server, s dove sta, g gioco, m modo, v tavolo } sotto un numero a caso, nuovo a ogni apertura e mai
+  //  salvato; lo rinnova ogni 90 secondi, lo cambia quando comincia una partita e lo toglie quando l'app va in secondo piano. Niente
+  //  nomi, niente codici del telefono. Un biglietto fermo da più di 200 secondi non conta. Li legge solo IL PAPPONE.
+  //  Regola da incollare, costi e accensione: docs/regole-comuni.md («🟢 Adesso»).
   // =========================================================
-  var LETTI = null;   // { t, docs: { giorno: {somma dei 4 pezzi} } } (per un minuto non si rilegge)
-  function somma(a, b) {
-    Object.keys(b || {}).forEach(function (k) {
-      var v = b[k];
-      if (v && typeof v === "object") somma(a[k] = a[k] || {}, v);
-      else if (typeof v === "number") a[k] = (a[k] || 0) + v;
-    });
-    return a;
+  var ADESSO = "";   // l'indirizzo della bacheca, es. "https://speed-game-33c5b-default-rtdb.europe-west1.firebasedatabase.app"; "" = spento
+  var ADESSO_OGNI = 90000;
+  var AD = { id: "", ult: "", t: 0, no: 0, dentro: false };
+  function adessoSu() { var P = prova(); return !!((P && P.adesso) || ADESSO); }
+  function siglaTavolo(cod) { var h = 2166136261; String(cod).split("").forEach(function (c) { h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; }); return h.toString(36).slice(0, 6); }
+  // dove sta questo telefono: s = "app" (gira nell'app) / "sala" (saletta o Sala) / "cerca" (Trova la partita, si aspetta) / "gioco"
+  function doveSono() {
+    var P = cuore.partitaCorrente, dentro = !!(P && P.viva && P.viva() && P.vista && document.body.contains(P.vista));
+    if (dentro && ctx) {
+      var st = (ctx.cod && M.st[ctx.cod]) || {}, via = !inRete() || !!st.s || (ctx.m === "t" && !!st.f0), o = { s: via ? "gioco" : ctx.m === "t" ? "cerca" : "sala", g: ctx.g, m: ctx.m };
+      if (via && ctx.m === "t" && ctx.cod) o.v = siglaTavolo(ctx.cod);   // (chi ha la stessa sigla sta allo stesso tavolo: la stanza non si legge)
+      return o;
+    }
+    return { s: cuore.sala || cuore.salaG ? "sala" : "app" };
   }
-  function leggi(giorni) {
-    if (LETTI && Date.now() - LETTI.t < 60000) return Promise.resolve(LETTI.docs);
-    var oggi = giorno(), da = piu(oggi, -(giorni - 1));
+  function biglietto(metodo, dati) {
     var P = prova();
-    var q = P && P.leggi ? Promise.resolve(P.leggi(da, oggi)) : (function () {
-      var db = firebase.firestore(), id = firebase.firestore.FieldPath.documentId();
-      return db.collection("numeri").where(id, ">=", da + "_0").where(id, "<=", oggi + "_9").get()
-        .then(function (s) { var l = []; s.forEach(function (d) { l.push({ id: d.id, dati: d.data() }); }); return l; });
-    })();
-    return q.then(function (lista) {
-      var docs = {};
-      (lista || []).forEach(function (x) { var g = String(x.id).split("_")[0]; docs[g] = somma(docs[g] || {}, x.dati); });
-      LETTI = { t: Date.now(), docs: docs };
-      return docs;
-    });
+    if (P && P.adesso) { P.adesso(metodo, AD.id, dati); return; }
+    var corpo = null; if (dati) { dati.t = { ".sv": "timestamp" }; corpo = JSON.stringify(dati); }
+    fetch(ADESSO + "/adesso/" + AD.id + ".json?" + (metodo === "PUT" ? "print=silent&" : "") + "x-http-method-override=" + metodo,
+      { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, credentials: "omit", keepalive: true, body: corpo })
+      .then(function (r) { AD.no = r.ok ? 0 : AD.no + 1; }, function () {});
   }
-  function nomeGioco(id) { var g = giocoDa && giocoDa(id); return g ? (g.icona || "🎲") + " " + g.nome : id; }
-  function nomeFonte(k) {
-    if (k === "diretto") return "🏠 Diretto (prima pagina, app installata)";
-    if (k === "sala") return "🔗 Invito alla Sala";
-    if (k === "comp") return "📌 Link di una Compagnia";
-    if (k === "invito") return "🔗 Invito a una partita";
-    if (/^gp_/.test(k)) return "🔎 Google · pagina «" + k.slice(3).replace(/_/g, "-") + "»";
-    if (/^ga_/.test(k)) return "🔎 Google · " + nomeGioco(k.slice(3));
-    if (/^da_/.test(k)) return "🏷️ Segno «" + k.slice(3) + "»";
-    if (/^sito_/.test(k)) return "🌍 " + k.slice(5).replace(/_/g, ".");
-    return k;
+  function adessoGiro() {
+    try {
+      if (!chiSo || spento() || AD.no >= 3) return;   // (tre rifiuti di fila: le righe non ci sono, si smette fino alla prossima apertura)
+      var d = doveSono(), ora = Date.now();
+      if (document.visibilityState === "hidden" || ora - toccata > (d.s === "gioco" ? 1200000 : 600000)) return adessoVia();
+      var k = JSON.stringify(d);
+      if (AD.dentro && k === AD.ult && ora - AD.t < ADESSO_OGNI) return;
+      if (AD.dentro && ora - AD.t < 4000) return;   // (mai a raffica)
+      AD.dentro = true; AD.ult = k; AD.t = ora; biglietto("PUT", d);
+    } catch (e) {}
   }
-  function perc(a, b) { return b ? Math.round(a * 100 / b) + "%" : "—"; }
+  function adessoVia() { if (!AD.dentro) return; AD.dentro = false; AD.ult = ""; try { biglietto("DELETE", null); } catch (e) {} }
+  function adessoParte() {
+    if (!adessoSu() || AD.id) return;
+    for (var i = 0; i < 16; i++) AD.id += "abcdefghijkmnpqrstuvwxyz23456789".charAt(Math.floor(Math.random() * 32));
+    setInterval(adessoGiro, 3000); adessoGiro();
+    window.addEventListener("pagehide", adessoVia);
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") adessoVia(); else { toccata = Date.now(); adessoGiro(); } });
+  }
+
+  // =========================================================
+  //  📊 LA PAGINA DEI NUMERI (solo IL PAPPONE): sta in js/numeri-pagina.js, il pezzo «numeri» che scarica solo lui
+  // =========================================================
   function schermataNumeri(indietro) {
-    var s = schermata({ icona: "📊", titolo: "Numeri", sotto: "Solo tu li vedi", indietro: indietro });
-    s.classList.add("nu-pagina");
-    var c = s._contenuto, scelta = 1;
-    var schede = el("div", { class: "nu-schede", role: "tablist" });
-    var corpo = el("div", { class: "nu-corpo" }, [ el("p", { class: "modulo-nota", text: "Un attimo…" }) ]);
-    [[1, "Oggi"], [7, "7 giorni"], [28, "28 giorni"]].forEach(function (x) {
-      schede.appendChild(el("button", { class: "nu-scheda" + (x[0] === scelta ? " on" : ""), type: "button", "data-n": String(x[0]), text: x[1], onclick: function () {
-        scelta = x[0]; [].forEach.call(schede.children, function (b) { b.classList.toggle("on", b.getAttribute("data-n") === String(scelta)); });
-        disegna();
-      } }));
-    });
-    c.appendChild(schede); c.appendChild(corpo);
-    var docs = null;
-    function riquadro(titolo, righe, testa) {
-      var t = el("table", { class: "nu-tab" });
-      if (testa) t.appendChild(el("tr", null, testa.map(function (x, i) { return el("th", { text: x, class: i ? "n" : "" }); })));
-      righe.forEach(function (r) { t.appendChild(el("tr", { class: r.cls || "" }, r.c.map(function (x, i) { return el("td", { text: typeof x === "number" ? cifre(x) : String(x), class: i ? "n" : "" }); }))); });
-      return el("div", { class: "nu-box" }, [ el("b", { class: "nu-tit", text: titolo }), t ]);
-    }
-    function disegna() {
-      corpo.innerHTML = "";
-      if (!docs) return;
-      var oggi = giorno(), X = {};
-      for (var i = 0; i < scelta; i++) somma(X, docs[piu(oggi, -i)] || {});
-      var k = CAMPIONE > 1 ? CAMPIONE : 1, n = function (v) { return Math.round((v || 0) * k); };
-      var m = X.m || {}, a = n(X.a), ia = n(X.ia);
-      corpo.appendChild(riquadro("👥 Persone", [
-        { c: ["Nuovi arrivati (sito o app)", n(X.n)] },
-        { c: ["Hanno aperto l'app la prima volta", ia] },
-        { c: [scelta === 1 ? "Nell'app oggi" : "Presenze nell'app (una al giorno a testa)", a] },
-        { c: ["… di cui tornati (non nuovi)", Math.max(0, a - ia)] },
-        { c: ["… di cui col profilo", n(X.ap)] }
-      ]));
-      var fermi = Math.max(0, n(m.v) - n(m.f) - n(m.e) - n(m.o) + n(m.s));   // (chi salva da ospite è già tra «Profilo fatto»)
-      corpo.appendChild(riquadro("🚪 Il profilo al primo ingresso", [
-        { c: ["L'hanno visto", n(m.v)] },
-        { c: ["Profilo fatto", n(m.f)] },
-        { c: ["Entrati col profilo che avevano", n(m.e)] },
-        { c: ["Giocano da ospiti (solo il nome)", n(m.o)] },
-        { c: ["… ospiti che poi salvano il profilo", n(m.s)] },
-        { c: ["Fermi lì (non sono entrati)", fermi], cls: fermi ? "male" : "" }
-      ]));
-      var f = X.f || {}, fk = Object.keys(f).sort(function (x, y) { return f[y] - f[x]; });
-      corpo.appendChild(riquadro("🧭 Da dove arrivano i nuovi", fk.length ? fk.map(function (x) { return { c: [nomeFonte(x), n(f[x])] }; }) : [ { c: ["Ancora nessuno", ""] } ]));
-      var g = X.g || {}, giochi = {};
-      Object.keys(g).forEach(function (x) { var p = x.split("_"), t = p.pop(), mo = p.pop(), id = p.join("_"); (giochi[id] = giochi[id] || {})[mo + t] = g[x]; });
-      var ids = Object.keys(giochi).sort(function (x, y) {
-        var tx = 0, ty = 0; ["o", "l", "b"].forEach(function (mo) { tx += (giochi[x][mo + "c"] || 0) + (giochi[x][mo + "s"] || 0); ty += (giochi[y][mo + "c"] || 0) + (giochi[y][mo + "s"] || 0); });
-        return ty - tx;
-      });
-      var cel = function (G, mo) { var cc = n(G[mo + "c"]), ff = n(G[mo + "f"]); return cc || ff ? cifre(cc) + " → " + cifre(ff) : "·"; };
-      corpo.appendChild(riquadro("🎮 Partite: persone che cominciano → finiscono", ids.length ? ids.map(function (id) { var G = giochi[id]; return { c: [nomeGioco(id), cel(G, "o"), cel(G, "l"), cel(G, "b")] }; }) : [ { c: ["Ancora nessuna", "", "", ""] } ], ["Gioco", "🌐", "📱", "🤖"]));
-      ids.forEach(function (id) {   // 🎡 fin dove arrivano nei giochi a manche
-        var G = giochi[id], qui = function (t) { return ["o", "l", "b"].map(function (mo) { return n(G[mo + t]); }); };
-        if (!["o", "l", "b"].some(function (mo) { return G[mo + "m1"]; })) return;
-        corpo.appendChild(riquadro(nomeGioco(id) + ": fin dove arrivano", [ { c: ["Cominciano"].concat(qui("c")) } ].concat([1, 2, 3, 4, 5].map(function (q) {
-          return { c: [q < 5 ? "Finiscono la manche " + q : "Dalla quinta in poi"].concat(qui("m" + q)) }; }), [ { c: ["Arrivano alla classifica"].concat(qui("f")) } ]), ["Persone", "🌐", "📱", "🤖"]));
-      });
-      var pf = 0, po = 0, sal = 0, oc = 0;
-      ids.forEach(function (id) { var G = giochi[id]; pf += (G.on || 0) + (G.ln || 0) + (G.bn || 0); po += G.on || 0; sal += G.os || 0; oc += G.oc || 0; });
-      corpo.appendChild(riquadro("🏁 Partite finite e prime volte", [
-        { c: ["Partite finite (tutte)", n(pf)] },
-        { c: ["… di cui online", n(po)] },
-        { c: ["Entrati in una saletta online", n(sal)] },
-        { c: ["… e la partita è cominciata", n(oc)] },
-        { c: ["Hanno finito la loro PRIMA partita", n(X.e1)] },
-        { c: ["Hanno finito la loro prima partita ONLINE", n(X.eo)] }
-      ]));
-      // tornano? (per giorno di arrivo: si contano solo i giorni che hanno avuto il tempo di tornare)
-      var rit = function (campo, dal, al) { var nn = 0, rr = 0; for (var d = dal; d <= al; d++) { var D = docs[piu(oggi, -d)] || {}; nn += D.n || 0; rr += D[campo] || 0; } return [rr, nn]; };
-      var r1 = rit("r1", 1, 28), r7 = rit("r7", 7, 34), r28 = rit("r28", 28, 55);
-      corpo.appendChild(riquadro("🔁 Tornano?", [
-        { c: ["Il giorno dopo", r1[1] ? cifre(n(r1[0])) + " su " + cifre(n(r1[1])) + " · " + perc(r1[0], r1[1]) : "ancora pochi dati"] },
-        { c: ["Entro 7 giorni", r7[1] ? cifre(n(r7[0])) + " su " + cifre(n(r7[1])) + " · " + perc(r7[0], r7[1]) : "ancora pochi dati"] },
-        { c: ["Entro 28 giorni", r28[1] ? cifre(n(r28[0])) + " su " + cifre(n(r28[1])) + " · " + perc(r28[0], r28[1]) : "ancora pochi dati"] }
-      ]));
-      var tp = {};   // 🔎 «Trova la partita» della Mini Asta (19 dic 2026; dal 21 dic in m.tp_…, la regola di Firebase non vuole «tp»)
-      Object.keys(X.tp || {}).forEach(function (x) { tp[x] = (tp[x] || 0) + X.tp[x]; });
-      Object.keys(X.m || {}).forEach(function (x) { if (/^tp_/.test(x)) tp[x.slice(3)] = (tp[x.slice(3)] || 0) + X.m[x]; });
-      if (Object.keys(tp).length) {
-        var via = [1, 2, 3, 4].map(function (q) { return n(tp["via_" + q]); });
-        corpo.appendChild(riquadro("🔎 Trova la partita", [
-          { c: ["Ricerche", n(tp.cerca)] },
-          { c: ["Persone diverse che cercano (una al giorno)", n(tp.utenti)] },
-          { c: ["Partite partite: 1 · 2 · 3 · 4 persone vere", via.map(cifre).join(" · ")] },
-          { c: ["Finite", n(tp.fine)] },
-          { c: ["«🔎 Un'altra partita» alla fine", n(tp.altra)] },
-          { c: ["Usciti prima del via", n(tp.annulla)] },
-          { c: ["Usciti a metà partita", n(tp.esce)] },
-          { c: ["Entrati al posto di un Bot", n(tp.posto_bot)] },
-          { c: ["Due tavoli uniti in uno", n(tp.unione)] },
-          { c: ["Senza rete: coi Bot sul telefono", n(tp.senza_rete)] }
-        ]));
-      }
-      var pg = X.pg || {}, pk = Object.keys(pg).sort(function (x, y) { return pg[y] - pg[x]; });
-      if (pk.length) corpo.appendChild(riquadro("🔎 Pagine per Google lette (una al giorno a testa)", pk.map(function (x) { return { c: ["«" + x.replace(/_/g, "-") + "»", n(pg[x])] }; })));
-      // giorno per giorno: gli ultimi 14
-      var righe = [];
-      for (var d = 0; d < 14; d++) {
-        var D = docs[piu(oggi, -d)] || {}, pfD = 0;
-        Object.keys(D.g || {}).forEach(function (x) { if (/_[olb]_n$/.test(x)) pfD += D.g[x]; });
-        var gg = piu(oggi, -d).split("-");
-        righe.push({ c: [d === 0 ? "oggi" : d === 1 ? "ieri" : +gg[2] + "/" + +gg[1], n(D.n), n(D.a), n((D.m || {}).f), n(pfD)] });
-      }
-      corpo.appendChild(riquadro("📅 Giorno per giorno", righe, ["Giorno", "Nuovi", "Nell'app", "Profili", "Partite"]));
-      corpo.appendChild(el("p", { class: "modulo-nota", text: "Contano tutti tranne te, le prove e i robot. Niente nomi: solo dei «+1» per giorno." + (CAMPIONE > 1 ? " Si conta 1 telefono su " + CAMPIONE + ": i numeri sono già moltiplicati." : "") }));
-    }
-    leggi(56).then(function (d) { docs = d; disegna(); }, function (e) {
-      corpo.innerHTML = "";
-      var negata = e && /permission/i.test(String(e.code || e.message || ""));
-      corpo.appendChild(el("p", { class: "modulo-nota", text: negata ? "Firebase non fa leggere i numeri: manca la regola «numeri» (vedi docs/regole-comuni.md, «📊 I numeri»)." : "Non riesco a leggere i numeri: controlla la rete e riprova." }));
-    });
-    mostra(s);
+    if (cuore.numeriPagina) return cuore.numeriPagina(indietro);
+    var s = schermata({ icona: "📊", titolo: "Numeri", sotto: "Un attimo…", indietro: indietro }); mostra(s);
+    cuore.caricaPezzo("numeri").then(function () { if (s.isConnected) cuore.numeriPagina(indietro); }, function () { if (s.isConnected) s._contenuto.appendChild(el("p", { class: "modulo-nota", text: "La pagina non arriva: controlla la rete e riprova." })); });
+  }
+  // revelhouse.it/#numeri: la apre da sola (per tenerla aperta sul computer); ricaricando la pagina resta lì finché non si tocca ‹
+  var K_PAG = "sg-numeri-pag", VOGLIO = false;
+  try { VOGLIO = /^#numeri$/i.test(location.hash) || sessionStorage.getItem(K_PAG) === "1"; } catch (e) {}
+  function apriDaSola() {
+    if (!VOGLIO) return;
+    var t0 = Date.now();
+    (function guarda() {
+      try {
+        if (eProprietario && eProprietario() && document.querySelector(".home")) { VOGLIO = false; return schermataNumeri(function () { cuore.tornaHome(); }); }
+      } catch (e) {}
+      if (Date.now() - t0 < 30000) setTimeout(guarda, 300); else VOGLIO = false;
+    })();
   }
 
   // ---- all'avvio del file ----
   if (NUMERI) try {
+    apriDaSola();
     avvolgi("crea", "m.f"); avvolgi("accedi", "m.e");
     if (window.SGNube && SGNube.onCambio) SGNube.onCambio(function () {
       try {
         if (!puoi()) return;
         if (ePadrone()) return spegni();
-        if (chiSo && SGNube.profilo && SGNube.profilo()) unaVoltaOggi("ap");
+        if (chiSo && SGNube.profilo && SGNube.profilo()) { unaVoltaOggi("ap"); conProfilo(); }
       } catch (e) {}
     });
   } catch (e) {}
@@ -519,6 +516,10 @@
   // tp_senza_rete, tp_annulla. Solo «+1», come gli altri (nel foglio del giorno sotto «tp»: la pagina li mostra nel riquadro «🔎 Trova la partita»)
   cuore.numeriTrova = NUMERI ? function (campo, una) { var m = /^tp_([a-z0-9_]{1,20})$/.exec(String(campo)); if (!m) return; if (una) unaVoltaOggi("m.tp_" + m[1]); else conta("m.tp_" + m[1]); } : function () {};
   cuore.schermataNumeri = schermataNumeri;
+  // (per la pagina: gli aiuti che servono anche a lei)
+  cuore.numeriAiuti = { prova: prova, giorno: giorno, msDi: msDi, piu: piu, dal: dal, gruppoDi: gruppoDi, oraRoma: oraRoma, siglaTavolo: siglaTavolo, adessoSu: adessoSu,
+    PRIMO: PRIMO, CAMPIONE: CAMPIONE, IMBUTO_GIORNI: IMBUTO_GIORNI, K_PAG: K_PAG, adesso: function () { return ADESSO; } };
   // (le prove: la memoria e il giorno)
-  window.SGNumeri = { acceso: function () { return NUMERI; }, memoria: function () { carica(); return JSON.parse(JSON.stringify(M)); }, giorno: giorno, manda: function () { manda(false); }, _ctx: function () { return ctx; } };
+  window.SGNumeri = { acceso: function () { return NUMERI; }, memoria: function () { carica(); return JSON.parse(JSON.stringify(M)); }, giorno: giorno, manda: function (fine) { manda(!!fine); }, _ctx: function () { return ctx; },
+    _gruppo: gruppoDi, _scorda: function () { if (cuore.numeriScorda) cuore.numeriScorda(); }, _minuti: function (n) { oggiMinuti(); M.mi.n += n; salva(); }, _dove: doveSono, _giro: adessoGiro };
 })();

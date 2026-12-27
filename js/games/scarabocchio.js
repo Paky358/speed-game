@@ -501,7 +501,7 @@
   var BONUS_DIS_MOLTI = 1.5;                                   // da 6 giocatori in su chi disegna prende una volta e mezza la sua parte
   var MEM_USCITE = "sg-scara-uscite", MEM_GIORNI = 30;         // le parole uscite (anche solo proposte) si ricordano 30 giorni sul telefono di chi tiene la partita
   var BONUS_PRIMO = 10;                                        // a chi indovina per primo
-  var MATITA = "carte/asta-faccine/matita.webp?v=2";   // la matita che firma il nome di chi disegna
+  var MATITA = "carte/scarabocchio/matita-firma.webp";   // la matita che firma il nome di chi disegna
   var INIZIO_MS = 1800;   // (23 dic 2026) «Alessio disegna» sul foglio a inizio turno: il tempo del turno parte dopo
   var SCELTA_MS = 12000, PUNTI_MS = 4000, MAX_CHAT = 40;   // (13 dic 2026: i punti del turno 4 secondi, prima 6; le parole si scelgono tutti insieme a inizio giro)
   var FUOCO = 1.5;                                             // 🔥 la parola difficile vale la metà in più, a chi indovina e a chi disegna (13 dic 2026)

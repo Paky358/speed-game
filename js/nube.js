@@ -42,7 +42,7 @@
   // solo nome, senza profilo su Firebase. Tutto resta su questo telefono (localStorage «sg-ospite»): un id fisso, il nome, e quello
   // che guadagna giocando (livello, XP, Speed Coins dei livelli, le statistiche dei giochi). Quando salva il profilo (crea, con la
   // password) queste cose entrano nel profilo nuovo con UNA scrittura sola, poi l'ospite si cancella. Finché è ospite niente si
-  // scrive su Firebase e non è nelle classifiche (Firebase gratis regge di più). Con un profilo dentro l'ospite non c'è mai.
+  // scrive su Firebase e non è nelle classifiche che vedono gli altri; dal 27 dic 2026 tiene anche i punti da allenatore (js/cuore/allenatori.js) (Firebase gratis regge di più). Con un profilo dentro l'ospite non c'è mai.
   var K_OSPITE = "sg-ospite";
   function ospite() {
     if (utente || profilo) return null;
@@ -67,6 +67,7 @@
     if (o.xpGiorno) q.xpGiorno = String(o.xpGiorno).slice(0, 12);
     if (+o.coins > MONETE_START) q.coins = Math.round(+o.coins);
     if (o.giocato && typeof o.giocato === "object") q.giocato = o.giocato;
+    try { var al = o.allenatori && window.SGAllenatori && SGAllenatori.perProfilo(o.allenatori); if (al) q.allenatori = al; } catch (e) {}   // 🏆 i punti da allenatore del mese
     return q;
   }
   function getNested(o, path) { var p = path.split("."); for (var i = 0; i < p.length; i++) { if (o == null) return undefined; o = o[p[i]]; } return o; }
@@ -225,7 +226,7 @@
         var ref = db.collection("profili").doc(cred.user.uid), pO = conOspite(p, osp);
         // 👤 con quello che l'ospite ha guadagnato; se Firebase lo rifiutasse, il profilo nasce lo stesso (come prima)
         return ref.set(pO).then(function () { return pO; }, function (e) { if (pO === p) throw e; return ref.set(p).then(function () { return p; }); })
-          .then(function (fatto) { if (osp) togliOspite(); profilo = conGettone(fatto); notifica(); return fatto; });
+          .then(function (fatto) { if (osp) togliOspite(); profilo = conGettone(fatto); notifica(); if (osp && fatto.allenatori) try { SGAllenatori.entra(); } catch (e) {} return fatto; });   // (🏆 entra: coi suoi punti nella classifica di tutti)
       });
     },
     // 👤 l'ospite (vedi sopra): ospite() = { id, nome, … } o null; diventaOspite(nome) lo crea (o gli cambia il nome); lasciaOspite() lo cancella
@@ -433,6 +434,8 @@
     },
     // 🏆 (19 dic 2026) la Classifica degli allenatori (js/cuore/allenatori.js): allenatori.<gioco> = { m, p, n, s, u: [testi], x }
     salvaAllenatori: function (gioco, dati) {
+      var osp = !profilo && ospite();   // 👤 l'ospite: i punti sul telefono (passano nel profilo quando lo salva)
+      if (osp) { osp.allenatori = osp.allenatori || {}; osp.allenatori[gioco] = dati; salvaOspite(osp); return Promise.resolve(); }
       if (!auth || !utente || !profilo) return Promise.resolve();
       profilo.allenatori = profilo.allenatori || {}; profilo.allenatori[gioco] = dati;
       var patch = {}; patch["allenatori." + gioco] = dati;

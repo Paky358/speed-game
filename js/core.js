@@ -275,7 +275,8 @@
       tab("profilo", "Profilo", function () { cuore.schermataAccesso(schermataHome); }, "ms-io", [
         io && io.omino && window.SGOmino ? el("span", { class: "ms-faccia", html: SGOmino.svg(io.omino, { busto: true }) }) : el("span", { class: "ms-faccia sg-dal-gioco", text: (io && io.emoji) || "👤" }),
         el("small", { text: "Profilo" }),
-        (cuore.senzaPassword && cuore.senzaPassword()) || (cuore.ospiteDaSalvare && cuore.ospiteDaSalvare()) ? el("span", { class: "pallino pallino-pw" }) : null ])   // 🔒 (7 dic 2026) finché la password non c'è
+        cuore.ospiteDaSalvare && cuore.ospiteDaSalvare() ? cuore.segnoOspite("ms-segno")   // 👤 (27 dic 2026) l'ospite che ha giocato: un «!» che si vede
+          : cuore.senzaPassword && cuore.senzaPassword() ? el("span", { class: "pallino pallino-pw" }) : null ])   // 🔒 (7 dic 2026) finché la password non c'è
     ]));
   }
   // 🌐 I SIMBOLINI DEI MODI (2 dic 2026, il proprietario: «dei simbolini da mettere a destra per far capire che i giochi si possono
@@ -1088,6 +1089,7 @@
     if (!giaApp && !tInstalla && !HOME_MENU_SOTTO) azioni.appendChild(el("button", { class: "azione", text: "📲 Installa l'app", onclick: installa }));
     s._piede.appendChild(azioni);
     s._piede.appendChild(lineaLegale("home-legale"));   // 📜 privacy, regole e crediti
+    if (cuore.avvisoOspite) try { cuore.avvisoOspite(s); } catch (e) {}   // 👤 (27 dic 2026) l'ospite che ha già giocato: «Salva il tuo profilo»
     if (cuore.promemoriaPassword) setTimeout(function () { cuore.promemoriaPassword(s); }, 1200);   // 🔒 (7 dic 2026) chi è entrato senza password: una volta sola, quando ha qualcosa da perdere
     if (rec) recInHome(rec, barra);
     if (conSala) return mostra(s);
@@ -2583,6 +2585,15 @@
     });
     return o;
   }
+  // 👤 (27 dic 2026) chi è al tavolo online ha il profilo o gioca da ospite? true / false; null = non lo so ancora. Lo sa chi tiene la stanza
+  // (gli uid dei join) e chi è entrato (la lista «__chi», che passa da sempre): non viaggia niente di nuovo. Lo guarda solo IL PAPPONE (asta.js, vedeChi)
+  function haProfilo(id, nome) {
+    var h = reteXp && !reteXp._chiusa ? reteXp : (cuore.reteOsp && cuore.reteOsp.h), SV = h && h._sv; if (!SV) return null;
+    if (SV.host) return SV.dentro[id] ? !!SV.uid[id] : null;
+    if (!SV.chiId) return null;
+    if (SV.chiId[id]) return true;
+    return Object.keys(SV.chi).some(function (n) { return stessoNome(n, nome); });
+  }
   // le persone vere di questa partita (non i bot, non io: solo chi ha un nome nella stanza), una volta per partita
   var FINE_REC = null;   // la riga "👥 Avete giocato con" della fine partita sullo schermo: { box, P }
   function segnaRecentiDa(classifica, SV, P) {
@@ -3423,7 +3434,7 @@
   cuore.gettoneOspite = gettoneOspite;
   cuore.GETTONI = GETTONI; cuore.fotoGioco = fotoGioco; cuore.faiRegole = faiRegole; cuore.daGoogle = daGoogle; cuore.partiSubito = partiSubito;
   cuore.testoSicuro = testoSicuro; cuore.emojiSicura = emojiSicura;   // 🔒 (22 dic 2026: i dati degli altri come testo)
-  cuore.contoAvanti = contoAvanti; cuore.eProprietario = eProprietario; cuore.el = el; cuore.entraConCodice = entraConCodice; cuore.errore = errore;
+  cuore.contoAvanti = contoAvanti; cuore.eProprietario = eProprietario; cuore.haProfilo = haProfilo; cuore.el = el; cuore.entraConCodice = entraConCodice; cuore.errore = errore;
   cuore.lancioAcceso = lancioAcceso; cuore.lancioFuori = lancioFuori; cuore.lancioRespingi = lancioRespingi; cuore.giardinoPronto = giardinoPronto; cuore.giochi = giochi; cuore.giocoDa = giocoDa; cuore.giocoOnline = giocoOnline; cuore.gruppo = gruppo;
   cuore.hostDiRiserva = hostDiRiserva; cuore.hostVia = hostVia; cuore.inviaChi = inviaChi; cuore.lasciaPartita = lasciaPartita;
   cuore.leggiL = leggiL; cuore.listaProfilo = listaProfilo; cuore.medaglieAPari = medaglieAPari; cuore.minDi = minDi;

@@ -4,6 +4,9 @@
 //     né il titolino «📅 Stagione»; IL PAPPONE (finto) sì; col lancio spento il profilo finto li vede come prima. «Trova la partita»: mai anni.
 // so2 Una regola ricordata dice 2017-18: col lancio acceso Giulia apre la stanza e coi Bot e trova quest'anno (foto e riga delle regole), si
 //     comincia senza errori; IL PAPPONE con la 2017-18 ospita Giulia e Luca (lancio acceso anche da loro): giocano tutti la 2017-18.
+// 🔓 Dalla sera del 27 dic 2026 le stagioni sono APERTE A TUTTI (ANNI_A_TUTTI): so1-so3 provano l'interruttore spento (se un giorno si richiude);
+// so4 Aperte a tutti: ospite nuovo, profilo normale e lancio spento vedono la scelta dell'anno a 412 e 360 sullo stesso telefono, coi Bot e nella
+//     saletta, senza scorrere e con le scritte a misura; «Trova la partita» mai anni; toccato un anno si legge sotto e nella riga delle regole.
 (function () {
   "use strict";
   var W = window, A = COPIONE.aiuti, no = A.no, S17 = "2017-18", ANNI = /📅 Stagione|20(1[5-9]|2[0-5])-\d\d/;
@@ -20,7 +23,7 @@
   }
   function modi(w) { return [].filter.call(w.document.querySelectorAll(".modo-grande"), vis).map(function (b) { return b.textContent.trim().slice(0, 24); }).join(" / "); }
   function opz(nome, lancio, tipo, altro) {
-    return Object.assign({ x: 0, pa: true, soloVisibili: true, prima: function (w) { w.__lancio = lancio; if (altro) w.__imp = altro; } }, tipo === "ospite" ? { profilo: false } : tipo === "pap" ? { profilo: { nome: "IL PAPPONE", uid: "finto-pappone" } } : {});
+    return Object.assign({ x: 0, pa: true, soloVisibili: true, senzaVecchiaSala: W.__SG_ANNI_A_TUTTI === undefined, prima: function (w) { w.__lancio = lancio; if (altro) w.__imp = altro; } }, tipo === "ospite" ? { profilo: false } : tipo === "pap" ? { profilo: { nome: "IL PAPPONE", uid: "finto-pappone" } } : {});
   }
   async function apri(nome, lancio, tipo, L, H) {
     chiudi(); var w = await W.apriTel(nome, opz(nome, lancio, tipo)); misura(nome, L, H);
@@ -31,8 +34,10 @@
     }
     return w;
   }
-  COPIONE.aggiungi("so1", { nome: "Mini Asta, lancio: chi vede la scelta dell'anno", fai: async function () {
+  async function giro(aperte) {
+    chiuse(!aperte);
     var casi = [["Nuovo", true, "ospite", false], ["Giulia", true, "profilo", false], ["Pap", true, "pap", true], ["Sara", false, "profilo", true]], out = [];
+    if (aperte) casi = casi.filter(function (k) { return k[0] !== "Pap"; }).map(function (k) { return [k[0], k[1], k[2], true]; });
     for (var m = 0; m < 2; m++) for (var i = 0; i < casi.length; i++) {
       var K = casi[i], L = m ? 360 : 412, H = m ? 640 : 915, et = K[0] + " " + L;
       var vie = [["telefono", /Su questo telefono/], ["bot", /Gioca coi Bot/], ["amici", /apro io|Con gli amici/], ["trova", /Trova la partita/]];
@@ -48,7 +53,14 @@
         }
         var a = anni(w.document), vuole = V[0] === "trova" ? false : K[3];
         var regole = V[0] === "trova" || /Come si compra|Asta normale/.test(w.document.body.textContent);
-        await foto(nm, [L, K[0], V[0]].join("-"));
+        if (aperte && vuole && a) {   // la griglia degli anni: tutta in vista senza scorrere, 12 tasti, nessuna scritta tagliata; poi si tocca il 2015-16
+          var chip = [].filter.call(w.document.querySelectorAll(".modo-chip"), function (b) { return vis(b) && /^(Oggi|20\d\d-\d\d)$/.test((b.querySelector(".mt") || {}).textContent || ""); }); if (chip.length !== 12) no(et + ", " + V[0] + ": gli anni sono " + chip.length);
+          await foto(nm, "aperte-" + [L, K[0], V[0]].join("-"));
+          chip.forEach(function (b) { var r = b.getBoundingClientRect(), m = b.querySelector(".mt"), s = b.closest(".pp-corpo, .schermata, body"), g = parseFloat(w.getComputedStyle(m).fontSize); var su = w.document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2); if (!su || !b.contains(su)) no(et + ", " + V[0] + ": «" + m.textContent + "» è coperto"); if (r.top < 0 || r.bottom > H - 60 || r.left < 0 || r.right > L) no(et + ", " + V[0] + ": «" + m.textContent + "» non è in vista (" + Math.round(r.top) + "-" + Math.round(r.bottom) + ")"); if (m.scrollWidth > m.clientWidth + 1) no(et + ": «" + m.textContent + "» tagliato"); if (g > 18) no(et + ": scritte da " + g); });
+          var c15 = chip[11]; c15.click(); await W.dorme(300); if (!/attiva/.test(c15.className) || !/Higuaín record/.test(w.document.body.textContent)) no(et + ", " + V[0] + ": toccato il 2015-16 non si accende"); await foto(nm, "aperte-" + [L, K[0], V[0], "toccato"].join("-"));
+          chip[0].click(); await W.dorme(100);
+        }
+        if (!aperte) await foto(nm, [L, K[0], V[0]].join("-"));
         if (V[0] === "bot" && !regole) { regole = true; vuole = !!a && K[3]; }   // (coi Bot si può partire dritti, senza regole)
         if (!regole) no(et + ", " + V[0] + ": non sono alle regole («" + A.T(w).slice(0, 90) + "»)");
         if (!!a !== vuole) no(et + ", " + V[0] + ": " + (a ? "si vede «" + a + "»" : "la scelta dell'anno non c'è"));
@@ -57,14 +69,17 @@
       out.push(et + (K[3] ? " vede gli anni" : " niente anni"));
     }
     chiudi(); return out.join("; ");
-  } });
+  }
+  function chiuse(si) { if (si) W.__SG_ANNI_A_TUTTI = false; else delete W.__SG_ANNI_A_TUTTI; }
+  COPIONE.aggiungi("so1", { nome: "Mini Asta, interruttore spento: chi vede la scelta dell'anno", fai: function () { return giro(false); } });
+  COPIONE.aggiungi("so4", { nome: "Mini Asta, stagioni aperte a tutti: la scelta dell'anno la vede anche un ospite, senza scorrere", fai: function () { return giro(true); } });
   async function stanza(P) {
     await tessera(P); if (!W.clicca(P, /apro io|Con gli amici/, ".modo-grande")) no("niente online"); await W.dorme(500); W.clicca(P, /Apri la stanza/);
     var c = await W.aspetta(function () { var b = P.document.querySelector(".sl-cod b"); return b && /^[A-Z0-9]{4}$/.test(b.textContent) ? b.textContent : null; }, 25000); if (!c) no("la stanza non si apre"); return c;
   }
   // so3 Gli amici del proprietario (ANNI_ANCHE): «Il Duce» e « IL  DUCE 2 » (profili finti) vedono gli anni; Mario, «Il Duce 3» e un ospite che si
   //     chiama «il duce» no; IL PAPPONE sì; «Trova la partita» senza anni. Poi «Il Duce» ospita la 2017-18: un amico e un ospite nuovo la giocano.
-  COPIONE.aggiungi("so3", { nome: "Mini Asta, lancio: gli anni anche agli amici del proprietario", fai: async function () {
+  COPIONE.aggiungi("so3", { nome: "Mini Asta, lancio: gli anni anche agli amici del proprietario", fai: async function () { chiuse(true);
     var casi = [["Il Duce", "Il Duce", true], ["Il Duce 2", " IL  DUCE 2 ", true], ["Pap", "IL PAPPONE", true], ["Mario", "Mario", false], ["Il Duce 3", "Il Duce 3", false], ["Ospite", null, false]];
     var vie = [["telefono", /Su questo telefono/], ["trova", /Trova la partita/]], out = [];
     for (var i = 0; i < casi.length; i++) {
@@ -106,7 +121,7 @@
     out.push("Il Duce ospita la 2017-18, la giocano un amico e un ospite (" + vm(C).asta.carta.nome + ")");
     chiudi(); return out.join("; ");
   } });
-  COPIONE.aggiungi("so2",{ nome: "Mini Asta, lancio: la regola ricordata con un anno passato, e il proprietario che ospita la 2017-18", fai: async function () {
+  COPIONE.aggiungi("so2",{ nome: "Mini Asta, lancio: la regola ricordata con un anno passato, e il proprietario che ospita la 2017-18", fai: async function () { chiuse(true);
     var x = [], i, IMP = { formato: "fanta", stagione: S17 }, casi = [["Giulia", "", null], ["Pap", "pap", S17]];
     for (i = 0; i < 2; i++) {
       chiudi(); var K = casi[i], P = await W.apriTel(K[0], opz(K[0], true, K[1], IMP)), C = await stanza(P);

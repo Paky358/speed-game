@@ -351,7 +351,7 @@
   }
   function promemoriaPassword(home) {
     var osp = !(window.SGNube && SGNube.profilo && SGNube.profilo()) && ospite();
-    if (osp && home && home.isConnected) return invitoOspite(home, osp);   // 👤 l'ospite: «Salva il profilo»
+    if (osp) return;   // 👤 (l'ospite ha il suo avviso in cima: avvisoOspite)
     var p = window.SGNube && SGNube.profilo && SGNube.profilo();
     if (!p || !senzaPassword(p) || !home || !home.isConnected) return;
     var c = contiPw(p), prima = leggiL(K_PW_CONTI, null), mai = false;
@@ -664,7 +664,7 @@
     var gIco = cuore.mioGettone && cuore.mioGettone(), torna = function () { schermataAccesso(dopo); };
     var sp = schermata({ icona: (gIco && gIco.e) || "👤", titolo: osp.nome, sotto: "Giochi come ospite", indietro: function () { (dopo || schermataHome)(); } });
     if (!dopo || dopo === schermataHome) sp._menu = "profilo";
-    sp._contenuto.appendChild(el("button", { class: "st-tasto st-password st-salva-ospite da-fare in-cima", onclick: function () { schermataSalvaOspite(osp, torna, torna); } }, [
+    sp._contenuto.appendChild(el("button", { class: "st-tasto st-password st-salva-ospite da-fare in-cima", onclick: function () { try { if (cuore.numeriOspite) cuore.numeriOspite("apre", "profilo"); } catch (e) {} schermataSalvaOspite(osp, torna, torna); } }, [
       el("span", { class: "st-tasto-ico", text: "💾" }),
       el("span", { class: "st-tasto-testo" }, [ el("b", { text: "Salva il tuo profilo" }), el("small", { text: "Per non perdere i punti e salire in classifica: serve solo una password" }) ]),
       el("span", { class: "st-tasto-va", text: "›" })
@@ -718,9 +718,16 @@
     mostra(s);
   }
   // 💾 salvare il profilo: nome (già scritto, si può cambiare) + password. Il profilo nasce con quello che l'ospite ha guadagnato
-  function schermataSalvaOspite(osp, fatto, indietro) {
+  // (foglio: aperto sopra la partita, dal podio: la schermata del gioco non si tocca)
+  function contaApre(dove) { try { if (cuore.numeriOspite) cuore.numeriOspite("apre", dove); } catch (e) {} }   // 📊 (da dove si salva: js/cuore/numeri.js)
+  function schermataSalvaOspite(osp, fatto, indietro, foglio) {
+    var velo = null, punti = puntiDaOspite();
+    if (foglio) {
+      var fa0 = fatto, in0 = indietro, via = function () { if (velo && velo.parentNode) velo.parentNode.removeChild(velo); };
+      fatto = function () { via(); if (fa0) fa0(); }; indietro = function () { via(); if (in0) in0(); };
+    }
     var s = schermataProfiloBase("bp-salva-ospite", indietro), c = s._contenuto;
-    c.appendChild(testaProfilo("Salva il tuo profilo", "Con il tuo nome e una password tieni livello e statistiche, sali in classifica e ritrovi tutto su ogni telefono."));
+    c.appendChild(testaProfilo("Salva il tuo profilo", punti ? "Con il tuo nome e una password entri in classifica coi tuoi " + cifre(punti) + " punti, tieni livello e statistiche e ritrovi tutto su ogni telefono." : "Con il tuo nome e una password tieni livello e statistiche, sali in classifica e ritrovi tutto su ogni telefono."));
     var nome = el("input", { class: "link-campo", type: "text", maxlength: "16", placeholder: "Il tuo nome", name: "username", autocomplete: "username", autocapitalize: "words", enterkeyhint: "next" });
     var pwd = el("input", { class: "link-campo bp-pwd", type: "password", maxlength: "40", placeholder: "Scegli una password (almeno 6)", name: "password", autocomplete: "new-password", enterkeyhint: "go" });
     nome.value = osp.nome;
@@ -757,23 +764,64 @@
     invioCampi(nome, pwd, function () { invia(); });
     s._piede.appendChild(bSalva);
     s._piede.appendChild(el("button", { class: "btn btn-fantasma bp-gia", text: "‹ Dopo", onclick: indietro }));
-    mostra(s);
+    if (foglio) { if (window.SGStile) SGStile.marca(s); velo = el("div", { class: "osp-foglio", role: "dialog", "aria-modal": "true", "aria-label": "Salva il tuo profilo" }, [ s ]); document.body.appendChild(velo); }
+    else mostra(s);
     setTimeout(function () { try { pwd.focus(); } catch (e) {} }, 300);
   }
-  // 💾 l'invito a salvare, sopra il menu della home: dopo la prima partita finita, poi al massimo una volta al giorno
-  var K_OSP_GIORNO = "sg-ospite-invito";
-  function invitoOspite(home, osp) {
-    var partite = ((cuore.totaliGiocato ? cuore.totaliGiocato(SGNube.giocato ? SGNube.giocato() : {}) : null) || {}).p || 0;
-    if (partite < 1 || leggiL(K_OSP_GIORNO, null) === oggiPw()) return;
-    var giri = 0;
-    (function prova() {
-      if (!home.isConnected || !ospite()) return;
-      if ((cuore.avvisiTrofei && cuore.avvisiTrofei()) || document.querySelector(".conferma-sfondo")) { if (++giri < 60) setTimeout(prova, 1000); return; }
-      scriviL(K_OSP_GIORNO, oggiPw());
-      rigaPassword(home, null, "💾 Salva il profilo per non perdere i punti e salire in classifica", "💾 Salva", function () { schermataSalvaOspite(osp, schermataHome, schermataHome); });
-    })();
+  // 💾 (27 dic 2026, il proprietario: «quando uno rientra ogni volta sull'app mettiamo un avviso che ti ricorda di salvare il tuo profilo») L'AVVISO
+  // IN CIMA ALLA PRIMA SCHERMATA, per l'ospite che ha già giocato: coi suoi numeri veri, sopra le categorie (mai sopra le tessere). Un tocco
+  // apre «Salva il profilo»; col ✕ sparisce fino a quando l'app si riapre (o torna davanti dopo RIENTRO_MS). Mai dentro le partite
+  var avvisoChiuso = false, viaDa = 0, RIENTRO_MS = 30 * 60000;
+  try { document.addEventListener("visibilitychange", function () {
+    if (document.hidden) { viaDa = Date.now(); return; }
+    if (!viaDa || Date.now() - viaDa < RIENTRO_MS) return;
+    avvisoChiuso = false; var h = document.querySelector("#app > .home"); if (h) avvisoOspite(h);
+  }); } catch (e) {}
+  // quello che l'ospite ha solo su questo telefono, in parole: «3 partite e 1.240 Speed Coins» (le 1.000 di partenza le hanno tutti: non contano)
+  function tesoroOspite() {
+    var pr = SGNube.progressione ? SGNube.progressione() : {}, n = ((cuore.totaliGiocato ? cuore.totaliGiocato(SGNube.giocato ? SGNube.giocato() : {}) : null) || {}).p || 0;
+    if (n < 1) return "";
+    var cose = [n === 1 ? "1 partita" : cifre(n) + " partite"];
+    var pt = puntiDaOspite(); if (pt > 1) cose.push(cifre(pt) + " punti da allenatore");
+    if ((pr.level || 1) > 1) cose.push("il livello " + pr.level);
+    if (cose.length < 3 && (pr.coins || 0) > (SGNube.moneteStart || 1000)) cose.push(cifre(pr.coins) + " Speed\u00a0Coins");
+    return cose.length > 1 ? cose.slice(0, -1).join(", ") + " e " + cose[cose.length - 1] : cose[0];
   }
-  // il pallino sul «Profilo» del menu: l'ospite che ha già giocato e non ha salvato
+  function puntiDaOspite() { try { var m = cuore.allenatori && cuore.allenatori.puntiOspite(); return m ? m.p : 0; } catch (e) { return 0; } }   // 🏆 (js/cuore/allenatori.js)
+  function avvisoOspite(home) {
+    var osp = ospite(), c = home && home._contenuto; if (!osp || avvisoChiuso || !c || home.querySelector(".osp-avviso")) return;
+    var t = tesoroOspite(); if (!t) return;
+    var box = el("div", { class: "osp-avviso" }, [
+      el("button", { class: "osp-av-va", type: "button", onclick: function () { contaApre("avviso"); schermataSalvaOspite(osp, schermataHome, schermataHome); } }, [
+        segnoOspite(), el("span", { class: "osp-av-t" }, [ el("b", { text: "Salva il tuo profilo" }), el("small", { text: "Hai " + t + " solo su questo " + (window.SG && SG.computer && SG.computer() ? "computer" : "telefono") }) ]) ]),
+      el("button", { class: "osp-av-x", type: "button", "aria-label": "Nascondi l'avviso", text: "✕", onclick: function () { avvisoChiuso = true; box.remove(); } })
+    ]);
+    var hero = c.querySelector(".home-hero"); c.insertBefore(box, hero ? hero.nextSibling : c.firstChild);
+  }
+  // il punto esclamativo a linea nel tondo lampone (menu sotto e avviso)
+  function segnoOspite(cls) {
+    return el("span", { class: "osp-segno" + (cls ? " " + cls : ""), "aria-hidden": "true", html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M12 5.2v8.2M12 18.8h.01"/></svg>' });
+  }
+  // 🏆 L'INVITO SUL PODIO (lo mette il gioco nel suo piede, sopra i tasti; null se non sono un ospite). o = { testo, sotto }. Compare un attimo dopo
+  // (il posto c'è già: niente si sposta) e apre il salvataggio in un foglio SOPRA la partita, che resta com'è
+  // chiave: la partita. Se il piede si ridisegna (la partita passa a un altro telefono) l'invito c'è già: subito visibile, e salvato resta salvato
+  var invitoVisto = {};
+  function invitoPodio(o) {
+    var osp = ospite(); if (!osp || !o || !o.testo) return null;
+    var k = o.chiave || "-", t0 = invitoVisto[k] || (invitoVisto[k] = Date.now());
+    var tx = el("b", { text: o.testo }), so = o.sotto ? el("small", { text: o.sotto }) : null;
+    var b = el("button", { class: "osp-podio", type: "button", onclick: function () {
+      if (b.classList.contains("fatto")) return;
+      var ora = ospite(); if (!ora) return fatto();
+      contaApre("podio"); schermataSalvaOspite(ora, fatto, function () {}, true);
+    } }, [ el("span", { class: "osp-av-t" }, [ tx, so ]), el("span", { class: "osp-pd-va", text: "Salva" }) ]);
+    function fatto() {   // (tutti quelli sullo schermo: intanto il piede può essersi ridisegnato)
+      [].forEach.call(document.querySelectorAll(".osp-podio"), function (x) { x.classList.add("fatto", "on"); x.disabled = true; x.textContent = ""; x.appendChild(el("b", { text: "Profilo salvato" })); });
+    }
+    var manca = 1500 - (Date.now() - t0); if (manca <= 0) b.classList.add("on"); else setTimeout(function () { b.classList.add("on"); }, manca);
+    return b;
+  }
+  // il «!» sul «Profilo» del menu: l'ospite che ha già giocato e non ha salvato
   function ospiteDaSalvare() { var o = ospite(); return !!(o && o.giocato && Object.keys(o.giocato).length); }
   // il benvenuto di prima (nome + password, poi l'avatar): resta solo se gli avatar si riaccendono (GETTONI spento)
   // ⏱️ (19 dic 2026) arrivato dal link di un gioco (l'invito di un amico, la pagina per Google): il gioco comincia a scaricarsi
@@ -977,6 +1025,6 @@
   cuore.garantisciProfilo = garantisciProfilo; cuore.invitoDi = invitoDi; cuore.profiloRicordato = profiloRicordato;
   cuore.ricordaProfilo = ricordaProfilo; cuore.salvaProfilo = salvaProfilo; cuore.schermataAccesso = schermataAccesso;
   cuore.schermataCaricamento = schermataCaricamento; cuore.schermataProfiloBase = schermataProfiloBase;
-  cuore.nomeCaso = nomeCaso; cuore.senzaPassword = senzaPassword; cuore.ospiteDaSalvare = ospiteDaSalvare; cuore.nomeOspite = nomeOspite; cuore.schermataPassword = schermataPassword; cuore.promemoriaPassword = promemoriaPassword;
+  cuore.nomeCaso = nomeCaso; cuore.senzaPassword = senzaPassword; cuore.ospiteDaSalvare = ospiteDaSalvare; cuore.avvisoOspite = avvisoOspite; cuore.segnoOspite = segnoOspite; cuore.invitoPodio = invitoPodio; cuore.salvaOspite = function (fatto, indietro) { var o = ospite(); if (!o) return fatto(); contaApre("classifica"); schermataSalvaOspite(o, fatto, indietro); }; cuore.nomeOspite = nomeOspite; cuore.schermataPassword = schermataPassword; cuore.promemoriaPassword = promemoriaPassword;
   Object.defineProperty(cuore, "senzaRete", { get: function () { return senzaRete; }, configurable: true });
 })();
