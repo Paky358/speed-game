@@ -10,7 +10,8 @@
 // nu6: Tris online nella Sala (Paky ospita, Giulia entra col link della Sala): saletta, cominciata, finita una volta a testa;
 //      la partita la conta solo chi ospita; Giulia ricarica a fine partita e non conta di nuovo. 
 // nu7: chi usava già l'app prima (ha memoria «sg-…») non è nuovo; la pagina per Google di un gioco conta il nuovo e la pagina letta.
-// nu8: la pagina «📊 Numeri» di IL PAPPONE coi dati finti (foto in D:/SG-numeri-prove con --foto): i riquadri, l'imbuto, le sezioni.
+// nu8: la pagina a parte dei numeri (js/numeri-pagina.js) coi dati finti: adesso, oggi, periodi, traguardi (foto con foto.js).
+// nu12: 🟢 adesso, i biglietti di un telefono vero e quello che ne vede IL PAPPONE. nu13: revelhouse.it/#numeri.
 // nu9: (27 dic 2026) l'imbuto vero: da TikTok, ospite, una partita finita, salva il profilo dal Profilo, torna il giorno dopo.
 // nu10: «Trova la partita»: ha il suo modo (t), non più «stesso telefono»; comincia, finisce e i minuti che viaggiano col primo invio.
 // nu11: chi era arrivato prima dei conti nuovi non entra nell'imbuto; le provenienze; la pagina con pochi giorni e senza dati nuovi.
@@ -25,7 +26,7 @@
   };
   var IGNORA = ["sg-sala-sempre", "sg-riserva"];   // (le chiavi che mettono i telefoni finti a ogni apertura)
   W.__NU = W.__NU || { invii: [], giu: false };
-  function azzera() { W.__NU.invii = []; W.__NU.giu = false; }
+  function azzera() { W.__NU.invii = []; W.__NU.giu = false; W.__NU.segnali = []; W.__NU.biglietti = {}; W.__NU.adessoSu = false; W.__NU.adessoFinti = null; W.__NU.adessoErr = null; W.__NU.tavoli = null; W.__NU.finti = null; }
   if (!W.__prepNu && W.preparaFinestra) {
     W.__prepNu = W.preparaFinestra;
     W.preparaFinestra = function (w, nome, opz) {
@@ -37,7 +38,12 @@
           W.__NU.invii.push({ tel: nome, lotto: lotto, pezzo: pezzo, fine: fine });
           return true;
         },
-        leggi: function () { return W.__NU.finti || []; } };
+        leggi: function (da) { return (W.__NU.finti || []).filter(function (x) { return x.id >= da; }); } };
+      if (W.__NU.adessoSu || (opz && opz.adesso)) {   // 🟢 la bacheca di «adesso», finta: i biglietti stanno in W.__NU.biglietti, il diario in W.__NU.segnali
+        w.__numeriProva.adesso = function (metodo, id, dati) { W.__NU.segnali.push({ tel: nome, m: metodo, id: id, d: dati && JSON.parse(JSON.stringify(dati)) }); if (metodo === "DELETE") delete W.__NU.biglietti[id]; else W.__NU.biglietti[id] = dati; };
+        w.__numeriProva.leggiAdesso = function () { if (W.__NU.adessoErr) return Promise.reject(W.__NU.adessoErr); return W.__NU.adessoFinti || Object.keys(W.__NU.biglietti).map(function (k) { return W.__NU.biglietti[k]; }); };
+      }
+      if (W.__NU.tavoli) w.__numeriProva.tavoli = function () { return W.__NU.tavoli || []; };
     };
   }
   // la somma di tutti gli invii (di un telefono, o di tutti): { giorno: { campo: n } }
@@ -239,19 +245,21 @@
     var piu = function (g, n) { var p = g.split("-"); var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]) + n * 864e5); return d.toISOString().slice(0, 10); };
     var l = [], R = Math.round, Q = { tk: ["da_tiktok", .46, .5, .3, .05], gg: ["gp_mini_asta", .2, .4, .28, .09], am: ["invito", .16, .85, .74, .24], di: ["diretto", .1, .6, .45, .15], ig: ["da_instagram", .06, .55, .36, .08], yt: ["sito_youtube_com", .02, .5, .25, .1] };
     for (var d = 0; d < gg; d++) {
-      var nn = R((60 + 25 * Math.sin(d / 3) + (d % 7) * 9) * (d === 0 ? .6 : 1) * 4), D = { n: 0, ia: 0, a: R(nn * 2.1), ap: R(nn * .5), r1: d >= 1 ? R(nn * .16) : 0, r7: d >= 7 ? R(nn * .24) : 0, r28: d >= 28 ? R(nn * .31) : 0, e1: R(nn * .33), eo: R(nn * .14), m: {}, f: {}, g: {}, pg: { mini_asta: R(nn * .2), linea_del_tempo: R(nn * .06) } };
+      var nn = R((60 + 25 * Math.sin(d / 3) + (d % 7) * 9) * (d === 0 ? .7 : 1) * 1.6), D = { n: 0, ia: 0, a: R(nn * 2.1), ap: R(nn * .5), r1: d >= 1 ? R(nn * .16) : 0, r7: d >= 7 ? R(nn * .24) : 0, r28: d >= 28 ? R(nn * .31) : 0, e1: R(nn * .33), eo: R(nn * .14), m: {}, f: {}, g: {}, pg: { mini_asta: R(nn * .2), linea_del_tempo: R(nn * .06) } };
       Object.keys(Q).forEach(function (g) {
         var q = Q[g], n = R(nn * q[1]); D.f[q[0]] = n; D.n += n; var a = R(n * (g === "gg" ? .55 : .93)); D.ia += a;
         if (d < conNuovi) { D.m["i_" + g + "_a"] = a; D.m["i_" + g + "_c"] = R(n * q[2]); D.m["i_" + g + "_f"] = R(n * q[3]); D.m["i_" + g + "_p"] = R(n * q[4]); if (d >= 1) D.m["i_" + g + "_r1"] = R(a * (g === "am" ? .4 : .12)); if (d >= 7) D.m["i_" + g + "_r7"] = R(a * (g === "am" ? .5 : .18)); D.m["da_" + g] = R(n * 1.9); }
       });
       var m = D.m; m.v = R(D.ia * .97); m.o = R(D.ia * .8); m.f = R(D.n * .085); m.s = R(D.n * .07); m.e = R(D.n * .01); m.tp_cerca = 80; m.tp_utenti = 61; m.tp_via_1 = 22; m.tp_via_2 = 9; m.tp_via_3 = 3; m.tp_via_4 = 1; m.tp_fine = 25; m.tp_altra = 14; m.tp_esce = 9;
       if (d < conNuovi) {
-        m.ip_a = R(D.ia * .06); if (d >= 1) m.ip_r1 = R(m.ip_a * .45); if (d >= 7) m.ip_r7 = R(m.ip_a * .6); m.i_di_e = 2; m.da_xx = 14; m.min = R(nn * 11); m.d_t = R(D.a * .86); m.d_c = D.a - m.d_t; m.d_i = R(D.a * .12);
+        m.f = Object.keys(Q).reduce(function (t, x) { return t + (m["i_" + x + "_p"] || 0); }, 0); m.ip_a = R(D.ia * .06); if (d >= 1) m.ip_r1 = R(m.ip_a * .45); if (d >= 7) m.ip_r7 = R(m.ip_a * .6); m.i_di_e = 2; m.da_xx = 14; m.min = R(nn * 11); m.d_t = R(D.a * .86); m.d_c = D.a - m.d_t; m.d_i = R(D.a * .12);
         for (var h = 0; h < 24; h++) m["h_" + ("0" + h).slice(-2)] = R(nn * .1 * Math.max(.05, Math.sin((h - 7) / 17 * Math.PI)) + (h === 21 ? nn * .09 : 0));
-        m.q_x = R(nn * .7); m.q_o = R(nn * .3); m.q_t = R(nn * .34); m.q_l = R(nn * .08); m.q_b = R(nn * .12); m.sa_home = 30; m.sd_home = 7; m.sa_profilo = 12; m.sd_profilo = 6; m.sa_podio = 41; m.sd_podio = 9;
+        m.q_x = R(nn * .7); m.q_o = R(nn * .3); m.q_t = R(nn * .34); m.q_l = R(nn * .08); m.q_b = R(nn * .12); m.sa_avviso = R(D.ia * .16); m.sd_avviso = R(D.ia * 0.035); m.sa_podio = R(D.ia * .21); m.sd_podio = R(D.ia * 0.043); m.sa_classifica = R(D.ia * .04); m.sd_classifica = R(D.ia * 0.011); m.sa_profilo = R(D.ia * .05); m.sd_profilo = R(D.ia * 0.020);
+        if (d === 0) { var hOra = +new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Rome", hour: "2-digit", hour12: false }).format(new Date()) % 24; for (h = 0; h < 24; h++) { var ch = ("0" + h).slice(-2); if (h > hOra) delete m["h_" + ch]; else m["mh_" + ch] = R(m["h_" + ch] * 9); } }
       }
       D.g = { astafanta_o_s: 60, astafanta_o_c: 52, astafanta_o_f: 47, astafanta_o_n: 9, astafanta_t_s: 64, astafanta_t_c: 58, astafanta_t_f: 39, astafanta_t_n: 21, astafanta_b_c: 12, astafanta_b_f: 8, astafanta_b_n: 9, quiz_o_s: 36, quiz_o_c: 31, quiz_o_f: 28, quiz_o_n: 6, quiz_b_c: 12, quiz_b_f: 9, quiz_b_n: 10,
         ruota_o_s: 30, ruota_o_c: 27, ruota_o_f: 15, ruota_o_n: 5, ruota_b_c: 9, ruota_b_f: 3, ruota_b_n: 3, ruota_o_m1: 25, ruota_o_m2: 22, ruota_o_m3: 18, ruota_o_m4: 16, ruota_b_m1: 7, ruota_b_m2: 5, timeline_o_s: 23, timeline_o_c: 20, timeline_o_f: 16, timeline_o_n: 4, timeline_l_c: 7, timeline_l_f: 5, timeline_l_n: 6, impostore_l_c: 9, impostore_l_f: 8, impostore_l_n: 11, tris_o_s: 2 };
+      Object.keys(D.g).forEach(function (x) { D.g[x] = R(D.g[x] * nn / 110); });
       l.push({ id: piu(oggi, -d) + "_0", dati: D });
     }
     return l;
@@ -265,59 +273,123 @@
   function piega(P, id) { return P.document.querySelector('details.nu-box[data-id="' + id + '"]'); }
   function apri1(P, id) { var d = piega(P, id); if (!d) no("manca la sezione «" + id + "»"); d.open = true; return d; }
   function largo(P, dove) {
-    if (P.document.documentElement.scrollWidth > P.innerWidth + 1) { var chi = [].filter.call(P.document.querySelectorAll(".nu-pagina *"), function (e) { return e.getBoundingClientRect().right > P.innerWidth + 1; }).slice(0, 3).map(function (e) { return e.tagName + "." + (e.getAttribute("class") || "") + " «" + e.textContent.slice(0, 40) + "»"; }); no(dove + ": la pagina va fuori di lato (" + P.document.documentElement.scrollWidth + " su " + P.innerWidth + "): " + chi.join(" | ")); }
-    [].forEach.call(P.document.querySelectorAll(".nu-pagina table, .nu-pagina .nu-q, .nu-pagina .nu-b, .nu-pagina .nu-set-q > div, .nu-pagina svg"), function (e) { var r = e.getBoundingClientRect(), b = e.closest(".nu-box, .nu-q").getBoundingClientRect(); if (r.width && r.right > b.right + 1) no(dove + ": esce dal riquadro: «" + e.textContent.slice(0, 60) + "»"); });
+    if (P.document.documentElement.scrollWidth > P.innerWidth + 1) { var chi = [].filter.call(P.document.querySelectorAll(".np *"), function (e) { return e.getBoundingClientRect().right > P.innerWidth + 1; }).slice(0, 3).map(function (e) { return e.tagName + "." + (e.getAttribute("class") || "") + " «" + e.textContent.slice(0, 40) + "»"; }); no(dove + ": la pagina va fuori di lato (" + P.document.documentElement.scrollWidth + " su " + P.innerWidth + "): " + chi.join(" | ")); }
+    [].forEach.call(P.document.querySelectorAll(".np table, .np .np-n, .np .nu-b, .np .nu-set-q > div, .np svg, .np .np-tav > div, .np .np-pista > small"), function (e) { var r = e.getBoundingClientRect(), b = e.closest(".nu-box, .np-box, .np-sei").getBoundingClientRect(); if (r.width && r.right > b.right + 1) no(dove + ": esce dal riquadro: «" + e.textContent.slice(0, 60) + "»"); });
   }
 
-  COPIONE.aggiungi("nu8", { nome: "La pagina «📊 Numeri» di IL PAPPONE coi dati finti: riquadri, imbuto, sezioni, 360 e 412", fai: async function () {
-    azzera();
-    var P = await apriPagina("Padrone8"), oggi = P.SGNumeri.giorno();
-    W.__NU.finti = datiFinti(oggi, 40, 40);
-    P.SGCuore.schermataNumeri(function () {});
-    if (!await W.aspetta(function () { return pieghe(P).length >= 8; }, 8000)) no("la pagina dei numeri non si riempie («" + T(P).slice(0, 120) + "»)");
-    W.misuraTel("Padrone8", 360, 740, 0); await W.dorme(700);
-    // i conti dell'imbuto, rifatti qui a mano (7 giorni, tutti)
-    var sette = W.__NU.finti.slice(0, 7), n = 0, p = 0; sette.forEach(function (x) { n += x.dati.n; ["tk", "gg", "am", "di", "ig", "yt"].forEach(function (g) { p += x.dati.m["i_" + g + "_p"]; }); });
-    var c = P.SGCuore.cifre, im = piega(P, "imbuto").textContent;
-    if (im.indexOf(c(n) + " nuovi → " + c(p) + " profili") < 0) no("l'imbuto non dice " + c(n) + " → " + c(p) + ": «" + im.slice(0, 120) + "»");
-    ["Telefoni nuovi", "Hanno aperto l'app", "Hanno cominciato una partita", "L'hanno finita", "Hanno salvato il profilo", "Se ne perdono di più", "Dal podio"].forEach(function (x) { if (im.indexOf(x) < 0) no("nell'imbuto manca «" + x + "»"); });
-    // solo TikTok
-    var nt = 0; sette.forEach(function (x) { nt += x.dati.f.da_tiktok; });
-    [].filter.call(piega(P, "imbuto").querySelectorAll(".nu-chip button"), function (b) { return b.textContent === "TikTok"; })[0].click(); await W.dorme(150);
-    var primo = piega(P, "imbuto").querySelector(".nu-b b").textContent; if (primo !== c(nt)) no("TikTok: " + primo + " invece di " + c(nt));
-    if (!/Giorno per giorno · TikTok/.test(piega(P, "imbuto").textContent)) no("la tabella dei giorni non è di TikTok");
-    [].filter.call(piega(P, "imbuto").querySelectorAll(".nu-lev button"), function (b) { return b.textContent === "Settimane"; })[0].click(); await W.dorme(150);
-    if (!/Settimana per settimana/.test(piega(P, "imbuto").textContent)) no("le settimane dell'imbuto non si aprono");
-    // la media, il record, i 30 giorni
-    var a7 = 0; for (var i = 1; i <= 7; i++) a7 += W.__NU.finti[i].dati.a;
-    var g0 = P.document.querySelector(".nu-q.largo"); if (g0.querySelector("b").textContent !== c(Math.round(a7 / 7))) no("giocatori al giorno: " + g0.textContent + " invece di " + c(Math.round(a7 / 7)));
-    if (!/%/.test(g0.textContent)) no("manca il confronto coi 7 giorni prima");
-    [].filter.call(g0.querySelectorAll("button"), function (b) { return b.textContent === "30 g"; })[0].click(); await W.dorme(100);
-    if (!/ultimi 30 giorni/.test(P.document.querySelector(".nu-q.largo").textContent)) no("«30 g» non cambia la media");
-    // il grafico: si tocca un punto e la riga sotto cambia
-    var sv = piega(P, "tempo").querySelector("svg"); if (!sv) no("manca il grafico");
-    var l0 = piega(P, "tempo").querySelector(".nu-letto").textContent, rs = sv.getBoundingClientRect();
-    sv.dispatchEvent(new P.PointerEvent("pointerdown", { bubbles: true, clientX: rs.left + rs.width * .4, clientY: rs.top + 50 })); await W.dorme(80);
-    if (piega(P, "tempo").querySelector(".nu-letto").textContent === l0) no("toccando il grafico non cambia il giorno");
-    ["tornano", "dove", "quando", "giochi", "trova", "settimane", "ingresso", "giorni"].forEach(function (x) { apri1(P, x); }); await W.dorme(400);
-    var t = P.document.querySelector(".nu-pagina").textContent;
-    ["👤 Ospiti", "💾 Col profilo", "C'erano già da prima", "Google · pagina «mini-asta»", "A che ora aprono", "Con l'app installata", "«Trova la partita»", "Mini Asta", "fin dove arrivano", "presenze", "Hanno visto «Come ti chiami?»"].forEach(function (x) { if (t.indexOf(x) < 0) no("manca «" + x + "»"); });
-    if (/NaN|undefined|Infinity/.test(t)) no("c'è un conto rotto: «" + /.{30}(NaN|undefined|Infinity).{20}/.exec(t)[0] + "»");
-    largo(P, "360"); 
-    var gr = [].filter.call(P.document.querySelectorAll(".nu-corpo *"), function (e) { return parseFloat(P.getComputedStyle(e).fontSize) > 24 && e.children.length === 0 && e.textContent.trim(); }); if (gr.length) no("scritte giganti: " + gr.map(function (e) { return e.textContent; }).join(" | "));
-    W.misuraTel("Padrone8", 412, 915, 0); await W.dorme(600); largo(P, "412");
-    if (errori(P).length) no("errori: " + errori(P).join(" | "));
-    // le foto (solo con foto.js): in alto, poi la pagina intera a pezzi
-    P.SGCuore.schermataNumeri(function () {}); await W.dorme(1200); await W.scatta("Padrone8", "cruscotto-alto");
-    var tut = ["imbuto", "tempo", "tornano", "dove", "quando", "giochi", "trova", "settimane", "ingresso", "giorni"];
-    for (var q = 0; q < tut.length; q++) {
-      pieghe(P).forEach(function (d) { d.open = false; }); var d1 = apri1(P, tut[q]); await W.dorme(250);
-      W.misuraTel("Padrone8", 412, Math.max(915, P.document.documentElement.scrollHeight), 0); await W.dorme(300); await W.scatta("Padrone8", "sezione-" + tut[q]);
-      W.misuraTel("Padrone8", 412, 915, 0); await W.dorme(100);
+  function q(P, sel) { return P.document.querySelector(sel); }
+  function boxDi(P, tit) { return [].filter.call(P.document.querySelectorAll(".np-box"), function (x) { var h = x.querySelector("h2"); return h && h.textContent.indexOf(tit) >= 0; })[0]; }
+  function numeroDi(P, nome) { var n = [].filter.call(P.document.querySelectorAll(".np-n"), function (x) { return x.querySelector("span").textContent === nome; })[0]; return n ? n.querySelector("b").textContent : null; }
+  // chi c'è adesso, finto: 23 telefoni
+  function adessoFinto() {
+    var l = [], g = function (n, o) { for (var i = 0; i < n; i++) l.push(o); };
+    g(2, { s: "gioco", g: "astafanta", m: "t", v: "aa" }); g(3, { s: "gioco", g: "astafanta", m: "t", v: "bb" }); g(1, { s: "gioco", g: "astafanta", m: "t", v: "cc" }); g(1, { s: "cerca", g: "astafanta", m: "t" });
+    g(4, { s: "gioco", g: "astafanta", m: "o" }); g(1, { s: "gioco", g: "timeline", m: "l" }); g(2, { s: "gioco", g: "quiz", m: "b" }); g(3, { s: "sala" }); g(6, { s: "app" });
+    return l;
+  }
+  async function aspettaPagina(P) { if (!await W.aspetta(function () { return pieghe(P).length >= 8; }, 10000)) no("la pagina dei numeri non si riempie («" + T(P).slice(0, 120) + "»)"); }
+  function giganti(P) { var gr = [].filter.call(P.document.querySelectorAll(".np .contenuto *"), function (e) { return parseFloat(P.getComputedStyle(e).fontSize) > 36 && !e.children.length && e.textContent.trim(); }); if (gr.length) no("scritte giganti: " + gr.map(function (e) { return e.textContent; }).join(" | ")); }
+  // tutta la pagina in una foto: il telefono finto diventa alto quanto la pagina
+  async function intera(P, nome, L, file) { W.misuraTel(nome, L, 900, 0); await W.dorme(500); W.misuraTel(nome, L, P.document.documentElement.scrollHeight + 4, 0); await W.dorme(500); await W.scatta(nome, file); }
+
+  COPIONE.aggiungi("nu8", { nome: "La pagina a parte dei numeri: adesso, oggi, periodi, conti giusti, telefono e computer", fai: async function () {
+    azzera(); W.__NU.adessoSu = true; W.__NU.adessoFinti = adessoFinto(); W.__NU.tavoli = [{ n: 1, p: 4, via: 0 }];
+    var P = await apriPagina("Padrone8"), oggi = P.SGNumeri.giorno(), c = P.SGCuore.cifre;
+    if (P.SGCuore.numeriPagina) no("la pagina dei numeri si scarica anche prima di aprirla");
+    var F = W.__NU.finti = datiFinti(oggi, 40, 40), D = function (i) { return F[i].dati; };
+    P.SGCuore.schermataNumeri(function () { P.__tornato = 1; }); await aspettaPagina(P);
+    W.misuraTel("Padrone8", 360, 740, 0); await W.dorme(600);
+    // ADESSO
+    var ad = q(P, ".np-adesso"); if (numeroDi(P, "Telefoni dentro l'app") !== "23" || numeroDi(P, "Giocano") !== "13" || numeroDi(P, "Trova la partita") !== "7" || numeroDi(P, "In saletta") !== "3") no("adesso: " + ad.textContent.slice(0, 400));
+    if (ad.querySelectorAll(".np-tav > div").length !== 4) no("i tavoli sono " + ad.querySelectorAll(".np-tav > div").length + " invece di 4");
+    ["3 persone vere", "1 persona vera", "cerca gente", "in partita", "almeno 2 persone vere"].forEach(function (x) { if (ad.textContent.indexOf(x) < 0) no("in «Adesso» manca «" + x + "»"); });
+    // si aggiorna da solo (10 secondi), senza rifare il resto
+    var sotto = q(P, ".np-sei"); W.__NU.adessoFinti = adessoFinto().slice(0, 10);
+    if (!await W.aspetta(function () { return numeroDi(P, "Telefoni dentro l'app") === "10"; }, 15000)) no("«Adesso» non si aggiorna da solo"); if (q(P, ".np-sei") !== sotto) no("aggiornando «Adesso» si è rifatto anche il resto"); W.__NU.adessoFinti = adessoFinto();
+    // OGGI: i conti rifatti a mano
+    if (numeroDi(P, "Persone") !== c(D(0).a) || numeroDi(P, "Telefoni nuovi") !== c(D(0).ia) || numeroDi(P, "Chi torna") !== c(D(0).a - D(0).ia)) no("oggi: " + q(P, ".np-sei").textContent.slice(0, 300));
+    if (q(P, ".np-sei .nu-cfr")) no("oggi ha la freccia del confronto (la giornata non è finita)"); if (!/Ieri in tutto/.test(q(P, ".np-sei").textContent)) no("oggi non dice ieri");
+    var com = 0, fin = 0; Object.keys(D(0).g).forEach(function (x) { if (/_c$/.test(x)) com += D(0).g[x]; if (/_[olbt]_n$/.test(x)) fin += D(0).g[x]; });
+    if (numeroDi(P, "Cominciano una partita") !== c(com) || numeroDi(P, "Partite finite") !== c(fin)) no("partite: " + numeroDi(P, "Cominciano una partita") + " / " + numeroDi(P, "Partite finite") + " invece di " + com + " / " + fin);
+    // ogni numero ha la sua spiegazione
+    [].forEach.call(P.document.querySelectorAll(".np-n"), function (x) { var t = x.querySelector("small"); if (!t || t.textContent.length < 12) no("senza spiegazione: «" + x.textContent + "»"); });
+    [].forEach.call(P.document.querySelectorAll(".np-box > h2"), function (x) { var t = x.nextElementSibling; if (!x.closest(".np-adesso") && !(t && t.classList.contains("np-sp"))) no("il riquadro «" + x.textContent + "» non spiega cosa conta"); });
+    // profili e traguardi
+    var pr = boxDi(P, "Profili salvati").textContent; if (pr.indexOf(c(D(0).m.f)) < 0 || pr.indexOf("su " + c(D(0).ia) + " telefoni nuovi") < 0) no("profili: " + pr.slice(0, 200));
+    ["Dall'avviso quando rientrano", "Dal podio", "Dalla Classifica", "Dalla pagina Profilo", "traguardo 12%"].forEach(function (x) { if (pr.indexOf(x) < 0) no("nei profili manca «" + x + "»"); });
+    var r1 = 0, ia = 0; for (var i = 2; i < 9; i++) { r1 += D(i).r1; ia += D(i).ia; }
+    var to = boxDi(P, "Chi torna il giorno dopo").textContent; if (to.indexOf(c(r1) + " tornati su " + c(ia)) < 0 || !/traguardo 19–22%/.test(to)) no("chi torna: " + to.slice(0, 260));
+    if (!/Mini Asta/.test(boxDi(P, "I giochi più giocati").querySelector(".nu-b").textContent)) no("il primo gioco non è la Mini Asta");
+    // le ore: si tocca e si legge
+    var ore = P.document.querySelectorAll(".np-ore button"); ore[8].click(); if (!/^Dalle 8 alle 9/.test(boxDi(P, "Oggi, ora per ora").querySelector(".nu-letto").textContent)) no("toccando un'ora non si legge");
+    // 7 giorni
+    q(P, '.np-per button[data-p="7"]').click(); await W.dorme(200); var a7 = 0; for (i = 1; i <= 7; i++) a7 += D(i).a;
+    if (numeroDi(P, "Persone") !== c(a7)) no("7 giorni: " + numeroDi(P, "Persone") + " invece di " + c(a7)); if (!q(P, ".np-sei .nu-cfr")) no("7 giorni senza confronto");
+    pieghe(P).forEach(function (d) { d.open = true; }); await W.dorme(500);
+    var t = q(P, ".np").textContent; if (/NaN|undefined|Infinity/.test(t)) no("c'è un conto rotto: «" + /.{0,30}(NaN|undefined|Infinity).{0,20}/.exec(t)[0] + "»");
+    largo(P, "360"); giganti(P);
+    W.misuraTel("Padrone8", 412, 915, 0); await W.dorme(500); largo(P, "412");
+    W.misuraTel("Padrone8", 1366, 768, 0); await W.dorme(700); largo(P, "1366"); giganti(P); if (q(P, ".np-due").getBoundingClientRect().width < 1000) no("sul computer la pagina non è larga: " + q(P, ".np-due").getBoundingClientRect().width);
+    // indietro
+    q(P, ".testa button[aria-label='Indietro']").click(); if (!P.__tornato) no("‹ non torna indietro"); if (P.sessionStorage.getItem("sg-numeri-pag")) no("resta segnata aperta");
+    // le foto (solo con foto.js): accesa e spenta, telefono e computer
+    var Q = P, chi = "Padrone8";
+    for (var giro = 0; giro < 2; giro++) {
+      if (giro) { W.__NU.adessoSu = false; W.__NU.adessoFinti = null; Q = await apriPagina(chi = "Padrone8b"); }
+      Q.SGCuore.schermataNumeri(function () {}); await aspettaPagina(Q); await W.dorme(500);
+      var nome = giro ? "adesso-spento" : "adesso-acceso";
+      if (giro && !/non è ancora acceso/.test(q(Q, ".np-adesso").textContent)) no("spento, non lo dice"); if (giro && Q.__numeriProva.adesso) no("spento, ma i segnali ci sono");
+      W.misuraTel(chi, 412, 915, 0); await W.dorme(500); await W.scatta(chi, "telefono-" + nome + "-in-alto"); await intera(Q, chi, 412, "telefono-" + nome + "-intera");
+      W.misuraTel(chi, 1366, 768, 0); await W.dorme(600); await W.scatta(chi, "computer-" + nome + "-in-alto"); await intera(Q, chi, 1366, "computer-" + nome + "-intera");
+      if (!giro) { q(Q, '.np-per button[data-p="7"]').click(); await intera(Q, chi, 1366, "computer-7-giorni"); pieghe(Q).forEach(function (d) { d.open = true; }); await W.dorme(300); await intera(Q, chi, 412, "telefono-7-giorni-tutto-aperto"); }
+      if (errori(Q).length) no("errori: " + errori(Q).join(" | "));
     }
-    pieghe(P).forEach(function (d) { d.open = false; }); apri1(P, "tempo"); apri1(P, "imbuto"); W.misuraTel("Padrone8", 1366, 1500, 0); await W.dorme(700); largo(P, "1366"); await W.scatta("Padrone8", "cruscotto-computer");
-    W.__NU.finti = null;
-    return "ok: imbuto " + c(n) + " → " + c(p) + ", TikTok " + c(nt) + ", " + pieghe(P).length + " sezioni";
+    azzera();
+    return "23 dentro, 13 giocano, 7 in Trova la partita; oggi e 7 giorni giusti; 360, 412 e 1366";
+  } });
+
+  COPIONE.aggiungi("nu12", { nome: "🟢 Adesso: i biglietti di un telefono (app → cerca → gioca → via), IL PAPPONE mai, spento niente", fai: async function () {
+    azzera(); W.__NU.adessoSu = true;
+    var prima = W.preparaFinestra; W.preparaFinestra = function (w, nome, opz) { prima(w, nome, opz); w.__trovaProva = 1; };
+    var P, Z; try { P = await W.apriTel("Ade12", { x: 0, profilo: false, hash: "trova" }); } finally { W.preparaFinestra = prima; }
+    errori(P);
+    if (!await W.aspetta(function () { return q(P, ".bp-gioca"); }, 10000)) no("non si apre «Come ti chiami?»");
+    W.clicca(P, /Gioca/, ".bp-gioca");
+    var S = function () { return W.__NU.segnali.filter(function (x) { return x.tel === "Ade12"; }); }, ult = function () { var l = S(); return l.length ? l[l.length - 1] : { d: {} }; };
+    if (!await W.aspetta(function () { return S().length; }, 15000)) no("nessun biglietto");
+    if (S()[0].m !== "PUT" || S()[0].d.s !== "app" || !/^[a-z0-9]{16}$/.test(S()[0].id)) no("il primo biglietto: " + JSON.stringify(S()[0]));
+    var b = await W.aspetta(function () { return [].filter.call(P.document.querySelectorAll(".modo-grande"), function (x) { return /Trova la partita/.test(x.textContent); })[0]; }, 15000); if (!b) no("manca «Trova la partita»"); b.click();
+    if (!await W.aspetta(function () { return ult().d && ult().d.s === "cerca"; }, 15000)) no("cercando: " + JSON.stringify(ult()));
+    // la pagina di IL PAPPONE vede il tavolo vero sulla bacheca, con una persona
+    Z = await apriPagina("Padrone12"); W.__NU.finti = datiFinti(Z.SGNumeri.giorno(), 3, 3); Z.SGCuore.schermataNumeri(function () {}); await aspettaPagina(Z);
+    if (!await W.aspetta(function () { return /1 persona veracerca gente/.test(q(Z, ".np-adesso").textContent); }, 20000)) no("il tavolo che cerca gente non si vede: " + q(Z, ".np-adesso").textContent.slice(-420));
+    if (!await W.aspetta(function () { return ult().d && ult().d.s === "gioco"; }, 60000)) no("la partita è cominciata ma il biglietto dice " + JSON.stringify(ult()));
+    var g = ult().d; if (g.g !== "astafanta" || g.m !== "t" || !/^[a-z0-9]{1,6}$/.test(g.v || "")) no("in gioco: " + JSON.stringify(g));
+    if (Object.keys(g).some(function (x) { return ["s", "g", "m", "v"].indexOf(x) < 0; })) no("il biglietto dice troppo: " + JSON.stringify(g));
+    if (!await W.aspetta(function () { return numeroDi(Z, "Telefoni dentro l'app") === "1" && numeroDi(Z, "Trova la partita") === "1" && /1 persona verain partita/.test(q(Z, ".np-adesso").textContent); }, 20000)) no("la pagina non vede chi gioca: " + q(Z, ".np-adesso").textContent.slice(0, 500));
+    if (W.__NU.segnali.some(function (x) { return x.tel === "Padrone12"; })) no("IL PAPPONE ha lasciato un biglietto");
+    var n = S().length; await W.dorme(7000); if (S().length > n + 1) no("troppi biglietti: " + (S().length - n) + " in 7 secondi");
+    P.dispatchEvent(new P.Event("pagehide")); if (ult().m !== "DELETE" || Object.keys(W.__NU.biglietti).length) no("andando via il biglietto resta: " + JSON.stringify(ult()));
+    // le righe che mancano
+    var e = new Error("adesso 401"); e.negata = true; W.__NU.adessoErr = e;
+    if (!await W.aspetta(function () { return /mancano le righe nuove/.test(q(Z, ".np-adesso").textContent); }, 15000)) no("senza la regola non lo dice"); W.__NU.adessoErr = null;
+    if (!await W.aspetta(function () { return numeroDi(Z, "Telefoni dentro l'app") != null; }, 15000)) no("quando le righe arrivano non si accende da sola");
+    var seg = S().map(function (x) { return x.m + " " + (x.d ? x.d.s : ""); }).join(", ");
+    // spento: nessun biglietto
+    azzera(); var Y = await W.apriTel("Spe12", { x: 0, profilo: false }); await W.dorme(6000); W.clicca(Y, /Gioca/, ".bp-gioca"); await W.dorme(4000); if (W.__NU.segnali.length) no("spento, ma parte: " + JSON.stringify(W.__NU.segnali[0]));
+    if (errori(P).length || errori(Z).length) no("errori: " + errori(P).concat(errori(Z)).join(" | "));
+    return seg;
+  } });
+
+  COPIONE.aggiungi("nu13", { nome: "revelhouse.it/#numeri apre la pagina da sola a IL PAPPONE, ricaricando resta; agli altri niente", fai: async function () {
+    azzera();
+    var P = await W.apriTel("Padrone13", { x: 0, hash: "numeri", profilo: { nome: "IL PAPPONE", uid: "finto-pappone" } }); errori(P);
+    W.__NU.finti = datiFinti(P.SGNumeri.giorno(), 5, 5); await aspettaPagina(P);
+    P = await W.ricarica("Padrone13"); errori(P); await aspettaPagina(P);
+    q(P, ".testa button[aria-label='Indietro']").click(); if (!await W.aspetta(function () { return q(P, ".home"); }, 5000)) no("‹ non porta alla home");
+    var G = await W.apriTel("Giulia13", { x: 0, hash: "numeri" }); errori(G); await W.aspetta(function () { return q(G, ".home"); }, 10000); await W.dorme(2500); if (q(G, ".np") || !q(G, ".home")) no("un'altra persona vede la pagina");
+    if (errori(P).length || errori(G).length) no("errori: " + errori(P).concat(errori(G)).join(" | "));
+    azzera(); return "si apre, resta dopo la ricarica, ‹ va in home; Giulia vede la home";
   } });
 
   COPIONE.aggiungi("nu9", { nome: "L'imbuto: da TikTok, ospite, partita finita, profilo salvato, tornato il giorno dopo", fai: async function () {
@@ -401,11 +473,11 @@
       W.__NU.finti = giro === 0 ? datiFinti(oggi, 3, 1) : giro === 1 ? datiFinti(oggi, 15, 0) : [];
       Q.__numeriProva.dal = giro === 0 ? oggi : "2099-01-01";
       Q.SGNumeri._scorda(); Q.SGCuore.schermataNumeri(function () {});
-      if (!await W.aspetta(function () { return pieghe(Q).length >= 7; }, 8000)) no("giro " + giro + ": la pagina non si riempie («" + T(Q).slice(0, 120) + "»)");
+      if (!await W.aspetta(function () { return pieghe(Q).length >= 8; }, 8000)) no("giro " + giro + ": la pagina non si riempie («" + T(Q).slice(0, 120) + "»)");
       pieghe(Q).forEach(function (d) { d.open = true; }); await W.dorme(500);
-      var x = Q.document.querySelector(".nu-pagina").textContent;
+      var x = Q.document.querySelector(".np").textContent;
       if (/NaN|undefined|Infinity/.test(x)) no("giro " + giro + ": conto rotto: «" + /.{0,40}(NaN|undefined|Infinity).{0,20}/.exec(x)[0] + "»");
-      if (giro && !/L'imbuto parte da chi arriva dal/.test(x)) no("giro " + giro + ": non dice da quando parte l'imbuto");
+      if (giro && !/Questi passi si contano per chi arriva dal/.test(x)) no("giro " + giro + ": non dice da quando parte l'imbuto");
       largo(Q, "giro " + giro);
       await W.scatta("Padrone11", "primi-giorni-" + giro);
     }

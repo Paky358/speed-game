@@ -8,7 +8,7 @@
      piano. Senza rete restano nel telefono e partono la volta dopo. Se qualcosa si rompe il gioco non se ne accorge.
    - NON contano: IL PAPPONE (un telefono che lo vede anche una volta non conta più), le prove (fuori da revelhouse.it
      e dal vecchio indirizzo), i browser comandati (prova.js) e i robot.
-   - La pagina «📊 Numeri» la vede solo IL PAPPONE (Profilo, sotto «🤖 I Bot»): la regola di Firebase la fa leggere
+   - La pagina «📊 Numeri» (js/numeri-pagina.js) la vede solo IL PAPPONE (Profilo, o revelhouse.it/#numeri): la regola di Firebase la fa leggere
      solo a il-pappone@sg.local. Le decisioni: docs/regole-comuni.md («📊 I numeri»).
    Pezzo del cuore (js/core.js): prende gli aiuti dal cuore («dal cuore») e gli lascia quello che usa («al cuore»).
    ========================================================= */
@@ -31,8 +31,7 @@
   var PROPRIETARIO = /^\s*il pappone\s*$/i;
 
   // ---- dal cuore ----
-  var el = cuore.el, schermata = cuore.schermata, mostra = cuore.mostra, cifre = cuore.cifre, giocoDa = cuore.giocoDa,
-      eProprietario = cuore.eProprietario;
+  var el = cuore.el, schermata = cuore.schermata, mostra = cuore.mostra, eProprietario = cuore.eProprietario;
 
   // ---- chi ha già usato l'app prima di questa versione: NON è nuovo (guardato appena il file si carica, prima che l'app scriva) ----
   var VECCHIO = (function () {
@@ -163,7 +162,9 @@
       try {
         if (spento() || document.visibilityState === "hidden" || Date.now() - toccata > 300000) return;
         if (++mezzi < 2) return;
-        mezzi = 0; oggiMinuti(); M.mi.n++; salva();
+        mezzi = 0; oggiMinuti(); M.mi.n++;
+        if (adessoSu()) { var hh = oraRoma(); M.mi.h = M.mi.h || {}; M.mi.h[hh] = (M.mi.h[hh] || 0) + 1; }   // (🟢 i minuti di ogni ora: minuti ÷ 60 = quante persone insieme, in media)
+        salva();
       } catch (e) {}
     }, 30000);
   }
@@ -171,6 +172,7 @@
   function minutiInCoda() {
     if (!M.mi || !(M.mi.n > 0)) return;
     var q = M.q[M.mi.g] = M.q[M.mi.g] || {}; q["m.min"] = (q["m.min"] || 0) + M.mi.n; M.mi.n = 0;
+    Object.keys(M.mi.h || {}).forEach(function (h) { q["m.mh_" + h] = (q["m.mh_" + h] || 0) + M.mi.h[h]; }); M.mi.h = null;
   }
   function chiave(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 30); }
 
@@ -244,6 +246,7 @@
           if (ePadrone()) return spegni();
           chiSo = true;
           if (N && N.profilo && N.profilo()) { unaVoltaOggi("ap"); conProfilo(); }
+          adessoParte();
           return programma();
         }
       } catch (e) {}
@@ -414,407 +417,81 @@
   }
 
   // =========================================================
-  //  📊 LA PAGINA DEI NUMERI (solo IL PAPPONE)
+  //  🟢 ADESSO (27 dic 2026, il proprietario: «quante persone online ci sono in ogni momento»). SPENTO finché ADESSO è vuoto.
+  //  Una bacheca a parte (Firebase Realtime Database: non consuma i salvataggi di profili e punti): ogni telefono con l'app davanti ci
+  //  lascia un biglietto { t ora del server, s dove sta, g gioco, m modo, v tavolo } sotto un numero a caso, nuovo a ogni apertura e mai
+  //  salvato; lo rinnova ogni 90 secondi, lo cambia quando comincia una partita e lo toglie quando l'app va in secondo piano. Niente
+  //  nomi, niente codici del telefono. Un biglietto fermo da più di 200 secondi non conta. Li legge solo IL PAPPONE.
+  //  Regola da incollare, costi e accensione: docs/regole-comuni.md («🟢 Adesso»).
   // =========================================================
-  var LETTI = null;   // { t, docs: { giorno: {somma dei 4 pezzi} } } (per un minuto non si rilegge)
-  function somma(a, b) {
-    Object.keys(b || {}).forEach(function (k) {
-      var v = b[k];
-      if (v && typeof v === "object") somma(a[k] = a[k] || {}, v);
-      else if (typeof v === "number") a[k] = (a[k] || 0) + v;
-    });
-    return a;
+  var ADESSO = "";   // l'indirizzo della bacheca, es. "https://speed-game-33c5b-default-rtdb.europe-west1.firebasedatabase.app"; "" = spento
+  var ADESSO_OGNI = 90000;
+  var AD = { id: "", ult: "", t: 0, no: 0, dentro: false };
+  function adessoSu() { var P = prova(); return !!((P && P.adesso) || ADESSO); }
+  function siglaTavolo(cod) { var h = 2166136261; String(cod).split("").forEach(function (c) { h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; }); return h.toString(36).slice(0, 6); }
+  // dove sta questo telefono: s = "app" (gira nell'app) / "sala" (saletta o Sala) / "cerca" (Trova la partita, si aspetta) / "gioco"
+  function doveSono() {
+    var P = cuore.partitaCorrente, dentro = !!(P && P.viva && P.viva() && P.vista && document.body.contains(P.vista));
+    if (dentro && ctx) {
+      var st = (ctx.cod && M.st[ctx.cod]) || {}, via = !inRete() || !!st.s || (ctx.m === "t" && !!st.f0), o = { s: via ? "gioco" : ctx.m === "t" ? "cerca" : "sala", g: ctx.g, m: ctx.m };
+      if (via && ctx.m === "t" && ctx.cod) o.v = siglaTavolo(ctx.cod);   // (chi ha la stessa sigla sta allo stesso tavolo: la stanza non si legge)
+      return o;
+    }
+    return { s: cuore.sala || cuore.salaG ? "sala" : "app" };
   }
-  function leggi() {   // (tutti i giorni dal primo: 4 letture al giorno contato)
-    if (LETTI && Date.now() - LETTI.t < 60000) return Promise.resolve(LETTI.docs);
-    var oggi = giorno(), da = PRIMO;
+  function biglietto(metodo, dati) {
     var P = prova();
-    var q = P && P.leggi ? Promise.resolve(P.leggi(da, oggi)) : (function () {
-      var db = firebase.firestore(), id = firebase.firestore.FieldPath.documentId();
-      return db.collection("numeri").where(id, ">=", da + "_0").where(id, "<=", oggi + "_9").get()
-        .then(function (s) { var l = []; s.forEach(function (d) { l.push({ id: d.id, dati: d.data() }); }); return l; });
-    })();
-    return q.then(function (lista) {
-      var docs = {};
-      (lista || []).forEach(function (x) { var g = String(x.id).split("_")[0]; docs[g] = somma(docs[g] || {}, x.dati); });
-      LETTI = { t: Date.now(), docs: docs };
-      return docs;
-    });
+    if (P && P.adesso) { P.adesso(metodo, AD.id, dati); return; }
+    var corpo = null; if (dati) { dati.t = { ".sv": "timestamp" }; corpo = JSON.stringify(dati); }
+    fetch(ADESSO + "/adesso/" + AD.id + ".json?" + (metodo === "PUT" ? "print=silent&" : "") + "x-http-method-override=" + metodo,
+      { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, credentials: "omit", keepalive: true, body: corpo })
+      .then(function (r) { AD.no = r.ok ? 0 : AD.no + 1; }, function () {});
   }
-  function nomeGioco(id) { var g = giocoDa && giocoDa(id); return g ? (g.icona || "🎲") + " " + g.nome : id; }
-  function nomeFonte(k) {
-    if (k === "diretto") return "🏠 Diretto (prima pagina, app installata)";
-    if (k === "sala") return "🔗 Invito alla Sala";
-    if (k === "comp") return "📌 Link di una Compagnia";
-    if (k === "invito") return "🔗 Invito a una partita";
-    if (/^gp_/.test(k)) return "🔎 Google · pagina «" + k.slice(3).replace(/_/g, "-") + "»";
-    if (/^ga_/.test(k)) return "🔎 Google · " + nomeGioco(k.slice(3));
-    if (/^da_/.test(k)) return "🏷️ Segno «" + k.slice(3) + "»";
-    if (/^app_/.test(k)) return "📲 Dentro l'app " + ({ tiktok: "TikTok", instagram: "Instagram" }[k.slice(4)] || k.slice(4));
-    if (/^sito_/.test(k)) return "🌍 " + k.slice(5).replace(/_/g, ".");
-    return k;
+  function adessoGiro() {
+    try {
+      if (!chiSo || spento() || AD.no >= 3) return;   // (tre rifiuti di fila: le righe non ci sono, si smette fino alla prossima apertura)
+      var d = doveSono(), ora = Date.now();
+      if (document.visibilityState === "hidden" || ora - toccata > (d.s === "gioco" ? 1200000 : 600000)) return adessoVia();
+      var k = JSON.stringify(d);
+      if (AD.dentro && k === AD.ult && ora - AD.t < ADESSO_OGNI) return;
+      if (AD.dentro && ora - AD.t < 4000) return;   // (mai a raffica)
+      AD.dentro = true; AD.ult = k; AD.t = ora; biglietto("PUT", d);
+    } catch (e) {}
   }
-  function num(v) { return cifre(Math.round(v || 0)); }
-  // la percentuale: sotto il 10% con un decimale (7,5%); «—» se non c'è su cosa farla
-  function perc(a, b) { if (!b) return "—"; var v = a * 100 / b; return (v > 0 && v < 9.95 ? v.toFixed(1).replace(".", ",").replace(",0", "") : String(Math.round(v))) + "%"; }
-  var MESI = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], SETT = ["dom", "lun", "mar", "mer", "gio", "ven", "sab"];
-  function dataCorta(g) { var p = g.split("-"); return +p[2] + " " + MESI[+p[1] - 1]; }
-  function sett(g) { return new Date(msDi(g)).getUTCDay(); }
-  function lunedi(g) { return piu(g, -((sett(g) + 6) % 7)); }
-  var GRUPPI = [["tk", "TikTok"], ["ig", "Instagram"], ["gg", "Google e simili"], ["yt", "YouTube"], ["di", "Diretto o app"], ["am", "Link di un amico"], ["al", "Altro"]];
-  var MODI = [["o", "🌐", "Con gli amici, ognuno dal suo telefono"], ["t", "🔎", "«Trova la partita»"], ["l", "📱", "Tutti sullo stesso telefono"], ["b", "🤖", "Contro i Bot"]];
-  var DOVE_SALVA = { home: "Avviso nella prima schermata", profilo: "Dal Profilo", podio: "Dal podio", avviso: "Avviso al rientro", segno: "Dal segno sul Profilo" };
+  function adessoVia() { if (!AD.dentro) return; AD.dentro = false; AD.ult = ""; try { biglietto("DELETE", null); } catch (e) {} }
+  function adessoParte() {
+    if (!adessoSu() || AD.id) return;
+    for (var i = 0; i < 16; i++) AD.id += "abcdefghijkmnpqrstuvwxyz23456789".charAt(Math.floor(Math.random() * 32));
+    setInterval(adessoGiro, 3000); adessoGiro();
+    window.addEventListener("pagehide", adessoVia);
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") adessoVia(); else { toccata = Date.now(); adessoGiro(); } });
+  }
 
+  // =========================================================
+  //  📊 LA PAGINA DEI NUMERI (solo IL PAPPONE): sta in js/numeri-pagina.js, il pezzo «numeri» che scarica solo lui
+  // =========================================================
   function schermataNumeri(indietro) {
-    var s = schermata({ icona: "📊", titolo: "Numeri", sotto: "Solo tu li vedi", indietro: indietro });
-    s.classList.add("nu-pagina");
-    var c = s._contenuto, scelta = 7, media = 7, gruppo = "", tempo = "g", grafico = "g", aperti = { imbuto: 1, tempo: 1 };
-    var docs = null, oggi = giorno(), k = CAMPIONE > 1 ? CAMPIONE : 1, inizio = dal();
-    var ora = el("span", { class: "nu-ora", text: "Un attimo…" });
-    var bAgg = el("button", { class: "nu-agg", type: "button", text: "↻ Aggiorna", onclick: function () { LETTI = null; prendi(); } });
-    var corpo = el("div", { class: "nu-corpo" });
-    c.appendChild(el("div", { class: "nu-cima" }, [ ora, bAgg ])); c.appendChild(corpo);
-
-    // ---- i conti ----
-    function D(g) { return (docs && docs[g]) || {}; }
-    function mm(g, campo) { return ((D(g).m || {})[campo] || 0) * k; }
-    function giorni(da, a) { var l = []; for (var g = da; g <= a; g = piu(g, 1)) if (g >= PRIMO || docs[g]) l.push(g); return l; }   // (dal più vecchio)
-    function ultimi(n, fino) { fino = fino || oggi; return giorni(piu(fino, 1 - n), fino); }
-    function tot(lista, fn) { return lista.reduce(function (t, g) { return t + (fn(g) || 0); }, 0); }
-    function campo(nome) { return function (g) { return (D(g)[nome] || 0) * k; }; }
-    function campoM(nome) { return function (g) { return mm(g, nome); }; }
-    function nuoviDa(g, gr) { var f = D(g).f || {}; if (!gr) return (D(g).n || 0) * k; return Object.keys(f).reduce(function (t, x) { return t + (gruppoDi(x) === gr ? f[x] : 0); }, 0) * k; }
-    function passo(g, gr, p) { return gr ? mm(g, "i_" + gr + "_" + p) : GRUPPI.reduce(function (t, x) { return t + mm(g, "i_" + x[0] + "_" + p); }, 0); }
-    function partite(g) { var G = D(g).g || {}; return Object.keys(G).reduce(function (t, x) { return t + (/_[olbt]_n$/.test(x) ? G[x] : 0); }, 0) * k; }
-    function somme(lista) { var X = {}; lista.forEach(function (g) { somma(X, D(g)); }); return X; }
-
-    // ---- i pezzi ----
-    function tabella(testa, righe) {
-      var t = el("table", { class: "nu-tab" });
-      if (testa) t.appendChild(el("tr", null, testa.map(function (x, i) { return el("th", { text: x, class: i ? "n" : "" }); })));
-      righe.forEach(function (r) { t.appendChild(el("tr", { class: r.cls || "" }, r.c.map(function (x, i) { return Array.isArray(x) ? el("td", { class: "n" }, [ el("span", { text: x[0] }), x[1] ? el("small", { text: x[1] }) : null ]) : el("td", { text: typeof x === "number" ? num(x) : String(x), class: i ? "n" : "" }); }))); });
-      return t;
-    }
-    function nota(t) { return el("p", { class: "nu-nota", text: t }); }
-    function sotto(t) { return el("div", { class: "nu-sotto", text: t }); }
-    function levetta(voci, ora, fn, nome) {
-      var d = el("div", { class: "nu-lev", role: "group", "aria-label": nome });
-      voci.forEach(function (v) { d.appendChild(el("button", { type: "button", class: v[0] === ora ? "on" : "", "aria-pressed": v[0] === ora ? "true" : "false", text: v[1], onclick: function () { fn(v[0]); } })); });
-      return d;
-    }
-    function riquadro(etichetta, valore, riga, extra) {
-      return el("div", { class: "nu-q" + ((extra && extra.cls) || "") }, [
-        el("div", { class: "nu-q-t" }, [ el("span", { text: etichetta }), extra && extra.lev ]),
-        el("div", { class: "nu-q-v" }, [ el("b", { text: valore }), extra && extra.segno ]),
-        el("small", { text: riga })
-      ]);
-    }
-    function confronto(ora, prima) {
-      if (!prima) return null;
-      var v = Math.round((ora - prima) * 100 / prima);
-      return el("span", { class: "nu-cfr" + (v > 0 ? " su" : v < 0 ? " giu" : ""), text: (v > 0 ? "▲ +" : v < 0 ? "▼ " : "= ") + cifre(v) + "%" });
-    }
-    // una riga con la barra: nome, numero, larghezza (0-1), una riga piccola
-    function barra(nome, valore, largo, o) {
-      o = o || {};
-      return el("div", { class: "nu-b" + (o.cls || "") }, [
-        el("div", { class: "nu-b-r" }, [ el("span", null, [ el("span", { text: nome }), o.lato ? el("small", { text: " " + o.lato }) : null ]), el("b", { text: valore }) ]),
-        el("div", { class: "nu-b-f" }, [ el("i", { style: "width:" + Math.max(largo > 0 ? 1.5 : 0, Math.min(100, largo * 100)).toFixed(1) + "%" }) ]),
-        o.giu ? el("small", { class: "nu-b-g", text: o.giu }) : null
-      ]);
-    }
-    // una sezione che si apre e si chiude (nel titolo il riassunto, come una riga di giornale)
-    function sezione(id, titolo, riassunto, riempi) {
-      var d = el("details", { class: "nu-box", "data-id": id }), dentro = el("div", { class: "nu-dentro" }), pieno = false;
-      d.appendChild(el("summary", null, [ el("b", { class: "nu-tit", text: titolo }), el("span", { class: "nu-ria", text: riassunto || "" }) ]));
-      d.appendChild(dentro);
-      function fai() { pieno = true; dentro.innerHTML = ""; riempi(dentro, fai); }
-      if (aperti[id]) d.open = true;
-      d.addEventListener("toggle", function () { aperti[id] = d.open ? 1 : 0; if (d.open && !pieno) fai(); });
-      if (d.open) fai();
-      return d;
-    }
-
-    // ---- 1) in alto: i riquadri grandi ----
-    function riquadri(box) {
-      box.innerHTML = "";
-      var a = campo("a"), n = campo("n"), ieri = piu(oggi, -1), tutti = giorni(PRIMO < Object.keys(docs).sort()[0] ? PRIMO : (Object.keys(docs).sort()[0] || PRIMO), oggi);
-      var ora7 = ultimi(media, ieri), pri = ultimi(media, piu(ieri, -media)), m1 = ora7.length ? tot(ora7, a) / ora7.length : 0, m0 = pri.length === media ? tot(pri, a) / media : 0;
-      box.appendChild(riquadro("Giocatori al giorno", num(m1), "telefoni diversi, media " + (ora7.length < media ? "di " + ora7.length + " giorni" : "degli ultimi " + media + " giorni") + " fino a ieri" + (m0 ? " · confronto coi " + media + " prima" : ""),
-        { cls: " largo", segno: confronto(m1, m0), lev: levetta([[7, "7 g"], [30, "30 g"]], media, function (v) { media = v; riquadri(box); }, "Media di") }));
-      box.appendChild(riquadro("Oggi finora", num(a(oggi)), num(n(oggi)) + " nuovi"));
-      var h = oraRoma(), hp = ("0" + ((+h + 23) % 24)).slice(-2), gp = +h ? oggi : ieri;
-      box.appendChild(riquadro("In quest'ora", num(mm(oggi, "h_" + h)), "l'hanno aperta dalle " + (+h) + ":00 · l'ora prima " + num(mm(gp, "h_" + hp))));
-      var rec = tutti.reduce(function (r, g) { return a(g) > a(r) ? g : r; }, tutti[0] || oggi);
-      box.appendChild(riquadro("Record in un giorno", num(a(rec)), SETT[sett(rec)] + " " + dataCorta(rec)));
-      box.appendChild(riquadro("Telefoni in tutto", num(tot(tutti, n)), "arrivati dal " + dataCorta(tutti[0] || oggi)));
-      var rg = ultimi(7, piu(oggi, -2)), r1 = tot(rg, campo("r1")), ia = tot(rg, campo("ia"));
-      box.appendChild(riquadro("Tornano il giorno dopo", perc(r1, ia), ia ? num(r1) + " su " + num(ia) + " nuovi di 7 giorni" : "ancora pochi dati"));
-      var s7 = ultimi(7), ps = tot(s7, campoM("f")), n7 = tot(s7, campo("ia"));
-      box.appendChild(riquadro("Profili salvati", num(ps), "in 7 giorni, su " + num(n7) + " nuovi"));
-    }
-
-    // ---- 2) l'imbuto ----
-    var PASSI = [["n", "Telefoni nuovi"], ["a", "Hanno aperto l'app"], ["c", "Hanno cominciato una partita"], ["f", "L'hanno finita"], ["p", "Hanno salvato il profilo"]];
-    function contiImbuto(lista, gr) { var o = { n: tot(lista, function (g) { return nuoviDa(g, gr); }) }; ["a", "c", "f", "p", "e"].forEach(function (p) { o[p] = tot(lista, function (g) { return passo(g, gr, p); }); }); return o; }
-    function imbuto(b, rifai) {
-      var per = ultimi(scelta), buoni = per.filter(function (g) { return g >= inizio; });
-      var chip = el("div", { class: "nu-chip", role: "group", "aria-label": "Da dove arrivano" });
-      [["", "Tutti"]].concat(GRUPPI).forEach(function (x) {
-        chip.appendChild(el("button", { type: "button", class: x[0] === gruppo ? "on" : "", "aria-pressed": x[0] === gruppo ? "true" : "false", text: x[1], onclick: function () { gruppo = x[0]; rifai(); } }));
-      });
-      b.appendChild(chip);
-      var nomeG = gruppo ? GRUPPI.filter(function (x) { return x[0] === gruppo; })[0][1] : "";
-      if (!buoni.length) b.appendChild(nota("L'imbuto parte da chi arriva dal " + dataCorta(inizio) + ". Prima si contavano solo gli arrivi."));
-      else {
-        var I = contiImbuto(buoni, gruppo);
-        PASSI.forEach(function (p) { b.appendChild(barra(p[1], num(I[p[0]]), I.n ? I[p[0]] / I.n : 0, { cls: p[0] === "p" ? " forte" : "", giu: p[0] === "n" ? "" : perc(I[p[0]], I.n) + " dei nuovi" })); });
-        // il passo che perde più gente
-        var peggio = null;
-        PASSI.forEach(function (p, i) { if (!i || !I[PASSI[i - 1][0]]) return; var via = I[PASSI[i - 1][0]] - I[p[0]]; if (via > 0 && (!peggio || via > peggio.via)) peggio = { via: via, i: i }; });
-        if (I.n >= 10 && peggio) b.appendChild(el("p", { class: "nu-buco", text: "Se ne perdono di più tra «" + PASSI[peggio.i - 1][1].toLowerCase() + "» e «" + PASSI[peggio.i][1].toLowerCase() + "»: " + num(peggio.via) + " su " + num(I[PASSI[peggio.i - 1][0]]) + "." }));
-        if (I.e) b.appendChild(nota("Più " + num(I.e) + (I.e === 1 ? " entrato" : " entrati") + " con un profilo che avevano già."));
-        if (buoni.length < per.length) b.appendChild(nota("Contati gli arrivi dal " + dataCorta(inizio) + ": prima questi passi non c'erano."));
-        b.appendChild(sotto("Per provenienza"));
-        b.appendChild(tabella(["Da dove", "Nuovi", "Comin.", "Finisc.", "Salvano"], GRUPPI.map(function (x) { var o = contiImbuto(buoni, x[0]); return { o: o, c: [x[1], o.n, perc(o.c, o.n), perc(o.f, o.n), perc(o.p, o.n)] }; })
-          .filter(function (r) { return r.o.n; }).sort(function (x, y) { return y.o.n - x.o.n; })));
-      }
-      b.appendChild(el("div", { class: "nu-riga" }, [ sotto((tempo === "g" ? "Giorno per giorno" : "Settimana per settimana") + (nomeG ? " · " + nomeG : "")), levetta([["g", "Giorni"], ["s", "Settimane"]], tempo, function (v) { tempo = v; rifai(); }, "Dividi per") ]));
-      var righe = [];
-      function riga(nome, lista) {
-        var tn = tot(lista, function (g) { return nuoviDa(g, gruppo); }), l2 = lista.filter(function (g) { return g >= inizio; }), o = contiImbuto(l2, gruppo);
-        righe.push({ c: [nome, tn].concat(["c", "f", "p"].map(function (p) { return l2.length ? [num(o[p]), o.n ? perc(o[p], o.n) : ""] : "—"; })) });
-      }
-      if (tempo === "g") ultimi(14).reverse().forEach(function (g) { riga(g === oggi ? "oggi" : g === piu(oggi, -1) ? "ieri" : SETT[sett(g)] + " " + dataCorta(g), [g]); });
-      else settimane(8).forEach(function (w) { riga(w.nome, w.giorni); });
-      b.appendChild(tabella([tempo === "g" ? "Arrivati" : "Settimana", "Nuovi", "Comin.", "Finisc.", "Salvano"], righe));
-      var X = somme(per).m || {}, dove = {};
-      Object.keys(X).forEach(function (x) { var q = /^s([ad])_(.+)$/.exec(x); if (q) (dove[q[2]] = dove[q[2]] || { a: 0, d: 0 })[q[1]] += X[x] * k; });
-      if (Object.keys(dove).length) {
-        b.appendChild(sotto("Da dove salvano il profilo"));
-        b.appendChild(tabella(["Punto", "Aprono", "Salvano"], Object.keys(dove).sort(function (x, y) { return dove[y].a - dove[x].a; }).map(function (x) { return { c: [DOVE_SALVA[x] || x, dove[x].a, [num(dove[x].d), dove[x].a ? perc(dove[x].d, dove[x].a) : ""]] }; })));
-      }
-      b.appendChild(nota("Ogni telefono conta nel giorno in cui è arrivato la prima volta, anche se comincia o salva nei giorni dopo (fino a " + IMBUTO_GIORNI + ")."));
-    }
-    function settimane(quante) {
-      var l = [], lu = lunedi(oggi);
-      for (var i = 0; i < quante; i++) { var da = piu(lu, -7 * i), a = piu(da, 6), gg = giorni(da, a > oggi ? oggi : a); if (!gg.length || a < PRIMO && !gg.some(function (g) { return docs[g]; })) break;
-        var p1 = da.split("-"), p2 = a.split("-"); l.push({ da: da, corso: i === 0, giorni: gg, nome: (p1[1] === p2[1] ? +p1[2] : dataCorta(da)) + "–" + dataCorta(a) }); }
-      return l;
-    }
-
-    // ---- 3) il grafico nel tempo ----
-    function graficoTempo(b, rifai) {
-      var giorniTutti = ultimi(30, piu(oggi, -1)), punti;
-      if (grafico === "g") punti = giorniTutti.map(function (g) { return { x: dataCorta(g), v: campo("a")(g), t: SETT[sett(g)] + " " + dataCorta(g), n: campo("n")(g) }; });
-      else punti = settimane(12).reverse().map(function (w) { var gg = w.giorni.filter(function (g) { return g < oggi; }); return { x: dataCorta(w.da), v: gg.length ? tot(gg, campo("a")) / gg.length : 0, t: w.nome + (w.corso ? " (in corso)" : ""), n: tot(gg, campo("n")), sett: 1 }; }).filter(function (p, i, l) { return i < l.length - 1 || p.v; });
-      b.appendChild(el("div", { class: "nu-riga" }, [ nota(grafico === "g" ? "Giocatori al giorno, fino a ieri: tocca un punto" : "Media al giorno di ogni settimana: tocca un punto"), levetta([["g", "Giorni"], ["s", "Settimane"]], grafico, function (v) { grafico = v; rifai(); }, "Dividi per") ]));
-      if (!punti.length) return b.appendChild(nota("Ancora nessun giorno finito."));
-      var tela = el("div", { class: "nu-graf" }), leggenda = el("p", { class: "nu-letto", "aria-live": "polite" });
-      b.appendChild(tela); b.appendChild(leggenda);
-      var L = 0, sc = punti.length - 1;
-      function scrivi() { var p = punti[sc]; leggenda.innerHTML = ""; leggenda.appendChild(el("b", { text: p.t })); leggenda.appendChild(document.createTextNode(" · " + num(p.v) + (p.sett ? " al giorno" : p.v === 1 ? " giocatore" : " giocatori") + " · " + num(p.n) + " nuovi")); }
-      function disegna() {
-        var w = Math.floor(tela.clientWidth); if (!w || w === L) return; L = w;
-        var H = 170, sx = 34, dx = 8, su = 10, giu = 22, max = Math.max.apply(null, punti.map(function (p) { return p.v; })) || 1;
-        var ord = Math.pow(10, Math.floor(Math.log(max / 3) / Math.LN10)), passoY = [1, 2, 2.5, 5, 10].map(function (x) { return x * ord; }).filter(function (x) { return x * 4 >= max && (x >= 1 && x % 1 === 0); })[0] || Math.max(1, Math.ceil(max / 3)), cima = Math.ceil(max / passoY) * passoY;
-        sx = 10 + num(cima).length * 7;   // (i numeri a sinistra interi, anche 10.000)
-        var X = function (i) { return punti.length === 1 ? (sx + w - dx) / 2 : sx + i * (w - sx - dx) / (punti.length - 1); }, Y = function (v) { return su + (1 - v / cima) * (H - su - giu); };
-        var NS = "http://www.w3.org/2000/svg", nodo = function (t, a, x) { var e = document.createElementNS(NS, t); Object.keys(a).forEach(function (q) { e.setAttribute(q, a[q]); }); if (x != null) e.textContent = x; return e; };
-        tela.innerHTML = "";
-        var g = nodo("svg", { width: w, height: H, viewBox: "0 0 " + w + " " + H, role: "img", "aria-label": "Giocatori nel tempo, da " + punti[0].t + " a " + punti[punti.length - 1].t });
-        for (var y = 0; y <= cima + 0.001; y += passoY) { g.appendChild(nodo("line", { x1: sx, x2: w - dx, y1: Y(y), y2: Y(y), class: "nu-g-riga" })); g.appendChild(nodo("text", { x: sx - 6, y: Y(y) + 4, "text-anchor": "end", class: "nu-g-t" }, num(y))); }
-        var linea = punti.map(function (p, i) { return (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(p.v).toFixed(1); }).join("");
-        if (punti.length > 1) { g.appendChild(nodo("path", { d: linea + "L" + X(punti.length - 1).toFixed(1) + " " + Y(0) + "L" + X(0).toFixed(1) + " " + Y(0) + "Z", class: "nu-g-area" })); g.appendChild(nodo("path", { d: linea, class: "nu-g-linea" })); }
-        var et = punti.length > 4 ? [0, Math.floor((punti.length - 1) / 2), punti.length - 1] : punti.map(function (p, i) { return i; });
-        et.forEach(function (i) { g.appendChild(nodo("text", { x: X(i), y: H - 5, "text-anchor": punti.length === 1 ? "middle" : i === 0 ? "start" : i === punti.length - 1 ? "end" : "middle", class: "nu-g-t" }, punti[i].x)); });
-        var asta = nodo("line", { y1: su, y2: H - giu, class: "nu-g-asta" }), tondo = nodo("circle", { r: 5, class: "nu-g-tondo" });
-        g.appendChild(asta); g.appendChild(tondo);
-        var segna = function () { asta.setAttribute("x1", X(sc)); asta.setAttribute("x2", X(sc)); tondo.setAttribute("cx", X(sc)); tondo.setAttribute("cy", Y(punti[sc].v)); scrivi(); };
-        var tocco = function (e) { if (e.type === "pointermove" && e.pointerType !== "mouse" && !e.buttons) return; var r = g.getBoundingClientRect(), q = (e.clientX - r.left) * w / (r.width || w); var i = punti.length === 1 ? 0 : Math.round((q - sx) / ((w - sx - dx) / (punti.length - 1))); i = Math.max(0, Math.min(punti.length - 1, i)); if (i !== sc) { sc = i; segna(); } };
-        g.addEventListener("pointerdown", tocco); g.addEventListener("pointermove", tocco);
-        tela.appendChild(g); segna();
-      }
-      disegna();
-      if (window.ResizeObserver) new ResizeObserver(disegna).observe(tela); else setTimeout(disegna, 60);
-    }
-
-    // ---- 4) tornano? (chi è arrivato: si contano solo i giorni che hanno avuto tutto il tempo di tornare) ----
-    function tornano(b) {
-      var l1 = ultimi(28, piu(oggi, -2)), l7 = ultimi(28, piu(oggi, -8)), l28 = ultimi(28, piu(oggi, -29));
-      var b1 = l1.filter(function (g) { return g >= inizio; }), b7 = l7.filter(function (g) { return g >= inizio; });
-      function cella(r, n) { return n ? [perc(r, n), num(r) + " su " + num(n)] : "presto"; }
-      var ip = function (x) { return campoM("ip_" + x); }, tt = function (x) { return function (g) { return passo(g, "", x); }; };
-      var righe = [ { c: ["Tutti", cella(tot(l1, campo("r1")), tot(l1, campo("ia"))), cella(tot(l7, campo("r7")), tot(l7, campo("ia")))] } ];
-      righe.push({ c: ["👤 Ospiti", cella(tot(b1, tt("r1")) - tot(b1, ip("r1")), tot(b1, tt("a")) - tot(b1, ip("a"))), cella(tot(b7, tt("r7")) - tot(b7, ip("r7")), tot(b7, tt("a")) - tot(b7, ip("a")))] });
-      righe.push({ c: ["💾 Col profilo", cella(tot(b1, ip("r1")), tot(b1, ip("a"))), cella(tot(b7, ip("r7")), tot(b7, ip("a")))] });
-      GRUPPI.forEach(function (x) {
-        var f = function (p) { return function (g) { return passo(g, x[0], p); }; }; if (!tot(b1, f("a"))) return;
-        righe.push({ c: [x[1], cella(tot(b1, f("r1")), tot(b1, f("a"))), cella(tot(b7, f("r7")), tot(b7, f("a")))] });
-      });
-      b.appendChild(tabella(["Chi è arrivato", "Il giorno dopo", "Entro 7 giorni"], righe));
-      var r28 = tot(l28, campo("r28")), n28 = tot(l28, campo("ia"));
-      if (n28) b.appendChild(nota("Entro 28 giorni, tutti: " + perc(r28, n28) + " (" + num(r28) + " su " + num(n28) + ")."));
-      b.appendChild(nota("«Col profilo» = l'hanno salvato lo stesso giorno in cui sono arrivati. Ospiti, profili e provenienza si contano per chi arriva dal " + dataCorta(inizio) + "."));
-    }
-
-    // ---- 5) da dove ----
-    function daDoveVengono(b) {
-      var per = ultimi(scelta), X = somme(per), m = X.m || {}, gr = GRUPPI.map(function (x) { return { nome: x[1], pres: (m["da_" + x[0]] || 0) * k, nuovi: tot(per, function (g) { return nuoviDa(g, x[0]); }) }; });
-      if (m.da_xx) gr.push({ nome: "C'erano già da prima", pres: m.da_xx * k, nuovi: 0 });
-      var conPres = gr.some(function (x) { return x.pres; }), max = Math.max.apply(null, gr.map(function (x) { return conPres ? x.pres : x.nuovi; })) || 1;
-      gr = gr.filter(function (x) { return x.pres || x.nuovi; }).sort(function (x, y) { return conPres ? y.pres - x.pres : y.nuovi - x.nuovi; });
-      b.appendChild(sotto(conPres ? "Chi gioca, da dove è arrivato la prima volta" : "I telefoni nuovi"));
-      gr.forEach(function (x) { b.appendChild(barra(x.nome, num(conPres ? x.pres : x.nuovi), (conPres ? x.pres : x.nuovi) / max, { lato: conPres && x.nuovi ? num(x.nuovi) + " nuovi" : "" })); });
-      if (!gr.length) b.appendChild(nota("Ancora nessuno."));
-      var f = X.f || {}, fk = Object.keys(f).sort(function (x, y) { return f[y] - f[x]; });
-      if (fk.length) { b.appendChild(sotto("I nuovi, link per link")); b.appendChild(tabella(null, fk.map(function (x) { return { c: [nomeFonte(x), f[x] * k] }; }))); }
-      var pg = X.pg || {}, pk = Object.keys(pg).sort(function (x, y) { return pg[y] - pg[x]; });
-      if (pk.length) { b.appendChild(sotto("Pagine per Google lette")); b.appendChild(tabella(null, pk.map(function (x) { return { c: ["«" + x.replace(/_/g, "-") + "»", pg[x] * k] }; }))); }
-    }
-
-    // ---- 6) quando ----
-    function orePer(m) { var l = []; for (var h = 0; h < 24; h++) l.push((m["h_" + ("0" + h).slice(-2)] || 0) * k); return l; }
-    function quando(b) {
-      var m = somme(ultimi(scelta)).m || {}, ore = orePer(m), max = Math.max.apply(null, ore), sc = ore.indexOf(max);
-      if (!max) return b.appendChild(nota("Le ore si contano dal 27 dicembre: ancora niente in questo periodo."));
-      b.appendChild(sotto("A che ora aprono l'app (ora italiana)"));
-      var letto = el("p", { class: "nu-letto", "aria-live": "polite" }), riga = el("div", { class: "nu-ore" });
-      function scrivi() { letto.innerHTML = ""; letto.appendChild(el("b", { text: "ore " + sc })); letto.appendChild(document.createTextNode(" · " + num(ore[sc]) + (ore[sc] === 1 ? " apertura" : " aperture"))); [].forEach.call(riga.children, function (x, i) { x.classList.toggle("on", i === sc); }); }
-      ore.forEach(function (v, h) { riga.appendChild(el("button", { type: "button", "aria-label": "ore " + h + ": " + num(v), onclick: function () { sc = h; scrivi(); } }, [ el("i", { style: "height:" + (v ? Math.max(2, v * 70 / max) : 0).toFixed(0) + "px" }), el("small", { text: h % 6 === 0 ? String(h) : "" }) ])); });
-      b.appendChild(riga); b.appendChild(letto); scrivi();
-      var tel = (m.d_t || 0) * k, pc = (m.d_c || 0) * k, inst = (m.d_i || 0) * k, t = tel + pc;
-      b.appendChild(sotto("Con cosa"));
-      b.appendChild(tabella(null, [ { c: ["📱 Telefono", num(tel) + " · " + perc(tel, t)] }, { c: ["💻 Computer", num(pc) + " · " + perc(pc, t)] }, { c: ["⬇️ Con l'app installata", num(inst) + " · " + perc(inst, t)] } ]));
-    }
-
-    // ---- 7) i giochi ----
-    function contiGiochi(X) {
-      var g = X.g || {}, o = {};
-      Object.keys(g).forEach(function (x) { var p = x.split("_"), t = p.pop(), mo = p.pop(), id = p.join("_"); (o[id] = o[id] || {})[mo + t] = g[x] * k; });
-      Object.keys(o).forEach(function (id) { var G = o[id]; G.c = G.f = G.n = 0; MODI.forEach(function (m) { G.c += G[m[0] + "c"] || 0; G.f += G[m[0] + "f"] || 0; G.n += G[m[0] + "n"] || 0; }); });
-      return { G: o, ids: Object.keys(o).sort(function (x, y) { return o[y].c - o[x].c || (o[y].os || 0) - (o[x].os || 0); }) };
-    }
-    function iGiochi(b) {
-      var X = somme(ultimi(scelta)), m = X.m || {}, C = contiGiochi(X), max = C.ids.length ? C.G[C.ids[0]].c || 1 : 1;
-      if (m.q_x) {
-        b.appendChild(sotto("Con chi giocano (" + num(m.q_x * k) + (scelta === 1 ? " persone)" : " persone, una al giorno)")));
-        MODI.forEach(function (x) { var v = (m["q_" + x[0]] || 0) * k; b.appendChild(barra(x[1] + " " + x[2], num(v), v / (m.q_x * k), { giu: "" })); });
-      }
-      b.appendChild(sotto("Quale gioco cominciano, e quanti lo finiscono"));
-      if (!C.ids.length) b.appendChild(nota("Ancora nessuna partita."));
-      C.ids.forEach(function (id) {
-        var G = C.G[id];
-        b.appendChild(barra(nomeGioco(id), num(G.c), G.c / max, { giu: (G.c ? "finiscono " + num(G.f) + " · " + perc(G.f, G.c) : "solo in saletta: " + num((G.os || 0) + (G.ts || 0))) + MODI.filter(function (x) { return G[x[0] + "c"]; }).map(function (x) { return "  " + x[1] + " " + num(G[x[0] + "c"]) + "→" + num(G[x[0] + "f"]); }).join("") }));
-      });
-      C.ids.forEach(function (id) {   // 🎡 fin dove arrivano nei giochi a manche
-        var G = C.G[id], usati = MODI.filter(function (x) { return G[x[0] + "m1"] || G[x[0] + "c"]; });
-        if (!MODI.some(function (x) { return G[x[0] + "m1"]; })) return;
-        var qui = function (t) { return usati.map(function (x) { return G[x[0] + t] || 0; }); };
-        b.appendChild(sotto(nomeGioco(id) + ": fin dove arrivano"));
-        b.appendChild(tabella(["Persone"].concat(usati.map(function (x) { return x[1]; })), [ { c: ["Cominciano"].concat(qui("c")) } ].concat([1, 2, 3, 4, 5].map(function (q) {
-          return { c: [q < 5 ? "Finiscono la manche " + q : "Dalla quinta in poi"].concat(qui("m" + q)) }; }), [ { c: ["Arrivano alla classifica"].concat(qui("f")) } ])));
-      });
-      var pf = 0, po = 0, sal = 0, oc = 0;
-      C.ids.forEach(function (id) { var G = C.G[id]; pf += G.n; po += G.on || 0; sal += G.os || 0; oc += G.oc || 0; });
-      b.appendChild(sotto("In tutto"));
-      b.appendChild(tabella(null, [ { c: ["Partite finite", pf] }, { c: ["… di cui online tra amici", po] }, { c: ["Entrati in una saletta online", sal] }, { c: ["… e la partita è cominciata", oc] },
-        { c: ["Hanno finito la loro prima partita", (X.e1 || 0) * k] }, { c: ["Hanno finito la loro prima partita online", (X.eo || 0) * k] } ]));
-      b.appendChild(nota("Fino al 27 dicembre «Trova la partita» della Mini Asta finiva tra «stesso telefono» 📱; ora ha il suo 🔎."));
-    }
-    function trovaPartita(b, tp) {
-      var n = function (v) { return (v || 0) * k; }, via = [1, 2, 3, 4].map(function (q) { return n(tp["via_" + q]); });
-      b.appendChild(tabella(null, [ { c: ["Ricerche", n(tp.cerca)] }, { c: ["Persone diverse che cercano (una al giorno)", n(tp.utenti)] }, { c: ["Partite partite: 1 · 2 · 3 · 4 persone vere", via.map(num).join(" · ")] }, { c: ["Finite", n(tp.fine)] },
-        { c: ["«🔎 Un'altra partita» alla fine", n(tp.altra)] }, { c: ["Usciti prima del via", n(tp.annulla)] }, { c: ["Usciti a metà partita", n(tp.esce)] }, { c: ["Entrati al posto di un Bot", n(tp.posto_bot)] },
-        { c: ["Due tavoli uniti in uno", n(tp.unione)] }, { c: ["Senza rete: coi Bot sul telefono", n(tp.senza_rete)] } ]));
-    }
-
-    // ---- 8) le settimane ----
-    function contiSettimana(w) { var l = w.giorni; return { a: tot(l, campo("a")), n: tot(l, campo("n")), p: tot(l, campoM("f")), h: tot(l, campoM("min")) / 60, pf: tot(l, partite) }; }
-    function leSettimane(b) {
-      var W = settimane(8), conti = W.map(contiSettimana);
-      W.forEach(function (w, i) {
-        var x = conti[i], p = !w.corso && W[i + 1] && W[i + 1].giorni.length === 7 ? conti[i + 1] : null, C = contiGiochi(somme(w.giorni)), oreSi = w.giorni.some(function (g) { return g >= piu(inizio, -1); });
-        b.appendChild(el("div", { class: "nu-set" }, [
-          el("div", { class: "nu-set-t" }, [ el("b", { text: w.nome }), el("small", { text: w.corso ? "in corso" : "" }) ]),
-          el("div", { class: "nu-set-q" }, [ [num(x.a), "presenze", confronto(x.a, p && p.a)], [num(x.n), "nuovi", confronto(x.n, p && p.n)], [num(x.p), "profili", confronto(x.p, p && p.p)], [oreSi ? num(x.h) + " h" : "—", "nell'app", confronto(x.h, p && p.h)] ].map(function (y) { return el("div", null, [ el("b", { text: y[0] }), el("small", { text: y[1] }), y[2] ]); })),
-          (function () {
-            var v = []; for (var d = 0; d < 7; d++) { var g = piu(w.da, d); v.push(g > oggi || (g < PRIMO && !docs[g]) ? null : campo("a")(g)); }
-            var mx = Math.max.apply(null, v.map(function (z) { return z || 0; })) || 1;
-            return el("div", { class: "nu-set-b" }, v.map(function (z, d) { return el("div", null, [ el("small", { text: z == null ? "" : num(z) }), el("i", { style: "height:" + (z ? Math.max(2, z * 34 / mx) : 0).toFixed(0) + "px" }), el("small", { text: "LMMGVSD".charAt(d) }) ]); }));
-          })(),
-          nota((function () {
-            var l = w.giorni.filter(function (g) { return g <= piu(oggi, -2); }), r = tot(l, campo("r1")), ia = tot(l, campo("ia"));
-            return (ia ? "Tornati il giorno dopo " + num(r) + " su " + num(ia) + " (" + perc(r, ia) + ") · " : "") + num(x.pf) + " partite finite" + (C.ids.length && C.G[C.ids[0]].c ? " · più avviato " + nomeGioco(C.ids[0]) : "");
-          })())
-        ]));
-      });
-    }
-
-    // ---- 9) l'ingresso e giorno per giorno (le tabelle di prima) ----
-    function ingresso(b) {
-      var m = somme(ultimi(scelta)).m || {}, n = function (v) { return (v || 0) * k; }, fermi = Math.max(0, n(m.v) - n(m.f) - n(m.e) - n(m.o) + n(m.s));   // (chi salva da ospite è già tra «Profilo fatto»)
-      b.appendChild(tabella(null, [ { c: ["Hanno visto «Come ti chiami?»", n(m.v)] }, { c: ["Giocano da ospiti (solo il nome)", n(m.o)] }, { c: ["… ospiti che poi salvano il profilo", n(m.s)] }, { c: ["Profilo fatto (tutti)", n(m.f)] },
-        { c: ["Entrati col profilo che avevano", n(m.e)] }, { c: ["Fermi lì (non sono entrati)", fermi], cls: fermi ? "male" : "" } ]));
-    }
-    function giornoPerGiorno(b) {
-      b.appendChild(tabella(["Giorno", "Nuovi", "Nell'app", "Profili", "Partite"], ultimi(28).reverse().map(function (g, i) { return { c: [i === 0 ? "oggi" : i === 1 ? "ieri" : SETT[sett(g)] + " " + dataCorta(g), campo("n")(g), campo("a")(g), mm(g, "f"), partite(g)] }; })));
-    }
-
-    // ---- la pagina ----
-    var alto = el("div", { class: "nu-qq" }), schede = el("div", { class: "nu-schede", role: "group", "aria-label": "Periodo" }), sezioni = el("div");
-    [[1, "Oggi"], [7, "7 giorni"], [28, "28 giorni"]].forEach(function (x) {
-      schede.appendChild(el("button", { class: "nu-scheda" + (x[0] === scelta ? " on" : ""), type: "button", "data-n": String(x[0]), text: x[1], onclick: function () {
-        scelta = x[0]; [].forEach.call(schede.children, function (y) { y.classList.toggle("on", y.getAttribute("data-n") === String(scelta)); });
-        leSezioni();
-      } }));
-    });
-    function leSezioni() {
-      sezioni.innerHTML = "";
-      var per = ultimi(scelta), X = somme(per), m = X.m || {}, buoni = per.filter(function (g) { return g >= inizio; }), I = contiImbuto(buoni, "");
-      sezioni.appendChild(sezione("imbuto", "Chi arriva e chi resta", I.n ? num(I.n) + " nuovi → " + num(I.p) + (I.p === 1 ? " profilo" : " profili") : num(X.n * k) + " nuovi", imbuto));
-      var ie = campo("a")(piu(oggi, -1));
-      sezioni.appendChild(sezione("tempo", "Giocatori nel tempo", "ieri " + num(ie), graficoTempo));
-      var l1 = ultimi(28, piu(oggi, -2));
-      sezioni.appendChild(sezione("tornano", "Tornano?", perc(tot(l1, campo("r1")), tot(l1, campo("ia"))) + " il giorno dopo", tornano));
-      var gr = GRUPPI.map(function (x) { return [x[1], tot(per, function (g) { return nuoviDa(g, x[0]); })]; }).sort(function (x, y) { return y[1] - x[1]; });
-      sezioni.appendChild(sezione("dove", "Da dove", gr[0][1] ? "più nuovi da " + gr[0][0] : "", daDoveVengono));
-      var ore = orePer(m), mo = Math.max.apply(null, ore);
-      sezioni.appendChild(sezione("quando", "Quando e con cosa", mo ? "più gente alle " + ore.indexOf(mo) : "", quando));
-      var C = contiGiochi(X);
-      sezioni.appendChild(sezione("giochi", "I giochi", C.ids.length ? nomeGioco(C.ids[0]) : "", iGiochi));
-      var tp = {};   // 🔎 «Trova la partita» della Mini Asta (19 dic 2026; dal 21 dic in m.tp_…, la regola di Firebase non vuole «tp»)
-      Object.keys(X.tp || {}).forEach(function (x) { tp[x] = (tp[x] || 0) + X.tp[x]; });
-      Object.keys(m).forEach(function (x) { if (/^tp_/.test(x)) tp[x.slice(3)] = (tp[x.slice(3)] || 0) + m[x]; });
-      if (Object.keys(tp).length) sezioni.appendChild(sezione("trova", "Trova la partita", num((tp.utenti || 0) * k) + " persone", function (b) { trovaPartita(b, tp); }));
-      var W0 = settimane(1)[0]; sezioni.appendChild(sezione("settimane", "Settimane", W0 ? "questa: " + num(tot(W0.giorni, campo("a"))) + " presenze" : "", leSettimane));
-      sezioni.appendChild(sezione("ingresso", "Il primo ingresso", num((m.v || 0) * k) + " l'hanno visto", ingresso));
-      sezioni.appendChild(sezione("giorni", "Giorno per giorno", "", giornoPerGiorno));
-      sezioni.appendChild(el("p", { class: "nu-nota fine", text: "Contano tutti tranne te, le prove e i robot. Niente nomi: solo dei «+1» per giorno. Fino al 21 dicembre qualche telefono non riusciva a mandare i suoi." + (CAMPIONE > 1 ? " Si conta 1 telefono su " + CAMPIONE + ": i numeri sono già moltiplicati." : "") }));
-    }
-    function disegna() {
-      corpo.innerHTML = ""; oggi = giorno();
-      riquadri(alto); leSezioni();
-      corpo.appendChild(alto); corpo.appendChild(schede); corpo.appendChild(sezioni);
-    }
-    function prendi() {
-      bAgg.disabled = true;
-      leggi().then(function (d) {
-        docs = d; bAgg.disabled = false; ora.textContent = "Aggiornato alle " + new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" }); disegna();
-      }, function (e) {
-        bAgg.disabled = false;
-        var negata = e && /permission/i.test(String(e.code || e.message || ""));
-        if (docs) { ora.textContent = "Non si aggiorna: controlla la rete"; return; }
-        ora.textContent = ""; corpo.innerHTML = "";
-        corpo.appendChild(el("p", { class: "modulo-nota", text: negata ? "Firebase non fa leggere i numeri: manca la regola «numeri» (vedi docs/regole-comuni.md, «📊 I numeri»)." : "Non riesco a leggere i numeri: controlla la rete e riprova." }));
-      });
-    }
-    prendi();
-    mostra(s);
+    if (cuore.numeriPagina) return cuore.numeriPagina(indietro);
+    var s = schermata({ icona: "📊", titolo: "Numeri", sotto: "Un attimo…", indietro: indietro }); mostra(s);
+    cuore.caricaPezzo("numeri").then(function () { if (s.isConnected) cuore.numeriPagina(indietro); }, function () { if (s.isConnected) s._contenuto.appendChild(el("p", { class: "modulo-nota", text: "La pagina non arriva: controlla la rete e riprova." })); });
+  }
+  // revelhouse.it/#numeri: la apre da sola (per tenerla aperta sul computer); ricaricando la pagina resta lì finché non si tocca ‹
+  var K_PAG = "sg-numeri-pag", VOGLIO = false;
+  try { VOGLIO = /^#numeri$/i.test(location.hash) || sessionStorage.getItem(K_PAG) === "1"; } catch (e) {}
+  function apriDaSola() {
+    if (!VOGLIO) return;
+    var t0 = Date.now();
+    (function guarda() {
+      try {
+        if (eProprietario && eProprietario() && document.querySelector(".home")) { VOGLIO = false; return schermataNumeri(function () { cuore.tornaHome(); }); }
+      } catch (e) {}
+      if (Date.now() - t0 < 30000) setTimeout(guarda, 300); else VOGLIO = false;
+    })();
   }
 
   // ---- all'avvio del file ----
   if (NUMERI) try {
+    apriDaSola();
     avvolgi("crea", "m.f"); avvolgi("accedi", "m.e");
     if (window.SGNube && SGNube.onCambio) SGNube.onCambio(function () {
       try {
@@ -839,7 +516,10 @@
   // tp_senza_rete, tp_annulla. Solo «+1», come gli altri (nel foglio del giorno sotto «tp»: la pagina li mostra nel riquadro «🔎 Trova la partita»)
   cuore.numeriTrova = NUMERI ? function (campo, una) { var m = /^tp_([a-z0-9_]{1,20})$/.exec(String(campo)); if (!m) return; if (una) unaVoltaOggi("m.tp_" + m[1]); else conta("m.tp_" + m[1]); } : function () {};
   cuore.schermataNumeri = schermataNumeri;
+  // (per la pagina: gli aiuti che servono anche a lei)
+  cuore.numeriAiuti = { prova: prova, giorno: giorno, msDi: msDi, piu: piu, dal: dal, gruppoDi: gruppoDi, oraRoma: oraRoma, siglaTavolo: siglaTavolo, adessoSu: adessoSu,
+    PRIMO: PRIMO, CAMPIONE: CAMPIONE, IMBUTO_GIORNI: IMBUTO_GIORNI, K_PAG: K_PAG, adesso: function () { return ADESSO; } };
   // (le prove: la memoria e il giorno)
   window.SGNumeri = { acceso: function () { return NUMERI; }, memoria: function () { carica(); return JSON.parse(JSON.stringify(M)); }, giorno: giorno, manda: function (fine) { manda(!!fine); }, _ctx: function () { return ctx; },
-    _gruppo: gruppoDi, _scorda: function () { LETTI = null; }, _minuti: function (n) { oggiMinuti(); M.mi.n += n; salva(); } };
+    _gruppo: gruppoDi, _scorda: function () { if (cuore.numeriScorda) cuore.numeriScorda(); }, _minuti: function (n) { oggiMinuti(); M.mi.n += n; salva(); }, _dove: doveSono, _giro: adessoGiro };
 })();

@@ -56,9 +56,53 @@ Il proprietario, dopo aver visto quello del suo amico esperto: «ha detto che pr
 - **🔎 «Trova la partita» ha il suo modo** `t` nei giochi (`g.astafanta_t_…`): fino al 27 dic finiva per sbaglio tra «stesso telefono».
 - **Senza segno nel link**, ma con la pagina aperta dentro TikTok o Instagram: la fonte è `app_tiktok` / `app_instagram` (prima «diretto»).
 - **Scritture su Firebase**: quasi uguali. I conti nuovi viaggiano negli stessi invii; i minuti non ne fanno partire uno loro (solo quando l'app va in secondo piano con almeno 5 minuti da parte); un invio in più solo per chi riapre l'app in un'altra ora dello stesso giorno, o fa un passo dell'imbuto in un giorno diverso dall'arrivo.
-- **«In gioco adesso» NON c'è**: vorrebbe un segnale da ogni telefono ogni 2 minuti, circa 10 scritture per 20 minuti di gioco. 1.000 persone al giorno = 10.000 scritture, metà del gratuito, che serve a profili e punti. Al suo posto «In quest'ora»: quanti l'hanno aperta da quando è scattata l'ora, senza costi.
+- **Chi c'è «adesso»**: nella sezione «🟢 Adesso» qui sotto. Su Firestore NO: un segnale da ogni telefono mangerebbe da un quarto a metà delle scritture gratuite, che servono a profili e punti.
 - **Scelte del proprietario, non fatte**: l'elenco dei profili coi nomi e le ore giocate, le regioni (servirebbe un servizio esterno che guarda l'indirizzo di rete), Discord.
-- Prove nu1-nu11 (nu8 la pagina con le foto, nu9 l'imbuto intero da TikTok, nu10 «Trova la partita» e i minuti, nu11 chi c'era prima, le provenienze, la pagina vuota).
+- Prove nu1-nu13 (nu8 la pagina a parte con le foto, nu9 l'imbuto intero da TikTok, nu10 «Trova la partita» e i minuti, nu11 chi c'era prima, le provenienze, la pagina vuota, nu12 «adesso» con un telefono vero, nu13 revelhouse.it/#numeri). nu6 vuole `senza-lancio.js` prima in `--carica` (il Tris è nascosto).
+
+## 📊 La pagina a parte dei numeri (27 dic 2026, sera)
+Il proprietario: «sono un po' confusionari quei numeri… posso avere una schermata a parte un po' più sistemata e fatta bene… che mi spiega nello specifico ogni cosa e quante persone online ci sono in ogni momento».
+- È il pezzo `numeri` (`js/numeri-pagina.js`, col suo stile dentro): lo scarica solo IL PAPPONE quando la apre, dal Profilo o da **revelhouse.it/#numeri** (sul computer; ricaricando si resta lì). Chi conta resta in `js/cuore/numeri.js`, che le passa `cuore.numeriAiuti`.
+- Dall'alto: **Adesso** · oggi ora per ora (con ieri) · la scelta Oggi / Ieri / 7 giorni / 28 giorni · sei numeri (persone, telefoni nuovi, chi torna, partite cominciate, finite, tempo nell'app) · da dove arrivano · profili salvati (traguardo 12% dei telefoni nuovi) · chi torna il giorno dopo (traguardo 19-22%) · i giochi più giocati · come sta andando · otto dettagli chiusi.
+- **Ogni numero ha sotto la riga che dice cosa conta** (la prova nu8 lo controlla): un numero nuovo senza spiegazione non si aggiunge. Pochi dati = l'etichetta «pochi dati»; robot e giorni mancanti sono detti accanto. Niente sigle né parole inglesi.
+- 7 e 28 giorni finiscono IERI e si confrontano coi 7 o 28 prima; «Oggi» dice ieri e la media, senza freccia (la giornata non è finita). «Telefoni nuovi» = chi ha APERTO l'app la prima volta (`ia`); chi ha letto solo una pagina di Google è a parte.
+- Si aggiorna da sola: i conti di oggi ogni 2 minuti (4 letture), «Adesso» ogni 10 secondi; ferma quando la pagina non si vede.
+- MAI nella pagina, finché il proprietario non dice sì: l'elenco dei profili coi nomi e le regioni.
+
+## 🟢 Adesso: quante persone sono dentro l'app (27 dic 2026) — SPENTO, aspetta le righe del proprietario
+- **Come funziona.** Una bacheca a parte dello stesso Firebase (Realtime Database), che NON consuma le 20.000 scritture e 50.000 letture al giorno di profili e punti. Ogni telefono con l'app davanti ci tiene un biglietto: a che ora (del server), dove sta (app, saletta, cerca, gioco), quale gioco, in che modo, e in «Trova la partita» una sigla del tavolo. Il numero del biglietto è a caso, nuovo a ogni apertura e mai salvato. Si rinnova ogni 90 secondi, si toglie quando l'app va in secondo piano, non conta più dopo 200 secondi. Niente nomi né codici. Li legge solo IL PAPPONE.
+- **Quanto costa.** Con 1.000 persone al giorno da 20 minuti: circa 17.000 messaggi, circa 85 MB al giorno, 2,5 GB al mese nel caso peggiore: **un quarto dei 10 GB gratuiti**. Il conto regge fino a circa 4.000 persone al giorno; oltre quel limite Firebase ferma la bacheca fino al mese dopo (il resto dell'app no). È una stima, non ancora misurata.
+- **Il limite onesto.** Chi se ne intende può gonfiare il numero lasciando biglietti finti; non può leggere niente.
+- **Finché è spento** nessun telefono manda niente. La pagina mostra «In quest'ora» e i tavoli veri di «Trova la partita» (dalla bacheca pubblica del gioco: chi cerca gente e i primi 2 minuti di partita).
+- **Minuti insieme per ora**: `m.mh_00…23`, solo quando «adesso» è acceso; viaggiano negli invii che ci sono già.
+- **I passi del proprietario** (console Firebase, progetto speed-game):
+  1. A sinistra «Build» → «Realtime Database» → «Crea database».
+  2. Località **Belgio (europe-west1)** (dopo non si cambia più), poi «Avvia in modalità di blocco».
+  3. Scheda «Regole»: cancellare tutto, incollare le righe qui sotto, «Pubblica».
+  4. Copiare l'indirizzo in alto nella scheda «Dati» (finisce con `firebasedatabase.app`) e mandarlo in chat.
+- **Poi la chat**: indirizzo in `ADESSO` (js/cuore/numeri.js), in `privacy.html` sotto «📊 Contiamo in forma anonima» la frase «Mentre l'app è aperta, il telefono lascia anche un segnale anonimo ("sono qui", e il gioco che è aperto) per sapere quante persone ci sono in quel momento: nessun nome, e sparisce quando la chiudi», prova sul sito vero, si pubblica.
+```
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "adesso": {
+      ".read": "auth != null && auth.token.email === 'il-pappone@sg.local'",
+      ".indexOn": ["t"],
+      "$id": {
+        ".write": "$id.matches(/^[a-z0-9]{16}$/)",
+        ".validate": "newData.hasChildren(['t','s'])",
+        "t": { ".validate": "newData.val() === now" },
+        "s": { ".validate": "newData.isString() && newData.val().matches(/^(app|sala|cerca|gioco)$/)" },
+        "g": { ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9_]{1,30}$/)" },
+        "m": { ".validate": "newData.isString() && newData.val().matches(/^[otlb]$/)" },
+        "v": { ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9]{1,8}$/)" },
+        "$altro": { ".validate": false }
+      }
+    }
+  }
+}
+```
 
 ## 🔒 Quello che scrivono gli altri: solo come testo (22 dic 2026)
 - Tutto quello che arriva da un altro telefono (nomi, emoji, nomi delle squadre, campi delle schede pubbliche, messaggi dell'online, numeri della foto di chi ospita) entra nella pagina **solo come testo**: `el(…, { text })`, oppure, dentro un pezzo `html`, passato da `cuore.testoSicuro(x)` (o dall'`esc` del gioco).
