@@ -114,6 +114,12 @@
     var BOT = ["Bip bop 😏", "Vedremo, vedremo…", "Parla meno e gioca!", "Sto calcolando… 🤖", "Ah sì? 😎", "Guarda e impara.", "Non mi fai paura!", "Hehe 😁"];
     var ultimaMia = 0, tSorv = null, fatto = false;
     function frasi(gioco) { return FRASI[gioco] || FRASI.tris; }
+    // 🎨 (27 dic 2026) fumetti, foglio e faccine di chi guarda stanno fuori dalla schermata del gioco: la classe che mette le nostre immagini (solo nella Scopa)
+    function fig(gioco) { var F = window.SGCuore && window.SGCuore.figure; return F && F.si(gioco) ? " sg-dal-gioco" + F.si(gioco) : ""; }
+    function figPrima(gioco) {   // le sei faccine si scaricano prima: un fumetto dura 2 secondi e non deve restare vuoto
+      if (!fig(gioco) || figPrima.fatto) return; figPrima.fatto = 1; var F = window.SGCuore.figure;
+      FACCINE.forEach(function (e) { if (F.MAPPA[e]) new Image().src = F.url(F.MAPPA[e]); });
+    }
     // il codice → { f: faccina } o { t: frase } (null se non esiste)
     function cosa(gioco, c) {
       var m = /^([fpb])([0-9])$/.exec(String(c || "")); if (!m) return null;
@@ -173,7 +179,7 @@
       stile();
       if (ancora._sgc && ancora._sgc.parentNode) ancora._sgc.parentNode.removeChild(ancora._sgc);
       var b = document.createElement("div");
-      b.className = "sgc-bolla" + (x.f ? " fa" : "") + (o.sotto ? " giu" : "") + (gioco === "scopa" ? " sgc-oro" : "");
+      b.className = "sgc-bolla" + (x.f ? " fa" : "") + (o.sotto ? " giu" : "") + (gioco === "scopa" ? " sgc-oro" : "") + fig(gioco);
       if (o.nome) { var sm = document.createElement("small"); sm.textContent = o.nome; b.appendChild(sm); }
       b.appendChild(document.createTextNode(x.f || x.t));
       b.style.visibility = "hidden";
@@ -203,7 +209,7 @@
       if (!box) { box = document.createElement("div"); box.className = "sg-fa-volanti"; box.setAttribute("aria-hidden", "true"); document.body.appendChild(box); }
       while (box.childNodes.length >= 4) box.removeChild(box.firstChild);
       var v = document.createElement("div"), e = document.createElement("b"), s = document.createElement("span");
-      v.className = "sg-fa-volante"; e.textContent = x.f || "💬"; s.textContent = String(nome || "").slice(0, 16) + (x.f ? "" : ": " + x.t);
+      v.className = "sg-fa-volante" + fig(gioco); e.textContent = x.f || "💬"; s.textContent = String(nome || "").slice(0, 16) + (x.f ? "" : ": " + x.t);
       v.appendChild(e); v.appendChild(s); box.appendChild(v);
       setTimeout(function () { if (v.parentNode) v.parentNode.removeChild(v); }, 2500);
       if (!muto) pop();
@@ -219,7 +225,7 @@
     }
     // il tasto 💬: o = { gioco, soloFaccine (chi guarda), onScegli(codice) }. Dopo una scelta aspetta un secondo
     function tasto(o) {
-      stile();
+      stile(); figPrima(o.gioco);
       var b = document.createElement("button");
       b.type = "button"; b.className = "sgc-tasto";
       b.setAttribute("aria-label", o.soloFaccine ? "Faccine" : "Faccine e frasi");
@@ -236,11 +242,11 @@
       tit.textContent = o.soloFaccine ? "Faccine" : "💬 Di' qualcosa";
       testa.appendChild(tit); testa.appendChild(bt("sgc-x", "✕", chiudi));
       f.appendChild(testa);
-      var fac = document.createElement("div"); fac.className = "sgc-fac";
+      var fac = document.createElement("div"); fac.className = "sgc-fac" + fig(o.gioco);
       FACCINE.forEach(function (e, i) { fac.appendChild(bt("", e, function () { scegli("f" + i); })); });
       f.appendChild(fac);
       if (!o.soloFaccine) {
-        var fr = document.createElement("div"); fr.className = "sgc-frasi";
+        var fr = document.createElement("div"); fr.className = "sgc-frasi" + fig(o.gioco);
         frasi(o.gioco).forEach(function (t, i) { fr.appendChild(bt("", t, function () { scegli("p" + i); })); });
         f.appendChild(fr);
       }

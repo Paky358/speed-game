@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 825,
+    data: "27 dicembre 2026",
+    titolo: "😂 Le faccine adesso sono le nostre",
+    descrizione: [
+      "😎 Quattordici faccine disegnate da noi, uguali su ogni telefono: ridono, sudano, pensano e urlano nel Black Jack, nella Scopa, in Memata, nella Balla, in Parole in Codice e negli altri giochi.",
+      "🎨 Le altre arrivano nei prossimi giorni."
+    ]
+  },
+  {
     v: 824,
     data: "27 dicembre 2026",
     titolo: "💇 Mini Asta: capelli lunghi veri e guanti nuovi",
