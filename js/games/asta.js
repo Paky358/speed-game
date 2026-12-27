@@ -1080,6 +1080,10 @@
     ".tp-posto.vuoto .tp-nome{font-weight:600;font-size:.9rem;opacity:.5;}",
     ".tp-posto.vuoto .tp-nome i{display:inline-block;font-style:normal;animation:tpPunto 1.4s ease-in-out infinite;}.tp-posto.vuoto .tp-nome i+i{animation-delay:.2s;}.tp-posto.vuoto .tp-nome i+i+i{animation-delay:.4s;}",
     ".tp-chi .sl-grado{width:auto;justify-content:flex-start;font-size:11px;margin:0;}",
+    // 🤖👤👋 (solo IL PAPPONE) il segno di chi è un Bot, una persona col profilo o un ospite: sempre appoggiato sopra, non occupa posto
+    ".as-chi{position:absolute;z-index:3;display:block;width:15px;height:15px;border-radius:50%;background:#3a4262;box-shadow:0 0 0 1.5px rgba(8,11,24,.9);font-size:10px;line-height:15px;text-align:center;font-style:normal;pointer-events:none;}.as-chi.prof{background:#1f8f5a;}.as-chi.osp{background:#c8651b;}.as-chi.niente{display:none;}",
+    ".as-chi.ang{left:-3px;top:-3px;}.as-chi.gio{right:5px;top:-6px;}.as-chi.podio{right:-6px;top:-7px;}.as-chi.riga{position:static;display:inline-block;margin-right:5px;vertical-align:-2px;}.st-sq-testa:has(> .as-chi),.st-pag-testa:has(> .as-chi),.st-pf-testa:has(> .as-chi){position:relative;}",
+    ".as-chi.posto{right:10px;top:50%;transform:translateY(-50%);width:auto;height:auto;padding:3px 9px;border-radius:99px;font-size:.72rem;line-height:1.3;font-weight:800;color:#fff;box-shadow:none;}",
     ".tp-tu{flex:none;padding:3px 9px;border-radius:99px;background:var(--o-tasto,#e0225a);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.02em;}",
     ".tp-sotto{display:flex;flex-direction:column;gap:6px;text-align:center;}",
     ".tp-nota{margin:0;font-size:.9rem;font-weight:600;opacity:.86;line-height:1.3;min-height:2.6em;display:flex;align-items:center;justify-content:center;}",
@@ -4646,7 +4650,7 @@
       var palN = el("span"), nota = el("small"), nomeB = el("b", { text: p.nome }), slot = postiCampo(el), campo = el("div", { class: "st-sq-campo" }, slot.map(function (s) { return s.nodo; }));
       var nodo = el("div", { class: "st-sq" }, [
         el("div", { class: "st-sq-testa" }, [ imgAv(el, "st-sq-faccia", cfgDi(p.nome, p.omino)),   // (🖼️ in foto: la squadra si ridisegna a ogni offerta)
-          el("div", { class: "st-sq-nomi" }, [ nomeB, nota ]), el("div", { class: "st-sq-pal" }, [ palN ]) ]),
+          el("div", { class: "st-sq-nomi" }, [ nomeB, nota ]), el("div", { class: "st-sq-pal" }, [ palN ]), segnoChi(p.id, "ang") ]),
         campo ]);
       S.sq[p.id] = { nodo: nodo, nota: nota, nomeB: nomeB, palN: palN, campo: campo, slot: slot, k: "" };
       return nodo;
@@ -6626,7 +6630,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       var fr = el("span", { class: "st-gio-fr" }), zn = el("span", { class: "st-gio-zona" });   // (la freccina del voto che cambia; nella Zona Cesarini: cosa ti serve)
       var pt = el("b", { class: "st-gio-pt", text: numFanta(6 * r.kit.length) }), ev = el("span", { class: "st-gio-ev" }), inC = el("span", { class: "st-gio-in" }), src = srcAv(cfgDi(r.nome, r.omino), { busto: true }), pc = gtColore(r.omino) || COLORI_PERSONE[(r.ord != null ? r.ord : i) % COLORI_PERSONE.length];   // 🎨 (13 nov 2026, il proprietario: a ogni «Gioca ancora» lo stesso colore; prima andava con la classifica)
       var nodo = el("div", { class: "st-gio-riga" + (R.opz.mio != null && r.id === R.opz.mio ? " mio" : ""), style: "--pc:" + pc + ";transform:" + posQ(R, i), onclick: function () { schedaLive(R, R.gr[r.id]); } }, [   // 🔎 (18 nov 2026, il proprietario: «per massimizzare lo spazio non facciamo vedere le emoji dove stanno i voti») niente faccina: di chi è lo dicono il bordo e il nome col suo colore
-        el("div", { class: "st-gio-nomi" }, [ el("span", { class: "st-gio-nome", text: r.nome }), el("div", { class: "st-gio-sotto" }, [ pt, fr, ev, zn, inC ]) ]) ].concat(R.opz.mio != null && r.id === R.opz.mio ? [ el("span", { class: "st-gio-tu", text: "Tu" }) ] : []));   // 👤 (23 dic 2026) qual è il mio, a colpo d'occhio
+        el("div", { class: "st-gio-nomi" }, [ el("span", { class: "st-gio-nome", text: r.nome }), el("div", { class: "st-gio-sotto" }, [ pt, fr, ev, zn, inC ]) ]) ].concat(R.opz.mio != null && r.id === R.opz.mio ? [ el("span", { class: "st-gio-tu", text: "Tu" }) ] : [ segnoChi(r.id, "gio") ]));   // 👤 (23 dic 2026) qual è il mio, a colpo d'occhio
       R.colP[r.id] = pc;
       R.gioTab.appendChild(nodo);
       // vv: il voto di adesso di ogni calciatore (tutti partono da 6), bon: i suoi bonus e malus, ic: le loro icone
@@ -7782,7 +7786,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     pagSopra(R, pag, false);
     pag.appendChild(el("div", { class: "st-pag-tit", text: "📋 I calciatori di " + r.nome + (R.gk != null ? " · " + (R.gk + 1) + "ª giornata" : " · adesso") }));   // (🏆 3 giornate: i punti di questa giornata; i sommati sono nel quadretto)
     if (STAG_ATT && STAGIONI[STAG_ATT]) pag.appendChild(el("div", { class: "st-pf-anno", text: "⚽ " + STAGIONI[STAG_ATT].nome }));
-    pag.appendChild(el("div", { class: "st-pf-testa" }, [ el("img", { src: R.busti[r.id], alt: "" }), el("span", { text: r.nome, style: "color:" + R.colP[r.id] }), el("b", { class: "st-pf-tot", text: R.coperti ? "?" : numFanta(totGio(g) - (g.base || 0)) }) ]));
+    pag.appendChild(el("div", { class: "st-pf-testa" }, [ segnoChi(r.id, "ang"), el("img", { src: R.busti[r.id], alt: "" }), el("span", { text: r.nome, style: "color:" + R.colP[r.id] }), el("b", { class: "st-pf-tot", text: R.coperti ? "?" : numFanta(totGio(g) - (g.base || 0)) }) ]));
     var lista = el("div", { class: "st-pf-lista" });
     lista.appendChild(el("div", { class: "st-pf st-pf-int" }, [ el("i"), el("i"), el("i"), el("small", { text: "voto" }), el("small", { text: "fantavoto" }) ]));
     r.kit.forEach(function (cp, k) {
@@ -7979,7 +7983,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
             bonusIcone(el("em", { class: "st-pv-ic" }), g.ic[kk] || "") ]);
         });
         return el("div", { class: "st-pag-p", style: "animation-delay:" + (j * 0.15) + "s" }, [
-          el("div", { class: "st-pag-testa" }, [ el("img", { src: R.busti[g.r.id], alt: "" }), el("span", { text: g.r.nome, style: "color:" + R.colP[g.r.id] }), el("b", { text: g.base ? numFanta(totGio(g) - g.base) + " · tot " + numFanta(totGio(g)) : numFanta(totGio(g)) }) ]),   // (🏆 3ª giornata: la giornata e i punti sommati)
+          el("div", { class: "st-pag-testa" }, [ segnoChi(g.r.id, "ang"), el("img", { src: R.busti[g.r.id], alt: "" }), el("span", { text: g.r.nome, style: "color:" + R.colP[g.r.id] }), el("b", { text: g.base ? numFanta(totGio(g) - g.base) + " · tot " + numFanta(totGio(g)) : numFanta(totGio(g)) }) ]),   // (🏆 3ª giornata: la giornata e i punti sommati)
           el("div", { class: "st-pag-voti" }, voti) ]);
     }
     function mostra() {
@@ -12617,7 +12621,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
           el("div", { class: "st-pv-num" }, [ el("div", { class: "st-pv-c" }, [ numPv(el, c.v), el("small", { text: "voto" }) ]), el("div", { class: "st-pv-c fv" }, [ numPv(el, c.fv), el("small", { text: "fanta" }) ]) ]),
           bonusIcone(el("em", { class: "st-pv-ic" }), ic) ]);
       });
-      var nodo = el("div", { class: "st-pag-p st-pfb" }, [ el("div", { class: "st-pag-testa st-pf-testa" }, [ el("img", { src: R.busti[r.id], alt: "" }), el("span", { text: r.nome, style: "color:" + R.colP[r.id] }), pos, tot ]), el("div", { class: "st-pag-voti" }, tiles) ]);
+      var nodo = el("div", { class: "st-pag-p st-pfb" }, [ el("div", { class: "st-pag-testa st-pf-testa" }, [ segnoChi(r.id, "ang"), el("img", { src: R.busti[r.id], alt: "" }), el("span", { text: r.nome, style: "color:" + R.colP[r.id] }), pos, tot ]), el("div", { class: "st-pag-voti" }, tiles) ]);
       return { nodo: nodo, tot: tot, pos: pos, tiles: tiles };
     }
     function misura() {   // 📄 quante rose in una pagina, su questo telefono: misurate TUTTE (con la riga delle 3 giornate, se c'è); fino a 6 sempre una pagina
@@ -12845,6 +12849,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       var blocco = el("div"); blocco.className = "blocco"; blocco.textContent = r.pos;
       if (!ill) g.appendChild(img);
       var cart = el("div"); cart.className = "st-cart"; cart.appendChild(b); cart.appendChild(sm); if (r.prima) { var s3 = el("small"); s3.className = "g3"; s3.textContent = tre(r).join(" · "); cart.appendChild(s3); }   // (🏆 3 giornate: una per una)
+      var sgC = segnoChi(r.id, "podio"); if (sgC) cart.appendChild(sgC);   // 🤖 (solo IL PAPPONE)
       g.appendChild(cart);
       if (ill) { g.classList.add("ill"); g.appendChild(img); piediSulGradino(img); }
       g.appendChild(blocco);
@@ -12857,7 +12862,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     setTimeout(function () { R.nomiPodio(); if (R.adPodio) R.adPodio(); }, 0);
     if (R.righe.length > 3) {
       var altri = el("div"); altri.className = "st-altri";
-      R.righe.slice(3).forEach(function (r) { var riga = el("div"); riga.textContent = r.pos + "° " + r.nome + (gio ? " · " + numFanta(puntiFin(r)) + " fantapunti" + (r.prima ? " (" + tre(r).join(" + ") + ")" : "") : "") + (r.prima ? "" : " · " + valoreRosa(r)) + (gio ? "" : " · " + r.crediti + " 💰"); altri.appendChild(riga); });
+      R.righe.slice(3).forEach(function (r) { var riga = el("div"); riga.textContent = r.pos + "° " + r.nome + (gio ? " · " + numFanta(puntiFin(r)) + " fantapunti" + (r.prima ? " (" + tre(r).join(" + ") + ")" : "") : "") + (r.prima ? "" : " · " + valoreRosa(r)) + (gio ? "" : " · " + r.crediti + " 💰"); var sgA = segnoChi(r.id, "riga"); if (sgA) riga.insertBefore(sgA, riga.firstChild); altri.appendChild(riga); });
       R.podio.appendChild(altri);
     }
     if (gio) {   // 🏅 i premi della giornata (6 nov 2026, foto 10 scelta dal proprietario): un tasto sotto il podio apre il foglio
@@ -16785,7 +16790,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     VT.nota.textContent = d.nota || (d.cerca ? "Un attimo: guardo chi sta cercando adesso" : "Si gioca sempre in " + p + ": se resta un posto libero, si riempie quando si comincia");
     var l = d.posti || [];
     VT.posti.forEach(function (P, i) {
-      var g = l[i], k = g ? g.nome + "|" + (g.tu ? 1 : 0) : (d.cerca ? "c" : "v"), al = g ? g.al : null;
+      var g = l[i], k = g ? g.nome + "|" + (g.tu ? 1 : 0) + (CHI && g.id ? "|" + g.id : "") : (d.cerca ? "c" : "v"), al = g ? g.al : null;
       if (P.k === k && P.al === al) return;
       if (P.k !== k || !g) {   // (se cambia solo il gradino, faccia e nome non si toccano)
       P.k = k;   // (cambia solo la riga del posto che si riempie)
@@ -16802,6 +16807,8 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         var C = window.SGCuore, sN = null; try { sN = g.al != null && C && C.allenatori ? C.allenatori.sottoNome(g.al) : null; } catch (e) {}   // 🏆 il gradino
         if (sN) P.chi.appendChild(sN);
       }
+      if (P.seg) { P.seg.remove(); P.seg = null; }
+      if (g && !g.tu && (P.seg = segnoChi(g.id, "posto"))) P.nodo.appendChild(P.seg);   // 🤖 (solo IL PAPPONE)
     });
     if (l.length > VT.ultN && VT.ultN >= 0 && !d.cerca) vibra(15);   // (un posto che si riempie: un momento che conta)
     VT.ultN = l.length;
@@ -16826,10 +16833,39 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     im.src = SFONDO_TROVA;
   }
   // l'attesa dalla foto di chi tiene il tavolo (per lui e per chi è entrato)
+  // 🤖👤👋 (27 dic 2026) SOLO IL PAPPONE vede chi è un Bot e chi una persona (col profilo o ospite): «per l'account il pappone, fai che quando vado su
+  // trova una partita mi deve uscire scritto chi è un bot e chi no». Un segnetto appoggiato sopra (non sposta niente) in attesa, asta, giornata, pagelle e
+  // podio. Nella foto della partita non c'è niente di nuovo: il Bot si riconosce dall'id del posto («bot-…») o perché gioca per chi è uscito,
+  // il profilo dalla lista del cuore (cuore.haProfilo). Per tutti gli altri i Bot restano indistinguibili: qui torna null e non si disegna nulla
+  var CHI = null;   // { p: { id: giocatore della foto }, io }
+  function vedeChi() { return eIlProprietario(); }
+  function chiE(id) {
+    var g = CHI && id !== CHI.io ? CHI.p[id] : null; if (!g || !vedeChi()) return null;
+    if (/^bot-/.test(String(g.id)) || g.bot || g.via || g.fuori) return "bot";
+    var C = window.SGCuore, h = null; try { h = C && C.haProfilo ? C.haProfilo(g.id, g.nome) : null; } catch (e) {}
+    return h === true ? "prof" : h === false ? "osp" : "pers";
+  }
+  var CHI_SEGNO = { bot: ["🤖", "Bot"], prof: ["👤", "Profilo"], osp: ["👋", "Ospite"], pers: ["👤", "Persona"] };
+  function segnaUno(n) {
+    var k = chiE(n.getAttribute("data-chi")), x = k && CHI_SEGNO[k], dove = n.getAttribute("data-dove"), tx = x ? (dove === "posto" ? x[1] : x[0]) : "";
+    if (n.__tx !== tx) { n.__tx = tx; n.textContent = tx; }   // (il cuore cambia le emoji in segni a linea: si confronta quello che ho scritto io)
+    if (n.title !== (x ? x[1] : "")) n.title = x ? x[1] : "";
+    var c = "as-chi " + dove + (k ? " " + k : " niente"); if (n.className !== c) n.className = c;
+  }
+  function segnoChi(id, dove) {
+    if (!CHI || !chiE(id)) return null;
+    var n = document.createElement("i"); n.setAttribute("data-chi", id); n.setAttribute("data-dove", dove); segnaUno(n); return n;
+  }
+  function aggiornaChi() { if (CHI && vedeChi()) [].forEach.call(document.querySelectorAll("[data-chi]"), segnaUno); }
+  function prendiChi(vm, io) {   // (da ogni foto; fuori da «Trova la partita» niente)
+    if (!vm || !vm.trova || !vedeChi()) { CHI = null; return; }
+    var p = {}; (vm.giocatori || []).forEach(function (g) { p[g.id] = g; }); CHI = { p: p, io: io };
+    aggiornaChi(); clearTimeout(prendiChi.t); prendiChi.t = setTimeout(aggiornaChi, 3000);   // (la lista di chi ha il profilo arriva 2 secondi dopo chi entra)
+  }
   function attesaTrova(t, vm, cb) {
     var tr = vm.trova || {};
     vistaTrova(t, { k: "t|" + (vm.codice || ""), p: tr.p || TROVA_POSTI, resta: tr.resta,
-      posti: (vm.giocatori || []).map(function (g) { return { nome: g.nome, omino: g.omino || null, tu: g.id === cb.myId, al: g.al }; }),
+      posti: (vm.giocatori || []).map(function (g) { return { nome: g.nome, omino: g.omino || null, tu: g.id === cb.myId, al: g.al, id: g.id }; }),
       nota: vm.trovaVai ? "Ho trovato un tavolo con più gente: ci andiamo" : "", onEsci: function () { cb.onEsci(); } });
   }
 
@@ -17637,6 +17673,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
 
   // ---------- DISEGNO CONDIVISO FANTACALCIO (host e ospiti) ----------
   function disegnaFantaVM(t, vm, cb) {
+    prendiChi(vm, cb.myId);   // 🤖 (solo IL PAPPONE)
     USC_F = { vm: vm, cb: cb };   // 🔎 (per l avviso su «Esci»)
     precaricaSfondiFanta();   // 🌌🏟️
     (vm.giocatori || []).forEach(function (g) { if (g.omino) OMINI_VISTI[g.id] = g.omino; });   // (se divento io il vice, gli avatar ce li ho già)

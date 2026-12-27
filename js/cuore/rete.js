@@ -849,7 +849,7 @@
           if (!sala && !guarda && P && P.viva()) try { segnaRecentiDa(m.c, SV, P); } catch (e) {}   // "Giocato di recente"
           premiaPartita(m.c, true, C); return;   // gli XP: ognuno si dà i suoi
         }
-        if (m && m.t === "__chi") { if (!sala) SV.chi = chiDa(m.l); return; }   // chi ha il profilo online in questa stanza (nome -> uid)
+        if (m && m.t === "__chi") { if (!sala) { SV.chi = chiDa(m.l); SV.chiId = {}; (Array.isArray(m.l) ? m.l : []).forEach(function (x) { if (Array.isArray(x) && x[2]) SV.chiId[String(x[0])] = 1; }); } return; }   // chi ha il profilo online in questa stanza (nome -> uid)
         if (delCore(m)) {
           if (m.t === "__sl") cuore.svArrivato(SV, m);
           else if (m.t === "__fa") { if (R.h && m.id !== R.h.mioId && cuore.FACCINE_SL.indexOf(m.f) >= 0) cuore.mostraFaccina(SV, m.id, String(m.n || "").slice(0, 16), m.f); }
