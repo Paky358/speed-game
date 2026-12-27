@@ -2585,6 +2585,15 @@
     });
     return o;
   }
+  // 👤 (27 dic 2026) chi è al tavolo online ha il profilo o gioca da ospite? true / false; null = non lo so ancora. Lo sa chi tiene la stanza
+  // (gli uid dei join) e chi è entrato (la lista «__chi», che passa da sempre): non viaggia niente di nuovo. Lo guarda solo IL PAPPONE (asta.js, vedeChi)
+  function haProfilo(id, nome) {
+    var h = reteXp && !reteXp._chiusa ? reteXp : (cuore.reteOsp && cuore.reteOsp.h), SV = h && h._sv; if (!SV) return null;
+    if (SV.host) return SV.dentro[id] ? !!SV.uid[id] : null;
+    if (!SV.chiId) return null;
+    if (SV.chiId[id]) return true;
+    return Object.keys(SV.chi).some(function (n) { return stessoNome(n, nome); });
+  }
   // le persone vere di questa partita (non i bot, non io: solo chi ha un nome nella stanza), una volta per partita
   var FINE_REC = null;   // la riga "👥 Avete giocato con" della fine partita sullo schermo: { box, P }
   function segnaRecentiDa(classifica, SV, P) {
@@ -3425,7 +3434,7 @@
   cuore.gettoneOspite = gettoneOspite;
   cuore.GETTONI = GETTONI; cuore.fotoGioco = fotoGioco; cuore.faiRegole = faiRegole; cuore.daGoogle = daGoogle; cuore.partiSubito = partiSubito;
   cuore.testoSicuro = testoSicuro; cuore.emojiSicura = emojiSicura;   // 🔒 (22 dic 2026: i dati degli altri come testo)
-  cuore.contoAvanti = contoAvanti; cuore.eProprietario = eProprietario; cuore.el = el; cuore.entraConCodice = entraConCodice; cuore.errore = errore;
+  cuore.contoAvanti = contoAvanti; cuore.eProprietario = eProprietario; cuore.haProfilo = haProfilo; cuore.el = el; cuore.entraConCodice = entraConCodice; cuore.errore = errore;
   cuore.lancioAcceso = lancioAcceso; cuore.lancioFuori = lancioFuori; cuore.lancioRespingi = lancioRespingi; cuore.giardinoPronto = giardinoPronto; cuore.giochi = giochi; cuore.giocoDa = giocoDa; cuore.giocoOnline = giocoOnline; cuore.gruppo = gruppo;
   cuore.hostDiRiserva = hostDiRiserva; cuore.hostVia = hostVia; cuore.inviaChi = inviaChi; cuore.lasciaPartita = lasciaPartita;
   cuore.leggiL = leggiL; cuore.listaProfilo = listaProfilo; cuore.medaglieAPari = medaglieAPari; cuore.minDi = minDi;

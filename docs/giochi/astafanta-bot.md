@@ -39,6 +39,16 @@ Il codice sta in `js/games/asta.js`, blocco «🤖 I BOT DELLA MINI ASTA» (e l'
     mentre si offre e 6 dopo l'aggiudicazione (`FRASI_TOCCO`, al massimo una ogni 2,5 s), anche online tra persone vere. Si leggono in un fumetto
     sulla squadra di chi parla, per 3 secondi: non coprono i tasti e non si scorre. Per ora con l'interruttore dei Bot (solo nelle partite tenute
     da IL PAPPONE).
+- **27 dic 2026 — solo IL PAPPONE vede chi è un Bot e chi una persona** (il proprietario col Cervello, dopo una partita con «Pennello Ninja», «cristian10» e
+  «Torta Golosa»: «per l'account il pappone, fai che quando vado su trova una partita mi deve uscire scritto chi è un bot e chi no»). In «Trova la
+  partita» un segnetto appoggiato sul gettone o sul quadretto, che non sposta niente: 🤖 Bot (anche quando gioca per chi è uscito), 👤 verde = persona col profilo,
+  👋 arancione = ospite; nell'attesa c'è la parola. Per tutti gli altri NIENTE: i Bot restano indistinguibili.
+  - **Nella foto della partita non c'è niente di nuovo**: il Bot si riconosce dal codice del posto (`bot-…`), che c'era già per tutti, e il profilo dalla
+    lista `__chi` del cuore, che passa da sempre (`cuore.haProfilo`). Li legge solo il telefono di IL PAPPONE (`vedeChi`, `chiE`, `segnoChi` in asta.js), anche
+    quando la partita la tiene un altro con l'app vecchia. Per 2-3 secondi dopo l'arrivo si legge «Persona», finché la lista arriva.
+  - **I nomi dei Bot**: sempre uno dei 150 personaggi. Un nome a caso (`botUmano`, come quelli dell'ingresso) solo se i personaggi liberi finissero: in pratica mai.
+    Un nome come «Torta Golosa» è quindi una persona: l'ospite col nome proposto dall'ingresso. Un nome volgare di una persona viene cambiato in uno a caso.
+  - Prove: `chie` in D:/SG-trova-partita/strumenti/chi-e.js (tiene lui, tiene un altro, il tavolo passa a lui, una persona prende il posto di un Bot).
 
 ## Come sono fatti
 
