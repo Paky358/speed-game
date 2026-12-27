@@ -70,4 +70,23 @@
       [0, 1].forEach(function (k) { t[k].sort(function (a, b) { return a - b; }); res[(k ? "notte-" : "oggi-") + gg[0]] = +t[k][Math.floor(n / 2)].toFixed(2); }); });
     X.w.__notturna = false; W.__trMis = res; return JSON.stringify(res);
   } });
+  // nt3: il foglio per scegliere il GRADO (27 dic 2026 sera): lo stesso momento, oggi e i gradi 1, 2, 3, affiancati e numerati (telefono)
+  async function gradi(X, sc, p, tit) {
+    var d = X.d, W0 = 412, H0 = 800, gap = 14, box = d.createElement("div"); box.style.cssText = "position:fixed;left:0;top:0;width:" + W0 + "px;height:" + H0 + "px;z-index:99999;background:#0b0f1c"; d.body.appendChild(box);
+    var az = X.F.campo(function (t, a) { var e = d.createElement(t); if (a && a.class) e.className = a.class; return e; }, box); az.ps = true; var cv = box.querySelector("canvas");
+    var c2 = d.createElement("canvas"); c2.width = W0 * 4 + gap * 3; c2.height = H0 + 74; var g2 = c2.getContext("2d"); g2.fillStyle = "#000"; g2.fillRect(0, 0, c2.width, c2.height);
+    g2.fillStyle = "#ffc247"; g2.font = "bold 24px sans-serif"; g2.fillText(tit, 10, 28);
+    var V = [["OGGI (di giorno)", 0], ["1 · LEGGERA", 1], ["2 · QUELLA CHE HAI VISTO", 2], ["3 · DECISA", 3]];
+    for (var k = 0; k < 4; k++) {
+      X.w.__notturna = V[k][1] > 0; X.w.__notteGrado = V[k][1] || 2; az.misura(); az.foto(sc, p); await W.dorme(60); az.foto(sc, p);
+      var x0 = k * (W0 + gap); g2.drawImage(cv, x0, 74, W0, H0); g2.fillStyle = "#fff"; g2.font = "bold 22px sans-serif"; g2.fillText(V[k][0], x0 + 8, 62);
+    }
+    X.w.__notturna = false; X.w.__notteGrado = null; box.parentNode.removeChild(box);
+    return c2.toDataURL("image/png");
+  }
+  COPIONE.aggiungi("nt3", { nome: "🌙 la notturna: il foglio dei tre gradi (tiro, gol, metà campo)", fai: async function () {
+    var X = await prepara(), L = await scene(X.w, X.F), T = trova(X.F, L); if (!T.mezzo || !T.tiro) no("scene");
+    W.__trFoto = [["1-tiro", await gradi(X, T.tiro.sc, T.tiro.p, "IL TIRO DI UN CALCIATORE COMPRATO")], ["2-gol", await gradi(X, T.tiro.sc, Math.min(0.97, T.tiro.sc.rete + 0.06), "IL GOL")], ["3-meta-campo", await gradi(X, T.mezzo.sc, T.mezzo.p, "METÀ CAMPO")]];
+    return "fatto";
+  } });
 })();

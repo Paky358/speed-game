@@ -11058,16 +11058,28 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   // negli angoli, il centro appena lucido, fuori dalle righe il campo che va nel buio; le ombre lunghe e leggere dei calciatori, una per
   // riflettore; 3) il calciatore comprato col pallone: sotto i piedi una luce morbida del colore di chi l'ha comprato (sopra l'alone di
   // sempre), che si accende e si spegne piano con la distanza dal pallone: uguale in ogni esito finché il pallone fa la stessa strada.
-  var NOTTURNA = false, PRATO_NOTTE = { url: "carte/asta/prato-notte.webp", im: null, ok: false }, NOTTE_T = {};
+  var NOTTURNA = false, PRATO_NOTTE = { url: null, im: null, ok: false }, NOTTE_T = {};
   function notteOn() { return NOTTURNA || window.__notturna === true; }
+  // 🌙 (27 dic 2026 sera: il proprietario ha scartato i prati di Gemini, «troppo realistico rispetto ai personaggini che abbiamo», e ha scelto
+  // il nostro prato a fasce con la luce della sera: «Questo è già molto meglio». Il prato di Gemini resta solo se window.__pratoNotte lo chiede.)
+  // I GRADI della notturna, da scegliere sulle foto: 1 leggera, 2 quella vista il 27 dic, 3 decisa. am: il buio di base (la maschera che
+  // moltiplica il prato), po: i riflettori (colore, raggio in metri), ce: il centro lucido, bo: quanto è buio 9 m fuori dalle righe e in quanti
+  // metri ci si arriva, om: le ombre dei riflettori (forza, lunghezza in omini), lu: la luce sotto il comprato col pallone (forza, larghezza)
+  var NOTTE_GRADO = 2, NOTTE_GRADI = {
+    1: { am: "rgb(126,134,148)", po: ["rgba(44,44,40,1)", 46], ce: "rgba(30,31,32,1)", bo: ["rgb(78,84,96)", 9], om: [0.13, 2.2], lu: [0.5, 2.4] },
+    2: { am: "rgb(80,92,114)", po: ["rgba(82,80,70,1)", 46], ce: "rgba(46,48,50,1)", bo: ["rgb(36,40,50)", 9], om: [0.2, 2.6], lu: [0.62, 2.4] },
+    3: { am: "rgb(52,64,88)", po: ["rgba(120,114,96,1)", 38], ce: "rgba(52,54,56,1)", bo: ["rgb(10,12,18)", 6], om: [0.28, 3.3], lu: [0.82, 2.8] }
+  };
+  function notteG() { return NOTTE_GRADI[window.__notteGrado] || NOTTE_GRADI[NOTTE_GRADO]; }
   function pratoNotteIm() {   // l'immagine di Gemini, chiesta la prima volta che serve (se manca: il prato a strisce scurito)
     var P = PRATO_NOTTE; if (window.__pratoNotte && P.url !== window.__pratoNotte) { P.url = window.__pratoNotte; P.im = null; P.ok = false; NOTTE_T = {}; }
+    if (!P.url) return null;
     if (!P.im) { P.im = new Image(); P.im.onload = function () { P.ok = true; NOTTE_T = {}; }; P.im.onerror = function () { P.ok = false; }; P.im.src = P.url; }
     return P.ok ? P.im : null;
   }
   // la tela del prato nei metri del campo: X lungo il campo da -0,2 a 1,2, Y di traverso da -0,2 a 1,2 (le righe: X 0,03-0,97, Y 0,06-0,94)
   function notteTela(vert) {
-    var im = pratoNotteIm(), k = (vert ? "v" : "h") + (im ? "i" : "s"); if (NOTTE_T[k]) return NOTTE_T[k];
+    var im = pratoNotteIm(), G = notteG(), k = (vert ? "v" : "h") + (im ? "i" : "s") + G.am; if (NOTTE_T[k]) return NOTTE_T[k];
     var TW = 2048, TH = Math.round(TW * (68 / 0.88) / (105 / 0.94)), th = document.createElement("canvas"); th.width = TW; th.height = TH; var g = th.getContext("2d");
     var mx = function (X) { return (X + 0.2) / 1.4 * TW; }, my = function (Y) { return (Y + 0.2) / 1.4 * TH; }, i;
     if (im) g.drawImage(im, 0, 0, TW, TH);
@@ -11078,14 +11090,14 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     }
     // la luce: una maschera (1 = il prato com'è) che poi lo moltiplica. Nei metri: 1 m = TW/(1,4·105/0,94) px di lungo, TH/(1,4·68/0,88) di traverso
     var L = document.createElement("canvas"); L.width = TW; L.height = TH; var l = L.getContext("2d"), cx = mx(0.5), cy = my(0.5), kx = mx(0.5 + 0.94 / 105) - cx, ky = my(0.5 + 0.88 / 68) - cy;
-    l.fillStyle = "rgb(80,92,114)"; l.fillRect(0, 0, TW, TH);   // (la sera: il prato al buio, un po' blu)
+    l.fillStyle = G.am; l.fillRect(0, 0, TW, TH);   // (la sera: il prato al buio, un po' blu)
     l.globalCompositeOperation = "lighter";
     function pozza(xm, ym, rm, c) { l.save(); l.translate(cx + xm * kx, cy + ym * ky); l.scale(kx, ky); var gr = l.createRadialGradient(0, 0, 0, 0, 0, rm); gr.addColorStop(0, c); gr.addColorStop(1, "rgba(0,0,0,0)"); l.fillStyle = gr; l.fillRect(-rm, -rm, 2 * rm, 2 * rm); l.restore(); }
-    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (q) { pozza(q[0] * 30, q[1] * 17, 46, "rgba(82,80,70,1)"); });   // (i quattro riflettori: la luce cade un po' dentro dagli angoli)
-    pozza(0, 0, 42, "rgba(46,48,50,1)");   // (il centro, lucido)
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (q) { pozza(q[0] * 30, q[1] * 17, G.po[1], G.po[0]); });   // (i quattro riflettori: la luce cade un po' dentro dagli angoli)
+    pozza(0, 0, 42, G.ce);   // (il centro, lucido)
     l.globalCompositeOperation = "multiply";   // fuori dalle righe il campo va nel buio: 9 m dopo la riga è quasi nero
-    var bx0 = mx(0.03), bx1 = mx(0.97), by0 = my(0.06), by1 = my(0.94), sb = 9 * kx, sby = 9 * ky;
-    function bordo(xa, ya, xb, yb, fx, fy, fw, fh) { var gr = l.createLinearGradient(xa, ya, xb, yb); gr.addColorStop(0, "#fff"); gr.addColorStop(1, "rgb(36,40,50)"); l.fillStyle = gr; l.fillRect(fx, fy, fw, fh); }
+    var bx0 = mx(0.03), bx1 = mx(0.97), by0 = my(0.06), by1 = my(0.94), sb = G.bo[1] * kx, sby = G.bo[1] * ky;
+    function bordo(xa, ya, xb, yb, fx, fy, fw, fh) { var gr = l.createLinearGradient(xa, ya, xb, yb); gr.addColorStop(0, "#fff"); gr.addColorStop(1, G.bo[0]); l.fillStyle = gr; l.fillRect(fx, fy, fw, fh); }
     bordo(bx0, 0, bx0 - sb, 0, 0, 0, bx0, TH); bordo(bx1, 0, bx1 + sb, 0, bx1, 0, TW - bx1, TH); bordo(0, by0, 0, by0 - sby, 0, 0, TW, by0); bordo(0, by1, 0, by1 + sby, 0, by1, TW, TH - by1);
     g.globalCompositeOperation = "multiply"; g.drawImage(L, 0, 0); g.globalCompositeOperation = "source-over";
     g.save(); g.translate(cx, cy); g.scale(kx, ky); var lu = g.createRadialGradient(0, 0, 0, 0, 0, 30); lu.addColorStop(0, "rgba(220,235,255,.07)"); lu.addColorStop(1, "rgba(220,235,255,0)"); g.fillStyle = lu; g.fillRect(-30, -30, 60, 60); g.restore();   // (il prato un po' lucido al centro)
@@ -11139,7 +11151,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       A.u = Math.max(4.6, Math.min(w, h) * 0.019);   // (la misura degli omini)
       var q = d * 1.8, vero = ctx; A.fondo = document.createElement("canvas"); A.fondo.width = Math.round(w * q); A.fondo.height = Math.round(h * q);
       ctx = A.fondo.getContext("2d"); ctx.setTransform(q, 0, 0, q, 0, 0); campo(); ctx = vero;   // (il campo si disegna una volta sola)
-      A.fondoK = notteOn() ? "n" + (PRATO_NOTTE.ok ? 1 : 0) : "g";   // 🌙 (com'era quando si è fatta: se cambia, misura() la rifà)
+      A.fondoK = notteOn() ? "n" + (PRATO_NOTTE.ok ? 1 : 0) + notteG().am : "g";   // 🌙 (com'era quando si è fatta: se cambia, misura() la rifà)
       disegna(A.sc || null, 0);
     };
     // dal campo intero (X lungo il campo, Y di traverso, 0-1) ai pixel; in verticale con un po' di margine sopra e sotto per le porte
@@ -11838,10 +11850,10 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       return OMBRA;
     }
     function ombreNotte(x, y, u, h) {   // 🌙 un'ombra lunga e leggera per ogni riflettore (negli angoli, fuori dal campo), che va dalla parte opposta
-      var S = ombraMorbida(), len = u * 2.6, lg = u * 0.62;
+      var S = ombraMorbida(), G = notteG(), len = u * G.om[1], lg = u * 0.62;
       [[-0.06, -0.1], [1.06, -0.1], [-0.06, 1.1], [1.06, 1.1]].forEach(function (L) {
         var b = base(L[0], L[1]), an = Math.atan2(y - b[1], x - b[0]);
-        ctx.save(); ctx.globalAlpha = 0.2 * (1 - Math.min(1, h * 1.2)); ctx.translate(x, y); ctx.rotate(an); ctx.drawImage(S, -len * 0.06, -lg / 2, len, lg); ctx.restore();
+        ctx.save(); ctx.globalAlpha = G.om[0] * (1 - Math.min(1, h * 1.2)); ctx.translate(x, y); ctx.rotate(an); ctx.drawImage(S, -len * 0.06, -lg / 2, len, lg); ctx.restore();
       });
     }
     function omino(x, y, u, dir, kit, o) {
@@ -11955,9 +11967,9 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     function lucePalla(f, u) {   // 🌙 il comprato col pallone: la luce del colore di chi l'ha comprato, che cresce piano man mano che il pallone gli arriva ai piedi
       var dB = Math.sqrt(Math.pow(A.gpN[0] - f.x, 2) + Math.pow(A.gpN[1] - f.y, 2)) / u, kG = Math.max(0, Math.min(1, (2.6 - dB) / 1.4)) * Math.max(0, 1 - A.gpN[2] / 1.6);
       if (kG < 0.02) return;
-      var pc = f.chi.pc || "#ffe066", rx = u * 2.4, ry = u * 1.0, gr; ctx.save(); ctx.translate(f.x, f.y); ctx.scale(1, ry / rx);
+      var pc = f.chi.pc || "#ffe066", G = notteG(), rx = u * G.lu[1], ry = u * G.lu[1] * 0.42, gr; ctx.save(); ctx.translate(f.x, f.y); ctx.scale(1, ry / rx);
       gr = ctx.createRadialGradient(0, 0, 0, 0, 0, rx); gr.addColorStop(0, pc); gr.addColorStop(0.45, pc); gr.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.globalAlpha = 0.62 * kG; ctx.fillStyle = gr; ctx.globalCompositeOperation = "screen"; ctx.beginPath(); ctx.arc(0, 0, rx, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      ctx.globalAlpha = G.lu[0] * kG; ctx.fillStyle = gr; ctx.globalCompositeOperation = "screen"; ctx.beginPath(); ctx.arc(0, 0, rx, 0, Math.PI * 2); ctx.fill(); ctx.restore();
     }
     function alone(x, y, u, pc, o) {   // l'alone del colore di chi l'ha comprato, a terra sotto i piedi (resta a terra anche quando salta)
       var gi = o.giu || 0, rx = u * (0.95 + gi * 0.8), ry = u * 0.36, ox = x + Math.sin(o.ruota || 0) * 0.65 * u * gi;
@@ -12215,7 +12227,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         A.pj = true; campo(); stadioFondo("su", sc, p); if (!(sc && vrs(sc) < 0)) porta3D(false, "tutta", sc, p);
       } else {
         if (cam.z < 1.01 || (sc && (sc.stacco || (PANCHINE && PANCHINE_PC)))) { ctx.fillStyle = notteOn() ? "#06090f" : "#2f7a37"; ctx.fillRect(-w, -h, w * 3, h * 3); }   // (📺 nello stacco si vede oltre il campo)
-        if (A.fondo && A.fondoK !== (notteOn() ? "n" + (pratoNotteIm() ? 1 : 0) : "g")) { ctx.restore(); A.misura(); return; }   // 🌙
+        if (A.fondo && A.fondoK !== (notteOn() ? "n" + (pratoNotteIm() ? 1 : 0) + notteG().am : "g")) { ctx.restore(); A.misura(); return; }   // 🌙
         if (A.fondo) ctx.drawImage(A.fondo, 0, 0, w, h);
         if (sc && PANCHINE && PANCHINE_PC) stadioFondo("pc", sc, p);   // 🖥️ le panchine sul lato lontano
       }
