@@ -664,7 +664,7 @@
     var gIco = cuore.mioGettone && cuore.mioGettone(), torna = function () { schermataAccesso(dopo); };
     var sp = schermata({ icona: (gIco && gIco.e) || "👤", titolo: osp.nome, sotto: "Giochi come ospite", indietro: function () { (dopo || schermataHome)(); } });
     if (!dopo || dopo === schermataHome) sp._menu = "profilo";
-    sp._contenuto.appendChild(el("button", { class: "st-tasto st-password st-salva-ospite da-fare in-cima", onclick: function () { schermataSalvaOspite(osp, torna, torna); } }, [
+    sp._contenuto.appendChild(el("button", { class: "st-tasto st-password st-salva-ospite da-fare in-cima", onclick: function () { try { if (cuore.numeriOspite) cuore.numeriOspite("apre", "profilo"); } catch (e) {} schermataSalvaOspite(osp, torna, torna); } }, [
       el("span", { class: "st-tasto-ico", text: "💾" }),
       el("span", { class: "st-tasto-testo" }, [ el("b", { text: "Salva il tuo profilo" }), el("small", { text: "Per non perdere i punti e salire in classifica: serve solo una password" }) ]),
       el("span", { class: "st-tasto-va", text: "›" })
@@ -770,7 +770,7 @@
       if (!home.isConnected || !ospite()) return;
       if ((cuore.avvisiTrofei && cuore.avvisiTrofei()) || document.querySelector(".conferma-sfondo")) { if (++giri < 60) setTimeout(prova, 1000); return; }
       scriviL(K_OSP_GIORNO, oggiPw());
-      rigaPassword(home, null, "💾 Salva il profilo per non perdere i punti e salire in classifica", "💾 Salva", function () { schermataSalvaOspite(osp, schermataHome, schermataHome); });
+      rigaPassword(home, null, "💾 Salva il profilo per non perdere i punti e salire in classifica", "💾 Salva", function () { try { if (cuore.numeriOspite) cuore.numeriOspite("apre", "home"); } catch (e) {} schermataSalvaOspite(osp, schermataHome, schermataHome); });
     })();
   }
   // il pallino sul «Profilo» del menu: l'ospite che ha già giocato e non ha salvato
