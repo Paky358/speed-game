@@ -9,13 +9,42 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 823,
+    v: 826,
     data: "27 dicembre 2026",
     titolo: "✍️ Mini Asta: i nomi dei calciatori scritti con le lettere giuste",
     descrizione: [
       "✍️ Modrić, Çalhanoğlu, Højlund, Yıldız: sul tabellone, sulle figurine, in campo, nelle pagelle e nell'album ogni nome ha i suoi segni. Quest'anno ne cambiano 65.",
       "🔍 L'album e le tue figurine restano come sono: cambia solo come si legge il nome.",
       "👕 Il numero sulla maglia è della stessa misura per tutti, dall'1 al 99, e sta sempre dentro la maglia."
+    ]
+  },
+  {
+    v: 825,
+    data: "27 dicembre 2026",
+    titolo: "😂 Le faccine adesso sono le nostre",
+    descrizione: [
+      "😎 Quattordici faccine disegnate da noi, uguali su ogni telefono: ridono, sudano, pensano e urlano nel Black Jack, nella Scopa, in Memata, nella Balla, in Parole in Codice e negli altri giochi.",
+      "🎨 Le altre arrivano nei prossimi giorni."
+    ]
+  },
+  {
+    v: 824,
+    data: "27 dicembre 2026",
+    titolo: "💇 Mini Asta: capelli lunghi veri e guanti nuovi",
+    descrizione: [
+      "💇 Chi ha i capelli lunghi adesso li ha davvero: dietro le orecchie e giù fino alle spalle, nelle figurine, nell'album e in campo. Modrić compreso.",
+      "🧤 I portieri hanno guanti disegnati da capo, con le dita e la fascia al polso coi colori della squadra."
+    ]
+  },
+  {
+    v: 823,
+    data: "27 dicembre 2026",
+    titolo: "⚽ Mini Asta: il pallone fa una curva sola, come un tiro vero",
+    descrizione: [
+      "🎯 Punizioni, tiri a giro e tiri all'incrocio non vanno più dritti per poi cambiare direzione a metà strada: dal piede alla porta il pallone fa una curva sola e morbida.",
+      "🧱 La punizione passa alta, chiaramente sopra le teste della barriera, e lì è già girata verso la porta: non sembra più toccata da nessuno.",
+      "📈 Cross, lanci e rinvii passano dal punto più alto senza fare angoli né rallentare di colpo.",
+      "💥 Il pallone cambia strada di colpo solo quando tocca qualcosa: un giocatore, il portiere, il palo o la traversa."
     ]
   },
   {
