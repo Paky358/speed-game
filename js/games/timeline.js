@@ -1081,7 +1081,7 @@
   // toccando una carta piccola: foto grande, anno, titolo e spiegazione; si chiude toccando ovunque (o ✕, o «indietro»)
   function zoomCarta(el, ev, z) {
     var cat = ev._cat || ev.cat, ic = infoCat(cat), ds = cat === "noi" ? "" : fattoDi({ titolo: ev.titolo, cat: cat, fatto: ev.fatto });
-    var fg = el("div", { class: "tl-zoom", role: "dialog" }), iv = null, chiudi = function () { clearInterval(iv); if (fg.parentNode) fg.parentNode.removeChild(fg); };
+    var fg = el("div", { class: "tl-zoom sg-dal-gioco fig-si", role: "dialog" }), iv = null, chiudi = function () { clearInterval(iv); if (fg.parentNode) fg.parentNode.removeChild(fg); };
     iv = setInterval(function () { if (!z || !z.isConnected) chiudi(); }, 250);   // (la partita va avanti: la carta grande si chiude da sola)
     fg.appendChild(el("div", { class: "in", style: stileCat(cat) }, [
       el("button", { class: "x", type: "button", "aria-label": "Chiudi", text: "✕" }),
