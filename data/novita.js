@@ -10,6 +10,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 832,
+    data: "27 dicembre 2026",
+    titolo: "🏆 Classifica allenatori: ci sei anche se giochi senza profilo",
+    descrizione: [
+      "⚽ Giochi alla Mini Asta del Fanta senza profilo? Adesso fai punti anche tu: li vedi a fine partita e nella Classifica, col tuo gradino.",
+      "💾 Per ora ti vedi solo tu. Salvi il profilo con nome e password ed entri nella classifica di tutti coi punti che hai fatto questo mese.",
+      "❗ Finché non lo salvi, un punto esclamativo sul Profilo e un avviso quando torni ti ricordano che partite, punti e livello stanno solo su quel telefono."
+    ]
+  },
+  {
     v: 831,
     data: "27 dicembre 2026",
     titolo: "🔎 Mini Asta del Fanta: le vostre regole restano le vostre",
