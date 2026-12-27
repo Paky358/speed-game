@@ -215,6 +215,9 @@
   // Il numero è quello vero della stagione (data/fanta-numeri.js); se manca, solo il nome. Colore del numero: quello della squadra
   // dove si sa (Roma oro, Lazio e Frosinone blu, Lecce blu notte), se no bianco sulle maglie scure e quasi nero su quelle chiare, sempre col bordo.
   var NUMERO = { Roma: "#f3b23a", Lazio: "#1b2f5c", Frosinone: "#1f4f9e", Lecce: "#1c2b4f", Juventus: "#17171b", Udinese: "#17171b", Parma: "#17171b" };
+  // 👕 (27 dic 2026, il proprietario: «scegliamone una che vada bene per tutti, sia per il numero grande come 99, sia per il numero piccolo come 1») UNA misura sola
+  // del numero, mai adattata maglia per maglia: il 44 nel carattere più largo (Arial Black, sul computer) sta nel busto con 2 punti di margine, sui telefoni 5
+  var MIS_NUM = 30;
   var CACHE_DIETRO = {};
   function xml(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/'/g, "&apos;"); }
   A.magliaRetro = function (squadra, numero, nome) {
@@ -225,7 +228,7 @@
     var N = String(nome || "").toUpperCase(), lungo = N.length > 9 ? " textLength='" + Math.min(44, 4.6 * N.length) + "' lengthAdjust='spacingAndGlyphs'" : "";
     var conN = numero != null && numero !== "";
     if (N) s += "<text x='50' y='" + (conN ? 30.5 : 36) + "'" + F + " font-size='" + (conN ? 7.4 : 9.5) + "' letter-spacing='.5' fill='" + num + "' stroke='" + bordo + "' stroke-width='" + (conN ? 1.1 : 1.4) + "' stroke-linejoin='round' paint-order='stroke'" + lungo + ">" + xml(N) + "</text>";
-    if (conN) s += "<text x='50' y='71'" + F + " font-size='" + (String(numero).length > 1 ? 38 : 42) + "' letter-spacing='-1' fill='" + num + "' stroke='" + bordo + "' stroke-width='2.6' stroke-linejoin='round' paint-order='stroke'>" + xml(numero) + "</text>";
+    if (conN) s += "<text x='50' y='68.2'" + F + " font-size='" + MIS_NUM + "' letter-spacing='-1' fill='" + num + "' stroke='" + bordo + "' stroke-width='2.6' stroke-linejoin='round' paint-order='stroke'>" + xml(numero) + "</text>";
     return s + "</svg>";
   };
   // 📅 LE MAGLIE DI UN'ALTRA STAGIONE (16 nov 2026, la Serie A 2017-18 della Mini Asta): dati = { "Chievo": { …come DATI… } } sopra quelle

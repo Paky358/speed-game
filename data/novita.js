@@ -14,7 +14,8 @@ window.SG_NOVITA = [
     titolo: "✍️ Mini Asta: i nomi dei calciatori scritti con le lettere giuste",
     descrizione: [
       "✍️ Modrić, Çalhanoğlu, Højlund, Yıldız: sul tabellone, sulle figurine, in campo, nelle pagelle e nell'album ogni nome ha i suoi segni. Quest'anno ne cambiano 65.",
-      "🔍 L'album e le tue figurine restano come sono: cambia solo come si legge il nome."
+      "🔍 L'album e le tue figurine restano come sono: cambia solo come si legge il nome.",
+      "👕 Il numero sulla maglia è della stessa misura per tutti, dall'1 al 99, e sta sempre dentro la maglia."
     ]
   },
   {

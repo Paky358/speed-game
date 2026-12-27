@@ -1,9 +1,10 @@
 // PROVE DEI NOMI SCRITTI GIUSTI NELLA MINI ASTA (27 dic 2026, data/nomi-giusti.js; il proprietario: «sul tabellone, con le lettere giuste»).
-// Uso: prova.js --porta 8957 --carica preferiti/asta.js,preferiti/asta-lettere.js,preferiti/asta-nomi.js --prova ng1,ng2 --timeout 900
+// Uso: prova.js --porta 8957 --carica preferiti/asta.js,preferiti/asta-lettere.js,preferiti/asta-nomi.js --prova ng1,ng2,ng3 --timeout 900
 //
 // ng1 La tabella: ogni nome è davvero in un listone (oggi o una stagione passata), cambia solo nei segni (mai una lettera in più), niente
 //     chiavi né id toccati; la maglia, il campo e la ricerca col nome giusto; tutte le lettere ci sono nel carattere dell'app, anche in
 //     maiuscolo (nessuna presa da un altro carattere); un nome coi segni non è mai più largo di prima.
+// ng3 Il numero sulla maglia girata: una misura sola dall'1 al 99, sempre dentro il busto con margine, nel carattere del computer e in quello dei telefoni.
 // ng2 Online in 3 con SOLO calciatori dal nome coi segni, dall'asta al podio (360x740 e 412x915): in nessuna fase si legge il nome senza segni,
 //     né nelle scritte né nei disegni; nessun segno tagliato in alto; nella partita salvata restano i nomi del listone.
 (function () {
@@ -120,5 +121,20 @@
     if (kit.length !== 15) ko.push("calciatori nelle rose: " + kit.length); kit.forEach(function (n) { if (/[^\x00-\x7f]/.test(n) && !T[n]) ko.push("nella partita salvata c'è il nome coi segni: " + n); });
     if (ko.length) no(ko.length + ": " + ko.slice(0, 14).join(" | "));
     return "rose: " + kit.map(function (n) { return T[n] || n; }).join(", ") + " · nomi coi segni letti per fase: " + Object.keys(giusti).filter(function (k) { return k[0] === "@"; }).map(function (k) { return k.slice(1) + " " + Object.keys(giusti[k]).length; }).join(", ") + " · disegni guardati " + Object.keys(canv).length;
+  } });
+  COPIONE.aggiungi("ng3", { nome: "Mini Asta, il numero sulla maglia girata: una misura sola per tutti e sempre dentro il busto", fai: async function () {
+    var w = await W.apriTel("Paky", { x: 0 }); if (w.SG && w.SG.scaricaGioco) await w.SG.scaricaGioco("asta");
+    var A2 = w.SGAstaArte, src = await (await fetch("/js/asta-maglie.js?" + Date.now())).text(), sag = /var SAGOMA = "([^"]+)"/.exec(src)[1], K = 5, L = 100 * K, mis = {}, ko = [], min = [99, ""];
+    async function dis(s) { var im = new Image(); im.src = "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' width='500' height='500'>" + s + "</svg>"); await im.decode(); var c = document.createElement("canvas"); c.width = c.height = L; var g = c.getContext("2d"); g.drawImage(im, 0, 0, L, L); return g.getImageData(0, 0, L, L).data; }
+    function lati(d, y, so) { var a = -1, z = -1; for (var x = 0; x < L; x++) if (d[(y * L + x) * 4 + 3] > so) { if (a < 0) a = x; z = x; } return a < 0 ? null : [a / K, (z + 1) / K]; }
+    var b = await dis("<path d='" + sag + "' fill='#000'/>");
+    for (var n = 1; n <= 99; n++) {
+      var t = A2.magliaRetro("Lazio", n, "").match(/<text [^>]*>[^<]*<\/text>/g).pop(); mis[/font-size='([^']*)'/.exec(t)[1] + "|" + / y='([^']*)'/.exec(t)[1]] = 1;
+      if (n > 1 && n % 11 && n % 10 !== 4) continue;   // (le cifre sono larghe uguali: bastano i doppi e quelli col 4, il più largo)
+      for (var k = 0; k < 2; k++) { var d = await dis(k ? t.replace("Arial Black,Arial", "Arial").replace("font-weight='900'", "font-weight='700'") : t), m = 99; for (var y = 0; y < L; y++) { var q = lati(d, y, 60); if (!q) continue; var r = lati(b, y, 128); if (!r) { m = -1; continue; } m = Math.min(m, q[0] - r[0] - 1.3, r[1] - 1.3 - q[1]); } if (m < min[0]) min = [m, n + (k ? " (telefono)" : " (computer)")]; if (m < 1.5) ko.push(n + (k ? " telefono" : " computer") + ": margine " + m.toFixed(1)); }
+    }
+    if (Object.keys(mis).length !== 1) ko.push("misure diverse: " + Object.keys(mis).join(", "));
+    if (ko.length) no(ko.slice(0, 10).join(" | "));
+    return "una misura sola (" + Object.keys(mis)[0].split("|")[0] + "); il più vicino al bordo è il " + min[1] + " con " + min[0].toFixed(1) + " punti su 100 di margine";
   } });
 })();
