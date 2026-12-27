@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 824,
+    data: "27 dicembre 2026",
+    titolo: "💇 Mini Asta: capelli lunghi veri e guanti nuovi",
+    descrizione: [
+      "💇 Chi ha i capelli lunghi adesso li ha davvero: dietro le orecchie e giù fino alle spalle, nelle figurine, nell'album e in campo. Modrić compreso.",
+      "🧤 I portieri hanno guanti disegnati da capo, con le dita e la fascia al polso coi colori della squadra."
+    ]
+  },
+  {
     v: 823,
     data: "27 dicembre 2026",
     titolo: "⚽ Mini Asta: il pallone fa una curva sola, come un tiro vero",

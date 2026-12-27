@@ -9393,6 +9393,8 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     return null;
   }
   function facciaBot(k) { var B = window.SG_FANTA_FACCE_BOT, pid = personaDi(k), x = B && pid ? B[pid] : null; return x && x.p ? x : null; }   // 🤖 (data/fanta-facce-bot.js)
+  // ✂️ (27 dic 2026) i tagli decisi dal proprietario a voce: [quello salvato nella sua scheda, quello nuovo]. Se lo rifà nell'editor vale quello dell'editor (si salva su un'altra chiave)
+  var TAGLI_DECISI = { "Modric (Milan)": ["medi", "lunghi"] };
   function aspettoVero(k) {   // → { p, c, t, b, cb, fonte: "prop"|"bot"|"dati"|"caso", dc: da controllare }
     var fp = facciaProp(k), pr = fp ? fp.a : null, d = (window.SG_FANTA_ASPETTO || {})[k], z = aspettoACaso(k), o;
     if (!(d && d.p)) d = datiAspettoAltrove(personaDi(k)) || d;
@@ -9401,6 +9403,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     else if (bt) o = { p: bt.p, c: bt.c || z.c, t: bt.t || z.t, b: bt.b || z.b, cb: bt.cb || null, fonte: "bot", dc: true };
     else if (d && d.p) o = { p: d.p, c: d.c || z.c, t: d.t || z.t, b: d.x === "baffetti" && (!d.b || d.b === "niente") ? "baffi" : d.b || z.b, cb: d.cb || null, fonte: "dati", dc: !!d.dc || !d.c || !d.t || !d.b };
     else o = { p: z.p, c: z.c, t: z.t, b: z.b, cb: null, fonte: "caso", dc: true };
+    var td = pr && TAGLI_DECISI[fp.chiave]; if (td && o.t === td[0]) o.t = td[1];
     o.f = (pr && pr.p ? pr.f : null) || (bt && bt.f) || (d && d.f) || "tondo";   // (la forma del viso: tondo, ovale, squadrato; la sceglie il proprietario nell'editor)
     return o;
   }
@@ -9670,13 +9673,62 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   // 🧑 la TESTA con l'aspetto vero, disegnata nelle coordinate di chi la chiama: centro (0, cy), raggio r, lo (1/-1: il lato in ombra).
   // fronte: vista davanti (figurina, anteprima) con due occhi e il sorriso; se no di profilo come gli omini del campo (un occhio, verso dove guarda)
   var LINEA_CAP = null;   // ✂️ (15 nov 2026) l'attaccatura dell'ultimo taglio disegnato davanti (la usa testaStrati per i fili sulla fronte)
+  // ✂️ (27 dic 2026, il proprietario: «i capelli lunghi devono sembrare capelli lunghi e non altro») I CAPELLI LUNGHI SCIOLTI visti davanti: la riga in mezzo,
+  //  pettinati dietro le orecchie, due tende ai lati del collo fino alle spalle (il collo libero). I lunghi ricci: riga di lato e riccioli fino alle
+  //  spalle. Misure in raggi della testa; i segni sono pochi tratti puliti che si assottigliano [x0,y0, x1,y1, x2,y2, x3,y3, largo, chiaro]
+  var LUNGHI_T = { "lunghi": 1, "lunghi mossi": 1, "lunghi ricci": 1 };
+  function capelliLunghi(dietro, ric, cap) {
+    function spec(c) { return c.map(function (q) { var o = [q[0]]; for (var i = 1; i < q.length; i += 2) o.push(-q[i], q[i + 1]); return o; }); }   // (allo specchio)
+    function specS(l) { return l.map(function (q) { return [-q[0], q[1], -q[2], q[3], -q[4], q[5], -q[6], q[7], q[8], q[9]]; }); }
+    function archi(l) { return l.map(function (q, i) { return [q[0], q[1], q[2] * 0.58, (i % 3) * 0.7 + 2.6]; }); }
+    if (dietro) {   // la tenda dalla tempia alla spalla, da tutte e due le parti
+      var tenda = [["M", 0.7, -0.6], ["C", 1.12, -0.5, 1.2, 0.1, 1.12, 0.6], ["C", 1.08, 0.86, 1.2, 1.08, 1.3, 1.2], ["C", 1.16, 1.24, 1.04, 1.2, 0.98, 1.14], ["C", 0.96, 1.28, 0.88, 1.36, 0.76, 1.42], ["C", 0.76, 1.3, 0.7, 1.22, 0.64, 1.16], ["C", 0.56, 1.22, 0.46, 1.24, 0.37, 1.22], ["L", 0.37, 0.7], ["L", 0.5, 0.2], ["Z"]];
+      if (ric) { var bd = [[-1.02, 0.42, 0.2], [-1.08, 0.7, 0.25], [-1.1, 1.0, 0.24], [-0.88, 1.2, 0.22], [-0.6, 1.14, 0.2]]; return { forme: [[scuro(cap, 0.66), tenda], [cap, spec(tenda)]], segni: [], bolle: bd.concat([[0.5, 1.1, 0.18], [0.74, 1.24, 0.22]]), archi: archi(bd) }; }
+      var st = [[1.02, 0.36, 0.98, 0.62, 1.0, 0.9, 1.12, 1.12, 0.045, 0], [0.8, 0.62, 0.74, 0.8, 0.74, 1.0, 0.78, 1.26, 0.045, 0]];
+      return { forme: [[cap, tenda], [cap, spec(tenda)]], segni: st.concat(specS(st)) };
+    }
+    if (ric) {
+      var bolle = [[-0.42, -1.02, 0.25], [-0.76, -0.86, 0.26], [-1.0, -0.58, 0.25], [-1.08, -0.28, 0.2], [-0.06, -1.14, 0.25], [0.32, -1.16, 0.28], [0.7, -1.02, 0.28], [0.99, -0.74, 0.27], [1.13, -0.4, 0.26], [1.17, -0.04, 0.25], [1.13, 0.3, 0.25], [1.17, 0.62, 0.26], [1.12, 0.94, 0.26], [0.98, 1.2, 0.23]];
+      var c1 = [["M", -0.36, -1.12], ["C", 0.1, -1.44, 1.12, -1.2, 1.21, -0.4], ["C", 1.26, 0.06, 1.05, 0.34, 1.14, 0.74], ["C", 1.18, 0.94, 1.28, 1.04, 1.38, 1.08], ["C", 1.24, 1.18, 1.1, 1.17, 1.02, 1.12], ["C", 1.02, 1.24, 0.95, 1.35, 0.84, 1.42], ["C", 0.86, 1.26, 0.74, 1.04, 0.79, 0.74], ["C", 0.83, 0.5, 0.92, 0.3, 0.86, 0.04], ["C", 0.74, -0.36, 0.2, -0.42, -0.36, -0.82], ["Z"]];
+      var c2 = [["M", -0.34, -1.13], ["C", -0.76, -1.16, -1.12, -0.86, -1.13, -0.34], ["C", -1.14, -0.2, -1.12, -0.1, -1.08, -0.04], ["C", -0.98, -0.12, -0.92, -0.14, -0.87, -0.06], ["C", -0.88, -0.4, -0.66, -0.62, -0.34, -0.84], ["Z"]];
+      return { forme: [[cap, c2], [cap, c1]], segni: [], bolle: bolle.concat([[-0.32, -0.88, 0.15], [-0.04, -0.72, 0.17], [0.27, -0.62, 0.18], [0.56, -0.47, 0.18], [0.78, -0.22, 0.16]]), archi: archi(bolle.concat([[0.1, -0.86, 0.22], [0.5, -0.74, 0.22], [0.82, -0.48, 0.2], [-0.62, -0.62, 0.16]])) };
+    }
+    var b = [["M", -0.03, -1.2], ["C", 0.6, -1.32, 1.12, -0.96, 1.14, -0.36], ["C", 1.15, -0.2, 1.12, -0.1, 1.08, -0.04], ["C", 0.98, -0.12, 0.92, -0.14, 0.87, -0.06], ["C", 0.86, -0.34, 0.74, -0.58, 0.52, -0.68], ["C", 0.32, -0.76, 0.14, -0.74, -0.03, -0.66], ["Z"]];
+    var sb = [[0.12, -0.72, 0.2, -0.92, 0.44, -1.02, 0.66, -0.98, 0.04, 0], [0.5, -0.7, 0.78, -0.78, 0.98, -0.6, 1.04, -0.3, 0.045, 0], [0.3, -1.12, 0.66, -1.12, 0.92, -0.92, 1.02, -0.66, 0.05, 1]];
+    return { forme: [[cap, b], [cap, spec(b)]], segni: sb.concat(specS(sb)).concat([[0, -1.2, 0, -1.05, 0, -0.9, 0, -0.74, 0.03, 0]]) };
+  }
+  function lunghiForme(cx, cy, r, ca, dietro) {
+    var L = capelliLunghi(dietro, ca.taglio === "lunghi ricci", ca.capelli);
+    if (L.bolle) { cx.fillStyle = ca.capelli; L.bolle.forEach(function (b) { cx.beginPath(); cx.arc(b[0] * r, cy + b[1] * r, b[2] * r, 0, Math.PI * 2); cx.fill(); }); }
+    L.forme.forEach(function (f) { cx.fillStyle = f[0]; cx.beginPath();
+      f[1].forEach(function (q) { if (q[0] === "M") cx.moveTo(q[1] * r, cy + q[2] * r); else if (q[0] === "L") cx.lineTo(q[1] * r, cy + q[2] * r); else if (q[0] === "C") cx.bezierCurveTo(q[1] * r, cy + q[2] * r, q[3] * r, cy + q[4] * r, q[5] * r, cy + q[6] * r); else cx.closePath(); });
+      cx.fill(); });
+  }
+  function lunghiProfilo(cx, cy, r, ca) {   // (in campo, di profilo: dalla fronte all'indietro, dietro l'orecchio e giù fino alle spalle; il viso guarda a destra)
+    cx.fillStyle = ca.capelli; cx.beginPath(); cx.moveTo(0.72 * r, cy - 0.66 * r);
+    [[0.55, -1.18, -0.2, -1.3, -0.72, -0.95], [-1.15, -0.6, -1.2, 0, -1.12, 0.5], [-1.08, 0.8, -1.16, 1.0, -1.26, 1.14], [-1.06, 1.18, -0.92, 1.12, -0.82, 1.02], [-0.74, 1.16, -0.62, 1.2, -0.5, 1.22], [-0.5, 0.9, -0.36, 0.6, -0.36, 0.3], [-0.38, 0, -0.3, -0.16, -0.1, -0.2], [0.02, -0.22, 0.12, -0.26, 0.2, -0.3], [0.3, -0.52, 0.46, -0.62, 0.72, -0.66]].forEach(function (q) { cx.bezierCurveTo(q[0] * r, cy + q[1] * r, q[2] * r, cy + q[3] * r, q[4] * r, cy + q[5] * r); });
+    cx.closePath(); cx.fill();
+    if (ca.taglio === "lunghi ricci") [[0.5, -0.86, 0.24], [0.18, -1.08, 0.27], [-0.2, -1.14, 0.28], [-0.58, -1.02, 0.28], [-0.9, -0.76, 0.28], [-1.08, -0.42, 0.27], [-1.14, -0.04, 0.27], [-1.12, 0.34, 0.27], [-1.14, 0.7, 0.26], [-1.02, 1.02, 0.26], [-0.7, 1.08, 0.24]].forEach(function (b) { cx.beginPath(); cx.arc(b[0] * r, cy + b[1] * r, b[2] * r, 0, Math.PI * 2); cx.fill(); });
+  }
+  function lunghiSegni(x, X, Y, R, ca, dietro) {
+    var fo = ca.forma, sx = fo === "ovale" ? 0.9 : fo === "squadrato" ? 1.05 : 1, sy = fo === "ovale" ? 1.05 : fo === "squadrato" ? 0.97 : 1, nero = luce(ca.capelli) < 0.03, L = capelliLunghi(dietro, ca.taglio === "lunghi ricci", ca.capelli);
+    if (L.archi) { x.lineCap = "round"; x.lineWidth = R * 0.04; x.strokeStyle = nero ? "rgba(255,255,255,.15)" : "rgba(30,12,2,.36)"; L.archi.forEach(function (b) { x.beginPath(); x.arc(X + b[0] * R * sx, Y + b[1] * R * sy, b[2] * R, b[3], b[3] + 3.5); x.stroke(); }); }
+    L.segni.forEach(function (s) {
+      var dx = s[6] - s[0], dy = s[7] - s[1], l = Math.sqrt(dx * dx + dy * dy) || 1, nx = -dy / l * s[8], ny = dx / l * s[8];
+      function P(a, b) { return [X + a * R * sx, Y + b * R * sy]; }
+      var a = P(s[0], s[1]), b1 = P(s[2] + nx, s[3] + ny), b2 = P(s[4] + nx, s[5] + ny), e = P(s[6], s[7]), c2 = P(s[4] - nx, s[5] - ny), c1 = P(s[2] - nx, s[3] - ny);
+      x.fillStyle = s[9] ? "rgba(255,255,255," + (nero ? 0.2 : 0.3) + ")" : nero ? "rgba(255,255,255,.13)" : "rgba(40,18,4,.34)";
+      x.beginPath(); x.moveTo(a[0], a[1]); x.bezierCurveTo(b1[0], b1[1], b2[0], b2[1], e[0], e[1]); x.bezierCurveTo(c2[0], c2[1], c1[0], c1[1], a[0], a[1]); x.fill(); });
+  }
   function testaVera(cx, cy, r, ca, lo, fronte, parte) {   // 🙂 la forma del viso (9 nov 2026): ovale un po' più stretto e lungo, squadrato più largo con la mascella; tondo com'era
     var fo = ca.forma; if (!fo || fo === "tondo") return testaVeraBase(cx, cy, r, ca, lo, fronte, parte);
     cx.save(); cx.translate(0, cy); cx.scale(fo === "ovale" ? 0.9 : 1.05, fo === "ovale" ? 1.05 : 0.97); cx.translate(0, -cy);
     testaVeraBase(cx, cy, r, ca, lo, fronte, parte); cx.restore();
   }
   function testaVeraBase(cx, cy, r, ca, lo, fronte, parte) {
+    var sciolti = fronte && !!LUNGHI_T[ca.taglio];   // (i lunghi sciolti davanti: disegno loro, qui sopra)
     function capelliDavanti() {   // ✂️ i capelli visti davanti (figurina, mezzo busto, anteprima): l'attaccatura vera, la fronte libera, ogni taglio la sua forma. false = come prima
+      if (sciolti) { lunghiForme(cx, cy, r, ca, false); return true; }
       var lineaRiga = null;
       function base(hl, tl, sb, vol, w) {   // la calotta coi capelli: hl attaccatura al centro, tl alle tempie, sb fin dove scendono le basette, vol quanto salgono sopra, w quanto sono larghi
         w = w || 1; LINEA_CAP = { hl: hl, tl: tl, sb: sb, a: cx.globalAlpha }; cx.beginPath(); cx.moveTo(-r * 0.97 * w, cy - r * sb); cx.quadraticCurveTo(-r * 1.04 * w, cy - r * 0.95, -r * 0.36, cy - r * vol); cx.quadraticCurveTo(0, cy - r * (vol + 0.09), r * 0.36, cy - r * vol); cx.quadraticCurveTo(r * 1.04 * w, cy - r * 0.95, r * 0.97 * w, cy - r * sb);
@@ -9705,7 +9757,6 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         lineaRiga = [-r * 0.42, cy - r * 1.2, -r * 0.5, cy - r * 0.78]; }
       else if (t === "spettinati") { base(0.55, 0.45, 0.1, 1.08); [[-0.75, -0.62, -0.95, -1.12], [-0.4, -0.88, -0.45, -1.34], [0, -0.98, 0.1, -1.4], [0.38, -0.88, 0.62, -1.27], [0.72, -0.62, 1.0, -0.95], [-0.2, -0.6, -0.3, -0.42], [0.25, -0.6, 0.4, -0.44]].forEach(function (q) { cx.beginPath(); cx.moveTo((q[0] - 0.2) * r, cy + q[1] * r + r * 0.12); cx.lineTo(q[2] * r, cy + q[3] * r); cx.lineTo((q[0] + 0.2) * r, cy + q[1] * r + r * 0.12); cx.closePath(); cx.fill(); }); }
       else if (t === "tirati indietro" || t === "codino") { base(0.74, 0.62, 0.1, 1.12); }   // (la fronte alta, pettinati all'indietro)
-      else if (t === "lunghi" || t === "lunghi mossi") { base(0.52, 0.42, -0.35, 1.12, 1.04); cx.beginPath(); cx.ellipse(-r * 0.86, cy + r * 0.05, r * 0.24, r * 0.7, 0, 0, PI * 2); cx.ellipse(r * 0.86, cy + r * 0.05, r * 0.24, r * 0.7, 0, 0, PI * 2); cx.fill(); lineaRiga = [0, cy - r * 1.14, 0, cy - r * 0.55]; if (t === "lunghi mossi") riccioli(5, 0.18, 0.1, 1.02, 1.1, 1.9); }
       else if (t === "lunghi raccolti") { base(0.64, 0.52, 0.1, 1.06); righe(5, "rgba(255,255,255,.22)", 0.035, 0.64); }   // (raccolti dietro: lo chignon lo fa il pezzo di dietro)
       else if (t === "treccine" || t === "dreadlocks" || t === "treccine raccolte" || t === "dreadlocks raccolti") { base(0.56, 0.46, /raccolt/.test(t) ? 0.22 : 0.1, 1.08); righe(5, "rgba(0,0,0,.42)", /dread/.test(t) ? 0.085 : 0.06, 0.56); }   // (le file di treccine dalla fronte in su)
       else if (t === "stempiati") { base(0.55, 0.8, 0.1, 1.08); }   // (le tempie che salgono alte: l'attaccatura a M)
@@ -9727,19 +9778,12 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     function cerchio(x, y, rr) { cx.beginPath(); cx.arc(x, y, rr, 0, PI * 2); cx.fill(); }
     function calotta(alza, larga, a0, a1) { cx.beginPath(); cx.arc(0, cy - r * alza, r * larga, PI * (a0 == null ? 1.02 : a0), PI * (a1 == null ? 1.98 : a1)); cx.closePath(); cx.fill(); }
     if (!parte || parte === "dietro") {
+    if (sciolti) lunghiForme(cx, cy, r, ca, true);
     cx.fillStyle = cap;   // (dietro la testa: capelli lunghi, afro, trecce)
     if (t === "afro") cerchio(fronte ? 0 : -r * 0.28, cy - r * 0.2, r * (fronte ? 1.32 : 1.22));
-    if (t === "lunghi") { cx.beginPath(); cx.ellipse(fronte ? 0 : -r * 0.35, cy + r * 0.35, r * (fronte ? 1.12 : 0.8), r * 0.95, 0, 0, PI * 2); cx.fill(); }
     if (t === "treccine" || t === "dreadlocks") { cx.lineCap = "round"; cx.strokeStyle = cap; cx.lineWidth = r * (t === "dreadlocks" ? 0.24 : 0.17);
       for (var q = 0; q < (fronte ? 6 : 4); q++) { var xa = fronte ? -r * 0.95 + q * r * 0.38 : -r * (0.15 + q * 0.24); cx.beginPath(); cx.moveTo(xa, cy - r * 0.5); cx.lineTo(xa * 1.08, cy + r * (t === "dreadlocks" ? 1.15 : 0.85)); cx.stroke(); } }
     if (t === "lunghi raccolti") { cerchio(fronte ? 0 : -r * 0.95, cy - r * (fronte ? 1.02 : 0.55), r * 0.36); cx.save(); cx.strokeStyle = "rgba(0,0,0,.4)"; cx.lineWidth = r * 0.06; cx.beginPath(); cx.arc(fronte ? 0 : -r * 0.95, cy - r * (fronte ? 1.02 : 0.55), r * 0.3, PI * 0.15, PI * 0.85); cx.stroke(); cx.restore(); cx.fillStyle = cap; }   // (lo chignon con l'elastico)
-    if (t === "lunghi mossi" || t === "lunghi ricci") {   // (dietro la testa: la massa lunga, a onde o a riccioli)
-      var ric = t === "lunghi ricci", rb = r * (ric ? 0.34 : 0.3);
-      if (fronte) { cx.beginPath(); cx.ellipse(0, cy + r * 0.3, r * (ric ? 1.25 : 1.12), r * 0.98, 0, 0, PI * 2); cx.fill();
-        for (var k4 = 0; k4 < (ric ? 5 : 4); k4++) { var yy4 = cy - r * 0.2 + k4 * r * (ric ? 0.3 : 0.36); cerchio(-r * (ric ? 1.18 : 1.05), yy4, rb); cerchio(r * (ric ? 1.18 : 1.05), yy4, rb); } }
-      else { cx.beginPath(); cx.ellipse(-r * 0.4, cy + r * 0.35, r * (ric ? 0.92 : 0.82), r * 0.98, 0, 0, PI * 2); cx.fill();
-        for (var k5 = 0; k5 < (ric ? 5 : 4); k5++) cerchio(-r * (ric ? 1.15 : 1.05) + k5 * r * 0.08, cy - r * 0.25 + k5 * r * 0.32, rb); }
-    }
     if (t === "mullet") { if (fronte) {   // ✂️ (16 nov 2026, il proprietario: «non ha le uscite solo a destra e a sinistra… facciamo che si vede tutto dietro») la tenda intera dietro il collo, con le punte
         cx.beginPath(); cx.moveTo(-r * 0.86, cy - r * 0.05); cx.quadraticCurveTo(-r * 1.1, cy + r * 0.55, -r * 1.02, cy + r * 1.12); [[-0.82, 1.0], [-0.64, 1.22], [-0.42, 1.06], [-0.2, 1.26], [0, 1.1], [0.2, 1.26], [0.42, 1.06], [0.64, 1.22], [0.82, 1.0], [1.02, 1.12]].forEach(function (q) { cx.lineTo(r * q[0], cy + r * q[1]); });
         cx.quadraticCurveTo(r * 1.1, cy + r * 0.55, r * 0.86, cy - r * 0.05); cx.closePath(); cx.fill();
@@ -9788,7 +9832,8 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     if (parte === "barba") barbaNuova(cx, cy, r, ca, fronte);
     if (!parte || parte === "sopra") {
     cx.fillStyle = cap;   // i capelli sopra
-    if (fronte && capelliDavanti()) {}   // ✂️ (10 nov 2026: davanti ogni taglio ha la sua attaccatura e la sua forma)
+    if (!fronte && LUNGHI_T[t]) lunghiProfilo(cx, cy, r, ca);
+    else if (fronte && capelliDavanti()) {}   // ✂️ (10 nov 2026: davanti ogni taglio ha la sua attaccatura e la sua forma)
     else if (t === "rasato") { cx.globalAlpha = 0.72; calotta(0.02, 1.0, 1.06, 1.94); cx.globalAlpha = 1; }
     else if (t === "calvo") { if (!parte) { cx.fillStyle = "rgba(255,255,255,.18)"; cerchio(-r * 0.25, cy - r * 0.55, r * 0.22); } }
     else if (t === "ricci corti" || t === "ricci") { var nr = t === "ricci" ? 8 : 7, rr2 = r * (t === "ricci" ? 0.36 : 0.28);
@@ -9840,10 +9885,9 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     else {   // corti e corti col ciuffo di profilo, lunghi, lunghi raccolti, treccine, dreadlocks
       calotta(0.07, 1.02); if (!fronte) cerchio(-r * 0.7, cy - r * 0.2, r * 0.38);
       if (t === "corti col ciuffo") { cx.beginPath(); cx.ellipse(fronte ? r * 0.18 : r * 0.32, cy - r * 1.02, r * 0.62, r * 0.32, fronte ? -0.25 : -0.35, 0, PI * 2); cx.fill(); }
-      if (t === "lunghi" && fronte) { cx.beginPath(); cx.ellipse(-r * 0.86, cy + r * 0.05, r * 0.24, r * 0.7, 0, 0, PI * 2); cx.fill(); cx.beginPath(); cx.ellipse(r * 0.86, cy + r * 0.05, r * 0.24, r * 0.7, 0, 0, PI * 2); cx.fill(); }
     }
-    if (!fronte && parte === "sopra" && t !== "calvo" && t !== "pelato in cima") {   // ✂️ (16 nov 2026) di profilo come davanti: la fronte libera (tranne frangia e scodella), l'orecchio libero (tranne i capelli lunghi), la basetta sottile
-      var lungo = { "lunghi": 1, "lunghi mossi": 1, "lunghi ricci": 1, "afro": 1, "treccine": 1, "dreadlocks": 1 }[t];
+    if (!fronte && parte === "sopra" && !LUNGHI_T[t] && t !== "calvo" && t !== "pelato in cima") {   // ✂️ (16 nov 2026) di profilo come davanti: la fronte libera (tranne frangia e scodella), l'orecchio libero (tranne i capelli lunghi), la basetta sottile
+      var lungo = { "afro": 1, "treccine": 1, "dreadlocks": 1 }[t];
       cx.save(); cx.globalCompositeOperation = "destination-out"; cx.fillStyle = "#000";
       if (t !== "frangia" && t !== "a scodella") { cx.beginPath(); cx.moveTo(r * 1.5, cy - r * 0.62); cx.lineTo(r * 0.66, cy - r * 0.62); cx.quadraticCurveTo(r * 0.3, cy - r * 0.54, r * 0.2, cy - r * 0.24); cx.lineTo(r * 0.17, cy + r * 0.4); cx.lineTo(r * 1.5, cy + r * 0.4); cx.closePath(); cx.fill(); }
       if (!lungo) { cx.beginPath(); cx.ellipse(-r * 0.12, cy + r * 0.08, r * 0.21, r * 0.25, 0, 0, PI * 2); cx.fill(); }
@@ -10026,9 +10070,10 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     }
     [hb, ht].forEach(function (c, n) {   // i capelli: luce in alto, ombra in basso e dalla parte in ombra, le ciocche sulla figurina
       var x = c.getContext("2d"), dietro = n === 0; x.save(); x.globalCompositeOperation = "source-atop";
-      var g1 = x.createLinearGradient(0, Y - R * 1.4, 0, Y + (dietro ? R * 1.3 : R * 0.25)); g1.addColorStop(0, "rgba(255,255,255," + (ricco ? 0.2 : 0.1) + ")"); g1.addColorStop(0.42, "rgba(255,255,255,0)"); g1.addColorStop(1, "rgba(0,0,0," + (dietro ? (ricco && fronte ? 0.26 : 0.5) : 0.4) + ")");
+      var g1 = x.createLinearGradient(0, Y - R * 1.4, 0, Y + (dietro ? R * 1.3 : fronte && LUNGHI_T[t] ? R * 2.4 : R * 0.25)); g1.addColorStop(0, "rgba(255,255,255," + (ricco ? 0.2 : 0.1) + ")"); g1.addColorStop(0.42, "rgba(255,255,255,0)"); g1.addColorStop(1, "rgba(0,0,0," + (dietro ? (ricco && fronte ? 0.26 : 0.5) : 0.4) + ")");
       x.fillStyle = g1; x.fillRect(0, 0, S, S);
       var g2 = x.createLinearGradient(X - R * 1.3 * lo, 0, X + R * 1.3 * lo, 0); g2.addColorStop(0, "rgba(0,0,0,0)"); g2.addColorStop(0.55, "rgba(0,0,0,0)"); g2.addColorStop(1, "rgba(0,0,0,.3)"); x.fillStyle = g2; x.fillRect(0, 0, S, S);
+      if (fronte && LUNGHI_T[t]) { lunghiSegni(x, X, Y, R, ca, dietro); x.restore(); return; }
       if (ricco && fronte && window.Path2D) { pettina(x, dietro); if (!dietro) { var gh = x.createRadialGradient(X - R * 0.3 * lo, Y - R * 0.9, 0, X - R * 0.3 * lo, Y - R * 0.9, R * 0.75); gh.addColorStop(0, "rgba(255,255,255,.17)"); gh.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = gh; x.fillRect(0, 0, S, S); } x.restore(); if (!dietro) attaccatura(c); return; }   // ✂️ (15 nov 2026) davanti: fili sottili, luce morbida, attaccatura vera
       if (ricco) ciocche(x, dietro);
       x.strokeStyle = "rgba(255,255,255," + (ricco ? 0.2 : 0.1) + ")"; x.lineWidth = R * (ricco ? 0.13 : 0.08); x.lineCap = "round"; x.beginPath(); x.arc(X - R * 0.1 * lo, Y - R * 0.06, R * 0.86, lo > 0 ? PI * 1.22 : PI * 1.48, lo > 0 ? PI * 1.52 : PI * 1.78); x.stroke();   // (il riflesso)
@@ -10256,7 +10301,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var d = Math.min(2, window.devicePixelRatio || 1), cv = tela(w * d, w * d), cx = cv.getContext("2d"); cv.style.width = cv.style.height = w + "px";
     var k = chiaveCalc(c), kit = kitBusto(c), ca = coloriAspetto(aspettoVero(k)), mg = numeroMaglia(c), PI = Math.PI, h = hashNome(k + "|posa"), por = !!kit.por;
     var pose = por ? POSE_PORTIERE : POSE_BUSTO, posa = pose[h % pose.length], m = (h >> 4) % 2 ? 1 : -1, u = w, pelle = ca.pelle, bordo = "rgba(12,14,24,.55)", coll = kit.coll || kit.b;
-    var guanto = por ? (chiaraC(kit.a) ? "#1d2230" : "#f4f4f4") : null, guantoB = por ? (kit.b && kit.b !== kit.a ? kit.b : chiaraC(kit.a) ? "#e8e8e8" : "#2a2f3d") : null;   // 🧤 (i guanti: chiari su maglia scura, scuri su maglia chiara)
+    var guanto = por ? (chiaraC(kit.a) ? "#1d2230" : "#f4f4f4") : null;   // 🧤 (i guanti: chiari su maglia scura, scuri su maglia chiara)
     cx.setTransform(d, 0, 0, d, 0, 0); cx.translate(w / 2, 0); cx.lineCap = "round"; cx.lineJoin = "round";
     function cap(x0, y0, r0, x1, y1, r1, piatto) {   // un pezzo di corpo: largo r0 da una parte e r1 dall'altra, con le punte tonde (piatto: parte dritto e senza chiudersi, per attaccarsi sotto la manica)
       var dx = x1 - x0, dy = y1 - y0, l = Math.sqrt(dx * dx + dy * dy) || 1, a = Math.atan2(dy, dx), nx = -dy / l, ny = dx / l;
@@ -10270,22 +10315,19 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     function rot(dx, dy, a) { var c0 = Math.cos(a), s0 = Math.sin(a); return [dx * c0 - dy * s0, dx * s0 + dy * c0]; }
     function mano(W, dir, tipo, verso, lato, fase) {   // la mano al polso W, verso dir: aperta (dita e pollice), pugno (nocche e pollice chiuso), pollice, indice. fase "bordo" o "colore"
       if (tipo === "nascosta") return;
-      var col = guanto || scuro(pelle, 0.93), pieg = guanto ? "rgba(0,0,0,.3)" : "rgba(70,25,0,.4)", g = guanto ? 1.85 : 1, pz = [];   // 🧤 (i guanti veri da portiere: la mano grande e imbottita, il polso stretto — 10 nov 2026)
+      var col = scuro(pelle, 0.93), pieg = "rgba(70,25,0,.4)", g = 1, pz = [];
       var px = W[0] + dir[0] * u * 0.035 * g, py = W[1] + dir[1] * u * 0.035 * g, sp = -(lato || m);   // (sp: da che parte sta il pollice: verso il corpo)
       function insieme(pezzi, col) { if (fase === "bordo") { cx.lineWidth = u * 0.02; cx.strokeStyle = bordo; pezzi.forEach(function (p) { p(); cx.stroke(); }); return; }
         cx.fillStyle = col; pezzi.forEach(function (p) { p(); cx.fill(); });
-        if (guanto) { var gg = cx.createRadialGradient(px - dir[1] * u * 0.02, py - u * 0.03, 0, px, py, u * 0.11); gg.addColorStop(0, "rgba(255,255,255,.22)"); gg.addColorStop(1, "rgba(0,0,0,.18)"); cx.fillStyle = gg; pezzi.forEach(function (p) { p(); cx.fill(); }); } }
-      function polsino() { if (!guanto || fase === "bordo") return; var ax = -dir[1] * u * 0.052, ay = dir[0] * u * 0.052, cxp = W[0] + dir[0] * u * 0.012, cyp = W[1] + dir[1] * u * 0.012;   // (il polsino largo del guanto, con la striscia)
-        cx.lineCap = "butt"; cx.lineWidth = u * 0.044; cx.strokeStyle = bordo; cx.beginPath(); cx.moveTo(cxp - ax, cyp - ay); cx.lineTo(cxp + ax, cyp + ay); cx.stroke();
-        cx.lineWidth = u * 0.032; cx.strokeStyle = guantoB; cx.stroke(); cx.lineWidth = u * 0.009; cx.strokeStyle = col; cx.stroke(); cx.lineCap = "round"; }
+      }
       if (tipo === "aperta") {
         pz.push(function () { cx.beginPath(); cx.ellipse(px, py, u * 0.046 * g, u * 0.04 * g, Math.atan2(dir[1], dir[0]), 0, PI * 2); });   // il palmo
         [-0.3, -0.1, 0.1, 0.3].forEach(function (an, i) { var v = rot(dir[0], dir[1], an * 0.22), b0 = rot(dir[0], dir[1], an * 1.05), bx = px + b0[0] * u * 0.034 * g, by = py + b0[1] * u * 0.034 * g, L = u * (i === 1 || i === 2 ? 0.042 : 0.035) * g;   // (dita unite e un po' piegate, come una mano a riposo)
-          pz.push(function () { cap(bx, by, u * (guanto ? 0.016 : 0.013) * g, bx + v[0] * L, by + v[1] * L, u * (guanto ? 0.015 : 0.011) * g); }); });   // le quattro dita (nel guanto belle grosse)
+          pz.push(function () { cap(bx, by, u * 0.013 * g, bx + v[0] * L, by + v[1] * L, u * 0.011 * g); }); });   // le quattro dita
         var vt = rot(dir[0], dir[1], sp * 0.6), tx = W[0] + dir[0] * u * 0.02 + (-dir[1]) * sp * u * 0.034 * g, ty = W[1] + dir[1] * u * 0.02 + dir[0] * sp * u * 0.034 * g;
         pz.push(function () { cap(tx, ty, u * 0.015 * g, tx + vt[0] * u * 0.04 * g, ty + vt[1] * u * 0.04 * g, u * 0.012 * g); });   // il pollice, staccato
-        insieme(pz, col); if (fase === "bordo") return; polsino();
-        cx.strokeStyle = pieg; cx.lineWidth = u * (guanto ? 0.009 : 0.006); [-0.2, 0, 0.2].forEach(function (an) { var b0 = rot(dir[0], dir[1], an * 1.05), v = rot(dir[0], dir[1], an * 0.22); cx.beginPath(); cx.moveTo(px + b0[0] * u * 0.03 * g, py + b0[1] * u * 0.03 * g); cx.lineTo(px + b0[0] * u * 0.03 * g + v[0] * u * 0.03 * g, py + b0[1] * u * 0.03 * g + v[1] * u * 0.03 * g); cx.stroke(); });
+        insieme(pz, col); if (fase === "bordo") return;
+        cx.strokeStyle = pieg; cx.lineWidth = u * 0.006; [-0.2, 0, 0.2].forEach(function (an) { var b0 = rot(dir[0], dir[1], an * 1.05), v = rot(dir[0], dir[1], an * 0.22); cx.beginPath(); cx.moveTo(px + b0[0] * u * 0.03 * g, py + b0[1] * u * 0.03 * g); cx.lineTo(px + b0[0] * u * 0.03 * g + v[0] * u * 0.03 * g, py + b0[1] * u * 0.03 * g + v[1] * u * 0.03 * g); cx.stroke(); });
         return;
       }
       var rp = u * 0.05 * g;   // il pugno: tondo, le quattro nocche in fila, il pollice chiuso davanti
@@ -10294,10 +10336,39 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       if (tipo === "pollice") { var bx = px - m * rp * 0.5, by = py - rp * 0.55; pz.push(function () { cap(bx, by, u * 0.02 * g, bx - m * u * 0.012, by - u * 0.085 * g, u * 0.018 * g); }); }   // (il pollice parte dal bordo del pugno, MAI dal centro)
       if (tipo === "indice") { var l = Math.sqrt(verso[0] * verso[0] + verso[1] * verso[1]) || 1, vx = verso[0] / l, vy = verso[1] / l, ix = px + vx * rp * 0.5 - m * rp * 0.5, iy = py + vy * rp * 0.5;
         pz.push(function () { cap(ix, iy, u * 0.018, ix + vx * u * 0.09, iy + vy * u * 0.09, u * 0.016); }); }   // (l'indice parte dal bordo del pugno, dalla parte della testa: MAI dal centro)
-      insieme(pz, col); if (fase === "bordo") return; polsino();
+      insieme(pz, col); if (fase === "bordo") return;
       cx.strokeStyle = pieg; cx.lineWidth = u * 0.006;
       [-1, 0, 1].forEach(function (q) { var nx = px + dir[0] * rp * 0.55 - dir[1] * q * rp * 0.36, ny = py + dir[1] * rp * 0.55 + dir[0] * q * rp * 0.36; cx.beginPath(); cx.moveTo(nx, ny); cx.lineTo(nx + dir[0] * rp * 0.3, ny + dir[1] * rp * 0.3); cx.stroke(); });   // (tra le nocche)
       if (tipo === "pugno") { cx.strokeStyle = pieg; cx.lineWidth = u * 0.012; cx.beginPath(); cx.moveTo(px - dir[1] * sp * rp * 0.55, py + dir[0] * sp * rp * 0.55); cx.lineTo(px + dir[0] * rp * 0.25, py + dir[1] * rp * 0.25); cx.stroke(); }   // (il pollice chiuso)
+    }
+    // 🧤 (27 dic 2026, il proprietario: «non siamo ancora capaci a fare le mani dei portieri»; scelta la B sulle foto) IL GUANTO: disegnato in piedi (a = verso le dita,
+    //  b = verso il pollice) e poi girato dove serve. Contorno solo, colori piatti, la fascia larga coi colori della squadra, le dita separate da tre linee, il polsino
+    function guantone(b, dir) {
+      var presa = posa === "conserte" || posa === "fianchi", lato0 = b.W[0] < 0 ? -1 : 1;
+      if (posa === "guanti") dir = [-lato0 * 0.12, -0.993]; else if (posa === "lungo") dir = [-lato0 * 0.05, 0.999];
+      var n = [-dir[1], dir[0]]; if (posa === "conserte" ? n[1] > 0 : n[0] * lato0 > 0) n = [-n[0], -n[1]];
+      if (posa === "conserte") { dir = [-0.9, -0.436]; n = [0.436, -0.9]; }   // (la mano sale sul braccio)
+      var chi = chiaraC(guanto), pelleG = chi ? guanto : "#2a3144", linea = "#12151f", fascia = kit.b && kit.b !== guanto ? kit.b : coll; if (chiaraC(fascia) === chi) fascia = chiaraC(kit.a) === chi ? (chi ? "#2a2f3d" : "#e8e8e8") : kit.a;
+      cx.save(); var gr = u * 1.12; cx.transform(dir[0] * gr, dir[1] * gr, n[0] * gr, n[1] * gr, b.W[0], b.W[1]); cx.lineJoin = "round"; cx.lineCap = "round";
+      function pezzo(p, col) { cx.beginPath(); p(); cx.closePath(); cx.lineWidth = 0.021; cx.strokeStyle = linea; cx.stroke(); cx.fillStyle = col; cx.fill(); }
+      function dito(x0, y0, x1, y1, r) { var a = Math.atan2(y1 - y0, x1 - x0); cx.moveTo(x0 - Math.sin(a) * r, y0 + Math.cos(a) * r); cx.arc(x0, y0, r, a + PI / 2, a + PI * 1.5); cx.arc(x1, y1, r, a - PI / 2, a + PI / 2); }
+      function linee(l, sp, col) { cx.lineWidth = sp; cx.strokeStyle = col; l.forEach(function (q) { cx.beginPath(); cx.moveTo(q[0], q[1]); cx.lineTo(q[2], q[3]); cx.stroke(); }); }
+      function mano0(punte, gola) {   // il dorso e le quattro dita, una sagoma sola
+        var hw = 0.0158, cc = [-0.0465, -0.0155, 0.0155, 0.0465];
+        cx.moveTo(0.012, -0.046); cx.quadraticCurveTo(0.05, -0.05, 0.07, -0.0625);
+        cc.forEach(function (c0, i) { cx.lineTo(punte[i] - hw, c0 - hw); cx.arc(punte[i] - hw, c0, hw, -PI / 2, PI / 2); if (i < 3) cx.lineTo(gola[i], c0 + hw); });
+        cx.lineTo(0.068, 0.0625); cx.quadraticCurveTo(0.05, 0.05, 0.012, 0.046);
+      }
+      function corpo() { if (presa) mano0([0.121, 0.132, 0.134, 0.126], [0.112, 0.116, 0.115]); else mano0([0.146, 0.166, 0.17, 0.154], [0.112, 0.114, 0.113]); }
+      pezzo(function () { if (presa) dito(0.034, 0.04, 0.084, 0.074, 0.0185); else dito(0.036, 0.036, 0.088, 0.088, 0.0185); }, pelleG);   // (il pollice, dietro la mano)
+      pezzo(corpo, pelleG);
+      cx.save(); cx.beginPath(); corpo(); cx.closePath(); cx.clip();
+      cx.fillStyle = chi ? "rgba(28,34,60,.13)" : "rgba(0,0,0,.28)"; cx.fillRect(0, posa === "conserte" ? -0.07 : (lato0 * n[0] > 0 ? 0.018 : -0.07), 0.2, posa === "conserte" ? 0.032 : 0.045);   // (un'ombra sola, piatta)
+      cx.fillStyle = fascia; cx.fillRect(0.034, -0.08, 0.036, 0.16);   // (la fascia sul dorso)
+      cx.restore();
+      linee(presa ? [[0.113, -0.031, 0.085, -0.029], [0.121, 0, 0.083, 0], [0.116, 0.031, 0.085, 0.029]] : [[0.138, -0.031, 0.094, -0.029], [0.155, 0, 0.092, 0], [0.143, 0.031, 0.094, 0.029]], 0.009, chi ? linea : "#8089a0");
+      function polso() { var r = 0.012, x0 = -0.026, x1 = 0.02, h1 = 0.052; cx.moveTo(x0 + r, -h1); cx.arcTo(x1, -h1, x1, h1, r); cx.arcTo(x1, h1, x0, h1, r); cx.arcTo(x0, h1, x0, -h1, r); cx.arcTo(x0, -h1, x1, -h1, r); }
+      pezzo(polso, fascia); cx.restore();   // (il polsino)
     }
     function stoffa(path, nobordo) {   // un pezzo di maglia: colore, righe, luce a sinistra e ombra a destra, il contorno
       cx.save(); path(); cx.fillStyle = kit.a; cx.fill(); cx.clip();
@@ -10326,6 +10397,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     else if (posa === "tempia") br = [giu(-m), { S: [m * 0.215, 0.49], E: [m * 0.38, 0.54], W: [m * 0.215, 0.35], mano: "indice", verso: [-m * 0.5, -1], dove: "testa" }];
     else if (posa === "guanti") br = [-1, 1].map(function (s) { return { S: [s * 0.215, 0.49], E: [s * 0.3, 0.72], W: [s * 0.095, 0.625], mano: "aperta", dove: "davanti", lato: -s }; });   // 🧤 (il portiere: i guanti uniti davanti al petto)
     else br = [giu(-m), { S: [m * 0.215, 0.49], E: [m * 0.36, 0.34], W: [m * 0.34, 0.15], mano: "pugno", dove: "davanti" }];
+    if (por) br.forEach(function (b) { var l = b.W[0] < 0 ? -1 : 1, q = { fianchi: [0.375, 0.625, 0.262, 0.728], guanti: [0.3, 0.75, 0.086, 0.704], lungo: [0.3, 0.6, 0.318, 0.68] }[posa]; if (q) { b.E = [l * q[0], q[1]]; b.W = [l * q[2], q[3]]; } });   // 🧤 (le mani del portiere un po' più su: la fascia del nome non copre i guanti)
     br.forEach(function (b) { b.S = [b.S[0] * u, b.S[1] * u]; b.E = [b.E[0] * u, b.E[1] * u]; b.W = [b.W[0] * u, b.W[1] * u]; });
     var RU1 = u * 0.074, RU2 = u * 0.062, RF1 = u * 0.06, RF2 = u * 0.046;   // (braccia in carne: braccio, gomito, polso)
     function fuoriDalBusto() { cx.save(); cx.beginPath(); cx.rect(-u, -u, 2 * u, 3 * u); busto(true); cx.clip("evenodd"); }   // (la spalla nasce DIETRO la maglia)
@@ -10336,10 +10408,10 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     function avambraccio(b) {   // dal fondo della manica alla mano, con UN contorno solo: il gomito e il polso non si staccano
       var dx = b.W[0] - b.E[0], dy = b.W[1] - b.E[1], l = Math.sqrt(dx * dx + dy * dy) || 1, dir = [dx / l, dy / l], M = [b.S[0] + (b.E[0] - b.S[0]) * 0.6, b.S[1] + (b.E[1] - b.S[1]) * 0.6];
       var pz = [function () { return cap(M[0], M[1], RU1 * 0.88, b.E[0], b.E[1], RU2, true); }, function () { return cap(b.E[0], b.E[1], RF1, b.W[0], b.W[1], RF2); }];
-      cx.lineWidth = u * 0.02; cx.strokeStyle = bordo; pz.forEach(function (p) { p(); cx.stroke(); }); mano(b.W, dir, b.mano, b.verso, b.lato, "bordo");
+      cx.lineWidth = u * 0.02; cx.strokeStyle = bordo; pz.forEach(function (p) { p(); cx.stroke(); }); if (!guanto) mano(b.W, dir, b.mano, b.verso, b.lato, "bordo");
       pz.forEach(function (p, i) { var n = p(); cx.fillStyle = i ? pelleSu(b.E[0], b.E[1], b.W[0], b.W[1], RF1, n) : pelleSu(M[0], M[1], b.E[0], b.E[1], RU1, n); cx.fill(); });
       var gm = cx.createRadialGradient(b.E[0], b.E[1], 0, b.E[0], b.E[1], RU2); gm.addColorStop(0, "rgba(60,20,0,.12)"); gm.addColorStop(1, "rgba(60,20,0,0)"); cx.fillStyle = gm; cx.beginPath(); cx.arc(b.E[0], b.E[1], RU2, 0, PI * 2); cx.fill();   // (la piega del gomito)
-      mano(b.W, dir, b.mano, b.verso, b.lato, "colore");
+      if (!guanto) mano(b.W, dir, b.mano, b.verso, b.lato, "colore"); else if (b.mano !== "nascosta") guantone(b, dir);
     }
     cx.fillStyle = scuro(pelle, 0.9); cx.fillRect(-u * 0.062, u * 0.33, u * 0.124, u * 0.12);   // il collo, con l'ombra del mento
     var gn = cx.createLinearGradient(0, u * 0.34, 0, u * 0.44); gn.addColorStop(0, "rgba(45,14,0,.5)"); gn.addColorStop(1, "rgba(45,14,0,.1)"); cx.fillStyle = gn; cx.fillRect(-u * 0.062, u * 0.33, u * 0.124, u * 0.12);
