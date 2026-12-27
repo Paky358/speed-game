@@ -1,4 +1,6 @@
-/* =========================================================
+/* ==================================================    ]
+  },
+  {
    NOVITÀ — il diario di cosa viene aggiunto all'app.
    La voce più recente va IN CIMA.
    Ogni voce:
@@ -16,6 +18,13 @@ window.SG_NOVITA = [
     descrizione: [
       "🃏 Nelle regole tocchi un anno e compaiono le figurine di tre campioni di quel campionato, con una riga che lo racconta: Higuaín e i suoi 36 gol, il primo anno di Cristiano Ronaldo alla Juve, lo scudetto di Osimhen.",
       "📅 Vale sullo stesso telefono, contro i Bot e online con gli amici."
+=======
+    v: 837,
+    data: "27 dicembre 2026",
+    titolo: "🔤 Mini Asta del Fanta: «gol della Sampdoria», non «del Sampdoria»",
+    descrizione: [
+      "⚽ Nelle scritte della partita ogni squadra ha il suo articolo giusto: «gol della Sampdoria», «della SPAL», «della Salernitana», «della Cremonese», «dello Spezia».",
+      "🕰️ Controllate tutte le squadre di tutte le stagioni, anche quelle passate."
     ]
   },
   {
