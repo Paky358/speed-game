@@ -87,11 +87,11 @@
       return el("button", { class: "im-tm" + ((ora || null) === id ? " si" : "") + (id === "serata" ? " pic" : ""), type: "button", onclick: function () { chiudi(); scelto(id); } }, [
         el("span", { class: "im-tm-i", text: icona }), el("b", { text: nome }), el("small", { text: fmtN(n) + " coppie" })]);
     }
-    var g = el("div", { class: "im-tm-g" }, [tasto(null, "🎲", "Tutti i temi", tutte)].concat(l.map(function (t) { return tasto(t.id, t.icona, t.nome, t.n); })));
+    var g = el("div", { class: "im-tm-g sg-dal-gioco fig-si" }, [tasto(null, "🎲", "Tutti i temi", tutte)].concat(l.map(function (t) { return tasto(t.id, t.icona, t.nome, t.n); })));
     velo = el("div", { class: "pp-velo oro im-tm-velo", onclick: function (e) { if (e.target === velo) chiudi(); } }, [
       el("div", { class: "pp-foglio im-tm-f" }, [
         el("div", { class: "pp-foglio-testa" }, [el("b", { text: "Il tema" }), el("button", { class: "pp-x", type: "button", "aria-label": "Chiudi", text: "✕", onclick: chiudi })]),
-        g, el("p", { class: "modulo-nota", style: "margin:0;text-align:center", text: "🌶️ Serata piccante esce solo se la scegliete." })])]);
+        g, el("p", { class: "modulo-nota sg-dal-gioco fig-si", style: "margin:0;text-align:center", text: "🌶️ Serata piccante esce solo se la scegliete." })])]);
     document.body.appendChild(velo);
   }
 
