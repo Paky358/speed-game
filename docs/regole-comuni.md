@@ -72,7 +72,8 @@ Il proprietario: «sono un po' confusionari quei numeri… posso avere una scher
 ## 🟢 Adesso: quante persone sono dentro l'app (27 dic 2026) — SPENTO, aspetta le righe del proprietario
 - **Come funziona.** Una bacheca a parte dello stesso Firebase (Realtime Database), che NON consuma le 20.000 scritture e 50.000 letture al giorno di profili e punti. Ogni telefono con l'app davanti ci tiene un biglietto: a che ora (del server), dove sta (app, saletta, cerca, gioco), quale gioco, in che modo, e in «Trova la partita» una sigla del tavolo. Il numero del biglietto è a caso, nuovo a ogni apertura e mai salvato. Si rinnova ogni 90 secondi, si toglie quando l'app va in secondo piano, non conta più dopo 200 secondi. Niente nomi né codici. Li legge solo IL PAPPONE.
 - **Quanto costa.** Con 1.000 persone al giorno da 20 minuti: circa 17.000 messaggi, circa 85 MB al giorno, 2,5 GB al mese nel caso peggiore: **un quarto dei 10 GB gratuiti**. Il conto regge fino a circa 4.000 persone al giorno; oltre quel limite Firebase ferma la bacheca fino al mese dopo (il resto dell'app no). È una stima, non ancora misurata.
-- **Il limite onesto.** Chi se ne intende può gonfiare il numero lasciando biglietti finti; non può leggere niente.
+- **Il limite onesto.** Chi se ne intende può gonfiare il numero lasciando biglietti finti, o consumare apposta il gratuito della bacheca: si spegne solo «Adesso», il resto dell'app no. Non può leggere niente. La pagina legge al massimo 1.000 biglietti alla volta.
+- **Marcia indietro in un minuto**: nella scheda «Regole» di Realtime Database rimettere `{ "rules": { ".read": false, ".write": false } }` e «Pubblica». I telefoni smettono dopo tre rifiuti, la pagina torna a «In quest'ora». Poi `ADESSO = ""` e si ripubblica.
 - **Finché è spento** nessun telefono manda niente. La pagina mostra «In quest'ora» e i tavoli veri di «Trova la partita» (dalla bacheca pubblica del gioco: chi cerca gente e i primi 2 minuti di partita).
 - **Minuti insieme per ora**: `m.mh_00…23`, solo quando «adesso» è acceso; viaggiano negli invii che ci sono già.
 - **I passi del proprietario** (console Firebase, progetto speed-game):
@@ -90,9 +91,9 @@ Il proprietario: «sono un po' confusionari quei numeri… posso avere una scher
       ".read": "auth != null && auth.token.email === 'il-pappone@sg.local'",
       ".indexOn": ["t"],
       "$id": {
-        ".write": "$id.matches(/^[a-z0-9]{16}$/)",
+        ".write": "$id.matches(/^[a-z0-9]{16,16}$/)",
         ".validate": "newData.hasChildren(['t','s'])",
-        "t": { ".validate": "newData.val() === now" },
+        "t": { ".validate": "newData.isNumber() && newData.val() >= now - 60000 && newData.val() <= now + 5000" },
         "s": { ".validate": "newData.isString() && newData.val().matches(/^(app|sala|cerca|gioco)$/)" },
         "g": { ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9_]{1,30}$/)" },
         "m": { ".validate": "newData.isString() && newData.val().matches(/^[otlb]$/)" },
