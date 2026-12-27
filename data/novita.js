@@ -10,6 +10,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 831,
+    data: "27 dicembre 2026",
+    titolo: "🔎 Mini Asta del Fanta: le vostre regole restano le vostre",
+    descrizione: [
+      "👥 Se siete in saletta con gli amici e cercate altri allenatori, finita la partita ritrovate le regole che avevate scelto: le buste, il mercato, la giornata. Prima si perdevano."
+    ]
+  },
+  {
     v: 829,
     data: "27 dicembre 2026",
     titolo: "🛶 Indovina il Prezzo: quasi tutte le vetrine con la loro icona",
