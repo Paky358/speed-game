@@ -1,5 +1,5 @@
 // 📅 LE STAGIONI PASSATE FINO AL PODIO (27 dic 2026, per l'apertura a tutti: il proprietario «aprire prima le stagioni passate»)
-// Le prove accendono da sole l'interruttore ANNI_A_TUTTI di js/games/asta.js (window.__SG_ANNI_A_TUTTI): lancio acceso, profili normali.
+// Le stagioni sono aperte a tutti (ANNI_A_TUTTI di js/games/asta.js, dalla sera del 27 dic 2026): lancio acceso, profili normali.
 // Uso: prova.js --porta <p> --carica preferiti/asta.js,preferiti/asta-stagioni-intere.js --prova si1,si2,si3,si4,si5,si6 --opz '{"stagione":"2015-16"}' --veloce 3 --timeout 1500
 // si1 Online: Paky ospita quell'anno, entrano Giulia, Luca e un OSPITE nuovo (Nina); saletta (l'anno si legge), asta, scambi, giornata, podio su tutti.
 // si2 Sullo stesso telefono in 3, dalle regole (l'anno si sceglie toccandolo) al podio.
@@ -9,7 +9,7 @@
 // si5 Tutte le 11 stagioni sullo stesso telefono, una dietro l'altra nella stessa pagina: la carta, la figurina e la scritta dell'anno, senza errori.
 (function () {
   "use strict";
-  var W = window, A = COPIONE.aiuti, no = A.no; W.__SG_ANNI_A_TUTTI = true;
+  var W = window, A = COPIONE.aiuti, no = A.no; delete W.__SG_ANNI_A_TUTTI;
   var foto = async function (n, f) { if (W.scatta) try { await W.scatta(n, f); } catch (e) {} };
   function vm(C) { return W.vmDi(C) || {}; }
   function q(w, s) { return w.document.querySelector(s); }
@@ -29,6 +29,7 @@
   function err() { var e = W.erroriTel(); if (e.length) no("errori: " + e.slice(0, 3).join(" | ")); }
 
   COPIONE.aggiungi("si1", { nome: "Stagione passata online in 4 (con un ospite nuovo) fino al podio", fai: async function (opz) {
+    var LOG = []; W.__spiaProgressi = function (nome, a) { if (a[1] === "astafanta") { var o = {}; [].slice.call(a[2] || []).forEach(function (k) { o[k[0]] = k[1]; }); LOG.push({ nome: nome, inc: o }); } };
     var ST = opz && opz.stagione || "2019-20", x = [], IMP = { formato: "fanta", stagione: ST, scambi: true };
     var P = await W.apriTel("Paky", { x: 0, pa: true, prima: function (w) { w.__imp = IMP; } }), C = await W.apriStanza(P, "Mini Asta Fantacalcio");
     var nomi = ["Paky", "Giulia", "Luca", "Nina"];
@@ -49,9 +50,19 @@
       else el.forEach(function (g) { if (g.id !== a.leaderId) manda(g.id, g.nome, { t: "passa", n: a.nCarta }); });
     });
     Object.keys(carte).forEach(function (k) { if (!K[k]) no(k + " non è della " + ST); });
+    // su OGNI telefono i dati in uso sono quelli dell'anno: calciatori, numeri di maglia, squadre (maglie), chi è ogni calciatore (la faccia)
+    var rose = 0; nomi.forEach(function (n) {
+      var w = W.finestra(n), S = w.SG_FANTA_STAGIONI[ST]; ["CALCIATORI", "QUOTAZIONI", "NUMERI", "SQUADRE", "IDS"].forEach(function (d) { if (S[d] && w["SG_FANTA_" + d] !== S[d]) no("su " + n + " " + d + " non è della " + ST); });
+      (vm(C).classifica || vm(C).giocatori || []).forEach(function (g) { (g.kit || []).forEach(function (c) { rose++; var k = chiave(c), sq = S.SQUADRE; if (!K[k]) no("nella rosa di " + g.nome + " " + k + " non è della " + ST);
+        if (S.NUMERI && S.NUMERI[k] == null) no(k + " senza numero di maglia"); if (S.IDS && S.IDS[k] == null && !(S.IDS[c.nome] != null)) x.push("⚠️ " + k + " senza numero per la faccia"); }); });
+    });
+    if (!rose) x.push("⚠️ rose non controllate");
     var ultima = 0; await fino("il podio non arriva su tutti", function () { return nomi.every(function (n) { return quante(W.finestra(n)) > 0; }); }, 900000, function () { nomi.forEach(function (n) { spingi(W.finestra(n)); }); if (!ultima && q(P, ".st-gio-riga")) { ultima = 1; foto("Paky", ST + "-giornata"); } });
     await W.dorme(1500); await foto("Nina", ST + "-podio-ospite"); await foto("Paky", ST + "-podio"); err();
     var cl = vm(C).classifica || []; if (cl.length !== 4) no("in classifica " + cl.length);
+    // 🏛️ «Dominio Storico»: la vittoria con una stagione passata si conta una volta, solo a chi vince
+    await W.dorme(2500); cl.forEach(function (r) { var l = LOG.filter(function (z) { return z.nome === r.nome; }); if (!l.length) { x.push("l'ospite non conta i trofei (come sempre: serve il profilo)"); return; } var v = l.reduce(function (t, z) { return t + (z.inc.vintePassate || 0); }, 0), pp = l.reduce(function (t, z) { return t + (z.inc.partitePassate || 0); }, 0); if (v !== (r.pos === 1 ? 1 : 0) || pp !== 1) no(r.nome + " (" + r.pos + "°): vittorie passate " + v + ", partite passate " + pp); });
+    x.push("vittoria passata contata a " + LOG.filter(function (z) { return z.inc.vintePassate; }).map(function (z) { return z.nome; }).join(", "));
     return [ST + " online in 4 (un ospite) fino al podio su tutti: " + Object.keys(carte).length + " calciatori, vince " + cl[0].nome].concat(x).join("; ");
   } });
 

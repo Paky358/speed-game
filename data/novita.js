@@ -10,6 +10,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 835,
+    data: "27 dicembre 2026",
+    titolo: "🕰️ Mini Asta del Fanta: tornano 11 campionati di Serie A",
+    descrizione: [
+      "📅 Aprite la Mini Asta e in cima alle regole trovate «Stagione»: oltre a quella di oggi ci sono le 11 passate, dal 2015-16 al 2025-26. Vale per tutti, anche senza profilo.",
+      "⚽ Higuaín al Napoli, Cristiano Ronaldo alla Juve, il Milan di Pioli: calciatori, numeri e maglie sono quelli di quell'anno.",
+      "👥 Si gioca sullo stesso telefono, contro i Bot e online con gli amici: nella saletta tutti leggono che anno si gioca. In «Trova la partita» si gioca sempre la Serie A di oggi.",
+      "🏛️ Il trofeo «Dominio Storico» adesso si vince così: 10 vittorie con una stagione passata."
+    ]
+  },
+  {
     v: 834,
     data: "27 dicembre 2026",
     titolo: "✏️ Disegna e Indovina: la matita è lampone",

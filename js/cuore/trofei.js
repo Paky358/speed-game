@@ -693,7 +693,7 @@
         ["archivio", "🎞️", "Leggenda d'Archivio", "stagioniMvp", "A3 O6 D10", null, "Il «Migliore in campo» in {n} stagioni passate diverse", 0],
         ["amarcord", "👴", "Amarcord da 10 e Lode", "amarcord", "O1", "Un tuo calciatore fa fantavoto 12 o più in una stagione passata", null, 0],
         ["futuro", "🚗", "Ritorno al Futuro", "ritornoFuturo", "O1", "Nello stesso giorno vinci con una stagione passata e con quella di oggi", null, 0],
-        ["dominio", "🏛️", "Dominio Storico", "dominio", "O1", "Vinci una Mini Asta da 3 giornate con una stagione passata", null, 0]]],
+        ["dominio", "🏛️", "Dominio Storico", "vintePassate", "O10", null, "Vinci {n} partite con una stagione passata", 0]]],
       ["🃏 Figurine", [
         ["orocolato", "🥇", "Oro Colato", "golOro", "B1 A5 O15 D40", "Un gol di una tua figurina d'oro", "{n} gol delle tue figurine d'oro", 1],
         ["fuoritutto", "🏷️", "Fuoritutto", "fuoritutto", "B1 A5 O15", "Compra una figurina d'oro per 5 crediti o meno", "Compra {n} figurine d'oro per 5 crediti o meno", 0],

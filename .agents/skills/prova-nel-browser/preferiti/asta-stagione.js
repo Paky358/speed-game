@@ -14,7 +14,7 @@
 // st4 Dopo una partita della 2017-18, una partita con «Oggi» sullo stesso telefono: i calciatori e le squadre di oggi (niente Chievo).
 // 🔓 (27 dic 2026) dal lancio (22 dic) l'anno lo sceglie solo chi è in soloOggi(): col profilo finto «Paky» la partita diventava di quest'anno e st1-st4, stG
 // dicevano «in saletta la stagione è null». Qui le stagioni sono aperte a tutti (l'interruttore ANNI_A_TUTTI di asta.js, solo per le prove).
-window.__SG_ANNI_A_TUTTI = true;
+delete window.__SG_ANNI_A_TUTTI;   // (dalla sera del 27 dic 2026 sono aperte davvero: si prova l'interruttore vero)
 (function () {
   "use strict";
   var W = window, A = COPIONE.aiuti, no = A.no, S17 = "2017-18";

@@ -130,7 +130,7 @@
     var sk = chiaveStag(stag), oggi = ctx.oggi || "";
     set["st_" + sk] = 1; max("stagioniGiocate", Object.keys(st).filter(function (k) { return /^st_/.test(k) && st[k] && k !== "st_" + sk; }).length + 1);
     if (vinta) { set["sv_" + sk] = 1; max("stagioniVinte", Object.keys(st).filter(function (k) { return /^sv_/.test(k) && st[k] && k !== "sv_" + sk; }).length + 1); }
-    if (passata) { piu("partitePassate"); if (vinta && STAG_VECCHIE[stag]) piu("vinteVecchie"); if (vinta && me.prima) piu("dominio"); }
+    if (passata) { piu("partitePassate"); if (vinta && STAG_VECCHIE[stag]) piu("vinteVecchie"); if (vinta) piu("vintePassate"); }
     if (vinta && oggi) {
       var vp = passata ? oggi : st.vpData, vo = passata ? st.voData : oggi;
       if (passata) set.vpData = oggi; else set.voData = oggi;
@@ -2795,6 +2795,7 @@
       "<b>20 crediti</b> a testa per una rosa da 5 (1 portiere, 1 difensore, 2 centrocampisti, 1 attaccante). <b>In 2 e in 3 c'è un calciatore in più per ogni ruolo</b>: l'ultimo che deve ancora prenderlo sceglie (lo prende o aspetta l'altro) e a ruolo pieno uno resta fuori. I calciatori escono a caso uno alla volta e partono da <b>1 credito</b>; si offre a salto: <b>+1</b>, <b>+2</b> o <b>+5</b>. Ci sono <b>6 secondi</b> per la prima offerta e <b>5</b> dopo ogni rilancio, poi chi offre di più se lo prende. Se nessuno lo vuole <b>torna in fondo al mazzo</b> e si va avanti; solo quando tutti quelli rimasti di un ruolo sono stati rifiutati <b>2 volte</b>, vanno a caso a chi ne ha ancora bisogno.",
       "Chi ha già l'offerta più alta <b>può rialzare ancora</b> (tocca di nuovo la sua faccina, o il tasto): è strategia, così chi ha pochi crediti non ci arriva più. Sotto ogni squadra si leggono i crediti e <b>fin dove può arrivare</b>.",
       "Sul maxischermo, accanto al calciatore all'asta: <b>🎯 RIGORISTA</b>, <b>🦶 PUNIZIONI</b> e <b>🚩 ANGOLI</b> col numero (1°, 2° o 3° della squadra), quelli veri della stagione. Nella giornata contano: il rigore e la punizione diretta li segna chi li batte, e l'assist sull'angolo e sulla punizione messa in mezzo è di chi la batte.",
+      "<b>📅 Stagione</b> (in cima alle regole): si gioca con la Serie A di oggi o con una degli <b>11 campionati passati</b>, dal 2015-16 al 2025-26, coi calciatori, i numeri e le maglie di quell'anno. Vale sullo stesso telefono, coi Bot e con gli amici; in <b>«Trova la partita»</b> si gioca sempre quella di oggi.",
       "<b>💰 Come si compra</b> (nel ⚙️): 🔨 l'asta normale coi rilanci; <b>✉️ tutta a buste</b>: ognuno scrive in segreto quanto offre (o passa), si aprono le buste una alla volta <b>in ordine a caso</b> (👑 su chi è in testa, 🥁 il rullo sull'ultima) e vince la più alta, che paga quello che ha scritto; <b>✉️ buste solo per i big</b>: a busta solo i più forti, gli altri all'asta normale. A pari offerta più alta <b>spareggio</b> a busta solo tra loro (almeno +1); se sono ancora pari decide la <b>ruota</b> (e se nessuno dei pari può alzare, perché ha già offerto il suo massimo, subito la ruota). Mai «vince chi ha chiuso prima».",
       (ovrAcceso() ? "Alla fine si scopre l'<b>overall</b> di ogni calciatore (quanto vale davvero, da 68 a 93, come nei videogiochi di calcio), dalla rosa più debole alla più forte." : "Alla fine si scoprono le <b>quotazioni vere</b> dei calciatori, dalla rosa che vale meno a quella che vale di più.") + " Poi si gioca <b>⚽ una giornata di Serie A finta</b>, come nel fantacalcio vero: i vostri calciatori non giocano tra di loro, ognuno gioca con la sua squadra contro chi capita (le 20 squadre si sorteggiano; i risultati dipendono soprattutto da quanto sono forti le squadre, cioè dall'overall dei loro titolari, e un po' dai gol veri dell'anno scorso). I gol li segnano soprattutto i più quotati e gli attaccanti; i rigori li tirano i <b>🎯 rigoristi</b> di quest'anno (all'asta c'è la scritta sul maxischermo); i cartellini dipendono da quanti ne ha presi davvero ognuno. Chi comprate gioca sempre. Tutti partono da 6 in pagella (il portiere di solito resta a 6), poi voti e bonus come nel fantacalcio: <b>gol +3</b>, <b>assist +1</b>, <b>giallo −0,5</b>, <b>rosso −1</b>, <b>rigore sbagliato −3</b>, <b>autogol −2</b>; per il portiere <b>gol subito −1</b>, <b>porta inviolata +1</b> (ce l'ha già dal fischio d'inizio e la perde al primo gol subito), <b>rigore parato +3</b>. Sul campo si vedono con calma i momenti dei vostri calciatori (anche i pali e le parate), col nome e la faccina di chi li ha comprati; a fine primo tempo e al fischio finale arrivano le pagelle. Vince chi fa <b>più fantapunti</b> (a pari punti la rosa che vale di più, poi chi ha più crediti avanzati).",
       "La giornata si spegne nel ⚙️: allora vince la rosa che <b>vale di più</b> (a pari valore chi ha <b>più crediti avanzati</b>).",
@@ -3078,7 +3079,7 @@
       [["oggi", "📅", "Oggi", "I calciatori di quest'anno"]].concat(ELENCO_STAGIONI.slice().sort().reverse().map(function (s) { return [s, "🕰️", s, DETTO_STAGIONE[s] || "Serie A " + s]; })).forEach(function (o) {
         bS[o[0]] = el("button", { class: "modo-chip", onclick: function () { scegliStagione(o[0] === "oggi" ? null : o[0]); } }, [ el("span", { class: "mi", text: o[1] }), el("div", {}, [ el("div", { class: "mt", text: o[2] }), el("div", { class: "ms", text: o[3] }) ]) ]);
       });
-      if (!soloOggi()) wrapFanta.appendChild(el("div", { class: "etichetta", text: "📅 Stagione" }));   // (🚀 col lancio l'anno lo sceglie solo il proprietario)
+      if (!soloOggi()) wrapFanta.appendChild(el("div", { class: "etichetta", text: "📅 Stagione" }));   // (🔓 dal 27 dic 2026 per tutti: ANNI_A_TUTTI)
       if (!soloOggi()) wrapFanta.appendChild(el("div", { class: COPPIA, "data-pp-col": "4" }, Object.keys(bS).map(function (k) { return bS[k]; })));   // (Oggi, poi le stagioni dalla più recente)
 
       scegliStagione(dove.stagione);
@@ -3586,9 +3587,10 @@
     return ANNI_ANCHE.some(function (n) { return chiaveProfilo(n) === k; });
   }
   // 🔓 (27 dic 2026, il proprietario: «è meglio concentrarci sulla Serie A e aprire prima le stagioni passate») L'INTERRUTTORE: true = la scelta
-  // dell'anno c'è per tutti, anche col lancio e per gli ospiti. Si accende SOLO dopo il suo sì. window.top.__SG_ANNI_A_TUTTI: solo per le prove (st*, si*)
-  var ANNI_A_TUTTI = false;
-  function anniATutti() { try { return ANNI_A_TUTTI || !!(window.top && window.top.__SG_ANNI_A_TUTTI); } catch (e) { return ANNI_A_TUTTI; } }
+  // dell'anno c'è per tutti, anche col lancio e per gli ospiti. ACCESO il 27 dic 2026 sera (il proprietario: «vogliamo aprire le stagioni passate a tutti»);
+  // false = solo IL PAPPONE e gli amici di ANNI_ANCHE, com'era dal 22 dic. window.top.__SG_ANNI_A_TUTTI (true / false): solo per le prove (st*, si*, so*)
+  var ANNI_A_TUTTI = true;
+  function anniATutti() { try { var p = window.top && window.top.__SG_ANNI_A_TUTTI; return p === true || p === false ? p : ANNI_A_TUTTI; } catch (e) { return ANNI_A_TUTTI; } }
   function soloOggi() { var C = window.SGCuore; try { return !anniATutti() && !!(C && C.lancioAcceso && C.lancioAcceso()) && !anniAnche(C); } catch (e) { return false; } }
   function stagioneNuova(im) { if (!soloOggi()) return stagioneDi(im); if (im) im.stagione = null; return null; }   // (corregge anche le regole: così la riga in saletta dice il vero)
   function stagioneProva() { try { return (window.top && window.top.__SG_STAGIONE_PROVA) || null; } catch (e) { return null; } }
