@@ -10,6 +10,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 836,
+    data: "27 dicembre 2026",
+    titolo: "🌟 Mini Asta del Fanta: negli anni passati escono i nomi forti",
+    descrizione: [
+      "🕰️ Se giocate una stagione passata, all'asta escono molti più campioni e quasi nessuno sconosciuto: si rigioca un anno proprio per rivedere quei nomi.",
+      "📅 Con la Serie A di oggi non cambia niente."
+    ]
+  },
+  {
     v: 835,
     data: "27 dicembre 2026",
     titolo: "🕰️ Mini Asta del Fanta: tornano 11 campionati di Serie A",

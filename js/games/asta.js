@@ -2795,7 +2795,7 @@
       "<b>20 crediti</b> a testa per una rosa da 5 (1 portiere, 1 difensore, 2 centrocampisti, 1 attaccante). <b>In 2 e in 3 c'è un calciatore in più per ogni ruolo</b>: l'ultimo che deve ancora prenderlo sceglie (lo prende o aspetta l'altro) e a ruolo pieno uno resta fuori. I calciatori escono a caso uno alla volta e partono da <b>1 credito</b>; si offre a salto: <b>+1</b>, <b>+2</b> o <b>+5</b>. Ci sono <b>6 secondi</b> per la prima offerta e <b>5</b> dopo ogni rilancio, poi chi offre di più se lo prende. Se nessuno lo vuole <b>torna in fondo al mazzo</b> e si va avanti; solo quando tutti quelli rimasti di un ruolo sono stati rifiutati <b>2 volte</b>, vanno a caso a chi ne ha ancora bisogno.",
       "Chi ha già l'offerta più alta <b>può rialzare ancora</b> (tocca di nuovo la sua faccina, o il tasto): è strategia, così chi ha pochi crediti non ci arriva più. Sotto ogni squadra si leggono i crediti e <b>fin dove può arrivare</b>.",
       "Sul maxischermo, accanto al calciatore all'asta: <b>🎯 RIGORISTA</b>, <b>🦶 PUNIZIONI</b> e <b>🚩 ANGOLI</b> col numero (1°, 2° o 3° della squadra), quelli veri della stagione. Nella giornata contano: il rigore e la punizione diretta li segna chi li batte, e l'assist sull'angolo e sulla punizione messa in mezzo è di chi la batte.",
-      "<b>📅 Stagione</b> (in cima alle regole): si gioca con la Serie A di oggi o con una degli <b>11 campionati passati</b>, dal 2015-16 al 2025-26, coi calciatori, i numeri e le maglie di quell'anno. Vale sullo stesso telefono, coi Bot e con gli amici; in <b>«Trova la partita»</b> si gioca sempre quella di oggi.",
+      "<b>📅 Stagione</b> (in cima alle regole): si gioca con la Serie A di oggi o con una degli <b>11 campionati passati</b>, dal 2015-16 al 2025-26, coi calciatori, i numeri e le maglie di quell'anno; negli anni passati escono soprattutto i <b>nomi forti</b>. Vale sullo stesso telefono, coi Bot e con gli amici; in <b>«Trova la partita»</b> si gioca sempre quella di oggi.",
       "<b>💰 Come si compra</b> (nel ⚙️): 🔨 l'asta normale coi rilanci; <b>✉️ tutta a buste</b>: ognuno scrive in segreto quanto offre (o passa), si aprono le buste una alla volta <b>in ordine a caso</b> (👑 su chi è in testa, 🥁 il rullo sull'ultima) e vince la più alta, che paga quello che ha scritto; <b>✉️ buste solo per i big</b>: a busta solo i più forti, gli altri all'asta normale. A pari offerta più alta <b>spareggio</b> a busta solo tra loro (almeno +1); se sono ancora pari decide la <b>ruota</b> (e se nessuno dei pari può alzare, perché ha già offerto il suo massimo, subito la ruota). Mai «vince chi ha chiuso prima».",
       (ovrAcceso() ? "Alla fine si scopre l'<b>overall</b> di ogni calciatore (quanto vale davvero, da 68 a 93, come nei videogiochi di calcio), dalla rosa più debole alla più forte." : "Alla fine si scoprono le <b>quotazioni vere</b> dei calciatori, dalla rosa che vale meno a quella che vale di più.") + " Poi si gioca <b>⚽ una giornata di Serie A finta</b>, come nel fantacalcio vero: i vostri calciatori non giocano tra di loro, ognuno gioca con la sua squadra contro chi capita (le 20 squadre si sorteggiano; i risultati dipendono soprattutto da quanto sono forti le squadre, cioè dall'overall dei loro titolari, e un po' dai gol veri dell'anno scorso). I gol li segnano soprattutto i più quotati e gli attaccanti; i rigori li tirano i <b>🎯 rigoristi</b> di quest'anno (all'asta c'è la scritta sul maxischermo); i cartellini dipendono da quanti ne ha presi davvero ognuno. Chi comprate gioca sempre. Tutti partono da 6 in pagella (il portiere di solito resta a 6), poi voti e bonus come nel fantacalcio: <b>gol +3</b>, <b>assist +1</b>, <b>giallo −0,5</b>, <b>rosso −1</b>, <b>rigore sbagliato −3</b>, <b>autogol −2</b>; per il portiere <b>gol subito −1</b>, <b>porta inviolata +1</b> (ce l'ha già dal fischio d'inizio e la perde al primo gol subito), <b>rigore parato +3</b>. Sul campo si vedono con calma i momenti dei vostri calciatori (anche i pali e le parate), col nome e la faccina di chi li ha comprati; a fine primo tempo e al fischio finale arrivano le pagelle. Vince chi fa <b>più fantapunti</b> (a pari punti la rosa che vale di più, poi chi ha più crediti avanzati).",
       "La giornata si spegne nel ⚙️: allora vince la rosa che <b>vale di più</b> (a pari valore chi ha <b>più crediti avanzati</b>).",
@@ -15335,6 +15335,12 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var G = gemelliP(), sc = portieriPartita(sessione), no = {}; Object.keys(G).forEach(function (sq) { G[sq].forEach(function (k) { if (k !== sc[sq]) no[k] = 1; }); }); return no;
   }
   var GK_PARTITA = {}, GK_NO = {};   // (la giornata che si guarda: il portiere di ogni squadra coi gemelli e quelli che non giocano)
+  // 🌟 NEGLI ANNI PASSATI ESCONO I NOMI FORTI (27 dic 2026, il proprietario: «io voglio che cambi solo per gli anni passati, non per quest'anno, perché
+  // quando uno fa gli anni passati è proprio per rivedere quei vecchi nomi forti»): solo con una stagione passata (STAG_ATT) la fascia A è il 43%, la C al
+  // massimo uno per ruolo (e solo se il ruolo ha almeno 8 posti), il resto dalla B. In 4: 9 forti, 10 medi, 1 di fascia bassa (prima 5, 10 e 5). Dentro la B e la C
+  // escono i nomi NOTI: la quotazione non basta (nel 2019-20 Barella è in C), quindi i POCO_NOTI della stagione (in fondo a data/fanta-<anno>.js) restano
+  // di riserva. Una fascia finita si riempie da quella sotto. Con la stagione di oggi non cambia niente. → docs/giochi/astafanta-asta.md. PESCA_PASSATA = null: come oggi
+  var PESCA_PASSATA = { A: 0.43, C_DA: 8 };
   // pesca N calciatori di un ruolo mescolando le fasce (A/B/C) di nascosto
   function pescaRuolo(dbRuolo, n, ruolo, fuori) {
     var id = "fanta_" + ruolo, visti = elencoVisti(id);
@@ -15344,7 +15350,13 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       return mischia(nuove).concat(mischia(viste));
     }
     var pool = { A: fresco(dbRuolo.A), B: fresco(dbRuolo.B), C: fresco(dbRuolo.C) };
+    var passata = !!(STAG_ATT && PESCA_PASSATA), poco = passata ? (datiStagione(STAG_ATT) || {}).POCO_NOTI || [] : [];
+    if (passata) ["B", "C"].forEach(function (tk) {   // (i poco noti in una pila a parte, di riserva: b e c)
+      function noto(c) { return poco.indexOf(c.nome + " (" + c.squadra + ")") < 0; }
+      pool[tk.toLowerCase()] = pool[tk].filter(function (c) { return !noto(c); }); pool[tk] = pool[tk].filter(noto);
+    });
     var q = { A: Math.max(1, Math.floor(n / 3)), C: Math.max(1, Math.floor(n / 3)) };
+    if (passata) q = { A: Math.max(1, Math.round(n * PESCA_PASSATA.A)), C: n >= PESCA_PASSATA.C_DA ? 1 : 0 };
     q.B = n - q.A - q.C;
     if (q.B < 0) { q.B = 0; q.A = Math.min(q.A, n); q.C = n - q.A; }
     var out = [], squadre = {};
@@ -15352,13 +15364,14 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       for (var j = 0; j < pool[tk].length; j++) {
         var c = pool[tk][j];
         if (ruolo === "P" && squadre[c.squadra]) continue;
-        pool[tk].splice(j, 1); squadre[c.squadra] = 1; out.push({ nome: c.nome, squadra: c.squadra, ruolo: ruolo, tier: tk }); return;
+        pool[tk].splice(j, 1); squadre[c.squadra] = 1; out.push({ nome: c.nome, squadra: c.squadra, ruolo: ruolo, tier: tk.toUpperCase() }); return;
       }
       pool[tk] = [];   // (in questa fascia non resta nessuno che possa uscire)
     }
     ["A", "B", "C"].forEach(function (tk) {
       for (var i = 0; i < q[tk] && pool[tk].length; i++) prendi(tk);
     });
+    if (passata) ["B", "b", "C", "c", "A"].forEach(function (tk) { while (out.length < n && pool[tk].length) prendi(tk); });   // (una fascia finita: si scende a quella sotto)
     var giro = 0;
     while (out.length < n && giro < 300) {
       var t2 = ["B", "C", "A"][giro % 3];
