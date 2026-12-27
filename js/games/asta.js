@@ -7978,7 +7978,10 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   // telefoni), rib (rigore: para anche la ribattuta) }. Le scene: cross, angolo, unodue, contro, pallonetto, fuori, slalom, punizione,
   // tapin, ribattuta e le rarità rovesciata, centrocampo, olimpico, portiere; i rigori (anche col cucchiaio), l'autogol, i cartellini
   // (entrata, fallo tattico, proteste, simulazione, ultimo uomo), la porta inviolata
-  var GL = 0.948, NET = 0.98;   // (la porta è più grande del vero: i pali a 0,5 ± 0,084)
+  var GL = 0.948, NET = 0.98;
+  // 🧱 (27 dic 2026, il proprietario sulla punizione di Modrić: «sembra che qualcuno in barriera l'abbia toccata»): sopra la barriera il pallone
+  // passa ALTO, chiaramente sopra le teste di chi salta (prima 3,4 m: con la telecamera dietro sembrava un colpo di testa dell'ultimo della barriera)
+  var PUN_Z = 4.6;   // (la porta è più grande del vero: i pali a 0,5 ± 0,084)
   function semeRnd(s) { var x = (Math.abs(Math.floor(s)) % 2147483646) + 1, r = function () { x = x * 16807 % 2147483647; return (x - 1) / 2147483646; }; r(); return r; }   // (il primo numero si butta: era quasi sempre lo stesso)
   function portieriVeri(sc, noti, sqA, sqD) {   // 🧤 i portieri che si muovono nell'azione (attori pA e pD senza nome): se sono di qualcuno, il loro nome e il loro colore
     sc.attori.forEach(function (a) {
@@ -8036,7 +8039,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     }
     function arco(t0, da, z, lat) {   // 🎬 (22 nov 2026) la parabola o la curva del tiro: a metà strada tra il calcio e dove arriva IN QUESTO ESITO (così il pallone cambia strada subito, come in ogni tiro: niente spoiler)
       var b = null; sc.palla.forEach(function (p) { if (p[0] > t0 + 1e-6 && (!b || p[0] < b[0])) b = p; }); if (!b) return;
-      sc.palla.push([(t0 + b[0]) / 2, (X(da[0]) + b[1]) / 2 + (lat || 0) * (b[1] >= 0.5 ? 1 : -1), (da[1] + b[2]) / 2, z]);
+      sc.palla.push([(t0 + b[0]) / 2, (X(da[0]) + b[1]) / 2 + (lat || 0) * (b[1] >= 0.5 ? 1 : -1), (da[1] + b[2]) / 2, z, 2]);   // (⚽ 2: un arco solo dal piede a dove arriva)
     }
     function calcia(a, t) {   // il gesto del calcio: la gamba va indietro, colpisce, torna (circa un terzo di secondo)
       if (!a) return;
@@ -8328,7 +8331,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         // testa, i piedi a terra, da fuori dalla linea; chi la riceve la stoppa e la mette in mezzo, colpo di testa
         att("A", et.rim || null, [[0, 1.045, 0.7], [0.08, 1.04, 0.72]], [[0, { braccia: 1 }], [0.11, { braccia: 1 }], [0.15, { braccia: 0.3 }], [0.25, {}]]); sc.rimY = 0.72;
         var pR2 = att("A", et.passa, [[0, 0.86, 0.74], [0.12, 0.9, 0.77], [0.22, 0.91, 0.8], [0.32, 0.9, 0.83]]); calcia(pR2, 0.32);
-        palla([[0, 1.045, 0.718, 2.3], [0.11, 1.04, 0.722, 2.3], [0.2, 0.906, 0.79, 0.4], [0.22, 0.906, 0.8, 0], [0.32, 0.9, 0.835, 0], [0.34, 0.89, 0.84, 0.3], [0.44, 0.63, 0.83, 4.0]]);
+        palla([[0, 1.045, 0.718, 2.3], [0.11, 1.04, 0.722, 2.3], [0.2, 0.906, 0.79, 0.4], [0.22, 0.906, 0.8, 0], [0.32, 0.9, 0.835, 0], [0.34, 0.89, 0.84, 0.3], [0.44, 0.735, 0.832, 4.0]]);   // (⚽ 27 dic 2026: il punto più alto a metà strada, come il tempo: prima a 0,63 faceva 18 m e poi quasi si fermava in aria)
         att("D", null, [[0, 0.84, 0.8], [0.32, 0.87, 0.82]]);
         att("D", null, [[0, 0.6, 0.76], [0.5, 0.58, 0.845]], [[0.46, {}], [0.5, { salto: 0.4 }], [0.57, {}]]);
         att("D", null, [[0, 0.44, 0.72], [0.5, 0.47, 0.83]]);
@@ -8386,7 +8389,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         // 🎬 (12 nov 2026, il proprietario: «la punizione sotto la barriera») una volta su cinque, dal seme del momento (uguale per ogni esito), la
         // barriera salta e lui la calcia rasoterra sotto: il pallone passa sotto i piedi in aria
         var sottoB = kv === "sotto", lS = ((Math.abs(op.seme || 7) >> 8) % 2) ? lP : -lP;   // (lS: sul palo del portiere o sul palo della barriera)
-        if (!sottoB) { palla([[0, 0.43, 0.52, 0], [0.3 + fT, 0.43, 0.52, 0], [0.39 + fT, 0.47, 0.64, 3.4]]); tg = tiro(0.39 + fT, [0.47, 0.64], 3.4, { dur: 0.11, quota: 1.9, lato: esito === "linea" ? undefined : lS }); }
+        if (!sottoB) { palla([[0, 0.43, 0.52, 0], [0.3 + fT, 0.43, 0.52, 0], [0.39 + fT, 0.47, 0.64, PUN_Z]]); tg = tiro(0.39 + fT, [0.47, 0.64], PUN_Z, { dur: 0.11, quota: 1.9, lato: esito === "linea" ? undefined : lS }); }
         else if (sottoB) { palla([[0, 0.43, 0.52, 0], [0.3, 0.43, 0.52, 0], [0.365, 0.47, 0.627, 0.08]]); tg = tiro(0.365, [0.47, 0.627], 0.08, { dur: 0.13, quota: 0.25 }); if (esito === "gol") sc.fraseGol = frase(["Rasoterra sotto la barriera che salta!", "Furbo: sotto la barriera, gol!", "La barriera salta e lui la calcia sotto!"], op.seme || 7); }      // 🎬 le scene da finale (30 ott 2026, tappa 2 della Zona Cesarini; scritte e provate su migliaia di casi: prima del tiro finale tutto è
       // identico qualunque sia l'esito, il colpo finale è sempre tiro())
       } else if (v === "mischia") {   // la mischia: cross dal fondo (o calcio d'angolo), un tiro respinto da un difensore, uno che sbatte addosso a un altro, poi il colpo da vicino
@@ -8796,7 +8799,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         } else if (esito === "parata") {   // in due tempi: gli sbatte sulle mani, schizza via, ci si butta sopra
           muovi(por, 0.47, 0.497, 0.935); muovi(por, 0.56, 0.52, 0.935);
           posa(por, 0.4, { piega: 0.4 }); posa(por, 0.46, { ginocchia: 1, braccia: 0.6 }); posa(por, 0.52, { tuffo: 0.9, braccia: 1, allunga: 0.6 }); posa(por, 0.68, { tuffo: 1, braccia: 0.9 }); posa(por, 0.8, { tuffo: 0.4, piega: 0.5, braccia: 0.55 }); posa(por, 0.9, { braccia: 0.55 });
-          palla([[0.47, 0.497 + PARATE_K.ppX, 0.935, PARATE_K.ppZ], [0.52, 0.535, 0.9, 0.1],   /* (🧤 22 nov 2026: sulle mani, in ginocchio: stesso punto a terra del portiere) */ [0.56, 0.553, 0.935, 0.25], [0.8, 0.553, 0.935, 0.25], [0.9, 0.52, 0.936, 1.3], [1, 0.52, 0.936, 1.3]]);
+          palla([[0.47, 0.497 + PARATE_K.ppX, 0.935, PARATE_K.ppZ], [0.52, 0.527, 0.934, 0.2],   /* (🧤 22 nov 2026: sulle mani, in ginocchio: stesso punto a terra del portiere. ⚽ 27 dic 2026: poi scivola di lato, dritto verso dove lui si butta: prima schizzava avanti e tornava indietro da solo) */ [0.56, 0.553, 0.935, 0.25], [0.8, 0.553, 0.935, 0.25], [0.9, 0.52, 0.936, 1.3], [1, 0.52, 0.936, 1.3]]);
           sc.paf = 0.47; sc.tipoParata = "presa"; sc.titOcc = "🧤 LA BLOCCA IN DUE TEMPI!"; scritta(0.56, "IN DUE TEMPI!", "#69db7c"); tg = sc.dunque = 0.56;
         } else tg = tiro(0.36, [0.5, 0.602], 0.3, { dur: 0.13, senzaLento: true });   // (fuori, alto, palo, traversa, sulla linea: come un tiro da fuori)
       } else if (v === "glt") {   // la botta da fuori: se prende la traversa e rimbalza sulla linea decide la goal-line technology (⌚)
@@ -9206,6 +9209,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       sc.attori.push(gl, gl2);
     }
     if (sc.calcio != null && tira) sc.batte = sc.attori.indexOf(tira);   // 🎯 (chi batte il rigore o la punizione: il suo nome fino al calcio)
+    if (sc.palla.length > 2) segnaLiberi(sc);   // ⚽ (27 dic 2026) i punti dove il pallone passa senza che nessuno lo tocchi: lì la curva continua
     sc.parti = tipo === "rig" ? 0.14 : (v === "angolo" || v === "olimpico" || v === "portiere") ? 0.12 : v === "punizione" || v === "laterale" || v === "fascia" || v === "adue" ? 0.1 : 0;   // (rigori e piazzati: si parte già pronti a battere)
     return sc;
   }
@@ -10747,6 +10751,53 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   }
   function scuro(c, f) { var n = parseInt(String(c).slice(1), 16) || 0; return "rgb(" + Math.round((n >> 16) * f) + "," + Math.round((n >> 8 & 255) * f) + "," + Math.round((n & 255) * f) + ")"; }
   function liscio(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+  // ⚽ LA CURVA DEL PALLONE (27 dic 2026, il proprietario: «Vorrei che la linea che segue il pallone sia molto morbida e lineare come un tiro vero,
+  // non che prende una direzione, poi scatta per cambiarla e poi va in porta»). La strada del pallone è fatta di punti; calciato, andava dritto da
+  // un punto all'altro: dove un punto era solo un passaggio in volo (la curva del tiro a giro, il punto più alto di un cross, il rinvio sulla
+  // linea) faceva un angolo e cambiava velocità di colpo. Ora quei punti si segnano (quinto numero = 1) quando nessuno tocca il pallone lì: nessun
+  // giocatore vicino, lontano dalla porta e dai bordi, il pallone che si muove prima e dopo e non torna indietro. Lì la strada passa con la
+  // stessa direzione e la stessa velocità dai due lati (una curva sola); dove c'è un contatto resta lo scatto, com'è giusto. I punti sono gli
+  // stessi di prima: cambia solo come si va dall'uno all'altro, quindi la giornata, gli esiti e i tempi non cambiano
+  var MT_X = 68, MT_Y = 105;   // (metri: di traverso e lungo il campo)
+  function segnaLiberi(sc) {
+    var pl = sc.palla, n, j;
+    for (j = pl.length - 1; j > 0; j--) if (Math.abs(pl[j][0] - pl[j - 1][0]) < 1e-6 && pl[j][1] === pl[j - 1][1] && pl[j][2] === pl[j - 1][2] && pl[j][3] === pl[j - 1][3]) pl.splice(j, 1);   // (lo stesso punto due volte: il tiro che parte da dove arriva il passaggio)
+    n = pl.length;
+    if (n > 2) {   // (l'ultimo tratto schiacciato in un attimo, quando l'azione finisce: il pallone non accelera di colpo, rotola piano nella stessa direzione)
+      var u = pl[n - 1], u1 = pl[n - 2], u2 = pl[n - 3], hu = u[0] - u1[0], h1 = u1[0] - u2[0];
+      if (hu > 1e-4 && hu < 0.06 && h1 > 1e-4) {
+        var vU = Math.hypot((u[1] - u1[1]) * MT_X, (u[2] - u1[2]) * MT_Y) / hu, v1 = Math.hypot((u1[1] - u2[1]) * MT_X, (u1[2] - u2[2]) * MT_Y) / h1;
+        if (vU > 1.6 * v1 && vU > 30) { u[1] = u1[1] + (u1[1] - u2[1]) / h1 * hu * 0.5; u[2] = u1[2] + (u1[2] - u2[2]) / h1 * hu * 0.5; u[3] = 0; }
+      }
+    }
+    function dov(l, t) { if (!l.length) return null; if (t <= l[0][0]) return l[0]; for (var i = 1; i < l.length; i++) if (t <= l[i][0]) { var a = l[i - 1], b = l[i], k = b[0] > a[0] ? (t - a[0]) / (b[0] - a[0]) : 1; return [t, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]; } return l[l.length - 1]; }
+    for (j = 1; j < n - 1; j++) {
+      var p = pl[j], q = pl[j - 1], r = pl[j + 1], arc = p[4] === 2; if (p.length > 4) p.length = 4;
+      if (p[0] - q[0] < 1e-3 || r[0] - p[0] < 1e-3) continue;
+      if (p[2] > 0.925 || p[2] < 0.075 || p[1] < 0.015 || p[1] > 0.985) continue;   // (la porta, il portiere, i bordi)
+      var ax = (p[1] - q[1]) * MT_X, ay = (p[2] - q[2]) * MT_Y, bx = (r[1] - p[1]) * MT_X, by = (r[2] - p[2]) * MT_Y, na = Math.hypot(ax, ay), nb = Math.hypot(bx, by);
+      if (na < 0.3 || nb < 0.3 || (ax * bx + ay * by) / (na * nb) < 0.1) continue;   // (fermo, o torna indietro: lì qualcosa lo tocca)
+      var tocca = p[3] < 2.7 && sc.attori.some(function (a) { if (a.sq === "gl" || !a.pts || !a.pts.length) return false; var w = dov(a.pts, p[0]); return w && Math.hypot((w[1] - p[1]) * MT_X, (w[2] - p[2]) * MT_Y) < 1.8; });
+      var dopoEsito = sc.dunque != null && q[0] >= sc.dunque - 1e-6;   // (dopo l'esito, già visto da tutti: la curva può guardare anche avanti)
+      if (!tocca) p[4] = arc || dopoEsito ? 2 : r[2] > 0.925 ? 3 : 1;   // (più alto di 2,7 m nessuno ci arriva: passa sopra la barriera)   // (3: da lì il tiro va in porta: la punizione sopra la barriera)
+    }
+  }
+  // la direzione e la velocità del pallone nel punto libero j. Nella curva del tiro (2: il punto a metà dell'arco, che nasce già con l'esito)
+  // a metà tra il tratto prima e quello dopo; negli altri (1) quelle con cui ci arriva: il tratto dopo può cambiare con l'esito, e la strada
+  // fin lì non deve dire niente (🙈 prova tr3): da lì gli esiti si aprono piano, ognuno con la sua curva
+  function tanLibero(pts, j) {
+    var q = pts[j - 1], p = pts[j], r = pts[j + 1], h1 = p[0] - q[0], h2 = r[0] - p[0];
+    if (p[4] === 3) {   // (verso la porta: a metà tra come ci arriva e il centro della porta, che è lo stesso in ogni esito)
+      var ix = (p[1] - q[1]) * MT_X / h1, iy = (p[2] - q[2]) * MT_Y / h1, ni = Math.hypot(ix, iy), gx = (0.5 - p[1]) * MT_X, gy = (GL - p[2]) * MT_Y, ng = Math.hypot(gx, gy) || 1;
+      var vx = ix / ni + gx / ng, vy = iy / ni + gy / ng, nv = Math.hypot(vx, vy) || 1, zt = (p[3] - q[3]) / h1;
+      return [0, vx / nv * ni / MT_X, vy / nv * ni / MT_Y, zt > 0 ? 0 : 2 * zt];
+    }
+    if (p[4] !== 2) { var zd = (p[3] - q[3]) / h1; return [0, (p[1] - q[1]) / h1, (p[2] - q[2]) / h1, zd > 0 ? 0 : 2 * zd]; }
+    var ax = (p[1] - q[1]) * MT_X / h1, ay = (p[2] - q[2]) * MT_Y / h1, bx = (r[1] - p[1]) * MT_X / h2, by = (r[2] - p[2]) * MT_Y / h2, na = Math.hypot(ax, ay), nb = Math.hypot(bx, by);
+    var ux = ax / na + bx / nb, uy = ay / na + by / nb, nu = Math.hypot(ux, uy) || 1, s = 2 * na * nb / (na + nb);
+    var za = (p[3] - q[3]) / h1, zb = (r[3] - p[3]) / h2;
+    return [0, ux / nu * s / MT_X, uy / nu * s / MT_Y, za * zb > 0 ? 2 * za * zb / (za + zb) : 0];
+  }
   function lungo(pts, p, palla) {   // dove si trova lungo la strada al tempo p: si parte e si arriva piano solo dove ci si ferma, i punti in mezzo si passano di corsa
     if (!pts || !pts.length) return null;
     if (p <= pts[0][0]) return pts[0];
@@ -10755,11 +10806,23 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     for (var i = 1; i < n; i++) if (p <= pts[i][0]) {
       var a = pts[i - 1], b = pts[i], h = Math.max(1e-6, b[0] - a[0]), x = (p - a[0]) / h, o = [p], k, x2 = x * x, x3 = x2 * x;
       var calcio = palla && vel(a, b) > 1.1;   // (il pallone calciato: parte forte e rallenta un po')
-      var prima = i > 1 && a[0] - pts[i - 2][0] > 1e-4 && !(palla && vel(pts[i - 2], a) > 1.1), dopo = i < n - 1 && pts[i + 1][0] - b[0] > 1e-4 && !(palla && vel(b, pts[i + 1]) > 1.1);
-      for (k = 1; k < a.length; k++) {
-        if (b[k] === a[k]) { o.push(a[k]); continue; }   // (fermo: esatto)
+      var prima = i > 1 && a[0] - pts[i - 2][0] > 1e-4 && !(palla && vel(pts[i - 2], a) > 1.1), dopo = !palla && i < n - 1 && pts[i + 1][0] - b[0] > 1e-4;   // (🙈 27 dic 2026: il pallone non guarda mai il punto dopo, che può cambiare con l'esito: dove passa senza contatto ci pensa tanLibero)
+      var lA = palla && i > 1 && a[4] >= 1 ? tanLibero(pts, i - 1) : null, lB = palla && i < n - 1 && b[4] >= 1 ? tanLibero(pts, i) : null;
+      if (lA || lB) {   // (mai più forte di quanto serve per quel tratto: se il tratto dopo è corto o lento il pallone non va oltre e torna, rallenta)
+        var cM = Math.hypot((b[1] - a[1]) * MT_X, (b[2] - a[2]) * MT_Y);
+        [lA, lB].forEach(function (l) { if (!l) return; var sM = Math.hypot(l[1] * MT_X, l[2] * MT_Y) * h; if (sM > 2.5 * cM && sM > 1e-9) { var f = 2.5 * cM / sM; l[1] *= f; l[2] *= f; } });
+      }   // ⚽ (27 dic 2026) i punti in volo dove nessuno lo tocca: lì la curva continua
+      for (k = 1; k < (palla ? 4 : a.length); k++) {
+        var tA = lA && (k < 3 || a[3] > 0.05) ? lA[k] : null, tB = lB && (k < 3 || b[3] > 0.05) ? lB[k] : null;
+        if (b[k] === a[k] && tA == null && tB == null) { o.push(a[k]); continue; }   // (fermo: esatto)
         var d = (b[k] - a[k]) / h, v, m0 = 0, m1 = 0, dp, dn;
-        if (palla && k === 3) v = a[3] + (b[3] - a[3]) * (b[3] > a[3] ? 1 - (1 - x) * (1 - x) : x * x);   // (l'altezza: sale piano, scende sempre più svelto)
+        if (tA != null || tB != null) {   // (la stessa curva del tratto prima o dopo: niente angoli, la velocità non salta)
+          if (palla && k === 3) { m0 = b[3] > a[3] ? 2 * d : 0; m1 = b[3] > a[3] ? 0 : 2 * d; } else if (calcio) { m0 = 1.25 * d; m1 = 0.75 * d; } else { m0 = d; m1 = d; }
+          if (tA != null) m0 = tA; if (tB != null) m1 = tB;
+          v = (2 * x3 - 3 * x2 + 1) * a[k] + (x3 - 2 * x2 + x) * h * m0 + (3 * x2 - 2 * x3) * b[k] + (x3 - x2) * h * m1;
+          if (k === 3 && v < 0) v = 0;
+        }
+        else if (palla && k === 3) v = a[3] + (b[3] - a[3]) * (b[3] > a[3] ? 1 - (1 - x) * (1 - x) : x * x);   // (l'altezza: sale piano, scende sempre più svelto)
         else if (calcio) v = a[k] + (b[k] - a[k]) * x * (1.25 - 0.25 * x);
         else {
           if (prima) { dp = (a[k] - pts[i - 2][k]) / (a[0] - pts[i - 2][0]); if (dp * d > 0) m0 = 2 * dp * d / (dp + d); }
