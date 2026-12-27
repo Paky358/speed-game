@@ -379,7 +379,7 @@
     if (!A && (viaVive.length < 2 || via.length === tutti.filter(function (r) { return titolo(r); }).length)) return;
     if (!A) {
       var n = el("span", { class: "pp-altre-n" }), chev = el("span", { class: "pp-chev", "aria-hidden": "true", text: "⌄" });
-      var t = el("button", { class: "pp-altre-t", type: "button", "aria-expanded": "false" }, [ el("span", { class: "pp-altre-tt", text: "⚙️ Altre regole" }), n, chev ]);
+      var t = el("button", { class: "pp-altre-t", type: "button", "aria-expanded": "false" }, [ el("span", { class: "pp-altre-tt" }, [ el("span", { class: "emo", "data-e": "regoli", "aria-hidden": "true", text: "⚙️" }), " Altre regole" ]), n, chev ]);
       var C = el("div", { class: "pp-altre-c" });
       A = el("div", { class: "pp-riq pp-altre" }, [ t, C ]);
       A._n = n; A._c = C;

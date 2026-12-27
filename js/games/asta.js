@@ -2800,7 +2800,7 @@
       "Chi ha già l'offerta più alta <b>può rialzare ancora</b> (tocca di nuovo la sua faccina, o il tasto): è strategia, così chi ha pochi crediti non ci arriva più. Sotto ogni squadra si leggono i crediti e <b>fin dove può arrivare</b>.",
       "Sul maxischermo, accanto al calciatore all'asta: <b>🎯 RIGORISTA</b>, <b>🦶 PUNIZIONI</b> e <b>🚩 ANGOLI</b> col numero (1°, 2° o 3° della squadra), quelli veri della stagione. Nella giornata contano: il rigore e la punizione diretta li segna chi li batte, e l'assist sull'angolo e sulla punizione messa in mezzo è di chi la batte.",
       "<b>📅 Stagione</b> (in cima alle regole): si gioca con la Serie A di oggi o con una degli <b>11 campionati passati</b>, dal 2015-16 al 2025-26, coi calciatori, i numeri e le maglie di quell'anno; negli anni passati escono soprattutto i <b>nomi forti</b>. Vale sullo stesso telefono, coi Bot e con gli amici; in <b>«Trova la partita»</b> si gioca sempre quella di oggi.",
-      "<b>💰 Come si compra</b> (nel ⚙️): 🔨 l'asta normale coi rilanci; <b>✉️ tutta a buste</b>: ognuno scrive in segreto quanto offre (o passa), si aprono le buste una alla volta <b>in ordine a caso</b> (👑 su chi è in testa, 🥁 il rullo sull'ultima) e vince la più alta, che paga quello che ha scritto; <b>✉️ buste solo per i big</b>: a busta solo i più forti, gli altri all'asta normale. A pari offerta più alta <b>spareggio</b> a busta solo tra loro (almeno +1); se sono ancora pari decide la <b>ruota</b> (e se nessuno dei pari può alzare, perché ha già offerto il suo massimo, subito la ruota). Mai «vince chi ha chiuso prima».",
+      "<b>🏷️ Come si compra</b> (nel ⚙️): 🔨 l'asta normale coi rilanci; <b>✉️ tutta a buste</b>: ognuno scrive in segreto quanto offre (o passa), si aprono le buste una alla volta <b>in ordine a caso</b> (👑 su chi è in testa, 🥁 il rullo sull'ultima) e vince la più alta, che paga quello che ha scritto; <b>✉️ buste solo per i big</b>: a busta solo i più forti, gli altri all'asta normale. A pari offerta più alta <b>spareggio</b> a busta solo tra loro (almeno +1); se sono ancora pari decide la <b>ruota</b> (e se nessuno dei pari può alzare, perché ha già offerto il suo massimo, subito la ruota). Mai «vince chi ha chiuso prima».",
       (ovrAcceso() ? "Alla fine si scopre l'<b>overall</b> di ogni calciatore (quanto vale davvero, da 68 a 93, come nei videogiochi di calcio), dalla rosa più debole alla più forte." : "Alla fine si scoprono le <b>quotazioni vere</b> dei calciatori, dalla rosa che vale meno a quella che vale di più.") + " Poi si gioca <b>⚽ una giornata di Serie A finta</b>, come nel fantacalcio vero: i vostri calciatori non giocano tra di loro, ognuno gioca con la sua squadra contro chi capita (le 20 squadre si sorteggiano; i risultati dipendono soprattutto da quanto sono forti le squadre, cioè dall'overall dei loro titolari, e un po' dai gol veri dell'anno scorso). I gol li segnano soprattutto i più quotati e gli attaccanti; i rigori li tirano i <b>🎯 rigoristi</b> di quest'anno (all'asta c'è la scritta sul maxischermo); i cartellini dipendono da quanti ne ha presi davvero ognuno. Chi comprate gioca sempre. Tutti partono da 6 in pagella (il portiere di solito resta a 6), poi voti e bonus come nel fantacalcio: <b>gol +3</b>, <b>assist +1</b>, <b>giallo −0,5</b>, <b>rosso −1</b>, <b>rigore sbagliato −3</b>, <b>autogol −2</b>; per il portiere <b>gol subito −1</b>, <b>porta inviolata +1</b> (ce l'ha già dal fischio d'inizio e la perde al primo gol subito), <b>rigore parato +3</b>. Sul campo si vedono con calma i momenti dei vostri calciatori (anche i pali e le parate), col nome e la faccina di chi li ha comprati; a fine primo tempo e al fischio finale arrivano le pagelle. Vince chi fa <b>più fantapunti</b> (a pari punti la rosa che vale di più, poi chi ha più crediti avanzati).",
       "La giornata si spegne nel ⚙️: allora vince la rosa che <b>vale di più</b> (a pari valore chi ha <b>più crediti avanzati</b>).",
       "<b>🆚 Contro chi giocano</b> (nel ⚙️, acceso di partenza): le partite della giornata si sorteggiano già all'inizio dell'asta e sotto ogni calciatore c'è in piccolo il suo avversario (con 🏆 3 giornate tutti e tre).",
@@ -3079,21 +3079,25 @@
       // 📅 la stagione (16 nov 2026, il proprietario: «rivivere» un anno di Serie A): oggi (di partenza) o la 2017-18. Il pezzo coi dati di
       // quell'anno comincia ad arrivare appena la si sceglie (e si aspetta prima di cominciare, vedi conStagione)
       var bS = {};
-      function scegliStagione(v) { dove.stagione = v; STAG_IMP = v; Object.keys(bS).forEach(function (k) { bS[k].className = "modo-chip" + ((k === "oggi" ? null : k) === v ? " attiva" : ""); }); if (v) caricaStagione(v); }
-      [["oggi", "📅", "Oggi", "I calciatori di quest'anno"]].concat(ELENCO_STAGIONI.slice().sort().reverse().map(function (s) { return [s, "🕰️", s, DETTO_STAGIONE[s] || "Serie A " + s]; })).forEach(function (o) {
-        bS[o[0]] = el("button", { class: "modo-chip", onclick: function () { scegliStagione(o[0] === "oggi" ? null : o[0]); } }, [ el("span", { class: "mi", text: o[1] }), el("div", {}, [ el("div", { class: "mt", text: o[2] }), el("div", { class: "ms", text: o[3] }) ]) ]);
+      var fascia = soloOggi() ? null : fasciaAnnata(el);
+      function scegliStagione(v) { dove.stagione = v; STAG_IMP = v; Object.keys(bS).forEach(function (k) { bS[k].className = "modo-chip" + ((k === "oggi" ? null : k) === v ? " attiva" : ""); }); if (fascia) fascia.mostra(v || "oggi"); if (v) caricaStagione(v); }
+      ["oggi"].concat(ELENCO_STAGIONI.slice().sort().reverse()).forEach(function (s) {   // (Oggi, poi le stagioni dalla più recente; sul tasto si vede «18-19», l'anno intero è nella fascia)
+        bS[s] = el("button", { class: "modo-chip", type: "button", "aria-label": s === "oggi" ? "Oggi" : "Stagione " + s, onclick: function () { scegliStagione(s === "oggi" ? null : s); } }, [ el("div", { class: "mt" }, s === "oggi" ? ["Oggi"] : [el("i", { text: s.slice(0, 2) }), s.slice(2)]) ]);
       });
-      if (!soloOggi()) wrapFanta.appendChild(el("div", { class: "etichetta", text: "📅 Stagione" }));   // (🔓 dal 27 dic 2026 per tutti: ANNI_A_TUTTI)
-      if (!soloOggi()) wrapFanta.appendChild(el("div", { class: COPPIA, "data-pp-col": "4" }, Object.keys(bS).map(function (k) { return bS[k]; })));   // (Oggi, poi le stagioni dalla più recente)
+      if (fascia) {   // (🔓 dal 27 dic 2026 per tutti: ANNI_A_TUTTI)
+        wrapFanta.appendChild(titolino(el, "📅", "Stagione"));
+        wrapFanta.appendChild(el("div", { class: "modo-griglia as-anni", "data-pp-col": "4" }, Object.keys(bS).map(function (k) { return bS[k]; })));
+        wrapFanta.appendChild(fascia.box);
+      }
 
       scegliStagione(dove.stagione);
       // 💰 come si compra (2 nov 2026, il proprietario): l'asta di sempre, tutta a buste chiuse, o le buste solo per i più forti
       var bC = {};
       function scegliCompra(v) { dove.compra = v; Object.keys(bC).forEach(function (k) { bC[k].className = "modo-chip" + (k === v ? " attiva" : ""); }); }
-      [["normale", "🔨", "Asta normale", "Si rilancia: +1, +2, +5"], ["buste", "✉️", "Tutta a buste", "Ognuno scrive in segreto quanto offre"], ["big", "✉️", "Buste solo per i big", "A busta i più forti (da " + BIG_DA + " in su)"]].forEach(function (o) {
-        bC[o[0]] = el("button", { class: "modo-chip", onclick: function () { scegliCompra(o[0]); } }, [ el("span", { class: "mi", text: o[1] }), el("div", {}, [ el("div", { class: "mt", text: o[2] }), el("div", { class: "ms", text: o[3] }) ]) ]);
+      [["normale", "", "Asta normale", "Si rilancia: +1, +2, +5"], ["buste", "", "Tutta a buste", "Ognuno scrive in segreto quanto offre"], ["big", "", "Buste solo per i big", "A busta i più forti (da " + BIG_DA + " in su)"]].forEach(function (o) {
+        bC[o[0]] = el("button", { class: "modo-chip", onclick: function () { scegliCompra(o[0]); } }, [ el("span", { class: "mi" }, [ el("img", { class: "as-mi", src: "carte/asta-faccine/" + (o[0] === "normale" ? "martello" : "busta") + ".webp?v=" + FX_VER, alt: "", width: "24", height: "24" }) ]), el("div", {}, [ el("div", { class: "mt", text: o[2] }), el("div", { class: "ms", text: o[3] }) ]) ]);
       });
-      wrapFanta.appendChild(el("div", { class: "etichetta", text: "💰 Come si compra" }));
+      wrapFanta.appendChild(titolino(el, "🏷️", "Come si compra"));
       wrapFanta.appendChild(el("div", { class: "modo-griglia" }, [ bC.normale, bC.buste, bC.big ]));
       scegliCompra(dove.compra);
       if (ovrAcceso()) {   // ⭐ (13 nov 2026, il proprietario) l'overall dei calciatori già all'asta, o segreto fino alla fine (di partenza: segreto, come prima)
@@ -3101,11 +3105,11 @@
         function scegliOvr(v) { dove.ovrAsta = v; bOvrNo.className = "modo-chip" + (!v ? " attiva" : ""); bOvrSi.className = "modo-chip" + (v ? " attiva" : ""); }
         bOvrNo = el("button", { class: "modo-chip", onclick: function () { scegliOvr(false); } }, [ el("span", { class: "mi", text: "🤫" }), el("div", {}, [ el("div", { class: "mt", text: "Segreto" }), el("div", { class: "ms", text: "Si scopre alla fine" }) ]) ]);
         bOvrSi = el("button", { class: "modo-chip", onclick: function () { scegliOvr(true); } }, [ el("span", { class: "mi", text: "⭐" }), el("div", {}, [ el("div", { class: "mt", text: "Visibile" }), el("div", { class: "ms", text: "All'asta e nella rosa" }) ]) ]);
-        wrapFanta.appendChild(el("div", { class: "etichetta", text: "⭐ L'overall all'asta" }));
+        wrapFanta.appendChild(titolino(el, "⭐", "L'overall all'asta"));
         wrapFanta.appendChild(el("div", { class: COPPIA }, [bOvrNo, bOvrSi]));
         scegliOvr(dove.ovrAsta === true);
       }
-      wrapFanta.appendChild(el("div", { class: "etichetta", text: "⚽ La giornata dopo l'asta" }));
+      wrapFanta.appendChild(titolino(el, "⚽", "La giornata dopo l'asta"));
       var bGioSi, bGioNo;
       var wrapG3 = el("div", {}), bG1, bG3;
       function scegliGio(v) {
@@ -3134,21 +3138,21 @@
         el("span", { class: "mi", text: "🏆" }), el("div", {}, [
           el("div", { class: "mt", text: "3 giornate" }), el("div", { class: "ms", text: "Due veloci, la terza intera: contano i punti sommati" })])]);
       if (TRE_GIORNATE) {   // (🏆 spente dal 16 nov 2026: la scelta non si vede)
-        wrapG3.appendChild(el("div", { class: "etichetta", text: "🏆 Quante giornate" }));
+        wrapG3.appendChild(titolino(el, "🏆", "Quante giornate"));
         wrapG3.appendChild(el("div", { class: COPPIA }, [bG1, bG3]));
       }
       var bVsSi, bVsNo;
       function scegliVs(v, tocco) { dove.vs = v; if (tocco) dove.vsScelto = true; bVsSi.className = "modo-chip" + (v ? " attiva" : ""); bVsNo.className = "modo-chip" + (!v ? " attiva" : ""); }
       bVsNo = el("button", { class: "modo-chip", onclick: function () { scegliVs(false, true); } }, [ el("span", { class: "mi", text: "🤫" }), el("div", {}, [ el("div", { class: "mt", text: "Sorpresa" }), el("div", { class: "ms", text: "Le partite si scoprono dopo l'asta" }) ]) ]);
       bVsSi = el("button", { class: "modo-chip", onclick: function () { scegliVs(true, true); } }, [ el("span", { class: "mi", text: "🆚" }), el("div", {}, [ el("div", { class: "mt", text: "Già all'asta" }), el("div", { class: "ms", text: "Sotto il calciatore: «vs Torino»" }) ]) ]);
-      wrapG3.appendChild(el("div", { class: "etichetta", text: "🆚 Contro chi giocano" }));
+      wrapG3.appendChild(titolino(el, "🆚", "Contro chi giocano"));
       wrapG3.appendChild(el("div", { class: COPPIA }, [bVsNo, bVsSi]));
       scegliVs(dove.vs);
       var bScSi, bScNo;   // 🔄 gli scambi a fine asta (accesi di partenza)
       function scegliSc(v) { dove.scambi = v; bScSi.className = "modo-chip" + (v ? " attiva" : ""); bScNo.className = "modo-chip" + (!v ? " attiva" : ""); }
       bScSi = el("button", { class: "modo-chip", onclick: function () { scegliSc(true); } }, [ el("span", { class: "mi", text: "🔄" }), el("div", {}, [ el("div", { class: "mt", text: "Sì" }), el("div", { class: "ms", text: "«Dammelo, ti do questo»" }) ]) ]);
       bScNo = el("button", { class: "modo-chip", onclick: function () { scegliSc(false); } }, [ el("span", { class: "mi", text: "🔒" }), el("div", {}, [ el("div", { class: "mt", text: "No" }), el("div", { class: "ms", text: "Le rose dell'asta restano quelle" }) ]) ]);
-      wrapFanta.appendChild(el("div", { class: "etichetta", text: "🔄 Scambi a fine asta" }));
+      wrapFanta.appendChild(titolino(el, "🔄", "Scambi a fine asta"));
       wrapFanta.appendChild(el("div", { class: COPPIA }, [bScSi, bScNo]));
       scegliSc(dove.scambi !== false);
       var bBanSi, bBanNo;   // 🎙️ le battute del banditore (accese di partenza)
@@ -3157,12 +3161,12 @@
       bBanNo = el("button", { class: "modo-chip", onclick: function () { scegliBan(false); } }, [ el("span", { class: "mi", text: "🤐" }), el("div", {}, [ el("div", { class: "mt", text: "No" }), el("div", { class: "ms", text: "Il banditore sta zitto" }) ]) ]);
       wrapFanta.appendChild(wrapG3);
       if (BATTUTE_ON) {   // 🤐 (3 dic 2026: spente, niente voce nel ⚙️)
-        wrapFanta.appendChild(el("div", { class: "etichetta", text: "🎙️ Battute del banditore" }));   // (fuori dalla giornata: valgono per l'asta, anche senza giornata)
+        wrapFanta.appendChild(titolino(el, "🎤", "Battute del banditore"));   // (fuori dalla giornata: valgono per l'asta, anche senza giornata)
         wrapFanta.appendChild(el("div", { class: COPPIA }, [bBanSi, bBanNo]));
         scegliBan(dove.ban !== false);
       }
       if (puoFacce()) {   // 🎨 (8 nov 2026) solo IL PAPPONE (dal 17 nov anche chi lo aiuta, Sery): l aspetto dei calciatori
-        wrapFanta.appendChild(el("div", { class: "etichetta", text: "🎨 Solo per te" }));
+        wrapFanta.appendChild(titolino(el, "🎨", "Solo per te"));
         wrapFanta.appendChild(el("div", { class: "modo-griglia" }, [ el("button", { class: "modo-chip", onclick: function () { apriPersonalizza(); } }, [ el("span", { class: "mi", text: "🎨" }), el("div", {}, [ el("div", { class: "mt", text: "Personalizza i calciatori" }), el("div", { class: "ms", text: "Pelle, capelli e barba (li vedono tutti)" }) ]) ]) ]));
       }
       scegliG3(dove.giornate);
@@ -3567,8 +3571,59 @@
   // nuova: il suo nome qui, la riga pezzo(...) in js/elenco-giochi.js e il file dei dati (D:\SG-stagione-lavoro\genera.js <stagione>)
   var ELENCO_STAGIONI = ["2015-16", "2016-17", "2017-18", "2018-19", "2019-20", "2020-21", "2021-22", "2022-23", "2023-24", "2024-25", "2025-26"];
   var STAGIONI = {}; ELENCO_STAGIONI.forEach(function (s) { STAGIONI[s] = { pezzo: "asta-" + s.slice(0, 4), nome: "Serie A " + s, corto: s }; });
-  var DETTO_STAGIONE = { "2017-18": "Higuaín, Mertens, Icardi, il primo VAR", "2022-23": "Il Napoli di Osimhen e Kvara" , "2018-19": "Cristiano Ronaldo alla Juve, Piątek e Quagliarella", "2015-16": "Higuaín record a 36 gol, la Juve della rimonta", "2016-17": "La Juve del sesto scudetto, Džeko capocannoniere", "2020-21": "L'Inter di Conte, lo scudetto dopo 11 anni", "2021-22": "Il Milan di Pioli campione d'Italia", "2019-20": "Il campionato del Covid, Immobile a 36 gol", "2023-24": "L'Inter della seconda stella", "2024-25": "Il Napoli di Conte e McTominay", "2025-26": "La stagione scorsa"};
-   // (la riga sotto il nome nelle regole, dove c'è)
+  // 🃏 (27 dic 2026, il proprietario: «Quella con i 3 calciatori per ogni anno, con le figurine, mi piace moltissimo») LA SCELTA DELLA STAGIONE: gli anni come
+  // numeri e sotto una fascia con tre campioni di quell'anno e la sua riga. Per ogni anno: [riga, il simbolo (al centro), gli altri due (altre squadre)].
+  // Le figurine sono foto già pronte, una per anno: carte/asta-stagioni/<anno>.webp (le fa asta-grafica/fai-annate.js; se cambiano, si alza ANNATE_VER)
+  var ANNATE_VER = 1, ANNATE = {
+    "oggi": ["I calciatori di quest'anno", "Malen|Roma", "Thuram|Inter", "Pulisic|Milan"],
+    "2025-26": ["Dimarco miglior giocatore e lo scudetto all'Inter", "Dimarco|Inter", "Hojlund|Napoli", "Paz N.|Como"],
+    "2024-25": ["McTominay e il quarto scudetto del Napoli", "McTominay|Napoli", "Retegui|Atalanta", "Orsolini|Bologna"],
+    "2023-24": ["I 24 gol di Lautaro e la seconda stella dell'Inter", "Martinez L.|Inter", "Dybala|Roma", "Scamacca|Atalanta"],
+    "2022-23": ["I 26 gol di Osimhen e lo scudetto al Napoli", "Osimhen|Napoli", "Martinez L.|Inter", "Dybala|Roma"],
+    "2021-22": ["Leão e lo scudetto del Milan", "Rafael Leao|Milan", "Immobile|Lazio", "Vlahovic|Juventus"],
+    "2020-21": ["I 24 gol di Lukaku e lo scudetto all'Inter", "Lukaku|Inter", "Muriel|Atalanta", "Ronaldo|Juventus"],
+    "2019-20": ["I 36 gol di Immobile, come Higuaín", "Immobile|Lazio", "Ronaldo|Juventus", "Zapata D.|Atalanta"],
+    "2018-19": ["Il primo anno di Cristiano Ronaldo alla Juve", "Ronaldo|Juventus", "Quagliarella|Sampdoria", "Mertens|Napoli"],
+    "2017-18": ["Icardi e Immobile: 29 gol a testa", "Icardi|Inter", "Immobile|Lazio", "Dybala|Juventus"],
+    "2016-17": ["Džeko re dei bomber: 29 gol con la Roma", "Dzeko|Roma", "Mertens|Napoli", "Higuain|Juventus"],
+    "2015-16": ["I 36 gol di Higuaín: è record", "Higuain|Napoli", "Dybala|Juventus", "Icardi|Inter"]
+  };
+  // la fascia: cambia solo lei quando si tocca un anno, e la foto si mette quando è già pronta (niente lampeggio). Le altre si scaricano una alla volta
+  // solo quando la scelta è in vista (chi non apre le regole non scarica niente). Le foto di ANNATE_FOTO restano pronte per tutta la serata
+  var ANNATE_FOTO = {};
+  function fotoAnnata(k, fatto) {   // fatto(ok)
+    var f = ANNATE_FOTO[k];
+    if (!f) {
+      f = ANNATE_FOTO[k] = { im: new Image(), ok: null, chi: [] };
+      var fine = function (ok) { if (f.ok != null) return; f.ok = ok; if (!ok) delete ANNATE_FOTO[k]; f.chi.splice(0).forEach(function (g) { g(ok); }); };   // (non arrivata: la prossima volta si riprova)
+      f.im.onload = function () { if (f.im.decode) f.im.decode().then(function () { fine(true); }, function () { fine(true); }); else fine(true); };
+      f.im.onerror = function () { fine(false); };
+      f.im.src = "carte/asta-stagioni/" + k + ".webp?v=" + ANNATE_VER;
+    }
+    if (f.ok != null) fatto(f.ok); else f.chi.push(fatto);
+  }
+  function fasciaAnnata(el) {
+    var carte = el("div", { class: "as-ann-carte" }), anno = el("b"), riga = el("span"), ora = null, vista = false;
+    var box = el("div", { class: "as-annata" }, [carte, el("div", { class: "as-ann-dice" }, [anno, riga])]);
+    function mostra(k) {
+      if (ora === k) return; ora = k;
+      anno.textContent = k === "oggi" ? "2026-27" : k; riga.textContent = ANNATE[k][0];
+      if (vista) metti(k);
+    }
+    function metti(k) {
+      var pronta = false;
+      fotoAnnata(k, function (ok) { pronta = true; if (ora !== k) return; carte.textContent = ""; if (ok) { var im = ANNATE_FOTO[k].im; im.alt = ANNATE[k].slice(1).map(function (x) { return x.split("|")[0].replace(/ [A-Z]\.$/, ""); }).join(", "); carte.appendChild(im); } });
+      if (!pronta) carte.textContent = "";   // (rete lenta: mai i campioni dell'anno di prima accanto all'anno nuovo)
+    }
+    function inVista() {
+      if (vista) return; vista = true; metti(ora);
+      var coda = Object.keys(ANNATE); (function una() { var k = coda.shift(); if (k) fotoAnnata(k, function () { setTimeout(una, 30); }); })();
+    }
+    if (window.IntersectionObserver) { var io = new IntersectionObserver(function (l) { if (l.some(function (x) { return x.isIntersecting; })) { io.disconnect(); inVista(); } }); io.observe(box); } else inVista();
+    return { box: box, mostra: mostra };
+  }
+  // il titolino di un riquadro delle regole col segno a linea (js/stile.js) al posto dell'emoji: comandi a linea, giochi a immagine
+  function titolino(el, segno, testo) { return el("div", { class: "etichetta" }, [el("span", { class: "emo", "data-e": segno, "aria-hidden": "true", text: segno }), " " + testo]); }
   var STAG_ATT = null, STAG_OGGI = null;
   var DATI_FANTA = ["CALCIATORI", "QUOTAZIONI", "STATISTICHE", "SQUADRE", "NUMERI", "ALTEZZE", "ASPETTO", "CAMPO", "MODULI", "RUOLI", "IDS"];   // (IDS: chi è ogni calciatore, per le facce condivise)
 

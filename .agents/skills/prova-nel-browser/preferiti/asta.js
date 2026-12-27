@@ -1001,7 +1001,7 @@
     var el = function (tag, a, figli) { var e = document.createElement(tag); a = a || {}; Object.keys(a).forEach(function (k) { if (k === "text") e.textContent = a[k]; else if (k === "class") e.className = a[k]; else if (k === "style") e.style.cssText = a[k]; else if (k === "onclick") e.onclick = a[k]; else e.setAttribute(k, a[k]); }); (figli || []).forEach(function (c) { if (c) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); }); return e; };
     document.body.appendChild(box); f.impostazioni(box, dove, { el: el, modo: "telefono" });
     var chips = [].slice.call(box.querySelectorAll(".modo-chip")).map(function (b) { return b.textContent; }).join(" | ");
-    if (!/💰 Come si compra/.test(box.textContent) || !/Asta normale/.test(chips) || !/Tutta a buste/.test(chips) || !/Buste solo per i big/.test(chips)) no("le tre scelte non ci sono: " + chips);
+    if (!/Come si compra/.test(box.textContent) || !/Asta normale/.test(chips) || !/Tutta a buste/.test(chips) || !/Buste solo per i big/.test(chips)) no("le tre scelte non ci sono: " + chips);
     if (dove.compra !== "normale") no("di base non è l'asta normale: " + dove.compra);
     [].slice.call(box.querySelectorAll(".modo-chip")).filter(function (b) { return /Tutta a buste/.test(b.textContent); })[0].click();
     if (dove.compra !== "buste") no("toccando «Tutta a buste» resta " + dove.compra);
