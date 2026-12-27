@@ -10,6 +10,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 834,
+    data: "27 dicembre 2026",
+    titolo: "✏️ Disegna e Indovina: la matita è lampone",
+    descrizione: [
+      "✏️ La matita che firma il nome di chi disegna adesso è lampone, come la riga che lascia."
+    ]
+  },
+  {
     v: 833,
     data: "27 dicembre 2026",
     titolo: "🍣 Indovina il Prezzo: tutte le vetrine con la loro icona",
