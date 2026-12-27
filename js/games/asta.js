@@ -405,6 +405,38 @@
     if (sett != null && (!(ts > 0) || settimanaDi(ts) !== sett || +x.w !== sett)) return null;   // (la settimana la dice l'ora del server)
     return { p: p, q: q, n: n, t: +x.t || ts || 0, w: +x.w, kit: kit };
   }
+  // 👥 (27 dic 2026) i record dei personaggi (js/cuore/personaggi.js: punti e ora), con la formazione: 5 calciatori del listone (uno della squadra
+  // del cuore), voti e bonus che fanno proprio quei punti. Tutto col seme: uguale su tutti i telefoni. Mai salvati: si aggiungono alla lista letta
+  var PG_KIT = {}, PG_EV = { gol: 3, ass: 1, amm: -0.5, sub: -1, inv: 1, par: 3 };
+  function recordPg(y) {
+    var id = y.p.k + "|" + y.r.t + "|" + y.r.p; if (PG_KIT[id] !== undefined) return PG_KIT[id];
+    var R = rngBot("pgk|" + id), L = window.SG_FANTA_CALCIATORI || {}, V = (window.SG_FANTA_QUOTAZIONI || {}).valori || {}, per = {}, mia = null, buono = null;
+    "PDCA".split("").forEach(function (r) { per[r] = []; ["A", "B", "C"].forEach(function (f) { ((L[r] || {})[f] || []).forEach(function (s) { var m = /^(.*) \((.*)\)$/.exec(s); if (m && V[s] > 0) for (var z = f === "A" ? 4 : f === "B" ? 2 : 1; z--;) per[r].push({ n: m[1], s: m[2], r: r, q: +V[s] }); }); }); });
+    if ("PDCA".split("").some(function (r) { return per[r].length < 2; })) return (PG_KIT[id] = null);
+    function da(l) { return l[Math.floor(R() * l.length)]; }
+    if (y.p.t) { mia = da("DCCA".split("")); if (!per[mia].some(function (x) { return x.s === y.p.t; })) mia = null; }
+    for (var g = 0; g < 4000 && !buono; g++) {
+      var kit = [], fatto = false, som = 0;
+      ["P", "D", "C", "C", "A"].forEach(function (r) {
+        var l = per[r]; if (r === mia && !fatto) { l = l.filter(function (x) { return x.s === y.p.t; }); fatto = true; }
+        var c, z = 0; do { c = da(l); } while (kit.some(function (k) { return k.c === c; }) && ++z < 20);
+        var ev = [], v, x = R();
+        if (r === "P") { v = 6 + Math.floor(R() * 3) / 2; if (x < 0.55) ev.push("inv"); else for (var j = 0; j < (x < 0.85 ? 1 : 2); j++) ev.push("sub"); if (R() < 0.05) { ev.push("par"); v = Math.min(8.5, v + 1); } }
+        else {
+          var gol = x < (r === "A" ? 0.12 : r === "C" ? 0.03 : 0) ? 2 : x < (r === "A" ? 0.55 : r === "C" ? 0.32 : 0.14) ? 1 : 0; for (var i = 0; i < gol; i++) ev.push("gol");
+          if (R() < (r === "C" ? 0.25 : 0.12)) ev.push("ass"); if (R() < 0.13) ev.push("amm");
+          v = gol ? 7 + Math.floor(R() * 3) / 2 + (gol > 1 ? 0.5 : 0) : ev[0] === "ass" ? 6.5 + Math.floor(R() * 2) / 2 : 5.5 + Math.floor(R() * 4) / 2;
+        }
+        var fv = Math.min(8.5, v); ev.forEach(function (t) { fv += PG_EV[t]; }); som += fv; kit.push({ c: c, r: r, fv: fv, ev: ev });
+      });
+      var spesa = 0; kit.forEach(function (k) { spesa += k.c.q; });
+      if (Math.abs(som - y.r.p) < 0.01 && spesa >= (g < 3000 ? 66 : 50) && spesa <= 112 && kit.every(function (k, i) { return !kit.some(function (h, j) { return j < i && h.c.n === k.c.n && h.c.s === k.c.s; }); })) buono = kit;
+    }
+    if (!buono) return (PG_KIT[id] = null);
+    var q = 0, k = buono.map(function (x) { q += x.c.q; return [x.c.n, x.c.s, x.r, x.fv, x.ev.join(",")].join("|"); });
+    var r = recordValido({ p: y.r.p, q: q, n: 4, t: y.r.t, ts: y.r.t, w: y.r.w, k: k }, null);
+    return (PG_KIT[id] = r ? { x: { uid: "", nome: y.p.n, omino: y.omino, emoji: y.p.e, pg: true }, r: r } : null);
+  }
   // ---- la pagina (in Classifica e amici → «🏅 Mini Asta»; js/cuore/classifica.js chiama giocoFanta.albo) ----
   var ALBO_VISTA = { chi: "tutti", quando: "sett" };
   function albo(corpo, opz) {
@@ -420,20 +452,31 @@
     }
     scelte.appendChild(bottoni("chi", [["tutti", "🌍 Tutti"], ["amici", "👥 Amici"]]));
     scelte.appendChild(bottoni("quando", [["sett", "📅 Settimana"], ["sempre", "♾️ Di sempre"]]));
-    corpo.appendChild(scelte); corpo.appendChild(lista);
+    var CP = window.SGCuore.personaggi, cmd = CP ? CP.comando(function () { carica(); }) : null;   // (solo IL PAPPONE: con i personaggi / solo persone)
+    corpo.appendChild(scelte); if (cmd) corpo.appendChild(cmd); corpo.appendChild(lista);
     var nota = el("p", { class: "modulo-nota alb-nota" }); corpo.appendChild(nota);
     var giro = 0;
     function carica() {
-      var mio = ++giro, sett = ALBO_VISTA.quando === "sett";
+      var mio = ++giro, sett = ALBO_VISTA.quando === "sett"; if (cmd) cmd.hidden = ALBO_VISTA.chi === "amici";
       lista.classList.add("carica");
       datiPronti().then(function () { return N && N.oraServer ? N.oraServer() : null; }).then(function (ora) {
         var w = settimanaDi(ora || oraAlbo());
         nota.textContent = (sett ? "La settimana è cominciata lunedì " + lunediDi(w) + " e finisce domenica a mezzanotte. " : "") + "Il punteggio più alto fatto in una giornata, online con gli amici. A pari punti è più su la rosa che costava meno. Tocca una riga per vedere la formazione.";
-        return leggi(sett, w).then(function (l) { if (mio === giro && corpo.isConnected) disegna(l, sett, w); });
+        return Promise.all([leggi(sett, w), CP && ALBO_VISTA.chi !== "amici" ? Promise.race([CP.aggiornaPresi(), new Promise(function (ok) { setTimeout(ok, 2500); })]) : null]).then(function (d) { var l = colPg(d[0], sett, w); if (mio === giro && corpo.isConnected) disegna(l, sett, w); });
       }).catch(function (e) { if (mio !== giro) return; svuotaNodo(lista); lista.classList.remove("carica"); lista.appendChild(el("p", { class: "link-avviso", text: e && e.message === "offline" ? "Nessuna connessione: riprova." : "Qualcosa è andato storto, riprova." })); });
     }
     function riga(x, sett, w) { var r = recordValido(sett ? x.aRw : x.aRs, sett ? w : null); return r ? { x: x, r: r } : null; }
     function ordina(l) { return l.sort(function (a, b) { return (b.r.p - a.r.p) || (ALBO_SPAREGGIO === "piu" ? b.r.q - a.r.q : a.r.q - b.r.q) || (a.r.t - b.r.t); }); }
+    // i personaggi in mezzo ai record delle persone (mai nella vista «Amici»); se così io esco dai primi, la mia riga va sotto col posto giusto
+    function colPg(o, sett, w) {
+      if (!CP || !o.tutti) return o;
+      var nomi = o.righe.map(function (y) { return CP.chiave(y.x.nome); }).concat(prof ? [CP.chiave(prof.nome)] : []);
+      var pg = CP.record(w, sett).filter(function (y) { return nomi.indexOf(CP.chiave(y.p.n)) < 0; }).map(recordPg).filter(Boolean); if (!pg.length) return o;
+      var tutte = ordina(o.righe.concat(pg)), righe = tutte.slice(0, window.__alboN || ALBO_N), me = o.io, pos = o.ioPos;
+      if (me && pos) pos += ordina(pg.concat([me])).indexOf(me);
+      else if (!me && io) { var i = tutte.map(function (y) { return y.x.uid === io; }).indexOf(true); if (i >= righe.length) { me = tutte[i]; pos = i + 1; } }
+      return { righe: righe, tutti: true, io: me, ioPos: pos };
+    }
     function leggi(sett, w) {
       if (!N) return Promise.reject(new Error("offline"));
       if (ALBO_VISTA.chi === "amici") {
@@ -464,7 +507,7 @@
         el("span", { class: "am-pos" + (pos >= 100 ? " c3" : pos >= 10 ? " c2" : ""), text: med }),
         faccina(x),
         el("div", { class: "am-info" }, [
-          el("div", { class: "am-nome", text: x.nome + (mia ? " (tu)" : "") }),
+          el("div", { class: "am-nome" }, [ x.nome + (mia ? " (tu)" : ""), x.pg ? CP.segno() : null ]),
           el("div", { class: "am-dett", text: dataLunga(r.t) })   // (solo il giorno del record: niente vittorie, «fa solo confondere», 13 dic)
         ]),
         el("div", { class: "am-num albo-num" }, [ el("b", { text: numFanta(r.p) }), el("span", { text: "in " + r.n }) ])   // (🩹 21 dic 2026: «albo-num», non «alb-num» che è dei numeri dell'album: aperto l'album, il suo stile prendeva tutta la riga e spariva il nome)
@@ -5317,7 +5360,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   (function () {
     var F = window.SGCuore && window.SGCuore.figure, l = []; if (!F || window.__figNo) return;
     Object.keys(F.MAPPA).forEach(function (e) {
-      if (FX_EMO[e] || FX_RE.test(e) || e === "📤" || e === "🔗") return; var n = F.MAPPA[e];
+      if (FX_EMO[e] || FX_RE.test(e) || e === "😮" || e === "📤" || e === "🔗") return; var n = F.MAPPA[e];
       FX_EMO[e] = n; FX_NUOVE[e] = 1; l.push(e + "\uFE0F?"); if (!FX_FORMA[n]) FX_FORMA[n] = F.FORMA[n];
     });
     FX_EMO["😮"] = "sollievo"; FX_NUOVE["😮"] = 1; if (!FX_FORMA.sollievo) FX_FORMA.sollievo = F.FORMA.sollievo;   // 😮‍💨 (27 dic 2026) «SI SALVA!»: nella ricerca c'è solo l'emoji intera, mai 😮 da sola
@@ -16479,65 +16522,13 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   // online… ero molto più felice di fare l'asta»; «facciamo dei bot che giocano solo a determinate ore e ne facciamo tanti… 50 nomi inventati,
   // che chiaramente subentrano solo nel momento in cui non ci sono persone vere»). 50 personaggi FISSI, uguali su tutti i telefoni: nome,
   // gettone (e = emoji, c = i due colori), s = come fa l'asta (uno dei caratteri di CAR_BOT), t = la squadra del cuore, d = i dispetti,
-  // a = s'innamora di uno scarso, ti = tirchio, pa = quanto parla (×), fr = le SUE frasi (dal 20 dic NON si dicono più: in «Trova la partita» solo le frasi pronte, FRASI_TROVA),
-  // o = gli orari (lettere di PG_ORE), gg = "fs" solo nel fine settimana (dal venerdì sera), "fer" solo dal lunedì al venerdì, f = la forza
-  // (il gradino che raggiunge nel mese, vedi gradoPg). 32 nomi «particolari» come quelli veri e 18 come quelli che l'ingresso dà a chi arriva.
+  // a = s'innamora di uno scarso, ti = tirchio, pa = quanto parla (×), o = gli orari (lettere di PG_ORE), gg = "fs" solo nel fine settimana
+  // (dal venerdì sera), "fer" solo dal lunedì al venerdì, f = la forza.
   // Entrano SOLO quando mancano persone vere per fare 4; nessun segno che dica «Bot», nessuna scritta che dica che sono persone.
-  var PG_ORE = { A: [5, 10], M: [8, 12], P: [12, 15], G: [15, 19], L: [10, 23], S: [19, 24], D: [20, 24], T: [21, 26], N: [23, 28] };   // (dopo mezzanotte: 24 + l'ora)
-  var PG_GRADO_MAX = 4;   // (Eccellenza: mai i gradini più alti, la classifica ha solo le persone vere)
-  var PERSONAGGI = [
-    { k: "tommy", n: "Tommy_75", e: "🦊", c: ["arancio", "blu"], s: "peppe", t: "Juventus", d: 0.5, pa: 1.2, o: "ST", f: 0.6, fr: { parte: "Tommy è arrivato, nascondete i crediti", dispetto: "Con Tommy si paga sempre di più", vinta: "Firmato Tommy" } },
-    { k: "bomber", n: "ilBomber10", e: "⚽", c: ["verde", "bianco"], s: "ciro", t: "Napoli", d: 0.3, pa: 1.4, o: "GS", f: 0.5, fr: { parte: "Gli attaccanti sono miei, fatevene una ragione", rilancio: "Davanti voglio gente che la butta dentro", vinta: "Un altro bomber in squadra" } },
-    { k: "mister", n: "Ste_Mister", e: "🧠", c: ["viola", "bianco"], s: "matt", t: "Atalanta", d: 0.35, pa: 0.6, o: "S", f: 0.85, fr: { vinta: "Come da programma", molla: "Era tutto calcolato" } },
-    { k: "lalla", n: "lalla.99", e: "🌸", c: ["rosa", "lampone"], s: "rosa", a: 1, d: 0.15, pa: 1, o: "PS", f: 0.3, fr: { amore: "Io lo trovo carino, basta", parte: "Ciao a tutti! Si va" } },
-    { k: "mirko", n: "MirkoGol", e: "🔥", c: ["rosso", "oro"], s: "ciro", t: "Roma", d: 0.3, pa: 1.3, o: "T", f: 0.55, fr: { rilancio: "Fuoco! Rilancio", ultimo: "Brucia, eh?" } },
-    { k: "dado", n: "dado_rm", e: "🎲", c: ["bianco", "rosso"], s: "toto", t: "Roma", d: 0.25, pa: 0.5, o: "N", f: 0.65, fr: { ultimo: "Allo scadere, sempre", vinta: "Zitto zitto, mio" } },
-    { k: "ciccio", n: "Ciccio_Pasticcio", e: "🍩", c: ["rosa", "caramello"], s: "gina", t: "Bologna", d: 0.2, pa: 1.5, o: "PG", f: 0.25, fr: { parte: "Oggi spendo tutto subito, lo so già", incastrato: "Ci risiamo, l'ho fatto di nuovo", vinta: "Lo volevo da morire" } },
-    { k: "giuly", n: "giuly_fanta", e: "⭐", c: ["oro", "viola"], s: "angela", t: "Inter", ti: 1, d: 0.15, pa: 0.8, o: "S", f: 0.7, fr: { nessuno: "Io gli scarsi non li compro", vinta: "Solo campioni, grazie" } },
-    { k: "paolo", n: "PaoloNoCrediti", e: "💰", c: ["verde", "oro"], s: "gina", d: 0.2, pa: 1.1, o: "D", gg: "fer", f: 0.35, fr: { incastrato: "Ecco perché mi chiamano così", parte: "Stavolta li tengo da parte. Forse" } },
-    { k: "lorenzo", n: "Lorenzo_TO", e: "🐂", c: ["caramello", "bianco"], s: "peppe", t: "Torino", d: 0.4, pa: 0.7, o: "MP", f: 0.5, fr: { tifo: "Granata nel cuore, sempre", dispetto: "Facciamo salire il prezzo" } },
-    { k: "edo", n: "Edo_Viola", e: "💜", c: ["viola", "magenta"], s: "rosa", t: "Fiorentina", d: 0.2, pa: 1, o: "SL", gg: "fs", f: 0.4, fr: { tifo: "Forza Viola, sempre", regalato: "Ma che fate, dormite?" } },
-    { k: "bea", n: "Bea.fc", e: "🦋", c: ["ciano", "rosa"], s: "lella", t: "Lazio", d: 0.1, pa: 0.9, o: "G", f: 0.3, fr: { parte: "Ci sono, ci sono!", nessuno: "Scusate, cosa mi sono persa?" } },
-    { k: "nico", n: "Nico_Dieci", e: "🎯", c: ["blu", "bianco"], s: "matt", t: "Milan", d: 0.3, pa: 0.5, o: "TN", f: 0.95, fr: { vinta: "Preso. Prossimo.", strapagato: "Troppo. Ma sono affari tuoi" } },
-    { k: "antonio", n: "Antonio1987", e: "🍺", c: ["oro", "caramello"], s: "toto", t: "Napoli", d: 0.2, pa: 0.6, o: "S", gg: "fs", f: 0.45, fr: { ultimo: "Pazienza e tempismo", parte: "Sabato sera, asta e birra" } },
-    { k: "martina", n: "Martina_GG", e: "🎮", c: ["lime", "viola"], s: "gina", t: "Milan", d: 0.3, pa: 1.2, o: "TN", f: 0.5, fr: { parte: "Una partita e poi torno a giocare", vinta: "GG" } },
-    { k: "roccia", n: "elRoccia", e: "🪨", c: ["bianco", "blu"], s: "angela", t: "Genoa", ti: 1, d: 0.1, pa: 0.3, o: "M", f: 0.6, fr: { parte: "Parlo poco, compro meglio" } },
-    { k: "simo", n: "Simo_InterSempre", e: "💙", c: ["blu", "ciano"], s: "matt", t: "Inter", d: 0.3, pa: 1, o: "PS", f: 0.65, fr: { tifo: "Interista fino al midollo", vinta: "Bene così" } },
-    { k: "fede", n: "Fede_SSL", e: "🦅", c: ["ciano", "bianco"], s: "rosa", t: "Lazio", d: 0.2, pa: 1.1, o: "S", f: 0.4, fr: { tifo: "Per la Lazio questo e altro", rilancio: "Non mollo" } },
-    { k: "gabbo", n: "gabbo_04", e: "🐸", c: ["verde", "lime"], s: "toto", d: 0.2, pa: 0.4, o: "GT", f: 0.55, fr: { ultimo: "Eccomi", vinta: "Non mi aveva visto nessuno" } },
-    { k: "manu", n: "ManuCapitano", e: "🦈", c: ["petrolio", "bianco"], s: "ciro", t: "Cagliari", d: 0.3, pa: 1.3, o: "L", gg: "fs", f: 0.45, fr: { parte: "Capitano a bordo!", rilancio: "All'arrembaggio" } },
-    { k: "vale", n: "vale_rossonera", e: "🌹", c: ["rosso", "bianco"], s: "gina", t: "Milan", d: 0.3, pa: 0.9, o: "PS", f: 0.5, fr: { tifo: "Rossonera dalla nascita", vinta: "Che bello" } },
-    { k: "djmatte", n: "DjMatte", e: "🎧", c: ["magenta", "ciano"], s: "rosa", d: 0.2, pa: 1.4, o: "N", f: 0.35, fr: { parte: "Alzo il volume e compro", vinta: "Questa va in loop" } },
-    { k: "pres", n: "Presidente_Ale", e: "👑", c: ["oro", "rosso"], s: "peppe", t: "Juventus", d: 0.55, pa: 1.3, o: "S", f: 0.7, fr: { parte: "Il presidente ha il libretto degli assegni pronto", dispetto: "I prezzi li decide il presidente" } },
-    { k: "sara", n: "sara_zzz", e: "🌙", c: ["viola", "blu"], s: "lella", d: 0.1, pa: 0.5, o: "N", f: 0.25, fr: { parte: "Ultima asta e poi a letto", molla: "Ho sonno, è tuo" } },
-    { k: "pippo", n: "PippoFanta", e: "🐶", c: ["caramello", "crema"], s: "gina", t: "Bologna", d: 0.2, pa: 1, o: "MP", gg: "fer", f: 0.4, fr: { parte: "Pausa caffè e asta", vinta: "Questo lo racconto in ufficio" } },
-    { k: "pantera", n: "Er_Pantera", e: "🐆", c: ["oro", "rosso"], s: "ciro", t: "Roma", d: 0.35, pa: 1.5, o: "T", f: 0.5, fr: { rilancio: "Daje, questo è mio", vinta: "Daje!" } },
-    { k: "luca", n: "luca_sbanca", e: "💎", c: ["ciano", "bianco"], s: "matt", t: "Atalanta", d: 0.3, pa: 0.7, o: "G", f: 0.75, fr: { vinta: "Affare d'oro", regalato: "Questo lo prendevo io a meno" } },
-    { k: "cri", n: "Cri_Juve", e: "🦓", c: ["bianco", "oro"], s: "peppe", t: "Juventus", d: 0.45, pa: 1, o: "S", gg: "fs", f: 0.5, fr: { tifo: "Fino alla fine, lo sapete", dispetto: "Vediamo quanto vale per te" } },
-    { k: "teo", n: "teo.dunque", e: "🦉", c: ["salvia", "crema"], s: "angela", ti: 1, d: 0.15, pa: 0.4, o: "MG", f: 0.6, fr: { parte: "Dunque, vediamo…", vinta: "Dunque, mio" } },
-    { k: "jacky", n: "Jacky_Ciuffo", e: "🦁", c: ["oro", "arancio"], s: "rosa", a: 1, d: 0.2, pa: 1.2, o: "GS", f: 0.3, fr: { amore: "Ha un ciuffo che mi piace", parte: "Ciuffo pronto, si comincia" } },
-    { k: "giorgia", n: "Giorgia_Bomber", e: "🍓", c: ["lampone", "verde"], s: "ciro", t: "Inter", d: 0.3, pa: 1.1, o: "P", f: 0.45, fr: { rilancio: "Gol o niente", vinta: "Bomber trovato" } },
-    { k: "ricky", n: "Ricky_NoPanic", e: "🐢", c: ["verde", "acqua"], s: "toto", d: 0.15, pa: 0.5, o: "AP", f: 0.5, fr: { parte: "Calma, c'è tempo", ultimo: "Visto? Senza fretta" } },
-    { k: "panda", n: "Panda Pigro", e: "🐼", c: ["bianco", "verde"], s: "gina", d: 0.1, pa: 0.7, o: "S", f: 0.2, fr: { parte: "Eccomi, piano piano" } },
-    { k: "volpe", n: "Volpe Golosa", e: "🦊", c: ["arancio", "lampone"], s: "peppe", t: "Napoli", d: 0.4, pa: 0.9, o: "PS", f: 0.4, fr: { dispetto: "Mmm, questo ha un buon profumo" } },
-    { k: "koala", n: "Koala Assonnato", e: "🐨", c: ["salvia", "viola"], s: "lella", d: 0.1, pa: 0.4, o: "N", f: 0.2, fr: { molla: "Mi ero addormentato, tienilo" } },
-    { k: "pinguino", n: "Pinguino Stonato", e: "🐧", c: ["blu", "crema"], s: "rosa", d: 0.2, pa: 1.3, o: "G", f: 0.3, fr: { vinta: "La la la, è mio" } },
-    { k: "tigre", n: "Tigre Testarda", e: "🐯", c: ["arancio", "rosso"], s: "matt", d: 0.35, pa: 0.8, o: "ST", f: 0.6, fr: { rilancio: "Non mollo mai" } },
-    { k: "gufo", n: "Gufo Brontolone", e: "🦉", c: ["caramello", "blu"], s: "angela", ti: 1, d: 0.2, pa: 1, o: "TN", f: 0.45, fr: { strapagato: "Bah. Troppo", nessuno: "Ai miei tempi costavano meno" } },
-    { k: "lontra", n: "Lontra Scatenata", e: "🦦", c: ["caramello", "acqua"], s: "ciro", d: 0.3, pa: 1.4, o: "GS", gg: "fs", f: 0.35, fr: { parte: "Si parte!!" } },
-    { k: "riccio", n: "Riccio Arruffato", e: "🦔", c: ["pesca", "caramello"], s: "toto", d: 0.2, pa: 0.5, o: "S", f: 0.5, fr: { ultimo: "Spunto all'ultimo" } },
-    { k: "lama", n: "Lama Permaloso", e: "🦙", c: ["crema", "magenta"], s: "peppe", d: 0.5, pa: 1.1, o: "PG", f: 0.4, fr: { dispetto: "Ah sì? Allora rilancio" } },
-    { k: "polpo", n: "Polpo Distratto", e: "🐙", c: ["magenta", "petrolio"], s: "lella", d: 0.1, pa: 0.8, o: "L", gg: "fs", f: 0.2, fr: { nessuno: "Avevo le mani occupate" } },
-    { k: "ape", n: "Ape Canterina", e: "🐝", c: ["oro", "lime"], s: "gina", d: 0.2, pa: 1.2, o: "MP", f: 0.3, fr: { parte: "Ciao ciao, eccomi" } },
-    { k: "squalo", n: "Squalo Affamato", e: "🦈", c: ["blu", "turchese"], s: "ciro", d: 0.3, pa: 1, o: "T", f: 0.55, fr: { rilancio: "Ho fame di attaccanti" } },
-    { k: "orso", n: "Orso Musone", e: "🐻", c: ["caramello", "verde"], s: "angela", ti: 1, d: 0.1, pa: 0.3, o: "S", gg: "fer", f: 0.5, fr: { vinta: "Mio. Basta così" } },
-    { k: "rana", n: "Rana Birichina", e: "🐸", c: ["lime", "rosa"], s: "rosa", d: 0.3, pa: 1.1, o: "G", f: 0.3, fr: { dispetto: "Un saltino in più" } },
-    { k: "gatto", n: "Gatto Pasciuto", e: "🐱", c: ["arancio", "crema"], s: "gina", a: 1, d: 0.2, pa: 0.9, o: "D", f: 0.35, fr: { amore: "Lui mi ispira, non so perché" } },
-    { k: "canguro", n: "Canguro Sbadato", e: "🦘", c: ["pesca", "blu"], s: "lella", d: 0.1, pa: 1, o: "P", f: 0.25, fr: { incastrato: "Oops, ho toccato senza volere" } },
-    { k: "aquila", n: "Aquila Curiosona", e: "🦅", c: ["bianco", "oro"], s: "matt", d: 0.3, pa: 0.6, o: "MG", f: 0.7, fr: { vinta: "Visto da lassù" } },
-    { k: "bradipo", n: "Bradipo Lento", e: "🦥", c: ["salvia", "pesca"], s: "toto", d: 0.15, pa: 0.4, o: "TN", f: 0.4, fr: { ultimo: "Lento ma arrivo" } }
-  ];
-  var PG_PER = {}; PERSONAGGI.forEach(function (p) { PG_PER[p.k] = p; });
+  // 27 dic 2026: sono 150 e la lista sta nel cuore (js/cuore/personaggi.js), perché ora sono anche in classifica: il gradino sotto il nome è
+  // quello dei loro punti. Le frasi di ognuno (mai dette dal 20 dic: in «Trova la partita» solo le frasi pronte, FRASI_TROVA) sono state tolte.
+  var CPG = window.SGCuore && SGCuore.personaggi, PG_ORE = CPG ? CPG.ORE : {}, PERSONAGGI = CPG ? CPG.LISTA : [], PG_PER = CPG ? CPG.PER : {};
+  var PG_GRADO_MAX = 4;   // (solo con la classifica senza personaggi, PG_CLASSIFICA = false: mai oltre l'Eccellenza)
   var PG_LIV = { matt: "difficile", angela: "difficile", toto: "difficile", peppe: "medio", ciro: "medio", gina: "medio", rosa: "facile", lella: "facile" };
   function pgDi(g) { var b = botDi(g); return b && b.pg ? PG_PER[b.pg] || null : null; }
   function basePg(x) { return String(x || "").toLowerCase().replace(/[^a-z]/g, ""); }
@@ -16552,6 +16543,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   // il gradino di un personaggio oggi: dal personaggio e dal giorno (uguale su tutti i telefoni). Sale piano nel mese, fino al massimo del mese
   // (dalla forza, ±1 col mese), mai oltre PG_GRADO_MAX
   function gradoPg(p, ms) {
+    if (CPG && CPG.acceso()) return CPG.grado(p.k);   // 🏆 (27 dic 2026) lo stesso gradino che si legge in classifica
     var d = new Date(ms), y = d.getFullYear(), m = d.getMonth(), gm = new Date(y, m + 1, 0).getDate(), t = (d.getDate() - 1 + d.getHours() / 24) / gm;
     var R = rngBot("pg|" + p.k + "|" + y + "-" + m), top = Math.max(1, Math.min(PG_GRADO_MAX, Math.round(p.f * 4 + (R() - 0.5) * 1.4)));
     var da = Math.max(0, Math.min(top - 1, Math.floor(p.f * 2 - R() * 0.8)));
@@ -16575,6 +16567,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   // persone, dato non arrivato, funzione che non c'è): il primo gradino, come gente appena arrivata. Solo il gradino scritto: all'asta e
   // nella giornata i Bot giocano come sempre (la bravura non dipende dal gradino)
   function tettoDecimo() {
+    if (CPG && CPG.acceso()) return 9;   // (27 dic 2026: sono in classifica coi loro punti, niente tetto)
     var A = window.SGCuore && SGCuore.allenatori, d = null;
     try { d = A && A.decimo ? A.decimo("astafanta") : null; } catch (e) { d = null; }
     if (typeof d !== "number" || !(d > 0) || !A.etichetta) return 0;
@@ -16585,11 +16578,11 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     if (tetto == null) tetto = PG_GRADO_MAX;
     var u = (usati || []).map(basePg), pos = {};
     (visti || []).forEach(function (l) { (l || []).forEach(function (x, i) { if (pos[x] == null || i < pos[x]) pos[x] = i; }); });
-    var c = PERSONAGGI.filter(function (p) { return u.indexOf(basePg(p.n)) < 0; }).map(function (p) {
+    var c = (CPG ? CPG.liberi() : PERSONAGGI).filter(function (p) { return u.indexOf(basePg(p.n)) < 0; }).map(function (p) {
       var i = pos[basePg(p.n)], gr = Math.min(tetto, gradoPg(p, ms)), v = 0;
       v += inOrarioPg(p, ms) ? 0 : 60;
       if (i != null) v += i < 9 ? 100 - i : Math.max(0, 30 - i);   // (gli ultimi 3 tavoli: quasi mai; poi sempre meno)
-      v += Math.abs(gr - (gm == null ? 1 : Math.min(gm, PG_GRADO_MAX))) * 2.5 + R() * 14;   // (vicino al mio gradino, ma non sempre gli stessi)
+      v += Math.abs(gr - (gm == null ? 1 : Math.min(gm, tetto))) * 2.5 + R() * 14;   // (vicino al mio gradino, ma non sempre gli stessi)
       return { p: p, v: v, g: gr };
     }).sort(function (a, b) { return a.v - b.v; });
     var out = [];
@@ -16661,6 +16654,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     t.impostazioni = regoleTrova(t.impostazioni);
     var T = { tent: tent, finito: false, B: null, annunci: {}, tP: 0, tDec: null };
     if (!tent) { numeriTrova("tp_cerca"); numeriTrova("tp_utenti", true); }
+    if (CPG) CPG.aggiornaPresi();   // 👥 (i nomi già di una persona: quei personaggi non si siedono)
     function esci() { if (T.finito) return; T.finito = true; clearTimeout(T.tDec); if (T.B) T.B.chiudi(false); numeriTrova("tp_annulla"); t.esci(); }
     vistaTrova(t, { cerca: true, onEsci: esci, k: "cerca" });
     if (!(window.SGNet && SGNet.disponibile && SGNet.disponibile() && SGNet.bacheca) || tent >= 3) return trovaCoiBot(t, T);
@@ -17375,6 +17369,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         // (🪑 i personaggi seduti durante l'attesa: un posto libero lo prende la persona; se non ce n'è, prende quello dell'ultimo personaggio seduto)
         var nuovo = idPersona({ id: id, nome: nome, crediti: FANTA_BUDGET, kit: [], conta: { P: 0, D: 0, C: 0, A: 0 }, stelle: 0, asteVinte: 0, st: statNuove(), omino: om, pu: puOk(m.pu), al: gradoOk(m.al) }, m);
         if (st.giocatori.length >= st.trova.p) { for (var ib = st.giocatori.length - 1; ib >= 0; ib--) if (st.giocatori[ib].bot) { st.giocatori[ib] = nuovo; nuovo = null; break; } }
+        if (nuovo) for (var iu = 0; iu < st.giocatori.length; iu++) if (st.giocatori[iu].bot && basePg(st.giocatori[iu].nome) === basePg(nome)) { st.giocatori[iu] = nuovo; nuovo = null; break; }   // (27 dic: un personaggio col suo stesso nome lascia il posto alla persona)
         if (nuovo) st.giocatori.push(nuovo);
         if (st.giocatori.some(function (g) { return g.bot; })) coloriBot();   // (un personaggio non tiene mai il colore di una persona)
         bd(); scriviAnn();
@@ -17382,7 +17377,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         return;
       }
       // (S2) a partita cominciata, nei primi 2 minuti: il posto di un Bot (al prossimo calciatore)
-      var gb = st.fase !== "fine" && ora < ANN.fineBot ? st.giocatori.filter(function (g) { return g.bot && !g.prende; })[0] : null;
+      var gbL = st.fase !== "fine" && ora < ANN.fineBot ? st.giocatori.filter(function (g) { return g.bot && !g.prende; }) : [], gb = gbL.filter(function (g) { return basePg(g.nome) === basePg(nome); })[0] || gbL[0] || null;   // (prima quello col suo stesso nome)
       if (!gb) return rete.inviaA(id, { t: "pieno", a: id });
       gb.prende = { id: id, nome: nome, omino: om, pu: puOk(m.pu), al: gradoOk(m.al), m: { uid: m.uid, dev: m.dev } };
       bd(); scriviAnn();

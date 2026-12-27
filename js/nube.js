@@ -542,6 +542,14 @@
       return db.collection("pubblici").where("chiave", "==", SGNube.chiaveNome(nome)).limit(1).get()
         .then(function (q) { var d = !q.empty && q.docs[0].data(); return d && !d.cancellato ? conGettone(d) : null; });
     },
+    // (27 dic 2026) quali di questi nomi (chiavi) sono già di un profilo: solo letture, 30 nomi per ricerca (js/cuore/personaggi.js)
+    schedePerNomi: function (chiavi) {
+      if (!auth || !utente) return Promise.reject(new Error("offline"));
+      var gruppi = []; for (var i = 0; i < (chiavi || []).length; i += 30) gruppi.push(chiavi.slice(i, i + 30));
+      return Promise.all(gruppi.map(function (g) { return db.collection("pubblici").where("chiave", "in", g).get(); })).then(function (l) {
+        var out = []; l.forEach(function (s) { s.docs.forEach(function (d) { var x = d.data(); if (!x.cancellato) out.push({ nome: x.nome, chiave: x.chiave }); }); }); return out;
+      });
+    },
     // aggiunge/toglie un uid dalla MIA lista amici (solo il mio profilo)
     mettiAmico: function (uid) {
       if (!auth || !utente || !profilo) return Promise.reject(new Error("offline"));

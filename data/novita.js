@@ -9,13 +9,22 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 825,
+    v: 826,
     data: "27 dicembre 2026",
     titolo: "🖼️ Mini Asta: figurine con la cornice nuova e tagli di capelli più veri",
     descrizione: [
       "🖼️ Tutte le figurine hanno la cornice nuova: oro, argento o bronzo tutto intorno e in basso la targa scura coi colori della squadra. All'asta, nei pacchetti e nell'album.",
       "✂️ Rifatti 18 tagli di capelli: medi, rasati, sfumati, treccine, dreadlocks, cresta, afro… I calciatori somigliano di più a quelli veri, anche nelle stagioni passate.",
       "🔎 Sulle carte speciali EX adesso la scritta si legge."
+    ]
+  },
+  {
+    v: 825,
+    data: "27 dicembre 2026",
+    titolo: "😂 Le faccine adesso sono le nostre",
+    descrizione: [
+      "😎 Quattordici faccine disegnate da noi, uguali su ogni telefono: ridono, sudano, pensano e urlano nel Black Jack, nella Scopa, in Memata, nella Balla, in Parole in Codice e negli altri giochi.",
+      "🎨 Le altre arrivano nei prossimi giorni."
     ]
   },
   {
