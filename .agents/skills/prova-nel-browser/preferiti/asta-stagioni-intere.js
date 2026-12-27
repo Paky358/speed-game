@@ -1,10 +1,11 @@
 // 📅 LE STAGIONI PASSATE FINO AL PODIO (27 dic 2026, per l'apertura a tutti: il proprietario «aprire prima le stagioni passate»)
 // Le prove accendono da sole l'interruttore ANNI_A_TUTTI di js/games/asta.js (window.__SG_ANNI_A_TUTTI): lancio acceso, profili normali.
-// Uso: prova.js --porta <p> --carica preferiti/asta.js,preferiti/asta-stagioni-intere.js --prova si1,si2,si3,si4,si5 --opz '{"stagione":"2015-16"}' --veloce 3 --timeout 1500
+// Uso: prova.js --porta <p> --carica preferiti/asta.js,preferiti/asta-stagioni-intere.js --prova si1,si2,si3,si4,si5,si6 --opz '{"stagione":"2015-16"}' --veloce 3 --timeout 1500
 // si1 Online: Paky ospita quell'anno, entrano Giulia, Luca e un OSPITE nuovo (Nina); saletta (l'anno si legge), asta, scambi, giornata, podio su tutti.
 // si2 Sullo stesso telefono in 3, dalle regole (l'anno si sceglie toccandolo) al podio.
 // si3 «Gioca coi Bot» con quell'anno fino al podio: i Bot comprano tutti, quanto spendono.
 // si4 «Trova la partita» con la regola ricordata di un anno passato: si gioca sempre quest'anno, coi personaggi.
+// si6 Due amici con un anno passato toccano «Cercate altri allenatori»: quest'anno; tornati in saletta le regole sono le loro.
 // si5 Tutte le 11 stagioni sullo stesso telefono, una dietro l'altra nella stessa pagina: la carta, la figurina e la scritta dell'anno, senza errori.
 (function () {
   "use strict";
@@ -109,6 +110,23 @@
     await fino("l'asta di «Trova» non finisce", function () { return q(P, ".st-rivela") || q(P, ".st-bar-vel") || quante(P); }, 900000, function () { var b = bott(P, ".st-piede .btn", /Lo prendo a/); if (b && Math.random() < 0.3) b.click(); });
     await fino("il podio di «Trova» non arriva", function () { return quante(P); }, 900000, function () { spingi(P); }); await W.dorme(1000); await foto("Paky", "trova-podio"); err();
     return "«Trova la partita»: quest'anno, coi personaggi, fino al podio";
+  } });
+  COPIONE.aggiungi("si6", { nome: "Due amici con un anno passato cercano altri allenatori: si gioca quest'anno, e tornando in saletta le regole sono le loro", fai: async function () {
+    var ST = "2015-16", P = await W.apriTel("Paky", { x: 0, pa: true, prima: function (w) { w.__imp = { formato: "fanta", stagione: ST, compra: "big", scambi: true }; w.__trovaProva = 1; w.__botLog = w.__botLog || []; } }), C = await W.apriStanza(P, "Mini Asta Fantacalcio");
+    var G = await W.apriTel("Giulia", { hash: "gioco=astafanta&stanza=" + C, x: 185 });
+    await fino("Giulia non entra", function () { return (vm(C).giocatori || []).length === 2; }, 30000);
+    if (vm(C).stagione !== ST) no("in saletta la stagione è " + vm(C).stagione);
+    var b = null; await fino("manca «Cercate altri allenatori»", function () { return b = bott(P, "button", /Cercate altri allenatori/); }, 15000);
+    if (!/Serie A di oggi/.test((q(P, ".as-sal-trova") || {}).textContent)) no("non dice che si gioca la Serie A di oggi");
+    await foto("Paky", "gruppo-cerca"); b.click(); await fino("il gruppo non cerca", function () { return vm(C).trova; }, 10000);
+    if (vm(C).stagione) no("il gruppo cerca altri con la " + vm(C).stagione);
+    await fino("la partita non parte", function () { return vm(C).fase && vm(C).fase !== "lobby"; }, 150000);
+    await W.dorme(2500); [P, G].forEach(function (w) { if (q(w, ".as-stagione")) no("con gli sconosciuti è uscito un anno passato"); }); if (vm(C).giocatori.length !== 4) no("al tavolo sono " + vm(C).giocatori.length);
+    await fino("il podio non arriva", function () { return quante(P) && quante(G); }, 1500000, function () { spingi(P); spingi(G); });
+    await W.dorme(1500); var t0 = null; await fino("manca «Nuova partita»", function () { return t0 = bott(P, "button", /Nuova partita/); }, 20000); t0.click();
+    await fino("non si torna in saletta", function () { var v = vm(C); return v.fase === "lobby" && !v.trova; }, 20000, function () { W.clicca(P, /^(Stesse regole|Rigioca|Va bene)/); });
+    await W.dorme(1500); await foto("Paky", "gruppo-torna"); var v = P.__stFanta || {}; if (vm(C).stagione !== ST || v.compra !== "big" || !v.scambiOn) no("tornati in saletta: " + vm(C).stagione + ", " + v.compra + ", mercato " + v.scambiOn); err();
+    return "il gruppo gioca quest'anno con gli altri; in saletta di nuovo " + ST + " le buste per i big e il mercato";
   } });
   COPIONE.aggiungi("si5", { nome: "Tutte le 11 stagioni nella stessa pagina: l'asta parte e la carta è di quell'anno", fai: async function () {
     var out = [], anni = ["2015-16", "2016-17", "2017-18", "2018-19", "2019-20", "2020-21", "2021-22", "2022-23", "2023-24", "2024-25", "2025-26"];
