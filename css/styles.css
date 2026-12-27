@@ -5287,6 +5287,8 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .al-nome b{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .al-nome small{ display:flex; align-items:center; gap:5px; color:var(--o-tenue); font-size:.76rem; }
 .al-punti{ font-weight:800; font-variant-numeric:tabular-nums; color:var(--o-testo); }
+.al-pg-sw{ display:flex; align-items:center; gap:6px; margin:0 0 8px auto; padding:4px 2px; border:0; background:none; color:var(--o-tenue); font:inherit; font-size:.8rem; font-weight:700; cursor:pointer; } .al-pg-sw[hidden]{ display:none; }
+.al-pg-sw svg, .al-pg svg{ width:16px; height:16px; display:block; color:var(--o-lampone, #e0225a); } .al-pg{ display:inline-block; vertical-align:-2px; margin-left:5px; } .al-pg-sw[aria-pressed=false] svg{ opacity:.45; }
 .al-salto{ text-align:center; color:var(--o-tenue); letter-spacing:4px; }
 .al-albo{ display:flex; flex-direction:column; gap:6px; margin-bottom:14px; }
 .al-albo-t{ color:var(--o-oro-testo); font-size:.9rem; margin:4px 2px; }

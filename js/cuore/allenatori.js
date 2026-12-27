@@ -49,7 +49,7 @@
   var SCUDO_GRADI = 2;       // fino a Prima Categoria il gradino raggiunto non si perde
   var SCUDO_PARTITE = 3;     // dopo una promozione: 3 partite senza scendere
   var GIU_MESE = 2;          // a inizio mese si riparte 2 gradini più giù (per ogni mese passato)
-  var N_CLASSIFICA = 10, N_SOPRA = 150;   // solo i primi dieci più la mia riga (il proprietario, 19 dic: «i primi dieci più me, coi Bot sotto il decimo»)
+  var N_CLASSIFICA = 10, N_INTORNO = 2, N_SOPRA = 150;   // solo i primi dieci più la mia riga (il proprietario, 19 dic: «i primi dieci più me, coi Bot sotto il decimo»)
   var DECIMO_MS = 600000, N_ALBO = 3, MESI_ALBO = 6, TIENI_MS = 600000;   // (20 dic: 10 minuti, non 3: Firebase gratis dura di più)
   var MAX_PUNTI = 40, MAX_PARTITE_GIORNO = 60;   // per scartare i numeri impossibili (chi bara col telefono)
   var MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
@@ -197,21 +197,40 @@
   function classifica(gioco, M) {
     gioco = gioco || "astafanta"; M = M || meseDi(ora());
     var N = window.SGNube, k = gioco + "|" + M, c = cacheMese[k];
-    if (c && Date.now() - c.t < TIENI_MS) return Promise.resolve(c.r);
+    if (c && Date.now() - c.t < TIENI_MS) return Promise.resolve(componi(c.r, gioco, M));
     if (!N || !N.classificaCampo) return Promise.reject(new Error("offline"));
-    var L = limiti(M), campo = "al_" + gioco;
-    return N.classificaCampo(campo, N_CLASSIFICA, { min: L.min, max: L.max, valido: valido(gioco, M) }).then(function (l) {
+    var L = limiti(M), campo = "al_" + gioco, PG = cuore.personaggi;
+    var nomi = PG && gioco === "astafanta" ? Promise.race([PG.aggiornaPresi(), new Promise(function (ok) { setTimeout(ok, 2500); })]) : null;   // (i nomi già di una persona: al massimo 2,5 s)
+    var letta = N.classificaCampo(campo, N_CLASSIFICA, { min: L.min, max: L.max, valido: valido(gioco, M) }).then(function (l) {
       var righe = l.map(function (x) { return riga(x, gioco, M); }).filter(Boolean), mia = null, pos = null;
       righe.forEach(function (r, i) { if (r.io && !mia) { mia = r; pos = i + 1; } });
       var st = stato(gioco);
-      if (mia || !st.n) return { righe: righe, mio: mia, pos: pos, oltre: false };
+      if (!mia && !st.n) return { righe: righe, mio: null, pos: null, oltre: false };
+      // (27 dic 2026) chi sta subito sotto di me: due persone bastano (N_INTORNO)
+      var sotto = N.classificaCampo(campo, N_INTORNO + 1, { min: L.min, max: numMese(M) * 100000 + (mia ? mia.p : st.p), pagine: 1, valido: valido(gioco, M) }).then(function (s) { return s.map(function (x) { return riga(x, gioco, M); }).filter(Boolean); }, function () { return []; });
+      if (mia) return sotto.then(function (s) { return { righe: righe, mio: mia, pos: pos, oltre: false, sotto: s }; });
       // sono più giù dei primi: quanti ho davanti (al massimo N_SOPRA letture)
       var mioN = numMese(M) * 100000 + st.p, P = profilo();
       mia = { nome: P ? P.nome : "Tu", gettone: P && P.gettone, omino: P && P.omino, p: st.p, g: gradoDi(st.p), n: st.n, io: true };
       return N.classificaCampo(campo, N_SOPRA, { sopra: mioN, max: L.max, pagine: 1, valido: valido(gioco, M) }).then(function (s) {
-        var oltre = s.length >= N_SOPRA; return { righe: righe, mio: mia, pos: oltre ? null : s.length + 1, oltre: oltre };
+        var oltre = s.length >= N_SOPRA; return sotto.then(function (d) { return { righe: righe, mio: mia, pos: oltre ? null : s.length + 1, oltre: oltre, sopra: s.map(function (x) { return riga(x, gioco, M); }).filter(Boolean), sotto: d }; });
       }, function () { return { righe: righe, mio: mia, pos: null, oltre: false }; });
     }).then(function (r) { cacheMese[k] = { t: Date.now(), r: r }; segnaDecimo(gioco, M, r); return r; });
+    return Promise.all([letta, nomi]).then(function (x) { return componi(x[0], gioco, M); });
+  }
+  // 👥 (27 dic 2026) la classifica che si vede: le persone lette (r) più i personaggi di «Trova la partita» (js/cuore/personaggi.js), in ordine
+  // di punti → { righe: i primi dieci, mio, pos, oltre, intorno: [{ r, pos }] = la mia riga con chi mi sta intorno, se sono fuori dai dieci }
+  function componi(r, gioco, M) {
+    var visti = {}, veri = [];
+    [r.righe, r.sopra, r.mio ? [r.mio] : [], r.sotto].forEach(function (l) { (l || []).forEach(function (x) { var k = x.io ? "io" : x.uid || x.nome; if (!visti[k]) { visti[k] = 1; veri.push(x); } }); });
+    var PG = cuore.personaggi, pg = PG && gioco === "astafanta" && M === meseDi(ora()) ? PG.inClassifica(veri) : [];
+    var tutti = veri.concat(pg).map(function (x, i) { return { x: x, i: i }; }).sort(function (a, b) { return b.x.p - a.x.p || (b.x.io ? 1 : 0) - (a.x.io ? 1 : 0) || a.i - b.i; }).map(function (y) { return y.x; });
+    var out = { righe: tutti.slice(0, N_CLASSIFICA), mio: r.mio, pos: null, oltre: r.oltre, intorno: [] }, io = tutti.map(function (x) { return !!x.io; }).indexOf(true);
+    if (!r.mio) return out;
+    if (r.oltre || (r.pos == null && io >= N_CLASSIFICA)) { out.intorno = [{ r: r.mio, pos: null }]; return out; }   // (oltre 150 persone davanti, o la conta non è arrivata)
+    out.pos = io + 1;
+    if (io >= N_CLASSIFICA) for (var i = Math.max(N_CLASSIFICA, io - N_INTORNO); i <= Math.min(tutti.length - 1, io + N_INTORNO); i++) out.intorno.push({ r: tutti[i], pos: i + 1 });
+    return out;
   }
   // i punti del decimo di questo mese (un numero), o null se in classifica ci sono meno di dieci persone o il dato non c'è ancora.
   // Non aspetta mai: dà quello che c'è in memoria (anche dal giro di prima dell'app) e, se è vecchio, lo rinfresca dietro le quinte.
@@ -320,11 +339,12 @@
     return r;
   }
   function rigaClassifica(r, pos) {
-    var med = pos === 1 ? "🥇" : pos === 2 ? "🥈" : pos === 3 ? "🥉" : pos ? pos + "°" : "–";
+    var med = pos === 1 ? "🥇" : pos === 2 ? "🥈" : pos === 3 ? "🥉" : pos ? pos + "°" : "–", nome = el("b", { text: r.io ? r.nome + " (tu)" : r.nome }), sg = r.pg && cuore.personaggi.segno();
+    if (sg) nome.appendChild(sg);   // (il segno accanto ai personaggi: solo IL PAPPONE)
     return el("div", { class: "al-riga" + (r.io ? " io" : "") + (pos && pos <= 3 ? " podio p" + pos : "") }, [
       el("span", { class: "al-pos" + (pos >= 100 ? " c3" : pos >= 10 ? " c2" : ""), text: med }),
       faccina(r),
-      el("span", { class: "al-nome" }, [ el("b", { text: r.io ? r.nome + " (tu)" : r.nome }), el("small", {}, [ stemma(r.g, "mini"), el("span", { text: GRADI[r.g].nome }) ]) ]),
+      el("span", { class: "al-nome" }, [ nome, el("small", {}, [ stemma(r.g, "mini"), el("span", { text: GRADI[r.g].nome }) ]) ]),
       el("span", { class: "al-punti", text: cifre(r.p) })
     ]);
   }
@@ -343,10 +363,11 @@
     c.appendChild(scala(m.g));
     var corpo = el("div", { class: "al-corpo" });
     c.appendChild(cuore.scelteClassifica([["mese", "📅 " + cap(nomeMese(M))], ["sempre", "♾️ Di sempre"], ["gradini", "🪜 I gradini"]], "mese", apri));
+    var scelta = "mese", cmd = gioco === "astafanta" && cuore.personaggi ? cuore.personaggi.comando(function () { apri(scelta); }) : null; if (cmd) c.appendChild(cmd);   // (solo IL PAPPONE)
     c.appendChild(corpo);
     function nota(t, cls) { return el("p", { class: cls || "modulo-nota al-nota", text: t }); }
     function apri(voce) {
-      var mioGiro = ++giro;
+      var mioGiro = ++giro; scelta = voce; if (cmd) cmd.hidden = voce !== "mese";
       function metti(l) { if (!qui() || mioGiro !== giro) return false; svuota(corpo); corpo.classList.remove("cl-carica"); l.forEach(function (n) { corpo.appendChild(n); }); return true; }
       if (voce === "gradini") { metti([ spiegaGradini(m.g) ]); return; }
       if (corpo.firstChild) corpo.classList.add("cl-carica"); else corpo.appendChild(nota("Carico la classifica…"));
@@ -364,11 +385,11 @@
       classifica(gioco, M).then(function (r) {
         if (!r.righe.length && !r.mio) { metti([ el("p", { class: "al-vuota" }, [ "Nessuno in classifica questo mese: la prima partita online ti mette in cima." ]), fine ]); return; }
         var lista = el("div", { class: "al-lista" });   // la lista per tutti, niente podio (il proprietario, 19 dic)
-        r.righe.slice(0, 10).forEach(function (x, i) { lista.appendChild(rigaClassifica(x, i + 1)); });   // solo i primi dieci (19 dic)
-        if (r.mio && !(r.pos && r.pos <= 10 && r.righe.slice(0, 10).some(function (x) { return x.io; }))) {   // e sotto, staccata, la mia riga
-          lista.appendChild(el("div", { class: "al-salto", text: "⋯" }));
-          var rm = rigaClassifica(r.mio, r.pos); if (r.oltre) rm.querySelector(".al-pos").textContent = N_SOPRA + "+"; lista.appendChild(rm);
-        }
+        r.righe.forEach(function (x, i) { lista.appendChild(rigaClassifica(x, i + 1)); });   // solo i primi dieci (19 dic)
+        r.intorno.forEach(function (y, i) {   // e sotto, staccata, la mia riga con chi mi sta intorno (27 dic: due sopra e due sotto)
+          if (!i && y.pos !== r.righe.length + 1) lista.appendChild(el("div", { class: "al-salto", text: "⋯" }));
+          var n = rigaClassifica(y.r, y.pos); if (r.oltre) n.querySelector(".al-pos").textContent = N_SOPRA + "+"; lista.appendChild(n);
+        });
         metti([ lista, fine ]);
         var mp = c.querySelector(".al-mio-punti");   // il mio posto anche nel riquadro grande (senza scorrere fino in fondo)
         if (mp && r.mio) mp.textContent = cifre(r.mio.p) + " punti · " + (r.pos ? r.pos + "° del mese" : r.oltre ? "oltre il " + N_SOPRA + "° posto" : cifre(r.mio.n) + " partite");
