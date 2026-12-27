@@ -7915,7 +7915,9 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     if (capo) {
       var b = R.el("button", { class: "btn st-pag-av", text: "Avanti ▶ (" + resta + ")", onclick: function () { avanti(true); } });
       nodo.appendChild(b);
-      (function conta() { R.timer.push(setTimeout(function () { if (fatto || mio !== R.passoTok || !vivoRivela(R)) return; resta--; b.textContent = "Avanti ▶ (" + resta + ")"; if (resta <= 0) avanti(true); else conta(); }, 1000)); })();
+      (function conta() { R.timer.push(setTimeout(function () { if (fatto || mio !== R.passoTok || !vivoRivela(R)) return; resta--;
+        if (R.opz.cron && !guidoIo(R)) { fatto = true; R.passoTok++; if (b.parentNode) b.parentNode.removeChild(b); return passoCapo(R, nodo, quale, n, Math.max(5, resta), vai, minimo, ultimaPag); }   // (adesso guida un altro: si va avanti con lui)
+        b.textContent = "Avanti ▶ (" + resta + ")"; if (resta <= 0) avanti(true); else conta(); }, 1000)); })();
       return;
     }
     var minimoMs = Math.max(1500, minimo || 0), gia = ((R.opz.passi || {})[quale] || 0) >= n;   // (gia: lui è già più avanti)
@@ -7930,7 +7932,8 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         w.textContent = "▶ Si va avanti tra " + Math.max(1, Math.ceil((minimoMs - letto) / 1000)) + "…"; return guarda();
       }
       if (ora > visto) { visto = ora; resta = secondi + 10; ultimo = Date.now(); w.textContent = "⏳ Aspettiamo " + chi + "…" + contaUguale(resta); }   // (lui c'è e sta sfogliando: il conto riparte)
-      if ((R.opz.passi || {}).libero) { fatto = true; R.passoTok++; if (w.parentNode) w.parentNode.removeChild(w); return passoCapo(R, nodo, quale, n, secondi, vai); }   // (non guida più lui: «Avanti ▶» mio)
+      if (guidoIo(R)) { fatto = true; R.passoTok++; if (w.parentNode) w.parentNode.removeChild(w); return passoCapo(R, nodo, quale, n, Math.min(secondi, Math.max(5, resta - 10)), vai, minimo, ultimaPag); }   // (non guida più lui, o il tavolo adesso lo tengo io: «Avanti ▶» mio, col tempo che restava)
+      chi = R.opz.nomeCapo || chi;   // (il tavolo è passato a un altro: si aspetta lui)
       if (Date.now() - ultimo >= 1000) { ultimo += 1000; resta--; w.textContent = "⏳ Aspettiamo " + chi + "…" + contaUguale(resta); if (resta <= 0) return avanti(false); }
       guarda();
     }, 250)); })();
@@ -17184,7 +17187,8 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       if (f === "asta") return prossima();
       if (f === "fine" && st.serieA) {
         st.passi = st.passi || {}; st.nomeCapo = nomeDi(st, IO);
-        if (!st.cron) st.passi.libero = 1;   // (una partita di prima, senza piano: rivedo la giornata da capo e gli amici non mi aspettano; col piano si riprende tutti insieme)
+        if (st.cron) delete st.passi.libero;   // (27 dic 2026: adesso le pagelle le guido io)
+        else st.passi.libero = 1;   // (una partita di prima, senza piano: rivedo la giornata da capo e gli amici non mi aspettano; col piano si riprende tutti insieme)
       }
       bd();   // (la classifica: si resta lì)
     }
@@ -17636,10 +17640,13 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       },
       onVel: function (v) { if (!st.cron) return; aggiungiVel(st.cron, Date.now() + ANTICIPO_PASSO, v); invia(); },   // ⏩ vale per tutti
       onSalta: function () { if (!st.cron) return null; if (!st.cron.salta) { st.cron.salta = Date.now() + ANTICIPO_PASSO; invia(); } return st.cron.salta; },   // ⏭ le rose: si salta tutti insieme
-      onEsci: function (poi) { if (st.fase === "fine" && st.serieA) { st.passi = st.passi || {}; st.passi.libero = 1; invia(); }   // (gli amici non mi aspettano più nelle pagelle)
+      onEsci: function (poi) {
         escoDaTrova(vmFanta(st), IO);
         if (st.trova) { clearTimeout(ANN.tParti); clearTimeout(ANN.tSub); chiudiAnn(); dimenticaRientro(st.codice); }   // 🔎 (esco a metà: conto ultimo)
         var passato = passaTrova();   // 🔎 (20 dic 2026) la partita continua: il tavolo passa a un altro telefono
+        // (gli amici non mi aspettano più nelle pagelle; se il tavolo passa a un altro le guida lui. 27 dic 2026: il segno partiva sempre e restava
+        // acceso, così ognuno andava avanti per conto suo e uno arrivava al podio anche 80 secondi dopo)
+        if (!passato && st.fase === "fine" && st.serieA) { st.passi = st.passi || {}; st.passi.libero = 1; invia(); }
         stopTo(); clearTimeout(tAttesi); BP.ferma(); if (t.ricorda) t.ricorda(null); if (t.ricordaSola) t.ricordaSola(null); TM.smetti(); cb._uscito = true; fermaTutto();
         if (passato) { st.morto = true; PONTE = null; } else rete.chiudi();   // (passato: sono già uscito come se fossi sparito, senza chiudere la stanza)
         if (typeof poi === "function") poi(); else t.esci(); },
