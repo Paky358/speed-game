@@ -10,6 +10,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 841,
+    data: "28 dicembre 2026",
+    titolo: "📜 La Linea del Tempo: online le mosse giuste contano sempre",
+    descrizione: [
+      "✅ Se la connessione saltava proprio mentre mettevi la carta, poteva uscire «Tempo scaduto!» e niente punti anche se il posto era giusto. Ora la mossa viene rimandata finché non arriva.",
+      "⏱️ Vale anche la carta messa all'ultimo secondo.",
+      "👑 Se chi ospita esce subito dopo un risultato, i punti appena presi restano. E chi ha rubato una carta e poi esce non perde la sua scelta."
+    ]
+  },
+  {
     v: 839,
     data: "27 dicembre 2026",
     titolo: "🃏 Mini Asta del Fanta: la stagione si sceglie coi suoi campioni",
