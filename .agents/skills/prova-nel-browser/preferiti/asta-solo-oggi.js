@@ -57,7 +57,7 @@
           var chip = [].filter.call(w.document.querySelectorAll(".modo-chip"), function (b) { return vis(b) && /^(Oggi|20\d\d-\d\d)$/.test((b.querySelector(".mt") || {}).textContent || ""); }); if (chip.length !== 12) no(et + ", " + V[0] + ": gli anni sono " + chip.length);
           await foto(nm, "aperte-" + [L, K[0], V[0]].join("-"));
           chip.forEach(function (b) { var r = b.getBoundingClientRect(), m = b.querySelector(".mt"), s = b.closest(".pp-corpo, .schermata, body"), g = parseFloat(w.getComputedStyle(m).fontSize); var su = w.document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2); if (!su || !b.contains(su)) no(et + ", " + V[0] + ": «" + m.textContent + "» è coperto"); if (r.top < 0 || r.bottom > H - 60 || r.left < 0 || r.right > L) no(et + ", " + V[0] + ": «" + m.textContent + "» non è in vista (" + Math.round(r.top) + "-" + Math.round(r.bottom) + ")"); if (m.scrollWidth > m.clientWidth + 1) no(et + ": «" + m.textContent + "» tagliato"); if (g > 18) no(et + ": scritte da " + g); });
-          var c15 = chip[11]; c15.click(); await W.dorme(300); if (!/attiva/.test(c15.className) || !/Higuaín record/.test(w.document.body.textContent)) no(et + ", " + V[0] + ": toccato il 2015-16 non si accende"); await foto(nm, "aperte-" + [L, K[0], V[0], "toccato"].join("-"));
+          var c15 = chip[11]; c15.click(); await W.dorme(300); if (!/attiva/.test(c15.className) || !/36 gol di Higuaín/.test(w.document.body.textContent)) no(et + ", " + V[0] + ": toccato il 2015-16 non si accende"); await foto(nm, "aperte-" + [L, K[0], V[0], "toccato"].join("-"));
           chip[0].click(); await W.dorme(100);
         }
         if (!aperte) await foto(nm, [L, K[0], V[0]].join("-"));
@@ -73,6 +73,39 @@
   function chiuse(si) { if (si) W.__SG_ANNI_A_TUTTI = false; else delete W.__SG_ANNI_A_TUTTI; }
   COPIONE.aggiungi("so1", { nome: "Mini Asta, interruttore spento: chi vede la scelta dell'anno", fai: function () { return giro(false); } });
   COPIONE.aggiungi("so4", { nome: "Mini Asta, stagioni aperte a tutti: la scelta dell'anno la vede anche un ospite, senza scorrere", fai: function () { return giro(true); } });
+  // so5 (27 dic 2026) La scelta della stagione con le tre figurine, sullo stesso telefono a 360x640: ogni anno prende il dito per almeno 44 px, la fascia dice
+  //     l'anno, la riga e i tre campioni giusti; cambiando anno la fascia non resta mai vuota e non cambia misura, e il resto della schermata non si tocca; una
+  //     foto che non arriva lascia anno e riga. La scelta va nelle regole e resta segnata.
+  COPIONE.aggiungi("so5", { nome: "Mini Asta: la fascia con le tre figurine di ogni stagione", fai: async function () { chiuse(false);
+    var L = 360, H = 640, w = await apri("Anna", true, "profilo", L, H); await tessera(w); if (!W.clicca(w, /Su questo telefono/, ".modo-grande")) no("manca il modo"); 
+    var d = w.document, F = await W.aspetta(function () { return d.querySelector(".pp-regole .as-annata"); }, 15000); if (!F) no("niente fascia");
+    var chip = [].slice.call(d.querySelectorAll(".as-anni > .modo-chip")); if (chip.length !== 12) no("gli anni sono " + chip.length);
+    F.scrollIntoView({ block: "center" }); await W.dorme(400);
+    function src() { var i = F.querySelector("img"); return i && i.complete && i.naturalWidth ? (/asta-stagioni\/([^.]+)\./.exec(i.src) || [])[1] : null; }
+    if (!await W.aspetta(function () { return src() === "oggi"; }, 8000)) no("su Oggi non ci sono le figurine di oggi: " + src());
+    await W.dorme(4000);   // (le altre foto arrivano da sole, una alla volta)
+    var minimo = 99;
+    chip.forEach(function (b) { var r = b.getBoundingClientRect(), x = (r.left + r.right) / 2, n = 0; for (var y = Math.floor(r.top) - 20; y < r.bottom + 20; y++) { var e = d.elementFromPoint(x, y); if (e && b.contains(e)) n++; } minimo = Math.min(minimo, n); });
+    if (minimo < 44) no("un anno prende il dito solo per " + minimo + " px");
+    var h0 = F.offsetHeight, vuota = 0, altro = [], box = F.closest(".pp-regole");
+    var oss = new w.MutationObserver(function (l) { l.forEach(function (m) { if (!F.contains(m.target) && m.target.closest && !m.target.closest(".as-anni")) altro.push(m.target.className); }); if (!F.querySelector("img")) vuota++; }); oss.observe(box, { subtree: true, childList: true, attributes: true, characterData: true });
+    var alte = {};
+    for (var g = 0; g < 2; g++) for (var i = 11; i >= 0; i--) {
+      chip[i].click(); await W.dorme(60); var an = chip[i].textContent, k = an === "Oggi" ? "oggi" : an, dice = F.querySelector("b").textContent, riga = F.querySelector(".as-ann-dice span");
+      if (src() !== k || dice !== (k === "oggi" ? "2026-27" : k) || !riga.textContent) no(an + ": la fascia dice " + dice + ", foto " + src());
+      if (F.offsetHeight !== h0) no(an + ": la fascia cambia misura, " + F.offsetHeight + " invece di " + h0); if (riga.offsetHeight > 56 || riga.scrollWidth > riga.clientWidth + 1) no(an + ": la riga non ci sta (" + riga.offsetHeight + ")");
+      if (chip.filter(function (b) { return /attiva/.test(b.className); }).length !== 1 || !/attiva/.test(chip[i].className)) no(an + " non è l'unico acceso"); alte[Math.round(riga.offsetHeight)] = 1;
+    }
+    oss.disconnect(); if (vuota) no("cambiando anno la fascia resta vuota " + vuota + " volte"); if (altro.length) no("cambiando anno si tocca altro: " + altro.slice(0, 3));
+    // una foto che non arriva
+    var V = w.Image; w = await apri("Rita", true, "profilo", L, H); await tessera(w); await W.dorme(500);
+    var VI = w.Image; w.Image = function () { var im = new VI(), ds = Object.getOwnPropertyDescriptor(w.HTMLImageElement.prototype, "src"); Object.defineProperty(im, "src", { set: function (u) { ds.set.call(im, /asta-stagioni\/2018/.test(u) ? "carte/asta-stagioni/non-ce.webp" : u); }, get: function () { return ds.get.call(im); } }); return im; };
+    W.clicca(w, /Su questo telefono/, ".modo-grande"); F = await W.aspetta(function () { return w.document.querySelector(".pp-regole .as-annata"); }, 15000); await W.dorme(2500);
+    var c18 = [].filter.call(w.document.querySelectorAll(".as-anni > .modo-chip"), function (b) { return b.textContent === "2018-19"; })[0]; c18.click(); await W.dorme(700);
+    if (F.querySelector("img") || F.querySelector("b").textContent !== "2018-19" || !/Cristiano Ronaldo/.test(F.textContent)) no("senza la foto del 2018-19: «" + F.textContent + "», foto " + !!F.querySelector("img"));
+    if ((w.__err || []).length) no(w.__err[0]); chiudi();
+    return "12 anni, ognuno prende il dito per almeno " + minimo + " px; fascia alta " + h0 + " px sempre, mai vuota; senza foto restano anno e riga";
+  } });
   async function stanza(P) {
     await tessera(P); if (!W.clicca(P, /apro io|Con gli amici/, ".modo-grande")) no("niente online"); await W.dorme(500); W.clicca(P, /Apri la stanza/);
     var c = await W.aspetta(function () { var b = P.document.querySelector(".sl-cod b"); return b && /^[A-Z0-9]{4}$/.test(b.textContent) ? b.textContent : null; }, 25000); if (!c) no("la stanza non si apre"); return c;
