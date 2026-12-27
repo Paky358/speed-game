@@ -317,11 +317,18 @@
   //       e «Metti una password» in cima al profilo finché la password non c'è; la riga sopra il menu della home quando arriva un
   //       trofeo o un pacchetto (al massimo una volta al giorno, dopo gli avvisi dei trofei, mai fuori dalla home); con la password
   //       niente pallino né promemoria; la prima volta anche dopo 3 partite.
+  // (27 dic 2026) dal 21 dic chi arriva gioca da ospite: il profilo SENZA password non nasce più, ce l'ha solo chi era entrato prima. Lo si rifà qui
+  async function comePrima(w, nome) {
+    var a = {}; a[String(nome).trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")] = "casuale-lunga-1"; w.localStorage.setItem("sg-accesso-auto", JSON.stringify(a));
+    await w.SGNube.crea(nome, "casuale-lunga-1", "🙂"); await W.dorme(300); w.localStorage.removeItem("sg-pw-promemoria"); w.localStorage.removeItem("sg-pw-conti");
+    w.SGCuore.schermataHome(); await W.dorme(300); if (!w.SGCuore.senzaPassword()) no("il profilo senza password non si riesce a rifare");
+  }
   COPIONE.aggiungi("gt14", { nome: "Il promemoria della password: pallino sul Profilo, in cima al profilo, la riga con trofei e pacchetti (una volta al giorno)", fai: async function () {
     var P = await W.apriTel("Pw", { x: 0, profilo: false }), statPrima = W.__statFinte, pk = 0;
     if (!await W.aspetta(function () { return ing(P); }, 8000)) no("non si apre l'ingresso");
     var nome = nomeIng(P); W.clicca(P, /Gioca/, ".bp-gioca");
     if (!await W.aspetta(function () { return home(P) && P.document.querySelector(".menu-sotto"); }, 8000)) no("non arriva la home");
+    await comePrima(P, nome);
     var C = P.SGCuore, d = function () { return P.document; }, riga = function () { return d().querySelector(".pw-ricorda"); };
     var pall = function () { return d().querySelector(".menu-sotto .ms-io .pallino-pw"); };
     if (!pall()) no("senza password non c'è il pallino sul «Profilo»");
@@ -344,6 +351,7 @@
     if (riga()) no("la riga esce mentre ci sono gli avvisi dei trofei");
     occupato = false;
     if (!await W.aspetta(riga, 4000)) no("finiti gli avvisi dei trofei la riga non arriva");
+    await W.dorme(600);   // (la riga sale in 0,3 s: si misura da ferma)
     var t = riga().textContent, r = riga().getBoundingClientRect(), m = d().querySelector(".menu-sotto").getBoundingClientRect();
     if (!/Hai 2 trofei: metti una password così non li perdi/.test(t)) no("il testo della riga: «" + t + "»");
     if (!/Mettila ora/.test(t) || !/Dopo/.test(t)) no("mancano «Mettila ora» o «Dopo»: «" + t + "»");
@@ -385,6 +393,7 @@
     if (!await W.aspetta(function () { return ing(Q); }, 8000)) no("Pw3: non si apre l'ingresso");
     W.clicca(Q, /Gioca/, ".bp-gioca");
     if (!await W.aspetta(function () { return home(Q) && Q.document.querySelector(".menu-sotto"); }, 8000)) no("Pw3: non arriva la home");
+    await comePrima(Q, "Lince Vecchia");
     Q.SGCuore.totaliGiocato = function () { return { p: 3, t: 600 }; };
     Q.SGCuore.schermataHome();
     if (!await W.aspetta(function () { return Q.document.querySelector(".pw-ricorda"); }, 4000)) no("dopo 3 partite la prima riga non arriva");
