@@ -395,7 +395,7 @@
     await AL.partita({ gioco: "astafanta", id: "A" + (++k), posto: 1, posti: 2, attesa: 0 }); await W.dorme(2800);
     var tx = (w.document.querySelector(".al-es-box") || {}).textContent || ""; if (!/Classifica allenatori · 1° posto/.test(tx) || /amici/i.test(tx)) no("lo svelamento: «" + tx + "»");
     await W.scatta("Padrone8", "punti-svelamento"); w.document.querySelector(".al-es-chiudi").click(); await W.dorme(400);
-    AL.pagina("gradini"); await W.dorme(500); tx = T(w);
+    AL.pagina(); await W.dorme(500); [].slice.call(w.document.querySelectorAll(".cl-allenatori > .cl-sw button"))[2].click(); await W.dorme(300); tx = T(w);   // (dal 22 dic la spiegazione è la terza scelta della pagina)
     if (!/Vale ogni partita online/.test(tx) || !/perde punti solo l'ultimo/.test(tx) || /prime 5|almeno 3|fino alla Serie D/.test(tx)) no("la spiegazione dei gradini: «" + tx.slice(0, 600) + "»");
     await W.scatta("Padrone8", "punti-gradini"); if (errori(w).length) no("errori: " + errori(w).join(" | "));
     return "ok: la scala da 2 a 6 posti, solo l'ultimo perde, nessun limite al giorno né tetto, svelamento e gradini senza la regola vecchia";

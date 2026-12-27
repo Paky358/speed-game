@@ -1,6 +1,6 @@
 // 👥 I personaggi della Mini Asta in classifica (27 dic 2026): js/cuore/personaggi.js, js/cuore/allenatori.js (componi), js/games/asta.js.
 //   prova.js --porta <porta> --carica personaggi/prove.js --prova pg1,pg2,pg3,pg4,pg5,pg6,pg7,pg8 --rifai
-// pg1: 35 giorni ora per ora: ogni salto è quello di UNA partita (puntiPer), al massimo 4 al giorno, a inizio mese due gradini più giù; un altro
+// pg1: 35 giorni ora per ora: ogni salto è quello di UNA partita (puntiPer), al massimo 5 in un giorno (4 più una dopo la mezzanotte di prima), a inizio mese due gradini più giù; un altro
 //      telefono che calcola tutto in un colpo dà gli stessi numeri; i record sempre tra la settimana scorsa e questa.
 // pg2: la pagina vista da Giulia (persone e personaggi in ordine, nessun segno, chi le sta intorno) e da IL PAPPONE (il comando, il segno). Foto.
 // pg3: una persona con lo stesso nome di un personaggio: il personaggio sparisce. pg4: i record con la formazione. pg5: il gradino al tavolo di
@@ -50,7 +50,7 @@
       prima = JSON.parse(JSON.stringify(ora));
     }
     var u = w2.SGCuore.personaggi.stati(ORA + 35 * 864e5); k.forEach(function (x) { if (u[x].p !== prima[x].p || u[x].n !== prima[x].n) no(x + ": due telefoni diversi " + u[x].p + " / " + prima[x].p); });
-    if (maxG > 4) no("in un giorno " + maxG + " partite");
+    if (maxG > 5) no("in un giorno " + maxG + " partite");   // (4 dal mattino a notte: quella dopo mezzanotte conta nel giorno dopo)
     if (errori(w).length) no("errori: " + errori(w).join(" | "));
     return "ok: " + salti + " partite in 35 giorni, " + cambi + " cambi di mese, al massimo " + maxG + " al giorno, due telefoni uguali";
   } });
@@ -123,7 +123,7 @@
   async function seduti(w, n) { var P = w.SGCuore.personaggi, b = [], fine = Date.now() + 50000; while (Date.now() < fine) { var l = posti(w); if (l.length >= b.length && l.length) b = l; if (b.filter(function (x) { return P.eNome(x.nome) && x.grado; }).length >= n) break; if (b.length && !l.length) break; await W.dorme(60); } return b; }
   COPIONE.aggiungi("pg5", { nome: "Al tavolo: il gradino sotto il nome è quello della classifica", fai: async function () {
     W.BR.pubblici = {}; var visti = {}, gia = [], giri = 0, w;
-    while (Object.keys(visti).length < 20 && giri < 12) {
+    while (Object.keys(visti).length < 20 && giri < 20) {
       if (giri) document.getElementById("tel-G" + giri).remove();   // (ogni tavolo un telefono nuovo: quello di prima rientrerebbe nella sua partita)
       giri++; w = await apri("G" + giri, null, 0, function (x) { x.__trovaProva = 1; x.localStorage.setItem("sg_tp_visti", JSON.stringify(gia)); });
       var P = w.SGCuore.personaggi, Al = w.SGCuore.allenatori; await cerca(w);
