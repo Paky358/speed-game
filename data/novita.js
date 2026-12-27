@@ -10,6 +10,14 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 838,
+    data: "27 dicembre 2026",
+    titolo: "🏁 Trova la partita: tutti al podio insieme",
+    descrizione: [
+      "⚽ Se chi teneva il tavolo usciva durante la giornata, qualcuno poteva arrivare al podio anche più di un minuto dopo gli altri. Ora le pagelle vanno avanti insieme per tutti."
+    ]
+  },
+  {
     v: 837,
     data: "27 dicembre 2026",
     titolo: "🔤 Mini Asta del Fanta: «gol della Sampdoria», non «del Sampdoria»",
