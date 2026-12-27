@@ -10,6 +10,23 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 839,
+    data: "27 dicembre 2026",
+    titolo: "🃏 Mini Asta del Fanta: la stagione si sceglie coi suoi campioni",
+    descrizione: [
+      "🃏 Nelle regole tocchi un anno e compaiono le figurine di tre campioni di quel campionato, con una riga che lo racconta: Higuaín e i suoi 36 gol, il primo anno di Cristiano Ronaldo alla Juve, lo scudetto di Osimhen.",
+      "📅 Vale sullo stesso telefono, contro i Bot e online con gli amici."
+    ]
+  },
+  {
+    v: 838,
+    data: "27 dicembre 2026",
+    titolo: "🏁 Trova la partita: tutti al podio insieme",
+    descrizione: [
+      "⚽ Se chi teneva il tavolo usciva durante la giornata, qualcuno poteva arrivare al podio anche più di un minuto dopo gli altri. Ora le pagelle vanno avanti insieme per tutti."
+    ]
+  },
+  {
     v: 837,
     data: "27 dicembre 2026",
     titolo: "🔤 Mini Asta del Fanta: «gol della Sampdoria», non «del Sampdoria»",

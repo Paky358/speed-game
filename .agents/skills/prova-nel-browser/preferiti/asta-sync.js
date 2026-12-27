@@ -157,7 +157,7 @@
       W.BR.ritardo = 300;
       var o = await telefoni({ formato: "fanta" }, NOMI), P = o.P, C = o.C;
       function misura(nome, w, h) { var f = document.getElementById("tel-" + nome), win = W.finestra(nome); f.style.width = w + "px"; f.style.height = h + "px"; win.dispatchEvent(new win.Event("resize")); }
-      misura("Paky", 360, 900); misura("Giulia", 340, 430);   // (16 nov 2026: dal 15 nov le pagelle prendono tutta l'altezza e in 360x560 stavano tutte in una pagina: il telefono di Giulia è più basso)
+      misura("Paky", 360, 900); misura("Giulia", 340, 330);   // (27 dic 2026: da 430 a 330, a 430 ormai ci stavano in una pagina; 16 nov 2026: dal 15 nov le pagelle prendono tutta l'altezza e in 360x560 stavano tutte in una pagina: il telefono di Giulia è più basso)
       await astaVeloce(P, C);
       var G = W.finestra("Giulia"), pagG = 0, pagP = 0, fino = Date.now() + 240000;
       while (Date.now() < fino) {

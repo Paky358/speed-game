@@ -363,3 +363,10 @@ Visti giocando da ospite dall'ingresso al podio: solo difetti chiari, niente sce
   a…» (stessa riga e stessa misura). Solo a chi non ha mai finito un'asta (statistiche del profilo o dell'ospite) e non ha ancora comprato nessuno.
 - **«Tu»** (`.st-gio-tu`): una targhetta sul bordo del proprio riquadro nella giornata, sopra lo spazio dei nomi.
 - **«8 min»** nella tessera di Trova la partita (misurati: 7-8 minuti fino al podio); la durata del gioco in alto è «8-15 min» (con gli amici si va fino a 15).
+
+## 🏁 Tutti al podio insieme anche se chi tiene il tavolo esce nella giornata (27 dic 2026, il Cervello: «nessuna schermata deve restare ferma»)
+- **La causa**: chi usciva diceva a tutti «non guido più le pagelle» (`passi.libero`) anche quando il tavolo passava a un altro, e il segno restava acceso: ognuno
+  sfogliava le pagelle col suo conto e uno arrivava al podio circa 80 secondi dopo l'altro.
+- **Ora** il segno parte solo se il tavolo non passa a nessuno; chi prende il tavolo lo spegne e guida lui (ha subito «Avanti ▶», col tempo che restava), gli altri
+  leggono «Aspettiamo» col SUO nome e girano pagina con lui (`passoCapo`, `onEsci` e la ripresa in asta.js).
+- Prova: scenario `tp` di D:/SG-trova-partita/strumenti/trova.js con chi tiene il tavolo che esce a giornata cominciata; si confrontano i secondi dei podi.

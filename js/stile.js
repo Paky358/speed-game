@@ -93,6 +93,12 @@
     etichetta: '<path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1 1 0 0 1 0 1.4l-7.3 7.3a1 1 0 0 1-1.4 0z"/><circle cx="8" cy="8" r="1.4"/>',
     quadro: '<rect x="3.5" y="5" width="17" height="14" rx="1.8"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17.5 5-5 3.5 3.5 2.5-2.5 4.5 4.5"/>',
   };
+  D.calendario = '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4"/>';
+  D.regoli = '<path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2.4"/><circle cx="8.5" cy="17" r="2.4"/>';   // («Altre regole»: l'ingranaggio così piccolo sembrava un sole)
+  D.pallone = '<circle cx="12" cy="12" r="8.5"/><path d="m12 8.2 3.6 2.6-1.4 4.3H9.8l-1.4-4.3zM12 8.2V3.5M15.6 10.8l4.5-1.5M14.2 15.1l2.8 3.8M9.8 15.1 7 18.9M8.4 10.8 3.9 9.3"/>';
+  D.pennello = '<path d="M20 4 10.5 13.5M20 4c-1-1-9 5-11 8l2.5 2.5C14.5 12.5 21 5 20 4zM8.5 13.5c-2.5 0-3 2-3 3.5 0 1.2-.8 2-2 2.5 3.5 1.5 7.5.5 7.5-3.5"/>';
+  // i segni che si mettono solo a mano (<span class="emo" data-e="📅">, i titolini delle regole della Mini Asta): un'emoji scritta in un testo resta com'è
+  var A_MANO = { "regoli": "regoli", "📅": "calendario", "⚽": "pallone", "🆚": "spade", "🎨": "pennello" };
   // emoji → disegno (+ colore fisso per i pallini di stato)
   var MAPPA = {
     "👑": "corona", "👀": "occhio", "🏆": "coppa", "👥": "gente", "👤": "persona", "🏠": "casa", "🎮": "gioco",
@@ -127,6 +133,7 @@
       var pz = v.split(":");   // "disegno:#colore" = colore fisso (le medaglie)
       r.push(sel + "{--emo-img:" + svgUrl(D[pz[0]]) + (pz[1] ? ";--emo-col:" + pz[1] : "") + "}");
     }
+    for (e in A_MANO) r.push('.oro .emo[data-e="' + e + '"]{--emo-img:' + svgUrl(D[A_MANO[e]]) + "}");
     var st = document.createElement("style"); st.id = "sg-stile-icone"; st.textContent = r.join("\n");
     document.head.appendChild(st);
   }
