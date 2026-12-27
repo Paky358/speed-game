@@ -151,6 +151,30 @@ sconosciuti. **Per ora la vede solo IL PAPPONE** (interruttore `TROVA` in cima a
 - Finita la partita il gruppo torna nella sua saletta (chi tiene la stanza ha «Nuova partita» come sempre); chi era arrivato da sconosciuto
   può uscire.
 
+## 👥 150 personaggi, anche in classifica (27 dic 2026)
+
+Il proprietario: «stanotte vorrei che si creassero un'altra cinquantina o sessantina di bot che giocano la Mini Asta con nomi diversi. La cosa
+figa sarebbe metterli almeno in classifica, perché se no magari la gente vede che gioca contro i bot, apre la classifica e non trova quei nomi…
+100 ma anche 150 nomi finti che girano per le lobby, che appaiono in classifica… prendi il nome singolo con dei numeri vicino, così non
+togliamo la possibilità alla gente di prendersi quel nome. Ovviamente non tutti così, alcuni non mettere alcun numero, ad alcuni metti il
+trattino basso, ad alcuni mettine 2… Conviene anche dargli un record di punti fatto tra la settimana scorsa e questa. E solo io, IL PAPPONE, ho
+la possibilità di vedere la classifica con i bot e la classifica senza i bot.»
+
+- **CAMBIA due righe del 19 dic**: «nella classifica ci sono solo le persone vere» e «i Bot sempre sotto il decimo» non valgono più. **RESTA**
+  «niente bugie scritte»: nessuna scritta dice che sono persone, mai «persone vere» né numeri di gente online, e nessun segno «Bot».
+- **La lista sta in `js/cuore/personaggi.js`** (`LISTA`, prima `PERSONAGGI` in asta.js): i 50 di prima più 100 nuovi (75 soprannomi con numeri,
+  uno o due trattini bassi, un punto o niente, e 25 come quelli dell'ingresso, fatti con le parole di data/nomi-caso.js). Regole per aggiungerne:
+  mai un nome semplice da solo, al massimo 16 lettere, passa `nomeBrutto`, nessun personaggio famoso, marchio, squadra o calciatore, niente
+  quasi doppioni (contano solo le lettere: almeno 3 diverse). Il controllo automatico: `D:/SG-pg/genera.js`.
+- **Le frasi di ognuno sono state tolte**: dal 20 dic non le diceva più nessuno (in «Trova la partita» solo `FRASI_TROVA`).
+- **Il gradino al tavolo = quello della classifica** (`cuore.personaggi.grado`): senza più il tetto dell'Eccellenza né quello del decimo.
+- **La persona vince**: se un profilo vero ha lo stesso nome (stessa regola dei doppioni dei profili: maiuscole, punti e trattini non contano), il
+  personaggio sparisce da tavoli, classifica e record. Si sa solo leggendo: chi ha il profilo, quando cerca una partita o apre la classifica,
+  chiede «quali di questi 150 nomi esistono già?» (5 ricerche, al massimo ogni 6 ore; la risposta resta sul telefono, `sg-pg-presi`). In più si
+  guardano i nomi in lista e quelli al tavolo; se la persona arriva mentre il personaggio col suo nome è seduto, prende proprio quel posto. Un
+  ospite senza profilo non può leggere i nomi: per lui vale solo il controllo al tavolo.
+- I punti, i record e la vista di IL PAPPONE: `docs/giochi/astafanta-classifica.md`. L'interruttore: `PG_CLASSIFICA` in js/cuore/personaggi.js.
+
 ## 👥 I 50 personaggi di «Trova la partita» (19 dic 2026 sera)
 
 Il proprietario, dopo una partita classificata con «Tommy_75», che credeva una persona vera: «col fatto che pensavo che questo Tommy75
@@ -171,7 +195,7 @@ viene riempita col bot la lobby.» Per ora nell'app NON si scrive che i tavoli s
   quelli degli ultimi 3 tavoli di nessuno dei presenti (poi sempre meno). In 10 tavoli di fila il sabato sera tornano solo dopo 7 tavoli.
 - **Riconoscibili**: ognuno ha sempre lo stesso modo di fare l'asta, i suoi dispetti, la sua squadra e il suo modo di parlare (le frasi
   generali sono metà per ciascuno; le sue le dice 6 volte su 10 quando tocca a quel momento; c'è chi parla tanto e chi quasi mai).
-- **Il gradino** sotto il nome: dal personaggio e dal giorno, uguale per tutti; parte basso a inizio mese e sale piano, al massimo
+- **[SUPERATA il 27 dic: è quello della classifica]** **Il gradino** sotto il nome: dal personaggio e dal giorno, uguale per tutti; parte basso a inizio mese e sale piano, al massimo
   Eccellenza (`PG_GRADO_MAX`): nella classifica ci sono solo le persone vere. Si scelgono quelli col gradino vicino al mio.
 - **Niente bugie scritte**: nessun segno «Bot», ma nemmeno scritte che dicano che sono persone (l'attesa dice «i posti vuoti si
   riempiono prima di partire», niente «persone online»). Entrano solo quando mancano persone vere, come prima. Tutto resta solo per
@@ -183,7 +207,7 @@ viene riempita col bot la lobby.» Per ora nell'app NON si scrive che i tavoli s
   persone, che non cambiano MAI, poi i Bot in fila; chi trova il suo colore già preso prende il suo secondo, se no uno libero col seme.
   Si rifà quando una persona prende il posto di un Bot (cambia il Bot, mai la persona). Tra due persone vere i colori li tiene diversi
   già il cuore (la mappa dei colori della stanza): nelle prove non è mai successo.
-- **🏆 Il gradino dei Bot e la classifica** (19 dic 2026, il proprietario: «Sì, i primi dieci più me, coi Bot sotto il decimo»; e poi:
+- **[SUPERATA il 27 dic: vale solo con `PG_CLASSIFICA = false`]** **🏆 Il gradino dei Bot e la classifica** (19 dic 2026, il proprietario: «Sì, i primi dieci più me, coi Bot sotto il decimo»; e poi:
   «non è che poi i bot non possono mai fare punteggi alti per questa regola?» No): la pagina Classifica mostrerà i primi dieci più la
   riga di chi guarda (la cambia la chat della classifica). I punti di un Bot, e quindi il gradino sotto il suo nome, sono sempre MENO di
   quelli del decimo di questo mese (`cuore.allenatori.decimo("astafanta")`, `tettoDecimo`): con il decimo a 300 punti al massimo Prima
@@ -223,7 +247,7 @@ sono delle frasi base, però ovviamente tutte molto gentili.»
   una persona: uno su quattro non scrive mai (secondo il personaggio, col seme), gli altri di rado (mai prima di 25 s dalla sua ultima, 7 s
   fra una frase e l’altra), e la frase arriva 1,5-4 s dopo il momento, il tempo di toccarla. Niente più frasi loro né dispettose. I
   dispetti all’asta (i rilanci cattivi) restano.
-- **Le frasi libere e dispettose** (`FRASI_FANTA`, e le frasi fisse dei personaggi) restano in «Gioca coi Bot» e coi «🤖 + Bot» nelle
+- **Le frasi libere e dispettose** (`FRASI_FANTA`) restano in «Gioca coi Bot» e coi «🤖 + Bot» nelle
   stanze tra amici: lì si vede che sono Bot.
 
 ## 👑 Il tavolo che passa (notte del 20 dic 2026, novità v643)

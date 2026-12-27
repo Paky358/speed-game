@@ -9,13 +9,23 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
-    v: 826,
+    v: 827,
     data: "27 dicembre 2026",
     titolo: "✍️ Mini Asta: i nomi dei calciatori scritti con le lettere giuste",
     descrizione: [
       "✍️ Modrić, Çalhanoğlu, Højlund, Yıldız: sul tabellone, sulle figurine, in campo, nelle pagelle e nell'album ogni nome ha i suoi segni. Quest'anno ne cambiano 65.",
       "🔍 L'album e le tue figurine restano come sono: cambia solo come si legge il nome.",
       "👕 Il numero sulla maglia è della stessa misura per tutti, dall'1 al 99, e sta sempre dentro la maglia."
+    ]
+  },
+  {
+    v: 826,
+    data: "27 dicembre 2026",
+    titolo: "🖼️ Mini Asta: figurine con la cornice nuova e tagli di capelli più veri",
+    descrizione: [
+      "🖼️ Tutte le figurine hanno la cornice nuova: oro, argento o bronzo tutto intorno e in basso la targa scura coi colori della squadra. All'asta, nei pacchetti e nell'album.",
+      "✂️ Rifatti 18 tagli di capelli: medi, rasati, sfumati, treccine, dreadlocks, cresta, afro… I calciatori somigliano di più a quelli veri, anche nelle stagioni passate.",
+      "🔎 Sulle carte speciali EX adesso la scritta si legge."
     ]
   },
   {

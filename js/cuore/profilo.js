@@ -567,12 +567,9 @@
   //  scelta del gettone (a caso: si cambia dal Profilo). Da ospite niente va su Firebase (js/nube.js, «L'OSPITE»): il profilo vero
   //  nasce quando salva (nome + password), con quello che ha guadagnato. Chi ha già un profilo non vede niente di nuovo.
   // =========================================================
-  var NOMI_PERSONAGGI = ["panda pigro", "volpe golosa", "koala assonnato", "pinguino stonato", "tigre testarda", "gufo brontolone", "lontra scatenata",
-    "riccio arruffato", "lama permaloso", "polpo distratto", "ape canterina", "squalo affamato", "orso musone", "rana birichina", "gatto pasciuto",
-    "canguro sbadato", "aquila curiosona", "bradipo lento"];   // (i 18 personaggi coi nomi come questi: PERSONAGGI in js/games/asta.js)
   function nomeDiAltri(n) {
     var k = String(n || "").replace(/\s+/g, " ").trim().toLowerCase();
-    if (NOMI_PERSONAGGI.indexOf(k) >= 0) return true;
+    if (cuore.personaggi && cuore.personaggi.eNome(k)) return true;   // (i personaggi coi nomi come questi: js/cuore/personaggi.js)
     try { return (cuore.botTutti ? cuore.botTutti() : []).some(function (b) { return b && String(b.nome || "").trim().toLowerCase() === k; }); } catch (e) { return false; }
   }
   function nomeOspite(prima) {

@@ -29,6 +29,7 @@
   async function apri(nome, prof, x) {
     var w = await W.apriTel(nome, { x: x || 0, profilo: prof });
     if (!await W.aspetta(function () { return w.document.querySelector(".home") && w.SGCuore && w.SGCuore.allenatori; }, 12000)) no(nome + ": la home non arriva");
+    w.__pgClassifica = false;   // (27 dic 2026: qui solo persone; coi personaggi le prove sono in personaggi/prove.js)
     return w;
   }
   function errori(w) { return (w.__err || []).filter(function (e) { return !/ResizeObserver/.test(e); }); }
@@ -170,9 +171,9 @@
   COPIONE.aggiungi("al4", { nome: "La pagina «Classifica» di IL PAPPONE", fai: async function () {
     var w = await preparaPagina("Padrone4");
     w.SGCuore.schermataAmici();
-    if (!await W.aspetta(function () { return w.document.querySelectorAll(".al-riga").length >= 11; }, 6000)) no("la classifica non si riempie («" + T(w).slice(0, 160) + "»)");
+    if (!await W.aspetta(function () { return w.document.querySelectorAll(".al-riga").length >= 15; }, 6000)) no("la classifica non si riempie («" + T(w).slice(0, 160) + "»)");
     var righe = w.document.querySelectorAll(".al-lista .al-riga"), mia = w.document.querySelector(".al-riga.io");
-    if (righe.length !== 11) no("righe: " + righe.length + " (10 + io)");
+    if (righe.length !== 15) no("righe: " + righe.length + " (10 + io con due sopra e due sotto)");
     if (/Furbetto/.test(T(w))) no("il numero impossibile non è scartato");
     if (!mia || !/IL PAPPONE/.test(mia.textContent)) no("non mi trovo");
     var pos = mia && mia.querySelector(".al-pos").textContent;
@@ -341,9 +342,9 @@
     if (AL.decimo("nonesiste") !== null) no("decimo() di un gioco che non c'è");
     await apriPagina(w);
     var R = righe(w), mia = w.document.querySelector(".al-riga.io");
-    if (R.length !== 11) no("righe: " + R.length + " (10 + io)");
+    if (R.length !== 15) no("righe: " + R.length + " (10 + io con due sopra e due sotto)");
     if (!w.document.querySelector(".al-lista .al-salto")) no("la mia riga non è staccata");
-    if (!mia || R.indexOf(mia) !== 10 || mia.querySelector(".al-pos").textContent !== "52°") no("la mia riga: «" + (mia && mia.textContent) + "»");
+    if (!mia || R.indexOf(mia) !== 12 || mia.querySelector(".al-pos").textContent !== "52°") no("la mia riga: «" + (mia && mia.textContent) + "»");
     if (!/1\.413/.test(R[9].textContent) || R[9].querySelector(".al-pos").textContent !== "10°") no("il decimo: «" + R[9].textContent + "»");
     if (/iscritt|vedi tutti|Furbetto/i.test(T(w))) no("scritte di troppo: «" + T(w).slice(0, 300) + "»");
     if (errori(w).length) no("errori: " + errori(w).join(" | "));
@@ -394,7 +395,7 @@
     await AL.partita({ gioco: "astafanta", id: "A" + (++k), posto: 1, posti: 2, attesa: 0 }); await W.dorme(2800);
     var tx = (w.document.querySelector(".al-es-box") || {}).textContent || ""; if (!/Classifica allenatori · 1° posto/.test(tx) || /amici/i.test(tx)) no("lo svelamento: «" + tx + "»");
     await W.scatta("Padrone8", "punti-svelamento"); w.document.querySelector(".al-es-chiudi").click(); await W.dorme(400);
-    AL.pagina("gradini"); await W.dorme(500); tx = T(w);
+    AL.pagina(); await W.dorme(500); [].slice.call(w.document.querySelectorAll(".cl-allenatori > .cl-sw button"))[2].click(); await W.dorme(300); tx = T(w);   // (dal 22 dic la spiegazione è la terza scelta della pagina)
     if (!/Vale ogni partita online/.test(tx) || !/perde punti solo l'ultimo/.test(tx) || /prime 5|almeno 3|fino alla Serie D/.test(tx)) no("la spiegazione dei gradini: «" + tx.slice(0, 600) + "»");
     await W.scatta("Padrone8", "punti-gradini"); if (errori(w).length) no("errori: " + errori(w).join(" | "));
     return "ok: la scala da 2 a 6 posti, solo l'ultimo perde, nessun limite al giorno né tetto, svelamento e gradini senza la regola vecchia";

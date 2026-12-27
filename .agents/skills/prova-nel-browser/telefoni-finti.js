@@ -330,6 +330,11 @@ window.preparaFinestra = function (w, nome, opz) {
       BR.letture = (BR.letture || 0) + Math.max(1, Math.ceil(lette / n) * n);
       return Promise.resolve(buoni);
     };
+    v.schedePerNomi = chiavi => {   // (27 dic 2026: come js/nube.js; BR.ricerchePg = quante volte, BR.pubblici = i profili veri finti)
+      if (w.__offline || w.__reteGiu || !mem.fp) return errore("offline");
+      BR.ricerchePg = (BR.ricerchePg || 0) + 1; const ch = n => String(n || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+      return Promise.resolve(Object.values(BR.pubblici || {}).filter(x => chiavi.indexOf(ch(x.nome)) >= 0).map(x => ({ nome: x.nome, chiave: ch(x.nome) })));
+    };
     v.oraServer = () => Promise.resolve(oraVera()); v.oraNota = () => oraVera();
   });
   w.__err = [];
