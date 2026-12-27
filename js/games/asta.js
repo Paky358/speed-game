@@ -16500,6 +16500,16 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var fuoriT = function (r) { var gg = trova(vm.giocatori || [], r.id); return gg && (gg.via || gg.fuori) && r.id !== myId; };
     return { posto: cl.some(fuoriT) ? cl.slice(0, cl.indexOf(rT)).filter(function (r) { return !fuoriT(r); }).length + 1 : rT.pos || (cl.indexOf(rT) + 1), posti: cl.length };
   }
+  // 👤 (27 dic 2026) l'invito dell'ospite sul podio, sopra i tasti: il suo posto vero, solo se la partita vale per la classifica. Con le faccine sta sotto di loro
+  function invitoOspitePodio(t, vm, myId, fa) {
+    try {
+      var C = window.SGCuore, pT = valeVm(vm) && !t.guarda ? postoTrova(vm, myId) : null; if (!pT || !C || !C.invitoPodio) return fa;
+      var riga = (vm.classifica || []).filter(function (r) { return r.id === myId; })[0], posto = (riga && riga.pos) || pT.posto;   // (il posto che si vede sul podio: non cambia se poi qualcuno se ne va)
+      var inv = C.invitoPodio({ chiave: vm.sessione, testo: posto + "° posto: salva il profilo per entrare in classifica", sotto: vm.veri >= 2 ? "Col profilo vinci anche figurine e pacchetti" : null });
+      if (!inv) return fa;
+      return t.el("div", { style: "width:100%" }, [ fa, inv ]);
+    } catch (e) { return fa; }
+  }
   function escoDaTrova(vm, myId) {   // (esco a partita cominciata: conto come ultimo; anche durante la giornata, prima del podio)
     if (!valeVm(vm) || vm.fase === "lobby" || (vm.sessione && ALL_FATTO[vm.sessione])) return;
     if (vm.fase === "fine" && vm.sessione && PODIO_TROVA[vm.sessione]) return allenatoriPartita(vm, PODIO_TROVA[vm.sessione]);   // ✋ (21 dic 2026) dal podio, anche prima che i punti si contino: il mio posto, mai ultimo
@@ -17653,9 +17663,10 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
           var el = t.el, fa = t.faccine && !t.guarda ? t.faccine() : null;   // (le faccine della saletta, sul podio)
           if (valeVm(vm) && !t.guarda && vm.sessione && !(vm.sessione in PODIO_TROVA)) PODIO_TROVA[vm.sessione] = postoTrova(vm, cb.myId);   // ✋ (il podio si vede: da qui chi esce ha il suo posto)
           fa = fa ? el("div", { style: "width:100%;display:flex;justify-content:center" }, [ fa ]) : null;
+          fa = invitoOspitePodio(t, vm, cb.myId, vm.trova && cb.onAncora && !vm.amichevole ? null : fa);   // 👤 (27 dic 2026) chi gioca da ospite: «2° posto: salva il profilo…»
           // chi guarda col link: faccine e uscita nella targhetta del core; alla prossima partita entra da solo
           if (t.guarda) return [ el("p", { class: "sa-nota", text: "👀 Se l'host fa un'altra partita, entri anche tu nella saletta." }) ];
-          if (vm.trova && cb.onAncora && !vm.amichevole) return [ el("button", { class: "btn btn-primario", text: "🔎 Un'altra partita", onclick: function () { cb.onAncora(); } }), el("button", { class: "btn btn-fantasma", text: "🏠 Esci", onclick: cb.onEsci }) ];   // 🔎 (tra sconosciuti niente rivincita: si cerca di nuovo)
+          if (vm.trova && cb.onAncora && !vm.amichevole) return [ fa, el("button", { class: "btn btn-primario", text: "🔎 Un'altra partita", onclick: function () { cb.onAncora(); } }), el("button", { class: "btn btn-fantasma", text: "🏠 Esci", onclick: cb.onEsci }) ];   // 🔎 (tra sconosciuti niente rivincita: si cerca di nuovo)
           // i tasti di fine uguali per tutti li mette il core (in una riga a tutta larghezza); se no quelli di sempre
           var riga = el("div", { style: "width:100%" });
           if (t.tastiFine && t.tastiFine(riga, { host: cb.sonoHost, nuova: cb.sonoHost ? cb.onNuova : null, esci: cb.onEsci })) { pkProssimo(t, vm, cb.myId, riga); cistoGuarda(t, riga); return [ fa, riga ]; }

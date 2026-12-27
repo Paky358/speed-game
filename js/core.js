@@ -275,7 +275,8 @@
       tab("profilo", "Profilo", function () { cuore.schermataAccesso(schermataHome); }, "ms-io", [
         io && io.omino && window.SGOmino ? el("span", { class: "ms-faccia", html: SGOmino.svg(io.omino, { busto: true }) }) : el("span", { class: "ms-faccia sg-dal-gioco", text: (io && io.emoji) || "👤" }),
         el("small", { text: "Profilo" }),
-        (cuore.senzaPassword && cuore.senzaPassword()) || (cuore.ospiteDaSalvare && cuore.ospiteDaSalvare()) ? el("span", { class: "pallino pallino-pw" }) : null ])   // 🔒 (7 dic 2026) finché la password non c'è
+        cuore.ospiteDaSalvare && cuore.ospiteDaSalvare() ? cuore.segnoOspite("ms-segno")   // 👤 (27 dic 2026) l'ospite che ha giocato: un «!» che si vede
+          : cuore.senzaPassword && cuore.senzaPassword() ? el("span", { class: "pallino pallino-pw" }) : null ])   // 🔒 (7 dic 2026) finché la password non c'è
     ]));
   }
   // 🌐 I SIMBOLINI DEI MODI (2 dic 2026, il proprietario: «dei simbolini da mettere a destra per far capire che i giochi si possono
@@ -1088,6 +1089,7 @@
     if (!giaApp && !tInstalla && !HOME_MENU_SOTTO) azioni.appendChild(el("button", { class: "azione", text: "📲 Installa l'app", onclick: installa }));
     s._piede.appendChild(azioni);
     s._piede.appendChild(lineaLegale("home-legale"));   // 📜 privacy, regole e crediti
+    if (cuore.avvisoOspite) try { cuore.avvisoOspite(s); } catch (e) {}   // 👤 (27 dic 2026) l'ospite che ha già giocato: «Salva il tuo profilo»
     if (cuore.promemoriaPassword) setTimeout(function () { cuore.promemoriaPassword(s); }, 1200);   // 🔒 (7 dic 2026) chi è entrato senza password: una volta sola, quando ha qualcosa da perdere
     if (rec) recInHome(rec, barra);
     if (conSala) return mostra(s);

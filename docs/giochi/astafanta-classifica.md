@@ -184,3 +184,14 @@ Il proprietario ha detto sì (tramite il Cervello) e la mette LUI dalla console;
 - **La regola di Firebase non cambia** (la copia sta in campi a parte). Per questo la copia non è protetta dalla regola, come i Record: chi sa barare potrebbe ritoccarsi un mese già chiuso. Chi legge scarta i numeri impossibili, e finché uno non ha rigiocato conta solo il campo protetto.
 - **Le letture**: circa 6 per mese chiuso invece di 3, una volta sola per telefono. Il primo giorno del mese il podio non si tiene ancora in memoria (può arrivare un'ultima scrittura), dal secondo sì.
 - **Prova**: al20 in `prova-nel-browser/allenatori/prove.js` (dicembre, gennaio, febbraio; chi rigioca e chi no; dati di prima della correzione; la regola di Firebase copiata; i furbi; l'ospite). Un gioco nuovo in `GIOCHI` ce l'ha già.
+
+---
+
+# 👤 L'ospite fa i punti e si vede in classifica (27 dic 2026, dal Cervello)
+- **Decisione del proprietario** (tra tre strade ha scelto la A, tutti i punti del mese): «per me possiamo anche farlo comparire in classifica, così magari si gasa di più. Però dobbiamo poi trovare il modo di far salvare il profilo».
+- **Passo 1, com'è fatto**: chi gioca da ospite fa gli stessi punti di tutti, tenuti SOLO sul suo telefono (`sg-ospite`, `allenatori.<gioco>`), e li vede a fine partita. Nella Classifica vede il suo gradino e la sua riga con «Solo tu ti vedi» e «Salva e fatti vedere da tutti». Su Firebase niente finché non salva. Salvando i punti entrano nel profilo (`perProfilo`, nella stessa scrittura che lo crea) e subito nella classifica di tutti (`entra`; senza rete ci riprova l'apertura dopo).
+- **Il tetto di 880 punti da ospite** (la porta della Serie B): la regola di Firebase accetta al massimo 920 la prima volta; 880 più una vittoria ci sta sempre, e salvando non si perde un punto. Arrivato lì: «Da ospite arrivi fin qui: col profilo sali ancora».
+- **Se il mese cambia prima di salvare**: due gradini più giù come tutti; il mese chiuso NON si porta (il podio di un mese chiuso non cambia più).
+- **Il suo POSTO non si vede**: le regole di Firebase fanno leggere le schede degli altri solo a chi ha fatto l'accesso, e l'ospite non ce l'ha. Nella riga c'è «–», mai un numero inventato.
+- **Passo 2, SOLO STUDIO** (il proprietario: «per me possiamo farlo vedere a tutti pure se non salva il profilo. Poi chiaro, se dopo 3 mesi le persone che non hanno salvato il profilo lo perdono, o una roba del genere»): l'ospite visibile a tutti vuole l'accesso anonimo di Firebase e regole nuove. Aspetta il suo sì.
+- **Prova**: al21 in `allenatori/prove.js` (con la copia della regola di Firebase).
