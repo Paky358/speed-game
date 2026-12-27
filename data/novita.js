@@ -10,6 +10,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 840,
+    data: "28 dicembre 2026",
+    titolo: "🌙 Mini Asta del Fanta: le partite di sera",
+    descrizione: [
+      "🌙 Circa metà delle partite di ogni giornata ora si gioca di sera: lo stadio coi riflettori accesi, il prato appena più scuro e le ombre lunghe dei calciatori.",
+      "✨ Di sera, quando un calciatore comprato ha il pallone, sotto i piedi gli si accende una luce del colore di chi l’ha preso all’asta.",
+      "🌦️ La sera va d’accordo con pioggia, nebbia e neve, ed è uguale per tutti sui telefoni della stessa partita."
+    ]
+  },
+  {
     v: 839,
     data: "27 dicembre 2026",
     titolo: "🃏 Mini Asta del Fanta: la stagione si sceglie coi suoi campioni",
