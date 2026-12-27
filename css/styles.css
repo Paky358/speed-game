@@ -5292,6 +5292,7 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .cl-amici{ position:relative; margin-left:auto; flex:none; padding:8px 14px; border-radius:99px; border:1px solid var(--o-filo); background:var(--o-carta); color:var(--o-testo); font:inherit; font-weight:700; font-size:.88rem; cursor:pointer; }
 .cl-pagina .testa{ gap:8px; } .cl-pagina .testa h1{ font-size:1.6rem; }
 .cl-record{ display:flex; flex-direction:column; gap:8px; } .cl-record > .alb-scelte{ margin-bottom:2px; } .cl-record > .alb-nota{ margin-top:2px; } .cl-record .alb-sw button{ font-size:.8rem; }
+.al-osp{ margin-top:12px; } .al-osp-nota{ margin:8px 0 10px; text-align:center; } .cl-salva{ margin:0 0 16px; } .cl-salva-giu[hidden]{ display:none; }   /* 👤 la riga dell'ospite, che vede solo lui */
 .al-lista + .al-fine{ margin-top:12px; }
 .cl-pagina-amici .am-presenza{ margin:16px 0 0; }
 .al-fine{ margin:2px 0 10px; font-size:.82rem; color:var(--o-tenue); }

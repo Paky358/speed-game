@@ -380,7 +380,7 @@
   } });
   // os7 (27 dic 2026) L'AVVISO E IL «!»: alla prima apertura niente; dopo una partita, a ogni riapertura l'avviso coi numeri veri sopra le tessere (mai sopra di
   //     loro) e il «!» sul Profilo; ✕ lo toglie fino alla riapertura; le tessere restano a un tocco; un tocco apre «Salva il profilo»; salvato: niente più. Chi ha il profilo: niente
-  COPIONE.aggiungi("os7", { nome: "L'avviso al rientro e il «!» sul Profilo", fai: async function () {
+  COPIONE.aggiungi("osav", { nome: "L'avviso al rientro e il «!» sul Profilo", fai: async function () {
     var mis = (W.__pfOpz && W.__pfOpz.misura) || [360, 640], tag = mis.join("x");
     var P = await W.apriTel("Osp7", { x: 0, profilo: false }); errori(P); if (W.misuraTel) W.misuraTel("Osp7", mis[0], mis[1], 0);
     function avv(w) { return w.document.querySelector(".osp-avviso"); } function segno(w) { return w.document.querySelector(".menu-sotto .ms-io .osp-segno"); }

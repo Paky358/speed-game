@@ -60,6 +60,13 @@
 
   function eIlPadrone() { try { return !!(cuore.eProprietario && cuore.eProprietario()); } catch (e) { return false; } }
   function visibile() { return ALLENATORI === "tutti" || (ALLENATORI === "proprietario" && eIlPadrone()) || !!window.__allenatori; }
+  // 👤 (27 dic 2026, il proprietario: «per me possiamo anche farlo comparire in classifica, così magari si gasa di più») L'OSPITE FA I PUNTI: stessi
+  // conti di tutti, tenuti SOLO sul suo telefono (sg-ospite, allenatori.<gioco>); su Firebase niente finché non salva il profilo. Salvando entrano
+  // nel profilo (perProfilo) e nella scheda pubblica (entra). TETTO_OSPITE: la prima scrittura di una scheda può portare al massimo 920 punti (la
+  // regola di Firebase): 880 (la soglia della Serie B) più la vittoria dopo ci sta sempre, e salvando non si perde un punto
+  var TETTO_OSPITE = 880;
+  function ospite() { try { return !profilo() && window.SGNube && SGNube.ospite ? SGNube.ospite() : null; } catch (e) { return null; } }
+  function chi() { return profilo() || ospite(); }
   function profilo() { try { return window.SGNube && SGNube.disponibile && SGNube.disponibile() ? SGNube.profilo() : null; } catch (e) { return null; } }
 
   // ---- il mese (ora italiana, dall'ora del sito se c'è) ----
@@ -95,9 +102,10 @@
   function etichetta(n) { n = Math.max(0, Math.min(GRADI.length - 1, +n || 0)); var G = GRADI[n]; return { n: n, nome: G.nome, sigla: G.sigla, corto: G.nome.replace(" Categoria", " Cat."), soglia: G.soglia, prossimo: GRADI[n + 1] ? GRADI[n + 1].nome : null }; }
 
   // ---- lo stato di una persona (dal profilo), già portato al mese di adesso ----
-  function grezzo(gioco) { var p = profilo(), a = p && p.allenatori && p.allenatori[gioco]; return a && typeof a === "object" ? a : null; }
-  function stato(gioco) {
-    var M = meseDi(ora()), a = grezzo(gioco);
+  function grezzo(gioco) { var p = chi(), a = p && p.allenatori && p.allenatori[gioco]; return a && typeof a === "object" ? a : null; }
+  function stato(gioco) { return statoDa(grezzo(gioco)); }
+  function statoDa(a) {
+    var M = meseDi(ora());
     if (!a || !a.m) return { m: M, p: 0, n: 0, s: 0, u: [], x: 0 };
     var st = { m: a.m, p: Math.max(0, +a.p || 0), n: +a.n || 0, s: +a.s || 0, u: (a.u || []).slice(-20), x: +a.x || 0, c: a.c && a.c.m ? a.c : null };
     var passati = mesiTra(st.m, M);
@@ -135,7 +143,7 @@
     try {
       var S = sospese(), vecchie = Object.keys(S).filter(function (k) { return Date.now() - (+S[k].t || 0) > SOSPESA_MS; });
       if (!vecchie.length) return;
-      if (!profilo()) { if ((volte || 0) < 6) setTimeout(function () { chiudiSospese((volte || 0) + 1); }, 10000); return; }
+      if (!chi()) { if ((volte || 0) < 6) setTimeout(function () { chiudiSospese((volte || 0) + 1); }, 10000); return; }
       vecchie.forEach(function (k) { var x = S[k]; partita({ gioco: x.gioco, id: x.id, posto: x.posti, posti: x.posti, uscito: true, mostra: false }); togliSospesa(x.gioco, x.id); });
     } catch (e) {}
   }
@@ -144,7 +152,7 @@
     o = o || {};
     try {
       if (o.id != null && o.gioco) togliSospesa(String(o.gioco), String(o.id).slice(0, 60));   // 🔁 (finita: non è più in sospeso)
-      var gioco = String(o.gioco || ""), G = GIOCHI[gioco], P = profilo();
+      var gioco = String(o.gioco || ""), G = GIOCHI[gioco], P = chi(), osp = !profilo();
       if (!G || !visibile() || !P || !P.nome) return Promise.resolve(null);
       var id = o.id != null ? String(o.id).slice(0, 60) : "", F = fatte();
       if (id && F[gioco + "|" + id]) return Promise.resolve(F[gioco + "|" + id]);   // (la stessa partita due volte: niente punti doppi)
@@ -154,11 +162,13 @@
       var posti = Math.max(2, +o.posti || 4), posto = o.uscito ? posti : Math.min(posti, Math.max(1, +o.posto || posti));
       var g0 = gradoDi(st.p), d = puntiPer(g0, posto, posti), np = Math.max(0, st.p + d), g1 = gradoDi(np), protetto = false, s;
       if (g1 < g0 && (g0 <= SCUDO_GRADI || st.s > 0)) { np = GRADI[g0].soglia; g1 = g0; protetto = true; }   // 🛡️ la protezione
+      var tetto = osp && np >= TETTO_OSPITE; if (tetto) { np = TETTO_OSPITE; g1 = gradoDi(np); }   // 👤 (vedi sopra)
       s = g1 > g0 ? SCUDO_PARTITE : Math.max(0, st.s - 1);
       var nuovo = { m: st.m, p: np, n: st.n + 1, s: s, u: st.u.concat(id ? [id] : []).slice(-20), x: Math.max(st.x || 0, g1) };
-      if (st.c) nuovo.c = st.c;   // 🔒 il mese chiuso: si riscrive uguale a ogni partita (se una scrittura non passa, ci pensa la prossima)
+      if (st.c && !osp) nuovo.c = st.c;   // 🔒 il mese chiuso: si riscrive uguale a ogni partita (se una scrittura non passa, ci pensa la prossima)
       var esito = { gioco: gioco, id: id, posto: posto, posti: posti, uscito: !!o.uscito, prima: { p: st.p, g: g0 }, dopo: { p: np, g: g1 },
         delta: np - st.p, su: g1 > g0, giu: g1 < g0, protetto: protetto, mese: st.m };
+      if (tetto) esito.tetto = true;
       if (id) { F[gioco + "|" + id] = esito; var ks = Object.keys(F); if (ks.length > 30) ks.slice(0, ks.length - 30).forEach(function (k) { delete F[k]; }); scriviL(K_FATTE, F); }
       salva(gioco, nuovo);
       if (o.mostra !== false) setTimeout(function () { mostraEsito(esito); }, o.attesa != null ? +o.attesa : 2500);
@@ -166,19 +176,44 @@
     } catch (e) { return Promise.resolve(null); }
   }
   function salva(gioco, nuovo) {
-    var N = window.SGNube, P = profilo(); if (!N) return;
+    var N = window.SGNube, P = chi(); if (!N) return;
     if (P) { P.allenatori = P.allenatori || {}; P.allenatori[gioco] = nuovo; }   // (subito nel profilo che ho in mano)
     try { if (N.salvaAllenatori) N.salvaAllenatori(gioco, nuovo); } catch (e) {}
+    if (profilo()) scriviPunti(gioco, nuovo);   // (👤 l'ospite: solo sul telefono)
+  }
+  function scriviPunti(gioco, nuovo) {
+    var N = window.SGNube;
     var campi = {}; campi["al_" + gioco] = numMese(nuovo.m) * 100000 + Math.min(99999, nuovo.p); campi["alx_" + gioco] = { m: numMese(nuovo.m), n: nuovo.n };
     if (nuovo.c) { var kc = gioco + "_" + numMese(nuovo.c.m); campi["alm_" + kc] = Math.min(99999, nuovo.c.p); campi["aln_" + kc] = nuovo.c.n; }   // 🔒 la copia del mese chiuso
     campi.al_t = { __ora: 1 };   // l'ora del server: la regola di Firebase contro chi bara la vuole a ogni cambio di punti (docs/giochi/astafanta-classifica.md)
     try {
-      if (N.scriviScheda) N.scriviScheda(campi).then(function () { scriviL(K_RIFIUTO, 0); }, function (e) {
+      if (N.scriviScheda) N.scriviScheda(campi).then(function () { scriviL(K_RIFIUTO, 0); if (leggiL(K_ENTRA, 0)) scriviL(K_ENTRA, 0); }, function (e) {
         if (e && /permission/i.test(String(e.code || e.message || ""))) scriviL(K_RIFIUTO, Date.now());   // Firebase l'ha rifiutata: lo vede IL PAPPONE nella pagina
       });
     } catch (e) {}
     cacheMese = {};
   }
+
+  // 👤 quello che l'ospite porta nel profilo che nasce (lo chiede js/nube.js): i punti del mese di adesso; se il mese è cambiato si riparte due
+  // gradini più giù come tutti e il mese chiuso NON si porta (il podio di un mese chiuso non cambia più). null = niente da portare
+  function perProfilo(a) {
+    var q = null;
+    Object.keys(GIOCHI).forEach(function (g) {
+      if (!a || !a[g] || !a[g].m) return;
+      var st = statoDa(a[g]); delete st.c; st.p = Math.min(TETTO_OSPITE, st.p); st.x = Math.min(st.x, gradoDi(TETTO_OSPITE));
+      if (st.n || st.p) { q = q || {}; q[g] = st; }
+    });
+    return q;
+  }
+  // e subito in classifica, davanti a tutti: la prima scrittura dei punti nella scheda pubblica. Se non passa (rete) ci riprova la prossima
+  // apertura dell'app, o la prossima partita
+  var K_ENTRA = "sg-allenatori-entra";
+  function entra() {
+    if (!profilo()) return;
+    Object.keys(GIOCHI).forEach(function (g) { var st = stato(g); if (st.n) { scriviL(K_ENTRA, 1); scriviPunti(g, st); } });
+  }
+  function riprovaEntra(volte) { if (!leggiL(K_ENTRA, 0)) return; if (profilo()) entra(); else if (volte < 6) setTimeout(function () { riprovaEntra(volte + 1); }, 10000); }
+  setTimeout(function () { riprovaEntra(0); }, 9000);
 
   // ---- leggere la classifica ----
   // una scheda letta → { uid, nome, gettone…, p, g, io } (null se il numero non è credibile)
@@ -352,7 +387,20 @@
   // la sezione «⚽ Allenatori» della Classifica (22 dic 2026: la pagina a sezioni sta in js/cuore/classifica.js, SEZIONI). Il mio riquadro e
   // i gradini, poi le scelte piccole: 📅 il mese · ♾️ di sempre (i primi tre di ogni mese chiuso, l'ex «Albo d'oro») · 🪜 i gradini.
   // Cambiando scelta si rifà solo la lista, e quella di prima resta finché non è pronta la nuova (niente lampeggio).
-  function sezioneOspite(c) {
+  // 👤 (27 dic 2026) l'ospite che ha giocato vede i suoi punti, il suo gradino e la sua riga, che vede solo lui. Il posto NO: con le regole di
+  // Firebase di oggi chi non ha fatto l'accesso non può leggere le schede degli altri (docs/giochi/astafanta-classifica.md)
+  function puntiOspite(gioco) { var o = ospite(), st = o && stato(gioco || "astafanta"); return st && st.n ? { p: st.p, n: st.n, g: gradoDi(st.p), nome: o.nome } : null; }
+  function sezioneOspite(c, gioco, salva) {
+    var mia = puntiOspite(gioco);
+    if (mia) {
+      c.appendChild(riquadroMio(gioco)); c.appendChild(scala(mia.g));
+      var r = rigaClassifica({ io: true, nome: mia.nome, gettone: cuore.mioGettone ? cuore.mioGettone() : null, p: mia.p, g: mia.g }, null);
+      c.appendChild(el("div", { class: "al-lista al-osp" }, [ r ]));
+      c.appendChild(el("p", { class: "modulo-nota al-nota al-osp-nota", text: "Solo tu ti vedi. Col profilo entri in classifica" + (mia.p > 1 ? " coi tuoi " + cifre(mia.p) + " punti." : ".") }));
+      if (salva) c.appendChild(el("button", { class: "btn btn-primario cl-salva", text: "Salva e fatti vedere da tutti", onclick: salva }));
+      c.appendChild(spiegaGradini(mia.g));
+      return;
+    }
     c.appendChild(el("div", { class: "al-mio vuoto" }, [ stemma(0, "grande"), el("div", { class: "al-mio-t" }, [ el("b", { class: "al-mio-nome", text: "Scala i dieci gradini" }), el("span", { class: "al-mio-manca", text: "Dalla Terza Categoria alla Champions: per entrare in classifica serve il profilo." }) ]) ]));
   }
   function sezione(c, gioco, qui) {
@@ -429,7 +477,7 @@
 
   // la riga dentro «Come giocate?» (cuore.schermataModo): il mio grado e quanto manca
   function rigaModo(g) {
-    if (!g || !GIOCHI[g.id] || !visibile() || !profilo()) return null;
+    if (!g || !GIOCHI[g.id] || !visibile() || !(profilo() || puntiOspite(g.id))) return null;
     var m = mio(g.id);
     return el("button", { class: "al-riga-modo al-g" + m.g, onclick: function () { pagina(null, g.id); } }, [
       stemma(m.g, "mini"),
@@ -510,7 +558,7 @@
         });
       } else {
         var N = GRADI[es.dopo.g + 1];
-        annuncio.textContent = es.protetto ? "🛡️ Protetto: resti in " + GRADI[es.dopo.g].nome
+        annuncio.textContent = es.tetto ? "Da ospite arrivi fin qui: col profilo sali ancora" : es.protetto ? "🛡️ Protetto: resti in " + GRADI[es.dopo.g].nome
           : N ? mancano(N.soglia - p1, "Ti") + articolo(N.nome) : "Sei in Champions: ogni punto vale per il primo posto";
       }
     });
@@ -520,6 +568,7 @@
   //  AL CUORE
   // =========================================================
   cuore.allenatori = {
+    perProfilo: perProfilo, entra: entra, puntiOspite: puntiOspite,   // 👤 l'ospite
     visibile: visibile, partita: partita, sospesa: sospesa, togliSospesa: togliSospesa, mostraEsito: mostraEsito, mio: mio, etichetta: etichetta, classifica: classifica, albo: albo, decimo: decimo,
     pagina: pagina, sezione: sezione, sezioneOspite: sezioneOspite, apriGioco: apriGioco, rigaModo: rigaModo, perJoin: perJoin, sottoNome: sottoNome, stemma: stemma, giochi: function () { return Object.keys(GIOCHI); },
     _: { GIOCHI: GIOCHI, GRADI: GRADI, FASCE: FASCE, giornoDi: giornoDi, gradoDi: gradoDi, puntiPer: puntiPer, stato: stato, meseDi: meseDi, numMese: numMese }

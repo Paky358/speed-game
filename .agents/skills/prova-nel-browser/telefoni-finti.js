@@ -217,7 +217,7 @@ window.preparaFinestra = function (w, nome, opz) {
   let nube = null;
   def("SGNube", () => nube, v => {
     nube = v;
-    const vero = { ospite: v.ospite, aggiungiXp: v.aggiungiXp, contaPartita: v.contaPartita };   // 👤 (21 dic 2026) l'ospite resta quello vero di js/nube.js (sul telefono)
+    const vero = { ospite: v.ospite, aggiungiXp: v.aggiungiXp, contaPartita: v.contaPartita, salvaAllenatori: v.salvaAllenatori };   // 👤 (21 dic 2026) l'ospite resta quello vero di js/nube.js (sul telefono)
     const ascolta = [], avvisa = () => ascolta.slice().forEach(cb => { try { cb(v.profilo()); } catch (e) {} });
     const chiave = n => String(n || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "amico";
     const errore = code => Promise.reject(Object.assign(new Error(code), { code }));
@@ -255,7 +255,7 @@ window.preparaFinestra = function (w, nome, opz) {
       if (String(pwd || "").length < 6) return errore("auth/weak-password");
       const p = { uid: "finto-" + chiave(n), nome: String(n).trim().slice(0, 20), emoji: emoji || "🙂", fiches: {}, omino: null, coins: 1000, level: 1, xp: 0, __nuovo: true };
       const osp = v.ospite && v.ospite();   // 👤 come js/nube.js: quello che l'ospite ha guadagnato entra nel profilo, poi l'ospite si cancella
-      if (osp) { ["level", "xp", "prestige", "xpTot", "xpGiorno"].forEach(k => { if (osp[k] != null) p[k] = osp[k]; }); if (+osp.coins > 1000) p.coins = osp.coins; if (osp.giocato) p.giocato = JSON.parse(JSON.stringify(osp.giocato)); p.__daOspite = JSON.parse(JSON.stringify(osp)); v.lasciaOspite(); BR.log.push("OSPITE salvato da " + nome + ": " + osp.nome + " → " + p.nome); }
+      if (osp) { ["level", "xp", "prestige", "xpTot", "xpGiorno"].forEach(k => { if (osp[k] != null) p[k] = osp[k]; }); if (+osp.coins > 1000) p.coins = osp.coins; if (osp.allenatori && w.SGAllenatori && w.SGAllenatori.perProfilo) { const al = w.SGAllenatori.perProfilo(osp.allenatori); if (al) { p.allenatori = JSON.parse(JSON.stringify(al)); setTimeout(() => { if (mem.fp === p) w.SGAllenatori.entra(); }, 0); } } if (osp.giocato) p.giocato = JSON.parse(JSON.stringify(osp.giocato)); p.__daOspite = JSON.parse(JSON.stringify(osp)); v.lasciaOspite(); BR.log.push("OSPITE salvato da " + nome + ": " + osp.nome + " → " + p.nome); }
       BR.conti[chiave(n)] = { pwd: String(pwd), profilo: p };
       mem.fp = p; BR.log.push("PROFILO creato da " + nome + ": " + p.nome);
       setTimeout(avvisa, 5); return Promise.resolve(p);
@@ -289,6 +289,7 @@ window.preparaFinestra = function (w, nome, opz) {
     v.contaPartita = () => {}; v.aggiungiXp = () => null; v.pubblica = () => {};
     // 👤 l'ospite (21 dic 2026): mai con un profilo finto; da ospite XP e statistiche vanno sul telefono come nell'app vera
     v.ospite = () => (mem.fp ? null : (vero.ospite ? vero.ospite() : null));
+    v.salvaAllenatori = (...a) => (!mem.fp && v.ospite() && vero.salvaAllenatori ? vero.salvaAllenatori(...a) : Promise.resolve());   // (🏆 27 dic 2026: i punti dell'ospite sul telefono; nel profilo finto li mette già js/cuore/allenatori.js)
     v.aggiungiXp = (...a) => (!mem.fp && v.ospite() && vero.aggiungiXp ? vero.aggiungiXp(...a) : null);
     v.contaPartita = (...a) => { if (!mem.fp && v.ospite() && vero.contaPartita) vero.contaPartita(...a); };
     // amici finti: opz.profilo.amici = ["finto-Giulia", …] o BR.nube[uid].amici (vince questa); le schede pubbliche

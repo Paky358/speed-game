@@ -6,7 +6,7 @@
 // on4 col profilo dentro l'ospite non c'è mai (e un ospite rimasto si cancella quando il profilo arriva).
 "use strict";
 const fs = require("fs");
-let errori = 0;
+let errori = 0, ultimaW = null; function window0() { return ultimaW; }
 function ok(cond, msg) { console.log((cond ? "  OK  " : "  NO  ") + msg); if (!cond) errori++; }
 function memoria() { const m = {}; return { getItem: k => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); }, removeItem: k => { delete m[k]; }, _m: m }; }
 const SGLivelli = { aggiungi(st, punti) { const xp = (st.xp || 0) + punti, liv = 1 + Math.floor(xp / 100), su = liv - (st.level || 1);
@@ -26,7 +26,7 @@ function carica(o) {
   const firebase = { initializeApp() {}, auth: Object.assign(() => auth, { EmailAuthProvider: {} }),
     firestore: Object.assign(() => ({ collection: coll }), { FieldValue: { increment: n => ({ piu: n }), delete: () => null } }) };
   const localStorage = o.mem || memoria();
-  const window = { addEventListener() {}, firebase, SGLivelli, localStorage };
+  const window = { addEventListener() {}, firebase, SGLivelli, localStorage }; ultimaW = window;
   global.localStorage = localStorage;
   new Function("window", "firebase", "localStorage", fs.readFileSync(process.argv[2] || "js/nube.js", "utf8"))(window, firebase, localStorage);
   global.SGNube = window.SGNube;
@@ -79,6 +79,14 @@ function carica(o) {
     ok(N.ospite() === null, "l'ospite non si vede");
     ok(!m.getItem("sg-ospite"), "e l'ospite rimasto si è cancellato");
     ok(N.aggiungiXp(10) !== null || true, "gli XP vanno al profilo (come prima)");
+  }
+  console.log("on5 · i punti da allenatore: sul telefono, poi nel profilo");
+  { const m = memoria(), { N, scritte } = await carica({ mem: m }); N.diventaOspite("Foca Saggia");
+    const st = { m: "2026-12", p: 65, n: 2, s: 0, u: ["a", "b"], x: 0 }; await N.salvaAllenatori("astafanta", st);
+    ok(N.ospite().allenatori.astafanta.p === 65 && !scritte.length, "sul telefono, niente su Firebase");
+    const { N: N2, docs, scritte: s2 } = await carica({ mem: m }); let entrato = 0; global.SGAllenatori = window0().SGAllenatori = { perProfilo: a => { ok(a.astafanta.p === 65, "riaperta l'app i punti ci sono"); return a; }, entra: () => { entrato = N2.profilo() ? 1 : -1; } };
+    await N2.crea("Foca Saggia", "segreto9", "🙂");
+    const d = Object.values(docs)[0]; ok(d.allenatori && d.allenatori.astafanta.p === 65 && s2.length === 1, "nel profilo che nasce, nella stessa scrittura"); ok(entrato === 1, "poi entra in classifica, col profilo già dentro");
   }
   console.log(errori ? "\n" + errori + " NO" : "\ntutto OK");
   process.exit(errori ? 1 : 0);

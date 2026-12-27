@@ -720,13 +720,13 @@
   // 💾 salvare il profilo: nome (già scritto, si può cambiare) + password. Il profilo nasce con quello che l'ospite ha guadagnato
   // (foglio: aperto sopra la partita, dal podio: la schermata del gioco non si tocca)
   function schermataSalvaOspite(osp, fatto, indietro, foglio) {
-    var velo = null;
+    var velo = null, punti = puntiDaOspite();
     if (foglio) {
       var fa0 = fatto, in0 = indietro, via = function () { if (velo && velo.parentNode) velo.parentNode.removeChild(velo); };
       fatto = function () { via(); if (fa0) fa0(); }; indietro = function () { via(); if (in0) in0(); };
     }
     var s = schermataProfiloBase("bp-salva-ospite", indietro), c = s._contenuto;
-    c.appendChild(testaProfilo("Salva il tuo profilo", "Con il tuo nome e una password tieni livello e statistiche, sali in classifica e ritrovi tutto su ogni telefono."));
+    c.appendChild(testaProfilo("Salva il tuo profilo", punti ? "Con il tuo nome e una password entri in classifica coi tuoi " + cifre(punti) + " punti, tieni livello e statistiche e ritrovi tutto su ogni telefono." : "Con il tuo nome e una password tieni livello e statistiche, sali in classifica e ritrovi tutto su ogni telefono."));
     var nome = el("input", { class: "link-campo", type: "text", maxlength: "16", placeholder: "Il tuo nome", name: "username", autocomplete: "username", autocapitalize: "words", enterkeyhint: "next" });
     var pwd = el("input", { class: "link-campo bp-pwd", type: "password", maxlength: "40", placeholder: "Scegli una password (almeno 6)", name: "password", autocomplete: "new-password", enterkeyhint: "go" });
     nome.value = osp.nome;
@@ -781,10 +781,12 @@
     var pr = SGNube.progressione ? SGNube.progressione() : {}, n = ((cuore.totaliGiocato ? cuore.totaliGiocato(SGNube.giocato ? SGNube.giocato() : {}) : null) || {}).p || 0;
     if (n < 1) return "";
     var cose = [n === 1 ? "1 partita" : cifre(n) + " partite"];
+    var pt = puntiDaOspite(); if (pt > 1) cose.push(cifre(pt) + " punti da allenatore");
     if ((pr.level || 1) > 1) cose.push("il livello " + pr.level);
-    if ((pr.coins || 0) > (SGNube.moneteStart || 1000)) cose.push(cifre(pr.coins) + " Speed\u00a0Coins");
+    if (cose.length < 3 && (pr.coins || 0) > (SGNube.moneteStart || 1000)) cose.push(cifre(pr.coins) + " Speed\u00a0Coins");
     return cose.length > 1 ? cose.slice(0, -1).join(", ") + " e " + cose[cose.length - 1] : cose[0];
   }
+  function puntiDaOspite() { try { var m = cuore.allenatori && cuore.allenatori.puntiOspite(); return m ? m.p : 0; } catch (e) { return 0; } }   // 🏆 (js/cuore/allenatori.js)
   function avvisoOspite(home) {
     var osp = ospite(), c = home && home._contenuto; if (!osp || avvisoChiuso || !c || home.querySelector(".osp-avviso")) return;
     var t = tesoroOspite(); if (!t) return;
@@ -1022,6 +1024,6 @@
   cuore.garantisciProfilo = garantisciProfilo; cuore.invitoDi = invitoDi; cuore.profiloRicordato = profiloRicordato;
   cuore.ricordaProfilo = ricordaProfilo; cuore.salvaProfilo = salvaProfilo; cuore.schermataAccesso = schermataAccesso;
   cuore.schermataCaricamento = schermataCaricamento; cuore.schermataProfiloBase = schermataProfiloBase;
-  cuore.nomeCaso = nomeCaso; cuore.senzaPassword = senzaPassword; cuore.ospiteDaSalvare = ospiteDaSalvare; cuore.avvisoOspite = avvisoOspite; cuore.segnoOspite = segnoOspite; cuore.invitoPodio = invitoPodio; cuore.nomeOspite = nomeOspite; cuore.schermataPassword = schermataPassword; cuore.promemoriaPassword = promemoriaPassword;
+  cuore.nomeCaso = nomeCaso; cuore.senzaPassword = senzaPassword; cuore.ospiteDaSalvare = ospiteDaSalvare; cuore.avvisoOspite = avvisoOspite; cuore.segnoOspite = segnoOspite; cuore.invitoPodio = invitoPodio; cuore.salvaOspite = function (fatto, indietro) { var o = ospite(); if (o) schermataSalvaOspite(o, fatto, indietro); else fatto(); }; cuore.nomeOspite = nomeOspite; cuore.schermataPassword = schermataPassword; cuore.promemoriaPassword = promemoriaPassword;
   Object.defineProperty(cuore, "senzaRete", { get: function () { return senzaRete; }, configurable: true });
 })();

@@ -482,6 +482,76 @@
       });
     };
   }
+  // ---- al21: l'ospite fa i punti (sul telefono), si vede solo lui, salva ed entra davanti a tutti (27 dic 2026) ----
+  COPIONE.aggiungi("al21", { nome: "L'ospite: punti sul telefono, la sua riga la vede solo lui, salvando entra coi suoi punti (con la regola di Firebase)", fai: async function () {
+    W.BR.pubblici = {}; W.BR.oraServerOff = 0; W.BR.nube = {};
+    var BASE = 202612 * 100000, S = W.BR.pubblici, note = [], id = 0;
+    function vaiA(a, m, g, h) { W.BR.oraServerOff = Date.UTC(a, m - 1, g, h) - Date.now(); }
+    vaiA(2026, 12, 28, 12);
+    async function osp(tel, nome, x, al) {
+      var w = await W.apriTel(tel, { x: x, profilo: false }); if (!await W.aspetta(function () { return w.SGNube && w.SGNube.diventaOspite && w.SGAllenatori; }, 15000)) no(tel + " non arriva");
+      var ing = await W.aspetta(function () { return w.document.querySelector(".bp-come .bp-ing-nome"); }, 10000); if (!ing) no(tel + ": niente ingresso"); ing.value = nome; ing.dispatchEvent(new w.Event("input", { bubbles: true })); await W.dorme(150);
+      W.clicca(w, /Gioca/, ".bp-gioca"); if (!await W.aspetta(function () { return w.document.querySelector(".tessera"); }, 10000)) no(tel + ": non arriva la home"); if (al) { var o = JSON.parse(w.localStorage.getItem("sg-ospite")); o.allenatori = { astafanta: al }; o.giocato = { astafanta: { p: 3, t: 900, u: Date.now() } }; w.localStorage.setItem("sg-ospite", JSON.stringify(o)); }
+      w.SGCuore.schermataHome(); await W.dorme(300); return w;
+    }
+    async function gioca(w, posto, k) { var e = await w.SGCuore.allenatori.partita({ gioco: "astafanta", id: k || "z" + (++id), posto: posto, posti: 4, mostra: false }); await W.dorme(80); return e; }
+    function tel(w) { var o = JSON.parse(w.localStorage.getItem("sg-ospite") || "null"); return o && o.allenatori && o.allenatori.astafanta; }
+    async function salva(w) {
+      var p = await W.aspetta(function () { return w.document.querySelector(".bp-salva-ospite input[type=password]"); }, 4000); if (!p) no("non si apre il salvataggio");
+      p.value = "segreto9"; p.dispatchEvent(new w.Event("input", { bubbles: true })); w.document.querySelector(".bp-salva-ospite .btn-primario").click();
+      if (!await W.aspetta(function () { return w.__fp && !w.document.querySelector(".bp-salva-ospite"); }, 8000)) no("il profilo non si salva"); await W.dorme(500);
+    }
+    // 1) tre partite da ospite: i punti di tutti, sul telefono e basta
+    var w = await osp("Osp21", "Lama Saggia", 0);
+    w.SGCuore.schermataClassifica(); await W.dorme(300); if (!/Scala i dieci gradini/.test(T(w)) || w.document.querySelector(".al-osp")) no("senza partite la pagina è cambiata");
+    var primo = await gioca(w, 1); await gioca(w, 2); await gioca(w, 4); if (primo.delta !== 40) no("la vittoria vale " + primo.delta);
+    var st = tel(w); if (!st || st.p !== 60 || st.n !== 3) no("sul telefono: " + JSON.stringify(st));
+    await gioca(w, 1, "z1"); if (tel(w).p !== 60) no("la stessa partita conta due volte");
+    if (Object.keys(S).length) no("l'ospite ha scritto su Firebase: " + JSON.stringify(S));
+    // 2) la sua riga: la vede solo lui
+    w.SGCuore.schermataClassifica(); await W.dorme(400);
+    var r = w.document.querySelector(".al-osp .al-riga.io"); if (!r || !/Lama Saggia \(tu\)/.test(r.textContent) || !/60/.test(r.querySelector(".al-punti").textContent)) no("la riga dell'ospite: " + (r && r.textContent));
+    if (!/Solo tu ti vedi/.test(T(w))) no("manca «Solo tu ti vedi»");
+    await W.scatta("Osp21", "ospite-classifica-1");
+    var G = await W.apriTel("Gio21", { x: 420, profilo: { nome: "Gio", uid: "finto-gio21" } }); await W.dorme(800);
+    G.SGCuore.schermataClassifica(); await W.dorme(1200); if (/Lama Saggia/.test(T(G))) no("un altro telefono vede l'ospite prima che salvi");
+    // 3) si riapre l'app: i punti restano, e stanno nell'avviso
+    await W.chiudiApp("Osp21"); w = W.finestra("Osp21"); if (!await W.aspetta(function () { return w.document.querySelector(".tessera"); }, 15000)) no("riaperta l'app niente home («" + T(w).slice(0, 160) + "», " + JSON.stringify(w.localStorage.getItem("sg-ospite")).slice(0, 60) + ", err " + (w.__err || []).join("|") + ")");
+    if (tel(w).p !== 60) no("riaperta l'app i punti sono " + JSON.stringify(tel(w)));
+    // 4) «Salva e fatti vedere da tutti»: la prima scrittura passa dalla regola, e gli altri lo vedono
+    var log = [], U = "finto-lama-saggia"; conRegola(w, U, log);
+    w.SGCuore.schermataClassifica(); await W.dorme(300); var b = w.document.querySelector(".cl-salva"); if (b && b.getBoundingClientRect().bottom > w.innerHeight - 60) no("il tasto è fuori vista"); if (!b || !/vedere da tutti/.test(b.textContent)) no("manca il tasto"); b.click(); await W.dorme(300);
+    if (!/coi tuoi 60 punti/.test(T(w))) no("il salvataggio non dice i punti: " + T(w).slice(0, 200));
+    await salva(w); if (!S[U] || S[U].al_astafanta !== BASE + 60 || !S[U].al_t || S[U].alx_astafanta.n !== 3) no("la scheda: " + JSON.stringify(S[U]));
+    if (!log.length || log.some(function (x) { return !x.ok; })) no("la regola di Firebase: " + JSON.stringify(log));
+    if (w.localStorage.getItem("sg-ospite")) { var ro = w.SGNube.ospite(); if (ro) no("l'ospite c'è ancora"); }
+    if (+w.localStorage.getItem("sg-allenatori-entra")) no("resta da riprovare");
+    await W.dorme(900); await W.scatta("Osp21", "ospite-classifica-2-salvato"); if (!/Lama Saggia \(tu\)/.test(T(w))) no("salvato, la sua classifica non lo mostra");
+    await W.chiudiApp("Gio21"); G = W.finestra("Gio21"); await W.aspetta(function () { return G.document.querySelector(".tessera"); }, 15000);
+    var cl = await G.SGCuore.allenatori.classifica("astafanta"); await W.dorme(100);
+    if (!S[U] || !(await G.SGNube.classificaCampo("al_astafanta", 10, {})).some(function (x) { return x.nome === "Lama Saggia"; })) no("gli altri non lo trovano");
+    W.BR.oraServerOff += 8 * 60000; await gioca(w, 1); if (!log[log.length - 1].ok || S[U].al_astafanta !== BASE + 100) no("la partita dopo: " + JSON.stringify(log.slice(-1)) + " " + S[U].al_astafanta);
+    note.push("60 punti sul telefono → in classifica, poi 100");
+    // 5) il tetto: 870 + una vittoria = 880, si salva, la vittoria dopo passa
+    vaiA(2026, 12, 29, 12);
+    var w2 = await osp("Osp22", "Foca Lenta", 0, { m: "2026-12", p: 870, n: 40, s: 0, u: [], x: 6 }), e2 = await gioca(w2, 1); if (e2.dopo.p !== 880 || !e2.tetto || tel(w2).p !== 880) no("il tetto: " + JSON.stringify(e2));
+    e2 = await gioca(w2, 1); if (e2.dopo.p !== 880 || e2.delta) no("sopra il tetto: " + JSON.stringify(e2));
+    var log2 = [], U2 = "finto-foca-lenta"; conRegola(w2, U2, log2); w2.SGCuore.salvaOspite(function () { w2.SGCuore.schermataHome(); }, function () {}); await salva(w2);
+    if (!S[U2] || S[U2].al_astafanta !== BASE + 880) no("880 punti: " + JSON.stringify(log2)); W.BR.oraServerOff += 8 * 60000; await gioca(w2, 1); if (log2.some(function (x) { return !x.ok; }) || S[U2].al_astafanta <= BASE + 880) no("dopo il tetto: " + JSON.stringify(log2) + S[U2].al_astafanta);
+    note.push("tetto 880, poi " + (S[U2].al_astafanta - BASE));
+    // 6) la prima scrittura non passa (rete): ci riprova la prossima apertura
+    var w3 = await osp("Osp23", "Rana Calma", 0, { m: "2026-12", p: 40, n: 1, s: 0, u: [], x: 0 }); w3.SGNube.scriviScheda = function () { return Promise.reject(new Error("rete")); };
+    w3.SGCuore.salvaOspite(function () { w3.SGCuore.schermataHome(); }, function () {}); await salva(w3); if (S["finto-rana-calma"]) no("doveva fallire"); if (!+w3.localStorage.getItem("sg-allenatori-entra")) no("non si segna di riprovare");
+    await W.chiudiApp("Osp23"); w3 = W.finestra("Osp23"); if (!await W.aspetta(function () { return S["finto-rana-calma"] && S["finto-rana-calma"].al_astafanta === BASE + 40; }, 25000)) no("riaperta l'app non ci riprova");
+    // 7) il mese cambia prima di salvare: due gradini più giù, niente nel mese nuovo finché non gioca, e il podio di dicembre non cambia
+    S["finto-ada"] = { uid: "finto-ada", nome: "Ada", emoji: "🦊", al_astafanta: BASE + 300, alx_astafanta: { m: 202612, n: 20 }, al_t: 1 };
+    vaiA(2027, 1, 3, 12); var w4 = await osp("Osp24", "Orso Fino", 0, { m: "2026-12", p: 700, n: 40, s: 0, u: [], x: 5 }), log4 = [], U4 = "finto-orso-fino"; conRegola(w4, U4, log4);
+    if (w4.SGCuore.allenatori.mio("astafanta").p !== 300) no("a gennaio riparte da " + w4.SGCuore.allenatori.mio("astafanta").p); if (w4.SGCuore.allenatori.puntiOspite()) no("a gennaio, senza partite, si vede ancora in classifica");
+    w4.SGCuore.salvaOspite(function () { w4.SGCuore.schermataHome(); }, function () {}); await salva(w4); if (S[U4] && S[U4].al_astafanta) no("è entrato a gennaio senza giocare"); await gioca(w4, 1);
+    if (!log4.length || log4.some(function (x) { return !x.ok; }) || S[U4].al_astafanta !== 202701 * 100000 + 335 || Object.keys(S[U4]).some(function (k) { return /^al[mn]_/.test(k); })) no("gennaio: " + JSON.stringify(S[U4]) + JSON.stringify(log4));
+    var e = W.erroriTel ? W.erroriTel() : []; if (e.length) no("errori: " + e.slice(0, 3).join(" / "));
+    return note.join("; ") + "; riprova senza rete; gennaio riparte da 300 e dicembre non si tocca";
+  } });
   // ---- al20: il podio di un mese chiuso resta quello, anche quando chi c'era rigioca nel mese nuovo (22 dic 2026) ----
   COPIONE.aggiungi("al20", { nome: "Cambia il mese: il podio di dicembre resta anche se chi c'era sopra rigioca a gennaio", fai: async function () {
     W.BR.pubblici = {};

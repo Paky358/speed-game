@@ -16501,7 +16501,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     try {
       var C = window.SGCuore, pT = valeVm(vm) && !t.guarda ? postoTrova(vm, myId) : null; if (!pT || !C || !C.invitoPodio) return fa;
       var riga = (vm.classifica || []).filter(function (r) { return r.id === myId; })[0], posto = (riga && riga.pos) || pT.posto;   // (il posto che si vede sul podio: non cambia se poi qualcuno se ne va)
-      var inv = C.invitoPodio({ chiave: vm.sessione, testo: posto + "° posto: salva il profilo e dalla prossima partita sei in classifica", sotto: vm.veri >= 2 ? "Col profilo vinci anche figurine e pacchetti" : null });
+      var inv = C.invitoPodio({ chiave: vm.sessione, testo: posto + "° posto: salva il profilo per entrare in classifica", sotto: vm.veri >= 2 ? "Col profilo vinci anche figurine e pacchetti" : null });
       if (!inv) return fa;
       return t.el("div", { style: "width:100%" }, [ fa, inv ]);
     } catch (e) { return fa; }
