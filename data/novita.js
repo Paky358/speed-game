@@ -14,7 +14,7 @@ window.SG_NOVITA = [
     titolo: "🧍 Mini Asta: i calciatori hanno un corpo nuovo",
     descrizione: [
       "🧍 I calciatori sono ridisegnati di tre quarti, con una spalla avanti: collo, braccia con gomito e polso, maglia che gira col corpo. Li vedi sulle figurine, nell'album, nei pacchetti, all'asta e sul tabellone quando segnano.",
-      "✋ Mani nuove in tutte le pose: braccia conserte, mani sui fianchi, pollice in su, saluto, pugno alzato. Qualcuno tiene il pallone sotto il braccio.",
+      "✋ Mani nuove in tutte le pose: mani sui fianchi, pollice in su, saluto, pugno alzato. Qualcuno tiene il pallone sotto il braccio.",
       "🧤 Anche i portieri hanno pose nuove coi loro guanti. Le tue figurine restano le stesse: stesso numero e stessa rarità."
     ]
   },

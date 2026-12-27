@@ -10350,9 +10350,9 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   var BUSTI_URL = {}, BUSTI_N = 0;
   // le POSE del mezzo busto (9 nov 2026, il proprietario: «inventati delle pose… non farli tutti uguali», «le braccia facciamole più reali»):
   // fissa per calciatore (dal nome), e il gesto lo fa a volte la mano destra, a volte la sinistra
-  var POSE_BUSTO = ["lungo", "conserte", "fianchi", "pollice", "tempia", "pugno"];
+  var POSE_BUSTO = ["lungo", "lungo", "fianchi", "pollice", "tempia", "pugno"];   // (27 dic 2026, TOPPA: al posto 1 c'era «conserte», tolta finché le braccia non sono rifatte; ogni altro calciatore tiene la sua posa)
   var ESPR_POSA = { lungo: "", conserte: "serio", fianchi: "sicuro", pollice: "sorriso", tempia: "furbo", pugno: "urlo", guanti: "serio" };   // (la faccia va con la posa)
-  var POSE_PORTIERE = ["guanti", "conserte", "lungo", "fianchi"];   // 🧤 (il portiere: sempre coi guanti; la maglia da portiere solo se è quella UFFICIALE, in data/fanta-portieri.js: oggi non c'è, non si inventa)
+  var POSE_PORTIERE = ["fianchi", "lungo", "lungo", "fianchi"];   // (TOPPA: erano "guanti", "conserte", "lungo", "fianchi")   // 🧤 (il portiere: sempre coi guanti; la maglia da portiere solo se è quella UFFICIALE, in data/fanta-portieri.js: oggi non c'è, non si inventa)
   function kitBusto(c) {   // la maglia del busto e della figurina: il portiere con la sua maglia UFFICIALE da portiere (data/fanta-portieri.js), se no quella della squadra
     var P = c && c.ruolo === "P" && (window.SG_FANTA_PORTIERI || {})[c.squadra];
     if (P && P.a) return { a: P.a, b: P.b || P.a, righe: !!P.righe, pant: P.pant || "#1b1b1b", coll: P.b || P.a, por: true };
