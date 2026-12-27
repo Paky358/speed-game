@@ -16,6 +16,7 @@
   // "⚡ Tutti insieme" (online): tutti piazzano la stessa carta nello stesso momento
   var TEMPO_T = 25;            // secondi per piazzarla
   var VELOCE = 50;             // in più al più veloce di chi l'ha messa giusta
+  var GRAZIA = 1200;           // online: quanto si aspettano ancora le mosse toccate in tempo ma in viaggio (27 dic 2026: valevano «tempo scaduto»)
   var INTRO_T = 2200;          // "Carta 3 di 10": il tempo parte dopo
   // (quanto resta il risultato: durataEsito e durataEsitoT, 14 dic 2026: 8 secondi da quando si è visto l'esito)
   // «🧍 Ognuno la sua linea» (26 ott 2026, come Hitster ma tutti insieme): ognuno ha la SUA linea, esce una carta per tutti e
@@ -2643,7 +2644,8 @@
     function corr() { return st.giocatori[st.turno % st.giocatori.length]; }
     function gDi(id) { var i = indexById(st, id); return i >= 0 ? st.giocatori[i] : null; }
     function clearTo() { if (st._to) { clearTimeout(st._to); st._to = null; } }
-    function arma(ms, fn) { clearTo(); st.durata = ms; st.scadenza = Date.now() + ms; st._to = setTimeout(fn, ms); }
+    // (grazia: il tempo che si vede finisce a ms, ma le mosse ancora in viaggio si aspettano un attimo in più)
+    function arma(ms, fn, grazia) { clearTo(); st.durata = ms; st.scadenza = Date.now() + ms; st._to = setTimeout(fn, ms + (grazia || 0)); }
     var visti = {};   // chi è arrivato a partita cominciata (gli rimando la foto una volta)
     // "⚙️ Regole" in saletta: categorie e carte a testa nuove (il mazzo si rifà con le categorie scelte)
     t.onRegole = function (im) {
@@ -2676,7 +2678,7 @@
         // nella saletta si toglie e basta; a partita iniziata resta al suo posto (grigio): se torna riprende con punti e carte
         if (!st.iniziata) { st.giocatori.splice(indexById(st, id), 1); bd(); return; }
         if (g.via || g.id === IO) return;
-        g.via = true; delete st.voti[id];
+        g.via = true;   // (se aveva già deciso se rubarla, la decisione vale: 27 dic 2026, come in «Tutti insieme»)
         dopoUscita(id);
         bd();
       },
@@ -2716,6 +2718,7 @@
         if (!g) return;
         if (g.via) torna(g);   // si è rifatto vivo
         if (m.n != null && m.n !== st.n) return;   // mossa di un turno vecchio (arrivata in ritardo): non vale
+        if (m.t === "scelta" && m.c != null && m.c !== (st.cambi || 0)) return;   // (il posto era per la carta di prima di «🔄 Cambia carta»)
         if (m.t === "scelta") scelta(id, m.gap, m.anno);
         else if (m.t === "ruba") ruba(id, m.gap);
         else if (m.t === "cambia") cambiaCarta(id);
@@ -2774,7 +2777,8 @@
     // la partita com'è adesso, per riprenderla (niente in saletta: lì non c'è niente da riprendere)
     function salva() {
       if (!st.iniziata || st.fase === "lobby") return t.ricorda(null);
-      t.ricorda({ T: st.T, st: {
+      // (fase: a ogni momento nuovo la copia va SUBITO a chi prenderebbe il posto di chi ospita; prima poteva mancare l'ultimo risultato)
+      t.ricorda({ fase: st.fase + "|" + st.n, T: st.T, st: {
         linea: st.linea, turno: st.turno, n: st.n, carta: st.carta, esito: st.esito, fase: st.fase, carte: st.carte, scelta: st.scelta,
         voti: st.voti, tutteCat: st.tutteCat, nCat: st.nCat, partita: st.partita, riprEsito: !!st.riprEsito, mazzo: mazzoInNumeri(st.mazzo),
         // («🧍 Ognuno la sua linea»: dove l'hanno messa non si ricorda, né va al vice: alla ripresa la carta si rigioca da capo)
@@ -2862,7 +2866,7 @@
       st.doppio = corr().restano === 1 && st.carte > 1;   // 🔥 l'ultima carta di ognuno vale doppio
       // il tempo parte dopo lo stacco della telecamera su chi gioca; tempo scaduto = niente scelta
       var n = st.n;
-      arma(TEMPO * 1000 + STACCO, function () { if (st.n === n) scelta(corr().id, null); });
+      arma(TEMPO * 1000 + STACCO, function () { if (st.n === n) scelta(corr().id, null); }, GRAZIA);
       bd();
     }
     // ---------- "⚡ Tutti insieme": la stessa carta per tutti, nello stesso momento ----------
@@ -2877,8 +2881,7 @@
       st.mosse = {}; st.avanti = {}; st.esitoT = null; st.scelta = null; st.voti = {}; st.esito = null;
       st.fase = "tutti"; st.inizio = Date.now() + INTRO_T;   // il tempo (e la gara a chi è più veloce) parte dopo "Carta 3 di 10"
       var n = st.n;
-      // (+600: le scelte dell'ultimo secondo sono ancora in viaggio)
-      arma(INTRO_T + TEMPO_T * 1000 + 600, function () { if (st.n === n && st.fase === "tutti") chiudiCarta(); });
+      arma(INTRO_T + TEMPO_T * 1000, function () { if (st.n === n && st.fase === "tutti") chiudiCarta(); }, GRAZIA);
       bd();
     }
     // chi ha scritto il ricordo in gioco (non lo gioca e non vota: l'anno lo sa)
@@ -2984,8 +2987,7 @@
       st.mosse = {}; st.avanti = {}; st.esitoL = null; st.scelta = null; st.voti = {}; st.esito = null;
       st.fase = "lp"; st.inizio = Date.now() + INTRO_T;   // il tempo parte dopo "Carta 3"
       var n = st.n;
-      // (+600: le scelte dell'ultimo secondo sono ancora in viaggio)
-      arma(INTRO_T + TEMPO_T * 1000 + 600, function () { if (st.n === n && st.fase === "lp") chiudiCartaL(); });
+      arma(INTRO_T + TEMPO_T * 1000, function () { if (st.n === n && st.fase === "lp") chiudiCartaL(); }, GRAZIA);
       bd();
     }
     // una scelta: vale la prima (niente ripensamenti), solo per chi gioca questa carta e solo nella sua linea
@@ -3045,7 +3047,7 @@
       st.annoDetto = st.annoOn && gap != null && anno != null ? annoValido(anno) : null;   // (segreto fino al risultato)
       if (st.scelta === -1 || votanti().length === 0) return risolvi(); // nessuno che possa rubarla
       st.fase = "votazione"; st.voti = {};
-      arma(TEMPO_RUBA * 1000, risolvi);
+      arma(TEMPO_RUBA * 1000, risolvi, GRAZIA);
       bd();
     }
     // «🔄 Cambia carta»: chi gioca, una volta a partita, rimette la carta in fondo al mazzo e ne pesca un'altra (il tempo riparte)
@@ -3056,7 +3058,7 @@
       evitaAutore(st.mazzo, id);   // (il tuo ricordo non lo giochi tu)
       st.carta = st.mazzo.pop(); segnaVista(st.carta); precaricaFoto(st.carta); st.cambi = (st.cambi || 0) + 1;
       var n = st.n;
-      arma(TEMPO * 1000, function () { if (st.n === n && st.fase === "turno") scelta(corr().id, null); });
+      arma(TEMPO * 1000, function () { if (st.n === n && st.fase === "turno") scelta(corr().id, null); }, GRAZIA);
       bd();
     }
     // «✋ Rubala»: il posto che secondo lui è giusto (diverso da quello di chi gioca), o null = «👍 Passo». Vale la prima decisione
@@ -3190,7 +3192,7 @@
     if (!(window.SGNet && SGNet.disponibile())) return schermataNoNet(t);
     REG = null;
     var el = t.el, S = { myId: null, vm: null, rete: null, nome: "", msg: null, T: null, tFatto: false, tVia: null };
-    function invia(m) { if (S.rete) { if (S.vm) m.n = S.vm.n; S.rete.invia(m); } }
+    function invia(m) { if (S.rete) { if (S.vm) { m.n = S.vm.n; if (m.t === "scelta") m.c = S.vm.cambi || 0; } S.rete.invia(m); } }
     var cb = { myId: null, sonoHost: false,
       onGap: function (g, a) { invia({ t: "scelta", gap: g, anno: a != null ? a : null }); },
       onRuba: function (gap) { invia({ t: "ruba", gap: gap != null && gap >= 0 ? gap : null }); },
@@ -3600,7 +3602,13 @@
       var testoConf = function () { return testoMetti(sel ? sel.valore() : null); };
       // (28 nov 2026: il tasto compare solo dopo aver toccato un posto)
       conf = el("button", { class: "btn btn-primario tl-conferma",
-        onclick: function () { if (memSel.gap != null) { var a = sel ? sel.valore() : null; viaBarra(S); fermaTimer(S); cb.onGap(memSel.gap, a); } } });
+        onclick: function () { if (memSel.gap != null) { var a = sel ? sel.valore() : null, gT = memSel.gap, nT = vm.n, cT = vm.cambi || 0; viaBarra(S); fermaTimer(S); cb.onGap(gT, a);
+          // la mossa può perdersi (rete che salta): la ripeto finché chi ospita non la vede (27 dic 2026: qui mancava, e risultava «tempo scaduto»)
+          if (!cb.sonoHost) { var kG = 0, ivG = setInterval(function () {
+            if (++kG > 15 || !S.vivo() || R.vm.n !== nT || R.vm.fase !== "turno" || (R.vm.cambi || 0) !== cT) { clearInterval(ivG); return; }
+            cb.onGap(gT, a);
+          }, 2000); }
+        } } });
       // «📅 Dimmi l'anno»: si accende col posto scelto, solo con gli anni di quel posto (resta anche se la schermata si ridisegna)
       if (vm.annoOn) {
         sel = selettoreAnno(el, { lo: (vm.anni || [-3000, 2026])[0], hi: (vm.anni || [-3000, 2026])[1], spento: memSel.gap == null,
