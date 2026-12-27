@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 822,
+    data: "27 dicembre 2026",
+    titolo: "✍️ Mini Asta: i nomi dei calciatori scritti con le lettere giuste",
+    descrizione: [
+      "✍️ Modrić, Çalhanoğlu, Højlund, Yıldız: sul tabellone, sulle figurine, in campo, nelle pagelle e nell'album ogni nome ha i suoi segni. Quest'anno ne cambiano 65.",
+      "🔍 L'album e le tue figurine restano come sono: cambia solo come si legge il nome."
+    ]
+  },
+  {
     v: 821,
     data: "27 dicembre 2026",
     titolo: "✋ Nomi, Cose e Città: lo STOP toglie secondi, non lascia gli altri senza tempo",

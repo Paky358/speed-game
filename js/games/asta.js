@@ -3519,7 +3519,7 @@
   // nuova: il suo nome qui, la riga pezzo(...) in js/elenco-giochi.js e il file dei dati (D:\SG-stagione-lavoro\genera.js <stagione>)
   var ELENCO_STAGIONI = ["2015-16", "2016-17", "2017-18", "2018-19", "2019-20", "2020-21", "2021-22", "2022-23", "2023-24", "2024-25", "2025-26"];
   var STAGIONI = {}; ELENCO_STAGIONI.forEach(function (s) { STAGIONI[s] = { pezzo: "asta-" + s.slice(0, 4), nome: "Serie A " + s, corto: s }; });
-  var DETTO_STAGIONE = { "2017-18": "Higuain, Mertens, Icardi, il primo VAR", "2022-23": "Il Napoli di Osimhen e Kvara" , "2018-19": "Cristiano Ronaldo alla Juve, Piatek e Quagliarella", "2015-16": "Higuain record a 36 gol, la Juve della rimonta", "2016-17": "La Juve del sesto scudetto, Dzeko capocannoniere", "2020-21": "L'Inter di Conte, lo scudetto dopo 11 anni", "2021-22": "Il Milan di Pioli campione d'Italia", "2019-20": "Il campionato del Covid, Immobile a 36 gol", "2023-24": "L'Inter della seconda stella", "2024-25": "Il Napoli di Conte e McTominay", "2025-26": "La stagione scorsa"};
+  var DETTO_STAGIONE = { "2017-18": "Higuaín, Mertens, Icardi, il primo VAR", "2022-23": "Il Napoli di Osimhen e Kvara" , "2018-19": "Cristiano Ronaldo alla Juve, Piątek e Quagliarella", "2015-16": "Higuaín record a 36 gol, la Juve della rimonta", "2016-17": "La Juve del sesto scudetto, Džeko capocannoniere", "2020-21": "L'Inter di Conte, lo scudetto dopo 11 anni", "2021-22": "Il Milan di Pioli campione d'Italia", "2019-20": "Il campionato del Covid, Immobile a 36 gol", "2023-24": "L'Inter della seconda stella", "2024-25": "Il Napoli di Conte e McTominay", "2025-26": "La stagione scorsa"};
    // (la riga sotto il nome nelle regole, dove c'è)
   var STAG_ATT = null, STAG_OGGI = null;
   var DATI_FANTA = ["CALCIATORI", "QUOTAZIONI", "STATISTICHE", "SQUADRE", "NUMERI", "ALTEZZE", "ASPETTO", "CAMPO", "MODULI", "RUOLI", "IDS"];   // (IDS: chi è ogni calciatore, per le facce condivise)
@@ -3765,8 +3765,8 @@
     var N = window.SG_FANTA_NUMERI || {}, v = c ? N[c.nome + " (" + c.squadra + ")"] : null;
     if (v == null && c) { var cs = campoSolo()[c.nome + " (" + c.squadra + ")"]; if (cs && cs[2] != null) v = cs[2]; }
     var n = v == null ? null : typeof v === "number" ? v : v[0];
-    var nome = v && typeof v === "object" && v[1] ? v[1] : String(c && c.nome || "").replace(/\s+(?:[A-Z][a-z]?\.)+$/, "");
-    return { n: n == null ? null : n, nome: nome.toUpperCase() };
+    var nome = v && typeof v === "object" && v[1] ? v[1] : nomeGiusto(c && c.nome || "").replace(/\s+(?:[A-Z][a-z]?\.)+$/, "");
+    return { n: n == null ? null : n, nome: maiuscNome(nome) };
   }
   function magliaDietro(c) {   // la maglia GIRATA dell'asta: il retro col numero grande e il nome piccolo (se il disegno non c'è, quella davanti)
     var A = window.SGAstaArte; if (!A || !A.magliaRetroSrc) return maglia(c.squadra);
@@ -4153,7 +4153,7 @@
     M.info = el("span");
     s._contenuto.appendChild(el("div", { class: "as-mal-testa" }, [ el("span", { text: "🧨 Carta maledetta" }), M.info ]));
     s._contenuto.appendChild(el("div", { class: "as-mal-carta" }, [ el("span", icoAttr("em", d.carta.emoji)),
-      el("div", {}, [ el("div", { class: "nm", text: d.carta.nome }), el("div", { class: "sm", text: d.zombie ? "Nessuno la vuole! Nel racconto " + d.zombie : "Nessuno la vuole! Nel voto finale: −0,5 ⭐" }) ]) ]));
+      el("div", {}, [ el("div", { class: "nm", text: nomeLetto(d.carta) }), el("div", { class: "sm", text: d.zombie ? "Nessuno la vuole! Nel racconto " + d.zombie : "Nessuno la vuole! Nel voto finale: −0,5 ⭐" }) ]) ]));
     s._contenuto.appendChild(el("p", { class: "as-mal-regola", text: "A turno: paghi per scansarla o te la prendi. Chi se la prende non paga niente: gli altri pagano quello che hanno offerto." }));
     M.prezzo = el("b");
     s._contenuto.appendChild(el("div", { class: "as-mal-prezzo" }, [ el("small", { text: "Per scansarla ora si paga" }), M.prezzo ]));
@@ -4229,7 +4229,7 @@
     if (e.ripresa) righe.appendChild(el("div", { text: "↩️ " + (tu ? "Ti riprendi" : e.chiNome + " si riprende") + " i suoi " + e.ripresa + " 💰" }));
     return [
       el("div", { style: "text-align:center;font-size:1.2rem;font-weight:900;margin-top:0", text: tu ? "😩 Te la prendi tu!" : "😩 " + e.chiNome + " se la prende!" }),
-      el("div", { class: "as-big as-maled", style: "margin:6px 0" }, [ el("div", icoAttr("em", e.carta.emoji)), el("div", { class: "nm", text: e.carta.nome }),
+      el("div", { class: "as-big as-maled", style: "margin:6px 0" }, [ el("div", icoAttr("em", e.carta.emoji)), el("div", { class: "nm", text: nomeLetto(e.carta) }),
         el("div", { class: "as-fascia-x", text: e.zombie ? "🧨 Va nel kit · nel racconto " + e.zombie : "🧨 Va nel kit · nel voto finale −0,5 ⭐" }) ]),
       righe
     ];
@@ -4328,8 +4328,23 @@
     var P = postiPer(rap); slot.forEach(function (s, i) { var p = P[i]; if (p) { s.nodo.style.left = p.x + "%"; s.nodo.style.top = p.y + "%"; } });
   }
   var POSTI_CAMPO = POSTI_M.map(function (p) { return { r: p.r }; });   // (l'ordine dei posti: le misure le dà postiPer)
-  function nomeCampo(n) {   // "Martinez L." → "Martinez" (via le iniziali)
-    var s = String(n || ""), p = s.split(" ").filter(function (x) { return !/^[A-Za-zÀ-ÿ]{1,3}\.$/.test(x); });
+  // ✍️ I NOMI SCRITTI GIUSTI (27 dic 2026, il proprietario: «sul tabellone, con le lettere giuste»): data/nomi-giusti.js dice come si LEGGE un nome
+  // del listone («Hojlund» → «Højlund»), in tutte le stagioni. MAI usarlo per chiavi, id, confronti, salvataggi o ordine alfabetico: lì resta il nome
+  // del listone. nomeGiusto(nome) e nomeLetto(carta) (le carte dei temi non hanno la squadra: restano come sono); nomeCampo lo fa già da solo
+  function nomeGiusto(n) { var T = window.SG_NOMI_GIUSTI; n = String(n == null ? "" : n); return T && Object.prototype.hasOwnProperty.call(T, n) ? T[n] : n; }
+  function nomeLetto(c) { return c && c.squadra ? nomeGiusto(c.nome) : c ? c.nome : ""; }
+  function maiuscNome(n) { var M = window.SG_NOMI_MAIUSC; return M && Object.prototype.hasOwnProperty.call(M, n) ? M[n] : String(n || "").toUpperCase(); }   // (in turco la i maiuscola ha il punto: Çelik → ÇELİK)
+  var SEGNI_NO = { "ø": "o", "Ø": "O", "æ": "ae", "Æ": "Ae", "đ": "d", "Đ": "D", "ð": "d", "ł": "l", "Ł": "L", "ı": "i", "ß": "ss" };
+  function senzaSegni(t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[øØæÆđĐðłŁıß]/g, function (x) { return SEGNI_NO[x]; }); }
+  function cercaNome(c, squadre) { return senzaSegni(c.nome + " " + nomeGiusto(c.nome) + " " + squadre).toLowerCase(); }   // (chi scrive «Hojlund», «Højlund» o «Djuric» lo trova)
+  // 🔤 il carattere dell'app («SG Testo») non aveva ć č š ž đ ğ ł ń ș ț İ…: il pezzo che manca (lo stesso Plus Jakarta Sans, licenza OFL, 21 KB) è un file a
+  // parte, scaricato solo da chi entra nella Mini Asta. lettereVere() lo chiede prima del primo nome, così la lettera non cambia forma sotto gli occhi.
+  // Senza rete il telefono usa le sue lettere: il nome si legge lo stesso
+  var CON_SEGNI = "ćČğŁİș";
+  try { if (window.FontFace && document.fonts) document.fonts.add(new FontFace("SG Testo", "url(carte/caratteri/sg-testo-ext.woff2) format('woff2')", { weight: "200 800", style: "normal", display: "swap", unicodeRange: "U+0100-0130, U+0132-0151, U+0154-017F, U+0218-021B" })); } catch (e) {}
+  function lettereVere() { try { return document.fonts.load("800 40px 'SG Testo'", CON_SEGNI).catch(function () {}); } catch (e) { return null; } }
+  function nomeCampo(n) {   // "Martinez L." → "Martínez" (scritto giusto, via le iniziali)
+    var s = nomeGiusto(n), p = s.split(" ").filter(function (x) { return !/^[A-Za-zÀ-ÿ]{1,3}\.$/.test(x); });
     return p.join(" ") || s;
   }
   function slotRosa(kit) {   // i 5 posti del campetto (nell'ordine di POSTI_CAMPO) col calciatore che ci va, o null
@@ -4697,7 +4712,7 @@
       if (c) {
         var ru = FANTA_RUOLI[c.ruolo] || {};
         S.magliaImg.src = magliaDietro(c); S.ruolo.textContent = ru.breve || ""; S.ruolo.className = "st-ruolo as-rb-" + c.ruolo;
-        S.squadra.textContent = S.squadraPiena = c.squadra || ""; S.nome.textContent = c.nome; rianima(S.schermo, "entra");
+        S.squadra.textContent = S.squadraPiena = c.squadra || ""; S.nome.textContent = nomeLetto(c); rianima(S.schermo, "entra");
         S.vsOra = avversariDi(c.squadra); vsMetti(S, S.vsOra);   // 🆚 (13 nov 2026: l'overall dell'avversario sempre intero, vsAdatta)
         if (S.ovrB) S.ovrB.textContent = OVR_ASTA && OVR.on ? "⭐ " + overallDi(c) : "";   // ⭐ (⚙️ «L'overall all'asta»: si vede già adesso)
         [350, 1200].forEach(function (ms) { setTimeout(function () { if (STADIO === S && S.carta === k) vsAdatta(S); }, ms); });   // 🆚 (di nuovo quando è arrivato il carattere vero: prima si misurava col carattere di riserva, più stretto)
@@ -6309,6 +6324,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   var SFONDI_FANTA = { rose: true, scambi: true, bustaC: true, bustaA: true, campione: true }, FOTO_FANTA = {};
   var BUSTE_FOTO = true;   // ✉️ (12 dic 2026) le buste di Gemini nell'apertura (false = le buste di carta disegnate di prima)
   function precaricaSfondiFanta() {
+    lettereVere();   // ✍️ (le lettere coi segni dei nomi)
     [["rose", "carte/asta/campo-rose.webp"], ["scambi", "carte/asta/sfondo-scambi.webp"], ["bustaC", "carte/asta/busta-chiusa.webp"], ["bustaA", "carte/asta/busta-aperta.webp"], ["campione", "carte/asta/palco-campione.webp"]].forEach(function (x) {
       if (!SFONDI_FANTA[x[0]] || FOTO_FANTA[x[0]] || (/^busta/.test(x[0]) && !BUSTE_FOTO) || (x[0] === "campione" && !SFONDO_CAMPIONE)) return;
       var o = FOTO_FANTA[x[0]] = { ok: false, dopo: [] }, im = new Image(), pronto = function () { o.ok = true; o.dopo.forEach(function (f) { try { f(); } catch (e) {} }); o.dopo = []; };
@@ -7374,7 +7390,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       var altri = chi.filter(function (r) { return r.id !== qGol.r.id; }).map(function (r) { return r.nome + " " + icone[r.id] + " " + segnoFanta(somma[r.id]); });
       if (persa.length) altri.push("🧤 Porta inviolata persa" + (persa.length > 1 || chi.length > persa.length + 1 ? " (" + elencoNomi(persa.filter(function (n, i) { return persa.indexOf(n) === i; })) + ")" : ""));
       bandaTV(R, { sq: sqA, c: qGol.c, maglia: magliaDietro(qGol.c), min: minTxt(e.m), tit: (/^⚽ GOL/.test(tit) ? "⚽ GOL" + dRig : tit) + " · " + String(sqA).toUpperCase(),
-        nome: nm.nome || nomeCampo(qGol.c.nome).toUpperCase(), sotto: sotto || "", ris: x.P.c + " " + e.r[0] + "-" + e.r[1] + " " + x.P.f, altri: altri.join(" · "),
+        nome: nm.nome || maiuscNome(nomeCampo(qGol.c.nome)), sotto: sotto || "", ris: x.P.c + " " + e.r[0] + "-" + e.r[1] + " " + x.P.f, altri: altri.join(" · "),
         chi: qGol.r.nome, faccia: R.busti[qGol.r.id], pc: R.colP[qGol.r.id], pt: somma[qGol.r.id] || 0 });
       if (!inRitardo(R)) chi.forEach(function (r, i) {   // i punti volano sui quadretti (prima chi ha segnato, poi gli altri)
         if (!somma[r.id]) return;
@@ -7825,7 +7841,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   // (su due righe no: cambiava l'altezza delle rose e con lei quante stanno in una pagina; prova pf1). Non dipende da quando si misura, né dal carattere caricato dopo
   var NOMI_CSS = true;
   function largoNome(p) {   // (quanto è larga una parola, in «lettere normali»: m e w larghe, i e l strette, le maiuscole un po' di più)
-    var u = 0; for (var i = 0; i < p.length; i++) { var ch = p.charAt(i); u += /[mw]/.test(ch) ? 1.6 : /[MW]/.test(ch) ? 1.75 : /[ijlI.,':|!]/.test(ch) ? 0.5 : /[tfr]/.test(ch) ? 0.75 : /[A-Z]/.test(ch) ? 1.2 : /[-\s]/.test(ch) ? 0.6 : 1.02; }
+    p = senzaSegni(p); var u = 0; for (var i = 0; i < p.length; i++) { var ch = p.charAt(i); u += /[mw]/.test(ch) ? 1.6 : /[MW]/.test(ch) ? 1.75 : /[ijlI.,':|!]/.test(ch) ? 0.5 : /[tfr]/.test(ch) ? 0.75 : /[A-Z]/.test(ch) ? 1.2 : /[-\s]/.test(ch) ? 0.6 : 1.02; }
     return Math.round(u * 10) / 10;
   }
   function nomePv(el, nome) {
@@ -9471,7 +9487,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var fStag = "", fSq = "", MAX_RIGHE = ovunque ? 60 : 1e9;   // (🎨 tutte le stagioni: filtri e al massimo 60 righe disegnate, il telefono non si ferma)
     function nd(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
     function fatta(c) { return !!facciaProp(c.k); }
-    function passaFiltri(c) { return (!fStag || c.stagioni.indexOf(fStag) >= 0) && (!fSq || c.squadre.indexOf(fSq) >= 0) && (!filtro || (c.nome + " " + c.squadre.join(" ")).toLowerCase().indexOf(filtro) >= 0); }
+    function passaFiltri(c) { return (!fStag || c.stagioni.indexOf(fStag) >= 0) && (!fSq || c.squadre.indexOf(fSq) >= 0) && (!filtro || cercaNome(c, c.squadre.join(" ")).indexOf(senzaSegni(filtro)) >= 0); }
     var LISTE = ovunque ? listeFacce(tutti) : null, qLista = ovunque ? mioAsp() : "t";   // 📋 di partenza la propria lista
     function inLista(c) { return qLista === "t" || !LISTE || !!LISTE[qLista][c.pid]; }
     // 📷 (18 nov 2026, il proprietario: una faccia presa dalla foto e non ancora confermata va in «Da controllare», non in «Da fare») c._foto: "bot"
@@ -9537,7 +9553,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       return l.sort(function (a, b) { return st.indexOf(a.stagioni[0]) - st.indexOf(b.stagioni[0]) || (a.sq < b.sq ? -1 : a.sq > b.sq ? 1 : 0) || b.q - a.q; });
     }
     function visibili() { if (ovunque && modo === "ca") return ordineCaso(tutti.filter(function (c) { return aCaso(c) && passaFiltri(c); }));
-      return tutti.filter(function (c) { return ovunque ? passaFiltri(c) && inLista(c) && (modo !== "fa" || fatta(c)) && (modo !== "bo" || daBot(c)) :!filtro || (c.nome + " " + c.sq).toLowerCase().indexOf(filtro) >= 0; }); }
+      return tutti.filter(function (c) { return ovunque ? passaFiltri(c) && inLista(c) && (modo !== "fa" || fatta(c)) && (modo !== "bo" || daBot(c)) :!filtro || cercaNome(c, c.sq).indexOf(senzaSegni(filtro)) >= 0; }); }
     function scegli(c) { sel = c; disegnaScheda(); elenco(); }
     // 🧑 (16 nov 2026) si salva sul calciatore (fc<numero>: vale in tutte le stagioni) o, con «📅 Solo nel …», solo per quest'anno
     function chiaveSalva() { var pid = personaDi(sel.k); return pid ? (soloAnno && STAG_ATT ? pid + "|" + STAG_ATT : pid) : sel.k; }
@@ -9552,7 +9568,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       if (!sel) { scheda.appendChild(nd("div", "fa-ed-fatto", "🎉 Non ne resta nessuno da controllare")); return; }
       var a = aspettoVero(sel.k), fpS0 = facciaProp(sel.k), su = nd("div", "fa-ed-su"), cvF = nd("canvas", "fa-ed-big"), cvP = nd("canvas", "fa-ed-pro"), info = nd("div", "fa-ed-info");
       su.appendChild(cvF); su.appendChild(cvP); su.appendChild(info); scheda.appendChild(su);
-      info.appendChild(nd("b", "", sel.nome)); info.appendChild(nd("span", "", (ovunque ? sel.squadre.join(", ") : sel.sq) + " · " + RU[sel.ru] + " · " + sel.q + (sel.campo ? " · ➕ solo per il campo" : "")));
+      info.appendChild(nd("b", "", nomeGiusto(sel.nome))); info.appendChild(nd("span", "", (ovunque ? sel.squadre.join(", ") : sel.sq) + " · " + RU[sel.ru] + " · " + sel.q + (sel.campo ? " · ➕ solo per il campo" : "")));
       if (ovunque) info.appendChild(nd("span", "fa-ed-stag", sel.stagioni.join(" · ")));   // (🎨 in quali stagioni c'è)
       var daChi = fpS0 && fpS0.a.da;   // ✍️ (17 nov 2026) chi l'ha fatto: tu o l'altro (Paky / Sery)
       info.appendChild(nd("i", "fa-ed-da", a.fonte === "prop" ? (daChi && daChi !== mioAsp() ? "✓ fatto da " + NOMI_ASP[daChi] : "✓ fatto da te") :a.fonte === "bot" ? "🤖 proposta dalla foto: da controllare" : a.fonte === "caso" ? "🎲 a caso: nessuna foto" : a.dc ? "🔎 dalla foto, da controllare" : "📷 dalla foto"));
@@ -9603,7 +9619,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         if (modo === "ca" && ovunque) { var g = c.stagioni[0] + " · " + c.sq; if (g !== gr) { gr = g; lista.appendChild(nd("div", "fa-ed-sez", g)); } }   // ❓ (le stagioni e le squadre)
         if (c.campo && !sez) { sez = true; lista.appendChild(nd("div", "fa-ed-sez", "➕ Giocatori aggiunti solo per il campo")); }   // (11 nov 2026: mai all'asta, solo in campo con faccia e numero)
         var r = nd("button", "fa-ed-r" + (c === sel ? " on" : "")), cv = nd("canvas"), a = aspettoVero(c.k); cv.setAttribute("width", 34); cv.style.width = cv.style.height = "34px";
-        r.appendChild(cv); r.appendChild(nd("b", "", c.nome)); r.appendChild(nd("span", "", (ovunque && fSq ? fSq : c.sq) + " · " + c.q + (a.dc && !ovunque ? " · da controllare" : "") + (ovunque && !fatta(c) && c._foto ? (c._foto === "bot" ? " · 🤖" : " · 📷") : "") + (ovunque && aCaso(c) ? (c._noFoto ? " · 📷 nessuna foto libera" : " · ❓ a caso") : "")));
+        r.appendChild(cv); r.appendChild(nd("b", "", nomeGiusto(c.nome))); r.appendChild(nd("span", "", (ovunque && fSq ? fSq : c.sq) + " · " + c.q + (a.dc && !ovunque ? " · da controllare" : "") + (ovunque && !fatta(c) && c._foto ? (c._foto === "bot" ? " · 🤖" : " · 📷") : "") + (ovunque && aCaso(c) ? (c._noFoto ? " · 📷 nessuna foto libera" : " · ❓ a caso") : "")));
         r.onclick = function () { scegli(c); R.scrollTop = 0; }; lista.appendChild(r);
         disegnaTestina(cv, a, true);
       });
@@ -12960,7 +12976,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     (fanta ? ordinaRosa(g.kit) : g.kit).forEach(function (c) {
       box.appendChild(el("div", { class: "riga" + (c.maledetta ? " maled" : "") }, fanta ? [
         el("span", { class: "em", text: (FANTA_RUOLI[c.ruolo] || {}).emoji }),
-        el("span", { style: "flex:1", text: c.nome + (c.squadra ? " · " + c.squadra : "") }),
+        el("span", { style: "flex:1", text: nomeLetto(c) + (c.squadra ? " · " + c.squadra : "") }),
         el("span", { class: "as-rb as-rb-" + c.ruolo, text: (FANTA_RUOLI[c.ruolo] || {}).breve })
       ] : [
         el("span", icoAttr("em", c.emoji)),
@@ -13379,7 +13395,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   }
   // 🔤 (12 dic 2026, il Cervello: le scritte della foto «in Plus Jakarta Sans come tutto il resto») il carattere dell'app («SG Testo», da 200 a 800)
   var FONT_BF = "'SG Testo'," + FONT;
-  function caricaFontBf() { try { if (document.fonts && document.fonts.load) return Promise.all([document.fonts.load("800 40px 'SG Testo'"), document.fonts.load("700 40px 'SG Testo'")]); } catch (e) {} return null; }
+  function caricaFontBf() { try { if (document.fonts && document.fonts.load) return Promise.all([document.fonts.load("800 40px 'SG Testo'"), document.fonts.load("700 40px 'SG Testo'"), lettereVere()]); } catch (e) {} return null; }
   function fotoBusti(righe, soloTela) {
     try {
       var rr = (righe || []).filter(function (r) { return r && r.gio && r.kit; }).sort(function (a, b) { return (a.pos || 99) - (b.pos || 99); });
@@ -13438,7 +13454,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
           var y = yl + i * 66, ru = FANTA_RUOLI[c.ruolo] || {};
           rett(ctx, 60, y, W - 120, 58, 14); ctx.fillStyle = i % 2 ? "rgba(255,255,255,.08)" : "rgba(255,255,255,.14)"; ctx.fill();
           ctx.textAlign = "left"; ctx.fillStyle = "#ffe066"; ctx.font = "900 26px " + FONT; ctx.fillText(ru.breve || "", 80, y + 41);
-          ctx.fillStyle = "#fff"; ctx.font = "800 32px " + FONT; ctx.fillText(testoCorto(ctx, c.nome + (c.squadra ? " · " + c.squadra : ""), W - 520), 160, y + 42);
+          ctx.fillStyle = "#fff"; ctx.font = "800 32px " + FONT; ctx.fillText(testoCorto(ctx, nomeLetto(c) + (c.squadra ? " · " + c.squadra : ""), W - 520), 160, y + 42);
           ctx.textAlign = "right"; ctx.font = "800 28px " + FONT; ctx.fillStyle = "#ffe066";
           var ik = (una.kit || []).indexOf(c), gk = una.gio ? una.gio.cal[ik] : null, fv = gk ? gk.fv : 0;   // (⚽ con la giornata: anche il fantavoto; 🏆 con 3 giornate quelli sommati)
           if (gk && una.prima) una.prima.forEach(function (gi) { fv += gi.cal[ik].fv; });
@@ -15580,7 +15596,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var s = t.schermata({ indietro: function () { esciAsta(t, st); } }), mia = { q: null, chiusa: false };
     s.classList.add("as-bus");
     s._contenuto.appendChild(el("div", { class: "as-bus-testa" }, [ el("span", { text: (sp ? "⚔️ Spareggio · " : "✉️ Busta chiusa · ") + g.nome }) ]));
-    s._contenuto.appendChild(el("div", { class: "as-bus-carta" }, [ el("div", { class: "em" }, [ el("img", { src: maglia(c.squadra), alt: "" }) ]), el("div", {}, [ el("div", { class: "nm", text: c.nome }), el("div", { class: "sm", text: (ru.nome || "") + " · " + c.squadra }), (function (ib) { return ib ? el("div", { class: "sm", text: ib }) : null; })(infoBusta(c)) ]) ]));
+    s._contenuto.appendChild(el("div", { class: "as-bus-carta" }, [ el("div", { class: "em" }, [ el("img", { src: maglia(c.squadra), alt: "" }) ]), el("div", {}, [ el("div", { class: "nm", text: nomeLetto(c) }), el("div", { class: "sm", text: (ru.nome || "") + " · " + c.squadra }), (function (ib) { return ib ? el("div", { class: "sm", text: ib }) : null; })(infoBusta(c)) ]) ]));
     s._contenuto.appendChild(el("p", { class: "as-bus-regola", text: sp ? "Eravate pari a " + sp + " 💰: scrivi almeno " + min + " per prenderlo, o resta a " + sp + ". Se siete ancora pari decide la ruota." : "Scrivi in segreto quanto offri. Si aprono le buste tutte insieme: vince l'offerta più alta e paga quello che ha scritto. A pari offerta, spareggio." }));
     s._contenuto.appendChild(el("p", { class: "as-bus-regola", style: "color:var(--testo)", text: "Hai " + g.crediti + " 💰 · puoi offrire fino a " + max }));
     var tasti = tastiBustaF(el, mia, min, max, sp, function (q) { fatto(q); });
@@ -17608,7 +17624,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   // dopo il podio: «📒 2 figurine nuove» (come gli avvisi di XP: non conta tra i 3 dei trofei; a partita in corso il tocco chiude e basta)
   function avvisoAlbum(nuove, pacchi, tetto) {   // (📦 28 nov 2026: «+1 pacchetto», non blocca niente: si apre quando vuoi dall'album)
     var C = window.SGCuore; nuove = nuove || []; if ((!nuove.length && !pacchi && !tetto) || !C || !C.codaTrofei) return;
-    var n = nuove.length, nomi = nuove.slice(0, 2).map(function (c) { return c.nome; }), pk = pacchi ? "📦 +" + pacchi + " pacchetto" : tetto ? "📦 Hai preso tutti i pacchetti di oggi, torna domani" : "";
+    var n = nuove.length, nomi = nuove.slice(0, 2).map(function (c) { return nomeGiusto(c.nome); }), pk = pacchi ? "📦 +" + pacchi + " pacchetto" : tetto ? "📦 Hai preso tutti i pacchetti di oggi, torna domani" : "";
     C.codaTrofei.push({ tipo: "xp", cls: "tl-oro tl-album", icona: "📒", su: "Nell'album", nome: n ? (n === 1 ? "1 figurina nuova" : n + " figurine nuove") : pk, sotto: n ? nomi.join(" e ") + (n > 2 ? " e altre " + (n - 2) : "") + (pk ? " · " + pk : "") : "Aprilo quando vuoi dall'album" });
     if (C.prossimoAvviso) C.prossimoAvviso();
   }
@@ -17722,7 +17738,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     s.classList.add("alb"); if (o.menu) s._menu = o.menu; if (o.tabs) o.tabs(s);
     return s;
   }
-  function apriAlbum(opz) { ALB.opz = opz || ALB.opz || {}; albStile(); try { if (!STAG_ATT) cittaCarta("Napoli"); } catch (e) {}   /* 🏙️ (le città dietro le carte di oggi cominciano ad arrivare mentre si guarda lo scaffale) */ if (ALB_VISTA === "catalogo") albScaffale2(); else libro(ALB.stag, 0, true); }   // (📚 29 nov 2026: prima lo scaffale)   // (📖 il libro: si apre dalla copertina)
+  function apriAlbum(opz) { ALB.opz = opz || ALB.opz || {}; albStile(); lettereVere(); try { if (!STAG_ATT) cittaCarta("Napoli"); } catch (e) {}   /* 🏙️ (le città dietro le carte di oggi cominciano ad arrivare mentre si guarda lo scaffale) */ if (ALB_VISTA === "catalogo") albScaffale2(); else libro(ALB.stag, 0, true); }   // (📚 29 nov 2026: prima lo scaffale)   // (📖 il libro: si apre dalla copertina)
   // ⏳ una stagione passata che il telefono non ha ancora: si scarica (come quando si gioca)
   function albPronta(stag, fn) {
     if (stagionePronta(stag)) return fn();
@@ -18235,8 +18251,8 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var el = window.SGCuore.el; return el("span", { class: "cat-come" + (gioca && pacco ? " due" : ""), title: gioca && pacco ? "Presa giocando e in un pacchetto" : gioca ? "Presa giocando" : "Trovata in un pacchetto", html: (gioca ? CAT_CAMPO : "") + (pacco ? CAT_SCATOLA : "") });
   }
   function libVuoto(c) { var el = window.SGCuore.el, solo = c.esce || c.met === "rara";
-    if (LIB.cat) return el("div", { class: "lb-vuoto" + (c.esce ? " chiuso" : ""), html: LIB_SAGOMA }, [ el("div", { class: "n", text: c.num }), el("div", { class: "nm", text: c.nome }), el("div", { class: "ru", text: LIB.perRuolo ? c.squadra : ALB_SIGLA[c.ruolo] }), solo ? el("span", { class: "cat-pkv", title: "Solo nei pacchetti", html: CAT_SCATOLA }) : null ]);   // (📚 nel catalogo «Solo nei pacchetti» è la scatolina nell'angolo)
-    return el("div", { class: "lb-vuoto" + (c.esce ? " chiuso" : ""), html: LIB_SAGOMA }, [ el("div", { class: "n", text: c.num }), el("div", { class: "nm", text: c.nome }), el("div", { class: "ru", text: solo ? "📦 Solo nei pacchetti" : c.agg || LIB.perRuolo ? c.squadra : ALB_SIGLA[c.ruolo] }) ]); }
+    if (LIB.cat) return el("div", { class: "lb-vuoto" + (c.esce ? " chiuso" : ""), html: LIB_SAGOMA }, [ el("div", { class: "n", text: c.num }), el("div", { class: "nm", text: nomeGiusto(c.nome) }), el("div", { class: "ru", text: LIB.perRuolo ? c.squadra : ALB_SIGLA[c.ruolo] }), solo ? el("span", { class: "cat-pkv", title: "Solo nei pacchetti", html: CAT_SCATOLA }) : null ]);   // (📚 nel catalogo «Solo nei pacchetti» è la scatolina nell'angolo)
+    return el("div", { class: "lb-vuoto" + (c.esce ? " chiuso" : ""), html: LIB_SAGOMA }, [ el("div", { class: "n", text: c.num }), el("div", { class: "nm", text: nomeGiusto(c.nome) }), el("div", { class: "ru", text: solo ? "📦 Solo nei pacchetti" : c.agg || LIB.perRuolo ? c.squadra : ALB_SIGLA[c.ruolo] }) ]); }
   function libAdatta(f) {   // la pagina intera nello spazio, con le figurine più grandi che ci stanno (e il prato libero in fondo; 16 posti = 4×4)
     var gr = f.querySelector(".lb-gr"), n = gr.children.length, gap = 7; gr.style.marginTop = ""; gr.style.rowGap = ""; var gw = gr.clientWidth || f.clientWidth - 28;
     var prato = Math.max(26, f.clientHeight * 0.06), gh = f.clientHeight - gr.offsetTop - prato - 16, best = null;
@@ -18416,7 +18432,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var el = window.SGCuore.el, c = cas.__c;
     [].forEach.call(LIB.scena.querySelectorAll(".lb-fum"), function (x) { x.remove(); }); [].forEach.call(LIB.scena.querySelectorAll(".batte"), function (x) { x.classList.remove("batte"); });
     cas.classList.add("batte");
-    var fu = el("div", { class: "lb-fum", html: c.esce ? "<b>📦 Solo nei pacchetti</b>" + escA(c.nome) + " è uscito dal listone: all'asta non c'è più. Si trova nei pacchetti, carta «" + ALB_NOME_SPECIALE.ex + "»: la più rara." : c.met === "rara" ? "<b>📦 Solo nei pacchetti</b>" + escA(c.nome) + " non va all'asta: si trova solo nei pacchetti, carta «" + ALB_NOME_SPECIALE.rara + "»." : "<b>Non l'hai ancora preso…</b>" + escA(c.nome) + ": compralo all'asta e la figurina si attacca qui." }); cas.appendChild(fu);
+    var fu = el("div", { class: "lb-fum", html: c.esce ? "<b>📦 Solo nei pacchetti</b>" + escA(nomeGiusto(c.nome)) + " è uscito dal listone: all'asta non c'è più. Si trova nei pacchetti, carta «" + ALB_NOME_SPECIALE.ex + "»: la più rara." : c.met === "rara" ? "<b>📦 Solo nei pacchetti</b>" + escA(nomeGiusto(c.nome)) + " non va all'asta: si trova solo nei pacchetti, carta «" + ALB_NOME_SPECIALE.rara + "»." : "<b>Non l'hai ancora preso…</b>" + escA(nomeGiusto(c.nome)) + ": compralo all'asta e la figurina si attacca qui." }); cas.appendChild(fu);
     var r = fu.getBoundingClientRect(), sr = (cas.closest(".due") || LIB.scena).getBoundingClientRect();
     if (r.top < sr.top + 4) fu.classList.add("giu");
     if (r.left < sr.left + 4) fu.style.marginLeft = (-75 + sr.left + 4 - r.left) + "px"; else if (r.right > sr.right - 4) fu.style.marginLeft = (-75 - (r.right - sr.right + 4)) + "px";
@@ -18764,7 +18780,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       var src = sorgente(o, daW || w);
       var fronte = el("div", { class: "pk-faccia" }, [ el("div", { class: "pk-luccica" }, [ el("i") ]) ]);   // (dal 29 nov 2026 niente dorso: le carte escono di faccia)
       var cv = src ? copiaTela(src) : null;
-      if (cv) fronte.insertBefore(cv, fronte.firstChild); else fronte.insertBefore(el("div", { class: "pk-senza" }, [ el("b", { text: o.c.nome }), el("span", { text: o.c.squadra }) ]), fronte.firstChild);
+      if (cv) fronte.insertBefore(cv, fronte.firstChild); else fronte.insertBefore(el("div", { class: "pk-senza" }, [ el("b", { text: nomeGiusto(o.c.nome) }), el("span", { text: o.c.squadra }) ]), fronte.firstChild);
       var gira = el("div", { class: "pk-gira", style: "transform:none" }, [ fronte ]), MTo = metalloDi(o.met), n = el("div", { class: "pk-carta " + o.met + (o.nuova ? " nuova" : o.sale ? " sale" : " doppia") + (coperta ? "" : " girata"), style: "width:" + w + "px" + (ALB_NOME_SPECIALE[o.met] && MTo ? ";--pk-luce:" + MTo.ovr : "") }, [ el("div", { class: "pk-raggi" }), gira ]);
       n.appendChild(el("span", { class: "pk-tag", text: o.nuova ? "NUOVA!" : o.sale ? "⬆ " + o.met.toUpperCase() + "!" : "Ce l'hai già" }));
       if (o.copie >= 2) n.appendChild(el("span", { class: "pk-copie", text: "×" + o.copie }));
@@ -19389,7 +19405,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     // la figurina (o la sagoma) con la luce del suo metallo
     var fig = el("div", { class: "ask-fig" }, [ el("div", { class: "ask-alone" }) ]);
     if (x) { var src = conStag(c.stag, function () { return figurinaCanvas(c, null, 220, false); }); if (src) { var cc = document.createElement("canvas"); cc.width = src.width; cc.height = src.height; cc.getContext("2d").drawImage(src, 0, 0); fig.appendChild(cc); } }
-    else fig.appendChild(el("div", { class: "alb-slot", style: "position:relative" }, [ el("div", { class: "alb-vuota", html: ALB_OMBRA }, [ el("div", { class: "num", text: c.num }), el("div", { class: "nm", text: c.nome }), el("div", { class: "ru", text: ALB_SIGLA[c.ruolo] }) ]) ]));
+    else fig.appendChild(el("div", { class: "alb-slot", style: "position:relative" }, [ el("div", { class: "alb-vuota", html: ALB_OMBRA }, [ el("div", { class: "num", text: c.num }), el("div", { class: "nm", text: nomeGiusto(c.nome) }), el("div", { class: "ru", text: ALB_SIGLA[c.ruolo] }) ]) ]));
     var scu = window.SG_SCUDETTI ? SG_SCUDETTI.svg(sq, {}) : "", ico = function (k) { var n = el("span", { class: "ico ask-icona" }); if (k === "coppa") n.innerHTML = ASK_COPPA; else if (k === "voto") n.innerHTML = ASK_VOTO; else if (k === "rigore") n.innerHTML = ASK_RIGORE; else if (k === "campo") n.innerHTML = CAT_CAMPO; else bonusIcone(n, k); return n; };
     var pa = x ? x[6] : 0, voto = pa ? virgolaA(x[7] / 10 / pa) : "–", fm = pa ? virgolaA(x[8] / 10 / pa) : "–";
     var chip = [];
@@ -19459,11 +19475,11 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var C = window.SGCuore, el = C.el, vec = document.querySelector(".alb-velo"); if (vec) vec.remove();
     var ver = window.__albScheda || ALB_SCHEDA; if (ver !== "oggi") return albSchedaNuova(c, ver);   // (🃏 29 nov 2026: la scheda rifatta; "oggi" = com'era)
     var x = c.x, fig = el("div", { class: "fig" });
-    var tit = [ el("div", { class: "alb-sk-tit", text: c.nome }), el("div", { class: "alb-sk-sot", text: "N. " + c.num + " · " + c.squadra + " · " + ALB_RUOLO[c.ruolo] }) ];
+    var tit = [ el("div", { class: "alb-sk-tit", text: nomeGiusto(c.nome) }), el("div", { class: "alb-sk-sot", text: "N. " + c.num + " · " + c.squadra + " · " + ALB_RUOLO[c.ruolo] }) ];
     var corpo;
     if (!x) {
       fig.style.width = "34%";
-      fig.appendChild(el("div", { class: "alb-slot" }, [ el("div", { class: "alb-vuota", html: ALB_OMBRA }, [ el("div", { class: "num", text: c.num }), el("div", { class: "nm", text: c.nome }), el("div", { class: "ru", text: ALB_SIGLA[c.ruolo] }) ]) ]));
+      fig.appendChild(el("div", { class: "alb-slot" }, [ el("div", { class: "alb-vuota", html: ALB_OMBRA }, [ el("div", { class: "num", text: c.num }), el("div", { class: "nm", text: nomeGiusto(c.nome) }), el("div", { class: "ru", text: ALB_SIGLA[c.ruolo] }) ]) ]));
       corpo = [ fig ].concat(tit, [ el("div", { class: "alb-mai", text: "Non l'hai ancora preso. Compralo all'asta e la figurina si attacca qui." }) ]);
     } else {
       var src = conStag(c.stag, function () { return figurinaCanvas(c, null, 170, false); });
