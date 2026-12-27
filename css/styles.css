@@ -1708,16 +1708,92 @@ body.sg-riposo .om-tutto, body.sg-riposo .om-occhi, body.sg-riposo .om-faro, bod
 .st-gioco{ margin-top:12px; padding:10px; border-radius:16px; background:rgba(255,255,255,.05); box-shadow:inset 0 0 0 1px rgba(255,255,255,.08); }
 .st-gioco .st-cella{ background:rgba(0,0,0,.18); box-shadow:none; }
 /* 📊 (13 dic 2026) la pagina «Numeri» (solo IL PAPPONE, js/cuore/numeri.js): tabelle semplici da leggere sul telefono */
-.nu-schede{ display:flex; gap:6px; margin:2px 0 10px; }
-.nu-scheda{ flex:1; min-height:40px; border:0; border-radius:12px; font:inherit; font-weight:800; font-size:.9rem; color:var(--o-tenue); background:var(--o-carta); box-shadow:inset 0 0 0 1px var(--o-filo); }
+.nu-cima{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 8px; }
+.nu-ora{ font-size:.8rem; color:var(--o-tenue); }
+.nu-agg{ min-height:36px; padding:0 14px; border:0; border-radius:12px; font:inherit; font-size:.84rem; font-weight:700; color:var(--o-testo); background:var(--o-carta); box-shadow:inset 0 0 0 1px var(--o-filo); }
+.nu-agg:disabled{ opacity:.5; }
+/* i riquadri in alto */
+.nu-qq{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.nu-q{ min-width:0; padding:10px 12px; border-radius:16px; background:var(--o-carta); box-shadow:inset 0 0 0 1px var(--o-filo); }
+.nu-q.largo{ grid-column:1 / -1; }
+.nu-q-t{ display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:.8rem; font-weight:600; color:var(--o-tenue); }
+.nu-q-v{ display:flex; align-items:center; gap:8px; margin:2px 0; }
+.nu-q-v b{ font-size:1.35rem; line-height:1.25; font-weight:800; color:var(--o-testo); }
+.nu-q small{ display:block; font-size:.74rem; line-height:1.35; color:var(--o-tenue); }
+.nu-cfr{ display:inline-block; padding:2px 7px; border-radius:9px; font-size:.72rem; font-weight:800; white-space:nowrap; color:var(--o-tenue); background:rgba(255,255,255,.07); }
+.nu-cfr.su{ color:var(--o-verde); background:var(--o-verde-tenue); }
+.nu-cfr.giu{ color:var(--o-rosso-testo); background:rgba(214,60,74,.16); }
+.nu-lev{ display:inline-flex; flex:none; padding:2px; border-radius:11px; background:rgba(0,0,0,.28); }
+.nu-lev button{ min-height:32px; padding:0 11px; border:0; border-radius:9px; font:inherit; font-size:.76rem; font-weight:700; color:var(--o-tenue); background:none; }
+.nu-lev button.on{ color:var(--o-testo); background:var(--o-carta-2); }
+/* il periodo */
+.nu-schede{ display:flex; gap:6px; margin:14px 0 2px; }
+.nu-scheda{ flex:1; min-height:40px; border:0; border-radius:12px; font:inherit; font-weight:800; font-size:.88rem; color:var(--o-tenue); background:var(--o-carta); box-shadow:inset 0 0 0 1px var(--o-filo); }
 .nu-scheda.on{ color:#fff; background:var(--n-lampone); box-shadow:none; }
-.nu-box{ margin-top:10px; padding:10px 12px; border-radius:16px; background:var(--o-carta); box-shadow:inset 0 0 0 1px var(--o-filo); }
-.nu-tit{ display:block; font-size:.95rem; margin-bottom:6px; color:var(--o-testo); }
-.nu-tab{ width:100%; border-collapse:collapse; font-size:.86rem; color:var(--o-testo); }
-.nu-tab td, .nu-tab th{ padding:5px 2px; border-top:1px solid var(--o-filo); text-align:left; vertical-align:top; }
+/* le sezioni che si aprono */
+.nu-box{ margin-top:8px; border-radius:16px; background:var(--o-carta); box-shadow:inset 0 0 0 1px var(--o-filo); }
+.nu-box summary{ display:flex; align-items:center; gap:10px; min-height:48px; padding:6px 12px; cursor:pointer; list-style:none; }
+.nu-box summary::-webkit-details-marker{ display:none; }
+.nu-box summary::after{ content:""; flex:none; width:7px; height:7px; margin:0 3px; border:solid var(--o-tenue); border-width:0 2px 2px 0; transform:translateY(-2px) rotate(45deg); }
+.nu-box[open] summary::after{ transform:translateY(2px) rotate(225deg); }
+.nu-tit{ flex:none; font-size:.92rem; color:var(--o-testo); }
+.nu-ria{ flex:1; min-width:0; text-align:right; font-size:.78rem; line-height:1.25; color:var(--o-tenue); }
+.nu-dentro{ padding:0 12px 12px; }
+.nu-sotto{ margin:14px 0 4px; font-size:.78rem; font-weight:700; color:var(--o-tenue); }
+.nu-dentro > .nu-sotto:first-child{ margin-top:2px; }
+.nu-riga{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px; }
+.nu-riga .nu-sotto, .nu-riga .nu-nota{ margin:0; }
+.nu-nota{ margin:8px 0 0; font-size:.76rem; line-height:1.4; color:var(--o-tenue); }
+.nu-nota.fine{ margin:14px 2px 8px; }
+.nu-buco{ margin:10px 0 0; padding:8px 10px; border-radius:12px; font-size:.8rem; line-height:1.4; color:var(--o-testo); background:var(--o-crema); }
+.nu-letto{ margin:6px 0 0; font-size:.82rem; color:var(--o-tenue); }
+.nu-letto b{ color:var(--o-testo); }
+.nu-chip{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px; }
+.nu-chip button{ min-height:34px; padding:0 11px; border:0; border-radius:17px; font:inherit; font-size:.78rem; font-weight:700; color:var(--o-tenue); background:rgba(255,255,255,.06); }
+.nu-chip button.on{ color:var(--o-scuro-testo); background:var(--o-scuro); }
+/* le barre */
+.nu-b{ margin-top:9px; }
+.nu-b-r{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; font-size:.85rem; color:var(--o-testo); }
+.nu-b-r > span{ min-width:0; }
+.nu-b-r small, .nu-b-g{ font-size:.74rem; color:var(--o-tenue); }
+.nu-b-r b{ flex:none; font-weight:800; font-variant-numeric:tabular-nums; }
+.nu-b-f{ height:7px; margin-top:4px; border-radius:4px; overflow:hidden; background:rgba(255,255,255,.07); }
+.nu-b-f i{ display:block; height:100%; border-radius:4px; background:var(--o-oro); }
+.nu-b-g{ display:block; margin-top:3px; }
+/* il grafico nel tempo */
+.nu-graf{ margin-top:8px; height:170px; touch-action:pan-y; }
+.nu-graf svg{ display:block; cursor:crosshair; }
+.nu-g-riga{ stroke:var(--o-filo); stroke-width:1; }
+.nu-g-t{ fill:var(--o-tenue); font-size:11px; }
+.nu-g-linea{ fill:none; stroke:var(--o-oro); stroke-width:2; stroke-linejoin:round; stroke-linecap:round; }
+.nu-g-area{ fill:var(--o-oro); opacity:.1; }
+.nu-g-asta{ stroke:var(--o-tenue); stroke-width:1; stroke-dasharray:3 3; }
+.nu-g-tondo{ fill:var(--o-oro); stroke:var(--o-carta-piena); stroke-width:2; }
+/* le ore del giorno */
+.nu-ore{ display:flex; gap:2px; }
+.nu-ore button{ flex:1; min-width:0; display:flex; flex-direction:column; justify-content:flex-end; height:88px; padding:0; border:0; background:none; }
+.nu-ore i{ display:block; flex:none; border-radius:3px 3px 0 0; background:var(--o-oro); opacity:.45; }
+.nu-ore button.on i{ opacity:1; }
+.nu-ore small{ flex:none; height:14px; font-size:.68rem; line-height:14px; color:var(--o-tenue); overflow:visible; white-space:nowrap; }
+/* le settimane */
+.nu-set{ padding:12px 0 4px; border-top:1px solid var(--o-filo); }
+.nu-set-t{ display:flex; align-items:baseline; gap:8px; font-size:.86rem; color:var(--o-testo); }
+.nu-set-t small{ font-size:.76rem; color:var(--o-tenue); }
+.nu-set-q{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin-top:8px; }
+.nu-set-q > div{ min-width:0; padding:7px 8px; border-radius:11px; background:rgba(255,255,255,.05); }
+.nu-set-q b{ display:block; font-size:.96rem; font-weight:800; color:var(--o-testo); }
+.nu-set-q small{ display:block; font-size:.72rem; color:var(--o-tenue); }
+.nu-set-q .nu-cfr{ margin:4px 0 0 -2px; padding:1px 4px; font-size:.66rem; }
+.nu-set-b{ display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; align-items:end; margin-top:10px; text-align:center; }
+.nu-set-b i{ display:block; border-radius:4px 4px 0 0; background:var(--o-oro); }
+.nu-set-b small{ display:block; font-size:.68rem; line-height:1.4; color:var(--o-tenue); }
+/* le tabelle */
+.nu-tab{ width:100%; border-collapse:collapse; font-size:.82rem; color:var(--o-testo); }
+.nu-tab td, .nu-tab th{ padding:6px 2px; border-top:1px solid var(--o-filo); text-align:left; vertical-align:top; }
 .nu-tab tr:first-child td, .nu-tab tr:first-child th{ border-top:0; }
-.nu-tab th{ font-size:.74rem; font-weight:700; color:var(--o-tenue); }
-.nu-tab .n{ text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; font-weight:800; padding-left:8px; }
+.nu-tab th{ font-size:.72rem; font-weight:700; color:var(--o-tenue); }
+.nu-tab .n{ text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; font-weight:700; padding-left:6px; }
+.nu-tab .n small{ display:block; font-size:.72rem; font-weight:500; color:var(--o-tenue); }
 .nu-tab tr.male .n{ color:var(--o-rosso-testo); }
 .st-testa{ display:flex; align-items:center; gap:8px; margin-bottom:8px; }
 .st-ico{ font-size:1.4rem; }

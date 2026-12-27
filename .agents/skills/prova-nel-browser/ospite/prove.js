@@ -416,7 +416,7 @@
     await W.dorme(500); await W.scatta("Osp7", "avviso-" + tag + "-2-salva");
     scrivi(P, pwd, "segreto9"); W.clicca(P, /Salva il profilo/, ".bp-salva-ospite .btn-primario");
     if (!await W.aspetta(function () { return P.__fp && home(P); }, 8000)) no("il profilo non si salva"); await W.dorme(600);
-    if (avv(P) || segno(P)) no("salvato il profilo restano l'avviso o il «!»");
+    if (avv(P) || segno(P)) no("salvato il profilo restano l'avviso o il «!»"); await svuota(P); var tn = totali("Osp7"); if (W.__NU && (!tn["m.sa_avviso"] || !tn["m.sd_avviso"])) no("nei Numeri manca «salvato dall'avviso»: " + JSON.stringify(tn));
     await W.scatta("Osp7", "avviso-" + tag + "-3-salvato");
     // chi ha il profilo da sempre
     var G = await W.apriTel("Giulia7", { x: 400 }); if (!await W.aspetta(function () { return home(G); }, 8000)) no("Giulia non arriva alla home"); await W.dorme(1500);
