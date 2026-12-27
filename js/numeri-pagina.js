@@ -58,7 +58,8 @@
           if (n) fetch(base + "?print=silent&x-http-method-override=PATCH" + auth, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(via) });
         }).catch(function () {});
       }
-      return fetch(base + "?orderBy=%22t%22&startAt=" + Math.round(ora - VIVO) + auth, { cache: "no-store" }).then(function (r) {
+      // (al massimo 1.000: se qualcuno ci riempie di biglietti finti, la pagina non si mangia il gratuito)
+      return fetch(base + "?orderBy=%22t%22&startAt=" + Math.round(ora - VIVO) + "&limitToLast=1000" + auth, { cache: "no-store" }).then(function (r) {
         if (!r.ok) { var e = new Error("adesso " + r.status); e.negata = r.status === 401 || r.status === 403 || r.status === 404; throw e; }
         return r.json();
       }).then(function (v) { return Object.keys(v || {}).map(function (k) { return v[k] || {}; }); });

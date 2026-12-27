@@ -4837,8 +4837,7 @@
   // fastidio. Rimuoviamole del tutto»): SPENTE per tutti, anche con le regole ricordate di prima o nella ripresa (st.ban acceso); la voce del ⚙️ non c'è più.
   // Il codice resta: BATTUTE_ON = true le riaccende (e rimette la voce nel ⚙️)
   var BATTUTE_ON = false;
-  var DEL_SQ = { Atalanta: "dell'Atalanta", Inter: "dell'Inter", Udinese: "dell'Udinese", Fiorentina: "della Fiorentina", Juventus: "della Juventus", Lazio: "della Lazio", Roma: "della Roma" };
-  function delSq(sq) { return DEL_SQ[sq] || "del " + sq; }
+  function delSq(sq) { return conArt(sq, true); }   // (27 dic 2026: la stessa regola di conArt, per tutte le squadre di tutte le stagioni)
   var BATTUTE_BAN = {
     rialzo: ["{chi} rialza la sua stessa offerta… la prudenza non è mai troppa", "{chi} rilancia ancora: strategia o confusione?", "Altro rilancio di {chi}: spaventare gli altri costa caro", "{chi} offre contro {chi}. Chi vincerà?"],
     guerra: ["È guerra tra {a} e {b} per {nome}!", "{a} e {b} non mollano: qui qualcuno si fa male", "{a} contro {b}: portate i popcorn 🍿", "{a} e {b} si sono innamorati dello stesso calciatore"],
@@ -6552,10 +6551,14 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   // d'inizio; e il rigore, che arriva dopo il fallo). MAGLIA_UNITA: 👕 la maglia tolta continua l'esultanza del gol (una cosa sola). false = come prima
   var SCRITTE_NEUTRE = true, MAGLIA_UNITA = true, APERTURA_VISTA = { angolo: 1, olimpico: 1, portiere: 1, punizione: 1, laterale: 1, fascia: 1, adue: 1, rimessa: 1, rimessalunga: 1, lampo: 1 };
   var DURATA_GIORNATA = 120000;   // (tutti i momenti insieme: se sono di più, saltano prima le occasioni mancate, poi si va un po' più svelti)
-  var SQ_FEMM = { Juventus: 1, Lazio: 1, Roma: 1, Fiorentina: 1, Atalanta: 1, Udinese: 1, Inter: 1 };
-  function conArt(sq, di) {   // "l'Inter", "la Roma", "il Milan" (di: "dell'Inter", "della Roma", "del Milan")
-    var voc = /^[AEIOU]/.test(sq), f = SQ_FEMM[sq];
-    return (di ? (voc ? "dell'" : f ? "della " : "del ") : (voc ? "l'" : f ? "la " : "il ")) + sq;
+  // 🔤 LE SQUADRE COL LORO ARTICOLO (27 dic 2026: col VAR usciva «GOL DEL SAMPDORIA!»; con le stagioni passate aperte a tutti ci sono anche
+  // Sampdoria, SPAL, Salernitana e Cremonese). Al femminile quelle di SQ_FEMM («la Sampdoria», «della SPAL»); davanti a vocale l'apostrofo
+  // («l'Inter», «dell'Empoli»); davanti a s + consonante, z, gn, ps lo («lo Spezia», «dello Spezia»); le altre il («il Milan», «del Sassuolo»).
+  // Controllate tutte le 35 squadre delle 12 stagioni (prova ar1)
+  var SQ_FEMM = { Juventus: 1, Lazio: 1, Roma: 1, Fiorentina: 1, Atalanta: 1, Udinese: 1, Inter: 1, Sampdoria: 1, SPAL: 1, Salernitana: 1, Cremonese: 1 };
+  function conArt(sq, di) {   // "l'Inter", "la Roma", "il Milan", "lo Spezia" (di: "dell'Inter", "della Roma", "del Milan", "dello Spezia")
+    sq = String(sq || ""); var voc = /^[AEIOUaeiou]/.test(sq), f = SQ_FEMM[sq], lo = !f && !voc && /^(s[^aeiou]|z|gn|ps|x|y)/i.test(sq);
+    return (di ? (voc ? "dell'" : f ? "della " : lo ? "dello " : "del ") : (voc ? "l'" : f ? "la " : lo ? "lo " : "il ")) + sq;
   }
   function coloriVicini(a, b) {   // due colori che sul campetto si confondono
     var x = parseInt(String(a).slice(1), 16), y = parseInt(String(b).slice(1), 16);
