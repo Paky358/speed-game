@@ -128,7 +128,7 @@
       var o = {}; for (var k in d) o[k] = d[k];
       if (d.meta) o.meta = [d.meta[1], d.meta[0]];
       if (typeof d.man === "object" && d.man) o.man = [d.man[1], d.man[0]];
-      delete o.fascia; d = o;
+      delete o.fascia; delete o.oriz; d = o;
     }
     var s = "<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' viewBox='0 0 100 100'><defs><clipPath id='" + p + "s'><path d='" + SAGOMA + "'/></clipPath><path id='" + p + "p' d='" + PIEGHE + "'/>";
     var reg = d.rag ? MANICA_R : MANICA, i;
@@ -157,6 +157,7 @@
       var su = "M22,35.9C34,33.2 44,36.4 56,34.2S72,32.2 78,33.2";
       s += "<path d='" + su + "L78,45.9C72,45 64,47.2 56,46.6S34,47.6 22,48.6Z' fill='" + d.fascia[1] + "' stroke='#000' stroke-opacity='.3' stroke-width='.6'/><path d='" + su + "L78,42.4C64,41.6 40,38.6 22,36.7Z' fill='" + d.fascia[0] + "'/>";
     }
+    if (d.oriz) for (i = 0; i < d.oriz[4]; i++) s += "<rect x='0' y='" + n1(d.oriz[1] + i * d.oriz[2]) + "' width='100' height='" + d.oriz[3] + "' fill='" + d.oriz[0] + "'/>";   // 📅 (27 dic 2026, il Carpi 2015-16) righine per traverso sul petto: [colore, da dove, ogni quanto, alte, quante]
     if (d.banda) {   // 📅 (16 nov 2026, la Sampdoria 2017-18) la banda dritta sul petto: bianca, con dentro una riga rossa e una nera
       s += "<rect x='0' y='36' width='100' height='12' fill='" + d.banda[0] + "'/><rect x='0' y='39.6' width='100' height='2.2' fill='" + d.banda[1] + "'/><rect x='0' y='42.2' width='100' height='2.2' fill='" + d.banda[2] + "'/>";
     }

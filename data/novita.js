@@ -6,8 +6,26 @@
      data       -> quando (testo libero)
      titolo     -> il titolo della novità
      descrizione-> elenco di righe: cosa cambia per chi gioca
+   (27 dic 2026: la 830, il corpo nuovo dei calciatori, è stata tolta: qualcuno l'ha già vista, quindi dopo la 829 si scrive la 831)
    ========================================================= */
 window.SG_NOVITA = [
+  {
+    v: 831,
+    data: "27 dicembre 2026",
+    titolo: "🔎 Mini Asta del Fanta: le vostre regole restano le vostre",
+    descrizione: [
+      "👥 Se siete in saletta con gli amici e cercate altri allenatori, finita la partita ritrovate le regole che avevate scelto: le buste, il mercato, la giornata. Prima si perdevano."
+    ]
+  },
+  {
+    v: 829,
+    data: "27 dicembre 2026",
+    titolo: "🛶 Indovina il Prezzo: quasi tutte le vetrine con la loro icona",
+    descrizione: [
+      "🏄 Altre 31 icone disegnate da noi nei titoli delle vetrine finali: la gondola, il vulcano, la tenda, il surfista, il cane, il gatto, il cuoco, la sposa e altre.",
+      "🍣 Ne mancano solo quattro: arrivano presto."
+    ]
+  },
   {
     v: 828,
     data: "27 dicembre 2026",

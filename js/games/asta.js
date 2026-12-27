@@ -2794,7 +2794,7 @@
       "Online ognuno offre dal suo telefono. <b>Sullo stesso telefono</b> il telefono sta appoggiato al tavolo: tutti vedono il maxischermo e ognuno offre toccando <b>la sua faccina</b> in panchina.",
       "<b>20 crediti</b> a testa per una rosa da 5 (1 portiere, 1 difensore, 2 centrocampisti, 1 attaccante). <b>In 2 e in 3 c'è un calciatore in più per ogni ruolo</b>: l'ultimo che deve ancora prenderlo sceglie (lo prende o aspetta l'altro) e a ruolo pieno uno resta fuori. I calciatori escono a caso uno alla volta e partono da <b>1 credito</b>; si offre a salto: <b>+1</b>, <b>+2</b> o <b>+5</b>. Ci sono <b>6 secondi</b> per la prima offerta e <b>5</b> dopo ogni rilancio, poi chi offre di più se lo prende. Se nessuno lo vuole <b>torna in fondo al mazzo</b> e si va avanti; solo quando tutti quelli rimasti di un ruolo sono stati rifiutati <b>2 volte</b>, vanno a caso a chi ne ha ancora bisogno.",
       "Chi ha già l'offerta più alta <b>può rialzare ancora</b> (tocca di nuovo la sua faccina, o il tasto): è strategia, così chi ha pochi crediti non ci arriva più. Sotto ogni squadra si leggono i crediti e <b>fin dove può arrivare</b>.",
-      "Sul maxischermo, accanto al calciatore all'asta: <b>🎯 RIGORISTA</b>, <b>🦶 PUNIZIONI</b> e <b>🚩 ANGOLI</b> col numero (1°, 2° o 3° della squadra), quelli veri di quest'anno. Nella giornata contano: il rigore e la punizione diretta li segna chi li batte, e l'assist sull'angolo e sulla punizione messa in mezzo è di chi la batte.",
+      "Sul maxischermo, accanto al calciatore all'asta: <b>🎯 RIGORISTA</b>, <b>🦶 PUNIZIONI</b> e <b>🚩 ANGOLI</b> col numero (1°, 2° o 3° della squadra), quelli veri della stagione. Nella giornata contano: il rigore e la punizione diretta li segna chi li batte, e l'assist sull'angolo e sulla punizione messa in mezzo è di chi la batte.",
       "<b>💰 Come si compra</b> (nel ⚙️): 🔨 l'asta normale coi rilanci; <b>✉️ tutta a buste</b>: ognuno scrive in segreto quanto offre (o passa), si aprono le buste una alla volta <b>in ordine a caso</b> (👑 su chi è in testa, 🥁 il rullo sull'ultima) e vince la più alta, che paga quello che ha scritto; <b>✉️ buste solo per i big</b>: a busta solo i più forti, gli altri all'asta normale. A pari offerta più alta <b>spareggio</b> a busta solo tra loro (almeno +1); se sono ancora pari decide la <b>ruota</b> (e se nessuno dei pari può alzare, perché ha già offerto il suo massimo, subito la ruota). Mai «vince chi ha chiuso prima».",
       (ovrAcceso() ? "Alla fine si scopre l'<b>overall</b> di ogni calciatore (quanto vale davvero, da 68 a 93, come nei videogiochi di calcio), dalla rosa più debole alla più forte." : "Alla fine si scoprono le <b>quotazioni vere</b> dei calciatori, dalla rosa che vale meno a quella che vale di più.") + " Poi si gioca <b>⚽ una giornata di Serie A finta</b>, come nel fantacalcio vero: i vostri calciatori non giocano tra di loro, ognuno gioca con la sua squadra contro chi capita (le 20 squadre si sorteggiano; i risultati dipendono soprattutto da quanto sono forti le squadre, cioè dall'overall dei loro titolari, e un po' dai gol veri dell'anno scorso). I gol li segnano soprattutto i più quotati e gli attaccanti; i rigori li tirano i <b>🎯 rigoristi</b> di quest'anno (all'asta c'è la scritta sul maxischermo); i cartellini dipendono da quanti ne ha presi davvero ognuno. Chi comprate gioca sempre. Tutti partono da 6 in pagella (il portiere di solito resta a 6), poi voti e bonus come nel fantacalcio: <b>gol +3</b>, <b>assist +1</b>, <b>giallo −0,5</b>, <b>rosso −1</b>, <b>rigore sbagliato −3</b>, <b>autogol −2</b>; per il portiere <b>gol subito −1</b>, <b>porta inviolata +1</b> (ce l'ha già dal fischio d'inizio e la perde al primo gol subito), <b>rigore parato +3</b>. Sul campo si vedono con calma i momenti dei vostri calciatori (anche i pali e le parate), col nome e la faccina di chi li ha comprati; a fine primo tempo e al fischio finale arrivano le pagelle. Vince chi fa <b>più fantapunti</b> (a pari punti la rosa che vale di più, poi chi ha più crediti avanzati).",
       "La giornata si spegne nel ⚙️: allora vince la rosa che <b>vale di più</b> (a pari valore chi ha <b>più crediti avanzati</b>).",
@@ -3585,7 +3585,11 @@
     var k = chiaveProfilo((C.profiloAttivo() || {}).nome);
     return ANNI_ANCHE.some(function (n) { return chiaveProfilo(n) === k; });
   }
-  function soloOggi() { var C = window.SGCuore; try { return !!(C && C.lancioAcceso && C.lancioAcceso()) && !anniAnche(C); } catch (e) { return false; } }
+  // 🔓 (27 dic 2026, il proprietario: «è meglio concentrarci sulla Serie A e aprire prima le stagioni passate») L'INTERRUTTORE: true = la scelta
+  // dell'anno c'è per tutti, anche col lancio e per gli ospiti. Si accende SOLO dopo il suo sì. window.top.__SG_ANNI_A_TUTTI: solo per le prove (st*, si*)
+  var ANNI_A_TUTTI = false;
+  function anniATutti() { try { return ANNI_A_TUTTI || !!(window.top && window.top.__SG_ANNI_A_TUTTI); } catch (e) { return ANNI_A_TUTTI; } }
+  function soloOggi() { var C = window.SGCuore; try { return !anniATutti() && !!(C && C.lancioAcceso && C.lancioAcceso()) && !anniAnche(C); } catch (e) { return false; } }
   function stagioneNuova(im) { if (!soloOggi()) return stagioneDi(im); if (im) im.stagione = null; return null; }   // (corregge anche le regole: così la riga in saletta dice il vero)
   function stagioneProva() { try { return (window.top && window.top.__SG_STAGIONE_PROVA) || null; } catch (e) { return null; } }
 
@@ -14939,7 +14943,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var el = t.el;
     return el("div", { class: "as-sal-trova", style: "display:flex;flex-direction:column;align-items:center;gap:4px;margin:6px 0" }, [
       el("button", { class: "btn btn-fantasma", type: "button", style: "margin:0", text: "🔎 Cercate altri allenatori", onclick: function () { cb.onCercaAltri(); } }),
-      el("small", { style: "opacity:.7;font-size:.82rem;text-align:center", text: "Si gioca in " + TROVA_POSTI + " con chi c'è" })
+      el("small", { style: "opacity:.7;font-size:.82rem;text-align:center", text: "Si gioca in " + TROVA_POSTI + " con chi c'è" + (stagioneDi(vm) ? ", con la Serie A di oggi" : "") })
     ]);
   }
   function lobbyAsta(t, vm, cb) {
@@ -17328,7 +17332,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       st.titoli = null; st.gufi = null; st.scambi = null;   // 🔄
       if (soloOggi()) st.stagione = null;   // 🚀 (un amico che ha preso il posto del proprietario: la partita dopo è di quest'anno)
       if (soloBot) return conBot();   // 🤖 (coi Bot niente saletta: si riparte subito)
-      if (st.trova && st.amichevole) { st.trova = null; st.amichevole = 0; chiudiAnn(); clearTimeout(ANN.tParti); clearTimeout(ANN.tSub); st.trovaVai = null; st.giocatori = st.giocatori.filter(function (g) { return !g.bot; }); }   // 👥 (il gruppo torna nella sua saletta)
+      if (st.trova && st.amichevole) { if (st.regPrima) { Object.assign(st, st.regPrima); st.regPrima = null; if (soloOggi()) st.stagione = null; caricaStagione(st.stagione); } st.trova = null; st.amichevole = 0; chiudiAnn(); clearTimeout(ANN.tParti); clearTimeout(ANN.tSub); st.trovaVai = null; st.giocatori = st.giocatori.filter(function (g) { return !g.bot; }); }   // 👥 (il gruppo torna nella sua saletta)
       else if (st.trova) return cb.onAncora();   // 🔎 (si cerca un'altra partita)
       bd();
     }
@@ -17480,6 +17484,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         st.giocatori = st.giocatori.filter(function (g) { return !g.bot; });   // (i Bot li rimette la partenza, coi nomi da persone)
         var oraG = Date.now();
         st.trova = { p: TROVA_POSTI, nato: oraG, fine: oraG + TROVA_ATTESA, subito: oraG + TROVA_SUBITO }; st.amichevole = 1;
+        st.regPrima = { stagione: st.stagione, scambiOn: st.scambiOn, compra: st.compra, giornata: st.giornata, giornate: st.giornate };   // (con gli sconosciuti solo la stagione di oggi; tornando in saletta le regole del gruppo sono quelle di prima, vedi nuovaInLobby)
         st.stagione = null; caricaStagione(null); st.scambiOn = false; st.compra = "normale"; st.giornata = true; st.giornate = 1;
         st.giocatori[0].al = gradoMio();
         ANN.perso = false; ANN.fineBot = 0;

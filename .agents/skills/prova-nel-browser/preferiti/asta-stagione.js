@@ -12,6 +12,9 @@
 // st2 La ripresa: Paky ricarica a metà asta con la 2017-18: la partita riprende con la stessa stagione e i calciatori di quell'anno.
 // st3 Il vice: Paky si spegne a metà asta e non torna: la tiene Giulia, sempre con la 2017-18, e l'asta va avanti con quei calciatori.
 // st4 Dopo una partita della 2017-18, una partita con «Oggi» sullo stesso telefono: i calciatori e le squadre di oggi (niente Chievo).
+// 🔓 (27 dic 2026) dal lancio (22 dic) l'anno lo sceglie solo chi è in soloOggi(): col profilo finto «Paky» la partita diventava di quest'anno e st1-st4, stG
+// dicevano «in saletta la stagione è null». Qui le stagioni sono aperte a tutti (l'interruttore ANNI_A_TUTTI di asta.js, solo per le prove).
+window.__SG_ANNI_A_TUTTI = true;
 (function () {
   "use strict";
   var W = window, A = COPIONE.aiuti, no = A.no, S17 = "2017-18";
