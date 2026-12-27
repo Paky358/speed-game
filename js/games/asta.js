@@ -6964,6 +6964,14 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     return best;
   }
   function meteoR(R, P) { var u = R && R.meteoUna; return u && u.k === P.c + "|" + P.f ? u.m : "sole"; }
+  // 🌙 LA SERA (28 dic 2026, il proprietario ha scelto la notturna LEGGERA: «le partite sono sempre ben illuminate»): circa metà delle partite
+  // di ogni giornata si gioca di sera, le altre di giorno come prima. Dal seme della partita (le squadre e la giornata, che tutti hanno uguali):
+  // uguale su tutti i telefoni, mai dall'esito; convive col meteo (pioggia, nebbia e neve anche di sera)
+  function notteDi(P, gk) {
+    var s = "sera|" + String(P.f) + "|" + String(P.c) + "|" + (gk || 0), h = 11;
+    for (var i = 0; i < s.length; i++) h = (h * 37 + s.charCodeAt(i)) >>> 0;
+    return (h >>> 3) % 100 < 50;
+  }
   // (ripasso del 12 nov 2026: col meteo «FIORENT… 1-0 LA…»: le sigle, come nei risultati; 📐 15 nov 2026: nella barra ci sono anche ‹ e ⏭, e il
   // ⏩ diventa «⏩ ×2» quando il piano accelera: se le sigle non ci stanno via le magliette (sul campo si vedono), poi il meteo. Si rifà quando cambia il ⏩)
   function strettaBarra(R) {
@@ -7279,6 +7287,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     }
     function prepara(sc) {   // le maglie e i vostri che non c'entrano (al posto del loro ruolo)
       sc.meteo = meteoR(R, P);   // 🌦️ (solo l'aspetto; anche nel rigore da ripetere)
+      sc.notte = NOTTURNA && notteDi(P, R.gk);   // 🌙 (di sera o di giorno: solo l'aspetto)
       sc.kA = K[sqAtt]; sc.kD = K[sqAtt === P.c ? P.f : P.c]; var pC = kitPortiere(K[P.c], K[P.f]), pF = kitPortiere(K[P.c], K[P.f], pC.a); sc.pA = sqAtt === P.c ? pC : pF; sc.pD = sqAtt === P.c ? pF : pC;   // 🧤 (21 dic 2026: lo stesso portiere ha la stessa maglia per tutta la partita; prima cambiava se la sua squadra attaccava o difendeva)
      
       sc.sqN = { A: sqAtt, D: sqAtt === P.c ? P.f : P.c };   // 🧩 (per il modulo di ognuna)
@@ -11058,15 +11067,16 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   // negli angoli, il centro appena lucido, fuori dalle righe il campo che va nel buio; le ombre lunghe e leggere dei calciatori, una per
   // riflettore; 3) il calciatore comprato col pallone: sotto i piedi una luce morbida del colore di chi l'ha comprato (sopra l'alone di
   // sempre), che si accende e si spegne piano con la distanza dal pallone: uguale in ogni esito finché il pallone fa la stessa strada.
-  var NOTTURNA = false, PRATO_NOTTE = { url: null, im: null, ok: false }, NOTTE_T = {};
-  function notteOn() { return NOTTURNA || window.__notturna === true; }
+  // ACCESA il 28 dic 2026 col grado 1 (la leggera), solo nelle partite di sera (notteDi, sc.notte); window.__notturna = true/false la forza per le prove
+  var NOTTURNA = true, NOTTE_ORA = false, PRATO_NOTTE = { url: null, im: null, ok: false }, NOTTE_T = {};
+  function notteOn() { var f = window.__notturna; return f === true || (f !== false && NOTTURNA && NOTTE_ORA); }
   // 🌙 (27 dic 2026 sera: il proprietario ha scartato i prati di Gemini, «troppo realistico rispetto ai personaggini che abbiamo», e ha scelto
   // il nostro prato a fasce con la luce della sera: «Questo è già molto meglio». Il prato di Gemini resta solo se window.__pratoNotte lo chiede.)
   // I GRADI della notturna, da scegliere sulle foto: 1 leggera, 2 quella vista il 27 dic, 3 decisa. am: il buio di base (la maschera che
   // moltiplica il prato), po: i riflettori (colore, raggio in metri), ce: il centro lucido, bo: quanto è buio 9 m fuori dalle righe e in quanti
   // metri ci si arriva, om: le ombre dei riflettori (forza, lunghezza in omini), lu: la luce sotto il comprato col pallone (forza, larghezza)
-  var NOTTE_GRADO = 2, NOTTE_GRADI = {
-    1: { am: "rgb(126,134,148)", po: ["rgba(44,44,40,1)", 46], ce: "rgba(30,31,32,1)", bo: ["rgb(78,84,96)", 9], om: [0.13, 2.2], lu: [0.5, 2.4] },
+  var NOTTE_GRADO = 1, NOTTE_GRADI = {   // (28 dic 2026: scelto il 1; la luce sotto il comprato un filo più forte, perché si legga)
+    1: { am: "rgb(126,134,148)", po: ["rgba(44,44,40,1)", 46], ce: "rgba(30,31,32,1)", bo: ["rgb(78,84,96)", 9], om: [0.13, 2.2], lu: [0.78, 2.6] },
     2: { am: "rgb(80,92,114)", po: ["rgba(82,80,70,1)", 46], ce: "rgba(46,48,50,1)", bo: ["rgb(36,40,50)", 9], om: [0.2, 2.6], lu: [0.62, 2.4] },
     3: { am: "rgb(52,64,88)", po: ["rgba(120,114,96,1)", 38], ce: "rgba(52,54,56,1)", bo: ["rgb(10,12,18)", 6], om: [0.28, 3.3], lu: [0.82, 2.8] }
   };
@@ -11149,6 +11159,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       cv.width = Math.round(w * d); cv.height = Math.round(h * d); A.w = w; A.h = h; A.d = d; A.vert = h > w * 1.05;   // (schermo alto: il campo in verticale)
       A.m = (A.vert ? h * 0.92 : w) * 0.94 / 105;   // (quanti pixel fa un metro, lungo il campo)
       A.u = Math.max(4.6, Math.min(w, h) * 0.019);   // (la misura degli omini)
+      if (A.sc) NOTTE_ORA = !!A.sc.notte;   // 🌙
       var q = d * 1.8, vero = ctx; A.fondo = document.createElement("canvas"); A.fondo.width = Math.round(w * q); A.fondo.height = Math.round(h * q);
       ctx = A.fondo.getContext("2d"); ctx.setTransform(q, 0, 0, q, 0, 0); campo(); ctx = vero;   // (il campo si disegna una volta sola)
       A.fondoK = notteOn() ? "n" + (PRATO_NOTTE.ok ? 1 : 0) + notteG().am : "g";   // 🌙 (com'era quando si è fatta: se cambia, misura() la rifà)
@@ -12213,6 +12224,8 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     }
     function disegna(sc, p) {
       var w = A.w, h = A.h, d = A.d; if (!w) return;
+      if (sc) NOTTE_ORA = !!sc.notte;   // 🌙 (la sera è della partita: sc.notte)
+      var ntA = sc ? (sc.notte ? "1" : "0") : "-"; if (cv.__nt !== ntA) { cv.__nt = ntA; cv.setAttribute("data-notte", ntA); }   // (per le prove)
 
       A.p = p; if (sc && !sc.quarto && !sc.stacco && sc.attori && sc.attori.length) A.ultSc = sc;   // (⏱️ il quarto uomo prende campo e panchine dall'ultima azione)
       A.pv = !!A.ps && A.vert; A.kx = A.pv ? PROSP_KX : 1; A.zl = A.pv ? PROSP_ZL : 1; A.pj = false; A.portaBox = null;   // 📐 (la prospettiva)

@@ -89,4 +89,33 @@
     W.__trFoto = [["1-tiro", await gradi(X, T.tiro.sc, T.tiro.p, "IL TIRO DI UN CALCIATORE COMPRATO")], ["2-gol", await gradi(X, T.tiro.sc, Math.min(0.97, T.tiro.sc.rete + 0.06), "IL GOL")], ["3-meta-campo", await gradi(X, T.mezzo.sc, T.mezzo.p, "METÀ CAMPO")]];
     return "fatto";
   } });
+  // nt4: le foto dal gioco vero (28 dic 2026, la sera accesa): online in 2, la giornata; quando sul telefono di Paky un'azione è di sera
+  // (o di giorno) da più di un secondo, W.__scatta chiede la foto al programma che guida Edge (nt-foto.js) e aspetta che la faccia
+  COPIONE.aggiungi("nt4", { nome: "🌙 la sera nel gioco vero: una foto di sera e una di giorno (online in 2)", fai: async function () {
+    var q = function (w, s) { return w.document.querySelector(s); }, qa = function (w, s) { return [].slice.call(w.document.querySelectorAll(s)); };
+    var vm = function (C) { return W.vmDi(C) || {}; }, vis = function (b) { return !!b && b.getClientRects().length > 0; };
+    var P = await W.apriTel("Paky", { x: 0, pa: true, prima: function (w) { w.__imp = { formato: "fanta" }; } }), C = await W.apriStanza(P, "Mini Asta Fantacalcio");
+    await W.apriTel("Giulia", { hash: "gioco=astafanta&stanza=" + C, x: 420 });
+    if (!await W.aspetta(function () { return (vm(C).giocatori || []).length === 2; }, 15000)) no("non entrano");
+    W.clicca(P, /Comincia/); if (!await W.aspetta(function () { return vm(C).fase && vm(C).fase !== "lobby"; }, 8000)) no("non comincia");
+    var fino = Date.now() + 300000, visti = {};
+    while (Date.now() < fino && vm(C).fase !== "fine") {
+      var v = vm(C), a = v.asta; if (v.fase !== "asta" || !a || visti[a.nCarta + "|" + a.offerta + "|" + a.leaderId]) { await W.dorme(250); continue; }
+      visti[a.nCarta + "|" + a.offerta + "|" + a.leaderId] = 1;
+      var el = v.giocatori.filter(function (g) { return (g.conta[a.ruolo] || 0) < { P: 1, D: 1, C: 2, A: 1 }[a.ruolo]; }).map(function (g) { return g.nome; });
+      if (!a.leaderId) { var pr = v.giocatori.filter(function (g) { return el.indexOf(g.nome) >= 0 && g.max >= a.offerta; })[0]; if (pr) { if (pr.nome === "Paky") { var bt = qa(P, ".st-piede .btn").filter(function (b) { return /Lo prendo a/.test(b.textContent) && vis(b); })[0]; if (bt) bt.click(); } else W.reteDi(pr.nome).invia({ t: "offri", n: a.nCarta, v: a.offerta }); } }
+      else el.forEach(function (n) { if ((n === "Paky" ? "host" : A.mioId(n)) === a.leaderId) return; if (n === "Paky") { var bp = qa(P, ".st-piede .btn").filter(function (b) { return /^Passo$/.test(b.textContent) && vis(b); })[0]; if (bp) bp.click(); } else W.reteDi(n).invia({ t: "passa", n: a.nCarta }); });
+      await W.dorme(300);
+    }
+    await W.aspetta(function () { return W.clicca(P, /Salta/); }, 30000);
+    var fatte = {}, da = { "1": 0, "0": 0 }, ult = "", visto = [], fine2 = Date.now() + 240000;
+    while (Date.now() < fine2 && !(fatte["1"] && fatte["0"])) {
+      var cv = qa(P, "canvas").filter(function (c) { return c.hasAttribute("data-notte") && vis(c); })[0], n = cv ? cv.getAttribute("data-notte") : "-";
+      if (n !== ult) { ult = n; da = { "1": 0, "0": 0 }; if (visto.indexOf(n) < 0) visto.push(n); }
+      if (n === "1" || n === "0") { da[n] += 100; if (da[n] >= 1300 && !fatte[n]) { var fe = P.frameElement, tr0 = fe.style.transform; fe.style.transform = "none"; fe.style.zIndex = "9"; await W.dorme(150); var fr = fe.getBoundingClientRect(); W.__scatta = { n: n === "1" ? "sera" : "giorno", x: fr.left, y: fr.top, w: fr.width, h: fr.height }; await W.aspetta(function () { return !W.__scatta; }, 15000); fatte[n] = 1; fe.style.transform = tr0; fe.style.zIndex = ""; } }
+      await W.dorme(100);
+    }
+    if (!fatte["1"] || !fatte["0"]) no("non ho visto tutte e due (" + visto.join(",") + ")");
+    return "fatto";
+  } });
 })();
