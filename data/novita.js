@@ -10,6 +10,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 837,
+    data: "27 dicembre 2026",
+    titolo: "🔤 Mini Asta del Fanta: «gol della Sampdoria», non «del Sampdoria»",
+    descrizione: [
+      "⚽ Nelle scritte della partita ogni squadra ha il suo articolo giusto: «gol della Sampdoria», «della SPAL», «della Salernitana», «della Cremonese», «dello Spezia».",
+      "🕰️ Controllate tutte le squadre di tutte le stagioni, anche quelle passate."
+    ]
+  },
+  {
     v: 836,
     data: "27 dicembre 2026",
     titolo: "🌟 Mini Asta del Fanta: negli anni passati escono i nomi forti",
