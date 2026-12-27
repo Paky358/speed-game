@@ -4895,7 +4895,7 @@
     try { figurinaCanvas(c, null, larghezzaFig(S), !OVR_ASTA); } catch (e) {}
   }
   function cartellino(cx, w, prezzo) {   // il cartellino del prezzo, in alto a destra
-    var m = w * 0.045; cx.font = "900 " + Math.round(w * 0.085) + "px system-ui,sans-serif"; var pt = prezzo + " 💰", pw = cx.measureText(pt).width + w * 0.08, x = w - m - pw - w * 0.03, y = m + w * 0.03, hh = w * 0.12, rr = w * 0.06;
+    var m = w * (GRAF2.on ? 0.053 : 0.045); cx.font = "900 " + Math.round(w * 0.085) + "px system-ui,sans-serif"; var pt = prezzo + " 💰", pw = cx.measureText(pt).width + w * 0.08, x = w - m - pw - w * 0.03, y = m + w * 0.03, hh = w * 0.12, rr = w * 0.06;
     cx.beginPath(); cx.moveTo(x + rr, y); cx.arcTo(x + pw, y, x + pw, y + hh, rr); cx.arcTo(x + pw, y + hh, x, y + hh, rr); cx.arcTo(x, y + hh, x, y, rr); cx.arcTo(x, y, x + pw, y, rr); cx.closePath();
     cx.fillStyle = "#ffc247"; cx.fill(); cx.lineWidth = Math.max(1, w * 0.008); cx.strokeStyle = "rgba(0,0,0,.25)"; cx.stroke(); cx.fillStyle = "#16161a"; cx.textBaseline = "middle";
     var xc = w - m - pw / 2 - w * 0.03, yc = m + w * 0.093, sac = FXC.img.crediti;
@@ -4920,7 +4920,11 @@
     var kit = kitDi(c.squadra, false), col = coloriSquadra(c.squadra) || [kit.a, kit.b], ca = coloriAspetto(aspettoVero(chiaveCalc(c))), mg = numeroMaglia(c), PI = Math.PI;
     var ruolo = { P: "PORTIERE", D: "DIFENSORE", C: "CENTROCAMPISTA", A: "ATTACCANTE" }[c.ruolo] || "";
     function tondo(x, y, ww, hh, rr) { cx.beginPath(); cx.moveTo(x + rr, y); cx.arcTo(x + ww, y, x + ww, y + hh, rr); cx.arcTo(x + ww, y + hh, x, y + hh, rr); cx.arcTo(x, y + hh, x, y, rr); cx.arcTo(x, y, x + ww, y, rr); cx.closePath(); }
-    function nomeIn(testo, x, y, maxW, fs, colore) { cx.font = "900 " + fs + "px system-ui,sans-serif"; var l = cx.measureText(testo).width; if (l > maxW) { fs = Math.floor(fs * maxW / l); cx.font = "900 " + fs + "px system-ui,sans-serif"; } cx.fillStyle = colore; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText(testo, x, y); }
+    function nomeIn(testo, x, y, maxW, fs, colore, su, giu) { cx.font = "900 " + fs + "px system-ui,sans-serif"; var l = cx.measureText(testo).width; if (l > maxW) { fs = Math.floor(fs * maxW / l); cx.font = "900 " + fs + "px system-ui,sans-serif"; } cx.fillStyle = colore; cx.textAlign = "center"; cx.textBaseline = "middle";
+      if (su != null) {   // ✍️ (27 dic 2026: Kolašinac, Østigård) un segno sopra la maiuscola non esce dalla fascia: la scritta scende dove c'è posto e, se non basta, rimpicciolisce appena
+        for (var giro = 0; giro < 6; giro++) { var mt = cx.measureText(testo), sopra = su - (y - mt.actualBoundingBoxAscent), sotto = giu - (y + mt.actualBoundingBoxDescent); if (!(sopra > 0.3)) break; if (sotto > 0) y += Math.min(sopra, sotto); if (sopra <= sotto) break; fs = fs * 0.96; cx.font = "900 " + fs.toFixed(1) + "px system-ui,sans-serif"; }
+      }
+      cx.fillText(testo, x, y); }
     if (GRAF2.on) albumNuovo(cx, w, h, c, kit, col, ca, mg, ruolo, prezzo, d, tondo, nomeIn, fasciaDi(c), coperto);   // ✨ (la grafica nuova)
     else {   // la figurina da album: cartoncino crema, dentro i colori della squadra, il calciatore a mezzo busto, la fascia col nome
       var m = w * 0.045, iw = w - 2 * m, ih = h * 0.78;
@@ -9654,6 +9658,75 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var sb = [[0.12, -0.72, 0.2, -0.92, 0.44, -1.02, 0.66, -0.98, 0.04, 0], [0.5, -0.7, 0.78, -0.78, 0.98, -0.6, 1.04, -0.3, 0.045, 0], [0.3, -1.12, 0.66, -1.12, 0.92, -0.92, 1.02, -0.66, 0.05, 1]];
     return { forme: [[cap, b], [cap, spec(b)]], segni: sb.concat(specS(sb)).concat([[0, -1.2, 0, -1.05, 0, -0.9, 0, -0.74, 0.03, 0]]) };
   }
+  // ✂️ I TAGLI RIFATTI (davanti): forme [colore, comandi, trasparenza, 1 = solo dentro la testa], segni, bolle. Misure in raggi della testa
+  var RIFATTI_T = { "medi": 1, "sfumati alti": 1, "rasato": 1, "tirati indietro": 1, "codino": 1, "mullet": 1, "spettinati": 1, "cresta": 1, "afro": 1, "treccine raccolte": 1, "dreadlocks raccolti": 1, "frangia": 1, "treccine": 1, "dreadlocks": 1, "pelato in cima": 1 };
+  function rifatto(t) { return !!RIFATTI_T[t]; }
+  function taglioRifatto(t, dietro, cap, pelle) {
+    function sp(c) { return c.map(function (q) { var o = [q[0]]; for (var i = 1; i < q.length; i += 2) o.push(-q[i], q[i + 1]); return o; }); }
+    function due(p, al, te) { return [[cap, p, al, te], [cap, sp(p), al, te]]; }
+    function spS(l) { return l.concat(l.map(function (q) { return [-q[0], q[1], -q[2], q[3], -q[4], q[5], -q[6], q[7], q[8], q[9]]; })); }
+    function chiusa(meta) { return meta.concat([["Z"]]); }
+    var R = { forme: [], segni: [], bolle: null, linea: null, trecce: null };
+    // la calotta stretta sulla testa, dall'attaccatura h (al centro) e k (alle tempie) fino a sb sopra l'orecchio, alta v
+    function calotta(h, k, sb, v, w) { w = w || 1; return chiusa([["M", -0.97 * w, -sb], ["C", -1.06 * w, -0.72, -0.72 * w, -v, 0, -v], ["C", 0.72 * w, -v, 1.06 * w, -0.72, 0.97 * w, -sb], ["L", 0.88, -sb], ["C", 0.86, -k + 0.14, 0.78, -k + 0.02, 0.62, -k], ["C", 0.4, -h - 0.03, 0.2, -h - 0.02, 0, -h], ["C", -0.2, -h - 0.02, -0.4, -h - 0.03, -0.62, -k], ["C", -0.78, -k + 0.02, -0.86, -k + 0.14, -0.88, -sb]]); }
+    var basette = [["M", 0.93, -0.3], ["L", 0.85, -0.3], ["L", 0.86, 0.02], ["L", 0.92, 0.0], ["Z"]];
+    var sfuma = function (a) { return [[cap, calotta(0.6, 0.56, 0.16, 1.02), a * 0.55, 1], [cap, calotta(0.6, 0.56, 0.36, 1.02), a * 0.55, 1], [cap, calotta(0.6, 0.56, 0.52, 1.02), a * 0.6, 1]]; };   // (la sfumatura: pelle vicino all'orecchio, sempre più scura in su)
+    if (t === "medi") {   // fino a metà orecchio e sulla nuca, riga quasi in mezzo, la fronte che si apre
+      if (dietro) { R.forme = [[scuro(cap, 0.7), [["M", 0.6, -0.4], ["C", 1.14, -0.3, 1.16, 0.2, 1.06, 0.52], ["C", 1.02, 0.7, 1.06, 0.8, 1.1, 0.88], ["C", 0.96, 0.9, 0.88, 0.86, 0.82, 0.8], ["C", 0.76, 0.92, 0.66, 0.98, 0.54, 0.98], ["L", 0.4, 0.8], ["Z"]]]]; R.forme.push([scuro(cap, 0.7), sp(R.forme[0][1])]); return R; }
+      R.forme = [[cap, [["M", -0.22, -1.16], ["C", 0.2, -1.44, 1.14, -1.2, 1.17, -0.42], ["C", 1.18, -0.14, 1.2, 0.06, 1.1, 0.26], ["C", 1.06, 0.16, 1.02, 0.1, 0.96, 0.08], ["C", 0.95, 0.14, 0.92, 0.18, 0.88, 0.2], ["C", 0.9, -0.12, 0.84, -0.32, 0.66, -0.46], ["C", 0.4, -0.6, 0.0, -0.62, -0.22, -0.88], ["Z"]]],
+        [cap, [["M", -0.18, -1.17], ["C", -0.62, -1.34, -1.14, -1.02, -1.16, -0.42], ["C", -1.17, -0.14, -1.19, 0.06, -1.09, 0.26], ["C", -1.05, 0.16, -1.01, 0.1, -0.95, 0.08], ["C", -0.94, 0.14, -0.91, 0.18, -0.87, 0.2], ["C", -0.9, -0.14, -0.84, -0.4, -0.66, -0.56], ["C", -0.5, -0.7, -0.34, -0.78, -0.2, -0.9], ["Z"]]]];
+      R.segni = [[-0.16, -0.98, 0.3, -0.92, 0.86, -0.72, 1.0, -0.06, 0.045, 0], [-0.1, -0.86, 0.3, -0.72, 0.76, -0.64, 0.92, -0.2, 0.035, 0], [-0.08, -1.12, 0.46, -1.2, 0.96, -0.92, 1.08, -0.4, 0.05, 1], [-0.26, -0.98, -0.6, -0.92, -0.9, -0.7, -1.0, -0.1, 0.04, 0], [-0.34, -1.12, -0.7, -1.08, -0.98, -0.82, -1.06, -0.42, 0.045, 1], [-0.2, -1.18, -0.205, -1.1, -0.21, -1.0, -0.21, -0.88, 0.03, 0]]; return R; }
+    if (t === "sfumati alti") { if (dietro) return R;   // i lati sfumati sulla pelle, sopra i capelli corti e pieni che nascono dalla testa
+      R.forme = sfuma(0.8).concat([[cap, chiusa([["M", -0.85, -0.5], ["C", -0.95, -0.94, -0.62, -1.2, -0.04, -1.22], ["C", 0.6, -1.24, 0.96, -0.96, 0.85, -0.5], ["C", 0.82, -0.57, 0.74, -0.62, 0.64, -0.62], ["C", 0.42, -0.69, 0.2, -0.66, 0, -0.63], ["C", -0.2, -0.66, -0.42, -0.69, -0.64, -0.63], ["C", -0.74, -0.62, -0.82, -0.57, -0.85, -0.5]])]]);
+      R.segni = [[-0.5, -0.72, -0.5, -0.9, -0.4, -1.04, -0.24, -1.12, 0.035, 0], [-0.16, -0.7, -0.14, -0.88, -0.06, -1.02, 0.08, -1.12, 0.035, 0], [0.18, -0.71, 0.24, -0.88, 0.32, -1.0, 0.42, -1.06, 0.035, 0], [0.52, -0.71, 0.6, -0.82, 0.66, -0.9, 0.7, -0.94, 0.03, 0], [-0.34, -0.78, -0.32, -0.96, -0.2, -1.1, -0.04, -1.16, 0.035, 1], [0.02, -0.78, 0.06, -0.94, 0.16, -1.08, 0.3, -1.12, 0.035, 1]]; R.linea = { hl: 0.63, tl: 0.62, sb: 0.52 }; return R; }
+    if (t === "rasato") { if (dietro) return R; R.forme = [[cap, calotta(0.6, 0.56, 0.16, 1.02), 0.4, 1], [cap, calotta(0.61, 0.57, 0.4, 1.02), 0.4, 1], [cap, calotta(0.62, 0.6, 0.55, 1.02), 0.3, 1]]; R.linea = { hl: 0.6, tl: 0.56, sb: 0.16 }; return R; }   // tutto dentro la testa: niente alone
+    if (t === "cresta") { if (dietro) return R;   // i lati rasati, la striscia in mezzo dalla fronte alla cima, a ciuffi
+      R.forme = sfuma(0.5).concat([[cap, chiusa([["M", -0.42, -0.56], ["C", -0.52, -0.84, -0.52, -1.02, -0.44, -1.14], ["C", -0.41, -1.2, -0.38, -1.24, -0.38, -1.3], ["C", -0.26, -1.31, -0.22, -1.29, -0.19, -1.26], ["C", -0.18, -1.32, -0.15, -1.38, -0.12, -1.43], ["C", -0.06, -1.39, -0.02, -1.35, 0.01, -1.3], ["C", 0.05, -1.35, 0.1, -1.4, 0.16, -1.43], ["C", 0.17, -1.37, 0.19, -1.31, 0.21, -1.26], ["C", 0.28, -1.28, 0.34, -1.29, 0.41, -1.29], ["C", 0.41, -1.23, 0.42, -1.19, 0.45, -1.13], ["C", 0.52, -1.02, 0.52, -0.84, 0.42, -0.56], ["C", 0.28, -0.63, 0.12, -0.58, 0, -0.54], ["C", -0.12, -0.58, -0.28, -0.63, -0.42, -0.56]])]]);
+      R.segni = [[-0.2, -0.68, -0.26, -0.86, -0.24, -1.04, -0.14, -1.24, 0.04, 0], [0.0, -0.64, -0.02, -0.84, 0.0, -1.04, 0.04, -1.24, 0.04, 0], [0.2, -0.68, 0.26, -0.86, 0.26, -1.02, 0.2, -1.2, 0.04, 0], [-0.1, -0.72, -0.14, -0.9, -0.1, -1.1, -0.06, -1.28, 0.035, 1], [0.12, -0.76, 0.16, -0.94, 0.16, -1.1, 0.14, -1.28, 0.03, 1]]; return R; }
+    if (t === "tirati indietro" || t === "codino") {   // la fronte alta con le tempie scoperte, i capelli pettinati all'indietro col solco del pettine
+      if (dietro) { if (t === "codino") { R.forme = [[cap, [["M", 0.5, 0.62], ["C", 0.72, 0.6, 0.92, 0.66, 1.0, 0.84], ["C", 1.08, 1.04, 1.02, 1.26, 0.88, 1.44], ["C", 0.86, 1.3, 0.8, 1.22, 0.74, 1.18], ["C", 0.72, 1.28, 0.66, 1.34, 0.58, 1.38], ["C", 0.62, 1.12, 0.56, 0.96, 0.42, 0.86], ["Z"]]]]; R.segni = [[0.62, 0.72, 0.84, 0.78, 0.9, 1.0, 0.84, 1.24, 0.045, 0], [0.56, 0.8, 0.68, 0.9, 0.7, 1.06, 0.66, 1.24, 0.04, 0]]; } return R; }
+      R.forme = [[cap, chiusa([["M", -0.96, -0.12], ["C", -1.16, -0.74, -0.8, -1.26, 0, -1.27], ["C", 0.8, -1.26, 1.16, -0.74, 0.96, -0.12], ["C", 0.92, -0.16, 0.9, -0.2, 0.89, -0.26], ["C", 0.88, -0.44, 0.8, -0.58, 0.58, -0.74], ["C", 0.44, -0.76, 0.22, -0.72, 0, -0.67], ["C", -0.22, -0.72, -0.44, -0.76, -0.58, -0.74], ["C", -0.8, -0.58, -0.88, -0.44, -0.89, -0.26], ["C", -0.9, -0.2, -0.92, -0.16, -0.96, -0.12]])]];
+      R.segni = spS([[0.14, -0.78, 0.15, -0.94, 0.12, -1.08, 0.07, -1.2, 0.04, 0], [0.4, -0.84, 0.43, -0.98, 0.36, -1.1, 0.24, -1.18, 0.04, 0], [0.64, -0.8, 0.7, -0.92, 0.62, -1.04, 0.46, -1.13, 0.04, 0], [0.82, -0.62, 0.92, -0.74, 0.88, -0.88, 0.7, -1.02, 0.04, 0], [0.92, -0.34, 1.0, -0.5, 0.98, -0.66, 0.88, -0.84, 0.035, 0], [0.27, -0.84, 0.29, -0.98, 0.24, -1.1, 0.15, -1.2, 0.04, 1], [0.54, -0.86, 0.58, -0.98, 0.5, -1.08, 0.36, -1.16, 0.035, 1]]).concat([[0, -0.75, 0, -0.92, 0, -1.08, 0, -1.22, 0.035, 0]]); R.linea = { hl: 0.67, tl: 0.74, sb: 0.26 }; return R; }
+    if (t === "mullet") {   // corti e mossi davanti, orecchie libere; dietro il lungo che scende ai due lati del collo
+      if (dietro) { var m = [["M", 0.7, 0.0], ["C", 1.0, 0.1, 1.06, 0.4, 1.0, 0.66], ["C", 0.98, 0.84, 1.08, 1.0, 1.18, 1.08], ["C", 1.04, 1.13, 0.96, 1.1, 0.9, 1.04], ["C", 0.9, 1.18, 0.84, 1.28, 0.74, 1.34], ["C", 0.72, 1.24, 0.68, 1.16, 0.62, 1.1], ["C", 0.56, 1.18, 0.48, 1.22, 0.37, 1.22], ["L", 0.37, 0.6], ["Z"]]; R.forme = due(m); R.segni = spS([[0.88, 0.5, 0.82, 0.74, 0.86, 0.92, 0.98, 1.06, 0.045, 0], [0.64, 0.74, 0.58, 0.88, 0.6, 1.0, 0.68, 1.18, 0.04, 0]]); return R; }
+      R.forme = [[cap, chiusa([["M", -0.97, -0.2], ["C", -1.08, -0.74, -0.8, -1.2, -0.2, -1.24], ["C", 0.5, -1.3, 1.1, -0.9, 0.97, -0.2], ["L", 0.88, -0.22], ["C", 0.87, -0.4, 0.8, -0.52, 0.66, -0.56], ["C", 0.6, -0.5, 0.52, -0.46, 0.44, -0.45], ["C", 0.42, -0.52, 0.38, -0.56, 0.3, -0.58], ["C", 0.22, -0.5, 0.14, -0.46, 0.02, -0.45], ["C", 0.0, -0.53, -0.04, -0.57, -0.12, -0.59], ["C", -0.2, -0.52, -0.3, -0.48, -0.4, -0.48], ["C", -0.42, -0.54, -0.5, -0.57, -0.62, -0.58], ["C", -0.8, -0.52, -0.87, -0.4, -0.88, -0.22]])], [cap, basette], [cap, sp(basette)]];
+      R.segni = [[-0.5, -0.58, -0.44, -0.78, -0.3, -0.98, -0.06, -1.12, 0.04, 0], [-0.08, -0.58, 0.0, -0.78, 0.12, -0.94, 0.3, -1.06, 0.04, 0], [0.34, -0.56, 0.42, -0.72, 0.52, -0.84, 0.66, -0.94, 0.04, 0], [-0.3, -0.7, -0.22, -0.9, -0.06, -1.06, 0.14, -1.16, 0.04, 1]]; return R; }
+    if (t === "spettinati") { if (dietro) return R;   // ciuffi morbidi che vanno un po' ognuno per conto suo, sulla fronte e in cima
+      R.forme = [[cap, chiusa([["M", -0.97, -0.16], ["C", -1.01, -0.3, -1.03, -0.4, -1.09, -0.47], ["C", -1.05, -0.55, -1.03, -0.62, -1.01, -0.7], ["C", -1.04, -0.8, -1.04, -0.88, -1.04, -0.96], ["C", -0.94, -0.96, -0.87, -0.97, -0.8, -1.02], ["C", -0.8, -1.14, -0.76, -1.24, -0.68, -1.34], ["C", -0.58, -1.26, -0.5, -1.22, -0.4, -1.2], ["C", -0.32, -1.3, -0.2, -1.38, -0.04, -1.42], ["C", -0.04, -1.33, -0.0, -1.27, 0.06, -1.23], ["C", 0.2, -1.3, 0.34, -1.33, 0.52, -1.32], ["C", 0.48, -1.24, 0.5, -1.17, 0.56, -1.12], ["C", 0.68, -1.13, 0.8, -1.11, 0.91, -1.04], ["C", 0.89, -0.97, 0.91, -0.89, 0.95, -0.8], ["C", 1.0, -0.76, 1.05, -0.7, 1.09, -0.61], ["C", 1.04, -0.54, 1.0, -0.42, 0.98, -0.16], ["L", 0.88, -0.18], ["C", 0.88, -0.36, 0.84, -0.46, 0.74, -0.52], ["C", 0.7, -0.42, 0.62, -0.36, 0.5, -0.32], ["C", 0.5, -0.44, 0.44, -0.52, 0.34, -0.56], ["C", 0.26, -0.44, 0.14, -0.36, -0.02, -0.34], ["C", 0.02, -0.46, -0.02, -0.54, -0.1, -0.58], ["C", -0.2, -0.48, -0.32, -0.42, -0.48, -0.42], ["C", -0.44, -0.5, -0.48, -0.56, -0.56, -0.58], ["C", -0.74, -0.52, -0.86, -0.42, -0.88, -0.18]])]];
+      R.segni = [[-0.42, -0.52, -0.3, -0.72, -0.34, -0.96, -0.56, -1.18, 0.045, 0], [0.04, -0.44, 0.14, -0.7, 0.1, -0.98, -0.1, -1.24, 0.045, 0], [0.54, -0.44, 0.6, -0.66, 0.56, -0.92, 0.38, -1.2, 0.045, 0], [-0.8, -0.44, -0.78, -0.62, -0.86, -0.78, -1.0, -0.92, 0.04, 0], [0.84, -0.5, 0.86, -0.66, 0.84, -0.84, 0.82, -1.0, 0.04, 0], [-0.18, -0.68, -0.12, -0.88, -0.2, -1.06, -0.36, -1.14, 0.045, 1], [0.32, -0.7, 0.36, -0.88, 0.32, -1.06, 0.24, -1.18, 0.045, 1]]; return R; }
+    if (t === "frangia") { if (dietro) return R;   // la frangia a ciocche fino alle sopracciglia, i lati che scendono davanti all'orecchio
+      R.forme = [[cap, chiusa([["M", -1.0, 0.1], ["C", -1.18, -0.6, -0.86, -1.27, 0, -1.28], ["C", 0.86, -1.27, 1.18, -0.6, 1.0, 0.1], ["C", 0.95, 0.06, 0.9, 0.0, 0.86, -0.08], ["C", 0.84, -0.2, 0.82, -0.28, 0.78, -0.36], ["C", 0.72, -0.28, 0.66, -0.24, 0.56, -0.22], ["C", 0.55, -0.29, 0.52, -0.34, 0.47, -0.37], ["C", 0.4, -0.27, 0.3, -0.22, 0.2, -0.21], ["C", 0.2, -0.28, 0.17, -0.34, 0.12, -0.37], ["C", 0.05, -0.27, -0.05, -0.23, -0.16, -0.23], ["C", -0.14, -0.3, -0.17, -0.35, -0.22, -0.38], ["C", -0.3, -0.29, -0.4, -0.24, -0.52, -0.23], ["C", -0.5, -0.31, -0.54, -0.36, -0.6, -0.39], ["C", -0.68, -0.32, -0.76, -0.28, -0.82, -0.26], ["C", -0.84, -0.14, -0.9, 0.0, -1.0, 0.1]])]];
+      R.segni = [[-0.24, -0.4, -0.22, -0.66, -0.14, -0.9, 0.0, -1.1, 0.045, 0], [0.12, -0.4, 0.14, -0.64, 0.12, -0.88, 0.04, -1.1, 0.045, 0], [0.47, -0.4, 0.46, -0.66, 0.36, -0.9, 0.14, -1.1, 0.045, 0], [-0.6, -0.42, -0.56, -0.68, -0.4, -0.92, -0.12, -1.1, 0.045, 0], [0.8, -0.36, 0.8, -0.64, 0.64, -0.92, 0.3, -1.1, 0.045, 0], [-0.42, -0.46, -0.38, -0.7, -0.26, -0.9, -0.08, -1.04, 0.045, 1], [0.3, -0.46, 0.3, -0.7, 0.24, -0.9, 0.1, -1.06, 0.045, 1]]; return R; }
+    if (t === "afro") {   // una nuvola tonda sopra e ai lati, che finisce all'altezza delle orecchie: sotto, il viso e il collo liberi
+      var B = [], k, a; if (dietro) { for (k = 0; k <= 16; k++) { a = Math.PI * (0.93 + 1.14 * k / 16); B.push([Math.cos(a) * 1.13, -0.28 + Math.sin(a) * 0.96, 0.25]); } R.bolle = B; R.forme = [[cap, [["M", -1.15, 0.0], ["C", -1.3, -1.0, -0.6, -1.36, 0, -1.36], ["C", 0.6, -1.36, 1.3, -1.0, 1.15, 0.0], ["Z"]]]]; return R; }
+      for (k = 0; k <= 8; k++) { a = Math.PI * (1.02 + 0.96 * k / 8); B.push([Math.cos(a) * 0.84, -0.04 + Math.sin(a) * 0.58, 0.13]); } R.bolle = B;
+      R.forme = [[cap, chiusa([["M", -1.0, 0.0], ["C", -1.14, -0.9, -0.6, -1.3, 0, -1.3], ["C", 0.6, -1.3, 1.14, -0.9, 1.0, 0.0], ["L", 0.88, -0.06], ["C", 0.86, -0.46, 0.5, -0.62, 0, -0.62], ["C", -0.5, -0.62, -0.86, -0.46, -0.88, -0.06]])]]; return R; }
+    if (t === "pelato in cima") { if (dietro) return R;   // due fasce sottili ai lati, sfumate verso l'alto
+      var f1 = [["M", 1.1, 0.0], ["L", 1.1, -0.62], ["C", 0.96, -0.64, 0.84, -0.6, 0.78, -0.5], ["C", 0.8, -0.34, 0.84, -0.2, 0.86, 0.0], ["Z"]], f2 = [["M", 1.1, 0.0], ["L", 1.1, -0.46], ["C", 0.98, -0.48, 0.9, -0.42, 0.86, -0.32], ["C", 0.88, -0.2, 0.89, -0.1, 0.89, 0.0], ["Z"]];
+      R.forme = due(f1, 0.45, 1).concat(due(f2, 0.7, 1)); return R; }
+    // treccine e dread: la fila di righe sulla testa, poi sciolti ai lati del collo o raccolti in cima
+    var dr = /dread/.test(t), rac = /raccolt/.test(t), sc = dr ? 0.2 : 0.13;
+    if (dietro) { R.trecce = [];
+      if (!rac) (dr ? [[0.86, 1.02, 1.12, 1.3], [0.72, 0.8, 0.86, 1.4], [0.54, 0.56, 0.58, 1.24]] : [[0.92, 1.06, 1.14, 1.24], [0.8, 0.9, 0.96, 1.36], [0.67, 0.72, 0.76, 1.42], [0.54, 0.54, 0.56, 1.32]]).forEach(function (q) { [-1, 1].forEach(function (z) { R.trecce.push([z * q[0], -0.2, z * q[2], q[3], z * q[1] * 1.08, 0.5, sc, dr ? 6 : 10]); }); });
+      else if (dr) [-0.42, 0.42, -0.24, 0.24, 0].forEach(function (x, i) { R.trecce.push([x * 0.25, -1.04, x * 1.5, i > 3 ? -1.27 : i > 1 ? -1.24 : -1.02, x * 1.1, -1.42, 0.2, 4]); });
+      else { R.bolle = [[0, -1.12, 0.3]]; R.trecce = [[-0.26, -1.06, 0.26, -1.08, 0, -0.96, 0.12, 7], [-0.24, -1.22, 0.24, -1.2, 0, -1.4, 0.12, 7]]; }
+      return R; }
+    R.forme = [[cap, calotta(0.6, 0.54, rac ? 0.2 : 0.12, 1.1, 1.0)]]; R.linea = null;
+    R.segni = []; [0, 0.2, 0.41, 0.62, 0.8].forEach(function (x, i) { var y0 = [-0.6, -0.61, -0.59, -0.55, -0.42][i], l = [x, y0, x * 1.06, y0 - 0.18, x * 0.92, y0 - 0.36, x * 0.55, -1.08, dr ? 0.07 : 0.05, 0]; R.segni.push(l); if (x) R.segni.push([-l[0], l[1], -l[2], l[3], -l[4], l[5], -l[6], l[7], l[8], 0]); }); R.segni = R.segni.concat(R.segni);
+    return R;
+  }
+  function percorso(cx, cy, r, p) { cx.beginPath(); p.forEach(function (q) { if (q[0] === "M") cx.moveTo(q[1] * r, cy + q[2] * r); else if (q[0] === "L") cx.lineTo(q[1] * r, cy + q[2] * r); else if (q[0] === "C") cx.bezierCurveTo(q[1] * r, cy + q[2] * r, q[3] * r, cy + q[4] * r, q[5] * r, cy + q[6] * r); else cx.closePath(); }); }
+  function rifattoForme(cx, cy, r, ca, dietro) {
+    var L = taglioRifatto(ca.taglio, dietro, ca.capelli, ca.pelle); cx.fillStyle = ca.capelli;
+    L.forme.forEach(function (f) { cx.save(); if (f[3]) { cx.beginPath(); cx.arc(0, cy, r * 0.992, 0, Math.PI * 2); cx.clip(); } cx.globalAlpha = f[2] == null ? 1 : f[2]; cx.fillStyle = f[0]; percorso(cx, cy, r, f[1]); cx.fill(); cx.restore(); });
+    (L.bolle || []).forEach(function (b) { cx.beginPath(); cx.arc(b[0] * r, cy + b[1] * r, b[2] * r, 0, Math.PI * 2); cx.fill(); });
+    (L.trecce || []).forEach(function (q) {   // un tubo di capelli che si assottiglia, coi segni dell'intreccio
+      var X0 = q[0] * r, Y0 = cy + q[1] * r, X1 = q[2] * r, Y1 = cy + q[3] * r, XC = q[4] * r, YC = cy + q[5] * r, i, n = q[7]; cx.save(); cx.lineCap = "round"; cx.strokeStyle = scuro(ca.capelli, 0.55); cx.lineWidth = r * (q[6] + 0.035); cx.beginPath(); cx.moveTo(X0, Y0); cx.quadraticCurveTo(XC, YC, X1, Y1); cx.stroke();
+      cx.strokeStyle = ca.capelli; cx.lineWidth = r * q[6]; cx.stroke(); cx.strokeStyle = "rgba(0,0,0,.34)"; cx.lineWidth = r * 0.028;
+      for (i = 1; i < n; i++) { var a = i / n, m = 1 - a, px = m * m * X0 + 2 * m * a * XC + a * a * X1, py = m * m * Y0 + 2 * m * a * YC + a * a * Y1, dx = 2 * m * (XC - X0) + 2 * a * (X1 - XC), dy = 2 * m * (YC - Y0) + 2 * a * (Y1 - YC), l = Math.sqrt(dx * dx + dy * dy) || 1, nx = -dy / l * r * q[6] * 0.42, ny = dx / l * r * q[6] * 0.42, sg = i % 2 ? 1 : -1; cx.beginPath(); cx.moveTo(px - nx, py - ny); cx.quadraticCurveTo(px + dx / l * r * 0.03, py + dy / l * r * 0.03, px + nx + dx / l * r * 0.05 * sg, py + ny + dy / l * r * 0.05 * sg); cx.stroke(); }
+      cx.restore(); });
+    if (!dietro) LINEA_CAP = L.linea ? { hl: L.linea.hl, tl: L.linea.tl, sb: L.linea.sb, a: ca.taglio === "rasato" ? 0.5 : 1 } : null;
+  }
   function lunghiForme(cx, cy, r, ca, dietro) {
     var L = capelliLunghi(dietro, ca.taglio === "lunghi ricci", ca.capelli);
     if (L.bolle) { cx.fillStyle = ca.capelli; L.bolle.forEach(function (b) { cx.beginPath(); cx.arc(b[0] * r, cy + b[1] * r, b[2] * r, 0, Math.PI * 2); cx.fill(); }); }
@@ -9668,7 +9741,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     if (ca.taglio === "lunghi ricci") [[0.5, -0.86, 0.24], [0.18, -1.08, 0.27], [-0.2, -1.14, 0.28], [-0.58, -1.02, 0.28], [-0.9, -0.76, 0.28], [-1.08, -0.42, 0.27], [-1.14, -0.04, 0.27], [-1.12, 0.34, 0.27], [-1.14, 0.7, 0.26], [-1.02, 1.02, 0.26], [-0.7, 1.08, 0.24]].forEach(function (b) { cx.beginPath(); cx.arc(b[0] * r, cy + b[1] * r, b[2] * r, 0, Math.PI * 2); cx.fill(); });
   }
   function lunghiSegni(x, X, Y, R, ca, dietro) {
-    var fo = ca.forma, sx = fo === "ovale" ? 0.9 : fo === "squadrato" ? 1.05 : 1, sy = fo === "ovale" ? 1.05 : fo === "squadrato" ? 0.97 : 1, nero = luce(ca.capelli) < 0.03, L = capelliLunghi(dietro, ca.taglio === "lunghi ricci", ca.capelli);
+    var fo = ca.forma, sx = fo === "ovale" ? 0.9 : fo === "squadrato" ? 1.05 : 1, sy = fo === "ovale" ? 1.05 : fo === "squadrato" ? 0.97 : 1, nero = luce(ca.capelli) < 0.03, L = rifatto(ca.taglio) ? taglioRifatto(ca.taglio, dietro, ca.capelli, ca.pelle) : capelliLunghi(dietro, ca.taglio === "lunghi ricci", ca.capelli);
     if (L.archi) { x.lineCap = "round"; x.lineWidth = R * 0.04; x.strokeStyle = nero ? "rgba(255,255,255,.15)" : "rgba(30,12,2,.36)"; L.archi.forEach(function (b) { x.beginPath(); x.arc(X + b[0] * R * sx, Y + b[1] * R * sy, b[2] * R, b[3], b[3] + 3.5); x.stroke(); }); }
     L.segni.forEach(function (s) {
       var dx = s[6] - s[0], dy = s[7] - s[1], l = Math.sqrt(dx * dx + dy * dy) || 1, nx = -dy / l * s[8], ny = dx / l * s[8];
@@ -9683,10 +9756,10 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     testaVeraBase(cx, cy, r, ca, lo, fronte, parte); cx.restore();
   }
   function testaVeraBase(cx, cy, r, ca, lo, fronte, parte) {
-    var sciolti = fronte && !!LUNGHI_T[ca.taglio];   // (i lunghi sciolti davanti: disegno loro, qui sopra)
+    var rif = fronte && rifatto(ca.taglio), sciolti = fronte && !!LUNGHI_T[ca.taglio];   // (i lunghi sciolti davanti: disegno loro, qui sopra)
     function capelliDavanti() {   // ✂️ i capelli visti davanti (figurina, mezzo busto, anteprima): l'attaccatura vera, la fronte libera, ogni taglio la sua forma. false = come prima
+      if (rif) { rifattoForme(cx, cy, r, ca, false); return true; }
       if (sciolti) { lunghiForme(cx, cy, r, ca, false); return true; }
-      var lineaRiga = null;
       function base(hl, tl, sb, vol, w) {   // la calotta coi capelli: hl attaccatura al centro, tl alle tempie, sb fin dove scendono le basette, vol quanto salgono sopra, w quanto sono larghi
         w = w || 1; LINEA_CAP = { hl: hl, tl: tl, sb: sb, a: cx.globalAlpha }; cx.beginPath(); cx.moveTo(-r * 0.97 * w, cy - r * sb); cx.quadraticCurveTo(-r * 1.04 * w, cy - r * 0.95, -r * 0.36, cy - r * vol); cx.quadraticCurveTo(0, cy - r * (vol + 0.09), r * 0.36, cy - r * vol); cx.quadraticCurveTo(r * 1.04 * w, cy - r * 0.95, r * 0.97 * w, cy - r * sb);
         cx.lineTo(r * 0.87, cy - r * sb); cx.quadraticCurveTo(r * 0.86, cy - r * (tl - 0.08), r * 0.62, cy - r * tl); cx.quadraticCurveTo(r * 0.24, cy - r * (hl + 0.04), 0, cy - r * hl); cx.quadraticCurveTo(-r * 0.24, cy - r * (hl + 0.04), -r * 0.62, cy - r * tl); cx.quadraticCurveTo(-r * 0.86, cy - r * (tl - 0.08), -r * 0.87, cy - r * sb); cx.closePath(); cx.fill();
@@ -9706,35 +9779,19 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         cx.strokeStyle = "rgba(0,0,0,.28)"; cx.lineWidth = r * 0.05; cx.beginPath(); cx.moveTo(-r * 0.37, cy - r * 0.84); cx.lineTo(-r * 0.34, cy - r * 1.08); cx.stroke();
         cx.strokeStyle = ca.pelle; cx.globalAlpha = 0.92; cx.lineWidth = r * 0.06; cx.beginPath(); cx.moveTo(-r * 0.44, cy - r * 0.8); cx.lineTo(-r * 0.4, cy - r * 1.08); cx.stroke(); cx.restore(); }
       else if (t === "mossi") { base(0.5, 0.42, 0.2, 1.18, 1.05); riccioli(6, 0.2, 0.12, 1.0, 1.1, 1.9); [-1, 1].forEach(function (s) { cx.beginPath(); cx.ellipse(s * r * 0.98, cy - r * 0.3, r * 0.15, r * 0.09, s * 0.5, 0, PI * 2); cx.fill(); }); for (var q = 0; q < 3; q++) { cx.beginPath(); cx.ellipse((q - 1) * r * 0.36, cy - r * 0.52, r * 0.2, r * 0.1, (q - 1) * 0.3, 0, PI * 2); cx.fill(); } }   // (onde larghe e qualche onda sulla fronte)
-      else if (t === "medi") { base(0.5, 0.42, 0.16, 1.26, 1.05);   // ✂️ (16 nov 2026) medi: più lunghi e pieni sopra, i lati fino all'orecchio (libero), pettinati di lato con la riga
-        cx.beginPath(); cx.moveTo(-r * 0.9, cy - r * 0.46); cx.bezierCurveTo(-r * 0.76, cy - r * 1.12, r * 0.24, cy - r * 1.14, r * 0.88, cy - r * 0.6); cx.quadraticCurveTo(r * 0.56, cy - r * 0.5, r * 0.3, cy - r * 0.4);
-        cx.quadraticCurveTo(-r * 0.2, cy - r * 0.36, -r * 0.52, cy - r * 0.44); cx.quadraticCurveTo(-r * 0.74, cy - r * 0.44, -r * 0.9, cy - r * 0.46); cx.closePath(); cx.fill();
-        cx.beginPath(); cx.moveTo(-r * 0.96, cy - r * 0.42); cx.quadraticCurveTo(-r * 1.0, cy - r * 0.2, -r * 0.92, cy - r * 0.06); cx.lineTo(-r * 0.84, cy - r * 0.08); cx.quadraticCurveTo(-r * 0.86, cy - r * 0.26, -r * 0.82, cy - r * 0.42); cx.closePath();
-        cx.moveTo(r * 0.96, cy - r * 0.42); cx.quadraticCurveTo(r * 1.0, cy - r * 0.2, r * 0.92, cy - r * 0.06); cx.lineTo(r * 0.84, cy - r * 0.08); cx.quadraticCurveTo(r * 0.86, cy - r * 0.26, r * 0.82, cy - r * 0.42); cx.closePath(); cx.fill();   // (le punte sopra l'orecchio)
-        lineaRiga = [-r * 0.42, cy - r * 1.2, -r * 0.5, cy - r * 0.78]; }
-      else if (t === "spettinati") { base(0.55, 0.45, 0.1, 1.08); [[-0.75, -0.62, -0.95, -1.12], [-0.4, -0.88, -0.45, -1.34], [0, -0.98, 0.1, -1.4], [0.38, -0.88, 0.62, -1.27], [0.72, -0.62, 1.0, -0.95], [-0.2, -0.6, -0.3, -0.42], [0.25, -0.6, 0.4, -0.44]].forEach(function (q) { cx.beginPath(); cx.moveTo((q[0] - 0.2) * r, cy + q[1] * r + r * 0.12); cx.lineTo(q[2] * r, cy + q[3] * r); cx.lineTo((q[0] + 0.2) * r, cy + q[1] * r + r * 0.12); cx.closePath(); cx.fill(); }); }
-      else if (t === "tirati indietro" || t === "codino") { base(0.74, 0.62, 0.1, 1.12); }   // (la fronte alta, pettinati all'indietro)
       else if (t === "lunghi raccolti") { base(0.64, 0.52, 0.1, 1.06); righe(5, "rgba(255,255,255,.22)", 0.035, 0.64); }   // (raccolti dietro: lo chignon lo fa il pezzo di dietro)
-      else if (t === "treccine" || t === "dreadlocks" || t === "treccine raccolte" || t === "dreadlocks raccolti") { base(0.56, 0.46, /raccolt/.test(t) ? 0.22 : 0.1, 1.08); righe(5, "rgba(0,0,0,.42)", /dread/.test(t) ? 0.085 : 0.06, 0.56); }   // (le file di treccine dalla fronte in su)
       else if (t === "stempiati") { base(0.55, 0.8, 0.1, 1.08); }   // (le tempie che salgono alte: l'attaccatura a M)
       else if (t === "ricci corti") { base(0.58, 0.52, 0.24, 1.12, 1.0); riccioli(7, 0.17, 0.66, 0.5, 1.06, 1.94); riccioli(5, 0.15, 0.94, 0.3, 1.1, 1.9); riccioli(5, 0.13, 0.5, 0.62, 1.2, 1.8); }   // ✂️ (16 nov 2026) ricci corti: riccioli piccoli e fitti sopra, i lati corti, orecchie libere
       else if (t === "ricci") { base(0.5, 0.42, 0.2, 1.32, 1.1); riccioli(9, 0.26, 0.14, 1.04, 1.1, 1.9); riccioli(7, 0.25, 0.6, 0.66, 1.06, 1.94); riccioli(4, 0.16, -0.05, 0.62, 1.22, 1.78); }   // ✂️ (16 nov 2026) ricci pieni sopra e ai lati, ma sopra l'orecchio
-      else if (t === "lunghi ricci") { base(0.5, 0.4, -0.05, 1.3, 1.12); riccioli(9, 0.28, 0.1, 1.05, 0.96, 2.04); riccioli(6, 0.26, 0.62, 0.62, 1.08, 1.92); riccioli(4, 0.16, -0.05, 0.62, 1.22, 1.78); }   // (ricci pieni, larghi)
       else if (t === "ricci alti") { sfumati(0.5); riccioli(5, 0.24, 0.6, 0.38, 1.0, 2.0); riccioli(5, 0.22, 0.82, 0.5, 1.05, 1.95); riccioli(3, 0.2, 1.2, 0.2, 1.0, 2.0); }
-      else if (t === "sfumati alti") { cx.globalAlpha = 0.2; base(0.62, 0.55, 0.26, 1.01, 0.99); cx.globalAlpha = 1;   // ✂️ (16 nov 2026) sfumati alti: i lati chiari, quasi pelle, sopra un blocco netto
-        cx.beginPath(); cx.moveTo(-r * 0.7, cy - r * 0.6); cx.quadraticCurveTo(-r * 0.78, cy - r * 1.14, -r * 0.3, cy - r * 1.22); cx.quadraticCurveTo(0, cy - r * 1.27, r * 0.3, cy - r * 1.22); cx.quadraticCurveTo(r * 0.78, cy - r * 1.14, r * 0.7, cy - r * 0.6);
-        cx.quadraticCurveTo(r * 0.36, cy - r * 0.66, 0, cy - r * 0.62); cx.quadraticCurveTo(-r * 0.36, cy - r * 0.66, -r * 0.7, cy - r * 0.62); cx.closePath(); cx.fill(); }
-      else if (t === "cresta") { sfumati(0.42); cx.beginPath(); cx.ellipse(0, cy - r * 1.0, r * 0.22, r * 0.42, 0, 0, PI * 2); cx.fill(); }
-      else if (t === "rasato") { cx.globalAlpha = 0.42; base(0.6, 0.56, 0.24, 1.0, 0.985); cx.globalAlpha = 1; }   // ✂️ (16 nov 2026) rasato: quasi pelle, un velo scuro aderente, orecchie libere
-      else if (t === "mullet") { base(0.6, 0.52, 0.2, 1.08, 0.99); }   // ✂️ (16 nov 2026) corti davanti e ai lati (orecchie libere): il lungo è tutto dietro
       else return false;
-      if (lineaRiga) { cx.save(); cx.strokeStyle = scuro(ca.pelle, 0.8); cx.globalAlpha = 0.75; cx.lineWidth = r * 0.04; cx.beginPath(); cx.moveTo(lineaRiga[0], lineaRiga[1]); cx.lineTo(lineaRiga[2], lineaRiga[3]); cx.stroke(); cx.restore(); }   // (la riga: si vede la pelle)
       return true;
     }   // (parte: "dietro", "viso", "sopra", "occhi"; niente = tutta la testa)
     var t = ca.taglio, cap = ca.capelli, PI = Math.PI;
     function cerchio(x, y, rr) { cx.beginPath(); cx.arc(x, y, rr, 0, PI * 2); cx.fill(); }
     function calotta(alza, larga, a0, a1) { cx.beginPath(); cx.arc(0, cy - r * alza, r * larga, PI * (a0 == null ? 1.02 : a0), PI * (a1 == null ? 1.98 : a1)); cx.closePath(); cx.fill(); }
-    if (!parte || parte === "dietro") {
+    if (rif) { if (!parte || parte === "dietro") rifattoForme(cx, cy, r, ca, true); }
+    else if (!parte || parte === "dietro") {
     if (sciolti) lunghiForme(cx, cy, r, ca, true);
     cx.fillStyle = cap;   // (dietro la testa: capelli lunghi, afro, trecce)
     if (t === "afro") cerchio(fronte ? 0 : -r * 0.28, cy - r * 0.2, r * (fronte ? 1.32 : 1.22));
@@ -10031,7 +10088,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       x.fillStyle = g1; x.fillRect(0, 0, S, S);
       var g2 = x.createLinearGradient(X - R * 1.3 * lo, 0, X + R * 1.3 * lo, 0); g2.addColorStop(0, "rgba(0,0,0,0)"); g2.addColorStop(0.55, "rgba(0,0,0,0)"); g2.addColorStop(1, "rgba(0,0,0,.3)"); x.fillStyle = g2; x.fillRect(0, 0, S, S);
       if (fronte && LUNGHI_T[t]) { lunghiSegni(x, X, Y, R, ca, dietro); x.restore(); return; }
-      if (ricco && fronte && window.Path2D) { pettina(x, dietro); if (!dietro) { var gh = x.createRadialGradient(X - R * 0.3 * lo, Y - R * 0.9, 0, X - R * 0.3 * lo, Y - R * 0.9, R * 0.75); gh.addColorStop(0, "rgba(255,255,255,.17)"); gh.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = gh; x.fillRect(0, 0, S, S); } x.restore(); if (!dietro) attaccatura(c); return; }   // ✂️ (15 nov 2026) davanti: fili sottili, luce morbida, attaccatura vera
+      if (ricco && fronte && window.Path2D) { pettina(x, dietro); if (rifatto(t)) lunghiSegni(x, X, Y, R, ca, dietro); if (!dietro) { var gh = x.createRadialGradient(X - R * 0.3 * lo, Y - R * 0.9, 0, X - R * 0.3 * lo, Y - R * 0.9, R * 0.75); gh.addColorStop(0, "rgba(255,255,255,.17)"); gh.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = gh; x.fillRect(0, 0, S, S); } x.restore(); if (!dietro) attaccatura(c); return; }   // ✂️ (15 nov 2026) davanti: fili sottili, luce morbida, attaccatura vera
       if (ricco) ciocche(x, dietro);
       x.strokeStyle = "rgba(255,255,255," + (ricco ? 0.2 : 0.1) + ")"; x.lineWidth = R * (ricco ? 0.13 : 0.08); x.lineCap = "round"; x.beginPath(); x.arc(X - R * 0.1 * lo, Y - R * 0.06, R * 0.86, lo > 0 ? PI * 1.22 : PI * 1.48, lo > 0 ? PI * 1.52 : PI * 1.78); x.stroke();   // (il riflesso)
       x.restore();
@@ -10259,7 +10316,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var k = chiaveCalc(c), kit = kitBusto(c), ca = coloriAspetto(aspettoVero(k)), mg = numeroMaglia(c), PI = Math.PI, h = hashNome(k + "|posa"), por = !!kit.por;
     var pose = por ? POSE_PORTIERE : POSE_BUSTO, posa = pose[h % pose.length], m = (h >> 4) % 2 ? 1 : -1, u = w, pelle = ca.pelle, bordo = "rgba(12,14,24,.55)", coll = kit.coll || kit.b;
     var guanto = por ? (chiaraC(kit.a) ? "#1d2230" : "#f4f4f4") : null;   // 🧤 (i guanti: chiari su maglia scura, scuri su maglia chiara)
-    cx.setTransform(d, 0, 0, d, 0, 0); cx.translate(w / 2, 0); cx.lineCap = "round"; cx.lineJoin = "round";
+    cx.setTransform(d, 0, 0, d, 0, 0); cx.translate(w / 2, w * ({ "corti col ciuffo": 0.022, "ricci alti": 0.034, "ricci": 0.024, "lunghi ricci": 0.022, "afro": 0.022, "treccine raccolte": 0.02 }[ca.taglio] || (/spettinati|cresta|afro|raccolti/.test(ca.taglio) ? 0.012 : 0))); cx.lineCap = "round"; cx.lineJoin = "round";
     function cap(x0, y0, r0, x1, y1, r1, piatto) {   // un pezzo di corpo: largo r0 da una parte e r1 dall'altra, con le punte tonde (piatto: parte dritto e senza chiudersi, per attaccarsi sotto la manica)
       var dx = x1 - x0, dy = y1 - y0, l = Math.sqrt(dx * dx + dy * dy) || 1, a = Math.atan2(dy, dx), nx = -dy / l, ny = dx / l;
       cx.beginPath(); cx.moveTo(x0 + nx * r0, y0 + ny * r0); cx.lineTo(x1 + nx * r1, y1 + ny * r1); cx.arc(x1, y1, r1, a + PI / 2, a - PI / 2, true); cx.lineTo(x0 - nx * r0, y0 - ny * r0); if (!piatto) { cx.arc(x0, y0, r0, a - PI / 2, a + PI / 2, true); cx.closePath(); }
@@ -10719,12 +10776,17 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   function valoreMostrato(c) { return OVR.on ? overallDi(c) : valoreCalc(c); }   // (quello che si vede e che fa il valore della rosa)
   function albumNuovo(cx, w, h, c, kit, col, ca, mg, ruolo, prezzo, d, tondo, nomeIn, fascia, coperto) {   // 🃏 la figurina nuova da album (fascia: 🥇🥈🥉 oro, argento o bronzo, da fasciaDi)
     var MT = metalloDi(fascia);
-    var m = w * 0.045, iw = w - 2 * m, ih = h * 0.76, PI = Math.PI, c0 = col[0], c1 = col[1] || "#ffffff";
-    cx.shadowColor = "rgba(0,0,0,.45)"; cx.shadowBlur = w * 0.06; cx.shadowOffsetY = w * 0.02; tondo(0, 0, w, h, w * 0.07);
+    // 🖼️ LA CORNICE A (27 dic 2026, il proprietario: «per la cornice della figurina prendo A»): il metallo è largo uguale tutto intorno, col bordo interno smussato, e in
+    // basso c'è la targa scura coi colori della squadra. Il bordo di fuori è quello di sempre: luci, riflessi e posti vuoti dell'album combaciano
+    var m = w * 0.05, iw = w - 2 * m, ih = h * 0.76, PI = Math.PI, c0 = col[0], c1 = col[1] || "#ffffff";
+    function sagoma(q) { tondo(q, q, w - 2 * q, h - 2 * q, Math.max(w * 0.026, w * 0.07 - q * 0.72)); }
+    cx.shadowColor = "rgba(0,0,0,.45)"; cx.shadowBlur = w * 0.06; cx.shadowOffsetY = w * 0.02; sagoma(0);
     if (MT) { var go = cx.createLinearGradient(0, 0, w, h); MT.fondo.forEach(function (s) { go.addColorStop(s[0], s[1]); }); cx.fillStyle = go; } else cx.fillStyle = "#f6f1e3";
     cx.fill(); cx.shadowColor = "transparent";
-    tondo(m * 0.45, m * 0.45, w - m * 0.9, h - m * 0.9, w * 0.055); cx.strokeStyle = MT ? MT.filo : "#c9a24a"; cx.lineWidth = Math.max(1, w * (MT ? 0.014 : 0.008)); cx.stroke();   // (il filetto d'oro)
-    cx.save(); tondo(m, m, iw, ih, w * 0.04); cx.clip();
+    sagoma(m * 0.36); cx.strokeStyle = MT ? MT.filo : "#c9a24a"; cx.lineWidth = Math.max(1, w * (MT ? 0.014 : 0.008)); cx.stroke();   // (il filetto d'oro)
+    var t0 = 0.42; while (t0 > 0.12 && contrasto("#f3f5fb", scuro(c0, t0)) < 7) t0 -= 0.03;   // (la targa: il colore della squadra, scurito finché la scritta chiara si legge bene, anche con le maglie chiarissime)
+    sagoma(m); var gt = cx.createLinearGradient(0, m + ih, 0, h - m); gt.addColorStop(0, scuro(c0, t0)); gt.addColorStop(1, scuro(c0, t0 * 0.62)); cx.fillStyle = gt; cx.fill();
+    cx.save(); cx.beginPath(); cx.rect(0, 0, w, m + ih); cx.clip(); sagoma(m); cx.clip();
     var g = cx.createLinearGradient(0, m, 0, m + ih); g.addColorStop(0, scuro(c0, 1.0)); g.addColorStop(1, scuro(c0, 0.45)); cx.fillStyle = g; cx.fillRect(m, m, iw, ih);
     var gr = cx.createRadialGradient(w / 2, m + ih * 0.36, 0, w / 2, m + ih * 0.36, iw * 0.7); gr.addColorStop(0, "rgba(255,255,255,.42)"); gr.addColorStop(0.5, "rgba(255,255,255,.1)"); gr.addColorStop(1, "rgba(255,255,255,0)"); cx.fillStyle = gr; cx.fillRect(m, m, iw, ih);   // (la luce dietro il calciatore)
     var cit = cittaCarta(c.squadra); if (cit) cittaDietro(cx, cit, m, m, iw, ih); else {   // 🏙️ (21 dic 2026) la città, solo per le carte di oggi
@@ -10752,20 +10814,24 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var sig = c.squadra.slice(0, 3).toUpperCase(); cx.strokeText(sig, sx + sw / 2, sy + sh * 0.42); cx.fillStyle = "#fff"; cx.fillText(sig, sx + sw / 2, sy + sh * 0.42);
     var by = m + ih - h * 0.03, bh = h * 0.088;   // la fascia col nome, sopra il bordo della foto
     cx.save(); cx.shadowColor = "rgba(0,0,0,.35)"; cx.shadowBlur = w * 0.02; cx.shadowOffsetY = w * 0.008;
-    cx.beginPath(); cx.moveTo(m - w * 0.012, by); cx.lineTo(m + iw + w * 0.012, by); cx.lineTo(m + iw - w * 0.02, by + bh); cx.lineTo(m + w * 0.02, by + bh); cx.closePath();
+    cx.beginPath(); cx.rect(m, by, iw, bh);
     var gb = cx.createLinearGradient(0, by, 0, by + bh); gb.addColorStop(0, scuro(c0, 1.08)); gb.addColorStop(1, scuro(c0, 0.75)); cx.fillStyle = gb; cx.fill(); cx.restore();
-    cx.fillStyle = c1; cx.fillRect(m + w * 0.02, by + bh - h * 0.009, iw - w * 0.04, h * 0.009);
-    nomeIn(mg.nome, w / 2, by + bh * 0.47, iw * 0.88, Math.round(w * 0.11), chiaraC(c0) ? "#16161a" : "#ffffff");
-    var sub = scuro(chiaraC(c0) ? (col[1] || "#333") : c0, 0.85); if (MT && contrasto(sub, MT.medio) < (fascia === "oro" ? 3.2 : 4.5)) sub = MT.inchiostro;   // (sul metallo la scritta della squadra si deve leggere)
-    nomeIn(c.squadra.toUpperCase() + " · " + ruolo, w / 2, by + bh + h * 0.07, iw * 0.92, Math.round(w * 0.06), sub);
+    cx.fillStyle = c1; cx.fillRect(m, by + bh - h * 0.009, iw, h * 0.009);
+    nomeIn(mg.nome, w / 2, by + bh * 0.52, iw * 0.88, Math.round(w * 0.11), chiaraC(c0) ? "#16161a" : "#ffffff", by + h * 0.006, by + bh - h * 0.014);
+    nomeIn(c.squadra.toUpperCase() + " · " + ruolo, w / 2, (by + bh + h - m) / 2, iw * 0.9, Math.round(w * 0.058), "#f3f5fb");
+    var sm = w * 0.011, gs = cx.createLinearGradient(0, 0, w, h), sc = MT ? MT.filo : "#7a5a1c", lu = MT ? MT.bordo : "#ffffff";   // (il bordo interno smussato: scuro in alto a sinistra, chiaro in basso a destra)
+    gs.addColorStop(0, sc); gs.addColorStop(0.42, sc); gs.addColorStop(0.62, lu); gs.addColorStop(1, lu);
+    sagoma(m - sm / 2); cx.lineWidth = sm; cx.strokeStyle = gs; cx.stroke();
+    sagoma(m); cx.lineWidth = Math.max(0.7, w * 0.005); cx.strokeStyle = "rgba(12,14,24,.75)"; cx.stroke();
+    sagoma(w * 0.005); cx.lineWidth = Math.max(0.7, w * 0.008); cx.strokeStyle = lu; cx.globalAlpha = 0.85; cx.stroke(); cx.globalAlpha = 1;
     if (MT) {   // ⭐ la stellina del metallo e il riflesso olografico (fermo: quello che passa lo fa il volo)
-      cx.font = "900 " + Math.round(w * 0.06) + "px system-ui,sans-serif"; cx.textAlign = "center"; cx.textBaseline = "middle"; var stx = m + w * 0.035 + w * 0.075, sty = m + w * 0.035 + w * 0.18 + w * 0.075 + ovOff; cx.beginPath(); cx.arc(stx, sty, w * 0.055, 0, Math.PI * 2); cx.fillStyle = MT.stella; cx.fill(); cx.lineWidth = Math.max(1, w * 0.01); cx.strokeStyle = MT.bordo; cx.stroke(); cx.fillStyle = "#fff"; cx.fillText("★", stx, sty + w * 0.004);   // (la stellina sotto lo scudetto)
-      cx.save(); tondo(0, 0, w, h, w * 0.07); cx.clip(); cx.globalAlpha = MT.riflesso; cx.fillStyle = "#fff"; [0.18, 0.62].forEach(function (p, i) { cx.beginPath(); cx.moveTo(w * (p - 0.3), h); cx.lineTo(w * (p - 0.3 + (i ? 0.1 : 0.18)), h); cx.lineTo(w * (p + 0.5 + (i ? 0.1 : 0.18)), 0); cx.lineTo(w * (p + 0.5), 0); cx.closePath(); cx.fill(); }); cx.restore();
+      cx.font = "900 " + Math.round(w * 0.06) + "px system-ui,sans-serif"; cx.textAlign = "center"; cx.textBaseline = "middle"; var stx = m + w * 0.035 + w * 0.075, sty = m + w * 0.035 + w * 0.18 + w * 0.075 + ovOff; cx.beginPath(); cx.arc(stx, sty, w * 0.055, 0, Math.PI * 2); cx.fillStyle = MT.stella; cx.fill(); cx.lineWidth = Math.max(1, w * 0.01); cx.strokeStyle = MT.bordo; cx.stroke(); cx.fillStyle = contrasto(MT.stella, "#ffffff") < 2 ? "#16161a" : "#fff"; cx.fillText("★", stx, sty + w * 0.004);   // (la stellina sotto lo scudetto)
+      cx.save(); sagoma(0); cx.clip(); cx.globalAlpha = MT.riflesso; cx.fillStyle = "#fff"; [0.18, 0.62].forEach(function (p, i) { cx.beginPath(); cx.moveTo(w * (p - 0.3), h); cx.lineTo(w * (p - 0.3 + (i ? 0.1 : 0.18)), h); cx.lineTo(w * (p + 0.5 + (i ? 0.1 : 0.18)), 0); cx.lineTo(w * (p + 0.5), 0); cx.closePath(); cx.fill(); }); cx.restore();
     }
     if (ALB_NOME_SPECIALE[fascia] && MT) {   // 📦 la carta speciale: il suo nome corto in un nastrino in alto a destra («RARA», «EX»)
       var nt = ALB_NOME_SPECIALE[fascia], fs2 = Math.round(w * 0.075); cx.save(); cx.font = "900 " + fs2 + "px system-ui,sans-serif"; var tw = cx.measureText(nt).width + w * 0.07, tx = w - m - w * 0.03 - tw, ty = m + w * 0.03, th = fs2 * 1.35;
       tondo(tx, ty, tw, th, th / 2); cx.fillStyle = MT.filo; cx.fill(); cx.lineWidth = Math.max(1, w * 0.008); cx.strokeStyle = MT.bordo; cx.stroke();
-      cx.fillStyle = MT.bordo; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText(nt, tx + tw / 2, ty + th / 2 + 0.5); cx.restore();
+      cx.fillStyle = contrasto(MT.filo, MT.bordo) < 3 ? "#16161a" : MT.bordo; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText(nt, tx + tw / 2, ty + th / 2 + 0.5); cx.restore();
     }
     if (prezzo != null) cartellino(cx, w, prezzo);
   }
