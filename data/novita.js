@@ -10,6 +10,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 832,
+    data: "27 dicembre 2026",
+    titolo: "🍣 Indovina il Prezzo: tutte le vetrine con la loro icona",
+    descrizione: [
+      "🚜 Ecco le ultime quattro icone disegnate da noi: le terme, il trasloco, la campagna e il sushi.",
+      "🛍️ Ora ogni vetrina finale ha la sua."
+    ]
+  },
+  {
     v: 831,
     data: "27 dicembre 2026",
     titolo: "🔎 Mini Asta del Fanta: le vostre regole restano le vostre",
