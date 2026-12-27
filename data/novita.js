@@ -20,6 +20,15 @@ window.SG_NOVITA = [
     ]
   },
   {
+    v: 822,
+    data: "27 dicembre 2026",
+    titolo: "🍕 Altre 26 immagini nostre in tutti i giochi",
+    descrizione: [
+      "🕵️ L'Infiltrato ha tutti i temi disegnati da noi (cibo, viaggi, mestieri, anni '80 e '90…), e Parole in Codice la lumaca, la bussola e la mappa.",
+      "🗡️ Nuove anche le spade e i bastoni dello Scopone, la Coppia del Black Jack, l'Alpinista di Indovina il Prezzo e il pagliaccio della Mini Asta."
+    ]
+  },
+  {
     v: 821,
     data: "27 dicembre 2026",
     titolo: "✋ Nomi, Cose e Città: lo STOP toglie secondi, non lascia gli altri senza tempo",

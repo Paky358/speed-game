@@ -591,7 +591,7 @@ window.SG_IMPOSTORE_TEMI = [
   { id: "film", icona: "🎬", nome: "Film, serie e cartoni", cats: ["serie", "personaggi", "eroi"] },
   { id: "marche", icona: "🛍️", nome: "Marche e negozi", cats: ["marche"] },
   { id: "animali", icona: "🐾", nome: "Animali e natura", cats: ["animali", "natura"] },
-  { id: "oggetti", icona: "🏠", nome: "Oggetti", cats: ["casa", "tecno", "vestiti"] },
+  { id: "oggetti", icona: "🪑", nome: "Oggetti", cats: ["casa", "tecno", "vestiti"] },
   { id: "mestieri", icona: "👷", nome: "Mestieri e lavoro", cats: ["persone", "lavoro"] },
   { id: "vita", icona: "🏡", nome: "Vita di tutti i giorni", cats: ["quotidiano", "azioni", "corpo", "social", "scuola", "feste"] },
   { id: "anni90", icona: "📼", nome: "Anni '80, '90 e 2000", cats: ["anni90"] },
