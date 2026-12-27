@@ -9,6 +9,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 828,
+    data: "27 dicembre 2026",
+    titolo: "🛍️ Indovina il Prezzo: icone nuove per le vetrine",
+    descrizione: [
+      "🏝️ Tante vetrine finali hanno la loro icona disegnata da noi: l'isola, il camper, la crociera, la moto, la torta e altre. Le ultime arrivano presto.",
+      "😜 Altre nove faccine nostre nei giochi, e anche il 100 di quando piace a tutti in Memata o fai 100 alla ruota del Prezzo."
+    ]
+  },
+  {
     v: 827,
     data: "27 dicembre 2026",
     titolo: "✍️ Mini Asta: i nomi dei calciatori scritti con le lettere giuste",
