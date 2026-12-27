@@ -4935,7 +4935,11 @@
     var kit = kitDi(c.squadra, false), col = coloriSquadra(c.squadra) || [kit.a, kit.b], ca = coloriAspetto(aspettoVero(chiaveCalc(c))), mg = numeroMaglia(c), PI = Math.PI;
     var ruolo = { P: "PORTIERE", D: "DIFENSORE", C: "CENTROCAMPISTA", A: "ATTACCANTE" }[c.ruolo] || "";
     function tondo(x, y, ww, hh, rr) { cx.beginPath(); cx.moveTo(x + rr, y); cx.arcTo(x + ww, y, x + ww, y + hh, rr); cx.arcTo(x + ww, y + hh, x, y + hh, rr); cx.arcTo(x, y + hh, x, y, rr); cx.arcTo(x, y, x + ww, y, rr); cx.closePath(); }
-    function nomeIn(testo, x, y, maxW, fs, colore) { cx.font = "900 " + fs + "px system-ui,sans-serif"; var l = cx.measureText(testo).width; if (l > maxW) { fs = Math.floor(fs * maxW / l); cx.font = "900 " + fs + "px system-ui,sans-serif"; } cx.fillStyle = colore; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText(testo, x, y); }
+    function nomeIn(testo, x, y, maxW, fs, colore, su, giu) { cx.font = "900 " + fs + "px system-ui,sans-serif"; var l = cx.measureText(testo).width; if (l > maxW) { fs = Math.floor(fs * maxW / l); cx.font = "900 " + fs + "px system-ui,sans-serif"; } cx.fillStyle = colore; cx.textAlign = "center"; cx.textBaseline = "middle";
+      if (su != null) {   // ✍️ (27 dic 2026: Kolašinac, Østigård) un segno sopra la maiuscola non esce dalla fascia: la scritta scende dove c'è posto e, se non basta, rimpicciolisce appena
+        for (var giro = 0; giro < 6; giro++) { var mt = cx.measureText(testo), sopra = su - (y - mt.actualBoundingBoxAscent), sotto = giu - (y + mt.actualBoundingBoxDescent); if (!(sopra > 0.3)) break; if (sotto > 0) y += Math.min(sopra, sotto); if (sopra <= sotto) break; fs = fs * 0.96; cx.font = "900 " + fs.toFixed(1) + "px system-ui,sans-serif"; }
+      }
+      cx.fillText(testo, x, y); }
     if (GRAF2.on) albumNuovo(cx, w, h, c, kit, col, ca, mg, ruolo, prezzo, d, tondo, nomeIn, fasciaDi(c), coperto);   // ✨ (la grafica nuova)
     else {   // la figurina da album: cartoncino crema, dentro i colori della squadra, il calciatore a mezzo busto, la fascia col nome
       var m = w * 0.045, iw = w - 2 * m, ih = h * 0.78;
@@ -10695,7 +10699,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     cx.beginPath(); cx.moveTo(m - w * 0.012, by); cx.lineTo(m + iw + w * 0.012, by); cx.lineTo(m + iw - w * 0.02, by + bh); cx.lineTo(m + w * 0.02, by + bh); cx.closePath();
     var gb = cx.createLinearGradient(0, by, 0, by + bh); gb.addColorStop(0, scuro(c0, 1.08)); gb.addColorStop(1, scuro(c0, 0.75)); cx.fillStyle = gb; cx.fill(); cx.restore();
     cx.fillStyle = c1; cx.fillRect(m + w * 0.02, by + bh - h * 0.009, iw - w * 0.04, h * 0.009);
-    nomeIn(mg.nome, w / 2, by + bh * 0.47, iw * 0.88, Math.round(w * 0.11), chiaraC(c0) ? "#16161a" : "#ffffff");
+    nomeIn(mg.nome, w / 2, by + bh * 0.47, iw * 0.88, Math.round(w * 0.11), chiaraC(c0) ? "#16161a" : "#ffffff", by + h * 0.006, by + bh - h * 0.014);
     var sub = scuro(chiaraC(c0) ? (col[1] || "#333") : c0, 0.85); if (MT && contrasto(sub, MT.medio) < (fascia === "oro" ? 3.2 : 4.5)) sub = MT.inchiostro;   // (sul metallo la scritta della squadra si deve leggere)
     nomeIn(c.squadra.toUpperCase() + " · " + ruolo, w / 2, by + bh + h * 0.07, iw * 0.92, Math.round(w * 0.06), sub);
     if (MT) {   // ⭐ la stellina del metallo e il riflesso olografico (fermo: quello che passa lo fa il volo)
