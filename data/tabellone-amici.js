@@ -10,10 +10,26 @@
 window.SG_TABELLONE_MAZZI = window.SG_TABELLONE_MAZZI || {};
 window.SG_TABELLONE_MAZZI.amici = {
   nome: "Il mazzo degli amici",
-  // 🗺️ LA MAPPA NUOVA (28 dic 2026): l'anello di Capodanno, coi numeri del proprietario (quante caselle per ogni gioco). In fila, dalla 1: si cambia SOLO qui.
-  // PROVVISORI finché non risponde: To promett, Re te gui e I Fantastici 4 a 1; le quattro nuove a 1; «Daltony» e «Attento che ti cito» senza regola.
-  // La genera D:/SG-tabellone-prove/capodanno/giro3/mappa3.js (due uguali sempre lontane, mai due penitenze o due sfide lunghe vicine)
-  mappa: ["casa", "mimmedesimo", "paccr", "prove", "flautaro", "toty", "contrario", "miguardi", "mano", "voto", "talpa", "compagno", "sottrazione", "rima", "balzamo", "daltony", "ruota", "president", "mezzostack", "nomignolo", "casa", "bimbum", "cito", "serenata", "promett", "somma", "baka", "leftright", "toty", "mimmedesimo", "cartabassa", "talpa", "mano", "contrario", "paccr", "prove", "compagno", "voto", "miguardi", "flautaro", "sottrazione", "retegui", "ruota", "daltony", "cito", "fantastici", "tentacolo", "rima", "somma", "balzamo", "serenata", "president", "leftright", "bimbum", "democrazia"],
+  // 🐙 LA MAPPA (28 dic 2026, il proprietario): un polpo. Ognuno parte dalla punta del suo tentacolo (10 sfide veloci, le stesse in ordine
+  // diverso), poi un giro intero dell'anello largo (20), uno dello stretto (20), le ultime 6 e il centro. I suoi numeri («Casa 2»…) sono quante
+  // volte OGNUNO incontra quella sfida. La fa D:/SG-tabellone-prove/capodanno/giro4/mappa4.js: coi numeri nuovi la controlla per tutti e dieci
+  mappa: {
+    bracci: [
+      ["mano", "somma", "compagno", "toty", "miguardi", "casa", "cartabassa", "leftright", "baka", "talpa"],
+      ["compagno", "somma", "mano", "toty", "casa", "miguardi", "leftright", "talpa", "cartabassa", "baka"],
+      ["miguardi", "leftright", "compagno", "talpa", "mano", "casa", "somma", "toty", "cartabassa", "baka"],
+      ["somma", "casa", "miguardi", "baka", "toty", "compagno", "talpa", "leftright", "mano", "cartabassa"],
+      ["cartabassa", "baka", "somma", "compagno", "leftright", "miguardi", "talpa", "casa", "mano", "toty"],
+      ["talpa", "leftright", "toty", "baka", "casa", "mano", "somma", "compagno", "cartabassa", "miguardi"],
+      ["baka", "talpa", "cartabassa", "compagno", "toty", "leftright", "somma", "miguardi", "casa", "mano"],
+      ["toty", "baka", "leftright", "cartabassa", "somma", "compagno", "talpa", "mano", "miguardi", "casa"],
+      ["casa", "compagno", "somma", "miguardi", "baka", "toty", "mano", "talpa", "leftright", "cartabassa"],
+      ["leftright", "cartabassa", "baka", "casa", "talpa", "mano", "miguardi", "somma", "compagno", "toty"]
+    ],
+    largo: ["democrazia", "toty", "nomignolo", "ruota", "balzamo", "daltony", "president", "talpa", "rima", "promett", "tell", "cito", "voto", "flautaro", "sottrazione", "bimbum", "serenata", "mimmedesimo", "paccr", "somma"],
+    stretto: ["daltony", "cito", "mimmedesimo", "serenata", "baka", "tell", "flautaro", "paccr", "ruota", "president", "balzamo", "rima", "sottrazione", "mezzostack", "mano", "prove", "fantastici", "promett", "voto", "bimbum"],
+    gorgo: ["leftright", "compagno", "casa", "retegui", "miguardi", "roulette"]
+  },
   // (il tabellone vecchio, il disegno «drago»: resta solo per le prove e le partite salvate prima)
   caselle: {
     1: "casa", 17: "casa", 33: "casa", 43: "casa", 61: "casa", 66: "casa",
@@ -69,8 +85,8 @@ window.SG_TABELLONE_MAZZI.amici = {
     rima: { titolo: "Rima Sosa", icona: "🎤", tipo: "rima", male: 1, rifiuta: 3,
       testo: "Sei un trapper, inizia dicendo una frase a cui tutti gli altri devono agganciarsi facendo una rima, ad esempio (io bevo vino…) se qualcuno si blocca o non fa la rima beve, in caso contrario devi essere tu a chiudere con l'ultima rima. Il gioco delle rime si apre qui sullo schermo: chi si rifiuta beve 3 shottini, chi lo fa male ne beve 1.",
       nota: "🎤 Il gioco delle rime parte da qui: 8 barre sulla base Trap, le parole le scegliete voi." },
-    promett: { titolo: "To promett", icona: "💪", tipo: "flessioni", quante: 5,
-      testo: "Uomo!! Fai subito 5 flessioni, se non arrivi a 5 bevi per quante flessioni ti mancano per arrivare a 5. V'facc fa nu grand' fisic, vo promett." },
+    // la sfida di To promett la sceglie ancora il proprietario: si cambia SOLO questa riga (le 5 flessioni di prima sono in «tolte»)
+    promett: { titolo: "To promett", icona: "💪", tipo: "vuota", testo: "Questa sfida la deve ancora scegliere il padrone di casa." },
     mimmedesimo: { titolo: "Mimmedesimo", icona: "🙋", tipo: "penitenza", pen: "terza", turni: 1, inizio: true, errore: 2,
       testo: "Sappiamo che hai molta fiducia nelle tue capacità, ma per tutto il round sarai il tuo stesso ammiratore, parla in 3° persona, se sbagli bevi 2 shottini e la penitenza si allunga di un'altro round" },
     flautaro: { titolo: "Flautaro nelle big", icona: "👻", tipo: "penitenza", pen: "fantasma", turni: 1, inizio: true,
@@ -118,7 +134,7 @@ window.SG_TABELLONE_MAZZI.amici = {
     bollito: { titolo: "Sei un bollito", icona: "🍲", tipo: "arrivo",
       testo: "Sei arrivato in fondo al tabellone: la partita è finita." },
     // (28 dic 2026: le sfide nuove scelte dal proprietario; per ora in nessuna casella: vanno sulla mappa a polpo)
-    mano: { titolo: "La Mano de Dios", icona: "✋", tipo: "penitenza", pen: "mano", turni: 1, inizio: true, usi: 3,
+    mano: { titolo: "La Mano de Dios", icona: "✋🏼", tipo: "penitenza", pen: "mano", turni: 1, inizio: true, usi: 3,
       testo: "Da adesso fino al tuo prossimo turno hai la Mano de Dios: quando vuoi, anche durante la sfida di un altro, alzi la mano in silenzio. Tutti devono alzarla e l'ultimo che se ne accorge beve. Puoi farlo tre volte." },
     cesarini: { titolo: "Zona Cesarini", icona: "⏱️", tipo: "tieni", cosa: "cesarini",
       testo: "Questa te la tieni. Una volta sola, quando vuoi, gridi «Cesarini!» sulla sfida di un altro: quella sfida vale doppio, chi beve beve il doppio." },
@@ -127,15 +143,16 @@ window.SG_TABELLONE_MAZZI.amici = {
     roulette: { titolo: "Roulette Russa", icona: "🔫", tipo: "roulette",
       testo: "Sei colpi, uno è carico. Premi il grilletto quante volte vuoi, fino a cinque: ogni clic a vuoto è uno shottino da dare a chi vuoi tu. Fermati quando te la senti, perché se parte il colpo quelli accumulati li bevi tu." },
     // (28 dic 2026: le quattro sfide nuove del proprietario, regole con le sue parole. Quanto durano e chi beve se sbaglia: «un giro» e 1 come nelle altre)
-    nomignolo: { titolo: "Nomignolo", icona: "🏷️", tipo: "nomignolo", pen: "nomignolo", turni: 1, inizio: true,
-      testo: "La ruota sceglie chi ti dà il nomignolo, e quella persona lo decide e basta. Da adesso tutti devono chiamarti così: chi non ti chiama in quel modo beve." },
+    nomignolo: { titolo: "Nomignolo", icona: "🏷️", tipo: "nomignolo", pen: "nomignolo", turni: 0,   // (turni 0 = tutta la partita; 1 = fino al suo prossimo turno)
+      testo: "La ruota sceglie chi ti dà il nomignolo, e quella persona lo decide e basta. Per tutta la partita tutti devono chiamarti così: chi non ti chiama in quel modo beve." },
     cartabassa: { titolo: "Carta più bassa", icona: "🃏", tipo: "cartabassa", shot: 1,
       testo: "Una carta napoletana a testa, per tutto il tavolo. Chi ha la carta più bassa beve. Se due persone hanno la stessa carta più bassa, bevono tutte e due." },
     tentacolo: { titolo: "Tentacolo", icona: "🐙", tipo: "tentacolo", pen: "tentacolo", turni: 1, inizio: true,
       testo: "Per l'intero round devi stare a braccetto con una persona: la sceglie la ruota. Chi si stacca beve." },
     baka: { titolo: "Baka", icona: "🗯️", tipo: "penitenza", pen: "baka", turni: 1, inizio: true, errore: 1,
       testo: "Per un intero giro, ogni volta che dici una frase sei obbligato a dire «baka». Se te lo scordi, bevi." },
-    daltony: { titolo: "Daltony", icona: "❔", tipo: "vuota", testo: "La regola di questa sfida deve ancora arrivare." },
+    daltony: { titolo: "Daltony", icona: "🌈", tipo: "daltony", quante: 6, shot: 1,
+      testo: "Escono sei parole, una alla volta: ognuna è il nome di un colore scritto con un ALTRO colore. Devi dire il colore che vedi, non la parola che leggi. A ogni errore bevi." },
     cito: { titolo: "Attento che ti cito", icona: "❔", tipo: "vuota", testo: "La regola di questa sfida deve ancora arrivare." },
     vuota: { titolo: "Casella libera", icona: "😮‍💨", tipo: "vuota",
       testo: "Qui non succede niente: respira." }
@@ -143,6 +160,8 @@ window.SG_TABELLONE_MAZZI.amici = {
   // 🗑️ TOLTE dal proprietario il 28 dic 2026 («Il GOAT», «Zolla di campo», «Memery», «Il T-Rex», «Beer Bong»: al suo posto Guglielmo Tell): NON vanno sulla mappa a polpo.
   // I testi restano qui; finché c'è il tabellone vecchio le sue caselle le leggono ancora da qui.
   tolte: {
+    promett: { titolo: "To promett", icona: "💪", tipo: "flessioni", quante: 5,
+      testo: "Uomo!! Fai subito 5 flessioni, se non arrivi a 5 bevi per quante flessioni ti mancano per arrivare a 5. V'facc fa nu grand' fisic, vo promett." },
     beerbong: { titolo: "Beer Bong", icona: "🏓", tipo: "beerbong", tentativi: 3,
       testo: "Questa è la classica sfida beer pong, hai 3 tentativi, per ogni centro scegli chi deve bere e per ogni errore bevi tu, scopriamo quanta aura hai." },
     trex: { titolo: "Il T-Rex", icona: "🦖", tipo: "penitenza", pen: "trex", turni: 1,

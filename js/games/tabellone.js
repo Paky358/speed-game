@@ -14,12 +14,17 @@
   var ID = "tabellone";
   var MIN = 2, MAX = 12;
   // 🗺️ LA MAPPA (28 dic 2026, per Capodanno): l'anello del mazzo («mappa»), oppure il vecchio disegno «drago» (71 caselle).
-  // Sull'anello ognuno parte da un punto diverso, fa un giro intero e vince chi torna per primo al suo posto (PARTENZE_DIVERSE);
-  // con false partono tutti dal VIA e l'ultima casella è l'arrivo. p.pos = quanti passi ha fatto; la casella vera la dà cella(p).
-  var MAPPA_NUOVA = true, PARTENZE_DIVERSE = true;
-  function anello() { return !S || S.mappa !== "drago"; }
-  function passi() { return anello() ? (mazzo().mappa || []).length : 71; }   // quante caselle fa ognuno: basta arrivarci o superarla
-  function cellaA(via, pos) { if (!anello() || (S && S.unica)) return pos; var N = passi(); return ((via || 0) + pos - 1 + N) % N + 1; }
+  // 🐙 il polpo: p.via = il suo tentacolo (0-9), p.pos = quanti passi ha fatto sulla SUA strada. Le caselle vere hanno un numero solo:
+  // 1-100 i tentacoli, 101-120 l'anello largo, 121-140 lo stretto, 141… le ultime, poi il centro; 201-210 le partenze
+  var MAPPA_NUOVA = true, BRACCI = 10;
+  function polpo() { return !S || S.mappa !== "drago"; }
+  function passi() { return polpo() ? 50 + mazzo().mappa.gorgo.length + 1 : 71; }   // quante caselle fa ognuno: basta arrivarci o superarla
+  function cellaA(via, pos) {
+    if (!polpo()) return pos;
+    via = (via || 0) % BRACCI; if (pos <= 0) return 201 + via; if (pos <= 10) return via * 10 + pos;
+    if (pos <= 30) return 101 + (2 * via + pos - 11) % 20; if (pos <= 50) return 121 + (2 * via + 19 + pos - 31) % 20;
+    return 140 + Math.min(pos, passi()) - 50;
+  }
   function cella(p, pos) { return cellaA(p.via, pos == null ? p.pos : pos); }
   var K_SALVA = "sg-tabellone-partita";   // la partita in corso, su questo computer
   // 🔀 gli interruttori delle regole decise col proprietario (13 dic 2026)
@@ -51,7 +56,7 @@
     terza: { icona: "🙋", nome: "Parla in terza persona" },
     lingua: { icona: "🌍", nome: "Parla un'altra lingua" },
     fantasma: { icona: "👻", nome: "Fantasma: nessuno gli parla" },
-    mano: { icona: "✋", nome: "La Mano de Dios" },
+    mano: { icona: "✋🏼", nome: "La Mano de Dios" },
     nomignolo: { icona: "🏷️", nome: "Nomignolo" },
     tentacolo: { icona: "🐙", nome: "Tentacolo: a braccetto" },
     baka: { icona: "🗯️", nome: "Deve dire «baka» a ogni frase" },
@@ -60,6 +65,7 @@
   var FACCINE_SALA = ["😀","😎","🤠","🥳","🤩","😈"];   // (le faccine gialle della vecchia «La sala» non hanno il gettone grande: al loro posto l'animaletto)
   var EMO = ["🦊", "🐯", "🦄", "🐼", "🐸", "🦁", "🐙", "🐧", "🦉", "🐢", "🐬", "🐻"];
   var COL = ["lampone", "ciano", "oro", "verde", "viola", "arancio", "acqua", "magenta", "lime", "blu", "rosso", "lampone"];
+  var DALTONY = [["ROSSO", "#ff2b2b"], ["GIALLO", "#ffe100"], ["VERDE", "#12c944"], ["BLU", "#2f7bff"], ["BIANCO", "#ffffff"]];   // (cinque colori che sulla TV non si confondono)
   var PAIANTY_RISERVA = ["gatto", "cane", "pizza", "sole", "casa", "albero", "barca", "chitarra", "pallone", "gelato", "fiore", "luna"];
 
   function fmtN(n) { var s = String(Math.round(Math.abs(n || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, "."); return (n < 0 ? "−" : "") + s; }
@@ -75,10 +81,10 @@
   var TV = null;  // il tavolo del core (t)
 
   function mazzo() { var M = window.SG_TABELLONE_MAZZI || {}; return M[(S && S.mazzo) || "amici"] || M.amici; }
-  function sfidaK(k) { var M = mazzo(); return M.sfide[k] || (M.tolte || {})[k]; }   // (tolte: le leggono solo le caselle del tabellone vecchio)
-  function sfidaDi(n) { var M = mazzo(), k = (anello() ? (M.mappa || [])[n - 1] : (M.caselle || {})[n]) || "vuota"; return { k: k, s: sfidaK(k) || M.sfide.vuota }; }
+  function sfidaK(k) { var M = mazzo(); if (!polpo() && (M.tolte || {})[k]) return M.tolte[k]; return M.sfide[k] || (M.tolte || {})[k]; }   // (tolte: le leggono solo le caselle del tabellone vecchio)
+  function sfidaDi(n) { var M = mazzo(), m = M.mappa, k = (polpo() ? n <= 0 || n > 200 ? null : n <= 100 ? m.bracci[Math.floor((n - 1) / 10)][(n - 1) % 10] : n <= 120 ? m.largo[n - 101] : n <= 140 ? m.stretto[n - 121] : m.gorgo[n - 141] : (M.caselle || {})[n]) || "vuota"; return { k: k, s: sfidaK(k) || M.sfide.vuota }; }
   function sfidaCas(c) { if (c && c.forza) { return { k: c.forza, s: sfidaK(c.forza) || mazzo().sfide.vuota }; } return { k: c.k, s: sfidaK(c.k) || mazzo().sfide.vuota }; }
-  function sfidaPos(p) { return p.pos <= 0 ? sfidaDi(-1) : p.pos >= passi() ? { k: "bollito", s: sfidaK("bollito") } : sfidaDi(cella(p)); }   // (la casella dove sta: VIA = niente, in fondo = l'arrivo)
+  function sfidaPos(p) { return S.provaK ? { k: S.provaK, s: sfidaK(S.provaK) } : p.pos <= 0 ? sfidaDi(-1) : p.pos >= passi() ? { k: "bollito", s: sfidaK("bollito") } : sfidaDi(cella(p)); }   // (la casella dove sta: VIA = niente, in fondo = l'arrivo)
   function lista(nome) { var L = (mazzo() || {}).liste || {}; return (L[nome] || []).concat(L[nome + "Aggiunte"] || []); }   // (le voci del proprietario, poi le nostre)
   function pById(id) { for (var i = 0; i < S.players.length; i++) if (S.players[i].id === id) return S.players[i]; return null; }
   function cur() { return S.players[S.turno] || S.players[0]; }
@@ -109,11 +115,11 @@
     return { g: 1, e: ok ? f : E[i % E.length], c: [COL[i % COL.length]] };
   }
   function nuovoStato(nomi) {
-    var pv = window.__tabProva || {}, nuova = pv.mappa ? pv.mappa !== "drago" : MAPPA_NUOVA, N = (window.SG_TABELLONE_MAZZI.amici.mappa || []).length;
-    var via = mescola(nomi.map(function (n, i) { return Math.round(i * N / nomi.length); }));   // (partenze lontane uguali, a sorte)
-    return { v: 1, mazzo: "amici", k: 0, mappa: nuova ? "anello" : "drago", unica: nuova && !PARTENZE_DIVERSE,
+    var pv = window.__tabProva || {}, nuova = pv.mappa ? pv.mappa !== "drago" : MAPPA_NUOVA;
+    var via = mescola([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);   // (ognuno un tentacolo suo, a sorte; oltre i 10 due nello stesso)
+    return { v: 1, mazzo: "amici", k: 0, mappa: nuova ? "polpo" : "drago",
       pid: Math.random().toString(36).slice(2, 8), tel: {}, tvCodice: null,   // (pid: questa partita, per i telefoni; tel: chi gioca → il suo telefono)
-      players: nomi.map(function (n, i) { return { id: "g" + i, nome: n, gt: gettoneDi(n, i), via: nuova && PARTENZE_DIVERSE ? via[i] : 0, pos: 0, shot: 0, nt: 0, pen: [], jolly: 0 }; }),
+      players: nomi.map(function (n, i) { return { id: "g" + i, nome: n, gt: gettoneDi(n, i), via: nuova ? via[i % BRACCI] : 0, pos: 0, shot: 0, nt: 0, pen: [], jolly: 0 }; }),
       turno: 0, fase: "tira", dado: null, cam: null, cas: null, log: [], ruota: null, zollaTiri: 0, arrivato: null };
   }
 
@@ -155,7 +161,7 @@
   function segno(sf, id, togli) {
     var s = sf.s;
     if (s.tipo === "penitenza") { if (togli) togliPen(id, s.pen); else { var ex = s.inizio ? { inizio: true } : {}; if (s.usi) ex.usi = s.usi; mettiPen(id, s.pen, s.turni || 0, ex); } }
-    if (s.tipo === "nomignolo") { if (togli) togliPen(id, s.pen); else mettiPen(id, s.pen, s.turni || 1, { inizio: true }); }   // (il tentacolo no: il segno solo a ruota ferma)
+    if (s.tipo === "nomignolo") { if (togli) togliPen(id, s.pen); else mettiPen(id, s.pen, s.turni || 0, s.turni ? { inizio: true } : {}); }   // (il tentacolo no: il segno solo a ruota ferma)
     if (s.tipo === "tieni") { var pt = pById(id); if (pt) pt[s.cosa] = Math.max(0, (pt[s.cosa] || 0) + (togli ? -1 : 1)); }   // (un potere che si tiene finché non lo si usa)
     if (s.tipo === "zolla") { if (togli) togliPen(id, "zolla"); else mettiPen(id, "zolla", 0); }
   }
@@ -182,8 +188,8 @@
     if (via && via !== "zolla") S.catena = (S.catena || 0) + 1;
     if (via && via !== "zolla" && S.catena > CATENA_MAX) forza = "basta";
     else if (via === "zolla" && sf.k === "indietro") forza = "tranquillo";   // (uscito dalla zolla col 6 sulla 68: resta lì tranquillo)
-    S.cas = { n: p.pos <= 0 ? 0 : cella(p), fin: p.pos >= passi(), k: forza ? "vuota" : sf.k, chi: p.id, da: p.id, kk: ++S.k, rev: 0, d: {}, forza: forza ? "vuota" : null };
-    if (forza) S.cas.d.nota = forza === "basta" ? "✋ Basta spostamenti per questo turno: ci si ferma qui." : "😅 Uscito dalla zolla: qui resti tranquillo, niente sfida.";
+    S.cas = { n: p.pos <= 0 ? 0 : p.pos, fin: p.pos >= passi(), k: forza ? "vuota" : sf.k, chi: p.id, da: p.id, kk: ++S.k, rev: 0, d: {}, forza: forza ? "vuota" : null };
+    if (forza) S.cas.d.nota = forza === "basta" ? "✋🏼 Basta spostamenti per questo turno: ci si ferma qui." : "😅 Uscito dalla zolla: qui resti tranquillo, niente sfida.";
     if (via && via !== "zolla" && !forza) S.cas.d.arrivo = via;
     S.fase = "casella";
     if (forza) sf = sfidaCas(S.cas);
@@ -247,9 +253,8 @@
     var usate = S.players.map(function (p) { return p.gt.e; }), colori = S.players.map(function (p) { return (p.gt.c || [])[0]; });
     var cu = window.SGCuore, E = (cu && cu.prepara && cu.prepara.EMO) || EMO;
     var e = E.filter(function (x) { return usate.indexOf(x) < 0; })[0] || E[k % E.length], co = COL.filter(function (x) { return colori.indexOf(x) < 0; })[0] || COL[k % COL.length];
-    // (sull'anello parte dal punto più lontano dalle altre partenze)
-    var via = 0, N = passi();
-    if (anello() && !S.unica) { var lontano = -1; for (var q = 0; q < N; q++) { var m = Math.min.apply(null, S.players.map(function (p) { var x = Math.abs((p.via || 0) - q); return Math.min(x, N - x); })); if (m > lontano) { lontano = m; via = q; } } }
+    // (prende il tentacolo con meno gente)
+    var via = 0, meno = 99; for (var q = 0; q < BRACCI; q++) { var qui = S.players.filter(function (p) { return (p.via || 0) === q; }).length; if (qui < meno) { meno = qui; via = q; } }
     S.players.push({ id: "g" + k, nome: n, gt: { g: 1, e: e, c: [co] }, via: via, pos: 0, shot: 0, nt: 0, pen: [], jolly: 0 });
     if (S.cas) S.cas.rev++;
     return true;
@@ -363,6 +368,16 @@
         if (!c) return;
         var dq = domandaPresident(c.d.arg, a.liv); if (!dq) return;
         c.d.liv = a.liv; c.d.q = dq; c.d.svela = false; c.rev++;
+        break;
+      case "daltony":   // sei parole-colore, ognuna scritta con un altro inchiostro; mai la stessa di fila, mai un inchiostro già appena visto
+        if (!c || c.d.dal) return;
+        var DL = [], dw, di; while (DL.length < (sf.s.quante || 6)) { dw = caso(DALTONY.length); di = caso(DALTONY.length); var pr = DL[DL.length - 1]; if (dw === di || (pr && (pr[0] === dw || pr[1] === di)) || DL.some(function (x) { return x[0] === dw && x[1] === di; })) continue; DL.push([dw, di]); }
+        c.d.dal = DL; c.d.i = 0; c.d.sba = 0; c.rev++;
+        break;
+      case "daltonyVa":
+        if (!c || !c.d.dal || c.d.i !== a.i || c.d.i >= c.d.dal.length) return;   // (a.i: due tocchi in fila non saltano una parola)
+        if (!a.ok) { beve(c.chi, sf.s.shot || 1); c.d.sba++; }
+        c.d.i++; c.rev++;
         break;
       case "contrario":
         if (!c) return;
@@ -497,7 +512,7 @@
         var pp = pById(a.id), xp = pp && penDi(pp, a.k); if (!xp) return;
         beve(pp.id, a.k === "baka" ? 1 : a.n || 2); if (xp.fino != null && a.k !== "baka") xp.fino++;   // (ogni errore allunga di un turno: T-Rex, terza persona e lingua)
         break;
-      case "mano":   // ✋ La Mano de Dios (28 dic 2026): tre volte, l'ultimo che se ne accorge beve 1
+      case "mano":   // ✋🏼 La Mano de Dios (28 dic 2026): tre volte, l'ultimo che se ne accorge beve 1
         var mp = pById(a.id), xm = mp && penDi(mp, "mano"); if (!xm || !pById(a.chi)) return;
         beve(a.chi, 1); xm.usi = (xm.usi || 1) - 1; if (xm.usi <= 0) togliPen(a.id, "mano");
         break;
@@ -844,45 +859,73 @@
   //  IL DISEGNO (una volta la schermata, poi solo i pezzi che cambiano)
   // =========================================================
   var UI = null;
-  function img() { return anello() ? null : IMMAGINE; }
-  // 🗺️ L'ANELLO: una strada chiusa di riquadri grandi (si leggono da lontano). La griglia si sceglie dal numero di caselle: cambiando
-  // la lista «mappa» nel mazzo si rifà da sola. Tolti gli angoli che avanzano; fermo: niente animazioni, solo le pedine si muovono
-  var CORTI = { president: "President", flautaro: "Flautaro", ruota: "Ruota", paccr: "O'paccr", mezzostack: "7 e mezzo", cito: "Ti cito", compagno: "Compagni di bevute", toty: "Totynema", titolare: "Titolare", sottrazione: "Not stonks", mano: "Mano de Dios", bimbum: "Bim Bum Bamba", balzamo: "Balzamo", rima: "Rima Sosa" };
-  var FAM = { casa: "mini", miguardi: "mini", leftright: "mini", democrazia: "mini", voto: "mini", fantastici: "mini", cartabassa: "mini",
-    mimmedesimo: "parole", flautaro: "parole", balzamo: "parole", mano: "parole", nomignolo: "parole", tentacolo: "parole", baka: "parole", compagno: "parole",
-    somma: "sfida", sottrazione: "sfida", ruota: "festa", roulette: "festa", retegui: "festa", talpa: "festa", toty: "festa" };
+  function img() { return polpo() ? null : IMMAGINE; }
+  // 🐙 IL POLPO: le misure sono su un foglio 1380x1000. Lo sfondo è il disegno di Gemini quando c'è (POLPO_IMG), se no il polpo semplice
+  // disegnato qui sotto; le caselle ci vanno sopra, tonde, coi disegni del proprietario (il foglio caselle.webp) o la faccina
+  var POLPO_IMG = null, PW = 1380, PH = 1000;
+  var BR5 = [[[1178,38],[1122,37],[1066,36],[1010,35],[954,35],[898,36],[842,41],[791,65],[824,110],[801,161],[783,214]],
+    [[1345,128],[1340,72],[1288,50],[1251,92],[1205,124],[1158,155],[1112,188],[1068,222],[1023,256],[978,290],[933,324]],
+    [[1183,376],[1231,347],[1283,325],[1332,353],[1311,405],[1258,426],[1207,448],[1156,472],[1102,488],[1046,495],[990,500]],
+    [[1346,898],[1328,845],[1309,792],[1286,741],[1254,694],[1207,664],[1151,674],[1098,691],[1042,699],[986,693],[932,678]],
+    [[1098,961],[1042,966],[986,966],[930,966],[874,966],[818,966],[762,966],[766,910],[819,892],[800,839],[783,786]]];
+  var DISEGNI = "casa compagno president toty ruota somma rima promett mimmedesimo flautaro talpa serenata bimbum miguardi prove sottrazione paccr democrazia mezzostack balzamo retegui voto leftright fantastici bollito".split(" ");
+  var CORTI = { president: "President", flautaro: "Flautaro", ruota: "Ruota", paccr: "O'paccr", mezzostack: "7 e mezzo", cito: "Ti cito", compagno: "Compagno di bevute", toty: "Totynema", sottrazione: "Not stonks", mano: "Mano de Dios", balzamo: "Balzamo", rima: "Rima Sosa", bollito: "Arrivo" };
+  var FAM = { casa: "mini", miguardi: "mini", leftright: "mini", democrazia: "mini", voto: "mini", fantastici: "mini", cartabassa: "mini", rima: "mini",
+    mimmedesimo: "parole", flautaro: "parole", balzamo: "parole", mano: "parole", nomignolo: "parole", baka: "parole", compagno: "parole", somma: "sfida", sottrazione: "sfida" };
+  function braccio(k) { return k < 5 ? BR5[k] : BR5[9 - k].map(function (p) { return [PW - p[0], p[1]]; }); }
+  function giroP(R, n, da) { var o = []; for (var j = 0; j < n; j++) { var a = (da + 360 / n * j) * Math.PI / 180; o.push([PW / 2 + R * Math.cos(a), PH / 2 + R * Math.sin(a)]); } return o; }
   var POSTI = null;
-  function posti() {
-    var N = passi() + (S.unica ? 1 : 0), k = N + "|" + !!S.unica; if (POSTI && POSTI.k === k) return POSTI;
-    var C = 0, R = 0;
-    [[6, 4], [8, 5], [8, 6], [9, 6], [8, 7], [10, 6], [9, 8], [10, 8], [12, 8]].some(function (x) { if (x[0] * x[1] >= N) { C = x[0]; R = x[1]; return true; } });
-    var g = [], c, r;
-    if (C % 2 === 0) { for (c = 0; c < C; c++) for (r = 1; r < R; r++) g.push([c, c % 2 ? R - r : r]); for (c = C - 1; c >= 0; c--) g.push([c, 0]); }
-    else { for (r = 0; r < R; r++) for (c = 1; c < C; c++) g.push([r % 2 ? C - c : c, r]); for (r = R - 1; r >= 0; r--) g.push([0, r]); }
-    var via = [];
-    [[0, 0], [C - 1, 0], [C - 1, R - 1], [0, R - 1]].forEach(function (a) { if (g.length > N) { var i = g.map(String).indexOf(String(a)); via.push(g.splice(i, 1)[0]); } });
-    while (g.length > N) g.splice(Math.floor(g.length / 2), 1);
-    return (POSTI = { k: k, C: C, R: R, vuoti: via, p: g.map(function (x) { return [(x[0] + .5) / C * 100, (x[1] + .5) / R * 100]; }) });
+  function posti() {   // [x, y, raggio] di ogni casella vera
+    if (POSTI) return POSTI;
+    var o = {}, k, G = mazzo().mappa.gorgo.length;
+    for (k = 0; k < BRACCI; k++) braccio(k).forEach(function (p, j) { o[j ? k * 10 + j : 201 + k] = [p[0], p[1], 26]; });
+    giroP(240, 20, -72).forEach(function (p, j) { o[101 + j] = [p[0], p[1], 31]; });
+    giroP(176, 20, -72).forEach(function (p, j) { o[121 + j] = [p[0], p[1], 25]; });
+    giroP(108, G, -90).forEach(function (p, j) { o[141 + j] = [p[0], p[1], 27]; });
+    o[141 + G] = [PW / 2, PH / 2, 62];
+    return (POSTI = o);
   }
-  function posto(n) { var P = posti().p; return P[S.unica ? Math.max(0, n) : Math.max(0, n - 1)] || P[0]; }
-  function mappaAnello(box) {
-    var M = posti(), N = passi(), w = (100 / M.C), h = (100 / M.R), linea = M.p.concat(S.unica ? [] : [M.p[0]]);
-    box.classList.add("anello");
-    var st = el("div", { class: "tabellone-strada-box" }); st.innerHTML = "<svg class='tabellone-strada' viewBox='0 0 100 100' preserveAspectRatio='none'><polyline points='" + linea.map(function (p) { return p.join(","); }).join(" ") + "' /></svg>"; box.appendChild(st);
-    function riq(p, cls, figli, fam) { return el("div", { class: "tabellone-m" + cls, style: "left:" + (p[0] - w / 2) + "%;top:" + (p[1] - h / 2) + "%;width:" + w + "%;height:" + h + "%" + (fam ? ";--c:var(--n-" + fam + ")" : "") }, [el("div", { class: "tabellone-m-i" }, figli)]); }
-    if (S.unica) box.appendChild(riq(M.p[0], " via", [el("i", { text: "🎲" }), el("b", { text: "VIA" })], "lampone"));
-    for (var n = 1; n <= N; n++) {
-      var sf = sfidaDi(n), ult = S.unica && n === N;
-      box.appendChild(riq(posto(n), ult ? " via" : "", [el("small", { text: String(n) }), el("i", { text: ult ? "🏁" : sf.s.icona }), el("b", { text: ult ? "Arrivo" : CORTI[sf.k] || sf.s.titolo })], FAM[sf.k] || "carte"));
+  function figura(k, cls) {   // il disegno tondo di una sfida
+    var i = DISEGNI.indexOf(k), s = sfidaK(k) || mazzo().sfide.vuota;
+    return el("span", { class: "tabellone-fig " + cls + (i < 0 ? " senza-foto" : ""), style: "--c:var(--n-" + (k === "bollito" ? "lampone" : FAM[k] || "carte") + ")" + (i < 0 ? "" : ";background-position:" + (i % 5) * 25 + "% " + Math.floor(i / 5) * 25 + "%"), text: i < 0 ? s.icona : "" });
+  }
+  function mappaPolpo(box) {
+    box.classList.add("polpo");
+    var o = "", a1 = giroP(240, 20, -72);
+    function curva(v) { return v.map(function (p, j) { if (!j) return "M" + p[0] + " " + p[1]; var a = v[j - 2] || v[j - 1], b = v[j - 1], n = v[j + 1] || p; return "C" + [b[0] + (p[0] - a[0]) / 6, b[1] + (p[1] - a[1]) / 6, p[0] - (n[0] - b[0]) / 6, p[1] - (n[1] - b[1]) / 6, p[0], p[1]].map(function (x) { return x.toFixed(1); }).join(" "); }).join(""); }
+    if (POLPO_IMG) box.appendChild(el("img", { class: "tabellone-img", src: POLPO_IMG, alt: "" }));
+    else {
+      for (var g = 0; g < 2; g++) for (var k = 0; k < BRACCI; k++) o += "<path d='" + curva(braccio(k).concat([a1[k * 2]])) + "' fill='none' stroke='" + (g ? "#5d3690" : "#3f2263") + "' stroke-width='" + (g ? 64 : 73) + "' stroke-linecap='round' stroke-linejoin='round'/>";
+      o += "<circle cx='690' cy='500' r='284' fill='#3f2263'/><circle cx='690' cy='500' r='279' fill='#633a99'/>";
     }
-    M.vuoti.slice(0, 1).forEach(function (v) { box.appendChild(el("div", { class: "tabellone-m logo", style: "left:" + v[0] * w + "%;top:" + v[1] * h + "%;width:" + w + "%;height:" + h + "%" }, [el("div", { class: "tabellone-m-i" }, [el("i", { text: "🏁" }), el("b", { text: "Un giro intero" })])])); });
+    o += "<g fill='none' stroke='#fff' stroke-opacity='.28' stroke-width='4'><circle cx='690' cy='500' r='240'/><circle cx='690' cy='500' r='176'/></g>";
+    [[240, 1], [176, 1]].forEach(function (x) { for (var j = 0; j < 20; j++) { var a = (-63 + 18 * j) * Math.PI / 180; o += "<path fill='#ffd36b' transform='translate(" + (690 + x[0] * Math.cos(a)).toFixed(1) + " " + (500 + x[0] * Math.sin(a)).toFixed(1) + ") rotate(" + (27 + 18 * j) + ")' d='M-4-6L5 0L-4 6Z'/>"; } });
+    var st = el("div", { class: "tabellone-polpo-svg" }); st.innerHTML = "<svg viewBox='0 0 " + PW + " " + PH + "' width='100%' height='100%'>" + o + "</svg>"; box.appendChild(st);
+    var P = posti(), ult = 141 + mazzo().mappa.gorgo.length;
+    Object.keys(P).forEach(function (n) {
+      n = +n; if (n > 200) return;
+      var p = P[n], f = figura(n === ult ? "bollito" : sfidaDi(n).k, "tabellone-u");
+      f.style.left = p[0] / PW * 100 + "%"; f.style.top = p[1] / PH * 100 + "%"; f.style.setProperty("--r", p[2]); f.setAttribute("data-n", n); box.appendChild(f);
+    });
   }
-  // 🏁 da dove parte (e dove deve tornare) ognuno: il suo gettone piccolo nell'angolo della casella
+  // la partenza di ognuno (il suo gettone in punta al tentacolo) e i numeri del dado sulle sei caselle davanti a chi tira
   function bandierine() {
-    if (!UI.bandiere) return;
-    var k = S.players.map(function (p) { return p.id + p.via; }).join(); if (UI.bandiere._k === k) return; UI.bandiere._k = k;
-    svuota(UI.bandiere); if (!anello() || S.unica) return;
-    var M = posti(); S.players.forEach(function (p) { var q = posto(cella(p, 0)); UI.bandiere.appendChild(el("div", { class: "tabellone-bandiera", title: "Casa di " + p.nome, style: "left:" + (q[0] + 50 / M.C) + "%;top:" + (q[1] - 50 / M.R) + "%" }, [disco(p.gt, 40), el("span", { text: "🏁" })])); });
+    if (!UI.bandiere || !polpo()) return;
+    var c = cur(), tira = S.fase === "tira" ? c.id + c.pos : "", k = tira + "|" + S.players.map(function (p) { return p.id + p.via; }).join(); if (UI.bandiere._k === k) return; UI.bandiere._k = k;
+    svuota(UI.bandiere); var P = posti();
+    function su(q, cls, figli, r) { var n = el("div", { class: cls, style: "left:" + q[0] / PW * 100 + "%;top:" + q[1] / PH * 100 + "%" }, figli); n.style.setProperty("--r", r || q[2]); UI.bandiere.appendChild(n); }
+    for (var b = 0; b < BRACCI; b++) { var chi = S.players.filter(function (p) { return p.via === b; }); su(P[201 + b], "tabellone-via", chi.length ? [disco(chi[0].gt, 60)] : []); }
+    if (tira) for (var v = 1; v <= 6 && c.pos + v <= passi(); v++) su(P[cella(c, c.pos + v)], "tabellone-davanti-n", [el("b", { text: String(v) })]);
+  }
+  // «cosa c'è davanti»: le sei caselle che può prendere chi tira, col nome grande (dal divano i disegni del polpo sono piccoli)
+  function davantiLista() {
+    if (!UI.davanti) return;
+    var c = cur(), k = S.fase === "tira" && polpo() ? c.id + "|" + c.pos : ""; if (UI.davanti._k === k) return; UI.davanti._k = k;
+    svuota(UI.davanti); UI.davanti.classList.toggle("su", !!k); if (!k) return;
+    for (var v = 1; v <= 6; v++) {
+      var n = c.pos + v, sk = n >= passi() ? "bollito" : sfidaDi(cella(c, n)).k; if (n > passi()) break;
+      UI.davanti.appendChild(el("div", { class: "tabellone-dv" }, [el("small", { text: String(v) }), figura(sk, "p"), el("b", { text: CORTI[sk] || (sfidaK(sk) || {}).titolo })]));
+    }
   }
   function el(tag, a, figli) { return (TV || window.SGCuore).el(tag, a, figli); }
   function svuota(n) { while (n.firstChild) n.removeChild(n.firstChild); }
@@ -901,7 +944,7 @@
     UI = { s: s, righe: {}, pedine: {}, tessere: {}, chiaveCarta: null, chiaveStriscia: null, giri: {}, timer: {}, int: [], camK: null, dadoK: null, ruotaK: null, fineK: null };
     // ---- il tabellone ----
     UI.tavola = el("div", { class: "tabellone-tavola" + (img() ? " con-immagine" : "") });
-    if (anello()) mappaAnello(UI.tavola);
+    if (polpo()) mappaPolpo(UI.tavola);
     else if (IMMAGINE) UI.tavola.appendChild(el("img", { class: "tabellone-img", src: IMMAGINE, alt: "" }));
     else percorsoProvvisorio(UI.tavola);
     UI.bandiere = el("div", { class: "tabellone-pedine" }); UI.tavola.appendChild(UI.bandiere);
@@ -929,7 +972,7 @@
       } }, [el("span", { text: "🏁" }), el("small", { text: "Chiudiamo qui" })])
     ]);
     UI.tvPiede = el("div", { class: "tabellone-tvp" });
-    UI.lato = el("div", { class: "tabellone-lato" }, [el("div", { class: "tabellone-testa" }, [esci, UI.turno]), UI.lista, att, UI.tira, UI.tvPiede]);
+    UI.lato = el("div", { class: "tabellone-lato" }, [el("div", { class: "tabellone-testa" }, [esci, UI.turno]), UI.lista, UI.davanti = el("div", { class: "tabellone-davanti" }), att, UI.tira, UI.tvPiede]);
     UI.velo = el("div", { class: "tabellone-velo" });   // ruote e classifica, sopra tutto
     UI.menu = el("div", { class: "tabellone-menu" });
     s._contenuto.appendChild(el("div", { class: "tabellone-scena" }, [UI.tav, UI.lato, UI.velo, UI.menu]));
@@ -938,8 +981,9 @@
     function misura() {
       if (!UI || !document.body.contains(UI.s)) return;
       var w = UI.tav.clientWidth, h = UI.tav.clientHeight; if (!w || !h) return;
-      var RP = anello() ? Math.max(.7, Math.min(1.9, w / h)) : RAPPORTO, bw = w / h > RP ? h * RP : w, bh = bw / RP;   // (l'anello riempie lo spazio)
+      var RP = polpo() ? PW / PH : RAPPORTO, bw = w / h > RP ? h * RP : w, bh = bw / RP;
       UI.tavola.style.width = Math.floor(bw) + "px"; UI.tavola.style.height = Math.floor(bh) + "px";
+      UI.tavola.style.setProperty("--u", bw / PW + "px");   // (un punto del foglio 1380x1000)
       UI.bw = bw; UI.bh = bh; piazzaPedine(true);
     }
     UI.misura = misura;
@@ -1010,6 +1054,7 @@
     UI.tira.classList.toggle("spento", S.fase !== "tira");
     UI.annulla.disabled = !S.log.length;
     tvPiede();
+    davantiLista();
     righe();
     dadoECammino();
     piazzaPedine(false);
@@ -1039,7 +1084,7 @@
       testo(r.nome, p.nome + (legato(p.id) ? " 📱" : ""));
       testo(r.shot, "🥃 " + fmtN(p.shot));
       var vp = S.fase === "cammina" && S.cam && S.cam.id === p.id ? (UI.cammina && UI.cammina.id === p.id ? UI.cammina.ora : S.cam.da) : p.pos;   // (mentre cammina: dove è adesso, non dove arriva)
-      testo(r.cas, vp >= passi() ? "🏁" : anello() ? vp + "/" + passi() : vp === 0 ? "VIA" : "n° " + vp);
+      testo(r.cas, vp >= passi() ? "🏁" : polpo() ? vp + "/" + passi() : vp === 0 ? "VIA" : "n° " + vp);
       // i segni: si cliccano (T-Rex, terza persona, lingua: ha sbagliato; fantasma: chi ha parlato)
       var cps = coppieDi(p.id), kC = cps.map(function (c) { return c.a + ">" + c.b + ":" + c.col; }).join(",");
       var tent = S.players.filter(function (q) { var x = penDi(q, "tentacolo"); return x && x.con === p.id; });   // (🐙 a braccetto: il segno a tutti e due)
@@ -1088,7 +1133,7 @@
       return apriMenu(vicino);
     }
     if (k === "mano") {
-      m.appendChild(el("div", { class: "tabellone-menu-tit" }, [el("b", { text: "✋ Chi se n'è accorto per ultimo? (beve 1)" })]));
+      m.appendChild(el("div", { class: "tabellone-menu-tit" }, [el("b", { text: "✋🏼 Chi se n'è accorto per ultimo? (beve 1)" })]));
       S.players.forEach(function (q) { if (q.id !== id) m.appendChild(el("button", { class: "tabellone-voce", onclick: function () { m.classList.remove("su"); fai({ t: "mano", id: id, chi: q.id }); } }, [disco(q.gt, 22), el("span", { text: " " + q.nome })])); });
       return apriMenu(vicino);
     }
@@ -1123,7 +1168,7 @@
       if (x.k === "trex") voce("🦖 Ha staccato i gomiti: beve 2 e un turno in più", function () { fai({ t: "penErr", id: id, k: "trex", n: 2 }); });
       if (x.k === "baka") voce("🗯️ Non ha detto «baka»: beve 1", function () { fai({ t: "penErr", id: id, k: "baka" }); });
       if (x.k === "nomignolo" || x.k === "tentacolo") voce(PEN[x.k].icona + (x.k === "nomignolo" ? " Chi non l'ha chiamato così?" : " Chi si è staccato?"), function () { segnoClic(id, x.k, vicino); });
-      if (x.k === "mano") voce("✋ Mano alzata: chi è l'ultimo?", function () { segnoClic(id, "mano", vicino); });
+      if (x.k === "mano") voce("✋🏼 Mano alzata: chi è l'ultimo?", function () { segnoClic(id, "mano", vicino); });
       if (x.k === "fantasma") return voce("👻 Fantasma: chi ha parlato?", function () { segnoClic(id, "fantasma", vicino); });
       voce("✕ Togli «" + PEN[x.k].nome + "»", function () { fai({ t: "penTogli", id: id, k: x.k }); });
     });
@@ -1169,9 +1214,9 @@
   }
   // ---- le pedine ----
   function xy(p, pos, i, n) {
-    if (anello()) {   // (sotto al nome della casella, in fila)
-      var M = posti(), Q = posto(cella(p, pos)), tw = UI.bw / M.C, th = UI.bh / M.R;
-      return [Q[0] / 100 * UI.bw + (n > 1 ? (i - (n - 1) / 2) * Math.min(tw * .34, tw * .62 / (n - 1)) : 0), Q[1] / 100 * UI.bh + th * .23];
+    if (polpo()) {   // (in più d'uno: a cerchio attorno al centro della casella)
+      var Q = posti()[cella(p, pos)], u = UI.bw / PW, rr = n > 1 ? Q[2] * (Q[2] > 40 ? .75 : .62) : 0, aa = i / n * Math.PI * 2 - Math.PI / 2;
+      return [(Q[0] + Math.cos(aa) * rr) * u, (Q[1] + Math.sin(aa) * rr) * u];
     }
     var P = POSIZIONI[Math.max(0, Math.min(POSIZIONI.length - 1, pos))], x = P[0] / 100 * UI.bw, y = P[1] / 100 * UI.bh;
     if (n > 1) { var r = Math.min(UI.bw, UI.bh) * (IMMAGINE ? .045 : .035), a = (i / n) * Math.PI * 2 - Math.PI / 2; x += Math.cos(a) * r; y += Math.sin(a) * r; }
@@ -1189,7 +1234,7 @@
   function piazzaPedine(subito) {
     if (!UI.bw) return;
     var lato = Math.max(26, Math.round(Math.min(UI.bw, UI.bh) * (IMMAGINE ? .095 : .065)));
-    if (anello()) { var MM = posti(); lato = Math.max(16, Math.round(Math.min(UI.bw / MM.C, UI.bh / MM.R) * .46)); }
+    if (polpo()) lato = Math.max(16, Math.round(UI.bw / PW * 44));
     bandierine();
     var gruppi = {};
     S.players.forEach(function (p) {
@@ -1271,7 +1316,7 @@
     // ---- la testata ----
     var testa = el("div", { class: "tabellone-c-testa" }, [
       el("span", { class: "tabellone-c-num", text: c.n === 0 ? "VIA" : "Casella " + c.n }),
-      ritaglio(c.n) || el("span", { class: "tabellone-c-ico", text: s.icona }),
+      ritaglio(c.n) || (polpo() && DISEGNI.indexOf(sf.k) >= 0 ? figura(sf.k, "g") : null) || el("span", { class: "tabellone-c-ico", text: s.icona }),
       el("h2", { class: "tabellone-c-tit", text: c.d.ritiro ? "Ancora nella zolla" : s.titolo }),
       el("span", { class: "tabellone-c-chi" }, [disco(chi.gt, 30), el("b", { text: chi.nome }), c.chi !== c.da ? el("small", { text: " (col toty-jolly di " + da.nome + ")" }) : null])
     ]);
@@ -1378,7 +1423,7 @@
       case "penitenza":
         var pn = PEN[s.pen];
         add(grande(pn.icona + " " + pn.nome));
-        if (s.pen === "mano") { add(nota("Fino al prossimo turno di " + chi.nome + ", tre volte: quando vuole alza la mano in silenzio. Poi " + dove("la ✋") + " e scegliete l'ultimo che se n'è accorto: beve 1.")); break; }
+        if (s.pen === "mano") { add(nota("Fino al prossimo turno di " + chi.nome + ", tre volte: quando vuole alza la mano in silenzio. Poi " + dove("la ✋🏼") + " e scegliete l'ultimo che se n'è accorto: beve 1.")); break; }
         add(nota(s.pen === "fantasma" ? "Il segno 👻 resta sotto il nome di " + chi.nome + " fino al suo prossimo turno. Chi gli parla beve 1; se lui fa parlare qualcuno, beve l'altro e lui torna visibile: " + dove("il 👻") + "." :
           "Il segno " + pn.icona + " resta sotto il nome di " + chi.nome + (s.inizio ? " finché non tocca di nuovo a lui" : " fino alla fine del suo prossimo turno") + ", poi sparisce da solo." +
           (SBAGLIA[s.pen] ? " Se sbaglia, " + dove("il " + pn.icona) + ": beve " + SBAGLIA[s.pen] + (s.pen === "baka" ? "." : " e dura un turno in più.") : "")));
@@ -1391,7 +1436,7 @@
         var dopoR = function () {
           var dn = el("div", { class: "tabellone-dopo-ruota" });
           if (!nomig) { dn.appendChild(grande("🐙 " + chi.nome + " e " + altroR.nome + " a braccetto")); dn.appendChild(nota("Fino al prossimo turno di " + chi.nome + ". Se uno dei due si stacca, " + dove("il 🐙") + ": beve 1.")); return dn; }
-          if (d.nomignolo) { dn.appendChild(grande("🏷️ " + chi.nome + " adesso si chiama «" + d.nomignolo + "»")); dn.appendChild(nota("Fino al suo prossimo turno. Chi lo chiama in un altro modo beve 1: " + dove("la 🏷️") + ".")); return dn; }
+          if (d.nomignolo) { dn.appendChild(grande("🏷️ " + chi.nome + " adesso si chiama «" + d.nomignolo + "»")); dn.appendChild(nota((s.turni ? "Fino al suo prossimo turno" : "Per tutta la partita") + ". Chi lo chiama in un altro modo beve 1: " + dove("la 🏷️") + ".")); return dn; }
           dn.appendChild(grande("🏷️ " + altroR.nome + " sceglie il nomignolo per " + chi.nome));
           if (soloTv()) dn.appendChild(nota("📱 Si scrive sul telecomando"));
           else {
@@ -1451,6 +1496,16 @@
           if (!d.svela) add(riga([tasto("👁️ Mostra la risposta", function () { fai({ t: "set", set: { svela: true } }); }, "forte")]));
           else { if (!d.q.opz) add(grande("✔️ " + d.q.giusta, "risposta")); esito("✅ Giusta", "❌ Sbagliata: beve " + s.shot[d.liv], s.shot[d.liv]); }
         }
+        break;
+      case "daltony":
+        if (!d.dal) { add(tasto("🌈 Via con le " + (s.quante || 6) + " parole", function () { fai({ t: "daltony" }); }, "forte")); break; }
+        var nd = d.dal.length;
+        if (d.i >= nd) { add(grande(d.sba ? "🍻 " + chi.nome + (d.sba === 1 ? " ha sbagliato una volta" : " ha sbagliato " + d.sba + " volte") : "✅ Tutte giuste!")); if (d.sba) add(nota("Già segnato.")); break; }
+        var dp = d.dal[d.i], dk = d.i, inch = DALTONY[dp[1]][0].toLowerCase();
+        add(nota("Parola " + (d.i + 1) + " di " + nd));
+        var dt = el("div", { class: "tabellone-daltony", text: DALTONY[dp[0]][0] }); dt.style.color = DALTONY[dp[1]][1]; add(dt);
+        // (la risposta si legge solo sul telecomando: sulla TV i tasti non si vedono)
+        add(riga([tasto(soloTv() ? "✅ Ha detto " + inch : "✅ Giusto", function () { fai({ t: "daltonyVa", i: dk, ok: true }); }, "ok"), tasto("❌ Sbagliato: beve " + (s.shot || 1), function () { fai({ t: "daltonyVa", i: dk }); }, "ko")]));
         break;
       case "contrario":
         if (!window.SG_QUIZ_DOM) { add(nota("Le domande stanno arrivando…")); caricaQuiz(function () { UI.chiaveCarta = null; carta(); }); break; }
@@ -1729,7 +1784,7 @@
 
   // «Chi beve?»: i tasti pronti dalla regola, tutti i nomi (+1 col tocco, −1 piccolo), annulla e avanti
   function striscia(s, preset) {
-    var c = S.cas, io = pById(c.chi), solo = s.tipo === "penitenza" || s.tipo === "compagno" || s.tipo === "tieni" || s.tipo === "rima" || s.tipo === "leftright" || s.tipo === "tell" || s.tipo === "roulette" || s.tipo === "nomignolo" || s.tipo === "tentacolo" || s.tipo === "cartabassa" || !!s.bevono;   // (coi nomi già sulla casella: niente doppioni)   // (le penitenze che durano: niente «Chi beve?», si legge e avanti)
+    var c = S.cas, io = pById(c.chi), solo = s.tipo === "penitenza" || s.tipo === "compagno" || s.tipo === "tieni" || s.tipo === "rima" || s.tipo === "leftright" || s.tipo === "tell" || s.tipo === "roulette" || s.tipo === "nomignolo" || s.tipo === "tentacolo" || s.tipo === "cartabassa" || s.tipo === "daltony" || !!s.bevono;   // (coi nomi già sulla casella: niente doppioni)   // (le penitenze che durano: niente «Chi beve?», si legge e avanti)
     var tutti = [{ t: "🍻 " + io.nome + " +1", chi: "io", n: 1 }, { t: "🍻 Bevono tutti +1", chi: "tutti", n: 1 }];
     var vis = {}, lst = [];
     preset.concat(tutti).forEach(function (x) { var k = JSON.stringify([x.chi, x.n]); if (!vis[k]) { vis[k] = 1; lst.push(x); } });
@@ -1750,7 +1805,7 @@
     var av = c.d.poi ? el("button", { class: "btn btn-primario tabellone-avanti", text: "▶ La sfida della casella " + io.pos, onclick: function () { fai({ t: "vaiSfida" }); } })
       : el("button", { class: "btn btn-primario tabellone-avanti", text: c.d.ritiro ? "Passa il turno ▶" : fine ? "🏁 Fine partita ▶" : "Avanti ▶", onclick: function () { fai({ t: "avanti" }); } });
     if (fermoRR) av.disabled = true;
-    if (solo) { UI.tessere = {}; return el("div", { class: "tabellone-striscia" }, [el("div", { class: "tabellone-piede" }, [UI.annulla2, el("span", { class: "tabellone-suggerimento", text: s.tipo === "rima" ? "Toccate «Fatto male» o «Si rifiuta», poi il nome" : s.tipo === "tell" ? "Dentro o fuori: lo shottino è già segnato" : s.tipo === "roulette" || s.tipo === "cartabassa" ? "Gli shottini li segna il gioco" : s.tipo === "leftright" ? "Un tocco sul nome: cambia lato" : s.bevono ? "Un tocco sul nome: lo shottino è segnato" : s.tipo === "tieni" ? "Si usa una volta sola, sulla sfida di un altro" : s.pen === "mano" ? "Si clicca la ✋ sotto il nome ogni volta che la usa" : "Il segno resta sotto il nome: si clicca quando sbaglia" }), av])]); }
+    if (solo) { UI.tessere = {}; return el("div", { class: "tabellone-striscia" }, [el("div", { class: "tabellone-piede" }, [UI.annulla2, el("span", { class: "tabellone-suggerimento", text: s.tipo === "rima" ? "Toccate «Fatto male» o «Si rifiuta», poi il nome" : s.tipo === "tell" ? "Dentro o fuori: lo shottino è già segnato" : s.tipo === "roulette" || s.tipo === "cartabassa" || s.tipo === "daltony" ? "Gli shottini li segna il gioco" : s.tipo === "leftright" ? "Un tocco sul nome: cambia lato" : s.bevono ? "Un tocco sul nome: lo shottino è segnato" : s.tipo === "tieni" ? "Si usa una volta sola, sulla sfida di un altro" : s.pen === "mano" ? "Si clicca la ✋🏼 sotto il nome ogni volta che la usa" : "Il segno resta sotto il nome: si clicca quando sbaglia" }), av])]); }
     return el("div", { class: "tabellone-striscia" }, [pr, gr, el("div", { class: "tabellone-piede" }, [UI.annulla2, el("span", { class: "tabellone-suggerimento", text: "Tocca un nome: +1 shottino" }), av])]);
   }
 
@@ -1819,7 +1874,7 @@
       else lato.appendChild(nota("🥃 Dati tutti e " + r.clic + "."));
     } else {
       lato.appendChild(nota("🥃 Accumulati: " + vuoti + " · colpi provati: " + vuoti + " su " + ROULETTE_MAX));
-      var g1 = tasto("🔫 Premi il grilletto", function () { fai({ t: "grilletto" }); }, "forte"), g2 = tasto("✋ Mi fermo", function () { fai({ t: "roulettaFermo" }); }, "ok");
+      var g1 = tasto("🔫 Premi il grilletto", function () { fai({ t: "grilletto" }); }, "forte"), g2 = tasto("✋🏼 Mi fermo", function () { fai({ t: "roulettaFermo" }); }, "ok");
       g1.disabled = !!gira; g2.disabled = !!gira || !r.clic;
       lato.appendChild(riga([g1, g2]));
     }
@@ -1947,7 +2002,7 @@
     });
     var arr = pById(S.arrivato);
     v.appendChild(el("div", { class: "tabellone-velo-box largo" }, [
-      el("h2", { text: S.amano ? "🏁 Partita finita: più avanti " + arr.nome : "🏁 " + arr.nome + (anello() ? " ha finito il giro!" : " è arrivato alla " + passi() + "!") }),
+      el("h2", { text: S.amano ? "🏁 Partita finita: più avanti " + arr.nome : "🏁 " + arr.nome + (polpo() ? " è arrivato al centro!" : " è arrivato alla " + passi() + "!") }),
       el("p", { class: "tabellone-c-nota", text: "🍻 Chi ha bevuto di più" }), ol,
       el("div", { class: "tabellone-riga-t" }, [S.amano ? tasto("↶ Torna al tabellone", function () { fai({ t: "riprendi" }); }) : null,
         tasto("🏆 Chiudi la partita", chiudi, "forte")])
@@ -2004,7 +2059,8 @@
     // (per le prove e le foto: leggere lo stato, mandare un'azione, aprire una casella a scelta)
     window.__tabellone = { stato: function () { return S; }, fai: fai,
       tel: function () { return RETE ? { codice: RETE.codice, tel: S.tel } : null; }, telefoni: telefoniApri, qrSvg: qrSvg,
-      vai: function (n) { if (S.fase !== "tira") return; var p = cur(); if (typeof n === "string") n = mazzo().mappa.indexOf(n) + 1; p.pos = anello() && !S.unica ? ((n - (p.via || 0) - 1) % passi() + passi()) % passi() + 1 : n; if (p.pos >= passi() && anello()) p.via = (p.via + 1) % passi(), p.pos--; apri(); scriviL(K_SALVA, S); disegna(); } };
+      // (k = una sfida o un numero di passi: chi è di turno ci si trova sopra; una sfida che sulla sua strada non c'è si apre lo stesso)
+      vai: function (n) { if (S.fase !== "tira") return; var p = cur(), k = null; if (typeof n === "string") { k = n; n = 0; for (var q = 1; q < passi() && polpo(); q++) if (sfidaDi(cella(p, q)).k === k) { n = q; k = null; break; } if (k) n = 1; } p.pos = n; S.provaK = k; apri(); delete S.provaK; scriviL(K_SALVA, S); disegna(); } };
   }
 
 
@@ -2201,7 +2257,7 @@
         F.push(grande_("🗣️ Qualcuno gli ha parlato", function () { chi("Chi gli ha parlato? (beve 1)", altri, function (q) { return { t: "fantasma", id: p.id, chi: q.id }; }); }, "forte"));
         F.push(grande_("👀 Ha fatto parlare qualcuno: torna visibile", function () { chi("Chi ha fatto parlare? (beve 1)", altri, function (q) { return { t: "fantasma", id: p.id, chi: q.id, torna: 1 }; }); }, "forte"));
       }
-      if (k === "mano") F.push(grande_("✋ Mano alzata: chi è l'ultimo?", function () { chi("L'ultimo ad accorgersene (beve 1)", altri, function (q) { return { t: "mano", id: p.id, chi: q.id }; }); }, "forte"));
+      if (k === "mano") F.push(grande_("✋🏼 Mano alzata: chi è l'ultimo?", function () { chi("L'ultimo ad accorgersene (beve 1)", altri, function (q) { return { t: "mano", id: p.id, chi: q.id }; }); }, "forte"));
       if (k === "nomignolo") F.push(grande_("Chi non l'ha chiamato così?", function () { chi("Chi non l'ha chiamato così? (beve 1)", altri, function (q) { return { t: "sbagliaNome", id: p.id, chi: q.id }; }); }, "forte"));
       if (k === "tentacolo") F.push(grande_("Si sono staccati", function () { chi("Chi si è staccato? (beve 1)", [p, giocatore(x.con)], function (q) { return { t: "lascia", id: p.id, chi: q.id }; }); }, "forte"));
       F.push(grande_("✕ Togli il segno", manda({ t: "penTogli", id: p.id, k: k })));
@@ -2275,13 +2331,15 @@
       ".tabellone-t-msg{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px}.tabellone-t-msg p{margin:0;font-size:1.4em;font-weight:900}.tabellone-t-msg small{opacity:.75;font-weight:700}.tabellone-t-ico{font-size:4em;line-height:1}",
       ".tabellone-t-dado{flex:1;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-radius:28px;border:0;background:var(--n-lampone);color:#fff;font:inherit;font-size:1.6em;font-weight:900;box-shadow:0 20px 50px rgba(224,34,90,.45);cursor:pointer}.tabellone-t-dado span{font-size:3.2em;line-height:1}.tabellone-t-dado:disabled{opacity:.5}",
       ".tabellone-t-segreto{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:20px;background:var(--o-carta-viva);border:2px solid var(--n-lampone);text-align:center}.tabellone-t-segreto b{font-size:2em;line-height:1.15}.tabellone-t-segreto small{font-weight:800;opacity:.85}.tabellone-t-segreto span{font-size:.85em;opacity:.7}",
-      // 🗺️ l'anello
-      ".tabellone-tavola.anello{background:radial-gradient(90% 90% at 50% 45%,rgba(124,92,255,.22),rgba(224,34,90,.08) 60%,transparent),var(--o-fondo-2)}.tabellone-tavola.anello .tabellone-strada polyline{stroke:var(--n-lampone);stroke-width:14;stroke-dasharray:none;opacity:.45}",
-      ".tabellone-m{position:absolute;box-sizing:border-box;padding:.35%}.tabellone-m-i{position:relative;box-sizing:border-box;width:100%;height:100%;border-radius:14px;padding:5% 4%;display:flex;flex-direction:column;align-items:center;gap:1px;background:linear-gradient(180deg,color-mix(in srgb,var(--c,#888) 34%,#12162a),#12162a 85%);border:2px solid color-mix(in srgb,var(--c,#888) 70%,#12162a);text-align:center;color:#fff;overflow:hidden}",
-      ".tabellone-m small{position:absolute;left:6px;top:3px;font-weight:900;font-size:clamp(10px,.8vw,17px);opacity:.75}.tabellone-m i{font-style:normal;font-size:clamp(17px,1.75vw,38px);line-height:1.1}.tabellone-m b{font-size:clamp(9px,.95vw,20px);font-weight:900;line-height:1.05}",
-      ".tabellone-m.logo .tabellone-m-i{background:none;border-style:dashed;border-color:var(--o-filo-oro);justify-content:center;opacity:.8}.tabellone-m.via .tabellone-m-i{border-color:var(--n-lampone)}",
-      ".tabellone-bandiera{position:absolute;transform:translate(-92%,-8%);display:flex;align-items:center}.tabellone-bandiera .tabellone-disco{width:clamp(14px,1.55vw,32px);height:clamp(14px,1.55vw,32px)}.tabellone-bandiera .tabellone-disco svg{width:100%;height:100%}.tabellone-bandiera span:last-child{font-size:clamp(9px,.85vw,18px);margin-left:-4px}",
-      ".tabellone-tavola.anello .tabellone-pedina.di-turno::after{inset:-4px;border-width:4px}",
+      // 🐙 il polpo
+      ".tabellone-tavola.polpo{background:none}.tabellone-polpo-svg{position:absolute;inset:0}",
+      ".tabellone-fig{display:flex;align-items:center;justify-content:center;box-sizing:border-box;border-radius:50%;background:#12162a url(carte/tabellone/caselle.webp) 0 0/500% 500% no-repeat;border:3px solid var(--c);line-height:1;color:#fff}.tabellone-fig.senza-foto{background-image:none}.tabellone-fig.p{width:clamp(26px,2.3vw,50px);height:clamp(26px,2.3vw,50px);flex:none;font-size:clamp(13px,1.25vw,28px)}.tabellone-fig.g{width:clamp(44px,4.2vw,92px);height:clamp(44px,4.2vw,92px);flex:none}",
+      ".tabellone-u{position:absolute;transform:translate(-50%,-50%);width:calc(var(--u)*var(--r)*2);height:calc(var(--u)*var(--r)*2);font-size:calc(var(--u)*var(--r)*1.08)}",
+      ".tabellone-via{position:absolute;box-sizing:border-box;transform:translate(-50%,-50%);width:calc(var(--u)*54);height:calc(var(--u)*54);border-radius:50%;background:#0b0e1c;border:3px dashed rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center}.tabellone-via .tabellone-disco{width:72%;height:72%;opacity:.45}.tabellone-via .tabellone-disco svg{width:100%;height:100%}",
+      ".tabellone-davanti-n{position:absolute;box-sizing:border-box;transform:translate(-50%,-50%);width:calc(var(--u)*(var(--r)*2 + 8));height:calc(var(--u)*(var(--r)*2 + 8));border-radius:50%;border:calc(var(--u)*4) solid #fff}.tabellone-davanti-n b{position:absolute;right:calc(var(--u)*-7);bottom:calc(var(--u)*-7);width:calc(var(--u)*25);height:calc(var(--u)*25);border-radius:50%;background:#fff;color:#12162a;font-weight:900;font-size:calc(var(--u)*19);line-height:calc(var(--u)*25);text-align:center}",
+      ".tabellone-davanti{display:none}.solo-tv .tabellone-davanti.su{display:grid;grid-template-columns:1fr 1fr;gap:clamp(3px,.35vw,8px)}.tabellone-dv{display:flex;align-items:center;gap:6px;min-width:0;padding:3px 6px;border-radius:12px;background:var(--o-carta);border:1px solid var(--o-filo)}.tabellone-dv small{font-weight:900;font-size:clamp(14px,1.15vw,25px);width:.8em;text-align:center}.tabellone-dv b{min-width:0;font-size:clamp(11px,.92vw,20px);line-height:1.05;overflow:hidden}",
+      ".tabellone-daltony{align-self:center;padding:.1em .5em;border-radius:24px;background:#05060d;font-weight:900;font-size:clamp(56px,13vw,270px);line-height:1.1;letter-spacing:.02em}",
+      ".tabellone-tavola.polpo .tabellone-pedina.di-turno::after{inset:-4px;border-width:4px}",
       // 🃏 la carta più bassa
       ".tabellone-napoli{display:grid;grid-template-columns:repeat(min(var(--n),6),minmax(0,1fr));gap:10px 14px;width:100%;max-width:calc(min(var(--n),6)*clamp(84px,17vh,190px))}.tabellone-nap{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;transition:opacity .3s}.tabellone-nap-c{position:relative;width:min(100%,14vh);aspect-ratio:3/5;transform-style:preserve-3d;transition:transform .35s}.tabellone-nap.su .tabellone-nap-c{transform:rotateY(180deg)}",
       ".tabellone-nap-c i,.tabellone-nap-c img{position:absolute;inset:0;width:100%;height:100%;border-radius:8px;backface-visibility:hidden;-webkit-backface-visibility:hidden}.tabellone-nap-c i{background:#141a35 url(carte/tavoli/dorso.webp) center/100% 100% no-repeat}.tabellone-nap-c img{transform:rotateY(180deg);object-fit:fill;background:#fff}.tabellone-nap.salva{opacity:.45}.tabellone-nap.bassa img{box-shadow:0 0 0 5px var(--n-lampone)}.tabellone-nap b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
@@ -2357,6 +2415,7 @@
       ".tabellone-aggiungi{display:flex;gap:6px}.tabellone-campo{flex:1;min-width:0;padding:9px 12px;border-radius:10px;border:1px solid var(--o-filo-oro);background:var(--o-fondo-2);color:#fff;font:inherit;font-weight:700}.tabellone-gente{display:grid;grid-template-columns:1fr 1fr;gap:4px}",
       ".tabellone-lati{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}.tabellone-latob{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:16px;border:1px solid var(--o-filo-oro);min-height:5em}",
       ".tabellone-lista.tanti{gap:4px}.tabellone-lista.tanti .tabellone-riga{padding:2px 10px;flex:1 1 0;min-height:38px;max-height:54px}",   // (28 dic 2026: in 9-12 tutti i nomi in vista su 1366x768)
+      "@media (max-height:820px){.solo-tv .tabellone-lista.tanti{gap:3px}.solo-tv .tabellone-lista.tanti .tabellone-riga{min-height:28px;padding:0 10px}.solo-tv .tabellone-lista.tanti .tabellone-disco,.solo-tv .tabellone-lista.tanti .tabellone-disco svg{width:24px;height:24px}.solo-tv .tabellone-dv{padding:1px 6px}.solo-tv .tabellone-lato{gap:7px}}",
       "@media (max-aspect-ratio:1/1){.tabellone-lati{gap:6px}.tabellone-latob{padding:6px;gap:5px;min-height:0}.tabellone-latob .tabellone-nomi-b{gap:4px}.tabellone-latob .tabellone-nb{padding:4px 9px}.tabellone-latob .tabellone-disco{display:none}.tabellone-lista.tanti .tabellone-riga{flex:none}}",
       ".tabellone-att{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px;border-radius:12px;border:1px solid var(--o-filo);background:var(--o-carta);color:#fff;font:inherit;cursor:pointer}",
       ".tabellone-att span{font-size:1.4em;line-height:1}.tabellone-att small{font-size:.68em;opacity:.8;text-align:center;line-height:1.1}.tabellone-att:disabled{opacity:.35;cursor:default}",
@@ -2419,7 +2478,7 @@
       ".tabellone-t-riga{display:flex;gap:6px}.tabellone-t-riga>*{flex:1}.tabellone-t-riga.piede{margin-top:auto;flex-direction:row;padding:0}.tabellone-t-riga.piede .tabellone-t-b.piccolo{flex:1}.tabellone-t-pic{padding:12px 8px;border-radius:14px;border:1px solid var(--o-filo-oro);background:var(--o-carta-2);color:#fff;font:inherit;font-size:.92em;font-weight:800;cursor:pointer}" +
       ".tabellone-t-avv{padding:8px 12px;border-radius:12px;border:1px solid var(--o-ambra);font-weight:800;font-size:.9em}" +
       ".tabellone-t-cas{flex:none;display:flex;align-items:center;gap:8px;font-size:1.1em}.tabellone-t-cas span{font-size:1.5em}.tabellone-t-cas small{margin-left:auto;font-weight:800;opacity:.85}" +
-      ".tabellone-t-tasti{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}.tabellone-t-tasti>.tabellone-t-b{flex:1 1 40%;min-width:0}.tabellone-t-tasti>.tabellone-t-griglia{flex:1 1 100%}.tabellone-t-griglia.corti{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.tabellone-t-griglia.corti .tabellone-t-b{padding:7px 3px;font-size:.76em;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+      ".tabellone-t-tasti{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}.tabellone-t-tasti>.tabellone-t-b{flex:1 1 40%;min-width:0}.tabellone-t-tasti>.tabellone-t-griglia{flex:1 1 100%}.tabellone-t-tasti>.tabellone-t-b:first-child:nth-last-child(-n+2),.tabellone-t-tasti>.tabellone-t-b:first-child:nth-last-child(2)+.tabellone-t-b{min-height:clamp(64px,16vh,130px);font-size:1.15em}.tabellone-t-griglia.corti{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.tabellone-t-griglia.corti .tabellone-t-b{padding:7px 3px;font-size:.76em;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
       ".tabellone-t-b{position:relative;padding:11px 10px;border-radius:14px;border:1px solid var(--o-filo-oro);background:var(--o-carta-2);color:#fff;font:inherit;font-size:.95em;font-weight:800;text-align:center;cursor:pointer;line-height:1.2}.tabellone-t-b:disabled{opacity:.4}.tabellone-t-b.largo{padding:13px 12px}" +
       ".tabellone-t-b.forte{border:2px solid var(--n-lampone)}.tabellone-t-b.scelto{background:var(--o-carta-viva);border-color:var(--n-lampone)}" +
       ".tabellone-t-griglia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.tabellone-t-griglia .tabellone-t-b{padding:9px 30px 9px 9px;font-size:.88em;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tabellone-t-griglia .tabellone-t-b.conf{display:flex;align-items:center;gap:8px;padding:9px;font-size:1em}" +
@@ -2463,13 +2522,13 @@
     giocatoriMin: MIN, giocatoriMax: MAX, difficolta: 1,
     faccine: "tutte",   // (in «Prepariamo la partita» la scelta larga delle faccine, js/cuore/prepara.js)
     modi: [{ modo: "telefono", icona: "🖥️", nome: "Sul computer", sotto: "Tutti davanti alla TV", amici: true, min: 2 }],
-    riassunto: function () { return "Un giro di " + ((window.SG_TABELLONE_MAZZI || { amici: { mappa: [] } }).amici.mappa || []).length + " caselle"; },
+    riassunto: function () { return "Un polpo con dieci partenze"; },
     regole: [
       "Il gioco sta su <b>un computer attaccato alla TV</b>. Un telefono inquadra il <b>QR</b> e fa da <b>telecomando</b>: tira il dado, sceglie e conta gli shottini.",
       "Ogni casella ha la sua <b>sfida</b>: si apre a tutto schermo, poi <b>«Chi beve?»</b> (tocca un nome: +1 shottino).",
       "Le <b>penitenze che durano</b> (fantasma, nomignolo, compagno di bevute…) le ricorda l'app accanto al nome.",
       "<b>Rima Sosa</b>: il gioco delle rime parte dalla casella (<b>🎤 Apri il gioco delle rime</b>: 8 barre, si sceglie la categoria); chi <b>si rifiuta</b> beve <b>3</b> shottini, chi lo fa <b>male</b> ne beve <b>1</b>.",
-      "Ognuno parte da un punto diverso e fa <b>un giro intero</b>: vince chi torna per primo al suo posto. Alla fine la classifica di <b>chi ha bevuto di più</b>.",
+      "Ognuno parte dalla punta di <b>un tentacolo diverso</b>, gira tutto il corpo del polpo e vince chi arriva per primo <b>al centro</b>. Alla fine la classifica di <b>chi ha bevuto di più</b>.",
       "Si gioca solo da maggiorenni e con la testa: <b>bevete responsabilmente</b>."
     ],
     avvia: function (t) { return locale(t); },

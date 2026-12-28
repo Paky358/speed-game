@@ -971,29 +971,31 @@
   // sulla TV non si deve vedere nessun tasto (tranne quelli di riserva, nascosti finché il mouse non si muove)
   X.tastiTv = function (P) { return [].filter.call(P.document.querySelectorAll(".tabellone-scena button"), function (b) { return b.offsetParent && P.getComputedStyle(b).visibility !== "hidden" && P.getComputedStyle(b).pointerEvents !== "none" && !b.closest(".tabellone-carta:not(.su)"); }).map(function (b) { return b.textContent.trim().slice(0, 24); }); };
 
-  COPIONE.aggiungi("tb19", { nome: NOME + ": l'anello coi numeri giusti, partenze diverse, un giro intero", fai: async function () {
-    var P = await X.apri(10, true, false, { nuova: true }), A = P.__tabellone, S = X.S(P), M = P.SG_TABELLONE_MAZZI.amici, conta = {}, ko = [];
-    M.mappa.forEach(function (k) { conta[k] = (conta[k] || 0) + 1; if (!M.sfide[k]) ko.push("sfida sconosciuta " + k); });
-    var due = "casa compagno president toty ruota somma sottrazione rima mimmedesimo flautaro talpa serenata bimbum miguardi paccr prove contrario balzamo voto leftright mano".split(" ");
-    due.forEach(function (k) { if (conta[k] !== 2) ko.push(k + " " + conta[k] + " invece di 2"); });
-    ["democrazia", "mezzostack"].forEach(function (k) { if (conta[k] !== 1) ko.push(k + " " + conta[k] + " invece di 1"); });
-    ["goat", "trex", "memery", "zolla", "beerbong"].forEach(function (k) { if (conta[k]) ko.push("c'è ancora " + k); });
-    ["nomignolo", "cartabassa", "tentacolo", "baka"].forEach(function (k) { if (!conta[k]) ko.push("manca " + k); });
-    var N = M.mappa.length; if (P.document.querySelectorAll(".tabellone-m:not(.logo)").length !== N) ko.push("sul tabellone " + P.document.querySelectorAll(".tabellone-m:not(.logo)").length + " caselle, nel mazzo " + N);
-    var vie = {}; S.players.forEach(function (p) { vie[p.via] = 1; }); if (Object.keys(vie).length !== 10) ko.push("partenze uguali");
-    // le caselle vicine nella lista sono vicine anche sul disegno, e nessuna scritta è tagliata
-    var R = [].map.call(P.document.querySelectorAll(".tabellone-m:not(.logo)"), function (e) { return e.getBoundingClientRect(); });
-    R.forEach(function (r, i) { var q = R[(i + 1) % R.length], dx = Math.abs(r.left - q.left) / r.width, dy = Math.abs(r.top - q.top) / r.height; if (Math.max(dx, dy) > 1.05) ko.push("dalla " + (i + 1) + " alla prossima c'è un salto"); });
-    // un giro intero: chi parte dal suo posto ci torna dopo N passi, e vince
-    var p = S.players[S.turno]; p.pos = N - 1; A.fai({ t: "tira" });
-    if (!await W.aspetta(function () { return X.S(P).fase === "casella"; }, 9000)) ko.push("non arriva"); 
-    if (p.pos !== N || S.cas.k !== "bollito" || !S.cas.fin) ko.push("in fondo al giro non c'è l'arrivo (" + p.pos + " " + S.cas.k + ")");
-    A.fai({ t: "avanti" }); await W.dorme(300); if (S.fase !== "fine" || S.arrivato !== p.id) ko.push("il giro finito non fa vincere");
-    errori(); if (ko.length) no(ko.join(" · "));
-    return N + " caselle coi suoi numeri, 10 partenze diverse, dopo un giro si vince";
+  COPIONE.aggiungi("tb19", { nome: NOME + ": il polpo coi numeri giusti, dieci partenze, fino al centro", fai: async function () {
+    var P = await X.apri(10, true, false, { nuova: true }), A = P.__tabellone, S = X.S(P), M = P.SG_TABELLONE_MAZZI.amici, m = M.mappa, ko = [], prime = {};
+    var due = "casa compagno president toty ruota somma sottrazione rima promett mimmedesimo flautaro talpa daltony serenata bimbum miguardi cito paccr balzamo voto leftright mano tell baka".split(" "), una = "prove democrazia mezzostack retegui fantastici roulette nomignolo cartabassa".split(" ");
+    // la strada di ognuno si legge dal gioco: la pedina a ogni passo, com'è disegnata, e la sfida della casella dove sta
+    var U = {}; [].forEach.call(P.document.querySelectorAll(".tabellone-u"), function (e) { var r = e.getBoundingClientRect(); U[e.getAttribute("data-n")] = [r.left + r.width / 2, r.top + r.height / 2, r.width]; });
+    if (Object.keys(U).length !== 147) ko.push("caselle disegnate " + Object.keys(U).length);
+    var tav = P.document.querySelector(".tabellone-tavola").getBoundingClientRect(), vie = {};
+    Object.keys(U).forEach(function (n) { if (U[n][0] < tav.left || U[n][0] > tav.right || U[n][1] < tav.top || U[n][1] > tav.bottom) ko.push("casella " + n + " fuori"); });
+    S.players.forEach(function (p) { vie[p.via] = 1; }); if (Object.keys(vie).length !== 10) ko.push("partenze uguali");
+    for (var g = 0; g < 10; g++) {
+      var c = {}, p = S.players[g];
+      for (var q = 1; q <= 56; q++) { S.turno = g; S.fase = "tira"; S.cas = null; S.players.forEach(function (x) { x.pos = 0; x.pen = []; }); A.vai(q); c[S.cas.k] = (c[S.cas.k] || 0) + 1; if (q === 1) prime[S.cas.k] = 1; if (S.cas.fin) ko.push("arrivo alla " + q); }
+      due.forEach(function (k) { if (c[k] !== 2) ko.push(p.nome + ": " + k + " " + c[k]); }); una.forEach(function (k) { if (c[k] !== 1) ko.push(p.nome + ": " + k + " " + c[k]); });
+      if (Object.keys(c).length !== 32) ko.push(p.nome + ": " + Object.keys(c).length + " sfide diverse");
+    }
+    if (Object.keys(prime).length !== 10) ko.push("le prime sfide sono solo " + Object.keys(prime).length);
+    var z = S.players[0]; S.turno = 0; S.fase = "tira"; S.cas = null; z.pos = 56; A.fai({ t: "tira" });
+    if (!await W.aspetta(function () { return S.fase === "casella"; }, 9000)) ko.push("non arriva");
+    if (z.pos !== 57 || S.cas.k !== "bollito" || !S.cas.fin) ko.push("al centro non c'è l'arrivo (" + z.pos + " " + S.cas.k + ")");
+    A.fai({ t: "avanti" }); await W.dorme(300); if (S.fase !== "fine" || S.arrivato !== z.id) ko.push("il centro non fa vincere");
+    errori(); if (ko.length) no(ko.slice(0, 12).join(" · "));
+    return "56 sfide a testa coi suoi numeri per tutti e dieci i tentacoli, 10 prime sfide diverse, al centro si vince";
   } });
 
-  COPIONE.aggiungi("tb20", { nome: NOME + ": Nomignolo, Carta più bassa, Tentacolo e Baka", fai: async function () {
+  COPIONE.aggiungi("tb20", { nome: NOME + ": Nomignolo, Carta più bassa, Tentacolo, Baka e Daltony", fai: async function () {
     var P = await X.apri(5, true, false, { nuova: true }), A = P.__tabellone, S = X.S(P), ko = [];
     function shot() { return S.players.map(function (p) { return p.shot; }); }
     function pen(i, k) { return S.players[i].pen.filter(function (x) { return x.k === k; })[0]; }
@@ -1023,12 +1025,20 @@
     var con = pen(2, "tentacolo").con, b0 = S.players[+con.slice(1)].shot; A.fai({ t: "lascia", id: "g2", chi: con }); if (S.players[+con.slice(1)].shot !== b0 + 1) ko.push("chi si stacca non beve"); await giro();
     // baka: sbaglia, beve 1, non si allunga
     A.vai("baka"); await W.dorme(200); var f = pen(3, "baka").fino, d0 = S.players[3].shot; A.fai({ t: "penErr", id: "g3", k: "baka", n: 2 }); if (S.players[3].shot !== d0 + 1 || pen(3, "baka").fino !== f) ko.push("baka sbagliato");
-    await giro(); for (var k = 0; k < 3; k++) { A.vai("casa"); await W.dorme(100); await giro(); }
-    if (pen(1, "nomignolo")) ko.push("il nomignolo non finisce quando tocca di nuovo a lei");
+    await giro(); for (var k = 0; k < 4; k++) { A.vai("casa"); await W.dorme(100); await giro(); }
+    if (!pen(1, "nomignolo")) ko.push("il nomignolo non dura tutta la partita"); if (pen(3, "baka")) ko.push("il baka non finisce dopo un giro");
+    // daltony: sei parole, l'inchiostro è sempre un altro colore, un errore = 1, due tocchi in fila non saltano
+    for (var z = 0; z < 12; z++) {
+      A.vai("daltony"); A.fai({ t: "daltony" }); await W.dorme(60); var D = S.cas.d.dal, io = S.players[S.turno], e0 = io.shot;
+      if (D.length !== 6 || D.some(function (x) { return x[0] === x[1]; }) || D.some(function (x, i) { return i && (x[1] === D[i - 1][1] || x[0] === D[i - 1][0]); })) ko.push("daltony: parole sbagliate " + JSON.stringify(D));
+      if (z === 0) { var dn = P.document.querySelector(".tabellone-daltony"); if (!dn || dn.scrollWidth > dn.parentNode.clientWidth + 2) ko.push("daltony: la parola non ci sta"); if (/giallo|rosso|verde|blu|bianco/.test(await X.cartaTx(P).then(function (x) { return x.replace(/A ogni errore.*/, "").replace(/^.*?bevi\./, ""); }))) ko.push("daltony: la risposta si legge sullo schermo"); }
+      A.fai({ t: "daltonyVa", i: 0 }); A.fai({ t: "daltonyVa", i: 0 }); for (var y = 1; y < 6; y++) A.fai({ t: "daltonyVa", i: y, ok: true });
+      if (S.cas.d.i !== 6 || io.shot !== e0 + 1) ko.push("daltony: conti sbagliati (" + S.cas.d.i + ", +" + (io.shot - e0) + ")"); await giro();
+    }
     // chi era a braccetto se ne va: il segno sparisce
     A.fai({ t: "togli", id: con }); if (pen(2, "tentacolo") && S.players.length === 4 && S.players[2].id === "g2") ko.push("il tentacolo resta senza compagno");
     errori(); if (ko.length) no(ko.join(" · "));
-    return "carte a pari bevono in due e solo alla fine, nomignolo scritto e scaduto, tentacolo a due e senza spoiler, baka 1";
+    return "carte a pari bevono in due e solo alla fine, nomignolo per tutta la partita, daltony sei parole, tentacolo a due e senza spoiler, baka 1";
   } });
 
   COPIONE.aggiungi("tb28", { nome: NOME + ": la TV senza tasti, il telefono comanda, si spegne, ne prende un altro il posto", fai: async function () {
@@ -1218,9 +1228,9 @@
     function sh() { return p.map(function (x) { return x.shot; }).join(); }
     A.vai(5); await W.dorme(250); if (!/La Mano de Dios/.test(await X.cartaTx(P))) no("la casella non si apre"); A.fai({ t: "avanti" });
     A.vai(25); await W.dorme(200); A.fai({ t: "avanti" });   // Giulia si tiene la Cesarini
-    var r = P.document.querySelectorAll(".tabellone-riga"); if (!/✋×3/.test(r[0].textContent) || !/⏱️/.test(r[1].textContent)) no("mancano i segni sotto i nomi");
+    var r = P.document.querySelectorAll(".tabellone-riga"); if (!/✋🏼×3/.test(r[0].textContent) || !/⏱️/.test(r[1].textContent)) no("mancano i segni sotto i nomi");
     A.vai(re); await W.dorme(250);   // Luca: 4 shottini
-    [].find.call(r[0].querySelectorAll(".tabellone-segno"), function (x) { return /✋/.test(x.textContent); }).click(); await W.dorme(100);
+    [].find.call(r[0].querySelectorAll(".tabellone-segno"), function (x) { return /✋🏼/.test(x.textContent); }).click(); await W.dorme(100);
     [].find.call(P.document.querySelectorAll(".tabellone-menu.su .tabellone-voce"), function (x) { return x.textContent.indexOf(p[3].nome) >= 0; }).click();
     if (sh() !== "0,0,0,1") no("Mano: " + sh());
     var t = X.tasto(P, /beve 4/); t.click(); if (sh() !== "0,0,4,1") no("Re te gui: " + sh());
@@ -1232,7 +1242,7 @@
     var pr = p.map(function (x) { return x.shot; }); A.vai(cs); A.fai({ t: "preset", chi: "tutti", n: 1 }); p.forEach(function (x, k) { if (x.shot - pr[k] !== 1) no("la sfida dopo vale ancora doppio"); });
     A.fai({ t: "mano", id: p[0].id, chi: p[1].id }); if (p[0].pen[0].usi !== 1) no("usi: " + p[0].pen[0].usi);
     A.fai({ t: "avanti" }); if (S.turno !== 0 || p[0].pen.length) no("al suo turno la Mano deve sparire");
-    errori(); return "✋ tre volte e sparisce al suo turno · ⏱️ raddoppia anche il già segnato, una volta sola, poi tutto normale";
+    errori(); return "✋🏼 tre volte e sparisce al suo turno · ⏱️ raddoppia anche il già segnato, una volta sola, poi tutto normale";
   } });
 
   // tb27: Guglielmo Tell (la ruota sceglie il bersaglio, tre tappi) e Roulette Russa (niente spoiler mentre gira, colpo, fermata, shottini da dare)
