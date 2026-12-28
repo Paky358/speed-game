@@ -10,6 +10,11 @@
 window.SG_TABELLONE_MAZZI = window.SG_TABELLONE_MAZZI || {};
 window.SG_TABELLONE_MAZZI.amici = {
   nome: "Il mazzo degli amici",
+  // 🗺️ LA MAPPA NUOVA (28 dic 2026): l'anello di Capodanno, coi numeri del proprietario (quante caselle per ogni gioco). In fila, dalla 1: si cambia SOLO qui.
+  // PROVVISORI finché non risponde: To promett, Re te gui e I Fantastici 4 a 1; le quattro nuove a 1; «Daltony» e «Attento che ti cito» senza regola.
+  // La genera D:/SG-tabellone-prove/capodanno/giro3/mappa3.js (due uguali sempre lontane, mai due penitenze o due sfide lunghe vicine)
+  mappa: ["casa", "mimmedesimo", "paccr", "prove", "flautaro", "toty", "contrario", "miguardi", "mano", "voto", "talpa", "compagno", "sottrazione", "rima", "balzamo", "daltony", "ruota", "president", "mezzostack", "nomignolo", "casa", "bimbum", "cito", "serenata", "promett", "somma", "baka", "leftright", "toty", "mimmedesimo", "cartabassa", "talpa", "mano", "contrario", "paccr", "prove", "compagno", "voto", "miguardi", "flautaro", "sottrazione", "retegui", "ruota", "daltony", "cito", "fantastici", "tentacolo", "rima", "somma", "balzamo", "serenata", "president", "leftright", "bimbum", "democrazia"],
+  // (il tabellone vecchio, il disegno «drago»: resta solo per le prove e le partite salvate prima)
   caselle: {
     1: "casa", 17: "casa", 33: "casa", 43: "casa", 61: "casa", 66: "casa",
     2: "compagno", 22: "compagno",
@@ -121,6 +126,17 @@ window.SG_TABELLONE_MAZZI.amici = {
       testo: "La ruota sceglie un amico, che si mette un bicchiere di plastica in testa. Tu, da due metri, lanci tre tappi: se entra beve lui, se sbagli bevi tu." },
     roulette: { titolo: "Roulette Russa", icona: "🔫", tipo: "roulette",
       testo: "Sei colpi, uno è carico. Premi il grilletto quante volte vuoi, fino a cinque: ogni clic a vuoto è uno shottino da dare a chi vuoi tu. Fermati quando te la senti, perché se parte il colpo quelli accumulati li bevi tu." },
+    // (28 dic 2026: le quattro sfide nuove del proprietario, regole con le sue parole. Quanto durano e chi beve se sbaglia: «un giro» e 1 come nelle altre)
+    nomignolo: { titolo: "Nomignolo", icona: "🏷️", tipo: "nomignolo", pen: "nomignolo", turni: 1, inizio: true,
+      testo: "La ruota sceglie chi ti dà il nomignolo, e quella persona lo decide e basta. Da adesso tutti devono chiamarti così: chi non ti chiama in quel modo beve." },
+    cartabassa: { titolo: "Carta più bassa", icona: "🃏", tipo: "cartabassa", shot: 1,
+      testo: "Una carta napoletana a testa, per tutto il tavolo. Chi ha la carta più bassa beve. Se due persone hanno la stessa carta più bassa, bevono tutte e due." },
+    tentacolo: { titolo: "Tentacolo", icona: "🐙", tipo: "tentacolo", pen: "tentacolo", turni: 1, inizio: true,
+      testo: "Per l'intero round devi stare a braccetto con una persona: la sceglie la ruota. Chi si stacca beve." },
+    baka: { titolo: "Baka", icona: "🗯️", tipo: "penitenza", pen: "baka", turni: 1, inizio: true, errore: 1,
+      testo: "Per un intero giro, ogni volta che dici una frase sei obbligato a dire «baka». Se te lo scordi, bevi." },
+    daltony: { titolo: "Daltony", icona: "❔", tipo: "vuota", testo: "La regola di questa sfida deve ancora arrivare." },
+    cito: { titolo: "Attento che ti cito", icona: "❔", tipo: "vuota", testo: "La regola di questa sfida deve ancora arrivare." },
     vuota: { titolo: "Casella libera", icona: "😮‍💨", tipo: "vuota",
       testo: "Qui non succede niente: respira." }
   },
