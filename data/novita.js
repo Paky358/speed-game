@@ -10,6 +10,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 846,
+    data: "28 dicembre 2026",
+    titolo: "🔎 Trova la partita anche insieme a un amico",
+    descrizione: [
+      "👥 Mini Asta del Fanta: siete in 2 o in 3 nella sala? Chi la tiene tocca «Trova la partita» e cercate insieme: giocate allo stesso tavolo.",
+      "⚔️ Se un'altra coppia sta cercando la stessa stagione vi incontrate: due amici contro due amici.",
+      "🏁 Finita la partita scegliete: un'altra insieme, oppure si torna nella vostra sala."
+    ]
+  },
+  {
     v: 845,
     data: "28 dicembre 2026",
     titolo: "📅 Trova la partita: arriva la stagione del giorno",
