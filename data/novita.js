@@ -10,6 +10,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 845,
+    data: "28 dicembre 2026",
+    titolo: "📅 Trova la partita: arriva la stagione del giorno",
+    descrizione: [
+      "⚽ Nella Mini Asta del Fanta, toccando «Trova la partita» ora scegli: quest'anno, o la stagione del giorno, una Serie A del passato uguale per tutti.",
+      "⭐ Si comincia dal 2018-19, il primo anno di Cristiano Ronaldo alla Juve. Poi ne arriveranno altre.",
+      "🤝 Trovi solo chi ha scelto la tua stessa stagione, e «Un'altra partita» resta su quella."
+    ]
+  },
+  {
     v: 844,
     data: "28 dicembre 2026",
     titolo: "🃏 Mini Asta del Fanta: figurine più pulite",
