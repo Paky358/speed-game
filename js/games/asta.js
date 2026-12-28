@@ -1272,6 +1272,7 @@
     ".ic-porta{background-image:url(\"data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M2.5 28.5h27' stroke='#9aa3c7' stroke-width='1.6'/><path d='M8.5 9.5l2.5-3.5h10l2.5 3.5' fill='none' stroke='#c3c9e4' stroke-width='1.2'/><path d='M9 10v18M14.3 10v18M19.7 10v18M25 10v18M4.5 15.5h23M4.5 21.5h23' stroke='#aab2d4' stroke-width='1.1'/><path d='M4.5 28.5V9.5h23v19' fill='none' stroke='#ffffff' stroke-width='3.2' stroke-linejoin='round'/></svg>") + "\");}",
     ".ic-lucch{background-image:url(\"data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M10.5 14.5V10a5.5 5.5 0 0 1 11 0v4.5' fill='none' stroke='#e9ecf8' stroke-width='3.2'/><rect x='6' y='13.5' width='20' height='15.5' rx='3.2' fill='#3ee0a8' stroke='#0d3b2e' stroke-width='1.4'/><circle cx='16' cy='19.6' r='2.5' fill='#0d3b2e'/><rect x='14.9' y='20.5' width='2.2' height='4.6' rx='1' fill='#0d3b2e'/></svg>") + "\");}",
     ".ic-guanto{background-image:url(\"data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='9.5' y='26' width='13' height='4.5' rx='1.3' fill='#0f3d52'/><path d='M9.5 26.5V14.5' stroke='#0f3d52' stroke-width='0'/><rect x='8.4' y='5.2' width='3.7' height='12' rx='1.85' fill='#4fd8ff' stroke='#0f3d52' stroke-width='1.3'/><rect x='12.3' y='3' width='3.7' height='13' rx='1.85' fill='#4fd8ff' stroke='#0f3d52' stroke-width='1.3'/><rect x='16.2' y='3.6' width='3.7' height='12.5' rx='1.85' fill='#4fd8ff' stroke='#0f3d52' stroke-width='1.3'/><rect x='20.1' y='6' width='3.5' height='11' rx='1.75' fill='#4fd8ff' stroke='#0f3d52' stroke-width='1.3'/><path d='M8.2 13.5h15.6v8.5a5 5 0 0 1-5 5h-5.6a5 5 0 0 1-5-5z' fill='#4fd8ff' stroke='#0f3d52' stroke-width='1.3'/><path d='M8.6 17.5c-2.6-1.6-5-0.6-4.6 1.4.3 1.6 2.6 3.4 4.8 4.6' fill='#4fd8ff' stroke='#0f3d52' stroke-width='1.3'/><path d='M11 19.5h10' stroke='#0f3d52' stroke-width='1.1' opacity='.55'/></svg>") + "\");}",
+    ".st-pag-ruo{flex:none;position:relative;margin:auto auto 2px;width:62%;}.st-pag-ruo .st-pag-av{display:block;width:100%;min-width:0;margin:0;}.st-pag-chi{position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);display:flex;width:max-content;pointer-events:none;}.st-pag-chi img{flex:none;max-width:none;width:22px;height:22px;object-fit:contain;margin-left:-6px;}.st-pag-chi img:first-child{margin-left:0;}",   // 📋 (le pagelle a ruota: «Avanti ▶» di tutti e, accanto, i gettoni di chi l'ha toccato)
     ".st-pag-attesa{flex:none;margin:auto auto 6px;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.1);font-weight:800;font-size:.92rem;text-align:center;}",
     ".st-pag:not(.on),.st-pag:not(.on) *{pointer-events:none!important;}",   // (le pagelle nascoste non prendono i tocchi)
     // (ripasso del 12 nov 2026: il foglio delle regole era lungo tre schermi) le scelte a due nel ⚙️, una accanto all'altra
@@ -3243,6 +3244,7 @@
   function pianoNuovo(h, v) { return { t0: h, seg: [[h, 0, v || 1]] }; }
   function segDi(cron, h) { var s = cron.seg, x = s[0]; for (var i = 1; i < s.length; i++) if (s[i][0] <= h) x = s[i]; return x; }
   function tempoGioco(cron, h) { var x = segDi(cron, h); return x[1] + (h - x[0]) * x[2]; }
+  function oraDiGioco(cron, g) { var s = cron.seg, x = s[0]; for (var i = 1; i < s.length; i++) if (s[i][1] <= g) x = s[i]; return x[0] + (g - x[1]) / x[2]; }   // (il contrario: a che ora si arriva a quel punto)
   function aggiungiVel(cron, h, v) { var g = tempoGioco(cron, h); cron.seg = cron.seg.filter(function (x) { return x[0] < h; }).concat([[h, g, v]]); }
   function spostaPiano(st, f) {   // (il vice che prende il posto: le ore scritte col telefono di prima diventano ore sue)
     var c = st.cron; c.t0 = f(c.t0); c.seg.forEach(function (x) { x[0] = f(x[0]); }); if (c.salta) c.salta = f(c.salta);
@@ -3261,6 +3263,7 @@
     function metti(g, fn) { var i = R.coda.length; while (i > 0 && R.coda[i - 1].g > g) i--; R.coda.splice(i, 0, { g: g, fn: fn }); }
     R.dopo = function (ms, fn) { metti(R.pt + ms, fn); };   // (ms dopo l'ora di quello che sto facendo adesso: mai dopo «adesso»)
     R.alleOra = function (h, fn) { metti(tempoGioco(R.cron, h), fn); };   // (a un'ora dell'host: un «Avanti ▶», «Salta»)
+    R.alleG = metti;   // (a un punto del tempo di gioco: le pagelle a ruota)
     R.nato = Date.now();
     R.tic = function () {
       if (!vivoRivela(R)) { if (R.dir) clearInterval(R.dir); R.dir = null; if (!vivoRivela(RIVELA)) follaVolume(0); return; }   // (la schermata non c'è più: niente brusio)
@@ -3274,7 +3277,7 @@
     R.dir = setInterval(R.tic, 25);
   }
   function inRitardo(R, ms) { return R.g() - R.pt > (ms || 900); }   // (sto recuperando: niente suoni né vibrazioni)
-  function provaPiano(R, cosa) { try { if (window.SG_PROVA_PIANO) window.SG_PROVA_PIANO(cosa, R.g(), { off: OROLOGIO.off, rtt: OROLOGIO.rtt, mis: OROLOGIO.misurato, di: OROLOGIO.di, host: !!R.opz.onSalta }); } catch (e) {} }   // (solo le prove nel browser)
+  function provaPiano(R, cosa) { try { if (window.SG_PROVA_PIANO) window.SG_PROVA_PIANO(cosa, R.g(), { off: OROLOGIO.off, rtt: OROLOGIO.rtt, mis: OROLOGIO.misurato, di: OROLOGIO.di, host: !!R.opz.onSalta, pt: R.pt }); } catch (e) {} }   // (solo le prove nel browser)
   // 🧪 la scritta di prova (solo per IL PAPPONE): il tempo di gioco e il momento, uguali su tutti i telefoni; accanto lo scarto dell'orologio
   var SCRITTA_PROVA = false;   // (15 nov 2026, il proprietario: gli dava fastidio; true per riaccenderla in una prova, per filmare due telefoni affiancati)
   function scrittaProva(R) {
@@ -6469,6 +6472,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   // (amici) quello che ha deciso chi tiene la partita: il salto delle rose, «Mostra tutta ▶»: si fa all'ora che dice la foto
   function nuoviPassi(R) {
     if (!R.coda) return;
+    (R.ruote || []).forEach(function (X) { X.agg(); });   // 📋 (le pagelle a ruota: chi ha toccato «Avanti ▶»)
     var c = R.opz.cron;
     if (c && c.salta && !R.saltato && R.fase !== "giornata" && !R.finito) { R.saltato = true; fermaTempi(R); R.alleOra(c.salta, function () { giornataRivela(R); }); }
     Object.keys(R.attese).forEach(function (k) {
@@ -8012,6 +8016,83 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       guarda();
     }, 250)); })();
   }
+  // 📋 LE PAGELLE A RUOTA (28 dic 2026, solo nei tavoli di «Trova la partita»; il proprietario: «esce il voto del portiere dell'ultimo, poi il difensore,
+  // centrocampista, centrocampista, attaccante, senza aspettare e cliccare avanti, esce a ruota quello dopo»; «deve essere molto veloce. Magari teniamo
+  // comunque un tasto avanti che se magari lo clicca la metà delle persone, si va avanti comunque»). Nessuno aspetta nessuno: ogni rosa ha la sua ora sul
+  // piano (tempo di gioco, uguale su tutti i telefoni), che si calcola tutta dall'inizio delle pagelle e dagli «Avanti ▶» riusciti (passi.h.ri per
+  // l'intervallo, passi.h.rf per la fine: [rosa, ora]). Così chi ricarica, chi perde la rete un attimo e chi prende il tavolo sono sempre allo stesso
+  // punto degli altri. L'inizio lo dice chi tiene il tavolo (passi.s): chi ha ricaricato può arrivarci dopo. Si conta in secondi veri: col ⏩ i voti restano
+  // leggibili. «Avanti ▶» ce l'hanno tutti: con metà del tavolo i voti che mancano escono di colpo, un attimo per leggerli e parte la rosa dopo.
+  // I tocchi li conta chi tiene il tavolo (hostFanta, toccaAvanti), che ne aggiunge uno di un Bot a ogni rosa. Le partite private restano con passoCapo.
+  // RUO (ms): inizio = il primo voto, passo = tra un voto e l'altro, leggi = il totale fermo, tieni = i voti usciti di colpo, intervallo = la pagina di metà
+  var RUO = { inizio: 400, passo: 700, leggi: 1600, tieni: 900, intervallo: 8000 };
+  function aRuota(R) { return !!(R.opz.cron && (R.opz.passi || {}).ruota); }
+  // q: "ri" (intervallo) o "rf" (fine); N: quante rose; op: { voti(i): quanti voti, fine0(i): fermo dopo il totale, apri(i), voto(i, k), totale(i), fine() }
+  function pagRuota(R, q, N, op) {
+    var X = { q: q, s1: R.pt, cr: "", n: 0, k: 0, tot: false, fine: null, mio: 0, tok: 0, memo: {} };
+    X.piede = R.el("div", { class: "st-pag-ruo" }, [
+      X.b = R.el("button", { class: "btn st-pag-av", text: "Avanti ▶", onclick: function () {
+        var n = X.n; if (X.mio === n || X.memo[n] != null || X.fine != null || !R.opz.onAvanti) return;
+        X.mio = n; vibra(15); R.opz.onAvanti(q, n); piede();
+        setTimeout(function () { if (X.n === n && X.fine == null && vivoRivela(R) && X.memo[n] == null && R.opz.onAvanti && toccati().visti.indexOf(R.opz.mio) < 0) R.opz.onAvanti(q, n); }, 1200);   // (il tocco si è perso per strada: si ridice)
+      } }), X.chi = R.el("span", { class: "st-pag-chi" }) ]);
+    function toccati() { var tv = (R.opz.passi || {}).tv, l = tv && tv.q === q && tv.n === X.n && Array.isArray(tv.ids) ? tv.ids.slice() : [], w = l.slice(); if (X.mio === X.n && R.opz.mio && l.indexOf(R.opz.mio) < 0) l.push(R.opz.mio); return { visti: w, tutti: l }; }
+    function piede() {   // (cambia solo quello che è cambiato)
+      var l = toccati().tutti, mio = R.opz.mio && l.indexOf(R.opz.mio) >= 0, tx = mio ? "Avanti ✓" : "Avanti ▶", chi = l.join("|");
+      if (X.b.textContent !== tx) X.b.textContent = tx;
+      X.b.disabled = !!mio || X.memo[X.n] != null || X.fine != null; X.b.style.visibility = R.opz.onAvanti && X.fine == null ? "" : "hidden";
+      if (X.fine != null) chi = "";
+      if (X.chiV !== chi) { X.chiV = chi; svuotaNodo(X.chi); if (chi) l.forEach(function (id) { if (R.busti[id]) X.chi.appendChild(R.el("img", { src: R.busti[id], alt: "" })); }); }
+    }
+    function prendi() {   // gli «Avanti ▶» riusciti, sul tempo di gioco (si ricordano: chi prende il tavolo può non conoscere l'ultimo)
+      var nuovi = false; ((((R.opz.passi || {}).h) || {})[q] || []).forEach(function (x) { if (X.memo[x[0]] == null) { X.memo[x[0]] = tempoGioco(R.cron, x[1]); nuovi = true; } });
+      var s0 = ((R.opz.passi || {}).s || {})[q], cr = JSON.stringify(R.cron.seg.map(function (x) { return [x[1], x[2]]; }));
+      if (s0 != null && s0 !== X.s1) { X.s1 = s0; nuovi = true; }
+      if (cr !== X.cr) { X.cr = cr; nuovi = true; }   // (è cambiata la velocità)
+      return nuovi;
+    }
+    function tTot(i) { return op.voti(i) ? RUO.inizio + op.voti(i) * RUO.passo : 0; }
+    function inizi() {   // a che ora (di chi tiene il tavolo) comincia ogni rosa e, in fondo, quando si finisce
+      var S = [0, oraDiGioco(R.cron, X.s1)];
+      for (var i = 1; i <= N; i++) {
+        var a = S[i], tt = tTot(i), e = a + tt + op.fine0(i), p = X.memo[i] != null ? oraDiGioco(R.cron, X.memo[i]) : null;
+        if (p != null && p >= a && p < e) e = p >= a + tt ? p : Math.min(e, p + (i < N ? RUO.tieni : 0));
+        S.push(e);
+      }
+      return S;
+    }
+    function tutti(i) { while (X.k < op.voti(i)) op.voto(i, X.k++, true); if (!X.tot) { X.tot = true; op.totale(i); } }
+    function apri(i) {
+      if (i <= X.n) return; if (X.n) { tutti(X.n); dillo(X.n); }
+      X.n = i; X.k = 0; X.tot = false; op.apri(i, X.piede); piede(); provaPiano(R, q + i);
+      if (R.opz.onRosa) R.opz.onRosa(q, i, X.s1);
+    }
+    function dillo(i) { if (R.opz.onRosa && R.opz.onPasso) R.opz.onPasso(q === "ri" ? "int" : "fin", q === "ri" ? op.quante : i); }   // (un telefono con l'app di prima aspetta ancora il passo di chi tiene il tavolo)
+    function programma() {
+      var tok = ++X.tok, S = inizi();
+      function a(h, fn) { R.alleG(tempoGioco(R.cron, h), function () { if (tok === X.tok && X.fine == null && vivoRivela(R)) fn(); }); }
+      for (var i = Math.max(1, X.n); i <= N; i++) (function (i) {
+        var tt = tTot(i), p = X.memo[i] != null ? oraDiGioco(R.cron, X.memo[i]) : null;
+        a(S[i], function () { apri(i); });
+        for (var k = 0; k < op.voti(i); k++) (function (k) { a(S[i] + RUO.inizio + k * RUO.passo, function () { if (X.n === i && X.k === k) op.voto(i, X.k++, false); }); })(k);
+        a(S[i] + tt, function () { if (X.n === i) tutti(i); });
+        if (p != null && p >= S[i] && p < S[i] + tt) a(p, function () { if (X.n === i) tutti(i); });
+      })(i);
+      a(S[N + 1], function () { if (X.n) tutti(X.n); X.fine = R.pt; piede(); dillo(X.n); op.fine(); });
+    }
+    X.agg = function () {
+      if (prendi()) {
+        if (X.fine == null) programma();
+        else {   // (un «Avanti ▶» arrivato quando qui si era già andati avanti da soli: si recupera, tutto quello che segue viene prima)
+          var d = X.fine - tempoGioco(R.cron, inizi()[N + 1]);
+          if (d > 20) { X.fine -= d; R.coda.forEach(function (x) { x.g -= d; }); R.ruote.forEach(function (Y) { if (Y !== X && Y.s1 > X.s1) { Y.s1 -= d; if (Y.fine != null) Y.fine -= d; else Y.programma(); } }); }
+        }
+      }
+      if (X.fine == null && X.n) { if (R.opz.onRosa) R.opz.onRosa(q, X.n, X.s1); piede(); }   // (se il tavolo è passato a me: adesso conto io)
+    };
+    X.programma = programma; (R.ruote = R.ruote || []).push(X);
+    prendi(); programma();
+  }
   // ⏱️ (15 dic 2026, ripasso: chi tiene la partita leggeva «Avanti ▶ (25)», gli altri «Aspettiamo Paky… (35)»: sembrava un errore) gli altri hanno 10 secondi
   // di riserva (se lui sparisce si va avanti da soli): il numero che vedono è lo stesso suo; finita la riserva niente numero
   function contaUguale(resta) { return resta > 10 ? " (" + (resta - 10) + ")" : ""; }
@@ -8131,6 +8212,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       // (prima si accende la pagina, poi il passo: se chi tiene la partita è già più avanti la pagina può chiudersi subito, e non deve
       // riaccendersi dopo. 30 ott 2026: su un telefono più piccolo di quello dell'host le pagelle del primo tempo restavano aperte sul campo)
       void pag.offsetWidth; pag.classList.add("on"); misuraPv(pag);
+      if (aRuota(R) && pagine.length === 1) return pagRuota(R, "ri", 1, { quante: gs.length, voti: function () { return 0; }, fine0: function () { return RUO.intervallo; }, apri: function (i, piede) { pag.appendChild(piede); }, voto: function () {}, totale: function () {}, fine: mostra });   // 📋 (a ruota)
       passoCapo(R, pag, "int", Math.min(gs.length, k * per), 25, mostra, Math.min(8000, pg.length * 2500), k >= pagine.length);   // (le rose mostrate fin qui: uguali su tutti i telefoni, le pagine no)
     }
     mostra();
@@ -12873,6 +12955,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     // «LE PAGELLE» prima del replay, niente secondo fischio, il minuto non torna indietro)
     R.dopo(R.fischiato && !rbI ? 0 : 1700, function () {
       if (!vivoRivela(R)) return; viaAvviso(R);
+      var sR = aRuota(R) ? ((R.opz.passi || {}).s || {}).rf : null; if (sR != null && R.g() > sR) { R.az.umore("fine", null, PAG_PIENE); return finaleRuota(); }   // 📋 (chi ha ricaricato: le pagelle sono già cominciate, il replay è passato)
       golDellaGiornata(R, function () { R.az.umore("fine", null, PAG_PIENE); R.az.fermo(null); R.dopo(300, bustiFin() ? finaleBusti : prossima); });
     });
     // 📋 le pagelle di prima, a un tocco dal podio: tutte le rose, coi voti, i fantavoti e i bonus, dal primo all'ultimo, in un foglio che si scorre
@@ -13002,8 +13085,36 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         R.dopo(450, function () { podioRivela(R); });
       });
     }
+    // 📋 a ruota (vedi pagRuota): le stesse rose, nello stesso ordine e con gli stessi disegni, senza aspettare nessuno
+    function finaleRuota() {
+      if (!per) per = misura();
+      var B = null, g = null, somma = 0;
+      pagRuota(R, "rf", ordine.length, {
+        voti: function (i) { return ordine[i - 1].r.gio.cal.length; }, fine0: function (i) { return i < ordine.length ? RUO.leggi : 0; },
+        apri: function (i, piede) {
+          g = ordine[i - 1]; somma = 0; B = blocco(g);
+          if ((i - 1) % per === 0) {   // una pagina nuova
+            nPag++; svuotaNodo(pag); pag.className = "st-pag fin corta" + (R.livFin ? " " + R.livFin : ""); R.bloPag = [];
+            pag.appendChild(el("div", { class: "st-pag-tit", text: "📋 La pagella" + (totPag > 1 ? " · " + nPag + "/" + totPag : "") })); pag.appendChild(piede);
+          }
+          pag.insertBefore(B.nodo, piede); misuraPv(pag); R.bloPag.push({ B: B, g: g }); R.provaM = "pagella " + i;
+          void pag.offsetWidth; pag.classList.add("on");
+        },
+        voto: function (i, k, insieme) {
+          B.tiles[k].classList.remove("nasc"); somma += g.r.gio.cal[k].fv; B.tot.textContent = numFanta(somma);
+          if (insieme) return; rianima(B.tot, "batte"); if (!inRitardo(R)) FX.tic(0.3 + k * 0.12);
+        },
+        totale: function (i) {
+          var r = g.r; r.gio.cal.forEach(function (c, kk) { g.vv[kk] = c.v; g.bon[kk] = c.fv - c.v; }); g.pt.textContent = numFanta((g.base || 0) + r.gio.punti);
+          B.pos.textContent = r.pos + "°" + (r.pos === 1 ? " 🏆" : "");
+          if (i < ordine.length && !inRitardo(R)) FX.tic(0.9);
+        },
+        fine: function () { j = ordine.length; if (oroFin()) oro(); else prossima(); }
+      });
+    }
     function prossima() {
       if (!vivoRivela(R)) return;
+      if (j === 0 && aRuota(R)) return finaleRuota();
       if (j >= ordine.length) {
         if (campioneFin()) return campione();   // 🏆 (12 dic 2026)
         pag.classList.remove("on"); if (R.gio) R.gio.classList.remove("pag-fin"); R.dopo(450, function () { if (!R.finito) { pag.style.top = ""; if (R.gio) R.gio.classList.remove("pag-int"); } });   // (sotto torna il campo: lì si annuncia chi vince)
@@ -14732,6 +14843,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       onAvanti: function () {},
       onVoto: function (x) { manda({ t: "voto", per: x.per, v: x.v, s: S.vm && S.vm.sessione }); },
       onMal: function (x) { manda({ t: "mal", n: x.n, a: x.a, prezzo: x.prezzo, g: x.g }); },
+      onAvanti: function (q, n) { manda({ t: "avv", q: q, n: n }); },   // 📋 le pagelle a ruota: «Avanti ▶»
       onGufo: function (x) { manda({ t: "gufo", k: x.k, n: x.n, tipo: x.tipo }); },   // 🦉 / 🍀 (fanta: quante volte ho toccato in questo momento)
       onAlbo: function (ab) { manda({ t: "ab", ab: ab }); },   // 🏅 (fanta, in saletta) il mio record di sempre, per la corona
       onScambio: function (x) { manda({ t: "sc", a: x.a, n: x.n, con: x.con, dai: x.dai, vuoi: x.vuoi, si: x.si }); },   // 🔄 (fanta) una mossa negli scambi
@@ -14804,6 +14916,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
             S.vm = m.vm; disegna();
           }
           else if (m.t === "ora" && m.a === S.myId) campioneOra(m.c, m.h);   // ⏱️ la risposta dell'host
+          else if (m.t === "avv" && S.vm && S.vm.fase === "fine" && S.vm.sessione === m.s && m.p && typeof m.p === "object") { S.vm.passi = Object.assign({}, S.vm.passi, { tv: m.p.tv, h: m.p.h, s: m.p.s }); if (RIVELA && RIVELA.opz && RIVELA.ruote) { RIVELA.opz.passi = S.vm.passi; nuoviPassi(RIVELA); } }   // 📋 chi ha toccato «Avanti ▶»
           else if (m.t === "gufo") gufoArriva(m);   // 🦉 / 🍀 il conto dei tocchi (con i gufetti degli altri)
           else if (m.t === "tardi" && m.a === S.myId) { cb._tardi = Date.now(); disegna(); }   // il mio rilancio è arrivato quando il prezzo era già salito
           else if (m.t === "tuaBustaF" && m.a === S.myId && m.n != null) { cb._bustaF = { n: m.n, q: m.q, chiusa: true }; disegna(); }   // ✉️ (fanta, rientrato) la busta che avevo già chiuso
@@ -17265,6 +17378,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         else if (m.t === "passa") passaO(id, m);
         else if (m.t === "bustaF") bustaFO(id, m);   // ✉️ la sua busta
         else if (m.t === "ora") rete.inviaVeloce({ t: "ora", a: id, c: m.c, h: Date.now() });   // ⏱️ il botta e risposta dell'orologio
+        else if (m.t === "avv") toccaAvanti(id, m.q, +m.n);   // 📋 «Avanti ▶» nelle pagelle a ruota
         else if (m.t === "gufo") gufoO(id, m);   // 🦉 / 🍀 un tocco nella giornata (solo spettacolo)
         else if (m.t === "sc") scambioO(id, m);   // 🔄 una mossa negli scambi a fine asta
         else if (m.t === "frase") frasO(id, m);   // 💬
@@ -17281,6 +17395,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       : ospitaAsta(cbRete, { ripresa: ripresa }, "astafanta");   // (il codice della stanza porta alla Mini Asta Fantacalcio)   // (con la ripresa gli amici non tornano in saletta)
 
     function invia() {
+      bastaAvanti();   // 📋 (uno è uscito: adesso può bastare chi ha già toccato «Avanti ▶»)
       var vF = vmFanta(st); rete.invia({ t: "vm", vm: vF }); segnaCorso(vF, IO); ricorda();
       // 🔁 (20 dic 2026) il tavolo di «Trova la partita» con altre persone: se ricarico o chiudo l'app, rientro come giocatore (il tavolo
       // intanto lo prende un altro telefono)
@@ -17434,6 +17549,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       if (st.iniziata || st.giocatori.length < 2) return;
       if (!stagionePronta(st.stagione)) { if (!st._aspettoStag) { st._aspettoStag = 1; caricaStagione(st.stagione, function () { st._aspettoStag = 0; if (!st.morto) comincia(); }); } return; }   // 📅 (prima arriva la stagione)
       usaStagione(st.stagione);
+      if (window.__stSempre) window.__stFanta = st;   // (solo per le prove)
       st.iniziata = true; st.sessione = nuovaSessione(); st.mazzo = costruisciMazzoFanta(st.giocatori.length, st.sessione);
       var gIo = perId(st, IO); if (gIo && !t.guarda) gIo.pu = pupilliMiei() || gIo.pu || null;   // ⭐ (i miei pupilli di adesso: il profilo può essere arrivato dopo la stanza)
       st.coppie = st.vs && st.giornata ? coppieGiornate(st.giornate) : null;   // 🆚 le partite si sorteggiano adesso (le decide chi tiene la partita)
@@ -17572,6 +17688,37 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     // 🦉 / 🍀 i tocchi della giornata (m: { k: "partita|momento", n: quante volte ha toccato, tipo }): tengo il conto (per «🦉 Il gufo della
     // serata», nella foto e nella copia per la ripresa) e lo giro a tutti, leggero. Il tiro è già deciso: i tocchi non cambiano niente
     var gufoRic = null;
+    // 📋 LE PAGELLE A RUOTA (vedi pagRuota): st.passi.tv = { q, n, ids } = chi ha toccato «Avanti ▶» sulla rosa di adesso. Con metà di chi è al tavolo
+    // (2 su 4, 2 su 3, 1 su 2) si va avanti: l'ora va in st.passi.h, per tutti. A ogni rosa UN Bot tocca dopo 1-2 secondi (scelto col seme), così a chi
+    // gioca davvero basta un tocco; se al tavolo sono tutte persone nessun tocco finto. I Bot veri prima di quelli che giocano per chi è uscito
+    var avT = null, avK = "";
+    function ordRosa(q, n) { return (q === "rf" ? 100 : 0) + n; }
+    function rosaOra(q, n, s1) {
+      if (st.morto || cb._uscito || st.fase !== "fine" || st.podio || !st.passi || !st.passi.ruota || (q !== "ri" && q !== "rf") || !(n >= 1 && n <= st.giocatori.length)) return false;
+      var tv = st.passi.tv; if (tv && ordRosa(tv.q, tv.n) > ordRosa(q, n)) return false;
+      if (!tv || tv.q !== q || tv.n !== n) tv = st.passi.tv = { q: q, n: n, ids: [] };
+      if (typeof s1 === "number") { var S1 = st.passi.s = st.passi.s || {}; if (S1[q] == null) S1[q] = s1; }   // (da dove si contano le ore, per chi ricarica)
+      if (avK !== q + n) {
+        avK = q + n; clearTimeout(avT); avT = null;
+        var bs = st.giocatori.filter(function (g) { return g.bot && !g.via; }), r = rngBot(st.sessione + "|avanti|" + q + n); if (!bs.length) bs = st.giocatori.filter(function (g) { return g.via && g.sost; });
+        if (bs.length && !bs.some(function (g) { return tv.ids.indexOf(g.id) >= 0; })) { var bo = bs[Math.floor(r() * bs.length)]; avT = setTimeout(function () { avT = null; toccaAvanti(bo.id, q, n, true); }, 1000 + Math.round(r() * 1000)); }
+      }
+      return true;
+    }
+    function bastaAvanti() {   // è arrivata metà del tavolo? (si segna l'ora; torna true se è appena successo)
+      var tv = st.passi && st.passi.tv; if (!tv || !st.passi.ruota || st.podio) return false;
+      var qui = st.giocatori.filter(function (g) { return !fuoriFanta(g); }).map(function (g) { return g.id; }), H = st.passi.h = st.passi.h || {}, l = H[tv.q] = H[tv.q] || [];
+      if (!tv.ids.length || l.some(function (x) { return x[0] === tv.n; }) || tv.ids.filter(function (x) { return qui.indexOf(x) >= 0; }).length < Math.ceil(qui.length / 2)) return false;
+      l.push([tv.n, Date.now() + ANTICIPO_PASSO]); return true;
+    }
+    function toccaAvanti(id, q, n, bot) {
+      var g = perId(st, id); if (!g || (!bot && (g.via || g.bot)) || !rosaOra(q, n)) return;
+      var tv = st.passi.tv; if (tv.ids.indexOf(id) >= 0) return;
+      tv.ids.push(id); var via = bastaAvanti();
+      rete.inviaVeloce({ t: "avv", s: st.sessione, p: { tv: tv, h: st.passi.h, s: st.passi.s } });
+      if (via) return bd();
+      disegna(); if (!gufoRic) gufoRic = setTimeout(function () { gufoRic = null; if (!st.morto && !cb._uscito) ricorda(); }, 1500);
+    }
     function gufoO(id, m) {
       if (st.fase !== "fine" || !st.serieA || !st.serieA.partite || !m || typeof m.k !== "string" || !perId(st, id)) return;
       var e = gufoEv(st.serieA, m.k);
@@ -17677,7 +17824,8 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       st.titoli = titoliFine(st.giocatori, FANTA_BUDGET, st.classifica);   // 🏅 i titoli scherzosi
       st.classifica.forEach(function (r) { var gr = perId(st, r.id); if (gr && gr.bot) r.bot = 1; });   // 🤖 (le righe dei Bot: non vanno nei «Giocato di recente»)
       st.veri = personeVere(st);   // 👥 (pezzo 2) le persone vere alla fine: figurine, pacchetti e albo solo da 2 in su
-      st.passi = {}; st.nomeCapo = nomeDi(st, IO);   // (le pagelle: fin dove sono arrivato, e il mio nome per «Aspettiamo…»)
+      st.passi = st.trova ? { ruota: 1 } : {}; st.nomeCapo = nomeDi(st, IO);   // 📋 (ruota: nei tavoli di «Trova la partita» le pagelle vanno da sole)
+        // (le pagelle: fin dove sono arrivato, e il mio nome per «Aspettiamo…»)
       st.cron = pianoNuovo(Date.now() + PARTENZA_MS, velPref());   // ⏱️ il piano: tutti i telefoni (anche il mio) cominciano tra PARTENZA_MS, insieme
       // (15 nov 2026: anche dopo gli scambi le rose si scoprono, a figurine, dalla più scarsa: niente più salto)
       st.fase = "fine"; bd();
@@ -17936,6 +18084,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       },
       onRilancia: function (x) { rilanciaO(IO, x); }, onPassa: function (x) { passaO(IO, x); },
       onBustaF: function (x) { bustaFO(IO, x); },   // ✉️ la mia busta
+      onRosa: rosaOra, onAvanti: function (q, n) { toccaAvanti(IO, q, n); },   // 📋 le pagelle a ruota
       onGufo: function (x) { gufoO(IO, x); },   // 🦉 / 🍀 i miei tocchi
       onScambio: function (x) { scambioO(IO, x); },   // 🔄 le mie mosse negli scambi
       onFrase: function (i) { frasO(IO, { i: i }); },   // 💬 la mia frase
@@ -18076,6 +18225,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       var io = trova(vm.giocatori, cb.myId);
       return rivelaFanta(t, vm.classifica || [], { chiave: "ro|" + (vm.codice || "") + "|" + vm.sessione, titoli: vm.titoli || [], mio: io ? io.id : null, serieA: vm.serieA || null,
         capo: !!cb.sonoHost, onPasso: cb.onPasso || null, passi: vm.passi || {}, nomeCapo: vm.nomeCapo || ((vm.giocatori || [])[0] || {}).nome || "",
+        onRosa: cb.onRosa || null, onAvanti: io && !io.via && !io.fuori && !t.guarda ? (cb.onAvanti || null) : null,   // 📋 le pagelle a ruota
         cron: vm.cron || null, onVel: cb.onVel || null, onSalta: cb.onSalta || null, prova: proprietario(t),
         onPodio: function (R) {
           if (cb.sonoHost && cb.onPodioHost) cb.onPodioHost();   // 🔁 (chi torna dopo il podio non rientra più: è finita)

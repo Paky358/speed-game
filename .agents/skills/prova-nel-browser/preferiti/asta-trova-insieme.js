@@ -37,7 +37,7 @@
     await W.dorme(700); return G;
   }
   async function cerca(G, anno) { await tocca(G.h, /Trova la partita/); await W.scegliAnno(W.finestra(G.h), anno || null); await W.dorme(200); }
-  async function solo(n, anno) { var w = NOMI.indexOf(n) < 0 ? await telefono(n) : W.finestra(n); await modi(n); if (!await W.aspetta(function () { return W.clicca(w, /Trova la partita/, ".modo-grande"); }, 8000)) no(n + ": manca «Trova la partita»"); await W.scegliAnno(w, anno || null); }
+  async function solo(n, anno, dopo) { var w = NOMI.indexOf(n) < 0 ? await telefono(n) : W.finestra(n); if (dopo) dopo(w); await modi(n); if (!await W.aspetta(function () { return W.clicca(w, /Trova la partita/, ".modo-grande"); }, 8000)) no(n + ": manca «Trova la partita»"); await W.scegliAnno(w, anno || null); }
   function tavoli() { return NOMI.map(function (n) { var w = W.finestra(n), st = w && w.__stFanta; return st && !st.morto && st.trova ? { h: n, st: st, vm: w.__vmFanta() } : null; }).filter(Boolean); }
   function persone(Tv) { return Tv.st.giocatori.filter(function (g) { return !g.bot && !g.via; }).map(function (g) { return g.nome; }).sort(); }
   function stesso(a, b) { return JSON.stringify(a.slice().sort()) === JSON.stringify(b.slice().sort()); }
