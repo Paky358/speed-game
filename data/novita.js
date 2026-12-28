@@ -10,6 +10,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 847,
+    data: "28 dicembre 2026",
+    titolo: "🥅 Porte più vere nella Mini Asta",
+    descrizione: [
+      "⚽ Nella giornata della Mini Asta del Fanta le porte hanno la rete vera: profonda, coi fianchi e i sostegni dietro.",
+      "🕸️ Al gol la rete si gonfia dove entra il pallone, lo tiene un attimo e poi torna a posto.",
+      "💥 Pali e traversa con luce e ombra, e quando li prendi tremano.",
+      "⌚ Con la goal-line il pallone resta sulla riga fino al verdetto: la rete si muove solo se è gol."
+    ]
+  },
+  {
     v: 846,
     data: "28 dicembre 2026",
     titolo: "🔎 Trova la partita anche insieme a un amico",
