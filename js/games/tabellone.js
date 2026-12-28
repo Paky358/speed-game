@@ -141,9 +141,11 @@
     if (s.tipo === "zolla") { if (togli) togliPen(id, "zolla"); else mettiPen(id, "zolla", 0); }
   }
 
+  function metti(p, pos) { p.pos = pos; p.quando = ++S.k; }   // (quando: a pari casella è più avanti chi ci è arrivato prima)
+  function davanti(a, b) { return b.pos - a.pos || (a.quando || 0) - (b.quando || 0); }
   function muovi(p, d, poi) {
     var da = p.pos, a = Math.max(0, Math.min(ARRIVO, p.pos + d));
-    p.pos = a;
+    if (a !== da) metti(p, a);
     if (a === da) { dopoCammino(p, poi); return; }
     S.cam = { id: p.id, da: da, a: a, k: ++S.k, poi: poi }; S.fase = "cammina";
   }
@@ -363,7 +365,7 @@
       case "scambia":   // Voglio essere titolare
         if (!c || c.d.fatto) return;
         var io = pById(c.chi), lui = pById(a.id); if (!io || !lui) return;
-        var t1 = io.pos; io.pos = lui.pos; lui.pos = t1; c.d.fatto = lui.id; c.rev++;
+        var t1 = io.pos; metti(io, lui.pos); metti(lui, t1); c.d.fatto = lui.id; c.rev++;
         if (SFIDA_DOPO_SPOSTAMENTI && io.pos !== lui.pos) { c.d.poi = ++S.k; }   // (la sfida dove arriva: col tasto, dopo aver visto lo scambio)
         break;
       case "vaiSfida":   // dopo lo scambio di «Voglio essere titolare»: la sfida dove è arrivato
@@ -409,12 +411,12 @@
         var fp = pById(a.id); if (!fp || !penDi(fp, "fantasma") || !pById(a.chi)) return;
         beve(a.chi, 1); if (a.torna) togliPen(a.id, "fantasma");
         break;
-      case "sposta": var ps = pById(a.id); if (ps) ps.pos = Math.max(0, Math.min(ARRIVO, ps.pos + a.d)); break;
+      case "sposta": var ps = pById(a.id); if (ps) metti(ps, Math.max(0, Math.min(ARRIVO, ps.pos + a.d))); break;
       case "ruota": var gr3 = giroRuota(a.tipo === "shot" ? RUOTA_SHOT : S.players.length); S.ruota = a.tipo === "shot" ? { tipo: "shot", v: gr3.v, piano: gr3.piano, k: ++S.k } : { tipo: "nomi", v: gr3.v, piano: gr3.piano, k: ++S.k, voci: S.players.map(function (q) { return q.id; }) }; break;
       case "ruotaChiudi": S.ruota = null; break;
-      case "finisci":   // 🏁 fine a mano: vince chi è più avanti
+      case "finisci":   // 🏁 «Chiudiamo qui» (28 dic 2026, per la mezzanotte): vince chi è più avanti; a parità chi ci è arrivato prima
         if (S.fase === "fine") return;
-        var avanti = S.players.slice().sort(function (x, y) { return y.pos - x.pos; })[0];
+        var avanti = S.players.slice().sort(davanti)[0];
         S.cas = null; S.cam = null; S.fase = "fine"; S.arrivato = avanti.id; S.amano = true;
         break;
       case "riprendi": if (S.fase === "fine" && S.amano) { S.fase = "tira"; S.arrivato = null; S.amano = false; } break;
@@ -731,8 +733,8 @@
       UI.annulla,
       el("button", { class: "tabellone-att tabellone-genteb", onclick: function (e) { menuGente(e.currentTarget); } }, [el("span", { text: "👥" }), el("small", { text: "Chi va, chi arriva" })]),
       el("button", { class: "tabellone-att tabellone-fine", onclick: function () {
-        TV.conferma("Finire la partita adesso?", "Vince chi è più avanti sul tabellone; poi la classifica di chi ha bevuto di più.", "Finisci", function () { fai({ t: "finisci" }); });
-      } }, [el("span", { text: "🏁" }), el("small", { text: "Fine" })])
+        TV.conferma("Chiudiamo qui?", "La partita finisce adesso e vince chi è più avanti sul tabellone. A pari casella vince chi ci è arrivato prima.", "Chiudi", function () { fai({ t: "finisci" }); });
+      } }, [el("span", { text: "🏁" }), el("small", { text: "Chiudiamo qui" })])
     ]);
     UI.lato = el("div", { class: "tabellone-lato" }, [el("div", { class: "tabellone-testa" }, [esci, UI.turno]), UI.lista, att, UI.tira]);
     UI.velo = el("div", { class: "tabellone-velo" });   // ruote e classifica, sopra tutto
@@ -1378,7 +1380,7 @@
       if (!bv.piu) add(el("p", { class: "tabellone-c-nota piccola", text: "Tocco sbagliato? Toccate di nuovo il nome e lo shottino si toglie." }));
     }
     // 🙅 chi si rifiuta di fare la sfida (solo dove la sfida non ha già la sua misura)
-    if (s.rifiuta) {
+    if (s.rifiuta && s.tipo !== "rima") {   // (Rima Sosa ha già il suo tasto)
       if (d.esito && /^🙅/.test(d.esito)) add(esitoFatto(c));
       else if (!d.esito && !(d.mani > 0) && !(d.conta && Object.keys(d.conta).some(function (q) { return d.conta[q].length; }))) add(riga([tasto("🙅 Si rifiuta: beve " + s.rifiuta, function () { fai({ t: "esito", n: s.rifiuta, testo: "🙅 " + chi.nome + " si rifiuta: beve " + s.rifiuta }); }, "ko")]));
     }
@@ -1600,7 +1602,7 @@
     scriviL(K_SALVA, null);
     telefoniChiudi();
     // la classifica del core: per posto sul tabellone (chi è arrivato è primo); i «punti» sono gli shottini bevuti
-    var ord = S.players.slice().sort(function (a, b) { return (b.id === S.arrivato) - (a.id === S.arrivato) || b.pos - a.pos; });
+    var ord = S.players.slice().sort(function (a, b) { return (b.id === S.arrivato) - (a.id === S.arrivato) || davanti(a, b); });
     TV.fine(ord.map(function (p) {
       return { nome: p.nome, pos: p.id === S.arrivato ? 1 : 1 + ord.filter(function (q) { return q.id === S.arrivato || q.pos > p.pos; }).length, punti: p.shot };
     }));

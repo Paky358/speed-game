@@ -123,3 +123,11 @@ Il proprietario (col Cervello), per la sera del 31: il gioco gira su «un comput
 - **Rima Sosa** non rimanda più al telefono: si apre sullo schermo; senza rete la base si fa battendo le mani.
 - Tre faccine (Mimmedesimo, O'paccr, Mezzo stack) cambiate: su Windows 10 erano quadratini vuoti.
 - Prove tb21 (togliere e aggiungere), tb22 (Left or right), tb23 e tb24 (partita intera in 8 e in 10 toccando i tasti di ogni sfida).
+
+### Giro 2 dello schema: 55 caselle, un dado (28 dic 2026)
+Il proprietario: 24 caselle sono «veramente troppo poche», «non vorrei usare 2 dadi, secondo me è sempre meglio un dado», «55 è il numero perfetto». Questo vale al posto dello schema da 78. La mappa resta IN ATTESA del suo sì.
+- File in `D:/SG-tabellone-prove/capodanno/giro2/`: `schema55.png`, `schema55-figure.png`, `mappa55.js`, `posizioni55.json`, `simula55.js`, `gemini-polpo.md` + `guida-gemini55.png`, `domande.md`.
+- **Divisione**: 10 nel braccio + 45 nel corpo (anello largo 20, anello stretto 20, tutti e due un giro intero partendo dal proprio braccio, poi 4 caselle e il centro). In tutto 145 caselle. Nei bracci solo sfide veloci e una «Somma stonks» ciascuno; le lunghe solo nel corpo.
+- **Durata simulata** (8.000 partite per numero; tempi per sfida nostri, da 0,2 a 3 minuti): così com'è 2h55 in 8, 3h15 in 9, 3h35 in 10. Con «col 6 si tira ancora» e la Somma che vale il doppio (PROPOSTE, non decise): 1h58, 2h10, 2h21.
+- **🏁 «Chiudiamo qui»** (già nel gioco, al posto di «Fine»): con la conferma, la partita finisce subito e vince chi è più avanti; a pari casella chi ci è arrivato prima (`quando` nel giocatore, `davanti`). Prova tb25.
+- Rima Sosa aveva due tasti «Si rifiuta: beve 3»: ne resta uno.

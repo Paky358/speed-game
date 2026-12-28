@@ -314,7 +314,7 @@
     // la fine a mano: «🏁 Fine» → conferma → classifica di chi ha bevuto → «Chiudi la partita» → la classifica del core
     var f = await W.aspetta(function () { return tastoFine(P); }, 5000);
     if (!f) no("non c'è «🏁 Fine»"); f.click();
-    if (!await W.aspetta(function () { return W.clicca(P, /^Finisci$/) || /bevuto di più/.test(T(P)); }, 4000)) no("manca la conferma «Finisci»");   // (il telefono finto può averla già premuta da solo)
+    if (!await W.aspetta(function () { return W.clicca(P, /^Chiudi$/) || /bevuto di più/.test(T(P)); }, 4000)) no("manca la conferma di «Chiudiamo qui»");   // (il telefono finto può averla già premuta da solo)
     if (!await W.aspetta(function () { return /bevuto di più/.test(T(P)); }, 4000)) no("non arriva la classifica di chi ha bevuto");
     if (!await W.aspetta(function () { return W.clicca(P, /Chiudi la partita/); }, 4000)) no("manca «Chiudi la partita»");
     if (!await W.aspetta(function () { return /Fine partita/.test(T(P)); }, 6000)) no("non arriva la classifica del core («" + T(P).slice(0, 160) + "»)");
@@ -1146,4 +1146,20 @@
       return turni + " tiri, " + Object.keys(cas).length + " sfide diverse, nessun blocco, nessun errore";
     } });
   });
+
+  // tb25: «Chiudiamo qui» (la mezzanotte): vince chi è più avanti, a pari casella chi ci è arrivato prima (non il primo della lista)
+  COPIONE.aggiungi("tb25", { nome: NOME + ": «Chiudiamo qui», a parità vince chi è arrivato prima", fai: async function () {
+    var P = await X.apri(4), A = P.__tabellone, S = X.S(P), id = S.players.map(function (p) { return p.id; });
+    A.fai({ t: "sposta", id: id[2], d: 20 }); A.fai({ t: "sposta", id: id[0], d: 20 }); A.fai({ t: "sposta", id: id[1], d: 12 });
+    clearInterval(W.__autoConferma); W.__autoConferma = null; W.__siFermo = true;
+    P.document.querySelector(".tabellone-fine").click();
+    if (!await W.aspetta(function () { return /A pari casella/.test(T(P)); }, 3000)) no("non chiede conferma");
+    if (S.fase === "fine") no("finisce senza conferma");
+    if (!await W.aspetta(function () { return W.clicca(P, /^Chiudi$/, ".conferma-sfondo button"); }, 4000)) no("manca «Chiudi»");
+    if (!await W.aspetta(function () { return S.fase === "fine"; }, 3000)) no("non finisce");
+    if (S.arrivato !== id[2]) no("a pari casella vince " + S.arrivato + " invece di chi ci è arrivato prima");
+    W.clicca(P, /Torna al tabellone/, ".tabellone-velo button"); await W.dorme(200); if (S.fase !== "tira") no("«Torna al tabellone» non torna");
+    if (COPIONE.aiuti && COPIONE.aiuti.riprendiSiDaSolo) COPIONE.aiuti.riprendiSiDaSolo();
+    errori(); return "conferma, poi vince chi è arrivato prima sulla stessa casella; si può tornare indietro";
+  } });
 })();
