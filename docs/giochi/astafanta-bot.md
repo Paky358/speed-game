@@ -96,7 +96,7 @@ Il codice sta in `js/games/asta.js`, blocco «🤖 I BOT DELLA MINI ASTA» (e l'
 - **S1 (17 dic 2026): niente tasto in cima alla prima schermata.** Il proprietario, vista la bozza: «ma mica la ricerca sta sopra a tutto, per trovare
   la partita devi entrare nella mini asta e da là cerchi la partita». La prima schermata non cambia; «🔎 Trova la partita» sta solo dentro la Mini Asta,
   in «Come giocate?» (tessera Mini Asta → Trova la partita: due tocchi). Il link `#trova` per i video porta lì.
-- **S6 (17 dic 2026): in «Trova la partita» si gioca solo «Oggi», tra amici tutte le annate.** Il proprietario: «Sì, facciamo che quando si trova la
+- **(Dal 28 dic 2026 la stagione si sceglie: docs/giochi/astafanta.md in fondo.) S6 (17 dic 2026): in «Trova la partita» si gioca solo «Oggi», tra amici tutte le annate.** Il proprietario: «Sì, facciamo che quando si trova la
   partita allora si gioca solo oggi, mentre invece se organizzi con gli amici che crei la tua stanza privata e mandi il link puoi giocare qualsiasi
   anno». Una coda sola, sempre su «Oggi»; tra amici «📅 Stagione» resta com'è, con tutte le annate. L'annata del giorno a rotazione NON si fa (resta
   solo come studio nella sezione 7 del piano, `D:/SG-trova-partita/piano.md`).
@@ -111,7 +111,7 @@ sconosciuti. **Per ora la vede solo IL PAPPONE** (interruttore `TROVA` in cima a
   **🔎 Trova la partita** («Si gioca subito in 4 con chi c'è»), poi grandi **Con gli amici** (è «Online», col nome cambiato solo quando c'è
   Trova la partita) e **Su questo telefono**; gli altri (🤖 Gioca coi Bot) piccoli sotto. Nel core: un modo con `primo: true` fa tutto questo
   (`schermataModo`, classe `mg-piccolo`). Il link dei video `revelhouse.it/#trova` apre la Mini Asta.
-- **Si gioca solo «Oggi»** (S6), scambi spenti, tempi più corti (S3): 5 secondi finché nessuno offre e 6 dopo ogni offerta (`TROVA_VUOTO_MS`,
+- **Si gioca solo «Oggi»** (S6; dal 28 dic anche la stagione del giorno, a scelta), scambi spenti, tempi più corti (S3): 5 secondi finché nessuno offre e 6 dopo ogni offerta (`TROVA_VUOTO_MS`,
   `TROVA_RILANCIO_MS`; tra amici restano 6 e 8). Una partita intera dura circa 8-9 minuti.
 - **Il tavolo è SEMPRE da `TROVA_POSTI` = 4** (il numero sta solo lì; il proprietario: «tra i 2 e i 6, 6 è proprio il massimo», il Cervello gli ha
   consigliato 4 fisso). Le persone trovate più i Bot che riempiono.
@@ -151,14 +151,14 @@ sconosciuti. **Per ora la vede solo IL PAPPONE** (interruttore `TROVA` in cima a
 
 ## 👥 Trova la partita in gruppo (fase 3, 19 dic 2026)
 
-- Due o tre amici nella saletta della loro stanza (Online «Con gli amici») toccano **🔎 Cercate altri giocatori** (lo vede chi tiene la stanza,
+- Due o tre amici nella saletta della loro stanza (Online «Con gli amici») toccano **🔎 Trova la partita** (dal 28 dic 2026; prima «Cercate altri allenatori», vedi in fondo a astafanta.md) (lo vede chi tiene la stanza,
   da 2 a 3 persone, solo con l'interruttore `TROVA`): la stanza diventa un tavolo di «Trova la partita» con l'attesa, i 25 secondi e i posti che
   mancano presi da chi cerca o dai Bot. I Bot messi in saletta col «🤖 + Bot» escono (li rimette la partenza, coi nomi da persone).
 - È una **partita AMICHEVOLE** (`amichevole` nella foto, «👥 Partita amichevole: non conta per la classifica» nell'attesa): niente classifica degli
   allenatori per nessuno al tavolo. Si gioca come in «Trova la partita» (Oggi, niente scambi, tempi corti).
-- Un gruppo non si sposta mai in un altro tavolo: sono gli altri a venire (chi cerca preferisce i tavoli con più gente; due tavoli aperti
+- (Dal 28 dic 2026 un gruppo può andare, tutto insieme, solo al tavolo di un altro gruppo.) Un gruppo non si sposta mai in un altro tavolo: sono gli altri a venire (chi cerca preferisce i tavoli con più gente; due tavoli aperti
   insieme: chi è da solo va dal gruppo).
-- Finita la partita il gruppo torna nella sua saletta (chi tiene la stanza ha «Nuova partita» come sempre); chi era arrivato da sconosciuto
+- (Dal 28 dic 2026 sul podio: «🔎 Un'altra partita» o «👥 Torna nella sala».) Finita la partita il gruppo torna nella sua saletta (chi tiene la stanza ha «Nuova partita» come sempre); chi era arrivato da sconosciuto
   può uscire.
 
 ## 👥 150 personaggi, anche in classifica (27 dic 2026)

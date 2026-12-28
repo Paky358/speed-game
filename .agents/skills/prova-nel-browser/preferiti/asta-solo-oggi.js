@@ -81,7 +81,7 @@
     var d = w.document, F = await W.aspetta(function () { return d.querySelector(".pp-regole .as-annata"); }, 15000); if (!F) no("niente fascia");
     var chip = [].slice.call(d.querySelectorAll(".as-anni > .modo-chip")); if (chip.length !== 12) no("gli anni sono " + chip.length);
     F.scrollIntoView({ block: "center" }); await W.dorme(400);
-    function src() { var i = F.querySelector("img"); return i && i.complete && i.naturalWidth ? (/asta-stagioni\/([^.]+)\./.exec(i.src) || [])[1] : null; }
+    function src() { var i = F.querySelector("img"); return i && i.complete && i.naturalWidth ? (/asta-stagioni\/(?:stemmi\/)?([^.]+)\./.exec(i.src) || [])[1] : null; }
     if (!await W.aspetta(function () { return src() === "oggi"; }, 8000)) no("su Oggi non ci sono le figurine di oggi: " + src());
     await W.dorme(4000);   // (le altre foto arrivano da sole, una alla volta)
     var minimo = 99;
@@ -99,7 +99,7 @@
     oss.disconnect(); if (vuota) no("cambiando anno la fascia resta vuota " + vuota + " volte"); if (altro.length) no("cambiando anno si tocca altro: " + altro.slice(0, 3));
     // una foto che non arriva
     var V = w.Image; w = await apri("Rita", true, "profilo", L, H); await tessera(w); await W.dorme(500);
-    var VI = w.Image; w.Image = function () { var im = new VI(), ds = Object.getOwnPropertyDescriptor(w.HTMLImageElement.prototype, "src"); Object.defineProperty(im, "src", { set: function (u) { ds.set.call(im, /asta-stagioni\/2018/.test(u) ? "carte/asta-stagioni/non-ce.webp" : u); }, get: function () { return ds.get.call(im); } }); return im; };
+    var VI = w.Image; w.Image = function () { var im = new VI(), ds = Object.getOwnPropertyDescriptor(w.HTMLImageElement.prototype, "src"); Object.defineProperty(im, "src", { set: function (u) { ds.set.call(im, /asta-stagioni\/(stemmi\/)?2018/.test(u) ? "carte/asta-stagioni/non-ce.webp" : u); }, get: function () { return ds.get.call(im); } }); return im; };
     W.clicca(w, /Su questo telefono/, ".modo-grande"); F = await W.aspetta(function () { return w.document.querySelector(".pp-regole .as-annata"); }, 15000); await W.dorme(2500);
     var c18 = [].filter.call(w.document.querySelectorAll(".as-anni > .modo-chip"), function (b) { return b.textContent === "2018-19"; })[0]; c18.click(); await W.dorme(700);
     if (F.querySelector("img") || F.querySelector("b").textContent !== "2018-19" || !/Cristiano Ronaldo/.test(F.textContent)) no("senza la foto del 2018-19: «" + F.textContent + "», foto " + !!F.querySelector("img"));

@@ -683,11 +683,13 @@
     if (!RS || RS.ceduto || !RS.h || RS.h._chiusa || !RS.ult) return false;
     RS.vici = viciDi(RS); if (!RS.vici.length) return false;
     mandaCopia(RS); if (!RS.mandata) return false;
-    var h = RS.h, C = h.codice;
+    var h = RS.h, C = h.codice, c0 = P.salaCtx, dentroP = h._sv ? Object.keys(h._sv.dentro || {}) : [];
     try { h.inviaVeloce({ t: "__passa", g: RS.gen }); } catch (e) {}
     RS.ceduto = true; fermaRiserva(RS);
     try { if (h.sparisci) h.sparisci(); else h.lascia(); } catch (e) {}
     scordaRipresa(C); dimenticaMiaStanza(C);
+    // (28 dic 2026) tengo anche la Sala: esco io solo, la Sala non porta via gli amici dalla partita (che adesso la tiene un altro)
+    if (c0 && cuore.sala && cuore.sala.ctx === c0 && cuore.sala.stanza === C) { cuore.sala.nelSeme = { stanza: C, ids: dentroP }; c0.esci = ctxGiocoAmico(C).esci; }
     return true;
   }
   // prendo il posto dell'host sparito: lascio la stanza da ospite e la riapro da host con lo stesso codice e la copia

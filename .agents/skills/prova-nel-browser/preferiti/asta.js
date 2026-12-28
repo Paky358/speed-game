@@ -1206,7 +1206,7 @@
   COPIONE.aggiungi("bu5", { nome: "Fanta «Buste solo per i big» sullo stesso telefono in 3: a busta solo chi vale da 18 in su", fai: async function () {
     var NOMI = ["Paky", "Giulia", "Luca"], P = await partitaLocale({ formato: "fanta", compra: "big", giornata: false }, NOMI), fino = Date.now() + 300000, nB = 0, nA = 0, primo = null, cartaA = "", ko = [];
     W.clicca(P, /Comincia l'asta/);
-    var Q = P.SG_FANTA_QUOTAZIONI.valori, BIG = 18;
+    var Q = Object.assign({}, P.SG_FANTA_QUOTAZIONI.valori), BIG = 18; Object.keys(Q).forEach(function (k) { var m = /^(.*) (\(.+\))$/.exec(k), g = m && (P.SG_NOMI_GIUSTI || {})[m[1]]; if (g) Q[g + " " + m[2]] = Q[k]; });   // (28 dic 2026: a schermo i nomi sono scritti giusti, con gli accenti)
     while (Date.now() < fino && !q(P, ".st-rivela")) {
       if (/Passa il telefono a/.test(T(P))) { W.clicca(P, /^Sono /); await W.dorme(100); continue; }
       if (q(P, ".as-bus-testa")) {

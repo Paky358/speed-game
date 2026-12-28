@@ -358,11 +358,14 @@
     var S = function () { return W.__NU.segnali.filter(function (x) { return x.tel === "Ade12"; }); }, ult = function () { var l = S(); return l.length ? l[l.length - 1] : { d: {} }; };
     if (!await W.aspetta(function () { return S().length; }, 15000)) no("nessun biglietto");
     if (S()[0].m !== "PUT" || S()[0].d.s !== "app" || !/^[a-z0-9]{16}$/.test(S()[0].id)) no("il primo biglietto: " + JSON.stringify(S()[0]));
-    var b = await W.aspetta(function () { return [].filter.call(P.document.querySelectorAll(".modo-grande"), function (x) { return /Trova la partita/.test(x.textContent); })[0]; }, 15000); if (!b) no("manca «Trova la partita»"); b.click();
+    var b = await W.aspetta(function () { return [].filter.call(P.document.querySelectorAll(".modo-grande"), function (x) { return /Trova la partita/.test(x.textContent); })[0]; }, 15000); if (!b) no("manca «Trova la partita»"); b.click(); await W.scegliAnno(P);
     if (!await W.aspetta(function () { return ult().d && ult().d.s === "cerca"; }, 15000)) no("cercando: " + JSON.stringify(ult()));
     // la pagina di IL PAPPONE vede il tavolo vero sulla bacheca, con una persona
     Z = await apriPagina("Padrone12"); W.__NU.finti = datiFinti(Z.SGNumeri.giorno(), 3, 3); Z.SGCuore.schermataNumeri(function () {}); await aspettaPagina(Z);
     if (!await W.aspetta(function () { return /1 persona veracerca gente/.test(q(Z, ".np-adesso").textContent); }, 20000)) no("il tavolo che cerca gente non si vede: " + q(Z, ".np-adesso").textContent.slice(-420));
+    // 📅 (28 dic 2026) anche i tavoli della stagione 2018-19, con l'anno accanto
+    var B18 = P.SGNet.bacheca("astafanta-2018-19", {}, { io: "prova2018x" }), n18 = 0, iv18 = setInterval(function () { B18.scrivi({ t: "coda", n: 2, p: 4, k: ++n18 }); }, 1000), v18 = await W.aspetta(function () { return /2 persone verecerca gente · 2018-19/.test(q(Z, ".np-adesso").textContent); }, 15000);
+    clearInterval(iv18); B18.chiudi(true); if (!v18) no("il tavolo del 2018-19 non si vede: " + q(Z, ".np-adesso").textContent.slice(-420));
     if (!await W.aspetta(function () { return ult().d && ult().d.s === "gioco"; }, 60000)) no("la partita è cominciata ma il biglietto dice " + JSON.stringify(ult()));
     var g = ult().d; if (g.g !== "astafanta" || g.m !== "t" || !/^[a-z0-9]{1,6}$/.test(g.v || "")) no("in gioco: " + JSON.stringify(g));
     if (Object.keys(g).some(function (x) { return ["s", "g", "m", "v"].indexOf(x) < 0; })) no("il biglietto dice troppo: " + JSON.stringify(g));
@@ -440,7 +443,7 @@
     if (!await W.aspetta(function () { return P.document.querySelector(".bp-gioca"); }, 10000)) no("non si apre «Come ti chiami?»");
     W.clicca(P, /Gioca/, ".bp-gioca");
     var b = await W.aspetta(function () { return [].filter.call(P.document.querySelectorAll(".modo-grande"), function (x) { return /Trova la partita/.test(x.textContent); })[0]; }, 15000); if (!b) no("manca «Trova la partita»");
-    b.click();
+    b.click(); await W.scegliAnno(P);
     if (!await W.aspetta(function () { return (P.SGNumeri._ctx() || {}).m; }, 15000)) no("la ricerca non parte");
     if (P.SGNumeri._ctx().m !== "t") no("il modo è «" + P.SGNumeri._ctx().m + "» invece di «t»");
     await svuota(P); attesi("cerca", tutti("Tro10"), { "g.astafanta_t_s": 1, "g.astafanta_t_c": 0, "g.astafanta_l_c": 0, "m.i_ig_c": 0, "m.tp_cerca": 1 });

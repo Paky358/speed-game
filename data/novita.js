@@ -10,6 +10,45 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 846,
+    data: "28 dicembre 2026",
+    titolo: "🔎 Trova la partita anche insieme a un amico",
+    descrizione: [
+      "👥 Mini Asta del Fanta: siete in 2 o in 3 nella sala? Chi la tiene tocca «Trova la partita» e cercate insieme: giocate allo stesso tavolo.",
+      "⚔️ Se un'altra coppia sta cercando la stessa stagione vi incontrate: due amici contro due amici.",
+      "🏁 Finita la partita scegliete: un'altra insieme, oppure si torna nella vostra sala."
+    ]
+  },
+  {
+    v: 845,
+    data: "28 dicembre 2026",
+    titolo: "📅 Trova la partita: arriva la stagione del giorno",
+    descrizione: [
+      "⚽ Nella Mini Asta del Fanta, toccando «Trova la partita» ora scegli: quest'anno, o la stagione del giorno, una Serie A del passato uguale per tutti.",
+      "⭐ Si comincia dal 2018-19, il primo anno di Cristiano Ronaldo alla Juve. Poi ne arriveranno altre.",
+      "🤝 Trovi solo chi ha scelto la tua stessa stagione, e «Un'altra partita» resta su quella."
+    ]
+  },
+  {
+    v: 844,
+    data: "28 dicembre 2026",
+    titolo: "🃏 Mini Asta del Fanta: figurine più pulite",
+    descrizione: [
+      "🛡️ In alto a sinistra resta solo lo stemma della squadra: via il cerchietto con la stella che c’era sotto.",
+      "🥇 Oro, argento o bronzo? Lo dice la cornice, come sempre. Le carte RARA ed EX tengono la loro targhetta."
+    ]
+  },
+  {
+    v: 843,
+    data: "28 dicembre 2026",
+    titolo: "🛡️ Mini Asta del Fanta: gli stemmi delle squadre",
+    descrizione: [
+      "🃏 Sulle figurine, al posto dello scudetto con la sigla, c’è lo stemma vero della squadra: in alto a sinistra e sulla maglia.",
+      "🔨 All’asta lo stemma sta accanto al nome della squadra: capisci al volo di chi è il calciatore.",
+      "📒 Anche nell’album ogni squadra ha il suo stemma, e quando la completi entra nello scudo dal bordo d’oro. Vale anche per le stagioni passate."
+    ]
+  },
+  {
     v: 842,
     data: "28 dicembre 2026",
     titolo: "✋ La Linea del Tempo: il furto è più chiaro (e più giusto)",

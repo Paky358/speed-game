@@ -438,6 +438,7 @@
       if (Dz && Dz.stanza === EZ.stanza) sala.duello = { a: Dz.a, b: Dz.b, na: Dz.na, nb: Dz.nb, stanza: Dz.stanza, gioco: Dz.gioco || EZ.gioco, imp: Dz.imp || {},
         n: Dz.fine ? +Dz.fine.n || 0 : 0, fine: Dz.fine || null, visti: Dz.fine ? (function (o) { o[String(Dz.fine.giro | 0)] = 1; return o; })({}) : {} };
       if (EZ.ctx) { sala.inGioco = true; sala.ctx = EZ.ctx; }
+      if (EZ.tp) { sala.tp = EZ.tp; sala.nelSeme = { stanza: EZ.stanza, ids: EZ.tp.ids.filter(function (x) { return x !== "host"; }) }; }
     }
     // (Passo 5) la mia pagina si è ricaricata con un gioco in corso nella Sala: il duello dei due amici continua (era sul
     // telefono di chi l'ha aperto); il mio gioco, se sa riprendere e la sua partita è ricordata, si riapre con lo STESSO codice
@@ -445,13 +446,14 @@
     var riprendiG = null, RG = R0 && R0.gioco && R0.gioco.id && R0.gioco.stanza && !R0.elim ? R0.gioco : null, gRG = RG ? giocoDa(RG.id) : null;
     if (gRG) {
       var Dr = RG.duello && RG.duello.stanza === RG.stanza && RG.duello.a && RG.duello.b ? RG.duello : null;
-      if (Dr || (gRG.riprende && cuore.ripresaDi(gRG.id, RG.stanza))) {
+      var tpR = !Dr && RG.tp && RG.tp.x === RG.stanza && Array.isArray(RG.tp.ids) ? RG.tp : null;   // 🔎👥 (eravamo ospiti di un altro gruppo: la partita è là, ci rientro)
+      if (Dr || tpR || (gRG.riprende && cuore.ripresaDi(gRG.id, RG.stanza))) {
         sala.gioco = gRG.id; sala.stanza = RG.stanza; sala.fase = typeof RG.fase === "string" ? RG.fase : "gioco";
         sala.fuori = RG.fuori && typeof RG.fuori === "object" ? RG.fuori : {}; sala.scelti = Array.isArray(RG.scelti) ? RG.scelti : null;
         if (Dr) sala.duello = { a: Dr.a, b: Dr.b, na: Dr.na, nb: Dr.nb, stanza: Dr.stanza, gioco: Dr.gioco || gRG.id, imp: Dr.imp || {},
           n: Dr.fine ? +Dr.fine.n || 0 : 0, fine: Dr.fine || null, visti: Dr.fine ? (function (o) { o[String(Dr.fine.giro | 0)] = 1; return o; })({}) : {} };
         else {
-          sala.inGioco = true; riprendiG = { g: gRG, imp: RG.imp || {} };
+          sala.inGioco = true; riprendiG = { g: gRG, imp: RG.imp || {}, tp: tpR }; if (tpR) sala.tp = tpR;
           // (chi era nella partita: anche se adesso è via, quando ricarica torna nella partita e non resta nella Sala)
           if (Array.isArray(RG.nel)) sala.nelSeme = { stanza: RG.stanza, ids: RG.nel.filter(function (id) { return typeof id === "string"; }).slice(0, 40) };
         }
@@ -472,6 +474,7 @@
       if (!sala.gioco || !sala.stanza || sala.elim) return null;
       var D = sala.duello && sala.duello.stanza === sala.stanza ? sala.duello : null;
       return { id: sala.gioco, stanza: sala.stanza, fase: sala.fase || "lobby", fuori: sala.fuori || {}, scelti: sala.scelti || null, imp: D ? null : (sala.impGioco || null),
+        tp: sala.tp && sala.tp.x === sala.stanza ? sala.tp : undefined,   // 🔎👥 (siamo ospiti al tavolo di un altro gruppo)
         nel: nelGiocoSala(sala),   // (chi è nella partita: se la pagina si ricarica, chi è via e poi torna rientra nella partita)
         duello: D ? { a: D.a, b: D.b, na: D.na, nb: D.nb, stanza: D.stanza, gioco: D.gioco, imp: D.imp || {}, fine: D.fine || null } : null };
     }
@@ -497,6 +500,7 @@
         fase: sala.gioco ? (sala.fase || "lobby") : null, nel: sala.gioco ? nelGiocoSala(sala) : [], fuori: sala.gioco ? fuoriSala(sala) : [],
         sceglie: !sala.gioco && sala.sceglie ? (sala.sceglie === "sfida" ? 2 : 1) : undefined, giocate: sala.giocate || {},
         sc: sala.gioco && sala.scelti ? sala.scelti : undefined,
+        tp: sala.gioco && sala.tp && sala.tp.x === sala.stanza ? { ids: sala.tp.ids, s: sala.tp.s } : undefined,   // 🔎👥 (ospiti al tavolo di un altro gruppo: chi ci va)
         punto: sala.gioco && sala.punto ? sala.punto : undefined,
         duello: D ? { a: D.a, b: D.b, na: D.na, nb: D.nb, stanza: D.stanza, gioco: D.gioco, imp: D.imp, fine: D.fine } : undefined,
         trasloco: sala.trasloco || undefined,   // (la Sala si è spostata nella Compagnia: chi la legge ci va da solo)
@@ -583,7 +587,7 @@
         sala.pronta = true;
         if (sala.resta && !S0.restaVista) { S0.restaVista = true; cuore.restaRiprendi(); }   // ("👑 Chi vince resta" continua: Sala riaperta, subentro, trasloco)
         if (gPartenza) { var gp2 = gPartenza; gPartenza = null; bcast(); return salaPreparaGioco(gp2); }
-        if (riprendiG) { var rg = riprendiG; riprendiG = null; bcast(); return salaRiprendiGioco(rg.g, rg.imp); }   // (la Sala è mia: il gioco riprende)
+        if (riprendiG) { var rg = riprendiG; riprendiG = null; bcast(); if (rg.tp) return entraGiocoHost(); return salaRiprendiGioco(rg.g, rg.imp); }   // (la Sala è mia: il gioco riprende)
         if (votoPrima && !sala.gioco) { var vp = votoPrima; votoPrima = null; if (cuore.salaVotoRiprendi(vp, votoCont)) return; }   // ("🗳️ Scegliamo insieme": il voto si riapre)
         agg();
       },
@@ -621,6 +625,7 @@
         if (m && (m.t === "salaEsito" || m.t === "duelloFase")) return cuore.msgDuello(id, m);
         // "🗳️ Scegliamo insieme": il voto di un amico ({ n: quale voto, g: il gioco })
         if (m && m.t === "voto") return cuore.salaVotoSegna(id, m.n, m.g);
+        if (m && m.t === "tpFinita") return tpFinita(m.stanza);   // 🔎👥
         // un amico è uscito apposta dal gioco (non lo aspettiamo) o ci rientra ("Rientra ▶")
         if (m && (m.t === "esco" || m.t === "rientro")) {
           if (!sala.membri.some(function (x) { return x.id === id; })) return;
@@ -766,6 +771,7 @@
       ez.fuori = {}; (Array.isArray(m.fuori) ? m.fuori : []).forEach(function (x) { if (x !== "host") ez.fuori[id2(x)] = m.stanza; });
       ez.scelti = Array.isArray(m.sc) ? m.sc.filter(function (x) { return x !== "host"; }).map(id2) : null;
       if (D) ez.duello = Object.assign({}, D, { a: id2(D.a), b: id2(D.b) });
+      if (m.tp && Array.isArray(m.tp.ids)) ez.tp = { x: m.stanza, ids: m.tp.ids.filter(function (x) { return x !== "host"; }).map(id2), s: m.tp.s || null };   // 🔎👥
       if (resto) ez.ctx = resto;
     }
     if (!resto) { lasciaPartita(); SGNet.chiudiGiochi(); cuore.togliVia(); cuore.FINE = null; }   // (la partita era sul telefono che è andato via)
@@ -785,7 +791,8 @@
     }
     if (sala && codiceSala && sala.codice === codiceSala) {
       if (sala.stanza === code && sala.duello && sala.duello.a === "host") { sala.inGioco = true; return cuore.fineDuelloSala(); }
-      if (sala.stanza === code && !sala.duello) { sala.gioco = null; sala.stanza = null; sala.fase = null; sala.fuori = {}; sala.scelti = null; sala._bcast(); }
+      if (sala.stanza === code && sala.tp && sala.tp.x === code && !finita) { sala.fuori = sala.fuori || {}; sala.fuori.host = code; sala.inGioco = false; sala.ctx = null; sala._bcast(); return disegnaSalaHost(); }   // 🔎👥 (esco io, gli altri continuano)
+      if (sala.stanza === code && !sala.duello) { sala.tp = null; sala.gioco = null; sala.stanza = null; sala.fase = null; sala.fuori = {}; sala.scelti = null; sala._bcast(); }
       sala.inGioco = false; sala.ctx = null; sala.fineDuello = null;
       return disegnaSalaHost();
     }
@@ -1065,7 +1072,48 @@
     S0.guardoCtx = null;
     lasciaPartita(); SGNet.chiudiGiochi(); cuore.togliGuardo();
     cuore.linkParams = { gioco: g.id, stanza: code };
-    avviaPartita(g, [], {}, null, cuore.ctxGiocoAmico(code));
+    avviaPartita(g, [], {}, null, S0.tp && S0.tp.x === code ? ctxOspiti(code) : cuore.ctxGiocoAmico(code));
+  }
+
+  // ---------- 🔎👥 LA SALA OSPITE A UN ALTRO TAVOLO (28 dic 2026, «Trova la partita» della Mini Asta in 2 o 3 amici) ----------
+  // Il proprietario: «magari due amici possono andare in trova una partita». Due gruppi che cercano insieme si incontrano così: uno dei due si siede al
+  // tavolo dell'altro. La Sala resta aperta e resta sua: cambia solo la stanza del gioco (sala.stanza = quella dell'altro gruppo) e gli amici ci vanno
+  // da soli, come per ogni gioco nuovo. sala.tp = { x: la stanza dove siamo ospiti, ids: chi ci va, s: la stagione }. Finita la partita chi tiene la
+  // Sala la riporta a casa (salaTorna): una saletta nuova dello stesso gioco, con le regole di prima.
+  // La chiede il gioco (t.salaPuo, t.salaVaiA, t.salaTorna, t.sala, t.salaCerca, t.salaFinita)
+  function salaPuo(P) { return !!(sala && P && P.salaCtx && sala.ctx === P.salaCtx && sala.gioco === P.g.id && !sala.elim && !sala.duello && !sala.resta && salaSempre()); }
+  function ctxOspiti(code) {   // il mio posto (tengo la Sala) al tavolo di un altro: esco io e gli amici continuano; se il tavolo si chiude si torna a casa
+    var ctx = cuore.ctxGiocoAmico(code); ctx.tpFuori = 1;
+    ctx.finita = function () { salaTorna(null); };
+    delete ctx.chiusa;   // (se il tavolo si chiude decide il gioco: sul podio si resta, prima si torna a casa)
+    return ctx;
+  }
+  function salaVaiA(P, codice, id, ids, s) {   // id: come mi chiamo in quella stanza (l'altro gruppo mi ha tenuto il posto con quello)
+    if (!salaPuo(P) || !codice) return false;
+    var C = String(codice).toUpperCase(), g = P.g; ids = (ids || []).slice();
+    lasciaPartita();
+    sala.stanza = C; sala.fase = "lobby"; sala.fuori = {}; sala.scelti = null; sala.inGioco = true;
+    sala.tp = { x: C, ids: ["host"].concat(ids), s: s || null }; sala.nelSeme = { stanza: C, ids: ids };   // (chi ricarica la pagina torna nella partita)
+    var ctx = ctxOspiti(C);
+    sala._bcast(); SGNet.chiudiGiochi(1500);   // (prima gli amici ci vanno, poi la stanza di prima si chiude)
+    SGNet.ricordaId(C, id); cuore.linkParams = { gioco: g.id, stanza: C };
+    avviaPartita(g, [], {}, null, ctx);
+    return true;
+  }
+  // opz.cerca = { s: stagione, n: quanti eravamo } → nella saletta nuova si ricomincia a cercare da soli
+  function salaTorna(opz) {
+    var g = sala && sala.gioco ? giocoDa(sala.gioco) : null; if (!g) return false;
+    lasciaPartita(); SGNet.chiudiGiochi();
+    sala.cerca = opz && opz.cerca ? Object.assign({ n: sala.tp ? sala.tp.ids.length : 2 }, opz.cerca) : null; sala.tp = null; sala.nelSeme = null;
+    salaPreparaGioco(g, { stessi: true });
+    return true;
+  }
+  function salaCerca() { var c = sala && sala.cerca; if (sala) sala.cerca = null; return c || null; }
+  // la partita dagli altri è finita e io (che tengo la Sala) ne ero uscito: un amico che torna nella Sala lo dice, e il gioco non c'è più
+  function tpFinita(stanza) {
+    if (!sala || !stanza || sala.stanza !== stanza || sala.inGioco || sala.duello || sala.elim) return;
+    sala.gioco = null; sala.stanza = null; sala.fase = null; sala.fuori = {}; sala.scelti = null; sala.ctx = null; sala.tp = null; sala.nelSeme = null;
+    sala._bcast(); if (!hostSceglie()) disegnaSalaHost();
   }
 
   // l'host della Sala sta scegliendo il gioco («Quale gioco?», «Tris in 4», «Chi gioca?»): la Sala non lo copre
@@ -1254,7 +1302,7 @@
     sala.gioco = g.id; sala.stanza = C; sala.inGioco = true; sala.sceglie = false;
     cuore.segnaFatto(g.id); if (sala.voto) { clearTimeout(sala.tVoto); sala.voto = null; }   // (un gioco che parte chiude anche il voto)
     if (!opz.ripresa) { sala.fase = "lobby"; sala.fuori = {}; }
-    sala.duello = null;
+    sala.duello = null; sala.tp = null;
     sala.impGioco = cuore.impSalvabili(impostazioni);   // (le regole di questa partita: se la pagina si ricarica, la Sala la riprende con queste)
     // chi gioca, se l'ha scelto l'host ("Chi gioca?"): gli altri guardano e a fine partita non hanno «Ci sto»
     sala.scelti = impostazioni && impostazioni.scelti && impostazioni.scelti.length ? impostazioni.scelti.map(function (x) { return x.id; }) : null;     // (si comincia dalla saletta; chi era uscito dal gioco di prima conta di nuovo)
@@ -1463,6 +1511,12 @@
           S.giocoSala = { gioco: m.gioco, stanza: m.stanza, fase: fase, punto: typeof m.punto === "string" ? m.punto.slice(0, 40) : "" };
           S.fuori = Array.isArray(m.fuori) ? m.fuori : [];
           if (S.guardoIn && S.guardoIn !== m.stanza) { S.guardoIn = null; S.guardoFine = null; }
+          // 🔎👥 gli amici si siedono al tavolo di un altro gruppo (sala.tp): chi non è tra quelli resta nella Sala (là non c'è posto per lui)
+          S.tp = m.tp && Array.isArray(m.tp.ids) ? { x: m.stanza, ids: m.tp.ids, s: typeof m.tp.s === "string" ? m.tp.s : null } : null;
+          if (S.tp && S.inGioco !== m.stanza && mio && S.tp.ids.indexOf(mio) < 0) {
+            if (S.inGioco !== null) { S.inGioco = null; lasciaPartita(); SGNet.chiudiGiochi(); cuore.togliVia(); cuore.FINE = null; }
+            S.finitoDa = m.stanza; return disegnaSalaOspite();
+          }
           // "👑 Chi vince resta": ogni sfida si apre da sola su tutti i telefoni, a qualunque punto sia. Chi la gioca entra; gli
           // altri la guardano senza entrare (la targhetta "👀 Guardi · in coda: sei 2°"), tranne chi ha smesso di guardare questa
           var RS = S.resta && S.resta.sfida && S.resta.sfida.stanza === m.stanza ? S.resta.sfida : null;
@@ -1849,8 +1903,11 @@
         fineSalaAmico(g2, classifica, P, ctx, false, torna);
       },
       // il gioco ha chiuso la sua stanza (partita finita): niente "Collegamento perso", si torna nella Sala
-      chiusa: function () { torna(true); pillola("sala", "🏁 Partita finita: si torna in Sala", "verde", 2600); }
+      chiusa: function () { torna(true); pillola("sala", "🏁 Partita finita: si torna in Sala", "verde", 2600); },
+      tpFuori: salaG && salaG.tp && salaG.tp.x === code ? 1 : 0,   // 🔎👥 (siamo ospiti al tavolo di un altro gruppo)
+      finita: function () { torna(true); if (salaG && salaG.codice === codiceSala && salaG.rete) try { salaG.rete.invia({ t: "tpFinita", stanza: code }); } catch (e) {} }   // (per me la partita è finita: torno nella Sala)
     };
+    if (ctx.tpFuori) delete ctx.chiusa;
     avviaPartita(g, [], {}, null, ctx);
   }
   // "👀 Guarda" nella Sala: la partita in corso senza entrare (niente join: la targhetta "👀 Guardi", nessuna mossa). Uscendo
@@ -2001,6 +2058,7 @@
 
 
   // ---- al cuore: quello di questo pezzo che usano il cuore e gli altri pezzi ----
+  cuore.salaPuo = salaPuo; cuore.salaVaiA = salaVaiA; cuore.salaTorna = salaTorna; cuore.salaCerca = salaCerca;   // 🔎👥
   cuore.aDue = aDue; cuore.aGioco = aGioco; cuore.apriCompagnia = apriCompagnia; cuore.attesiSala = attesiSala; cuore.capoDi = capoDi;
   cuore.chiudiSala = chiudiSala; cuore.chiudiSalaOspite = chiudiSalaOspite; cuore.codiceComp = codiceComp; cuore.compDi = compDi;
   cuore.compVuota = compVuota; cuore.creaSala = creaSala; cuore.disegnaSalaHost = disegnaSalaHost; cuore.disegnaSalaOspite = disegnaSalaOspite;
