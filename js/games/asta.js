@@ -11815,30 +11815,43 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       }
       ctx.restore();
     }
+    // 🥅 LE PORTE NUOVE (28 dic 2026, il proprietario: «le porte nel campo della mia asta possono essere rese un po' più realistiche? O comunque
+    // possono essere migliorate?»). SPENTE finché non dice sì sulle foto (PORTE_NUOVE = false; per le foto window.__portaNuova = true). Cambia solo
+    // COME si vede: 1) la rete si GONFIA dove entra il pallone (indietro e tirata verso quel punto) e torna piano, solo DOPO che il pallone è
+    // entrato (sc.rete); 2) la profondità: la rete più fitta sopra e ai lati, i sostegni dietro; 3) i pali più bianchi e staccati dai
+    // cartelloni, l'ombra della porta sul prato; 4) il legno che trema di più quando il pallone lo colpisce (solo dopo il colpo). Tutto canvas
+    var PORTE_NUOVE = false;
+    function portaN() { var f = window.__portaNuova; return f === true || (f !== false && PORTE_NUOVE); }
     function porta3D(vicina, parte, sc, p) {
-      var sg = vicina ? 1 : -1, Xg = 0.5 + sg * GL * 0.496, Xn = 0.5 + sg * NET * 0.496, Ya = 0.08 + 0.416 * 0.84, Yb = 0.08 + 0.584 * 0.84, HB = 2.44, HR = HB * 0.88;
-      var attaccata = !!sc && (vicina ? vrs(sc) > 0 : vrs(sc) < 0), colpo = null; if (attaccata) colpiPorta(sc).forEach(function (c) { if (p >= c.t && p < c.t + 0.09) colpo = c; });
-      var trema = colpo ? Math.sin((p - colpo.t) * 320) * (1 - (p - colpo.t) / 0.09) * 1.8 : 0;
+      var NU = portaN(), sg = vicina ? 1 : -1, Xg = 0.5 + sg * GL * 0.496, Xn = 0.5 + sg * NET * 0.496, Ya = 0.08 + 0.416 * 0.84, Yb = 0.08 + 0.584 * 0.84, HB = 2.44, HR = HB * 0.88;
+      var attaccata = !!sc && (vicina ? vrs(sc) > 0 : vrs(sc) < 0), colpo = null; var DC = NU ? 0.13 : 0.09; if (attaccata) colpiPorta(sc).forEach(function (c) { if (p >= c.t && p < c.t + DC) colpo = c; });
+      var trema = colpo ? Math.sin((p - colpo.t) * 320) * (1 - (p - colpo.t) / DC) * (NU ? 3.4 : 1.8) : 0;
       function tre(X, Y, H, sc2) { var b = base(X, Y), q = campoSchermo(b[0], b[1]); return [q[0] + (sc2 ? trema * q[2] : 0), q[1] - H * ZKU() * UU * CAM.z * q[2], q[2]]; }
       function linea(a, b) { ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
       function rete(q, nu, nv, gonfia) {   // una faccia della rete: q = 4 angoli [X, Y, H] (0-1-2-3), nu × nv quadretti; gonfia(X, Y, H) = quanto esce verso di noi
-        var P = function (a, b) { var X = q[0][0] + (q[1][0] - q[0][0]) * a + (q[3][0] - q[0][0]) * b, Y = q[0][1] + (q[1][1] - q[0][1]) * a + (q[3][1] - q[0][1]) * b, H = q[0][2] + (q[1][2] - q[0][2]) * a + (q[3][2] - q[0][2]) * b; if (gonfia) X += sg * gonfia(Y, H); return tre(X, Y, H); };
-        var c = [P(0, 0), P(1, 0), P(1, 1), P(0, 1)]; ctx.beginPath(); c.forEach(function (z, i) { if (i) ctx.lineTo(z[0], z[1]); else ctx.moveTo(z[0], z[1]); }); ctx.closePath(); ctx.fillStyle = "rgba(255,255,255,.07)"; ctx.fill();
-        ctx.strokeStyle = "rgba(255,255,255,.42)"; ctx.lineWidth = Math.max(0.6, 0.9 * c[0][2]); var i, j, z;
-        var nj = gonfia ? 6 : 1, ni = gonfia ? 8 : 1; ctx.beginPath();   // (una sola linea per faccia: sui telefoni lenti costa meno; i punti in mezzo solo se la rete si gonfia)
+        var P = function (a, b) { var X = q[0][0] + (q[1][0] - q[0][0]) * a + (q[3][0] - q[0][0]) * b, Y = q[0][1] + (q[1][1] - q[0][1]) * a + (q[3][1] - q[0][1]) * b, H = q[0][2] + (q[1][2] - q[0][2]) * a + (q[3][2] - q[0][2]) * b; if (gonfia) { var gg = gonfia(Y, H); X += sg * gg; if (NU && pinza) { var wg = gg * pinza; Y -= (Y - yB) * wg; H -= (H - hB) * wg; } } return tre(X, Y, H); };
+        var c = [P(0, 0), P(1, 0), P(1, 1), P(0, 1)]; ctx.beginPath(); c.forEach(function (z, i) { if (i) ctx.lineTo(z[0], z[1]); else ctx.moveTo(z[0], z[1]); }); ctx.closePath(); ctx.fillStyle = NU ? "rgba(255,255,255,.1)" : "rgba(255,255,255,.07)"; ctx.fill();
+        ctx.strokeStyle = NU ? (vicina ? "rgba(255,255,255,.5)" : "rgba(255,255,255,.62)") : "rgba(255,255,255,.42)"; ctx.lineWidth = NU ? Math.max(0.5, 0.7 * c[0][2]) : Math.max(0.6, 0.9 * c[0][2]); var i, j, z;
+        var nj = gonfia ? (NU ? 10 : 6) : 1, ni = gonfia ? (NU ? 14 : 8) : 1; ctx.beginPath();   // (una sola linea per faccia: sui telefoni lenti costa meno; i punti in mezzo solo se la rete si gonfia)
         for (i = 0; i <= nu; i++) for (j = 0; j <= nj; j++) { z = P(i / nu, j / nj); if (j) ctx.lineTo(z[0], z[1]); else ctx.moveTo(z[0], z[1]); }
         for (j = 0; j <= nv; j++) for (i = 0; i <= ni; i++) { z = P(i / ni, j / nv); if (i) ctx.lineTo(z[0], z[1]); else ctx.moveTo(z[0], z[1]); }
         ctx.stroke();
       }
       function sbarra(a, b, sp, vert) {   // un palo (vert) o la traversa: il tubo bianco con la luce da una parte e l'ombra dall'altra
-        ctx.lineCap = "round"; ctx.strokeStyle = "rgba(30,38,52,.6)"; ctx.lineWidth = sp + 1.6; linea(a, b);
+        ctx.lineCap = "round"; ctx.strokeStyle = NU ? "rgba(14,18,28,.8)" : "rgba(30,38,52,.6)"; ctx.lineWidth = sp + (NU ? 2.2 : 1.6); linea(a, b);
         var g = vert ? ctx.createLinearGradient(a[0] - sp / 2, 0, a[0] + sp / 2, 0) : ctx.createLinearGradient(0, a[1] - sp / 2, 0, a[1] + sp / 2);
-        g.addColorStop(0, "#ffffff"); g.addColorStop(0.5, "#eef1f6"); g.addColorStop(1, "#a7b0bf"); ctx.strokeStyle = g; ctx.lineWidth = sp; linea(a, b);
+        g.addColorStop(0, "#ffffff"); g.addColorStop(0.5, NU ? "#ffffff" : "#eef1f6"); g.addColorStop(1, NU ? "#d3d9e3" : "#a7b0bf"); ctx.strokeStyle = g; ctx.lineWidth = sp; linea(a, b);
       }
-      var gonfia = null;
+      var gonfia = null, pinza = 0, yB = 0, hB = 0;
       if (attaccata && sc.rete != null && p >= sc.rete) {   // (il fondo della rete si gonfia dove entra il pallone e torna piano)
-        var tt = p - sc.rete, qb = lungo(sc.palla, sc.rete + 0.03, true) || [0, 0.5, 0.5, 0], yB = pieno(sc, qb[1], qb[2])[1], hB = Math.min(HR, qb[3] || 0.6), amp = 0.009 * Math.exp(-tt * 7) * (0.65 + 0.35 * Math.cos(tt * 38));
-        gonfia = function (Y, H) { return amp * Math.exp(-Math.pow((Y - yB) / 0.03, 2) - Math.pow((H - hB) / 1.1, 2)); };
+        var tt = p - sc.rete, qb = lungo(sc.palla, sc.rete + 0.03, true) || [0, 0.5, 0.5, 0]; yB = pieno(sc, qb[1], qb[2])[1]; hB = Math.min(HR, qb[3] || 0.6);
+        if (NU) {   // 🥅 (più forte e più larga; prima sale in fretta, poi torna a posto ondeggiando; e le maglie si tirano verso il punto)
+          var su = Math.min(1, tt / 0.025), amp = 0.024 * su * Math.exp(-Math.max(0, tt - 0.025) * 5.5) * (0.62 + 0.38 * Math.cos(Math.max(0, tt - 0.025) * 34));
+          pinza = 11; gonfia = function (Y, H) { return amp * Math.exp(-Math.pow((Y - yB) / 0.05, 2) - Math.pow((H - hB) / 1.3, 2)); };
+        } else {
+          var amp0 = 0.009 * Math.exp(-tt * 7) * (0.65 + 0.35 * Math.cos(tt * 38));
+          gonfia = function (Y, H) { return amp0 * Math.exp(-Math.pow((Y - yB) / 0.03, 2) - Math.pow((H - hB) / 1.1, 2)); };
+        }
       }
       ctx.save(); ctx.setTransform(A.d, 0, 0, A.d, 0, 0); ctx.lineJoin = "round";
       var g0 = tre(Xg, Ya, 0, 1), g1 = tre(Xg, Yb, 0, 1), t0 = tre(Xg, Ya, HB, 1), t1 = tre(Xg, Yb, HB, 1), sp = Math.max(2.2, UU * CAM.z * g0[2] * 0.34);
@@ -11846,6 +11859,16 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         var n0 = tre(Xn, Ya, 0), n1 = tre(Xn, Yb, 0);   // l'ombra a terra sotto la rete e ai piedi dei pali
         ctx.beginPath(); [g0, g1, n1, n0].forEach(function (z, i) { if (i) ctx.lineTo(z[0], z[1]); else ctx.moveTo(z[0], z[1]); }); ctx.closePath(); ctx.fillStyle = "rgba(0,0,0,.14)"; ctx.fill();
         [g0, g1].forEach(function (z) { ctx.beginPath(); ctx.ellipse(z[0], z[1], sp * 1.4, sp * 0.5, 0, 0, Math.PI * 2); ctx.fillStyle = "rgba(0,0,0,.28)"; ctx.fill(); });
+        if (NU) {   // 🥅 l'ombra dei pali e della traversa sul prato (la luce dall'alto, un po' di lato: cade verso il campo)
+          var om = function (Y, H) { return tre(Xg - sg * H * 0.0042, Y + H * 0.0095, 0); }, s0 = om(Ya, HB), s1 = om(Yb, HB);
+          ctx.lineCap = "round"; ctx.strokeStyle = notteOn() ? "rgba(0,0,0,.12)" : "rgba(0,0,0,.2)"; ctx.lineWidth = sp * 0.95;
+          ctx.beginPath(); ctx.moveTo(g0[0], g0[1]); ctx.lineTo(s0[0], s0[1]); ctx.lineTo(s1[0], s1[1]); ctx.lineTo(g1[0], g1[1]); ctx.stroke();
+        }
+      }
+      function sostegni() {   // 🥅 i sostegni dietro la rete: due pali sottili e la sbarra in alto, i tubi a terra
+        if (!NU) return; var a0 = tre(Xn, Ya, 0), a1 = tre(Xn, Yb, 0), b0 = tre(Xn, Ya, HR), b1 = tre(Xn, Yb, HR);
+        ctx.lineCap = "round"; ctx.strokeStyle = vicina ? "rgba(214,220,230,.4)" : "rgba(214,220,230,.85)"; ctx.lineWidth = Math.max(0.7, sp * (vicina ? 0.2 : 0.32));   // (la porta vicina si vede da dietro: i sostegni sono davanti al portiere, leggeri)
+        ctx.beginPath(); ctx.moveTo(a0[0], a0[1]); ctx.lineTo(b0[0], b0[1]); ctx.lineTo(b1[0], b1[1]); ctx.lineTo(a1[0], a1[1]); ctx.moveTo(g0[0], g0[1]); ctx.lineTo(a0[0], a0[1]); ctx.lineTo(a1[0], a1[1]); ctx.lineTo(g1[0], g1[1]); ctx.moveTo(t0[0], t0[1]); ctx.lineTo(b0[0], b0[1]); ctx.moveTo(t1[0], t1[1]); ctx.lineTo(b1[0], b1[1]); ctx.stroke();
       }
       function telaio() {
         sbarra(g0, t0, sp, true); sbarra(g1, t1, sp, true); sbarra(t0, t1, sp, false);
@@ -11856,10 +11879,10 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         }
       }
       function fianchi() {
-        rete([[Xg, Ya, HB], [Xg, Yb, HB], [Xn, Yb, HR], [Xn, Ya, HR]], 10, 2);   // il tetto
-        rete([[Xg, Ya, 0], [Xn, Ya, 0], [Xn, Ya, HR], [Xg, Ya, HB]], 2, 4); rete([[Xg, Yb, 0], [Xn, Yb, 0], [Xn, Yb, HR], [Xg, Yb, HB]], 2, 4);   // i fianchi
+        rete([[Xg, Ya, HB], [Xg, Yb, HB], [Xn, Yb, HR], [Xn, Ya, HR]], NU ? 16 : 10, NU ? 3 : 2);   // il tetto
+        rete([[Xg, Ya, 0], [Xn, Ya, 0], [Xn, Ya, HR], [Xg, Ya, HB]], NU ? 3 : 2, NU ? 7 : 4); rete([[Xg, Yb, 0], [Xn, Yb, 0], [Xn, Yb, HR], [Xg, Yb, HB]], NU ? 3 : 2, NU ? 7 : 4);   // i fianchi
       }
-      function fondo() { rete([[Xn, Ya, 0], [Xn, Yb, 0], [Xn, Yb, HR], [Xn, Ya, HR]], 12, 5, gonfia); }
+      function fondo() { sostegni(); rete([[Xn, Ya, 0], [Xn, Yb, 0], [Xn, Yb, HR], [Xn, Ya, HR]], NU ? 18 : 12, NU ? 7 : 5, gonfia); }
       if (parte === "telaio") { ombra(); telaio(); fianchi(); }
       else if (parte === "rete") fondo();
       else if (parte === "dietro") { ombra(); fondo(); fianchi(); }   // (la porta in alto si vede da davanti: prima il fondo e i fianchi…)
