@@ -729,7 +729,7 @@
       d.appendChild(sezione("imbuto", "Chi arriva e chi resta", I.n ? num(I.n) + " nuovi → " + num(I.p) + (I.p === 1 ? " profilo" : " profili") : "", function (b, r) { imbuto(b, r, P); }));
       d.appendChild(sezione("tornano", "Chi torna, per provenienza", "", tornano));
       d.appendChild(sezione("link", "Link per link", num(tot(P.giorni, campo("n"))) + " arrivi", function (b) { linkPerLink(b, X); }));
-      d.appendChild(sezione("findove", "Fin dove arrivano nelle partite", "Ruota, Prezzo, Linea del Tempo", function (b) { finDove(b, P); }));
+      d.appendChild(sezione("findove", "Fin dove arrivano nelle partite", "", function (b) { finDove(b, P); }));
       var so = [["ig", "Instagram"], ["tk", "TikTok"], ["yt", "YouTube"]].map(function (x) { return [x[1], (m["so_" + x[0]] || 0) * k]; }), soT = so.reduce(function (a, x) { return a + x[1]; }, 0);
       d.appendChild(sezione("social", "I nostri social", num(soT) + (soT === 1 ? " tocco" : " tocchi"), function (b) {
         b.appendChild(spiega("Quante volte toccano i segni di Instagram, TikTok e YouTube nella prima schermata. Ogni tocco conta, anche due volte la stessa persona."));
