@@ -516,6 +516,8 @@
   cuore.numeriFine = NUMERI ? finita : function () {};
   cuore.numeriManche = NUMERI ? manche : function () {};
   cuore.numeriPunto = NUMERI ? punto : function () {};
+  // 📣 (28 dic 2026) i tocchi sui segni dei nostri social nella prima schermata: m.so_ig / so_tk / so_yt, ogni tocco un «+1»
+  cuore.numeriSocial = NUMERI ? function (k) { if (/^(ig|tk|yt)$/.test(k)) conta("m.so_" + k, null, true); } : function () {};
   // 🔎 (19 dic 2026, chat «Trova la partita») i conti di «Trova la partita» della Mini Asta: tp_cerca, tp_utenti (una volta al giorno),
   // tp_via_1…tp_via_4 (partite partite con N persone vere), tp_fine, tp_altra («Un'altra partita»), tp_esce, tp_unione, tp_posto_bot,
   // tp_senza_rete, tp_annulla. Solo «+1», come gli altri (nel foglio del giorno sotto «tp»: la pagina li mostra nel riquadro «🔎 Trova la partita»)

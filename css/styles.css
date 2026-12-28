@@ -4204,9 +4204,13 @@ html body.tema-oro::after{ background:radial-gradient(130% 70% at 50% 0%, #13173
 .oro.home.home-menu-sotto .home-logo{ display:none; }
 .oro.home.home-menu-sotto .home-titolo{ font-size:1.6rem; margin:0; }
 .oro.home.home-menu-sotto .home-titolo::after{ display:none; }
-.oro.home.home-menu-sotto .ms-monete{ flex:0 0 auto; display:flex; align-items:center; min-height:44px; padding:0 14px; border:0; border-radius:99px;
-  font:700 .92rem var(--o-tit); color:var(--o-oro-testo); background:var(--o-carta); box-shadow:inset 0 0 0 1px var(--o-filo); font-variant-numeric:tabular-nums; }
-.oro.home .ms-monete .emo{ --emo-tinta:var(--o-oro-testo); --emo-col:var(--o-oro-testo); margin-right:6px; }
+/* 📣 i nostri social al posto delle Speed Coins (28 dic 2026): tre segni a linea, da toccare 44x44 (42 sui telefoni più stretti) */
+.oro.home .ms-social{ flex:0 0 auto; display:flex; margin-right:-10px; }
+.oro.home .ms-social a{ display:flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:14px; color:#ff5c8a; -webkit-tap-highlight-color:transparent; }
+.oro.home .ms-social svg{ display:block; width:23px; height:23px; }
+.oro.home .ms-social a:active{ transform:scale(.92); }
+.oro.home .ms-destra{ flex:0 0 auto; display:flex; align-items:center; gap:18px; }
+@media (hover:hover){ .oro.home .ms-social a:hover{ background:rgba(224,34,90,.16); } }
 .oro .menu-sotto{ position:fixed; z-index:40; left:50%; bottom:0; transform:translateX(-50%); width:100%; max-width:600px;
   display:flex; gap:2px; padding:6px max(8px, env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-right));
   background:#0d1020; box-shadow:0 -1px 0 rgba(255,255,255,.08), 0 -14px 28px -10px rgba(0,0,0,.7); }
@@ -4244,6 +4248,8 @@ html body.tema-oro::after{ background:radial-gradient(130% 70% at 50% 0%, #13173
   .oro.home .ms-installa .emo{ margin-right:5px; }
 }
 @media (max-width:345px){
+  .oro.home .ms-social a{ width:42px; }
+  .oro.home.home-menu-sotto .home-hero:has(.ms-social) .home-titolo{ font-size:1.25rem; }
   .oro.home.home-menu-sotto .home-hero:has(.ms-installa) .home-titolo{ font-size:1.25rem; }
   .oro.home.home-menu-sotto .ms-installa{ padding:0 10px; font-size:.74rem; }
   .oro.home .ms-installa .emo{ margin-right:4px; }

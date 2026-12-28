@@ -166,6 +166,20 @@
     });
     return r;
   }
+  // 📣 (28 dic 2026) le nostre pagine: tre segni a linea nella testata della prima schermata, al posto delle Speed Coins.
+  //  Un indirizzo vuoto = il suo segno non c'è. I tocchi si contano senza nomi (cuore.numeriSocial)
+  var SOCIAL = [
+    { k: "ig", n: "Instagram", u: "https://www.instagram.com/revelhouse.it/", d: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M16.8 7.2h.01"/>' },
+    { k: "tk", n: "TikTok", u: "https://www.tiktok.com/@revelhouse.it", d: '<path d="M13.6 2.8v13a4.4 4.4 0 1 1-4.4-4.4"/><path d="M13.6 2.8c.3 3.4 2.8 5.8 6.2 6"/>' },
+    { k: "yt", n: "YouTube", u: "https://www.youtube.com/@revelhouse_it", d: '<rect x="2.5" y="5" width="19" height="14" rx="4.5"/><path d="M10.2 9.2v5.6l4.8-2.8z"/>' }
+  ];
+  function segniSocial() {
+    var l = SOCIAL.filter(function (x) { return x.u; });
+    return l.length ? el("div", { class: "ms-social" }, l.map(function (x) {
+      return el("a", { href: x.u, target: "_blank", rel: "noopener", "aria-label": "Revel House su " + x.n, "data-social": x.k, onclick: function () { if (cuore.numeriSocial) cuore.numeriSocial(x.k); },
+        html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + x.d + "</svg>" });
+    })) : null;
+  }
   function chiediConferma(domanda, nota, siTesto, siFn) {
     if (document.querySelector(".conferma-sfondo")) return;   // già aperta
     var chiudi = function () { if (sfondo.parentNode) sfondo.parentNode.removeChild(sfondo); };
@@ -973,9 +987,11 @@
     if (HOME_MENU_SOTTO) {
       s.classList.add("home-menu-sotto");
       // 📲 chi non ha installato l'app vede in alto a destra «Installa l'app» al posto delle monete (31 ott 2026: in fondo alla pagina
-      //  nessuno lo trovava; le monete restano nel Profilo); chi l'ha installata vede le monete
-      if (!giaApp) testaCorta = el("button", { class: "ms-installa", onclick: installa }, [ el("span", { text: "📲 Installa l'app" }) ]);
-      else testaCorta = prog ? el("button", { class: "ms-monete", "aria-label": "Il tuo profilo e le Speed Coins", onclick: function () { cuore.schermataAccesso(schermataHome); } }, [ el("span", { text: "🪙 " + cifre(prog.coins) }) ]) : null;
+      //  nessuno lo trovava). Chi l'ha installata vede i segni dei nostri social (28 dic 2026, il proprietario: «in alto al posto
+      //  degli Speed Coins»; le monete restano nel Profilo). Sul computer c'è posto per tutti e due
+      var bInst = giaApp ? null : el("button", { class: "ms-installa", onclick: installa }, [ el("span", { text: "📲 Installa l'app" }) ]);
+      if (!bInst) testaCorta = segniSocial();
+      else testaCorta = SG.computer() ? el("div", { class: "ms-destra" }, [segniSocial(), bInst]) : bInst;
       s._menu = "giochi";
     }
     s._contenuto.appendChild(el("div", { class: "home-hero" }, [
