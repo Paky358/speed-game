@@ -29,10 +29,10 @@ module.exports = {
     titolo: "Linea del Tempo online: in che anno è successo?",
     descr: "Metti gli avvenimenti nell'ordine giusto sulla linea del tempo e sfida gli amici a punti. Gratis dal telefono, online o su un telefono solo. Più di {N} giochi.",
     h1: "La Linea del Tempo: in che anno è successo?",
-    intro: "Esce un avvenimento senza data: scoperte, canzoni, film, eventi storici. Tocca a te decidere dove va nella linea del tempo. Indovini il posto giusto e prendi punti, sbagli e li perdi. Si gioca con gli amici, da soli o in tanti.",
+    intro: "Esce un avvenimento senza data: scoperte, canzoni, film, eventi storici. Tocca a te decidere dove va nella linea del tempo. Indovini il posto giusto e prendi punti, sbagli e resti a zero. Si gioca con gli amici, da soli o in tanti.",
     sezioni: [
       { t: "Come si gioca", p: ["Al tuo turno hai 30 secondi per scegliere il posto della carta. I posti ti dicono tra quali anni stanno, per esempio «Tra il 1982 e il 1994» oppure «Dopo il 2010»."],
-        li: ["Posto giusto: 100 punti e la carta entra nella linea.", "Posto sbagliato: perdi 100 punti, vedi l'anno vero e la carta esce dal gioco.", "Se vuoi puoi dire anche l'anno: esatto vale 100 punti in più.", "Con «Rubala» gli altri possono provare a prenderti la carta se pensano che tu abbia sbagliato.", "Una volta a partita puoi cambiare la carta che ti è uscita."] },
+        li: ["Posto giusto: 100 punti e la carta entra nella linea.", "Posto sbagliato: niente punti, vedi l'anno vero e la carta esce dal gioco.", "Se vuoi puoi dire anche l'anno: esatto vale 100 punti in più.", "Con «Rubala» gli altri possono provare a prenderti la carta se pensano che tu abbia sbagliato.", "Una volta a partita puoi cambiare la carta che ti è uscita."] },
       { t: "Scegliete voi come giocare", p: ["Prima di cominciare scegliete l'epoca: tutta la storia, il Novecento, dal 1980 a oggi, oppure gli anni che volete voi. Online c'è anche la sfida «Tutti insieme», dove la stessa carta si piazza in contemporanea, e la modalità in cui ognuno costruisce la sua linea.", "Nella saletta potete scrivere anche i ricordi del gruppo, con l'anno: diventano carte della partita."] },
       { t: "Online o sullo stesso telefono", p: ["Fino a 10 persone, ognuno dal proprio telefono: chi apre la serata manda il link su WhatsApp. Oppure un telefono solo che passa di mano, con il furto fatto in segreto o tutti insieme.", "Gratis, senza pubblicità e ottimo per le serate in cui tutti sono convinti di sapere la storia meglio degli altri."] }
     ]

@@ -49,7 +49,27 @@
   function scriviAnno(w, Y) { var i = w.document.querySelector(".st-barra .tl-anno .v"); if (!i) no("manca la casella dell'anno"); i.focus(); i.value = String(Y); i.dispatchEvent(new w.Event("input")); i.blur(); }
   async function mette(w, g, n, anno, unaVolta) { await tocca(w, g, n); if (anno != null) scriviAnno(w, anno); await W.dorme(100); var b = bott(w, /Mettila qui/); if (!b) no("non c'è «Mettila qui»"); b.click(); if (!unaVolta) b.click(); }   // (doppio tocco apposta)
   function errori() { var e = W.erroriTel(); if (e.length) no("errori: " + e.slice(0, 3).join(" | ")); }
-  function esito(w) { var e = w.document.querySelector(".st-sch-in .tl-esito"); return e ? e.innerText.replace(/\s+/g, " ").trim().slice(0, 260) : ""; }
+  function esito(w) { var e = w.document.querySelector(".st-sch-in .tl-esito"); return e ? e.innerText.replace(/\s+/g, " ").trim().slice(0, 700) : ""; }
+  // (28 dic 2026) le righe del furto dicono perché si perdono 50. F = [{ nome, tipo }] tipo: "ragione" | "pari" | "sbaglia"
+  function controllaRighe(tx, chi, F, dove) {
+    function nomi(t) { return F.filter(function (x) { return x.tipo === t; }).map(function (x) { return x.nome; }); }
+    var r = nomi("ragione"), s = nomi("sbaglia"), p = nomi("pari"), v = function (l) { return l.join(" e ") + (l.length > 1 ? " volevano" : " voleva") + " rubarla, ma "; }, att = [];
+    if (r.length) att.push(v(r) + chi + " aveva ragione"); if (s.length) att.push(v(s) + (s.length > 1 ? "anche i loro posti erano sbagliati" : "anche il suo posto era sbagliato")); if (p.length) att.push("Anche " + (p.length > 1 ? "i posti di " + p.join(" e ") + " andavano" : "il posto di " + p[0] + " andava") + " bene 0 punti");
+    att.forEach(function (a) { if (tx.indexOf(a) < 0) no(dove + ": manca «" + a + "» in «" + tx + "»"); });
+    if (!r.length && /aveva ragione/.test(tx)) no(dove + ": dice «aveva ragione» a sproposito: " + tx); RIGHE += att.length;
+  }
+  var RIGHE = 0, FOTO = {};
+  // la riga sotto i tasti del furto: al massimo due righe, dentro lo schermo e staccata dai tasti
+  function controllaNota(w, chi) {
+    var n = w.document.querySelector(".st-barra .tl-nota-ruba"); if (!n) return null;
+    var g = w.document.createRange(); g.selectNodeContents(n); var ys = {}; [].forEach.call(g.getClientRects(), function (q) { ys[Math.round(q.top / 6)] = 1; });
+    var b = n.getBoundingClientRect(), nr = Math.round(b.height / (parseFloat(w.getComputedStyle(n).lineHeight) || 17)), bt = [].map.call(w.document.querySelectorAll(".st-barra button"), function (x) { return x.getBoundingClientRect(); });
+    if (n.textContent.indexOf(chi + " ha sbagliato? Posto giusto +") !== 0) no("la riga del furto dice «" + n.textContent + "»");
+    if (nr > 2 || b.bottom > w.innerHeight + 1) no("la riga del furto è alta " + Math.round(b.height) + " px (" + nr + " righe), fondo " + Math.round(b.bottom) + " su " + w.innerHeight);
+    if (bt.some(function (x) { return x.bottom > b.top + 1 && x.top < b.bottom - 1; })) no("la riga del furto copre un tasto");
+    return nr;
+  }
+  async function foto(nome, file) { if (W.scatta && !FOTO[file]) { FOTO[file] = 1; await W.dorme(600); await W.scatta(nome, file); } }
   // apre la stanza: regole con fn(foglio), mazzo delle prove, comincia
   async function stanza(nomi, fn, mis) {
     var P = await W.apriTel("Paky", { x: 0 }), C = await W.apriStanza(P, "La Linea del Tempo");
@@ -75,6 +95,8 @@
 
   async function turno(s) {
     seme = s; FUORI = TOCCHI = COMP = BORDI = 0;
+    var TR = { Paky: {}, Giulia: {} }, VT = { Paky: { g: 0, s: 0, n: 0, serie: 0 }, Giulia: { g: 0, s: 0, n: 0, serie: 0 } };   // (i trofei dei voti: salvati e attesi)
+    W.__spiaProgressi = function (n, a) { if (a[1] === "timeline" && TR[n]) { TR[n].n = (TR[n].n || 0) + 1; (a[2] || []).forEach(function (x) { TR[n][x[0]] = x[1]; }); (a[4] || []).forEach(function (x) { TR[n][x[0]] = x[1]; }); } };
     var C = await stanza(NOMI, function (f) { piu(f, 3); }), PT = { Paky: 0, Giulia: 0, Luca: 0 }, CASI = {}, turni = 0, scad = 0, niente = 0, kV = "", fino = Date.now() + 1100000;
     if (vm(C).insieme) no("è partita «insieme»");
     while (Date.now() < fino && vm(C).fase !== "fine") {
@@ -106,7 +128,9 @@
       }
       if (!await W.aspetta(function () { return vm(C).fase === "esito" && vm(C).n === n; }, 60000)) no("turno " + turni + ": niente risultato");
       var es = vm(C).esito, D = {}, b = ok ? bonus(an, Y) * molt : 0; D[chi] = (ok ? 100 : 0) * molt + b;
-      altri.forEach(function (x) { var d = dec[x]; D[x] = typeof d !== "number" ? 0 : (!ok && giusto(L, d, Y) ? 100 : -50) * molt; });
+      altri.forEach(function (x) { var d = dec[x]; D[x] = typeof d !== "number" ? 0 : giusto(L, d, Y) ? (ok ? 0 : 100 * molt) : -50 * molt; });
+      altri.forEach(function (x) { var q = VT[x], d = dec[x], pr = typeof d === "number" && ok && giusto(L, d, Y); if (!q || d == null || d === "niente" || pr) return;
+        var g = d === "passo" ? ok : D[x] > 0; if (g) { q.g++; q[d === "passo" ? "s" : "n"]++; q.serie++; } else q.serie = 0; });
       NOMI.forEach(function (x) { PT[x] += D[x]; });
       vm(C).giocatori.forEach(function (q) { if (q.punti !== PT[q.nome]) no("turno " + turni + " (" + chi + " " + (ok ? "giusta" : "sbagliata") + ", " + JSON.stringify(dec) + "): " + q.nome + " ha " + q.punti + " invece di " + PT[q.nome]); });
       var dentro = vm(C).linea.length - L.length, ladri = altri.filter(function (x) { return D[x] > 0; }); if (dentro !== (ok || ladri.length ? 1 : 0)) no("la carta nella linea: " + dentro);
@@ -114,14 +138,17 @@
       await W.aspetta(function () { return bott(P, /Avanti/); }, 30000);
       await uguali(P, "Paky", PT, "turno " + turni); await uguali(G, "Giulia", PT, "turno " + turni);
       var tP = esito(P), tG = esito(G), dd = molt > 1 ? " 🔥 ultima" : "";
+      var FF = altri.filter(function (x) { return typeof dec[x] === "number" && D[x] <= 0; }).map(function (x) { return { nome: x, tipo: !ok ? "sbaglia" : giusto(L, dec[x], Y) ? "pari" : "ragione" }; });
+      controllaRighe(tP, chi, FF, "turno " + turni + " Paky"); controllaRighe(tG, chi, FF, "turno " + turni + " Giulia");
       if (D[chi] && tG.indexOf("+" + 100 * molt) < 0) no("a Giulia il risultato non dice +" + 100 * molt + ": " + tG);
       segna(CASI, "GIOCA " + (sc ? "tempo scaduto" : ok ? "giusta" + (pari ? " (pari anno, posto " + (g === posti(L, Y, true)[0] ? "prima" : "dopo") + ")" : "") + (an == null ? "" : an === Y ? " + anno esatto" : " + anno a " + Math.abs(an - Y)) : "sbagliata") + dd, D[chi], tP);
       altri.forEach(function (x) { var d = dec[x]; if (d == null) return; segna(CASI, "RUBA " + (d === "passo" ? "passo" : d === "niente" ? "non decide" : (ok ? "ma chi gioca aveva ragione" + (giusto(L, d, Y) ? ", in un posto PARI ANNO (giusto anche lui)" : "") : giusto(L, d, Y) ? "e indovina" + (ladri.length > 1 ? " in due" : "") : "e sbaglia anche lui")) + dd, D[x], x === "Giulia" ? tG : ""); });
       var bA = bott(P, /Avanti/); if (bA) bA.click();
     }
     if (vm(C).fase !== "fine" || turni !== 24) no("finita a " + turni + " turni, fase " + vm(C).fase);
-    classifica(C, PT); errori();
-    return "24 turni, punti uguali al conto su tutti i telefoni; tocchi " + TOCCHI + " (fuori posto " + FUORI + ", linea compatta " + COMP + ", al primo o ultimo posto " + BORDI + "); " + JSON.stringify(PT) + rapporto(CASI);
+    classifica(C, PT); errori(); await W.aspetta(function () { return TR.Paky.n && TR.Giulia.n; }, 15000); W.__spiaProgressi = null;
+    ["Paky", "Giulia"].forEach(function (x) { var a = TR[x], q = VT[x], s = [a.votiGiusti || 0, a.votiSiGiusti || 0, a.votiNoGiusti || 0, a.serieVotiOra].join(), t = [q.g, q.s, q.n, q.serie].join(); if (s !== t) no("trofei dei voti di " + x + ": " + s + " invece di " + t); });
+    return "trofei dei voti giusti (" + JSON.stringify(VT) + "); 24 turni, punti uguali al conto su tutti i telefoni; tocchi " + TOCCHI + " (fuori posto " + FUORI + ", linea compatta " + COMP + ", al primo o ultimo posto " + BORDI + "); " + JSON.stringify(PT) + rapporto(CASI);
   }
   COPIONE.aggiungi("lpa", { nome: "Conto dei punti: online a turno", fai: function () { return turno(7).catch(function (e) { no(e.stack || e); }); } });
   COPIONE.aggiungi("lpa2", { nome: "Conto dei punti: online a turno, altri casi", fai: function () { return turno(4242); } });
@@ -230,10 +257,12 @@
         function pesca() { var b = posti(c.L, c.Y, true, c.g), m = posti(c.L, c.Y, false, c.g), x = caso(); return x < 0.45 && b.length ? uno(b) : x < 0.75 && m.length ? uno(m) : null; }
         if (unoAllaVolta) {
           var m = /(\S+), la rubi\?/.exec(st); if (!m || m[1] in c.dec || !bott(P, /👍 Passo/)) return false;
+          var nn = controllaNota(P, c.chi); if (nn) await foto("Paky", "uno-nota");
           var d = pesca(); if (d == null) bott(P, /👍 Passo/).click(); else { await tocca(P, d, c.L.length, c.g); bott(P, /Rubala: va qui/).click(); }
           c.dec[m[1]] = d; await W.dorme(300); return true;
         }
         if (c.fatto || !/La rubate\?/.test(st) || !P.document.querySelector(".tl-gvoto")) return false;
+        var nt = controllaNota(P, c.chi); if (nt) await foto("Paky", "tutti-nota");
         for (var i = 0; i < 2; i++) { var q = pesca(); c.dec[altri[i]] = q; if (q == null) continue;
           var a = [].find.call(P.document.querySelectorAll(".tl-gvoto .tl-gv"), function (b) { return b.querySelector(".nm").textContent === altri[i]; }); a.click(); await W.dorme(100); await tocca(P, q, c.L.length, c.g); }
         c.fatto = true; bott(P, /Nessuno la ruba|Fatto/).click(); await W.dorme(300); return true; },
@@ -241,8 +270,11 @@
         if (!c) no("risultato senza giocata: " + tx);
         var dd = c.m > 1 ? " 🔥 ultima" : "", D = (c.ok ? 100 + bonus(c.an, c.Y) : 0) * c.m; PT[c.chi] += D;
         segna(CASI, "GIOCA " + (c.sc ? "tempo scaduto" : c.ok ? "giusta" + (posti(c.L, c.Y, true).length > 1 ? " (pari anno)" : "") + (c.an == null ? "" : " + anno a " + Math.abs(c.an - c.Y)) : "sbagliata") + dd, D, tx);
-        Object.keys(c.dec).forEach(function (x) { var d = c.dec[x], q = d == null ? 0 : (!c.ok && giusto(c.L, d, c.Y) ? 100 : -50) * c.m; PT[x] += q;
+        Object.keys(c.dec).forEach(function (x) { var d = c.dec[x], q = d == null ? 0 : giusto(c.L, d, c.Y) ? (c.ok ? 0 : 100 * c.m) : -50 * c.m; PT[x] += q;
           segna(CASI, "RUBA " + (d == null ? "passo" : c.ok ? "ma chi gioca aveva ragione" + (giusto(c.L, d, c.Y) ? ", PARI ANNO" : "") : q > 0 ? "e indovina" : "e sbaglia anche lui") + dd, q, tx); });
+        var FL = Object.keys(c.dec).filter(function (x) { var d = c.dec[x]; return d != null && !(!c.ok && giusto(c.L, d, c.Y)); }).map(function (x) { return { nome: x, tipo: !c.ok ? "sbaglia" : giusto(c.L, c.dec[x], c.Y) ? "pari" : "ragione" }; });
+        controllaRighe(esito(P), c.chi, FL, c.chi);
+        if (FL.length) await foto("Paky", (unoAllaVolta ? "uno" : "tutti") + "-" + FL.map(function (x) { return x.tipo; }).join("-"));
         await uguali(P, "tutti", PT, "a" + c.an + " g" + c.g + "/" + c.L.map(function (e) { return e.anno; }) + " «" + esito(P).slice(0, 110) + "» ").catch(function (e) { console.log("PUNTI " + e.message); BR.log.push(e.message); W.__lpMale = (W.__lpMale || "") + e.message; no(e.message); }); } };
   }
   // apre «Su questo telefono» in tre: usa «Prepariamo la partita» così com'è (i nomi li mette dal suo foglio)
@@ -332,30 +364,53 @@
     if (!await W.aspetta(function () { return (W.statoStanza(C) || {})._g >= 2 && vm(C).giocatori; }, 40000)) no("nessuno prende il posto");
     await W.dorme(500); if (punti(C, "Giulia") !== p) no("Giulia aveva " + p + " punti, quando la partita passa a un altro ne ha " + punti(C, "Giulia")); return "Giulia " + p + " punti prima e dopo";
   } });
-  // lpf: le foto delle scritte, com'è oggi e la proposta (con prezzo/difetti/foto.js): chi mette, chi ruba, il risultato coi pari anno
-  COPIONE.aggiungi("lpf", { nome: "Foto: le scritte del furto, oggi e proposta", fai: async function () {
-    var o = W.__pfOpz || {}; if (!W.scatta) W.scatta = async function () {};
-    seme = 5; var C = await stanza(NOMI, function (f) { piu(f, 3); }), P = W.finestra("Paky"), G = W.finestra("Giulia"), fino = Date.now() + 500000, pari = false, sola = false, primo = true, kV = "";
-    NOMI.forEach(function (n, i) { var f = document.getElementById("tel-" + n); f.style.transform = "none"; f.style.left = i * 400 + "px"; f.style.top = "0px"; });
-    while (Date.now() < fino && !(pari && sola)) {
+  // lpf: online coi nomi lunghi (16 lettere): la riga sotto i tasti e le righe del risultato, controllate e fotografate (con prezzo/difetti/foto.js)
+  COPIONE.aggiungi("lpf", { nome: "Le scritte del furto online, coi nomi lunghi", fai: async function () {
+    var o = W.__pfOpz || {}, B = o.corti ? "Giulia" : "Massimilianovich", Q = "Paky", nomi = [Q, B, "Luca"], fatte = {}, righe = [], kV = "", fino = Date.now() + 600000, giro = 0;
+    seme = 5; RIGHE = 0; FOTO = {}; var C = await stanza(nomi, function (f) { piu(f, 4); }), P = W.finestra(Q), G = W.finestra(B);
+    nomi.forEach(function (n, i) { var f = document.getElementById("tel-" + n); f.style.transform = "none"; f.style.left = i * 400 + "px"; f.style.top = "0px"; });
+    while (Date.now() < fino && !(fatte.ragione && fatte.sbaglia && fatte.pari && fatte.nota && fatte.notaP)) {
       var v = vm(C), k = v.fase + v.n; if (k === kV) { await W.dorme(150); continue; }
-      if (v.fase === "turno") { kV = k; var Y = annoDi(v.carta.titolo), l = posti(v.linea, Y, true);
-        if (v.turnoNome === "Paky") { await tocca(P, l[0], v.linea.length + 1); await W.dorme(700);
-          if (primo) { await W.scatta("Paky", "1-anno-oggi"); var i0 = P.document.querySelector(".st-barra .tl-anno .v"), ph = i0.placeholder; i0.placeholder = ph + "?"; await W.scatta("Paky", "1-anno-proposta"); i0.placeholder = ph; }
-          bott(P, /Mettila qui/).click(); } else manda(v.turnoNome, C, { t: "scelta", gap: l[0] }); }
-      else if (v.fase === "votazione") { kV = k; if (v.turnoNome !== "Luca") manda("Luca", C, { t: "ruba", gap: null });
-        if (v.turnoNome === "Paky") { var Y2 = annoDi(v.carta.titolo), b = posti(v.linea, Y2, true, v.scelta), m = posti(v.linea, Y2, false, v.scelta), d = b.length && !pari ? b[0] : m.length ? m[0] : null, eP = b.length && !pari;
-          await W.aspetta(function () { return bott(G, /👍 Passo/); }, 14000); await W.dorme(600);
-          if (primo) { await W.scatta("Giulia", "2-ruba-oggi"); var nt = G.document.querySelector(".tl-nota-ruba"); if (nt) { nt.textContent = "Rubala solo se pensi che Paky abbia sbagliato: se è vero +100, se ha ragione −50"; await W.dorme(150); await W.scatta("Giulia", "2-ruba-proposta"); } primo = false; }
-          await tocca(G, d, v.linea.length, v.scelta); bott(G, /Rubala: va qui/).click();
-          if (!await W.aspetta(function () { return G.document.querySelector(".st-sch-in .tl-righe li.no"); }, 20000)) no("niente riga del furto"); await W.dorme(6500);
-          var nome = eP ? "3-pari-anno" : "4-aveva-ragione"; await W.scatta("Giulia", nome + "-oggi");
-          var r = G.document.querySelector(".tl-righe li.no .nm"); if (r) r.textContent = eP ? "✋ Anche il posto di Giulia andava bene, ma Paky aveva ragione" : "✋ Giulia voleva rubarla, ma Paky aveva ragione";
-          await W.dorme(150); await W.scatta("Giulia", nome + "-proposta"); if (eP) pari = true; else sola = true;
-        } else for (var q = 0; q < 1; q++) { if (v.turnoNome !== "Giulia") manda("Giulia", C, { t: "ruba", gap: null }); await W.aspetta(function () { return bott(P, /👍 Passo/); }, 12000); var bp = bott(P, /👍 Passo/); if (bp) bp.click(); } }
-      else if (v.fase === "esito") { var a = bott(P, /Avanti/); if (a) { kV = k; a.click(); } else await W.dorme(150); }
+      if (v.fase === "turno") { kV = k; giro++; var Y = annoDi(v.carta.titolo), l = posti(v.linea, Y, !(fatte.ragione && !fatte.sbaglia)); if (!l.length) l = posti(v.linea, Y, true); await W.dorme(800);
+        if (v.turnoNome === "Luca") manda("Luca", C, { t: "scelta", gap: l[0] }); else await mette(W.finestra(v.turnoNome), l[0], v.linea.length + 1, null); }
+      else if (v.fase === "votazione") { kV = k; var Y2 = annoDi(v.carta.titolo), ok = giusto(v.linea, v.scelta, Y2), F = [], chi = v.turnoNome;
+        for (var i = 0; i < 3; i++) { var x = nomi[i]; if (x === chi) continue;
+          var male = posti(v.linea, Y2, false, v.scelta), pari = ok ? posti(v.linea, Y2, true, v.scelta) : [], d = x === "Luca" && giro % 2 ? null : !fatte.pari && fatte.ragione && pari.length ? pari[0] : male.length ? male[0] : null;
+          if (x === "Luca") manda(x, C, { t: "ruba", gap: d });
+          else { var w = W.finestra(x); if (!await W.aspetta(function () { return bott(w, /👍 Passo/); }, 14000)) no(x + " non può decidere"); await W.dorme(500);
+            var nr = controllaNota(w, chi); if (nr) { righe.push(chi + " " + nr); fatte[x === Q ? "notaP" : "nota"] = 1; await foto(x, "online-nota-" + x); }
+            if (d == null) bott(w, /👍 Passo/).click(); else { await tocca(w, d, v.linea.length, v.scelta); bott(w, /Rubala: va qui/).click(); } }
+          if (d != null) F.push({ nome: x, tipo: !ok ? "sbaglia" : giusto(v.linea, d, Y2) ? "pari" : "ragione" }); }
+        if (!await W.aspetta(function () { return vm(C).fase === "esito"; }, 25000)) no("niente risultato"); await W.dorme(9000);
+        if (F.length) { controllaRighe(esito(G), chi, F, "online");
+          var e = G.document.querySelector(".st-sch-in .tl-esito").getBoundingClientRect(); if (e.bottom > G.innerHeight || e.top < 0) no("il risultato esce dallo schermo");
+          await foto(B, "online-" + F.map(function (q) { return q.tipo; }).join("-")); F.forEach(function (q) { fatte[q.tipo] = 1; }); } }
+      else if (v.fase === "esito") { var a = bott(P, /Avanti/) || bott(G, /Avanti/); if (a) { kV = k; a.click(); } else { if (v.turnoNome === "Luca") { try { manda("Luca", C, { t: "avanti" }); } catch (z) {} } await W.dorme(200); } }
+      else if (v.fase === "fine") break; else await W.dorme(150);
+    }
+    ["ragione", "sbaglia", "nota"].forEach(function (q) { if (!fatte[q]) no("non è capitato: " + q); }); errori();
+    return "scritte giuste (" + RIGHE + "), righe della nota: " + righe.join(", ") + "; visti " + Object.keys(fatte).join(", ");
+  } });
+  // lpf8: in 8 a 360x640, sbagliano tutti: la riga più lunga che può capitare ci sta
+  COPIONE.aggiungi("lpf8", { nome: "Le scritte del furto in 8, sbagliano tutti", fai: async function () {
+    var nomi = ["Paky", "Giulia", "Luca", "Marco", "Beatrice", "Nino", "Sara", "Teo"]; seme = 5; FOTO = {}; RIGHE = 0;
+    var C = await stanza(nomi, function (f) { piu(f, 1); }), P = W.finestra("Paky"), fino = Date.now() + 300000, kV = "", dette = [];
+    nomi.forEach(function (n, i) { var f = document.getElementById("tel-" + n); f.style.transform = "none"; f.style.left = i * 400 + "px"; f.style.top = "0px"; });
+    while (Date.now() < fino && dette.length < 2) {
+      var v = vm(C), k = v.fase + v.n; if (k === kV) { await W.dorme(150); continue; }
+      if (v.fase === "turno") { kV = k; await W.dorme(600); var Y = annoDi(v.carta.titolo), l = posti(v.linea, Y, false); if (!l.length) l = posti(v.linea, Y, true); if (dette.length === 1) l = posti(v.linea, Y, true);
+        if (v.turnoNome === "Paky") await mette(P, l[0], v.linea.length + 1, null); else manda(v.turnoNome, C, { t: "scelta", gap: l[0] }); }
+      else if (v.fase === "votazione") { kV = k; var Y2 = annoDi(v.carta.titolo), ok = giusto(v.linea, v.scelta, Y2), m = posti(v.linea, Y2, false, v.scelta), F = nomi.filter(function (x) { return x !== v.turnoNome && m.length; });
+        for (var i = 0; i < 8; i++) if (nomi[i] !== v.turnoNome) { if (nomi[i] === "Paky") { await W.aspetta(function () { return bott(P, /👍 Passo/); }, 14000); if (m.length) { await tocca(P, m[0], v.linea.length, v.scelta); bott(P, /Rubala: va qui/).click(); } else bott(P, /👍 Passo/).click(); } else manda(nomi[i], C, { t: "ruba", gap: m.length ? m[0] : null }); }
+        if (!await W.aspetta(function () { return vm(C).fase === "esito"; }, 25000)) no("niente risultato"); if (F.length > 5 && !await W.aspetta(function () { return ["Paky", "Giulia"].every(function (x) { var z = W.finestra(x).document.querySelector(".tl-righe li.no"); return z && z.getBoundingClientRect().height > 10; }); }, 25000)) no("la riga del furto non compare: " + JSON.stringify(vm(C).esito).slice(0, 300)); await W.dorme(2500);
+        if (F.length > 5) { ["Paky", "Giulia"].forEach(function (x) { var w = W.finestra(x), e = w.document.querySelector(".st-sch-in .tl-esito"), b = w.document.querySelector(".st-sch-in"), li = w.document.querySelector(".tl-righe li.no"), r = li.getBoundingClientRect(), q = b.getBoundingClientRect(), bar = [].filter.call(w.document.querySelectorAll(".st-barra > *"), function (z) { return z.getClientRects().length; }).map(function (z) { return z.getBoundingClientRect().top; });
+            if (!(ok ? /aveva ragione/ : /anche i loro posti erano sbagliati/).test(li.textContent)) no(x + " legge «" + li.textContent + "»");
+            if (r.bottom > Math.min.apply(null, bar.concat(w.innerHeight)) || r.bottom > q.bottom + 1) no(x + ": la riga finisce a " + Math.round(r.bottom) + ", lo schermo del gioco a " + Math.round(q.bottom));
+            dette.last = Math.round(r.height) + " px, fondo " + Math.round(r.bottom) + " su " + Math.round(q.bottom) + ", scorre " + (b.scrollHeight - b.clientHeight); void e; });
+          dette.push(dette.last); await foto("Giulia", "otto-" + (ok ? "ragione" : "sbaglia")); } }
+      else if (v.fase === "esito") { var a = bott(P, /Avanti/); if (a) { kV = k; a.click(); } else { if (v.turnoNome !== "Paky") try { manda(v.turnoNome, C, { t: "avanti" }); } catch (z) {} await W.dorme(200); } }
       else await W.dorme(150);
     }
-    return "foto fatte: pari anno " + pari + ", aveva ragione " + sola;
+    if (dette.length < 2) no("non è capitato"); errori(); return dette.join(" | ");
   } });
 })();

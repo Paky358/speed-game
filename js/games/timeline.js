@@ -1457,9 +1457,16 @@
         el("span", { class: "d", text: b ? (dd === 0 ? "🎯 Esatto! +" : "Quasi! +") + fmtN(b) : (es.giusto ? "a " + fmtN(dd) + " anni" : "") }) ]));
     }
     var no = (es.rubate || []).filter(function (x) { return !x.giusto; });
-    if (no.length) r.push(el("li", { class: "no" }, [
-      el("span", { class: "nm", text: "✋ " + (es.giusto ? (no.length > 1 ? "Volevano" : "Voleva") + " rubarla: " : "Posto sbagliato: ") + elenco(no.map(function (x) { return x.nome; })) }),
-      el("span", { class: "d", text: "−" + fmtN(Math.abs(no[0].delta)) + (no.length > 1 ? " a testa" : "") }) ]));
+    // (28 dic 2026, un amico del proprietario: «anche quando faceva giusto toglieva i punti»: la riga dice PERCHÉ si perdono 50.
+    //  x.pari = due carte dello stesso anno e l'altro posto giusto: 0 punti, deciso dal proprietario il 28 dic 2026)
+    function rigaNo(l, testo) {
+      if (l.length) r.push(el("li", { class: l[0].pari ? "" : "no" }, [ el("span", { class: "nm", text: "✋ " + testo(elenco(l.map(function (x) { return x.nome; })), l.length > 1) }),
+        el("span", { class: "d", text: l[0].pari ? "0 punti" : "−" + fmtN(Math.abs(l[0].delta)) + (l.length > 1 ? " a testa" : "") }) ]));
+    }
+    rigaNo(no.filter(function (x) { return !x.pari; }), function (chi, tanti) {
+      return chi + (tanti ? " volevano" : " voleva") + " rubarla, ma " + (es.giusto ? es.nome + " aveva ragione" : tanti ? "anche i loro posti erano sbagliati" : "anche il suo posto era sbagliato");
+    });
+    rigaNo(no.filter(function (x) { return x.pari; }), function (chi, tanti) { return "Anche " + (tanti ? "i posti di " + chi + " andavano" : "il posto di " + chi + " andava") + " bene"; });
     return r.length ? el("ul", { class: "tl-righe" }, r) : null;
   }
   // "📍 Andava qui": la carta tra i suoi vicini veri (si illumina un attimo)
@@ -1763,11 +1770,11 @@
   function testoMetti(v) { return "✅ Mettila qui" + (v != null && annoRiga() !== "unita" ? " · " + annoTesto(v) : ""); }
   // la riga dei punti di «✋ Rubala»: SOLO la prima rubata della partita, in piccolo (30 nov 2026: poi i punti li dice il risultato;
   // prima c'era sempre «✋ Ha sbagliato? Tocca il posto giusto: +100, se sbagli tu −50»). null = già vista
-  function notaRuba(S, el, doppio) {
+  function notaRuba(S, el, doppio, chi) {
     if (S.tlNotaRuba) return null;
     S.tlNotaRuba = true;
     var p = fmtN(PUNTI * (doppio ? 2 : 1)), m = fmtN(VOTO * (doppio ? 2 : 1));
-    return el("p", { class: "tl-nota-ruba", text: "Posto giusto +" + p + " · sbagliato −" + m + (doppio ? " 🔥" : "") });
+    return el("p", { class: "tl-nota-ruba", text: (chi ? chi + " ha sbagliato? " : "") + "Posto giusto +" + p + " · se\u00a0no\u00a0−" + m + (doppio ? " 🔥" : "") });
   }
   // i tasti di chi può rubare, su una riga e bassi: «👍 Passo» e «✋ Scegli tu l'anno», che dopo aver toccato un posto diventa
   // «✋ Rubala: va qui!» (30 nov 2026). Toccato prima del posto, «Scegli tu l'anno» fa vedere dove toccare (guidaRuba);
@@ -1801,7 +1808,7 @@
       schermoGioco(S, { giocatori: o.giocatori, turnoId: o.turnoId, stato: o.nome + ", la rubi?", sotto: o.chi + " l'ha messa qui. Sbaglia? Tocca il posto giusto",
         carta: o.carta, linea: o.linea, tent: o.gap, tentChi: "📍 L'ha messa qui " + o.chi, fantChi: "✋ Secondo te va qui", doppio: o.doppio, chiave: "locv|" + chiaveCarta(o.carta) + "|" + o.nome,
         scegli: function (i) { scelto = i; tasti.scelto(); vediScelto(S); } });
-      barraTL(S, [ tasti, notaRuba(S, el, o.doppio) ]);
+      barraTL(S, [ tasti, notaRuba(S, el, o.doppio, o.chi) ]);
     });
   }
   // «✋ Rubala» tutti insieme sullo stesso telefono: chi vuole tocca il suo avatar e poi il posto giusto (anche in tanti sullo stesso);
@@ -1849,7 +1856,7 @@
           rube[attivo] = i; attivo = null; aggiorna();
         } });
       aggiorna();
-      barraTL(S, [ fatto, notaRuba(S, el, o.doppio) ]);
+      barraTL(S, [ fatto, notaRuba(S, el, o.doppio, o.chi) ]);
     });
   }
 
@@ -1887,9 +1894,10 @@
       R.voti.forEach(function (v) { cartello(S, v.i, "su"); });
       await largo(S, 900); await dorme(350);
       function gira(v) {
-        cartello(S, v.i, "gira", v.d);
+        cartello(S, v.i, "gira", v.pari ? null : v.d);
         if (v.ruba) { var f = S.L[v.i] && S.L[v.i].cart && S.L[v.i].cart.querySelector(".f.r"); if (f) f.textContent = "✋"; }
-        faccia(S, v.i, v.giusto || v.presa ? "esulta" : "triste"); puntiLeggio(S, v.i, R.dopo[v.i], v.delta);
+        if (!v.pari) faccia(S, v.i, v.giusto || v.presa ? "esulta" : "triste");
+        puntiLeggio(S, v.i, R.dopo[v.i], v.delta);
       }
       if (S.file === 1) {
         for (var k = 0; k < R.voti.length; k++) { if (!S.vivo()) return; gira(R.voti[k]); await dorme(420); }
@@ -1938,7 +1946,7 @@
       "I posti dicono tra quali anni stanno: <b>«Tra il 1982 e il 1994»</b>, «Prima del 1950», «Dopo il 2010».",
       "Se indovini vinci <b>100 punti</b> e la carta entra nella linea. Se sbagli <b>non prendi punti</b> (ma non ne perdi): la carta si gira, vedi l'<b>anno vero</b> («Il tuo posto era lontano 12 anni») e dove andava, poi esce dal gioco.",
       "📅 <b>Dimmi l'anno</b>: dopo il posto, se vuoi, scegli anche l'anno. <b>Anno esatto +100</b>, sbagliato di 1 o 2 anni <b>+30</b>.",
-      "✋ <b>Rubala</b>: quando scegli, gli altri vedono dove l'hai messa. Chi pensa che hai sbagliato tocca il <b>posto giusto</b>, anche in tanti sullo stesso posto (online e uno alla volta si ruba <b>in segreto</b>). Se hai sbagliato davvero, chi ha indovinato il posto prende <b>100 punti</b> e la carta entra nella linea; chi ruba e sbaglia perde <b>50 punti</b>. Chi non è sicuro non ruba («<b>👍 Passo</b>») e non rischia niente.",
+      "✋ <b>Rubala</b>: quando scegli, gli altri vedono dove l'hai messa. Chi pensa che hai sbagliato tocca il <b>posto giusto</b>, anche in tanti sullo stesso posto (online e uno alla volta si ruba <b>in segreto</b>). Se hai sbagliato davvero, chi ha indovinato il posto prende <b>100 punti</b> e la carta entra nella linea; chi ruba e sbaglia perde <b>50 punti</b> (se le carte sono dello stesso anno e andava bene anche il suo posto, <b>0</b>). Chi non è sicuro non ruba («<b>👍 Passo</b>») e non rischia niente.",
       "🔥 <b>Ultimo giro doppio</b>: l'ultima carta di ognuno vale doppio (anche per chi la ruba).",
       "🔄 <b>Cambia carta</b>: una volta a partita, al tuo turno, puoi cambiare la carta che ti è uscita col tasto sulla carta (e il tempo riparte). Solo a turno: in «⚡ Tutti insieme» la carta è la stessa per tutti.",
       "📸 <b>I nostri ricordi</b>: scrivete fatti del gruppo con l'anno («Il viaggio a Ibiza», 2019): online ognuno nella saletta, sullo stesso telefono nelle regole prima di cominciare. Diventano carte della partita (online il tuo non lo giochi tu) e restano per le prossime sere.",
@@ -2272,12 +2280,14 @@
       var xi = +k, x = stato.giocatori[xi], r = rube[k];
       if (r < 0) { if (xi === stato._io) tVoto(stato._T, true, ok); return; }   // «👍 Passo»: niente punti
       // presa se chi gioca ha sbagliato e il posto è quello giusto (in tanti sullo stesso posto: tutti)
-      var presa = !ok && gapGiusto(stato.linea, r, carta.anno), dv = (presa ? PUNTI : -VOTO) * molt;
-      if (xi === stato._io) tVoto(stato._T, false, presa);
+      // (due carte dello stesso anno e l'altro posto giusto = pari: 0 punti, e per i trofei non conta né giusto né sbagliato; 28 dic 2026,
+      //  il proprietario: «non facciamogli perdere punti e diamogli 0»)
+      var bene = gapGiusto(stato.linea, r, carta.anno), presa = !ok && bene, pari = ok && bene, dv = pari ? 0 : (presa ? PUNTI : -VOTO) * molt;
+      if (xi === stato._io && !pari) tVoto(stato._T, false, presa);
       x.punti += dv;
       if (presa) ladri.push(x.nome);
-      voti.push({ i: xi, d: presa, giusto: presa, delta: dv, ruba: true, presa: presa });
-      rubate.push({ nome: x.nome, giusto: presa, delta: dv });
+      voti.push({ i: xi, d: presa, giusto: presa, delta: dv, ruba: true, presa: presa, pari: pari });
+      rubate.push({ nome: x.nome, giusto: presa, delta: dv, pari: pari });
     });
     // l'anno vero si vede sempre: di quanto si è sbagliato e dove andava (prima di mettere la carta nella linea)
     var errore = ok ? null : erroreAnni(stato.linea, gap, carta.anno), vic = ok ? {} : viciniGiusti(stato.linea, carta.anno);
@@ -3086,12 +3096,12 @@
         var r = st.voti[x.id];
         if (r == null) return;   // non ha deciso in tempo: 0
         if (!(typeof r === "number" && r >= 0)) { passo.push(x.id); if (x.id === IO) tVoto(st.T, true, ok); return; }   // «👍 Passo»: 0
-        var presa = !ok && gapGiusto(st.linea, r, carta.anno), dv = (presa ? PUNTI : -VOTO) * molt;
+        var bene = gapGiusto(st.linea, r, carta.anno), presa = !ok && bene, pari = ok && bene, dv = pari ? 0 : (presa ? PUNTI : -VOTO) * molt;   // (pari: come sullo stesso telefono)
         x.punti += dv;
         if (presa) ladri.push(x.nome);
-        if (x.id === IO) tVoto(st.T, false, presa);
-        voti.push({ id: x.id, giusto: presa, delta: dv, nome: x.nome, d: presa });   // (nome e d: per i telefoni con l'app di prima)
-        rubate.push({ nome: x.nome, giusto: presa, delta: dv });
+        if (x.id === IO && !pari) tVoto(st.T, false, presa);
+        voti.push({ id: x.id, giusto: presa, delta: dv, nome: x.nome, d: presa, pari: pari });   // (nome e d: per i telefoni con l'app di prima)
+        rubate.push({ nome: x.nome, giusto: presa, delta: dv, pari: pari });
       });
       if (g.id === IO) tPiazza(st.T, ok, carta._cat === "noi" ? null : carta._cat);
       var errore = ok ? null : erroreAnni(st.linea, gap, carta.anno), vic = ok ? {} : viciniGiusti(st.linea, carta.anno);
@@ -3332,7 +3342,7 @@
       S.T.visti.push(vm.n); cambiato = true;
       if (vm.turnoId === S.myId) tPiazza(S.T, vm.esito.giusto, vm.esito.cat);
       // «✋ Rubala»: chi ha provato a rubarla (voti) e chi ha passato
-      (vm.esito.voti || []).forEach(function (v) { if (v.id === S.myId) tVoto(S.T, false, v.giusto); });
+      (vm.esito.voti || []).forEach(function (v) { if (v.id === S.myId && !v.pari) tVoto(S.T, false, v.giusto); });
       if ((vm.esito.passo || []).indexOf(S.myId) >= 0) tVoto(S.T, true, vm.esito.giusto);
     }
     if (vm.fase === "fine" && !S.T.salvato) {
@@ -3554,7 +3564,7 @@
         R.kEsito = kE; R.kTurno = kT; ultimaFase = "esito";
         var es = vm.esito || {}, voti = [];
         // chi ha provato a rubarla: il suo cartellino si gira ✋ (verde se l'ha presa, rosso se no)
-        (es.voti || []).forEach(function (v) { var i = idxDi(vm, v.id); if (i >= 0) voti.push({ i: i, d: !!v.giusto, giusto: !!v.giusto, delta: v.delta, ruba: true, presa: !!v.giusto }); });
+        (es.voti || []).forEach(function (v) { var i = idxDi(vm, v.id); if (i >= 0) voti.push({ i: i, d: !!v.giusto, giusto: !!v.giusto, delta: v.delta, ruba: true, presa: !!v.giusto, pari: !!v.pari }); });
         await rivelazione(S, { gi: gi, voti: voti, dopo: vm.giocatori.map(function (g) { return g.punti; }), es: Object.assign({}, es, { tuo: !!mioTurno }), gia: giaPassati(vm) });   // (tuo: «Il tuo posto…» o «Il posto di Paky…»)
         return true;
       }
@@ -3675,7 +3685,7 @@
       o.fantChi = "✋ Secondo te va qui"; o.sel = scelto; o.doppio = vm.doppio;
       o.scegli = function (i) { scelto = i; memRuba = { k: kT, gap: i }; tasti.scelto(); vediScelto(S); };
       schermoGioco(S, o);
-      barraTL(S, [ tasti, notaRuba(S, el, vm.doppio) ]);
+      barraTL(S, [ tasti, notaRuba(S, el, vm.doppio, nomeT) ]);
       return;
     }
     // niente da fare: la telecamera va sui concorrenti a vedere i cartellini che si alzano. Una riga sola in basso (prima la

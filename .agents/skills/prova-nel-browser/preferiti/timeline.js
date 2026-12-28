@@ -198,7 +198,7 @@
     if (Math.abs(rP.top - rS.top) > 2) return "«Passo» e «Scegli tu l'anno» non sono sulla stessa riga";
     if (rP.height > 52 || rS.height > 52) return "i tasti del ruba sono alti " + Math.round(rP.height) + " e " + Math.round(rS.height) + " px (al massimo 52)";
     var barT = ((w.document.querySelector(".st-barra") || {}).textContent || "").replace(/\s+/g, " ");
-    if (/Ha sbagliato\?|Tocca il posto giusto|indovini il posto/.test(barT)) return "sotto i tasti c'è ancora la riga di spiegazione («" + barT.slice(0, 120) + "»)";
+    if (/Tocca il posto giusto|indovini il posto/.test(barT)) return "sotto i tasti c'è ancora la riga di spiegazione («" + barT.slice(0, 120) + "»)";
     rubaTasti.n = (rubaTasti.n || 0) + 1;
     var nota = w.document.querySelector(".st-barra .tl-nota-ruba");
     rubaTasti.visti = rubaTasti.visti || new WeakMap();
@@ -345,7 +345,7 @@
           var d = dec2[n];
           if (typeof d !== "number" || d < 0) { passano.push(ID[n]); conta.passo++; return; }
           var presa = !piano.giusto && giustoIn(piano.linea, d, piano.Y);
-          att[ID[n]] = (presa ? 100 : -50) * molt;
+          att[ID[n]] = piano.giusto && giustoIn(piano.linea, d, piano.Y) ? 0 : (presa ? 100 : -50) * molt;   // (pari anno: 0)
           if (presa) { ladri.push(n); conta.prese++; } else conta.perse++;
         });
         if (ladri.length > 1) conta.insieme++;
@@ -370,7 +370,7 @@
           if (!await W.aspetta(function () { return re.test(T(G)) && /Andava qui/i.test(T(G)) && T(G).indexOf(annoTx(piano.Y)) >= 0; }, 9000)) no("Giulia non vede l'anno vero, «" + re.source + "» e «Andava qui» («" + T(G).slice(0, 200) + "»)");
           if (!misurato.esito) { var m3 = await misure(G, "Giulia"); if (m3) no("sul risultato sbagliato: " + m3); misurato.esito = true; }
         }
-        if ((es.voti || []).some(function (x) { return !x.giusto; }) && !await W.aspetta(function () { return /Vole(va|vano) rubarla|Posto sbagliato/.test(T(G)); }, 9000)) no("Giulia non legge chi ha provato a rubarla senza riuscirci");
+        if ((es.voti || []).some(function (x) { return !x.giusto; }) && !await W.aspetta(function () { return /[Vv]ole(va|vano) rubarla|andava(no)? bene/.test(T(G)); }, 9000)) no("Giulia non legge chi ha provato a rubarla senza riuscirci");
         piano = null;
         await W.aspetta(function () { return W.clicca(P, /Avanti/, ".st-barra button"); }, 25000);
         continue;
@@ -579,7 +579,7 @@
           if (sbagliate === 1) { var m = await misure(P, "Paky"); if (m) no("sul risultato sbagliato: " + m); }
         } else {
           if (!await W.aspetta(function () { return /Esatto!/.test(T(P)) && /🎯/.test(T(P)); }, 10000)) no("giusta con l'anno esatto: non vedo «🎯 Esatto!» («" + T(P).slice(0, 200) + "»)");
-          if (rubo != null && !/Vole(va|vano) rubarla/.test(T(P))) no("il furto sbagliato non si legge («Volevano rubarla»)");
+          if (rubo != null && !/[Vv]ole(va|vano) rubarla|andava(no)? bene/.test(T(P))) no("il furto sbagliato non si legge («Volevano rubarla»)");
         }
         continue;
       }
@@ -792,7 +792,7 @@
         if (e) no(chiR + ": " + e);
         cur.dec[chiR] = d;
         var molt = cur.doppio ? 2 : 1;
-        if (d >= 0) { var presa = !cur.giusto && giustoIn(cur.lin, d, cur.Y); punti[chiR] += (presa ? 100 : -50) * molt; if (presa) conta.presa++; else conta.persa++; }
+        if (d >= 0) { var presa = !cur.giusto && giustoIn(cur.lin, d, cur.Y); punti[chiR] += cur.giusto && giustoIn(cur.lin, d, cur.Y) ? 0 : (presa ? 100 : -50) * molt; if (presa) conta.presa++; else conta.persa++; }
         else conta.passo++;
         // decidono tutti e due: «✋ In 2 vogliono rubarla!» e «Rubata da Giulia e Luca»
         if (Object.keys(cur.dec).length === 2) {

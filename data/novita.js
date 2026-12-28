@@ -10,6 +10,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 842,
+    data: "28 dicembre 2026",
+    titolo: "✋ La Linea del Tempo: il furto è più chiaro (e più giusto)",
+    descrizione: [
+      "🤝 Due carte dello stesso anno? Se chi ruba sceglie l'altro posto giusto non perde più 50 punti: ne prende 0.",
+      "💬 Il risultato dice perché si perdono 50 punti: «Giulia voleva rubarla, ma Paky aveva ragione», oppure anche il suo posto era sbagliato.",
+      "✋ La prima volta che puoi rubare leggi subito cosa rischi."
+    ]
+  },
+  {
     v: 841,
     data: "28 dicembre 2026",
     titolo: "📜 La Linea del Tempo: online le mosse giuste contano sempre",
