@@ -16813,6 +16813,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     try { localStorage.setItem(K_TAV, JSON.stringify({ c: cod, s: st.sessione || null, g: st.stagione || null, n: (st.giocatori || []).length, t: Date.now() })); } catch (e) {}
     try { if (io && window.SGNet && SGNet.ricordaId) SGNet.ricordaId(cod, io); } catch (e) {}   // (chi teneva il tavolo rientra col suo posto)
     try { if (st.sessione && C && C.allenatori && C.allenatori.sospesa) C.allenatori.sospesa({ gioco: "astafanta", id: st.sessione, posti: (st.giocatori || []).length }); } catch (e) {}   // (se sparisco e non torno: ultimo, alla prossima apertura)
+    if (C && (C.sala || C.salaG)) return;   // 👥 (28 dic 2026) da una Sala ci riporta lei, dove siamo: col rientro diretto al tavolo la pagina ricaricata non era più nella Sala e a fine partita l'amico restava indietro
     try { if (C && C.ricordaStanza) { C.ricordaStanza({ gioco: "astafanta", stanza: cod }); C.segnaLinkSessione({ gioco: "astafanta", stanza: cod }); } } catch (e) {}
   }
   function dimenticaRientro(codice) {
@@ -17913,7 +17914,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       onComincia: comincia, onNuova: nuovaInLobby,
       // 🔎👥 (28 dic 2026) in che posto sono in un tavolo con un gruppo di amici: «capo» (la mia stanza, i miei amici), «casa» (sono uno di loro e tengo la
       // partita al posto di chi è uscito), «fuori» (la mia Sala è ospite), «solo» (cercavo da solo)
-      gruppo: function () { var sa = t.sala ? t.sala() : null; return TRV ? "solo" : sa ? (sa.fuori ? "fuori" : sa.host ? "capo" : "casa") : IO === "host" ? "capo" : "solo"; },
+      gruppo: function () { var sa = t.sala ? t.sala() : null; function sala0() { return IO === "host"; } return TRV ? "solo" : sa ? (sa.fuori ? "fuori" : sa.host && sala0() ? "capo" : "casa") : IO === "host" ? "capo" : "solo"; },
       onCercaAltri: soloBot ? null : function () {   // 🔎👥 (fase 3) gli amici in saletta cercano gli altri posti: prima si sceglie la stagione, come da soli
         if (st.iniziata || st.trova || !trovaOn()) return;
         cb._sceglie = true;
@@ -18095,7 +18096,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
           // chi guarda col link: faccine e uscita nella targhetta del core; alla prossima partita entra da solo
           if (t.guarda) return [ el("p", { class: "sa-nota", text: "👀 Se l'host fa un'altra partita, entri anche tu nella saletta." }) ];
           // 🔎👥 il podio di un tavolo con un gruppo di amici: chi tiene la Sala (o la stanza) decide per i suoi, chi cercava da solo cerca di nuovo
-          var gr = vm.trova && vm.amichevole && cb.gruppo ? cb.gruppo() : null, sa = gr === "fuori" && t.sala ? t.sala() : null;
+          var gr = vm.trova && vm.amichevole && cb.gruppo ? cb.gruppo() : null, sa = gr && gr !== "solo" && gr !== "capo" && t.sala ? t.sala() : null;   // (sa.host: tengo la Sala ma non il tavolo: siamo ospiti, o l'ho lasciato a un altro ricaricando la pagina)
           if (gr === "capo" || (sa && sa.host)) {
             var eCasa = gr === "capo", anV = stagioneDi(vm), nAm = (vm.giocatori || []).length;
             return [ fa, el("button", { class: "btn btn-primario", text: "🔎 Un'altra partita", onclick: function () { numeriTrova("tp_altra"); if (eCasa) return cb.onAltraInsieme(); cb.onEsci(function () { t.salaTorna({ cerca: { s: anV, scegli: anV && anV !== stagGiorno() ? 1 : 0 } }); }); } }),

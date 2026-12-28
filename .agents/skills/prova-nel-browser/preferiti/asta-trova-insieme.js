@@ -80,6 +80,7 @@
   function fine() { spia(); var b = brutte(); if (b.length) no("scritte da non vedere: " + b.join(" · ")); var er = W.erroriTel ? W.erroriTel() : []; if (er.length) no("errori: " + er.slice(0, 3).join(" / ")); var r = NOTE.join(" · "); return r; }
   function via() { NOMI = []; NOTE = []; VISTE = {}; }
 
+  COPIONE.__ti = { via: via, gruppo: gruppo, cerca: cerca, insieme: insieme, prima: prima, T: T, solo: solo };   // (per le prove di passaggio)
   COPIONE.aggiungi("ti1", { nome: "Trova la partita in due amici: con uno da solo e un Bot, partita intera e ritorno in sala", fai: async function () {
     via(); var G = await gruppo(["Paky", "Sara"]); await foto("Paky", "ti1-saletta"); await foto("Sara", "ti1-saletta-amica");
     if (bott("Sara", /Trova la partita/)) no("il tasto lo vede anche chi non tiene la sala");
@@ -154,6 +155,14 @@
     await W.dorme(3000); if (!sala("Luca") || sala("Luca").codice !== G2.S || !W.finestra("Anna").document.querySelector(".st-stadio")) no("la sala o Anna si sono perse"); await foto("Luca", "ti7-rientrato");
     await W.ricarica("Anna", { prima: prima("Anna") }); if (!await W.aspetta(function () { var w = W.finestra("Anna"); return w && w.document && w.document.querySelector(".st-stadio"); }, 30000)) no("Anna non rientra: «" + T("Anna").slice(0, 200) + "»");
     await finoAlPodio(["Paky", "Sara", "Luca", "Anna"]); if (!bott("Luca", /Un'altra partita/)) no("Luca sul podio non ha «Un'altra partita»"); await tocca("Luca", /Un'altra partita/); if (!await W.aspetta(function () { return tavoli().some(function (x) { return x.h === "Luca" && !x.st.iniziata && stesso(persone(x), ["Luca", "Anna"]); }); }, 20000)) no("«Un'altra partita» di Luca non ricomincia a cercare con Anna: «" + T("Luca").slice(0, 200) + "» · «" + T("Anna").slice(0, 160) + "»"); await foto("Anna", "ti7-ancora"); return fine();
+  } });
+  COPIONE.aggiungi("ti9", { nome: "Due amici e uno da solo: chi tiene la sala ricarica (il tavolo passa) e rientra, poi ricarica anche l'amica; dal podio si torna tutti in sala", fai: async function () {
+    via(); var G = await gruppo(["Paky", "Sara"]); await cerca(G); await solo("Marco"); await insieme(["Paky", "Sara", "Marco"]); await W.dorme(1500);
+    function alPosto(n) { var w = W.finestra(n); return w && w.document && w.document.querySelector(".st-stadio") && tavoli().some(function (x) { return x.st.iniziata && x.st.giocatori.some(function (g) { return g.nome === n && !g.via && !g.bot && !g.sost; }); }); }
+    await W.ricarica("Paky", { prima: prima("Paky") }); misura("Paky", 360, 640, 0); await W.dorme(5000); if (!await W.aspetta(function () { return alPosto("Paky"); }, 30000)) no("Paky non rientra: «" + T("Paky").slice(0, 200) + "» · " + JSON.stringify(tavoli().map(function (x) { return [x.h, x.st.giocatori.map(function (g) { return [g.nome, g.via]; })]; })));
+    NOTE.push("rientrato Paky, il tavolo lo tiene " + tavoli().map(function (x) { return x.h; }).join("+")); await W.dorme(6000); if (!sala("Paky") || sala("Paky").codice !== G.S) no("Paky non tiene più la sua Sala");
+    await W.ricarica("Sara", { prima: prima("Sara") }); misura("Sara", 412, 915, 430); await W.dorme(5000); if (!await W.aspetta(function () { return alPosto("Sara"); }, 30000)) no("Sara non rientra: «" + T("Sara").slice(0, 200) + "»"); await W.dorme(3000); NOTE.push("rientrata Sara, il tavolo lo tiene " + tavoli().map(function (x) { return x.h; }).join("+")); if (!W.finestra("Sara").SGCuore.salaG) no("Sara non è più nella Sala");
+    await finoAlPodio(["Paky", "Sara", "Marco"]); await foto("Paky", "ti9-podio"); await tocca("Paky", /Torna nella sala/); await inSala(G, ["Paky", "Sara"]); if (!bott("Marco", /Un'altra partita/)) no("Marco non è più sul podio"); return fine();
   } });
   COPIONE.aggiungi("ti8", { nome: "Due coppie con stagioni diverse non si mischiano", fai: async function () {
     via(); var G1 = await gruppo(["Paky", "Sara"]), G2 = await gruppo(["Luca", "Anna"]); await cerca(G1, "2018-19"); await W.dorme(600); await cerca(G2);

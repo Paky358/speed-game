@@ -5,7 +5,7 @@
 // si2 Sullo stesso telefono in 3, dalle regole (l'anno si sceglie toccandolo) al podio.
 // si3 «Gioca coi Bot» con quell'anno fino al podio: i Bot comprano tutti, quanto spendono.
 // si4 «Trova la partita» con la regola ricordata di un anno passato: si gioca sempre quest'anno, coi personaggi.
-// si6 Due amici con un anno passato toccano «Cercate altri allenatori»: quest'anno; tornati in saletta le regole sono le loro.
+// si6 Due amici con un anno passato toccano «Trova la partita» e «Quest'anno»; tornati in saletta le regole sono le loro.
 // si5 Tutte le 11 stagioni sullo stesso telefono, una dietro l'altra nella stessa pagina: la carta, la figurina e la scritta dell'anno, senza errori.
 (function () {
   "use strict";
@@ -122,19 +122,18 @@
     await fino("il podio di «Trova» non arriva", function () { return quante(P); }, 900000, function () { spingi(P); }); await W.dorme(1000); await foto("Paky", "trova-podio"); err();
     return "«Trova la partita»: quest'anno, coi personaggi, fino al podio";
   } });
-  COPIONE.aggiungi("si6", { nome: "Due amici con un anno passato cercano altri allenatori: si gioca quest'anno, e tornando in saletta le regole sono le loro", fai: async function () {
+  COPIONE.aggiungi("si6", { nome: "Due amici con un anno passato toccano «Trova la partita» e «Quest'anno»: si gioca quest'anno, e tornando in saletta le regole sono le loro", fai: async function () {
     var ST = "2015-16", P = await W.apriTel("Paky", { x: 0, pa: true, prima: function (w) { w.__imp = { formato: "fanta", stagione: ST, compra: "big", scambi: true }; w.__trovaProva = 1; w.__botLog = w.__botLog || []; } }), C = await W.apriStanza(P, "Mini Asta Fantacalcio");
     var G = await W.apriTel("Giulia", { hash: "gioco=astafanta&stanza=" + C, x: 185 });
     await fino("Giulia non entra", function () { return (vm(C).giocatori || []).length === 2; }, 30000);
     if (vm(C).stagione !== ST) no("in saletta la stagione è " + vm(C).stagione);
-    var b = null; await fino("manca «Cercate altri allenatori»", function () { return b = bott(P, "button", /Cercate altri allenatori/); }, 15000);
-    if (!/Serie A di oggi/.test((q(P, ".as-sal-trova") || {}).textContent)) no("non dice che si gioca la Serie A di oggi");
-    await foto("Paky", "gruppo-cerca"); b.click(); await fino("il gruppo non cerca", function () { return vm(C).trova; }, 10000);
+    var b = null; await fino("manca «Trova la partita» in saletta", function () { return b = bott(P, "button", /Trova la partita/); }, 15000);
+    await foto("Paky", "gruppo-cerca"); b.click(); await W.scegliAnno(P); await fino("il gruppo non cerca", function () { return vm(C).trova; }, 10000);
     if (vm(C).stagione) no("il gruppo cerca altri con la " + vm(C).stagione);
     await fino("la partita non parte", function () { return vm(C).fase && vm(C).fase !== "lobby"; }, 150000);
     await W.dorme(2500); [P, G].forEach(function (w) { if (q(w, ".as-stagione")) no("con gli sconosciuti è uscito un anno passato"); }); if (vm(C).giocatori.length !== 4) no("al tavolo sono " + vm(C).giocatori.length);
     await fino("il podio non arriva", function () { return quante(P) && quante(G); }, 1500000, function () { spingi(P); spingi(G); });
-    await W.dorme(1500); var t0 = null; await fino("manca «Nuova partita»", function () { return t0 = bott(P, "button", /Nuova partita/); }, 20000); t0.click();
+    await W.dorme(1500); var t0 = null; await fino("manca «Torna nella sala»", function () { return t0 = bott(P, "button", /Torna nella sala/); }, 20000); t0.click();
     await fino("non si torna in saletta", function () { var v = vm(C); return v.fase === "lobby" && !v.trova; }, 20000, function () { W.clicca(P, /^(Stesse regole|Rigioca|Va bene)/); });
     await W.dorme(1500); await foto("Paky", "gruppo-torna"); var v = P.__stFanta || {}; if (vm(C).stagione !== ST || v.compra !== "big" || !v.scambiOn) no("tornati in saletta: " + vm(C).stagione + ", " + v.compra + ", mercato " + v.scambiOn); err();
     return "il gruppo gioca quest'anno con gli altri; in saletta di nuovo " + ST + " le buste per i big e il mercato";
