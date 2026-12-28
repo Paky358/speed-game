@@ -81,8 +81,6 @@ window.SG_TABELLONE_MAZZI.amici = {
       testo: "Sfida 3 partecipanti a carta sasso forbici, bevi ogni volta che perdi, invece per ogni turno che vinci beve l'avversario." },
     miguardi: { titolo: "Mi Guardi", icona: "👀", tipo: "testo", conto: 3, bevono: { chi: "tutti", domanda: "Chi ha incrociato lo sguardo? Tocca i nomi: 1 shottino a testa." },
       testo: "Classico sabato sera a Napoli centro, tutti al tavolo fanno parte di una baby gang e guai ad incrociare gli sguardi. Ora tutti abbassate la testa, scegliete chi guardare e al 3 tutti su. Se due persone incrociano lo sguardo bevono." },
-    beerbong: { titolo: "Beer Bong", icona: "🏓", tipo: "beerbong", tentativi: 3,
-      testo: "Questa è la classica sfida beer pong, hai 3 tentativi, per ogni centro scegli chi deve bere e per ogni errore bevi tu, scopriamo quanta aura hai." },
     // (14 dic 2026, il proprietario: «chi si rifiuta di fare la sfida beve 3 shottini… solo dov'è necessario»: qui, a Bim-Bum-Bamba e a Mezzo stack)
     prove: { titolo: "Non ho le prove", icona: "🕵️", tipo: "testo", rifiuta: 3, bevono: { chi: "tutti", uno: true, domanda: "Chi ha riso o distolto lo sguardo per primo? Tocca chi beve: 1 shottino." },
       testo: "Credi che il tuo amico abbia avuto contatti con Alfonso Signorini di recente ma non hai le prove? La gara degli sguardi chiarirà tutto, scegli il tuo avversario, chi ride o distoglie lo sguardo per primo, beve." },
@@ -114,17 +112,23 @@ window.SG_TABELLONE_MAZZI.amici = {
       testo: "Come la Sottrazione not stonks, ma doppia: lancia di nuovo il dado e torni indietro del doppio del numero che fai." },
     bollito: { titolo: "Sei un bollito", icona: "🍲", tipo: "arrivo",
       testo: "Sei arrivato in fondo al tabellone: la partita è finita." },
-    // (28 dic 2026: le due sfide nuove scelte dal proprietario; per ora in nessuna casella: vanno sulla mappa a polpo)
+    // (28 dic 2026: le sfide nuove scelte dal proprietario; per ora in nessuna casella: vanno sulla mappa a polpo)
     mano: { titolo: "La Mano de Dios", icona: "✋", tipo: "penitenza", pen: "mano", turni: 1, inizio: true, usi: 3,
       testo: "Da adesso fino al tuo prossimo turno hai la Mano de Dios: quando vuoi, anche durante la sfida di un altro, alzi la mano in silenzio. Tutti devono alzarla e l'ultimo che se ne accorge beve. Puoi farlo tre volte." },
     cesarini: { titolo: "Zona Cesarini", icona: "⏱️", tipo: "tieni", cosa: "cesarini",
       testo: "Questa te la tieni. Una volta sola, quando vuoi, gridi «Cesarini!» sulla sfida di un altro: quella sfida vale doppio, chi beve beve il doppio." },
+    tell: { titolo: "Guglielmo Tell", icona: "🍎", tipo: "tell", tentativi: 3,
+      testo: "La ruota sceglie un amico, che si mette un bicchiere di plastica in testa. Tu, da due metri, lanci tre tappi: se entra beve lui, se sbagli bevi tu." },
+    roulette: { titolo: "Roulette Russa", icona: "🔫", tipo: "roulette",
+      testo: "Sei colpi, uno è carico. Premi il grilletto quante volte vuoi, fino a cinque: ogni clic a vuoto è uno shottino da dare a chi vuoi tu. Fermati quando te la senti, perché se parte il colpo quelli accumulati li bevi tu." },
     vuota: { titolo: "Casella libera", icona: "😮‍💨", tipo: "vuota",
       testo: "Qui non succede niente: respira." }
   },
-  // 🗑️ TOLTE dal proprietario il 28 dic 2026 («Il GOAT», «Zolla di campo», «Memery», «Il T-Rex»): NON vanno sulla mappa a polpo.
+  // 🗑️ TOLTE dal proprietario il 28 dic 2026 («Il GOAT», «Zolla di campo», «Memery», «Il T-Rex», «Beer Bong»: al suo posto Guglielmo Tell): NON vanno sulla mappa a polpo.
   // I testi restano qui; finché c'è il tabellone vecchio le sue caselle le leggono ancora da qui.
   tolte: {
+    beerbong: { titolo: "Beer Bong", icona: "🏓", tipo: "beerbong", tentativi: 3,
+      testo: "Questa è la classica sfida beer pong, hai 3 tentativi, per ogni centro scegli chi deve bere e per ogni errore bevi tu, scopriamo quanta aura hai." },
     trex: { titolo: "Il T-Rex", icona: "🦖", tipo: "penitenza", pen: "trex", turni: 1,
       testo: "Le maiste chiede il conto, sono 7.30€ per una bottiglietta d'acqua, se non vuoi pagare devi tenere i gomiti attaccati ai fianchi come un T-Rex fino al prossimo turno. Se devi bere, devi farlo in questa posizione, se tiri i dadi devi farlo in questa posizione. Se stacchi i gomiti bevi doppio." },
     goat: { titolo: "IL GOAT", icona: "🐐", tipo: "goat", volte: 3, shot: 1,

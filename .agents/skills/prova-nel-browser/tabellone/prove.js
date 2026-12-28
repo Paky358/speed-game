@@ -164,7 +164,7 @@
       if (!await W.aspetta(function () { return X.S(P).fase === "casella" && X.carta(P); }, 20000)) no("turno " + (i + 1) + ": la casella non si apre (fase " + X.S(P).fase + ")");
       S = X.S(P); visti[S.cas.k] = 1;
       if (S.cas.k !== "zolla" && S.players[chi].pos - prima !== S.dado.v && S.players[chi].pos !== 69) no("la pedina non ha fatto " + S.dado.v + " passi");
-      var tes = P.document.querySelectorAll(".tabellone-tes"), tipoC = (P.SG_TABELLONE_MAZZI.amici.sfide[S.cas.k] || P.SG_TABELLONE_MAZZI.amici.tolte[S.cas.k] || {}).tipo, dura = /penitenza|compagno|rima/.test(tipoC);
+      var tes = P.document.querySelectorAll(".tabellone-tes"), tipoC = (P.SG_TABELLONE_MAZZI.amici.sfide[S.cas.k] || P.SG_TABELLONE_MAZZI.amici.tolte[S.cas.k] || {}).tipo, dura = /penitenza|compagno|rima|leftright|tieni|tell|roulette/.test(tipoC) || !!(P.SG_TABELLONE_MAZZI.amici.sfide[S.cas.k] || {}).bevono;
       if (dura ? tes.length : tes.length !== 4) no(dura ? "sulle penitenze che durano non deve esserci «Chi beve?»" : "in «Chi beve?» non ci sono tutti e 4");
       if (!dura) {
         var tot0 = S.players.reduce(function (a, p) { return a + p.shot; }, 0);
@@ -1186,5 +1186,44 @@
     A.fai({ t: "mano", id: p[0].id, chi: p[1].id }); if (p[0].pen[0].usi !== 1) no("usi: " + p[0].pen[0].usi);
     A.fai({ t: "avanti" }); if (S.turno !== 0 || p[0].pen.length) no("al suo turno la Mano deve sparire");
     errori(); return "✋ tre volte e sparisce al suo turno · ⏱️ raddoppia anche il già segnato, una volta sola, poi tutto normale";
+  } });
+
+  // tb27: Guglielmo Tell (la ruota sceglie il bersaglio, tre tappi) e Roulette Russa (niente spoiler mentre gira, colpo, fermata, shottini da dare)
+  COPIONE.aggiungi("tb27", { nome: NOME + ": Guglielmo Tell e Roulette Russa", fai: async function () {
+    var P = await X.apri(4), A = P.__tabellone, S = X.S(P), p = S.players, C = P.SG_TABELLONE_MAZZI.amici.caselle; C[5] = "tell"; C[25] = "roulette";
+    function sh() { return p.map(function (x) { return x.shot; }).join(); }
+    function carta() { return P.document.querySelector(".tabellone-carta"); }
+    async function premi(re, ms) { var b = await W.aspetta(function () { var x = X.tasto(P, re); return x && !x.disabled ? x : null; }, ms || 4000); if (!b) no("manca il tasto " + re + " · " + carta().textContent.slice(-200)); b.click(); await W.dorme(60); }
+    A.vai(5); await premi(/Gira la ruota/); var te = S.cas.d.te, b = te.voci[te.v]; if (b === p[0].id) no("il bersaglio è chi tira");
+    if (X.tasto(P, /Dentro/)) no("il nome si sa prima che la ruota si fermi");
+    await premi(/^🎯 Dentro/, 9000); await premi(/^❌ Fuori/); await premi(/^❌ Fuori/); await W.dorme(100);
+    var pb = p.filter(function (x) { return x.id === b; })[0]; if (pb.shot !== 1 || p[0].shot !== 2 || X.tasto(P, /Dentro/)) no("tre tappi: " + sh());
+    A.fai({ t: "avanti" }); if (S.turno !== 1) no("non passa il turno");
+    // Giulia: due clic a vuoto, poi si ferma e li dà
+    A.vai(25); await W.dorme(150); p.forEach(function (x) { x.shot = 0; });
+    var foto = [];
+    async function grilletto(colpo) {
+      await premi(/grilletto/); S.cas.d.rr.colpo = colpo; await W.dorme(250);
+      foto.push(carta().textContent.replace(/\d+/g, "#") + "|" + carta().querySelector(".tabellone-tamburo svg").innerHTML.split("<circle").length + "|" + sh());
+      A.fai({ t: "avanti" }); if (S.fase !== "casella") no("si può scappare mentre il tamburo gira");
+      if (!await W.aspetta(function () { return !S.cas.d.rr.attesa; }, 6000)) no("il tamburo non si ferma");
+    }
+    await grilletto(6); await grilletto(6); await premi(/Mi fermo/);
+    A.fai({ t: "avanti" }); if (S.turno !== 1) no("si va avanti con shottini ancora da dare");
+    var nb = [].filter.call(carta().querySelectorAll(".tabellone-nb"), function (x) { return x.textContent.indexOf(p[3].nome) >= 0; })[0]; nb.click(); await W.dorme(60);
+    A.fai({ t: "annulla" }); if (sh() !== "0,0,0,0" || S.cas.d.rr.dati.length) no("annulla non rimette lo shottino tra quelli da dare");
+    A.fai({ t: "roulettaDai", id: p[3].id }); A.fai({ t: "roulettaDai", id: p[2].id }); A.fai({ t: "roulettaDai", id: p[2].id });
+    if (sh() !== "0,0,1,1") no("dati: " + sh()); A.fai({ t: "avanti" }); if (S.turno !== 2) no("non passa il turno dopo la roulette");
+    // Luca: due a vuoto e al terzo il colpo: ne beve 2; mentre gira niente deve dirlo
+    A.vai(25); await W.dorme(150); p.forEach(function (x) { x.shot = 0; }); foto = [];
+    await grilletto(6); await grilletto(6); var primaB = foto[1]; await grilletto(3);
+    if (foto[2] !== primaB) no("SPOILER mentre gira:\n" + primaB + "\n" + foto[2]);
+    if (sh() !== "0,0,2,0" || !/BANG/.test(carta().textContent)) no("colpo: " + sh()); A.fai({ t: "avanti" });
+    // Marco: cinque di fila, si ferma da solo; e col colpo al primo beve 1
+    A.vai(25); await W.dorme(150); p.forEach(function (x) { x.shot = 0; }); for (var g = 0; g < 5; g++) await grilletto(6);
+    if (S.cas.d.rr.fine !== "salvo" || X.tasto(P, /grilletto/)) no("dopo cinque non si ferma"); for (g = 0; g < 5; g++) A.fai({ t: "roulettaDai", id: p[0].id });
+    if (p[0].shot !== 5) no("cinque: " + sh()); A.fai({ t: "avanti" });
+    A.vai(25); await W.dorme(150); p.forEach(function (x) { x.shot = 0; }); await grilletto(1); if (sh() !== "1,0,0,0") no("colpo al primo: " + sh());
+    errori(); return "🍎 ruota, 3 tappi, conti giusti · 🔫 mentre gira tutto uguale, colpo = beve gli accumulati, fermata = li dà, 5 = salvo, annulla ok";
   } });
 })();
