@@ -729,7 +729,7 @@
       d.appendChild(sezione("imbuto", "Chi arriva e chi resta", I.n ? num(I.n) + " nuovi → " + num(I.p) + (I.p === 1 ? " profilo" : " profili") : "", function (b, r) { imbuto(b, r, P); }));
       d.appendChild(sezione("tornano", "Chi torna, per provenienza", "", tornano));
       d.appendChild(sezione("link", "Link per link", num(tot(P.giorni, campo("n"))) + " arrivi", function (b) { linkPerLink(b, X); }));
-      d.appendChild(sezione("findove", "Fin dove arrivano nelle partite", "Ruota, Prezzo, Linea del Tempo", function (b) { finDove(b, P); }));
+      d.appendChild(sezione("findove", "Fin dove arrivano nelle partite", "", function (b) { finDove(b, P); }));
       d.appendChild(sezione("quando", "Con cosa e con chi giocano", "", function (b) { conCosa(b, m); }));
       var tp = {};
       Object.keys(X.tp || {}).forEach(function (x) { tp[x] = (tp[x] || 0) + X.tp[x]; });
