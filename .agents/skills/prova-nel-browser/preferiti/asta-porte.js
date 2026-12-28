@@ -52,10 +52,10 @@
     var X = await prepara(), L = await scene(X.w, X.F), S = cerca(X.F, L), out = [];
     if (!S.gol) no("niente gol (" + JSON.stringify(tipi(L)) + ")");
     var g = S.gol, gp = function (sc, dt) { return Math.min(0.99, sc.rete + dt); };
-    out.push(["1-gol", await ritaglio(X, g, true, [["ferma", Math.max(0, g.rete - 0.12)], ["il pallone entra", gp(g, 0.01)], ["la rete si gonfia", gp(g, 0.04)], ["torna a posto", gp(g, 0.14)]], "IL GOL")]);
-    if (S.gol2) out.push(["2-gol-altro", await ritaglio(X, S.gol2, true, [["ferma", Math.max(0, S.gol2.rete - 0.12)], ["la rete si gonfia", gp(S.gol2, 0.04)]], "UN ALTRO GOL")]);
+    out.push(["1-gol", await ritaglio(X, g, true, [["ferma", Math.max(0, g.rete - 0.12)], ["il pallone entra", gp(g, 0.01)], ["la rete lo tiene", gp(g, 0.065)], ["torna a posto", gp(g, 0.16)]], "IL GOL")]);
+    if (S.gol2) out.push(["2-gol-altro", await ritaglio(X, S.gol2, true, [["ferma", Math.max(0, S.gol2.rete - 0.12)], ["la rete lo tiene", gp(S.gol2, 0.065)], ["torna a posto", gp(S.gol2, 0.16)]], "UN ALTRO GOL")]);
     if (S.palo) { var c = S.palo.palla.filter(function (b) { return Math.abs(b[2] - 0.948) < 1e-3; })[0][0]; out.push(["3-palo", await ritaglio(X, S.palo, true, [["prima del colpo", Math.max(0, c - 0.05)], ["il colpo", c + 0.015], ["trema", c + 0.04]], "IL PALO")]); }
-    if (S.rig) out.push(["4-rigore", await ritaglio(X, S.rig, true, [["sul dischetto", Math.max(0, S.rig.rete - 0.2)], ["la rete si gonfia", gp(S.rig, 0.04)]], "IL RIGORE")]);
+    if (S.rig) out.push(["4-rigore", await ritaglio(X, S.rig, true, [["sul dischetto", Math.max(0, S.rig.rete - 0.2)], ["la rete lo tiene", gp(S.rig, 0.065)]], "IL RIGORE")]);
     W.__trFoto = out; return "fatto: " + out.map(function (x) { return x[0]; }).join(", ") + " · tipi " + JSON.stringify(tipi(L));
   } });
   // po3: il filmato corto di un gol (la pagina grande la registra il programma che guida Edge): prima la porta di oggi, poi la nuova
@@ -91,5 +91,20 @@
       var med = function (a) { a.sort(function (x, y) { return x - y; }); return Math.round(a[a.length >> 1] * 10) / 10; }; M["oggi-" + sce[i][0]] = med(t[0]); M["nuova-" + sce[i][0]] = med(t[1]); }
     X.w.__portaNuova = false; box.parentNode.removeChild(box);
     return n + " disegni senza errori; ms " + JSON.stringify(M);
+  } });
+  // po4: il foglio A MISURA VERA del telefono (412x800, come si vede giocando): la porta ferma e la rete che tiene il pallone, prima e dopo
+  COPIONE.aggiungi("po4", { nome: "🥅 le porte: il foglio prima/dopo a misura del telefono", fai: async function (opz) {
+    opz = opz || {}; var X = await prepara(), L = await scene(X.w, X.F), S = cerca(X.F, L), out = [], d = X.d;
+    async function foglio(sc, M, tit) {
+      var box = d.createElement("div"); box.style.cssText = "position:fixed;left:0;top:0;width:412px;height:800px;z-index:99999;background:#0b0f1c"; d.body.appendChild(box);
+      var az = X.F.campo(function (tg, a) { var e = d.createElement(tg); if (a && a.class) e.className = a.class; return e; }, box); az.ps = true; var cv = box.querySelector("canvas");
+      var gap = 14, c2 = d.createElement("canvas"); c2.width = 412 * 2 * M.length + gap * (2 * M.length - 1); c2.height = 800 + 74; var g2 = c2.getContext("2d"); g2.fillStyle = "#000"; g2.fillRect(0, 0, c2.width, c2.height);
+      g2.fillStyle = "#ffc247"; g2.font = "bold 24px sans-serif"; g2.fillText(tit, 10, 28);
+      for (var m = 0; m < M.length; m++) for (var k = 0; k < 2; k++) { X.w.__portaNuova = !!k; az.misura(); az.foto(sc, M[m][1]); await W.dorme(40); az.foto(sc, M[m][1]); var x0 = (m * 2 + k) * (412 + gap); g2.drawImage(cv, x0, 74, 412, 800); g2.fillStyle = "#fff"; g2.font = "bold 20px sans-serif"; g2.fillText((k ? "DOPO · " : "PRIMA · ") + M[m][0], x0 + 6, 62); }
+      X.w.__portaNuova = false; box.parentNode.removeChild(box); return c2.toDataURL("image/png");
+    }
+    var g = S.gol2 || S.gol; out.push(["1-telefono-gol", await foglio(g, [["la porta ferma", Math.max(0, g.rete - 0.12)], ["la rete tiene il pallone", Math.min(0.99, g.rete + 0.065)]], "A MISURA DEL TELEFONO: IL GOL")]);
+    if (S.rig) out.push(["2-telefono-rigore", await foglio(S.rig, [["sul dischetto", Math.max(0, S.rig.rete - 0.2)], ["la rete tiene il pallone", Math.min(0.99, S.rig.rete + 0.065)]], "A MISURA DEL TELEFONO: IL RIGORE")]);
+    W.__trFoto = out; return "fatto";
   } });
 })();

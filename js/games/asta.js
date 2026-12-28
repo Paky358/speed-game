@@ -11822,15 +11822,37 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     // cartelloni, l'ombra della porta sul prato; 4) il legno che trema di più quando il pallone lo colpisce (solo dopo il colpo). Tutto canvas
     var PORTE_NUOVE = false;
     function portaN() { var f = window.__portaNuova; return f === true || (f !== false && PORTE_NUOVE); }
+    // 🥅 (secondo giro, 28 dic 2026, il Cervello: «la porta sembra ancora un rettangolo piatto»): la rete più profonda (NET_NU) e il fondo più
+    // stretto (RETE_STRETTA); il pallone che entra va fino al fondo nuovo, la rete lo TIENE un attimo (RETE_TIENE) dove si gonfia e poi cade.
+    // Solo dopo che il pallone è entrato (sc.rete): prima tutto identico, in ogni esito
+    var NET_NU = 1.012, NET_NU_VIC = 0.988, RETE_STRETTA = 0.009, RETE_TIENE = 0.045;   // (la porta vicina, vista da dietro e da vicino, meno profonda: se no la rete arriva sui cartelloni)
+    function netNu(vic) { return vic ? NET_NU_VIC : NET_NU; }
+    function ampRete(tt, vic) { var a = 0.022, su = Math.min(1, tt / a), d = Math.max(0, tt - a); return (vic ? 0.02 : 0.034) * su * Math.exp(-d * 5) * (0.62 + 0.38 * Math.cos(d * 32)); }
+    function tFondo(sc) {   // quando il pallone arriva in fondo alla rete (dai dati dell'azione)
+      if (sc._tN !== undefined) return sc._tN; var t = null;
+      for (var i = 0; i < sc.palla.length; i++) { var b = sc.palla[i]; if (b[0] >= sc.rete && b[2] >= NET - 0.002) { t = b[0]; break; } }
+      return (sc._tN = t);
+    }
+    function pallaNu(sc, p) {   // dove si DISEGNA il pallone con le porte nuove (la strada dell'azione resta quella: cambia solo dopo il gol)
+      var pb = lungo(sc.palla, p, true); if (!pb || !portaN() || sc.rete == null || p < sc.rete) return pb;
+      var vic = vrs(sc) > 0, NN = netNu(vic), tN = tFondo(sc), KD = (NN - GL) / (NET - GL), q;
+      if (tN == null || p < tN) q = pb.slice();
+      else if (p < tN + RETE_TIENE) { q = (lungo(sc.palla, tN, true) || pb).slice(); q[3] = (q[3] || 0) * (1 - 0.2 * (p - tN) / RETE_TIENE); }
+      else q = (lungo(sc.palla, p - RETE_TIENE, true) || pb).slice();
+      if (q[2] > GL) { q[2] = GL + (q[2] - GL) * KD; var kd = Math.min(1, (q[2] - GL) / (NN - GL)), m = (RETE_STRETTA / 0.84 + 0.006) * kd; q[1] = Math.max(0.416 + m, Math.min(0.584 - m, q[1])); }
+      if (tN != null && p >= tN) q[2] += ampRete(p - tN, vic) / 0.496 * 0.85;   // (spinto indietro insieme alla rete)
+      return q;
+    }
     function porta3D(vicina, parte, sc, p) {
-      var NU = portaN(), sg = vicina ? 1 : -1, Xg = 0.5 + sg * GL * 0.496, Xn = 0.5 + sg * NET * 0.496, Ya = 0.08 + 0.416 * 0.84, Yb = 0.08 + 0.584 * 0.84, HB = 2.44, HR = HB * 0.88;
+      var NU = portaN(), sg = vicina ? 1 : -1, Xg = 0.5 + sg * GL * 0.496, Xn = 0.5 + sg * (NU ? netNu(vicina) : NET) * 0.496, Ya = 0.08 + 0.416 * 0.84, Yb = 0.08 + 0.584 * 0.84, HB = 2.44, HR = HB * (NU ? 0.8 : 0.88);
+      var Yc = NU ? Ya + RETE_STRETTA : Ya, Yd = NU ? Yb - RETE_STRETTA : Yb;   // 🥅 (il fondo della rete più stretto, più basso e più indietro: si legge il volume)
       var attaccata = !!sc && (vicina ? vrs(sc) > 0 : vrs(sc) < 0), colpo = null; var DC = NU ? 0.13 : 0.09; if (attaccata) colpiPorta(sc).forEach(function (c) { if (p >= c.t && p < c.t + DC) colpo = c; });
       var trema = colpo ? Math.sin((p - colpo.t) * 320) * (1 - (p - colpo.t) / DC) * (NU ? 3.4 : 1.8) : 0;
       function tre(X, Y, H, sc2) { var b = base(X, Y), q = campoSchermo(b[0], b[1]); return [q[0] + (sc2 ? trema * q[2] : 0), q[1] - H * ZKU() * UU * CAM.z * q[2], q[2]]; }
       function linea(a, b) { ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
-      function rete(q, nu, nv, gonfia) {   // una faccia della rete: q = 4 angoli [X, Y, H] (0-1-2-3), nu × nv quadretti; gonfia(X, Y, H) = quanto esce verso di noi
+      function rete(q, nu, nv, gonfia, riemp) {   // una faccia della rete: q = 4 angoli [X, Y, H] (0-1-2-3), nu × nv quadretti; gonfia(X, Y, H) = quanto esce verso di noi
         var P = function (a, b) { var X = q[0][0] + (q[1][0] - q[0][0]) * a + (q[3][0] - q[0][0]) * b, Y = q[0][1] + (q[1][1] - q[0][1]) * a + (q[3][1] - q[0][1]) * b, H = q[0][2] + (q[1][2] - q[0][2]) * a + (q[3][2] - q[0][2]) * b; if (gonfia) { var gg = gonfia(Y, H); X += sg * gg; if (NU && pinza) { var wg = gg * pinza; Y -= (Y - yB) * wg; H -= (H - hB) * wg; } } return tre(X, Y, H); };
-        var c = [P(0, 0), P(1, 0), P(1, 1), P(0, 1)]; ctx.beginPath(); c.forEach(function (z, i) { if (i) ctx.lineTo(z[0], z[1]); else ctx.moveTo(z[0], z[1]); }); ctx.closePath(); ctx.fillStyle = NU ? "rgba(255,255,255,.1)" : "rgba(255,255,255,.07)"; ctx.fill();
+        var c = [P(0, 0), P(1, 0), P(1, 1), P(0, 1)]; ctx.beginPath(); c.forEach(function (z, i) { if (i) ctx.lineTo(z[0], z[1]); else ctx.moveTo(z[0], z[1]); }); ctx.closePath(); ctx.fillStyle = NU ? (riemp || "rgba(255,255,255,.1)") : "rgba(255,255,255,.07)"; ctx.fill();
         ctx.strokeStyle = NU ? (vicina ? "rgba(255,255,255,.5)" : "rgba(255,255,255,.62)") : "rgba(255,255,255,.42)"; ctx.lineWidth = NU ? Math.max(0.5, 0.7 * c[0][2]) : Math.max(0.6, 0.9 * c[0][2]); var i, j, z;
         var nj = gonfia ? (NU ? 10 : 6) : 1, ni = gonfia ? (NU ? 14 : 8) : 1; ctx.beginPath();   // (una sola linea per faccia: sui telefoni lenti costa meno; i punti in mezzo solo se la rete si gonfia)
         for (i = 0; i <= nu; i++) for (j = 0; j <= nj; j++) { z = P(i / nu, j / nj); if (j) ctx.lineTo(z[0], z[1]); else ctx.moveTo(z[0], z[1]); }
@@ -11838,25 +11860,31 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         ctx.stroke();
       }
       function sbarra(a, b, sp, vert) {   // un palo (vert) o la traversa: il tubo bianco con la luce da una parte e l'ombra dall'altra
-        ctx.lineCap = "round"; ctx.strokeStyle = NU ? "rgba(14,18,28,.8)" : "rgba(30,38,52,.6)"; ctx.lineWidth = sp + (NU ? 2.2 : 1.6); linea(a, b);
+        if (NU) {   // 🥅 il tubo con lo spessore: bordo scuro, un lato in luce, l'altro in ombra, e un filo di luce lungo il tubo
+          ctx.lineCap = "round"; ctx.strokeStyle = "rgba(10,14,22,.85)"; ctx.lineWidth = sp + 2.4; linea(a, b);
+          var gN = vert ? ctx.createLinearGradient(a[0] - sp / 2, 0, a[0] + sp / 2, 0) : ctx.createLinearGradient(0, a[1] - sp / 2, 0, a[1] + sp / 2);
+          gN.addColorStop(0, "#f2f5f9"); gN.addColorStop(0.3, "#ffffff"); gN.addColorStop(0.62, "#e4e9f0"); gN.addColorStop(1, "#8f9bad"); ctx.strokeStyle = gN; ctx.lineWidth = sp; linea(a, b);
+          var lx = vert ? -sp * 0.18 : 0, ly = vert ? 0 : -sp * 0.18; ctx.strokeStyle = "rgba(255,255,255,.95)"; ctx.lineWidth = Math.max(0.7, sp * 0.18); linea([a[0] + lx, a[1] + ly], [b[0] + lx, b[1] + ly]); return;
+        }
+        ctx.lineCap = "round"; ctx.strokeStyle = "rgba(30,38,52,.6)"; ctx.lineWidth = sp + 1.6; linea(a, b);
         var g = vert ? ctx.createLinearGradient(a[0] - sp / 2, 0, a[0] + sp / 2, 0) : ctx.createLinearGradient(0, a[1] - sp / 2, 0, a[1] + sp / 2);
-        g.addColorStop(0, "#ffffff"); g.addColorStop(0.5, NU ? "#ffffff" : "#eef1f6"); g.addColorStop(1, NU ? "#d3d9e3" : "#a7b0bf"); ctx.strokeStyle = g; ctx.lineWidth = sp; linea(a, b);
+        g.addColorStop(0, "#ffffff"); g.addColorStop(0.5, "#eef1f6"); g.addColorStop(1, "#a7b0bf"); ctx.strokeStyle = g; ctx.lineWidth = sp; linea(a, b);
       }
       var gonfia = null, pinza = 0, yB = 0, hB = 0;
       if (attaccata && sc.rete != null && p >= sc.rete) {   // (il fondo della rete si gonfia dove entra il pallone e torna piano)
         var tt = p - sc.rete, qb = lungo(sc.palla, sc.rete + 0.03, true) || [0, 0.5, 0.5, 0]; yB = pieno(sc, qb[1], qb[2])[1]; hB = Math.min(HR, qb[3] || 0.6);
-        if (NU) {   // 🥅 (più forte e più larga; prima sale in fretta, poi torna a posto ondeggiando; e le maglie si tirano verso il punto)
-          var su = Math.min(1, tt / 0.025), amp = 0.024 * su * Math.exp(-Math.max(0, tt - 0.025) * 5.5) * (0.62 + 0.38 * Math.cos(Math.max(0, tt - 0.025) * 34));
-          pinza = 11; gonfia = function (Y, H) { return amp * Math.exp(-Math.pow((Y - yB) / 0.05, 2) - Math.pow((H - hB) / 1.3, 2)); };
+        if (NU) {   // 🥅 (dal momento in cui il pallone tocca il fondo: forte e larga, sale in fretta, tiene il pallone, poi torna ondeggiando; le maglie si tirano verso il punto)
+          var tN = tFondo(sc), pN = pallaNu(sc, tN != null ? tN : sc.rete + 0.03) || qb, amp = tN != null && p >= tN ? ampRete(p - tN, vicina) : 0; yB = pieno(sc, pN[1], pN[2])[1]; hB = Math.min(HR, pN[3] || 0.6);
+          pinza = 8; gonfia = function (Y, H) { return amp * Math.exp(-Math.pow((Y - yB) / 0.06, 2) - Math.pow((H - hB) / 1.5, 2)); };
         } else {
           var amp0 = 0.009 * Math.exp(-tt * 7) * (0.65 + 0.35 * Math.cos(tt * 38));
           gonfia = function (Y, H) { return amp0 * Math.exp(-Math.pow((Y - yB) / 0.03, 2) - Math.pow((H - hB) / 1.1, 2)); };
         }
       }
       ctx.save(); ctx.setTransform(A.d, 0, 0, A.d, 0, 0); ctx.lineJoin = "round";
-      var g0 = tre(Xg, Ya, 0, 1), g1 = tre(Xg, Yb, 0, 1), t0 = tre(Xg, Ya, HB, 1), t1 = tre(Xg, Yb, HB, 1), sp = Math.max(2.2, UU * CAM.z * g0[2] * 0.34);
+      var g0 = tre(Xg, Ya, 0, 1), g1 = tre(Xg, Yb, 0, 1), t0 = tre(Xg, Ya, HB, 1), t1 = tre(Xg, Yb, HB, 1), sp = Math.max(2.2, UU * CAM.z * g0[2] * (NU ? 0.42 : 0.34));
       function ombra() {
-        var n0 = tre(Xn, Ya, 0), n1 = tre(Xn, Yb, 0);   // l'ombra a terra sotto la rete e ai piedi dei pali
+        var n0 = tre(Xn, Yc, 0), n1 = tre(Xn, Yd, 0);   // l'ombra a terra sotto la rete e ai piedi dei pali
         ctx.beginPath(); [g0, g1, n1, n0].forEach(function (z, i) { if (i) ctx.lineTo(z[0], z[1]); else ctx.moveTo(z[0], z[1]); }); ctx.closePath(); ctx.fillStyle = "rgba(0,0,0,.14)"; ctx.fill();
         [g0, g1].forEach(function (z) { ctx.beginPath(); ctx.ellipse(z[0], z[1], sp * 1.4, sp * 0.5, 0, 0, Math.PI * 2); ctx.fillStyle = "rgba(0,0,0,.28)"; ctx.fill(); });
         if (NU) {   // 🥅 l'ombra dei pali e della traversa sul prato (la luce dall'alto, un po' di lato: cade verso il campo)
@@ -11866,8 +11894,8 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         }
       }
       function sostegni() {   // 🥅 i sostegni dietro la rete: due pali sottili e la sbarra in alto, i tubi a terra
-        if (!NU) return; var a0 = tre(Xn, Ya, 0), a1 = tre(Xn, Yb, 0), b0 = tre(Xn, Ya, HR), b1 = tre(Xn, Yb, HR);
-        ctx.lineCap = "round"; ctx.strokeStyle = vicina ? "rgba(214,220,230,.4)" : "rgba(214,220,230,.85)"; ctx.lineWidth = Math.max(0.7, sp * (vicina ? 0.2 : 0.32));   // (la porta vicina si vede da dietro: i sostegni sono davanti al portiere, leggeri)
+        if (!NU) return; var a0 = tre(Xn, Yc, 0), a1 = tre(Xn, Yd, 0), b0 = tre(Xn, Yc, HR), b1 = tre(Xn, Yd, HR);
+        ctx.lineCap = "round"; ctx.strokeStyle = vicina ? "rgba(214,220,230,.4)" : "rgba(226,232,240,.92)"; ctx.lineWidth = Math.max(0.8, sp * (vicina ? 0.2 : 0.42));   // (la porta vicina si vede da dietro: i sostegni sono davanti al portiere, leggeri)
         ctx.beginPath(); ctx.moveTo(a0[0], a0[1]); ctx.lineTo(b0[0], b0[1]); ctx.lineTo(b1[0], b1[1]); ctx.lineTo(a1[0], a1[1]); ctx.moveTo(g0[0], g0[1]); ctx.lineTo(a0[0], a0[1]); ctx.lineTo(a1[0], a1[1]); ctx.lineTo(g1[0], g1[1]); ctx.moveTo(t0[0], t0[1]); ctx.lineTo(b0[0], b0[1]); ctx.moveTo(t1[0], t1[1]); ctx.lineTo(b1[0], b1[1]); ctx.stroke();
       }
       function telaio() {
@@ -11879,10 +11907,11 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         }
       }
       function fianchi() {
-        rete([[Xg, Ya, HB], [Xg, Yb, HB], [Xn, Yb, HR], [Xn, Ya, HR]], NU ? 16 : 10, NU ? 3 : 2);   // il tetto
-        rete([[Xg, Ya, 0], [Xn, Ya, 0], [Xn, Ya, HR], [Xg, Ya, HB]], NU ? 3 : 2, NU ? 7 : 4); rete([[Xg, Yb, 0], [Xn, Yb, 0], [Xn, Yb, HR], [Xg, Yb, HB]], NU ? 3 : 2, NU ? 7 : 4);   // i fianchi
+        rete([[Xg, Ya, HB], [Xg, Yb, HB], [Xn, Yd, HR], [Xn, Yc, HR]], NU ? 16 : 10, NU ? 4 : 2, null, "rgba(255,255,255,.12)");   // il tetto
+        var fF = vicina ? "rgba(255,255,255,.1)" : "rgba(232,238,248,.2)";   // 🥅 (i fianchi: due pannelli che vanno all'indietro, un po' più pieni perché si leggano)
+        rete([[Xg, Ya, 0], [Xn, Yc, 0], [Xn, Yc, HR], [Xg, Ya, HB]], NU ? 5 : 2, NU ? 8 : 4, null, fF); rete([[Xg, Yb, 0], [Xn, Yd, 0], [Xn, Yd, HR], [Xg, Yb, HB]], NU ? 5 : 2, NU ? 8 : 4, null, fF);   // i fianchi
       }
-      function fondo() { sostegni(); rete([[Xn, Ya, 0], [Xn, Yb, 0], [Xn, Yb, HR], [Xn, Ya, HR]], NU ? 18 : 12, NU ? 7 : 5, gonfia); }
+      function fondo() { sostegni(); rete([[Xn, Yc, 0], [Xn, Yd, 0], [Xn, Yd, HR], [Xn, Yc, HR]], NU ? 18 : 12, NU ? 7 : 5, gonfia, vicina ? null : "rgba(20,28,44,.16)"); }
       if (parte === "telaio") { ombra(); telaio(); fianchi(); }
       else if (parte === "rete") fondo();
       else if (parte === "dietro") { ombra(); fondo(); fianchi(); }   // (la porta in alto si vede da davanti: prima il fondo e i fianchi…)
@@ -12406,7 +12435,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         }
       }
       if (!sc) { if (A.pv) { porta3D(true, "tutta", null, p); stadioFondo("giu", null, p); A.pj = false; } ctx.restore(); return; }
-      var pb = lungo(sc.palla, p, true) || [p, 0.5, 0.5, 0], gp = P(sc, pb[1], pb[2]), ff = pieno(sc, pb[1], pb[2]);
+      var pb = pallaNu(sc, p) || [p, 0.5, 0.5, 0], gp = P(sc, pb[1], pb[2]), ff = pieno(sc, pb[1], pb[2]);   // 🥅 (pallaNu: con le porte spente è lungo(sc.palla, p) di sempre)
       // la direzione "+hx" sullo schermo: serve per far tuffare e cadere gli omini dalla parte giusta
       var e1 = P(sc, 0.6, 0.8), e0 = P(sc, 0.4, 0.8), ex = e1[0] - e0[0], ey = e1[1] - e0[1], el = Math.sqrt(ex * ex + ey * ey) || 1, tP = Math.atan2(ex / el, -ey / el), tM = Math.atan2(-ex / el, ey / el);
       if (!A.vert) { tP = Math.PI / 2; tM = -Math.PI / 2; }   // (campo orizzontale: chi si tuffa verso il basso si stende a destra, verso l'alto a sinistra)
@@ -12470,9 +12499,9 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       // ed è da aggiustare»): un po' più grande (×1,35), il disegno classico a spicchi che gira mentre si muove (PALLONE_SPR, disegnato una volta sola), l'ombra
       // a terra che si stacca quando sale (più piccola e più chiara, ma sempre visibile) e una scia corta solo quando va forte, uguale per ogni esito
       var zpx = (pb[3] || 0) * u * ZKU(), rs = Math.max(2.2, u * 0.4), rb = rs * (1 + (pb[3] || 0) / 14), k, hb = rb * 0.6;
-      var pv = lungo(sc.palla, Math.max(0, p - 0.012), true) || pb, sv = P(sc, pv[1], pv[2]), vb = Math.sqrt(Math.pow(gp[0] - sv[0], 2) + Math.pow(gp[1] - zpx - sv[1] + (pv[3] || 0) * u * ZKU(), 2));
+      var pv = pallaNu(sc, Math.max(0, p - 0.012)) || pb, sv = P(sc, pv[1], pv[2]), vb = Math.sqrt(Math.pow(gp[0] - sv[0], 2) + Math.pow(gp[1] - zpx - sv[1] + (pv[3] || 0) * u * ZKU(), 2));
       if (vb > u * 0.9) for (k = 4; k >= 1; k--) {   // (la scia: quattro tondi vicini che sfumano, dietro al pallone)
-        var qq = lungo(sc.palla, Math.max(0, p - k * 0.0028), true) || pb, ss = P(sc, qq[1], qq[2]);
+        var qq = pallaNu(sc, Math.max(0, p - k * 0.0028)) || pb, ss = P(sc, qq[1], qq[2]);
         if (A.pj) bb(ss[0], ss[1]); ctx.beginPath(); ctx.arc(ss[0], ss[1] - (qq[3] || 0) * u * ZKU() - hb, rb * (1 - k * 0.14), 0, Math.PI * 2); ctx.fillStyle = "rgba(255,255,255," + (0.34 - k * 0.07).toFixed(2) + ")"; ctx.fill(); if (A.pj) ctx.restore();
       }
       if (A.pj) bb(gp[0], gp[1]);
