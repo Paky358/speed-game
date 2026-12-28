@@ -948,6 +948,7 @@
     ".st-magliabox{flex:0 0 27%;height:100%;display:flex;align-items:center;justify-content:center;position:relative;}",
     ".st-ovr-asta{position:absolute;left:0;bottom:4px;padding:1px 6px;border-radius:8px;background:#ffd43b;color:#3a2200;font-weight:900;font-size:.8rem;line-height:1.3;box-shadow:0 2px 6px rgba(0,0,0,.45);}.st-ovr-asta:empty{display:none;}",   // ⭐ l'overall all'asta (⚙️)
     ".st-maglia{max-height:100%;max-width:100%;}",
+    ".st-stemma{flex:none;height:24px;max-width:24px;margin:-4px 0;object-fit:contain;}@media (max-height:700px){.st-stemma.anno{height:19px;margin:-1px 0;}}",   // 🛡️
     ".st-dati{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:3px 8px;border-radius:8px;background:rgba(0,0,0,.34);text-shadow:0 2px 4px rgba(0,0,0,.7);}",
     ".st-dati .st-riga{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;min-width:0;margin-top:0;}",   // (st-riga c'è anche nelle statistiche dell'app, che la mandano a capo: qui sempre su una riga)
     ".st-ruolo{flex:none;font-size:.62rem;font-weight:900;letter-spacing:.04em;padding:2px 6px;border-radius:6px;color:#0d1230;text-shadow:none;}",
@@ -1201,6 +1202,7 @@
     ".st-ris-p{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px 0 2px;border-radius:8px;background:rgba(255,255,255,.08);line-height:1.1;white-space:nowrap;overflow:hidden;}",
     ".st-ris-p span{font-size:.66rem;font-weight:800;opacity:.85;letter-spacing:0;}",
     ".st-ris-p b{font-size:1.05rem;font-weight:900;color:#ffe066;font-variant-numeric:tabular-nums;}",
+    ".st-ris-r{display:flex;align-items:center;justify-content:center;gap:clamp(1px,.6vw,4px);}.st-ris-st{flex:none;width:clamp(11px,3.5vw,17px);height:clamp(11px,3.5vw,17px);object-fit:contain;}",   // 🛡️
     ".st-ris-p.ora{box-shadow:inset 0 0 0 2px #ffd43b;background:rgba(255,212,59,.18);}",
     ".st-rivela.gio .st-board{display:none;}.st-rivela.gio .st-gio{margin:calc(6px + env(safe-area-inset-top)) 6px calc(6px + env(safe-area-inset-bottom));padding:6px 8px;}",
     // 📐 (15 nov 2026, il proprietario: «il campo serve grande») nella giornata niente testata: ‹ e ⏭ stanno nella barra del minuto; niente piede vuoto
@@ -1239,6 +1241,7 @@
     ".st-tv{position:absolute;z-index:4;left:6px;right:6px;bottom:6px;display:flex;align-items:stretch;min-height:68px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.5);opacity:0;transform:translateY(115%);transition:transform .45s cubic-bezier(.2,1.2,.4,1),opacity .3s;pointer-events:none;}",
     ".st-tv.on{opacity:1;transform:translateY(0);}",
     ".st-tv-sx{flex:0 0 62px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px 0 0 12px;}.st-tv-sx img{width:44px;height:44px;object-fit:contain;}.st-tv-sx b{font-size:.78rem;font-weight:900;line-height:1;}",
+    ".st-tv-sx{position:relative;}.st-tv-sx img.st-tv-stemma{position:absolute;left:3px;top:3px;width:21px;height:21px;}",   // 🛡️
     ".st-tv-c{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:6px 8px 6px 10px;background:linear-gradient(90deg,#fff 75%,#eef1f7);color:#14171f;line-height:1.12;}",
     ".st-tv-tit{font-size:.64rem;font-weight:900;letter-spacing:.1em;color:#e0225a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.st-tv-nome{font-weight:900;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em;color:#14171f;}",
     ".st-tv-sotto{font-size:.66rem;font-weight:700;color:#4a5068;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}.st-tv-ris{font-size:.7rem;font-weight:900;color:#14171f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.st-tv-altri{margin-top:2px;font-size:.62rem;font-weight:800;color:#8a1d3d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}",
@@ -3583,7 +3586,7 @@
   // 🃏 (27 dic 2026, il proprietario: «Quella con i 3 calciatori per ogni anno, con le figurine, mi piace moltissimo») LA SCELTA DELLA STAGIONE: gli anni come
   // numeri e sotto una fascia con tre campioni di quell'anno e la sua riga. Per ogni anno: [riga, il simbolo (al centro), gli altri due (altre squadre)].
   // Le figurine sono foto già pronte, una per anno: carte/asta-stagioni/<anno>.webp (le fa asta-grafica/fai-annate.js; se cambiano, si alza ANNATE_VER)
-  var ANNATE_VER = 1, ANNATE = {
+  var ANNATE_VER = 2, ANNATE = {
     "oggi": ["I calciatori di quest'anno", "Malen|Roma", "Thuram|Inter", "Pulisic|Milan"],
     "2025-26": ["Dimarco miglior giocatore e lo scudetto all'Inter", "Dimarco|Inter", "Hojlund|Napoli", "Paz N.|Como"],
     "2024-25": ["McTominay e il quarto scudetto del Napoli", "McTominay|Napoli", "Retegui|Atalanta", "Orsolini|Bologna"],
@@ -3607,7 +3610,7 @@
       var fine = function (ok) { if (f.ok != null) return; f.ok = ok; if (!ok) delete ANNATE_FOTO[k]; f.chi.splice(0).forEach(function (g) { g(ok); }); };   // (non arrivata: la prossima volta si riprova)
       f.im.onload = function () { if (f.im.decode) f.im.decode().then(function () { fine(true); }, function () { fine(true); }); else fine(true); };
       f.im.onerror = function () { fine(false); };
-      f.im.src = "carte/asta-stagioni/" + k + ".webp?v=" + ANNATE_VER;
+      f.im.src = "carte/asta-stagioni/" + (STEMMI_VERI && STEMMI_DOVE.stagione ? "stemmi/" : "") + k + ".webp?v=" + ANNATE_VER;   // 🛡️ (con gli stemmi veri: le stesse foto rifatte, fai-annate.js --stemmi)
     }
     if (f.ok != null) fatto(f.ok); else f.chi.push(fatto);
   }
@@ -3698,6 +3701,7 @@
     ROSE_SA = null; OVR.scala = null; OVR_SQ = {}; XI_SQ = {}; REP_SQ = {}; REP_MED = null; FIG_URL = {}; FIG_CACHE = {}; BUSTI_URL = {}; TESTE_CACHE = {}; TESTE_N = 0; TESTE_ULT = {}; COPPIE_ORA = null;
     STAG_ATT = id;
     if (!id && CITTA_CARTE) { try { cittaCarta("Napoli"); } catch (e) {} }   // 🏙️ (la stagione di oggi: le città dietro le carte cominciano ad arrivare subito, così la prima carta le ha già)
+    preparaStemmi();   // 🛡️
   }
   // 📅 la scritta dell'anno («⚽ Serie A 2017-18»): all'asta e nella giornata, così si capisce subito che anno è (niente con la stagione di oggi)
   function bollinoStagione(el, id, classe) { return id && STAGIONI[id] ? el("div", { class: "as-stagione " + (classe || ""), text: "⚽ " + STAGIONI[id].nome }) : null; }
@@ -3866,6 +3870,50 @@
       "<path d='M35 12L10 26l8 19 10-5v50h44V40l10 5 8-19-25-14q-6 8-15 8t-15-8z' fill='url(#mr)' stroke='#1b1b1b' stroke-width='3.5' stroke-linejoin='round'/></svg>";
   }
   function maglia(sq) { return arte("maglia", magliaRis(sq), sq || "?"); }
+  // 🛡️ GLI STEMMI VERI DELLE SQUADRE (28 dic 2026, il proprietario: «appena puoi scaricare pure gli stemmi, così li sostituisci… Da qualche parte lo ficchiamo il
+  //  logo»). UN interruttore: STEMMI_VERI = false → tutto come prima (scudetti nostri, sigle e magliette) e non si scarica niente. STEMMI_DOVE: i posti, ognuno si
+  //  accende da solo. Le immagini: carte/asta-stemmi/<Squadra>.webp (fatte da D:/SG-stemmi/fai-stemmi.js, lato lungo 192 px, un filo bianco intorno perché
+  //  stacchino dal fondo scuro; da dove vengono: docs/giochi/astafanta-facce.md). Chi non è in STEMMI_CI tiene quello di prima. Sempre FOTO, mai SVG.
+  //  Per provare su un telefono solo: localStorage "sg-stemmi-veri" = "0" (spenti), "1" (i posti accesi qui sotto), "tutti" (anche le proposte) o i posti separati da virgole.
+  var STEMMI_VERI = true, STEMMI_VER = 1;
+  var STEMMI_DOVE = { asta: true, figurina: true, petto: true, album: true, risultati: false, barra: false, annuncio: false, gol: false, stagione: false };   // (i falsi sono pronti ma sono solo proposte: aspettano il sì del proprietario)
+  var STEMMI_CI = {}; "Atalanta Benevento Bologna Brescia Cagliari Carpi Chievo Como Cremonese Crotone Empoli Fiorentina Frosinone Genoa Inter Juventus Lazio Lecce Milan Monza Napoli Palermo Parma Pescara Pisa Roma Salernitana Sampdoria Sassuolo SPAL Spezia Torino Udinese Venezia Verona".split(" ").forEach(function (q) { STEMMI_CI[q] = 1; });
+  try { (function (v) { if (!v) return; STEMMI_VERI = true; if (v !== "1") Object.keys(STEMMI_DOVE).forEach(function (k) { STEMMI_DOVE[k] = v === "tutti" || v.split(",").indexOf(k) >= 0; }); })(localStorage.getItem("sg-stemmi-veri")); } catch (e) {}
+  var ST_IMG = {};
+  function stemmaSrc(sq) { return "carte/asta-stemmi/" + sq + ".webp?v=" + STEMMI_VER; }
+  function stemmaVero(posto, sq) {   // l'immagine dello stemma se in quel posto è acceso ed è già arrivata, se no null (e comincia ad arrivare): finché manca resta quello di prima
+    if (!STEMMI_VERI || !STEMMI_DOVE[posto] || !sq || !STEMMI_CI[sq]) return null;
+    var o = ST_IMG[sq]; if (o) return o.ok ? o.im : null;
+    o = ST_IMG[sq] = { im: new Image(), ok: false }; o.im.onload = function () { var f = function () { if (!o.im.naturalWidth) return; try { var t = document.createElement("canvas"); t.width = o.im.naturalWidth; t.height = o.im.naturalHeight; t.getContext("2d").drawImage(o.im, 0, 0); o.im.__tela = t; } catch (e) {} o.ok = true; (o.poi || []).splice(0).forEach(function (fn) { fn(); }); }; if (o.im.decode) o.im.decode().then(f, f); else f(); }; o.im.onerror = function () { setTimeout(function () { if (ST_IMG[sq] === o) delete ST_IMG[sq]; }, 15000); };
+    o.im.src = stemmaSrc(sq); return null;
+  }
+  // 🛡️ (28 dic 2026, il proprietario: «togliamo quello scudetto brutto») nell'album una figurina disegnata prima che lo stemma arrivi si ridisegna lì dov'è, sulla
+  //  stessa tela (niente lampeggio), una per fotogramma. rifai() torna la tela nuova
+  var ST_RIFARE = [];
+  function stemmaPoi(sq, cv, rifai) {
+    var o = STEMMI_VERI && ST_IMG[sq]; if (!cv || !o || o.ok) return cv;
+    (o.poi = o.poi || []).push(function () { if (ST_RIFARE.push([cv, rifai]) === 1) requestAnimationFrame(stemmiRifai); }); return cv;
+  }
+  function stemmiRifai() {
+    var x = ST_RIFARE[0], cv = x[0]; try { var n = cv.width && x[1](); if (n && n !== cv && n.width === cv.width) { var q = cv.getContext("2d"); q.setTransform(1, 0, 0, 1, 0, 0); q.clearRect(0, 0, cv.width, cv.height); q.drawImage(n, 0, 0); } } catch (e) {}
+    ST_RIFARE.shift(); if (ST_RIFARE.length) requestAnimationFrame(stemmiRifai);
+  }
+  function preparaStemmi() {   // (quelli delle 20 squadre della stagione in gioco: circa 170 KB in tutto, prima che serva il primo)
+    if (!STEMMI_VERI) return; var Q = window.SG_FANTA_SQUADRE; Object.keys((Q && Q.squadre) || {}).forEach(function (sq) { for (var k in STEMMI_DOVE) if (STEMMI_DOVE[k]) { stemmaVero(k, sq); break; } });
+  }
+  function stemmaTela(cx, im, x, y, lato) {   // lo stemma sul canvas, intero, centrato in (x, y), dentro un quadrato di quel lato
+    var k = lato / Math.max(im.naturalWidth, im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k, q = cx.imageSmoothingQuality; cx.imageSmoothingQuality = "high"; cx.drawImage(im.__tela || im, x - w / 2, y - h / 2, w, h); cx.imageSmoothingQuality = q;   // (la copia già aperta: l'immagine non si riapre a metà di una scena)
+  }
+  function stemmaNodo(posto, sq, classe) { var im = stemmaVero(posto, sq); if (!im) return null; var n = document.createElement("img"); n.className = classe; n.alt = ""; n.src = im.src; return n; }
+  function stemmaOMaglia(posto, sq, src) { var im = stemmaVero(posto, sq); return im ? im.src : src; }
+  function scudettoAlbum(sq, o) {   // 📒 nell'album lo stemma vero grande e senza cornice; a squadra completa entra nello scudo dal bordo d'oro (il premio di sempre)
+    var S = window.SG_SCUDETTI; if (!S) return ""; var v = S.svg(sq, o);
+    if (!STEMMI_VERI || !STEMMI_DOVE.album || !STEMMI_CI[sq]) return v;
+    var oro = o && o.bordo === "oro", im = function (x, y, l, se) { return '<image href="' + stemmaSrc(sq) + '" x="' + x + '" y="' + y + '" width="' + l + '" height="' + l + '" onerror="' + se + '"/>'; };
+    if (!oro) return v.slice(0, v.indexOf(">") + 1) + im(2, 7, 96, "this.ownerSVGElement.outerHTML=SG_SCUDETTI.svg('" + sq + "')") + "</svg>";   // (non arriva: torna lo scudetto di prima)
+    var g = '<g><path d="' + S.FORME.A.dentro + '" fill="#f3f1ea"/>' + im(17, 20, 66, "this.parentNode.remove()") + "</g>", i = v.lastIndexOf("</g>") + 4;
+    return v.slice(0, i) + g + v.slice(i);
+  }
   // 👕 (21 dic 2026) in campo, coi colori simili, chi è in trasferta gioca in bianco: la stessa maglia bianca anche nella barra e in «… attacca»
   function inBianco(P) { return coloriVicini(kitDi(P.c, false).a, (coloriSquadra(P.f) || ["#adb5bd"])[0]); }
   function magliaPartita(P, sq) { var A = window.SGAstaArte; return sq === P.f && A && A.biancaSrc && inBianco(P) ? A.biancaSrc((coloriSquadra(sq) || ["#2b3550"])[0]) : maglia(sq); }
@@ -4561,7 +4609,7 @@
   }
   var FIG_URL = {};
   function figurinaURL(c) {   // (l'immagine della figurina della formazione finale, ricordata: così le cinque della rosa sono già pronte quando si gira)
-    var k = c.nome + "|" + c.squadra + "|" + (c.prezzo || "") + "|" + (OVR.on ? 1 : 0) + (cittaCarta(c.squadra) ? "|cit" : "") + "|" + JSON.stringify(aspettoVero(chiaveCalc(c)));
+    var k = c.nome + "|" + c.squadra + "|" + (c.prezzo || "") + "|" + (OVR.on ? 1 : 0) + (stemmaVero("figurina", c.squadra) ? "|st" : "") + (stemmaVero("petto", c.squadra) ? "|pe" : "") + (cittaCarta(c.squadra) ? "|cit" : "") + "|" + JSON.stringify(aspettoVero(chiaveCalc(c)));
     if (FIG_URL[k] === undefined) { var fc = figurinaCanvas(c, c.prezzo || null, 120); try { FIG_URL[k] = fc ? fc.toDataURL("image/png") : null; } catch (e) { FIG_URL[k] = null; } }
     return FIG_URL[k];
   }
@@ -4661,6 +4709,7 @@
   }
   function maxischermo(el, S, conContatore) {   // il maxischermo: due strati di colore che sfumano, la maglia, i dati, lo speaker in basso
     S.colA = el("div", { class: "st-colori" }); S.colB = el("div", { class: "st-colori" });
+    preparaStemmi();   // 🛡️
     S.magliaImg = el("img", { class: "st-maglia", alt: "" });
     S.ruolo = el("span", { class: "st-ruolo" }); S.squadra = el("span", { class: "st-squadra" }); S.rig = el("span", { class: "st-rig" }); S.pun = el("span", { class: "st-pun" }); S.ang = el("span", { class: "st-pun st-ang" });   // (🎯 se tira i rigori, 🦶 se batte le punizioni, 🚩 se batte gli angoli)
     S.nome = el("div", { class: "st-nome" }); S.vs = el("div", { class: "st-vs", style: "display:none" });   // (🆚 in piccolo nella riga di ruolo e squadra, solo con l'opzione: 10 nov 2026, sotto il nome non c'era posto)
@@ -4828,7 +4877,7 @@
       S.schermo.classList.toggle("vuoto", !c);
       if (c) {
         var ru = FANTA_RUOLI[c.ruolo] || {};
-        S.magliaImg.src = magliaDietro(c); S.ruolo.textContent = ru.breve || ""; S.ruolo.className = "st-ruolo as-rb-" + c.ruolo;
+        S.magliaImg.src = magliaDietro(c); stemmiAsta(S, c.squadra); S.ruolo.textContent = ru.breve || ""; S.ruolo.className = "st-ruolo as-rb-" + c.ruolo;
         S.squadra.textContent = S.squadraPiena = c.squadra || ""; S.nome.textContent = nomeLetto(c); rianima(S.schermo, "entra");
         S.vsOra = avversariDi(c.squadra); vsMetti(S, S.vsOra);   // 🆚 (13 nov 2026: l'overall dell'avversario sempre intero, vsAdatta)
         if (S.ovrB) S.ovrB.textContent = OVR_ASTA && OVR.on ? "⭐ " + overallDi(c) : "";   // ⭐ (⚙️ «L'overall all'asta»: si vede già adesso)
@@ -5036,7 +5085,7 @@
   }
   function figurinaCanvas(c, prezzo, w, coperto) {   // (coperto: l'overall è un «?»: all'asta il valore resta segreto fino alla fine)   // c: { nome, squadra, ruolo }. Torna il canvas (w px di larghezza) o null
     if (!c || !c.squadra) return null;
-    var k = c.nome + "|" + c.squadra + "|" + prezzo + "|" + Math.round(w) + "|" + fasciaDi(c) + (GRAF2.on ? "|2" : "") + (OVR.on ? (coperto ? "|o?" : "|o") : "") + (GRAF2.on && cittaCarta(c.squadra) ? "|cit" : "");
+    var k = c.nome + "|" + c.squadra + "|" + prezzo + "|" + Math.round(w) + "|" + fasciaDi(c) + (GRAF2.on ? "|2" : "") + (stemmaVero("figurina", c.squadra) ? "|st" : "") + (stemmaVero("petto", c.squadra) ? "|pe" : "") + (OVR.on ? (coperto ? "|o?" : "|o") : "") + (GRAF2.on && cittaCarta(c.squadra) ? "|cit" : "");
     if (FIG_CACHE[k]) return FIG_CACHE[k];
     if (FIG_N > 30) { FIG_CACHE = {}; FIG_N = 0; }   // (non se ne tengono troppe: sono foto grandi)
     var d = Math.min(3, window.devicePixelRatio || 1), h = Math.round(w * 1.36), cv = document.createElement("canvas");
@@ -6628,6 +6677,13 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var x = parseInt(String(a).slice(1), 16), y = parseInt(String(b).slice(1), 16);
     return Math.sqrt(Math.pow((x >> 16) - (y >> 16), 2) + Math.pow((x >> 8 & 255) - (y >> 8 & 255), 2) + Math.pow((x & 255) - (y & 255), 2)) < 120;
   }
+  function stemmiAsta(S, sq, giro) {   // 🛡️ il tabellone dell'asta: lo stemma accanto al nome della squadra (il proprietario, 28 dic 2026: «troviamo un posto dove metterli nel tabellone»); la riga resta alta uguale
+    if (S.stemma) { S.stemma.remove(); S.stemma = null; }
+    S.stemmaSq = sq; S.stemma = stemmaNodo("asta", sq, "st-stemma");
+    if (S.stemma) { var im = ST_IMG[sq].im; S.stemma.style.aspectRatio = im.naturalWidth + " / " + im.naturalHeight; if (STAG_ATT) S.stemma.classList.add("anno"); S.squadra.parentNode.insertBefore(S.stemma, S.squadra); if (giro) vsAdatta(S); }
+    else if (!giro && STEMMI_VERI && STEMMI_DOVE.asta && ST_IMG[sq]) (ST_IMG[sq].poi = ST_IMG[sq].poi || []).push(function () { if (S.stemmaSq === sq && !S.stemma && S.squadra.isConnected) stemmiAsta(S, sq, 1); });   // (rete lenta: arriva col calciatore già sul tabellone)
+  }
+  function risStemmi(el, P, tx) { var a = stemmaNodo("risultati", P.c, "st-ris-st"), b = stemmaNodo("risultati", P.f, "st-ris-st"); return a && b ? el("div", { class: "st-ris-r" }, [ a, tx, b ]) : tx; }   // 🛡️ (i due stemmi ai lati del risultato, senza alzare il riquadro)
   function sigla(sq) { return String(sq || "?").slice(0, 3).toUpperCase(); }
   function segnoFanta(x) { return x > 0 ? "+" + numFanta(x) : x < 0 ? "−" + numFanta(-x) : "0"; }
   function comeVista(e) { return e.t === "rec" && e.come === "pressing" && !e.dg ? "entrata" : e.come; }   // 🏃 (il furto pulito in pressing si mostra come un'entrata; 12 dic 2026: tranne quando era già ammonito, vedi tempiEv)
@@ -6659,7 +6715,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     R.campoBox.style.display = "none"; R.radice.classList.add("gio"); R.gio.style.display = ""; R.info.textContent = "⚽ La giornata di Serie A";
     // i risultati delle 10 partite
     svuotaNodo(R.ris); R.risN = A.partite.map(function (P) {
-      var tx = el("b", { text: "0-0" }), nodo = el("div", { class: "st-ris-p" }, [ el("span", { text: sigla(P.c) + " - " + sigla(P.f) }), tx ]);
+      var tx = el("b", { text: "0-0" }), nodo = el("div", { class: "st-ris-p" }, [ el("span", { text: sigla(P.c) + " - " + sigla(P.f) }), risStemmi(el, P, tx) ]);
       R.ris.appendChild(nodo); return { nodo: nodo, tx: tx, g: [0, 0] };
     });
     var bS = bollinoStagione(el, STAG_ATT, "gio"); if (bS) R.ris.insertBefore(bS, R.ris.firstChild);   // 📅 la scritta dell'anno sopra i risultati (una riga piccola: non copre niente)
@@ -7052,7 +7108,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     svuotaNodo(R.barIn);
     var mt = METEO_ICONA[meteoR(R, P)];
     var nA = el("span", { text: P.c }), nB = el("span", { text: P.f });
-    [el("img", { src: maglia(P.c), alt: "" }), nA, R.barSc, nB, el("img", { src: magliaPartita(P, P.f), alt: "" }), mt ? el("span", { class: "st-bar-meteo", text: mt }) : null].forEach(function (nd) { if (nd) R.barIn.appendChild(nd); });
+    [el("img", { src: stemmaOMaglia("barra", P.c, maglia(P.c)), alt: "" }), nA, R.barSc, nB, el("img", { src: stemmaOMaglia("barra", P.f, magliaPartita(P, P.f)), alt: "" }), mt ? el("span", { class: "st-bar-meteo", text: mt }) : null].forEach(function (nd) { if (nd) R.barIn.appendChild(nd); });
     R.barNomi = [nA, nB, P]; strettaBarra(R);
     orologioCorre(R, x.e.m); rianima(R.barIn, "entra");
     R.risN.forEach(function (q, i) { q.nodo.classList.toggle("ora", i === x.p); });
@@ -7094,7 +7150,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var fs = Math.round(Math.max(15, Math.min(25, 290 / Math.max(6, d.nome.length))));
     R.tvPt = el("b", { class: "st-tv-pt" + (d.pt < 0 ? " meno" : ""), text: segnoFanta(d.pt) });
     R.tv = el("div", { class: "st-tv" }, [
-      el("div", { class: "st-tv-sx", style: "background:linear-gradient(160deg," + cs[0] + "," + cs[1] + ");color:" + (chiaro ? "#14171f" : "#fff") }, [ (d.c && GRAF2.on && bustoNodo(d.c, 50)) || el("img", { src: d.maglia, alt: "" }), el("b", { text: d.min }) ]),   // (la faccia di chi segna, se no la maglia)
+      el("div", { class: "st-tv-sx", style: "background:linear-gradient(160deg," + cs[0] + "," + cs[1] + ");color:" + (chiaro ? "#14171f" : "#fff") }, [ (d.c && GRAF2.on && bustoNodo(d.c, 50)) || el("img", { src: d.maglia, alt: "" }), el("b", { text: d.min }), stemmaNodo("gol", d.sq, "st-tv-stemma") ]),   // (la faccia di chi segna, se no la maglia)
       el("div", { class: "st-tv-c" }, [ el("span", { class: "st-tv-tit", text: d.tit }), el("b", { class: "st-tv-nome", text: d.nome, style: "font-size:" + fs + "px" }),
         d.sotto ? el("span", { class: "st-tv-sotto", text: d.sotto }) : null, d.ris ? el("span", { class: "st-tv-ris", text: d.ris }) : null, d.altri ? el("span", { class: "st-tv-altri", text: d.altri }) : null ]),
       el("div", { class: "st-tv-dx" }, [ el("img", { src: d.faccia || "", alt: "", style: "border-color:" + (d.pc || "#ffe066") }), el("span", { text: "di " + d.chi, style: "color:" + (d.pc || "#ffe066") }) ]),
@@ -7401,7 +7457,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var scP = t === "rig" && e.rip ? prepara(scena("rig", null, "parata", null, et, { verso: op.verso, lato: op.lato, seme: seme + 5, lento: true })) : null;
     if (unita) passi.push({ avviso: ["👕 SI TOGLIE LA MAGLIA?"], ms: 0, resta: true, gufoApri: zona ? 150 : 400, fai: function () { R.dopo(1500 * vv, function () { if (vivoRivela(R) && R.msg && /MAGLIA\?/.test(R.msg.textContent)) viaAvviso(R); }); } });   // 👕 (la domanda mentre corre, poi via: niente fermo immagine)
     else {
-    passi.push({ avviso: ann, mg: magliaPartita(P, mg), sq: !neutra && (t === "amm" || t === "esp" || t === "rec" || t === "inv") && comeV !== "pressing" ? null : mg, ms: T[0], fermo: scP || sc, gufoApri: zona ? 150 : 400 });   // (l'azione: di chi è, in grande)
+    passi.push({ avviso: ann, mg: stemmaOMaglia("annuncio", mg, magliaPartita(P, mg)), sq: !neutra && (t === "amm" || t === "esp" || t === "rec" || t === "inv") && comeV !== "pressing" ? null : mg, ms: T[0], fermo: scP || sc, gufoApri: zona ? 150 : 400 });   // (l'azione: di chi è, in grande)
     passi.push({ ms: T[1] });
     }
     if (scP) {   // il portiere si era mosso prima: si tira di nuovo
@@ -10587,7 +10643,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     //  su coi guanti uniti e col pollice (se no le mani li coprono). Chi non ha il numero: solo lo scudetto
     var pY = posa === "guanti" ? u * 0.498 : posa === "pollice" || posa === "conserte" ? u * 0.545 : u * 0.556, pX = posa === "guanti" ? u * 0.158 : u * 0.118;
     if (mg.n != null) { cx.font = "900 " + (u * 0.066).toFixed(1) + "px system-ui,sans-serif"; cx.textAlign = "center"; cx.textBaseline = "middle"; var ch = chiaraC(kit.a); cx.lineWidth = u * 0.014; cx.strokeStyle = ch ? "rgba(255,255,255,.8)" : "rgba(0,0,0,.55)"; cx.strokeText(mg.n, -pX, pY); cx.fillStyle = ch ? "#16161a" : "#ffffff"; cx.fillText(mg.n, -pX, pY); }
-    scudoPetto(cx, c.squadra, pX, pY, u * 0.088);
+    var stp = stemmaVero("petto", c.squadra); if (stp) stemmaTela(cx, stp, pX, pY, u * 0.092); else scudoPetto(cx, c.squadra, pX, pY, u * 0.088);
     cx.restore();
     cx.fillStyle = scuro(pelle, 0.86); cx.beginPath(); cx.moveTo(-u * 0.07, u * 0.418); cx.lineTo(0, u * 0.49); cx.lineTo(u * 0.07, u * 0.418); cx.closePath(); cx.fill();   // il colletto a V
     cx.strokeStyle = coll; cx.lineWidth = u * 0.026; cx.beginPath(); cx.moveTo(-u * 0.095, u * 0.415); cx.lineTo(0, u * 0.505); cx.lineTo(u * 0.095, u * 0.415); cx.stroke();
@@ -10601,7 +10657,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     return cv;
   }
   function bustoURL(c, w) {   // (per le <img>: la stessa immagine come indirizzo, ricordata finché l'aspetto non cambia)
-    var k = chiaveCalc(c) + "|" + w + "|" + JSON.stringify(aspettoVero(chiaveCalc(c)));
+    var k = chiaveCalc(c) + "|" + w + (stemmaVero("petto", c.squadra) ? "|pe" : "") + "|" + JSON.stringify(aspettoVero(chiaveCalc(c)));
     if (!BUSTI_URL[k]) { if (BUSTI_N > 120) { BUSTI_URL = {}; BUSTI_N = 0; } try { BUSTI_URL[k] = bustoCanvas(c, w).toDataURL("image/png"); BUSTI_N++; } catch (e) { return null; } }
     return BUSTI_URL[k];
   }
@@ -10811,11 +10867,14 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     if (S.squadraPiena == null) S.squadraPiena = S.squadra.textContent;
     S.squadra.textContent = S.squadraPiena; S.squadra.style.display = ""; S.squadra.style.fontSize = ""; S.vs.style.fontSize = "";
     var tanti = S.vsL.length > 1; vsDisegna(S, tanti);   // (con 3 giornate le sigle da subito: «🆚 GEN 77 · FRO 81 · TOR 79»)
-    function fuori() { var u = S.vs.lastChild, r = S.vs.getBoundingClientRect(); return S.vs.scrollWidth > S.vs.clientWidth || (u && u.nodeType === 1 && u.getBoundingClientRect().right > r.right + 0.25); }   // (anche mezzo pixel: l'ultima cifra intera)
+    function fuori() { var u = S.vs.lastChild, r = S.vs.getBoundingClientRect(); return S.vs.scrollWidth > S.vs.clientWidth || (u && u.nodeType === 1 && u.getBoundingClientRect().right > r.right + (S.stemma ? 0.03 : 0.25)); }   // (anche mezzo pixel: l'ultima cifra intera)
     var fv = parseFloat(getComputedStyle(S.vs).fontSize) || 11;
     function giu(min) { while (fuori() && fv > min) { fv -= 0.5; S.vs.style.fontSize = fv + "px"; } }
+    if (S.stemma && fuori()) {   // 🛡️ (con lo stemma accanto: prima il nome della squadra un filo più piccolo, poi l'avversario, poi in sigla ma alla misura sua)
+      var fs = parseFloat(getComputedStyle(S.squadra).fontSize) || 11; while (fuori() && fs > 10.5) { fs -= 0.5; S.squadra.style.fontSize = fs + "px"; }
+    }
     giu(9.5);
-    if (fuori() && !tanti) { vsDisegna(S, true); giu(9.5); }   // (gli avversari in sigla)
+    if (fuori() && !tanti) { if (S.stemma) { S.vs.style.fontSize = ""; fv = parseFloat(getComputedStyle(S.vs).fontSize) || 11; } vsDisegna(S, true); giu(9.5); }   // (gli avversari in sigla)
     giu(8);
     if (fuori()) {   // (la squadra del calciatore: prima più piccola, poi in sigla)
       var fq = parseFloat(getComputedStyle(S.squadra).fontSize) || 11;
@@ -10850,14 +10909,14 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   var FASCE_PERC = [0.15, 0.35];   // (solo per una stagione senza numeri qui sopra: si calcolano così, una volta per stagione)
   var FASCE_CALC = {};
   var METALLI = {
-    oro: { fondo: [[0, "#fff1b0"], [0.35, "#f2c94c"], [0.55, "#fff4c4"], [0.8, "#d4a032"], [1, "#f7dc7a"]], filo: "#9a6b12", stella: "#b8860b", bordo: "#fff4c4", riflesso: 0.1, ovr: "#ffe9a6", medio: "#f0cf6a", inchiostro: "#5b3c06" },
-    argento: { fondo: [[0, "#f9fbfe"], [0.33, "#b9c2d0"], [0.54, "#ffffff"], [0.78, "#8b95a8"], [1, "#e3e8f0"]], filo: "#4e596c", stella: "#66717f", bordo: "#ffffff", riflesso: 0.16, ovr: "#f1f5fc", medio: "#d4dae4", inchiostro: "#1f2632" },
-    bronzo: { fondo: [[0, "#f4cba7"], [0.33, "#b96d3c"], [0.54, "#f0c29b"], [0.78, "#81441f"], [1, "#d99b6f"]], filo: "#552810", stella: "#8a461c", bordo: "#fde3cb", riflesso: 0.1, ovr: "#ffe4cc", medio: "#cf9466", inchiostro: "#3a1806" },
+    oro: { fondo: [[0, "#fff1b0"], [0.35, "#f2c94c"], [0.55, "#fff4c4"], [0.8, "#d4a032"], [1, "#f7dc7a"]], filo: "#9a6b12", bordo: "#fff4c4", riflesso: 0.1, ovr: "#ffe9a6", medio: "#f0cf6a", inchiostro: "#5b3c06" },
+    argento: { fondo: [[0, "#f9fbfe"], [0.33, "#b9c2d0"], [0.54, "#ffffff"], [0.78, "#8b95a8"], [1, "#e3e8f0"]], filo: "#4e596c", bordo: "#ffffff", riflesso: 0.16, ovr: "#f1f5fc", medio: "#d4dae4", inchiostro: "#1f2632" },
+    bronzo: { fondo: [[0, "#f4cba7"], [0.33, "#b96d3c"], [0.54, "#f0c29b"], [0.78, "#81441f"], [1, "#d99b6f"]], filo: "#552810", bordo: "#fde3cb", riflesso: 0.1, ovr: "#ffe4cc", medio: "#cf9466", inchiostro: "#3a1806" },
     // 📦 (29 nov 2026) i colori delle due carte speciali, che si trovano SOLO nei pacchetti (quale colore a quale carta: ALB_SPECIALI)
-    viola: { fondo: [[0, "#e7d4ff"], [0.33, "#8a4fd8"], [0.54, "#d9bfff"], [0.78, "#5a259e"], [1, "#b58cf0"]], filo: "#3a1270", stella: "#6b2fc0", bordo: "#f1e6ff", riflesso: 0.16, ovr: "#f0e4ff", medio: "#a97de8", inchiostro: "#24074d" },
-    nero: { fondo: [[0, "#5a6070"], [0.3, "#181b24"], [0.52, "#3c414f"], [0.78, "#0b0d13"], [1, "#2b2f3b"]], filo: "#d7dde8", stella: "#c3cad6", bordo: "#eef2f8", riflesso: 0.22, ovr: "#eef2f8", medio: "#2a2e3a", inchiostro: "#eef2f8" },
-    turchese: { fondo: [[0, "#c8fbf4"], [0.33, "#1fb8b0"], [0.54, "#b2f5ee"], [0.78, "#0d7a78"], [1, "#5fd8cf"]], filo: "#064a49", stella: "#0e8c86", bordo: "#e6fffb", riflesso: 0.14, ovr: "#e2fffb", medio: "#4cc9c0", inchiostro: "#043332" },
-    arancione: { fondo: [[0, "#ffe0c2"], [0.33, "#f07a1e"], [0.54, "#ffd2a8"], [0.78, "#b34f08"], [1, "#f9a55c"]], filo: "#5c2400", stella: "#c45a0c", bordo: "#fff0e2", riflesso: 0.12, ovr: "#fff0e2", medio: "#f39a55", inchiostro: "#3b1700" }
+    viola: { fondo: [[0, "#e7d4ff"], [0.33, "#8a4fd8"], [0.54, "#d9bfff"], [0.78, "#5a259e"], [1, "#b58cf0"]], filo: "#3a1270", bordo: "#f1e6ff", riflesso: 0.16, ovr: "#f0e4ff", medio: "#a97de8", inchiostro: "#24074d" },
+    nero: { fondo: [[0, "#5a6070"], [0.3, "#181b24"], [0.52, "#3c414f"], [0.78, "#0b0d13"], [1, "#2b2f3b"]], filo: "#d7dde8", bordo: "#eef2f8", riflesso: 0.22, ovr: "#eef2f8", medio: "#2a2e3a", inchiostro: "#eef2f8" },
+    turchese: { fondo: [[0, "#c8fbf4"], [0.33, "#1fb8b0"], [0.54, "#b2f5ee"], [0.78, "#0d7a78"], [1, "#5fd8cf"]], filo: "#064a49", bordo: "#e6fffb", riflesso: 0.14, ovr: "#e2fffb", medio: "#4cc9c0", inchiostro: "#043332" },
+    arancione: { fondo: [[0, "#ffe0c2"], [0.33, "#f07a1e"], [0.54, "#ffd2a8"], [0.78, "#b34f08"], [1, "#f9a55c"]], filo: "#5c2400", bordo: "#fff0e2", riflesso: 0.12, ovr: "#fff0e2", medio: "#f39a55", inchiostro: "#3b1700" }
   };
   // le due carte speciali dei pacchetti: «RARA» = chi non è mai andato all'asta (gruppo X, solo per il campo); «EX» = chi è uscito dal listone.
   // Il colore di ognuna si sceglie qui (il proprietario sulle foto): viola, nero (nero lucido col filo d'argento), turchese, arancione.
@@ -10956,10 +11015,13 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     }
     var sw = w * 0.15, sh = w * 0.18, sx = m + w * 0.035, sy = m + w * 0.035 + ovOff;   // lo scudetto della squadra (sotto l'overall, se c'è)
     function scudo() { cx.beginPath(); cx.moveTo(sx, sy); cx.lineTo(sx + sw, sy); cx.lineTo(sx + sw, sy + sh * 0.55); cx.quadraticCurveTo(sx + sw, sy + sh * 0.85, sx + sw / 2, sy + sh); cx.quadraticCurveTo(sx, sy + sh * 0.85, sx, sy + sh * 0.55); cx.closePath(); }
+    var stv = stemmaVero("figurina", c.squadra);   // 🛡️ lo stemma vero al posto dello scudetto con la sigla (la FACCIA non c'entra: entra più su, col busto di bustoCanvas o la testa di testaVera)
+    if (stv) stemmaTela(cx, stv, sx + sw / 2 + w * 0.012, sy + sh / 2 + w * 0.008, w * 0.2); else {
     scudo(); cx.fillStyle = c0; cx.fill(); cx.save(); scudo(); cx.clip(); cx.fillStyle = c1; cx.fillRect(sx + sw / 2, sy, sw / 2, sh); cx.restore();
     scudo(); cx.lineWidth = Math.max(1, w * 0.012); cx.strokeStyle = "#f6f1e3"; cx.stroke();
     cx.font = "900 " + Math.round(w * 0.05) + "px system-ui,sans-serif"; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.lineWidth = w * 0.012; cx.strokeStyle = "rgba(0,0,0,.6)";
     var sig = c.squadra.slice(0, 3).toUpperCase(); cx.strokeText(sig, sx + sw / 2, sy + sh * 0.42); cx.fillStyle = "#fff"; cx.fillText(sig, sx + sw / 2, sy + sh * 0.42);
+    }
     var by = m + ih - h * 0.03, bh = h * 0.088;   // la fascia col nome, sopra il bordo della foto
     cx.save(); cx.shadowColor = "rgba(0,0,0,.35)"; cx.shadowBlur = w * 0.02; cx.shadowOffsetY = w * 0.008;
     cx.beginPath(); cx.rect(m, by, iw, bh);
@@ -10972,8 +11034,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     sagoma(m - sm / 2); cx.lineWidth = sm; cx.strokeStyle = gs; cx.stroke();
     sagoma(m); cx.lineWidth = Math.max(0.7, w * 0.005); cx.strokeStyle = "rgba(12,14,24,.75)"; cx.stroke();
     sagoma(w * 0.005); cx.lineWidth = Math.max(0.7, w * 0.008); cx.strokeStyle = lu; cx.globalAlpha = 0.85; cx.stroke(); cx.globalAlpha = 1;
-    if (MT) {   // ⭐ la stellina del metallo e il riflesso olografico (fermo: quello che passa lo fa il volo)
-      cx.font = "900 " + Math.round(w * 0.06) + "px system-ui,sans-serif"; cx.textAlign = "center"; cx.textBaseline = "middle"; var stx = m + w * 0.035 + w * 0.075, sty = m + w * 0.035 + w * 0.18 + w * 0.075 + ovOff; cx.beginPath(); cx.arc(stx, sty, w * 0.055, 0, Math.PI * 2); cx.fillStyle = MT.stella; cx.fill(); cx.lineWidth = Math.max(1, w * 0.01); cx.strokeStyle = MT.bordo; cx.stroke(); cx.fillStyle = contrasto(MT.stella, "#ffffff") < 2 ? "#16161a" : "#fff"; cx.fillText("★", stx, sty + w * 0.004);   // (la stellina sotto lo scudetto)
+    if (MT) {   // il riflesso olografico (fermo: quello che passa lo fa il volo). Il metallo lo dice la cornice: niente cerchietto con la stella sotto lo stemma (28 dic 2026, il proprietario)
       cx.save(); sagoma(0); cx.clip(); cx.globalAlpha = MT.riflesso; cx.fillStyle = "#fff"; [0.18, 0.62].forEach(function (p, i) { cx.beginPath(); cx.moveTo(w * (p - 0.3), h); cx.lineTo(w * (p - 0.3 + (i ? 0.1 : 0.18)), h); cx.lineTo(w * (p + 0.5 + (i ? 0.1 : 0.18)), 0); cx.lineTo(w * (p + 0.5), 0); cx.closePath(); cx.fill(); }); cx.restore();
     }
     if (ALB_NOME_SPECIALE[fascia] && MT) {   // 📦 la carta speciale: il suo nome corto in un nastrino in alto a destra («RARA», «EX»)
@@ -18224,7 +18285,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     s.classList.add("alb"); if (o.menu) s._menu = o.menu; if (o.tabs) o.tabs(s);
     return s;
   }
-  function apriAlbum(opz) { ALB.opz = opz || ALB.opz || {}; albStile(); lettereVere(); try { if (!STAG_ATT) cittaCarta("Napoli"); } catch (e) {}   /* 🏙️ (le città dietro le carte di oggi cominciano ad arrivare mentre si guarda lo scaffale) */ if (ALB_VISTA === "catalogo") albScaffale2(); else libro(ALB.stag, 0, true); }   // (📚 29 nov 2026: prima lo scaffale)   // (📖 il libro: si apre dalla copertina)
+  function apriAlbum(opz) { ALB.opz = opz || ALB.opz || {}; preparaStemmi(); albStile(); lettereVere(); try { if (!STAG_ATT) cittaCarta("Napoli"); } catch (e) {}   /* 🏙️ (le città dietro le carte di oggi cominciano ad arrivare mentre si guarda lo scaffale) */ if (ALB_VISTA === "catalogo") albScaffale2(); else libro(ALB.stag, 0, true); }   // (📚 29 nov 2026: prima lo scaffale)   // (📖 il libro: si apre dalla copertina)
   // ⏳ una stagione passata che il telefono non ha ancora: si scarica (come quando si gioca)
   function albPronta(stag, fn) {
     if (stagionePronta(stag)) return fn();
@@ -18474,7 +18535,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     else if (o.n && o.p === o.n) kids.push(el("span", { class: "lb-chip tutta", text: "✓ Completa" }));
     return el("div", { class: "lb-conto" }, kids);
   }
-  function libScudetto(sq, l) { return window.SG_SCUDETTI ? SG_SCUDETTI.svg(sq, { bordo: libBordo(l) }) : ""; }
+  function libScudetto(sq, l) { return scudettoAlbum(sq, { bordo: libBordo(l) }); }
   // la schermata del libro (con le linguette dei Trofei, se si arriva da lì)
   function libSchermata() {   // (29 nov 2026, il proprietario: «troppo spazio sprecato»: niente titolo, niente riga sotto, niente linguette; UNA riga sottile)
     var C = window.SGCuore, el = C.el, o = ALB.opz || {}, s = C.schermata({ icona: "📒", titolo: "Album", sotto: "Mini Asta · " + albNome(LIB.stag), indietro: o.indietro || C.tornaHome });
@@ -18595,7 +18656,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     if (!x) x = LIB.coda.shift();
     if (x) {
       var c = x.parentNode.__c, w = Math.max(40, Math.round(x.parentNode.clientWidth || 90));
-      try { var src = conStag(c.stag, function () { return figurinaCanvas(c, null, w, false); }); if (src) { var cv = document.createElement("canvas"); cv.width = src.width; cv.height = src.height; cv.getContext("2d").drawImage(src, 0, 0); var a = x.querySelector(".alb-attesa"); if (a) a.remove(); x.insertBefore(cv, x.firstChild); } } catch (e) {}
+      try { var fa = function () { return conStag(c.stag, function () { return figurinaCanvas(c, null, w, false); }); }, src = fa(); if (src) { var cv = document.createElement("canvas"); cv.width = src.width; cv.height = src.height; cv.getContext("2d").drawImage(src, 0, 0); stemmaPoi(c.squadra, cv, fa); var a = x.querySelector(".alb-attesa"); if (a) a.remove(); x.insertBefore(cv, x.firstChild); } } catch (e) {}
       x.__ok = true; libLc(x);
     }
     if (LIB.coda.length) LIB.raf = requestAnimationFrame(libFigura);
@@ -18637,7 +18698,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     for (var i = 0; i < 3; i++) o += ("0" + Math.round(p(h, i) + (p(a, i) - p(h, i)) * k).toString(16)).slice(-2); return o;
   }
   function copBusto(stag, x, w) {   // il busto del calciatore x = [squadra, nome] (disegnato una volta sola a quella misura; poi si copia)
-    var k = (stag || "oggi") + "|" + x[1] + "|" + x[0] + "|" + w;
+    var k = (stag || "oggi") + "|" + x[1] + "|" + x[0] + "|" + w + (stemmaVero("petto", x[0]) ? "|pe" : "");
     if (!(k in COP_BUSTI)) {
       COP_BUSTI[k] = null;
       try { conStag(stag, function () {
@@ -18646,7 +18707,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       }); } catch (e) {}
     }
     var src = COP_BUSTI[k]; if (!src) return null;
-    var cv = document.createElement("canvas"); cv.width = src.width; cv.height = src.height; cv.getContext("2d").drawImage(src, 0, 0); cv.style.width = cv.style.height = w + "px"; return cv;
+    var cv = document.createElement("canvas"); cv.width = src.width; cv.height = src.height; cv.getContext("2d").drawImage(src, 0, 0); cv.style.width = cv.style.height = w + "px"; return stemmaPoi(x[0], cv, function () { return copBusto(stag, x, w); });
   }
   function copScritte(tx, basta) {   // ✍️ (28 nov 2026, il proprietario: «le scritte escono dai bordi»): le pillole dei metalli su una riga se ci stanno
     //  (più piccole fino a 0,8), se no vanno a capo; poi tutte le scritte più piccole (--k fino a 0,72) finché i calciatori hanno il loro posto
@@ -18947,7 +19008,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var src = conStag(c.stag, function () { return figurinaCanvas(c, null, w, false); }), cv = null;
     if (src) { cv = document.createElement("canvas"); cv.width = src.width; cv.height = src.height; cv.getContext("2d").drawImage(src, 0, 0); }
     var cw = Math.max(40, Math.round(cas.clientWidth)), s2 = conStag(c.stag, function () { return figurinaCanvas(c, null, cw, false); });
-    if (s2) { var c2 = document.createElement("canvas"); c2.width = s2.width; c2.height = s2.height; c2.getContext("2d").drawImage(s2, 0, 0); var a = fg.querySelector(".alb-attesa"); if (a) a.remove(); fg.insertBefore(c2, fg.firstChild); fg.__ok = true; libLc(fg); }
+    if (s2) { var c2 = document.createElement("canvas"); c2.width = s2.width; c2.height = s2.height; c2.getContext("2d").drawImage(s2, 0, 0); stemmaPoi(c.squadra, c2, function () { return conStag(c.stag, function () { return figurinaCanvas(c, null, cw, false); }); }); var a = fg.querySelector(".alb-attesa"); if (a) a.remove(); fg.insertBefore(c2, fg.firstChild); fg.__ok = true; libLc(fg); }
     var v = el("div", { class: "lb-vola", style: "left:" + x0 + "px;top:" + y0 + "px;width:" + w + "px" }); if (cv) v.appendChild(cv); document.body.appendChild(v);
     var lampo = el("div", { class: "lb-lampo" }); cas.appendChild(lampo);
     var stelle = [0, 1, 2, 3, 4, 5].map(function (i) { var an = i / 6 * Math.PI * 2 + 0.4, s = el("div", { class: "lb-stella", html: LIB_STELLA, style: "left:" + (50 + Math.cos(an) * 62) + "%;top:" + (50 + Math.sin(an) * 52) + "%" }); cas.appendChild(s); return s; });
@@ -18986,7 +19047,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var festa = el("div", { class: "lb-festa", style: "background:radial-gradient(120% 70% at 50% 18%," + rgba(T.l1, 0.55) + "," + rgba(T.l1, 0.12) + " 45%,rgba(0,0,0,0) 75%)" }); f.appendChild(festa);
     var oro = null, anello = null;
     if (vec && window.SG_SCUDETTI) { var box = el("div", { style: "position:absolute;inset:0;pointer-events:none" }); sc.style.position = "relative"; sc.style.display = "inline-block"; sc.appendChild(box);
-      oro = el("div", { style: "position:absolute;inset:0;opacity:0", html: SG_SCUDETTI.svg(sq, { bordo: "oro" }) }); oro.firstChild.style.cssText = "width:100%;height:auto;display:block"; box.appendChild(oro);
+      oro = el("div", { style: "position:absolute;inset:0;opacity:0", html: scudettoAlbum(sq, { bordo: "oro" }) }); oro.firstChild.style.cssText = "width:100%;height:auto;display:block"; box.appendChild(oro);
       anello = el("div", { style: "position:absolute;inset:-12%;border-radius:50%;border:3px solid rgba(255,214,90,.95);opacity:0" }); box.appendChild(anello); }
     var cols = [T.c1, T.c2, "#ffd84a", "#ffffff"], cori = [];
     for (var i = 0; i < 44; i++) { var c = el("div", { class: "lb-cori", style: "left:" + (4 + (i * 37 % 92)) + "%;background:" + cols[i % 4] + ";" + (i % 3 ? "" : "width:5px;height:5px;border-radius:50%") }); f.appendChild(c); cori.push({ n: c, d: (i * 13 % 20) / 100, x: ((i * 29) % 21 - 10) * 2.2, rot: (i * 47) % 360, v: 0.8 + (i * 7 % 5) / 10 }); }
@@ -19256,7 +19317,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       function fai() { try { var src = conStag(c.stag, function () { return figurinaCanvas({ nome: c.nome, squadra: c.squadra, ruolo: c.ruolo, metFisso: o.met }, null, w, false); }); return src ? copiaTela(src) : null; } catch (er) { return null; } }
       if (FIG_N > 12) { FIG_CACHE = {}; FIG_N = 0; }   // (qui le copie le teniamo noi)
       var cv = fai(); if (!cv) { liberaPronte(0); FIG_CACHE = {}; FIG_N = 0; cv = fai(); }
-      if (cv) { pronte[k] = cv; pronteK.push(k); liberaPronte(PK_PRONTE); } return cv;
+      if (cv) { stemmaPoi(c.squadra, cv, fai); pronte[k] = cv; pronteK.push(k); liberaPronte(PK_PRONTE); } return cv;
     }
     function prepara(lista, w, fatto) {   // a pacchetto chiuso: una figurina per volta, quando il telefono è libero
       var q = lista.slice(), fs0 = festa, dopo = window.requestIdleCallback ? function (f) { requestIdleCallback(f); } : function (f) { setTimeout(f, 60); };   // (solo quando il telefono è davvero libero: mai in mezzo a un movimento)
@@ -19756,7 +19817,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     while (CAT.coda.length && !x) { var y = CAT.coda.shift(); if (y.isConnected && !y.__ok) x = y; }
     if (x) {
       var cas = x.parentNode, c = cas && cas.__c, w = Math.max(40, CAT.fw || Math.round(cas.clientWidth || 80));
-      try { var src = c && conStag(c.stag, function () { return figurinaCanvas(c, null, w, false); }); if (src) { var cv = document.createElement("canvas"); cv.width = src.width; cv.height = src.height; cv.getContext("2d").drawImage(src, 0, 0); var a = x.querySelector(".alb-attesa"); if (a) a.remove(); x.insertBefore(cv, x.firstChild); } } catch (e) {}
+      try { var fa = function () { return conStag(c.stag, function () { return figurinaCanvas(c, null, w, false); }); }, src = c && fa(); if (src) { var cv = document.createElement("canvas"); cv.width = src.width; cv.height = src.height; cv.getContext("2d").drawImage(src, 0, 0); stemmaPoi(c.squadra, cv, fa); var a = x.querySelector(".alb-attesa"); if (a) a.remove(); x.insertBefore(cv, x.firstChild); } } catch (e) {}
       x.__ok = true; libLc(x); if (cas.__aspetta) catArriva(cas);
     }
     if (CAT.coda.length) CAT.raf = requestAnimationFrame(catFigura);
@@ -19890,9 +19951,9 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     velo.appendChild(f);
     // la figurina (o la sagoma) con la luce del suo metallo
     var fig = el("div", { class: "ask-fig" }, [ el("div", { class: "ask-alone" }) ]);
-    if (x) { var src = conStag(c.stag, function () { return figurinaCanvas(c, null, 220, false); }); if (src) { var cc = document.createElement("canvas"); cc.width = src.width; cc.height = src.height; cc.getContext("2d").drawImage(src, 0, 0); fig.appendChild(cc); } }
+    if (x) { var src = conStag(c.stag, function () { return figurinaCanvas(c, null, 220, false); }); if (src) { var cc = document.createElement("canvas"); cc.width = src.width; cc.height = src.height; cc.getContext("2d").drawImage(src, 0, 0); stemmaPoi(c.squadra, cc, function () { return conStag(c.stag, function () { return figurinaCanvas(c, null, 220, false); }); }); fig.appendChild(cc); } }
     else fig.appendChild(el("div", { class: "alb-slot", style: "position:relative" }, [ el("div", { class: "alb-vuota", html: ALB_OMBRA }, [ el("div", { class: "num", text: c.num }), el("div", { class: "nm", text: nomeGiusto(c.nome) }), el("div", { class: "ru", text: ALB_SIGLA[c.ruolo] }) ]) ]));
-    var scu = window.SG_SCUDETTI ? SG_SCUDETTI.svg(sq, {}) : "", ico = function (k) { var n = el("span", { class: "ico ask-icona" }); if (k === "coppa") n.innerHTML = ASK_COPPA; else if (k === "voto") n.innerHTML = ASK_VOTO; else if (k === "rigore") n.innerHTML = ASK_RIGORE; else if (k === "campo") n.innerHTML = CAT_CAMPO; else bonusIcone(n, k); return n; };
+    var scu = scudettoAlbum(sq, {}), ico = function (k) { var n = el("span", { class: "ico ask-icona" }); if (k === "coppa") n.innerHTML = ASK_COPPA; else if (k === "voto") n.innerHTML = ASK_VOTO; else if (k === "rigore") n.innerHTML = ASK_RIGORE; else if (k === "campo") n.innerHTML = CAT_CAMPO; else bonusIcone(n, k); return n; };
     var pa = x ? x[6] : 0, voto = pa ? virgolaA(x[7] / 10 / pa) : "–", fm = pa ? virgolaA(x[8] / 10 / pa) : "–";
     var chip = [];
     // (29 nov 2026, il proprietario: via «1 volta d'ufficio / con uno scambio / dai pacchetti»: come l'hai presa lo dicono i simbolini nel catalogo; i numeri restano salvati)
@@ -19969,7 +20030,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       corpo = [ fig ].concat(tit, [ el("div", { class: "alb-mai", text: "Non l'hai ancora preso. Compralo all'asta e la figurina si attacca qui." }) ]);
     } else {
       var src = conStag(c.stag, function () { return figurinaCanvas(c, null, 170, false); });
-      if (src) { var cv = document.createElement("canvas"); cv.width = src.width; cv.height = src.height; cv.getContext("2d").drawImage(src, 0, 0); fig.appendChild(cv); }
+      if (src) { var cv = document.createElement("canvas"); cv.width = src.width; cv.height = src.height; cv.getContext("2d").drawImage(src, 0, 0); stemmaPoi(c.squadra, cv, function () { return conStag(c.stag, function () { return figurinaCanvas(c, null, 170, false); }); }); fig.appendChild(cv); }
       var pa = x[6], part = pa + (pa === 1 ? " partita" : " partite"), righe = [];
       //  (💰 29 nov 2026, il proprietario: niente prezzi nella scheda, «con tanti scambi non hanno senso»: via «Comprato all'asta N volte» e
       //   «💰 Prezzo». I numeri x[0]-x[3] restano salvati come prima, solo non si mostrano: serviranno alla scheda rifatta)
