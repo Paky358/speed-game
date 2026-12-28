@@ -518,11 +518,11 @@
     if (!await W.aspetta(function () { return /Chi sei\?/.test(T(G)); }, 6000)) no("il telefono di prima non torna a «Chi sei?»");
     // il PC ricarica la pagina e riprende: i telefoni rientrano da soli
     await W.dorme(700);
-    P = await W.ricarica("Paky");
+    clearInterval(W.__autoConferma); W.__autoConferma = null; W.__siFermo = true; P = await W.ricarica("Paky");
     var tess = await W.aspetta(function () { return tessera(P); }, 8000); tess.click();
     await X.gente(P, ["Paky", "Giulia", "Luca", "Marco"]);
     var rp = await W.aspetta(function () { return [].find.call(P.document.querySelectorAll(".conferma-sfondo button"), function (x) { return /Riprendi/.test(x.textContent) && !x.disabled; }); }, 5000);
-    if (!rp) { var ls9 = JSON.parse(P.localStorage.getItem("sg-tabellone-partita") || "null"); no("non chiede di riprendere («" + T(P).slice(0, 120) + "» salvata: " + (ls9 ? ls9.fase + " " + ls9.players.map(function (p) { return p.nome; }) : "niente") + ")"); } rp.click();
+    if (!rp) { var ls9 = JSON.parse(P.localStorage.getItem("sg-tabellone-partita") || "null"); no("non chiede di riprendere («" + T(P).slice(0, 120) + "» salvata: " + (ls9 ? ls9.fase + " " + ls9.players.map(function (p) { return p.nome; }) : "niente") + ")"); } rp.click(); await W.dorme(300); if (COPIONE.aiuti && COPIONE.aiuti.riprendiSiDaSolo) COPIONE.aiuti.riprendiSiDaSolo();
     if (!await W.aspetta(function () { var t = X.S(P).tel || {}; return P.__tabellone.tel() && t.g2 && t.g1; }, 25000)) no("dopo la ricarica del PC i telefoni non rientrano (" + JSON.stringify(X.S(P).tel) + ")");
     if (!await W.aspetta(function () { return /Tocca a|Casella/.test(T(L)) && !/Chi sei/.test(T(L)); }, 8000)) no("il telefono di Luca dopo la ricarica del PC: «" + T(L).slice(0, 100) + "»");
     errori();
@@ -535,7 +535,7 @@
     var P = await X.apri(3), A = P.__tabellone;
     A.telefoni(false); await W.dorme(300); var cod = A.tel().codice;
     var G = await W.apriTel("Giulia", { x: 420, hash: "gioco=tabellone&tv=" + cod });
-    var b = await W.aspetta(function () { return [].filter.call(G.document.querySelectorAll(".tabellone-t-nome"), function (x) { return /Giulia/.test(x.textContent); })[0]; }, 12000); b.click();
+    await X.solo(G); var b = await W.aspetta(function () { return [].filter.call(G.document.querySelectorAll(".tabellone-t-nome"), function (x) { return /Giulia/.test(x.textContent); })[0]; }, 12000); b.click();
     if (!await W.aspetta(function () { return (X.S(P).tel || {}).g1; }, 6000)) no("Giulia non si collega");
     var S = X.S(P); S.turno = 1; A.vai(12); await W.dorme(300); W.clicca(P, /Pesca la parola/, ".tabellone-carta button");
     W.spegni("Giulia");
@@ -634,7 +634,7 @@
   } });
 
   // tb12: un amico SENZA profilo inquadra il QR: cosa vede e quanti tocchi servono per arrivare a «Chi sei?»
-  COPIONE.aggiungi("tb12", { nome: NOME + ": dal QR senza profilo fino a «Chi sei?»", fai: async function () {
+  COPIONE.aggiungi("tb12", { nome: NOME + ": dal QR senza profilo fino a «Prendi il telecomando»", fai: async function () {
     var P = await X.apri(3), A = P.__tabellone; A.telefoni(); await W.dorme(300);
     var cod = A.tel().codice, passi = [];
     var N = await W.apriTel("Nuovo", { x: 420, profilo: false, hash: "gioco=tabellone&tv=" + cod });
@@ -646,16 +646,16 @@
     gioca.click(); passi.push("▶ Gioca");
     var tocchi = 1;
     for (var giro = 0; giro < 6; giro++) {
-      var ok = await W.aspetta(function () { return /Chi sei\?/.test(T(N)) || N.document.querySelector(".conferma-sfondo button, .gt-ok, .btn-primario:not(.bp-gioca)"); }, 10000);
-      if (/Chi sei\?/.test(T(N))) break;
+      var ok = await W.aspetta(function () { return /Prendi il telecomando/.test(T(N)) || N.document.querySelector(".conferma-sfondo button, .gt-ok, .btn-primario:not(.bp-gioca)"); }, 10000);
+      if (/Prendi il telecomando/.test(T(N))) break;
       var b = N.document.querySelector(".conferma-sfondo .btn-primario, .gt-ok, .btn-primario:not(.bp-gioca)");
       if (!b) no("bloccato su «" + T(N).slice(0, 160) + "»");
       passi.push("schermata «" + T(N).slice(0, 70).replace(/\s+/g, " ") + "» → «" + b.textContent.trim() + "»"); b.click(); tocchi++;
       await W.dorme(600);
     }
-    if (!/Chi sei\?/.test(T(N))) no("non arriva a «Chi sei?»: " + passi.join(" | ") + " · ora: «" + T(N).slice(0, 120) + "»");
+    if (!/Prendi il telecomando/.test(T(N))) no("non arriva a «Prendi il telecomando»: " + passi.join(" | ") + " · ora: «" + T(N).slice(0, 120) + "»");
     errori();
-    return "tocchi fino a «Chi sei?»: " + tocchi + " (più il nome se vuoto) · " + passi.join(" | ");
+    return "tocchi fino a «Prendi il telecomando»: " + tocchi + " (più il nome se vuoto) · " + passi.join(" | ");
   } });
 
   // tb13: i compagni di bevuta si vedono a colpo d'occhio: 🍻 e anello dello stesso colore a TUTTI E DUE, un colore per coppia,
