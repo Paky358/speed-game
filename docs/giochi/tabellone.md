@@ -109,3 +109,17 @@ Il proprietario: «mi è un po scomodo andare a cliccare col mouse al computer o
 - Tempo 1 pubblicato in fretta (il proprietario lo voleva subito): prova tb19 (4 turni di 4 giocatori diversi tirati e portati avanti dal telecomando; Luca col suo telefono vede il dado solo al suo turno) + tabellone-b3 + tb9. Il resto delle prove e le foto nel tempo 2.
 - Tempo 2: il telecomando vota per sé in un riquadro in alto (mentre deve votare, i nomi di «Chi beve?» aspettano); i tasti della casella due per riga, argomenti e temi (President, Democrazia) tre per riga: a 360x640 non scorre MAI. Prova tb20: 10 turni di 4 senza un clic sul PC, con Re te gui («Chi beve?»), Voto segreto e Paianty di Paky (la parola non arriva al telecomando). Foto in D:/SG-tabellone-prove/foto/telecomando/.
 - Restano SOLO sul PC: il menu dei nomi, «🏁 Fine», riprendere la partita, il riquadro «📱 Telefoni» (QR, scollega), «📖 Leggi la regola», il gioco delle rime (Rima Sosa), i voti di chi non ha il telefono e il «tieni premuto» dei segreti.
+
+## 🐙 La mappa a polpo per Capodanno (28 dic 2026) — schema pronto, IN ATTESA del sì del proprietario
+Il proprietario (col Cervello), per la sera del 31: il gioco gira su «un computer portatile collegato alla TV», «tutti i giochi dovremo farli al di fuori dei telefoni personali», saranno «tra gli 8 e i 10» («crea almeno 10 bracci»), «non più di 2 ore, esagerando, tirata a lungo 2 ore e mezza»; «far partire il giocatore in un punto diverso della mappa, così le prime sfide non sono sempre le stesse per tutti. Lo facciamo tipo a tentacolo».
+- **Schema** (tutto in `D:/SG-tabellone-prove/capodanno/`: `schema-polpo.png`, `mappa.js` quale sfida sta dove, `posizioni.json`, `simula-polpo.js`, `gemini-polpo.md` + `guida-gemini.png`, `oggetti.md`): 78 caselle = 10 bracci da 6, un anello da 10, il gorgo da 7 e il centro. Ognuno fa 24 passi: il suo braccio, un giro intero dell'anello partendo da dove si attacca il suo braccio (così la strada è lunga uguale per tutti e anche nel corpo le prime caselle cambiano), il gorgo, il centro.
+- **Durata simulata** (20.000 partite per numero, coi tempi delle sfide IPOTIZZATI da noi): metà delle partite sotto 89 minuti in 8, 99 in 9, 110 in 10; una su dieci oltre 111, 123, 135. Shottini a testa 17-19, il più bevuto 23-27.
+- La mappa NON è ancora nel gioco (c'è sempre il drago).
+
+### Già nel gioco (28 dic 2026)
+- **👥 Chi va, chi arriva**: «mi devi aggiungere un tasto per eliminare qualcuno dal gioco in corso, perché chi se ne va non deve poter tirare il dado e quindi occupare un turno». Tasto fra gli attrezzi, e «👋 X se ne va» anche nel menu del nome, sempre con la conferma. La pedina sparisce; se era il suo turno la casella si chiude e tocca al prossimo; compagno di bevute, voti, sfidanti e ruote coi nomi si sistemano da soli. Mai sotto 2. Chi arriva scrive il nome e parte dal VIA (col polpo: un braccio libero). Azioni `togli` e `aggiungi`; chi è uscito resta in `S.usciti`.
+- **Riprendere**: dopo una ricarica la partita a metà si ritrova sempre, anche se i giocatori non sono più quelli scritti nella schermata.
+- **Left or right**: tutto il tavolo sceglie destra o sinistra, la ruota decide il lato che beve («una parte beve, una parte no»).
+- **Rima Sosa** non rimanda più al telefono: si apre sullo schermo; senza rete la base si fa battendo le mani.
+- Tre faccine (Mimmedesimo, O'paccr, Mezzo stack) cambiate: su Windows 10 erano quadratini vuoti.
+- Prove tb21 (togliere e aggiungere), tb22 (Left or right), tb23 e tb24 (partita intera in 8 e in 10 toccando i tasti di ogni sfida).

@@ -314,7 +314,7 @@
     // la fine a mano: «🏁 Fine» → conferma → classifica di chi ha bevuto → «Chiudi la partita» → la classifica del core
     var f = await W.aspetta(function () { return tastoFine(P); }, 5000);
     if (!f) no("non c'è «🏁 Fine»"); f.click();
-    if (!await W.aspetta(function () { return W.clicca(P, /^Finisci$/); }, 4000)) no("manca la conferma «Finisci»");
+    if (!await W.aspetta(function () { return W.clicca(P, /^Finisci$/) || /bevuto di più/.test(T(P)); }, 4000)) no("manca la conferma «Finisci»");   // (il telefono finto può averla già premuta da solo)
     if (!await W.aspetta(function () { return /bevuto di più/.test(T(P)); }, 4000)) no("non arriva la classifica di chi ha bevuto");
     if (!await W.aspetta(function () { return W.clicca(P, /Chiudi la partita/); }, 4000)) no("manca «Chiudi la partita»");
     if (!await W.aspetta(function () { return /Fine partita/.test(T(P)); }, 6000)) no("non arriva la classifica del core («" + T(P).slice(0, 160) + "»)");
@@ -718,7 +718,7 @@
     // Rima Sosa
     A.vai(7); await W.dorme(300);
     var tx = await X.cartaTx(P);
-    if (!/dal telefono/.test(tx) || !/si apre da qui/.test(tx) || !/rifiuta beve 3/.test(tx) || !/male ne beve 1/.test(tx)) no("Rima Sosa: il testo non dice telefono, 3 e 1 («" + tx.slice(0, 200) + "»)");
+    if (/telefono/.test(tx) || !/si apre qui/.test(tx) || !/rifiuta beve 3/.test(tx) || !/male ne beve 1/.test(tx)) no("Rima Sosa: il testo parla ancora del telefono, o non dice 3 e 1 («" + tx.slice(0, 200) + "»)");
     if (P.document.querySelector(".tabellone-tes, .tabellone-cb")) no("Rima Sosa: c'è ancora «Chi beve?» al posto dei tasti");
     var ini = X.S(P).players.map(function (p) { return p.shot; });
     W.clicca(P, /Fatto male: beve 1/, ".tabellone-carta button"); await W.dorme(200);
@@ -1048,4 +1048,102 @@
   } });
   function sfidaK(c) { return c.k; }
 
+
+  // ===== 28 dic 2026: la sera di Capodanno (togliere e aggiungere a metà, Left or right per tutto il tavolo, partite intere) =====
+  // tb21: chi se ne va (di turno con la casella aperta, compagno di bevute, avversario, votante, pedina che cammina) e chi arriva
+  COPIONE.aggiungi("tb21", { nome: NOME + ": togliere e aggiungere un giocatore a metà", fai: async function () {
+    var P = await X.apri(8), A = P.__tabellone, S = X.S(P), id = S.players.map(function (p) { return p.id; });
+    // dai tasti veri: Paky è di turno con la casella aperta e se ne va (la prova tocca la conferma)
+    A.vai(9); await W.dorme(300);
+    A.fai({ t: "avanti" }); A.vai(2); A.fai({ t: "compagno", id: id[4] }); A.fai({ t: "avanti" });   // Giulia ha Sara… come compagno
+    if (S.turno !== 2) no("il turno non è al terzo");
+    P.document.querySelector(".tabellone-genteb").click(); await W.dorme(200);
+    var via = [].find.call(P.document.querySelectorAll(".tabellone-gente .via"), function (b) { return b.textContent.indexOf(S.players[2].nome) >= 0; });
+    if (!via) no("nel menu «Chi va, chi arriva» manca il terzo"); via.click();
+    var si = await W.aspetta(function () { return [].find.call(P.document.querySelectorAll(".conferma-sfondo button"), function (b) { return /^Togli/.test(b.textContent) && !b.disabled; }); }, 4000);
+    if (si) si.click();   // (se la conferma l'ha già premuta il telefono finto va bene lo stesso)
+    if (!await W.aspetta(function () { return S.players.length === 7; }, 4000)) no("il giocatore non sparisce");
+    if (S.fase !== "tira" || S.players[S.turno].id !== id[3]) no("se ne va chi è di turno: doveva toccare al prossimo");
+    if (P.document.querySelectorAll(".tabellone-riga").length !== 7 || P.document.querySelectorAll(".tabellone-pedina").length !== 7) no("riga o pedina di chi se n'è andato ancora a schermo");
+    // il compagno di bevute se ne va: la penitenza di Giulia si chiude
+    A.fai({ t: "togli", id: id[4] });
+    if (S.players.some(function (p) { return p.pen.some(function (x) { return x.k === "compagno"; }); })) no("il compagno se n'è andato ma la penitenza resta");
+    // di turno, casella aperta
+    A.vai(9); await W.dorme(200); A.fai({ t: "togli", id: id[3] }); await W.dorme(200);
+    if (S.cas || S.fase !== "tira" || X.carta(P)) no("la casella di chi se n'è andato resta aperta");
+    // mentre la pedina cammina
+    var chi = S.players[S.turno].id; P.document.querySelector(".tabellone-tira").click(); await W.dorme(1100); A.fai({ t: "togli", id: chi }); await W.dorme(2500);
+    if (S.fase !== "tira" || S.players.length !== 4) no("tolto mentre camminava: fase " + S.fase);
+    // voto segreto: chi aveva votato lui rivota, il voto si può chiudere
+    A.vai(42); await W.dorme(200); var altri = S.players.filter(function (p, i) { return i !== S.turno; });
+    A.fai({ t: "vota", da: S.cas.chi, per: altri[0].id }); A.fai({ t: "vota", da: altri[0].id, per: altri[1].id }); A.fai({ t: "togli", id: altri[0].id }); await W.dorme(200);
+    if (Object.keys(S.cas.d.voti).length) no("restano voti di (o per) chi se n'è andato");
+    A.fai({ t: "avanti" });
+    // la serenata: la ruota coi nomi si rigira
+    A.vai(14); A.fai({ t: "serenata" }); var fuori = S.players.filter(function (p) { return p.id !== S.cas.chi; })[0].id;
+    // chi arriva: dal menu, col nome scritto
+    P.document.querySelector(".tabellone-genteb").click(); await W.dorme(150);
+    var c = P.document.querySelector(".tabellone-campo"); c.value = "Zia Pina"; P.document.querySelector(".tabellone-aggiungi button").click(); await W.dorme(200);
+    var z = S.players[S.players.length - 1]; if (z.nome !== "Zia Pina" || S.players.length !== 4 || id.indexOf(z.id) >= 0) no("chi arriva non è in partita, o ha il posto di un altro");
+    if (A.fai({ t: "aggiungi", nome: "zia pina" }), S.players.length !== 4) no("due col nome uguale");
+    A.fai({ t: "togli", id: fuori }); await W.dorme(200);
+    if (S.cas.d.giro) no("la ruota della Serenata ha ancora chi se n'è andato"); A.fai({ t: "avanti" });
+    for (var g = 0; g < 6; g++) { A.fai({ t: "tira" }); await W.aspetta(function () { return S.fase === "casella"; }, 6000); A.fai({ t: "avanti" }); }
+    A.fai({ t: "togli", id: S.players[0].id }); A.fai({ t: "togli", id: S.players[0].id }); if (S.players.length !== 2) no("sotto 2 giocatori non si deve scendere");
+    // ricarico: i nomi non sono più quelli di partenza, la partita si ritrova
+    var nomi = S.players.map(function (p) { return p.nome + p.pos + "/" + p.shot; }).join("|");
+    clearInterval(W.__autoConferma); W.__autoConferma = null; W.__siFermo = true;
+    P = await W.ricarica("Paky"); var ts = await W.aspetta(function () { return tessera(P); }, 8000); ts.click(); await X.gente(P, ["Paky", "Giulia", "Luca"]);
+    var rp = await W.aspetta(function () { return [].find.call(P.document.querySelectorAll(".conferma-sfondo button"), function (x) { return /Riprendi/.test(x.textContent) && !x.disabled; }); }, 6000);
+    if (!rp) no("con la gente cambiata non chiede di riprendere"); rp.click(); await W.dorme(500);
+    if (COPIONE.aiuti && COPIONE.aiuti.riprendiSiDaSolo) COPIONE.aiuti.riprendiSiDaSolo();
+    var ora = X.S(P).players.map(function (p) { return p.nome + p.pos + "/" + p.shot; }).join("|"); if (ora !== nomi) no("dopo la ripresa: " + ora + " invece di " + nomi);
+    errori();
+    return "via di turno, compagno, casella aperta, pedina che cammina, votante, ruota · Zia Pina entra · mai sotto 2 · ricarica: " + ora;
+  } });
+
+  // tb22: Left or right per tutto il tavolo, beve solo il lato della ruota
+  COPIONE.aggiungi("tb22", { nome: NOME + ": Left or right, un lato beve e l'altro no", fai: async function () {
+    var P = await X.apri(8), A = P.__tabellone, S = X.S(P), visti = {};
+    for (var g = 0; g < 6; g++) {
+      A.vai(g % 2 ? 51 : 65); await W.dorme(250);
+      var b = P.document.querySelectorAll(".tabellone-latob"); if (b.length !== 2) no("mancano i due lati");
+      b[1].querySelectorAll("button")[0].click(); await W.dorme(80); P.document.querySelectorAll(".tabellone-latob")[1].querySelectorAll("button")[1].click(); await W.dorme(80);
+      var sin = S.players.filter(function (p) { return (S.cas.d.lati || {})[p.id] === "s"; }).map(function (p) { return p.id; }); if (sin.length !== 2) no("a sinistra dovevano essere in 2, sono " + sin.length);
+      var prima = {}; S.players.forEach(function (p) { prima[p.id] = p.shot; });
+      X.tasto(P, /Gira la ruota/).click();
+      var t = await W.aspetta(function () { return X.tasto(P, /Segna:/); }, 12000); if (!t) no("la ruota non finisce"); t.click(); await W.dorme(100);
+      var des = S.cas.d.gl.v; visti[des] = 1;
+      S.players.forEach(function (p) { var deve = (sin.indexOf(p.id) >= 0) === !des ? 1 : 0; if (p.shot - prima[p.id] !== deve) no(p.nome + " ha bevuto " + (p.shot - prima[p.id]) + " invece di " + deve); });
+      if (X.tasto(P, /Segna:/)) no("si può segnare due volte");
+      P.document.querySelector(".tabellone-avanti").click(); await W.dorme(80);
+    }
+    errori();
+    for (var q = 0; q < 60; q++) { A.vai(51); A.fai({ t: "leftright" }); visti[S.cas.d.gl.v] = (visti[S.cas.d.gl.v] || 0) + 1; A.fai({ t: "avanti" }); }
+    if (!(visti[0] > 12) || !(visti[1] > 12)) no("i due lati non escono alla pari: " + JSON.stringify(visti));
+    return "6 giri in 8: beve solo il lato uscito · su altre 60: sinistra " + visti[0] + ", destra " + visti[1];
+  } });
+
+  // tb23 / tb24: partita intera in 8 e in 10 toccando DAVVERO i tasti di ogni sfida (non solo «Avanti»): nessuna casella blocca
+  [["tb23", 8], ["tb24", 10]].forEach(function (z) {
+    COPIONE.aggiungi(z[0], { nome: NOME + ": partita intera in " + z[1] + " facendo ogni sfida", fai: async function () {
+      var P = await X.apri(z[1]), S = X.S(P), turni = 0, cas = {}, kk = 0, tocchi = 0, t0 = Date.now(), fermo = 0, vh = P.innerHeight, fuori = {};
+      while (S.fase !== "fine" && turni < 900) {
+        if (S.fase === "tira") { P.document.querySelector(".tabellone-tira").click(); turni++; fermo = 0; }
+        else if (S.fase === "casella" && X.carta(P)) {
+          var c = S.cas; if (c.kk !== kk) { kk = c.kk; tocchi = 0; cas[c.k] = (cas[c.k] || 0) + 1; }
+          var av = P.document.querySelector(".tabellone-avanti"); if (!av || av.getBoundingClientRect().bottom > vh + 1) fuori[c.k] = 1;
+          var l = [].filter.call(P.document.querySelectorAll(".tabellone-c-widget button"), function (b) { return !b.disabled && !/Apri il gioco delle rime|Rifai|Salta|Un'altra parola/.test(b.textContent); });
+          if (l.length && tocchi < (c.k === "voto" || c.k === "democrazia" ? 3 * z[1] : 9)) { tocchi++; l[Math.floor(Math.random() * Math.min(l.length, 6))].click(); }
+          else if (av) av.click();
+          fermo = 0;
+        } else if (++fermo > 120) no("fermo in fase " + S.fase + (S.cas ? " su " + S.cas.k : ""));
+        await W.dorme(90);
+      }
+      if (S.fase !== "fine") no("la partita non finisce in " + turni + " tiri");
+      errori();
+      if (Object.keys(fuori).length) no("«Avanti» fuori schermo: " + Object.keys(fuori).join(", "));
+      return turni + " tiri, " + Object.keys(cas).length + " sfide diverse, nessun blocco, nessun errore";
+    } });
+  });
 })();

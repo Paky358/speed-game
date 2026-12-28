@@ -59,14 +59,14 @@ window.SG_TABELLONE_MAZZI.amici = {
       testo: "Eccoti nei panni di Gerry Scotti / Samira scegli una persona del sesso opposto che sarà la tua / il tuo Samira / Gerry che girerà la ruota con il numero degli shottini per prima, una volta visto il numero gira tu la ruota dei nomi per scoprire chi dovrà berli. Buona fortuna" },
     somma: { titolo: "Somma stonks", icona: "📈", tipo: "muovi", verso: 1,
       testo: "No, la sfida non è fare un intervento da cartellino rosso e portati a casa crociati e caviglie, bensì prendi e tira di nuovo il dado e scopri di quante caselle vai avanti, buona fortuna." },
-    // (14 dic 2026, il proprietario: il gioco delle rime si fa dal telefono; chi si rifiuta beve 3, chi lo fa male ne beve 1)
-    // (14 dic 2026, il Cervello per il proprietario: il tasto «🎤 Apri il gioco delle rime» apre «Rime a ritmo» da qui; senza rete si fa dal telefono)
+    // (14 dic 2026, il proprietario: il gioco delle rime si fa dal telefono (28 dic 2026: «al di fuori dei telefoni personali», ora solo dallo schermo); chi si rifiuta beve 3, chi lo fa male ne beve 1)
+    // (14 dic 2026, il Cervello per il proprietario: il tasto «🎤 Apri il gioco delle rime» apre «Rime a ritmo» da qui; senza rete la base si fa battendo le mani)
     rima: { titolo: "Rima Sosa", icona: "🎤", tipo: "rima", male: 1, rifiuta: 3,
-      testo: "Sei un trapper, inizia dicendo una frase a cui tutti gli altri devono agganciarsi facendo una rima, ad esempio (io bevo vino…) se qualcuno si blocca o non fa la rima beve, in caso contrario devi essere tu a chiudere con l'ultima rima. Si gioca col gioco delle rime (si apre da qui, o dal telefono): chi si rifiuta beve 3 shottini, chi lo fa male ne beve 1.",
+      testo: "Sei un trapper, inizia dicendo una frase a cui tutti gli altri devono agganciarsi facendo una rima, ad esempio (io bevo vino…) se qualcuno si blocca o non fa la rima beve, in caso contrario devi essere tu a chiudere con l'ultima rima. Il gioco delle rime si apre qui sullo schermo: chi si rifiuta beve 3 shottini, chi lo fa male ne beve 1.",
       nota: "🎤 Il gioco delle rime parte da qui: 8 barre sulla base Trap, le parole le scegliete voi." },
     promett: { titolo: "To promett", icona: "💪", tipo: "flessioni", quante: 5,
       testo: "Uomo!! Fai subito 5 flessioni, se non arrivi a 5 bevi per quante flessioni ti mancano per arrivare a 5. V'facc fa nu grand' fisic, vo promett." },
-    mimmedesimo: { titolo: "Mimmedesimo", icona: "🪞", tipo: "penitenza", pen: "terza", turni: 1, inizio: true, errore: 2,
+    mimmedesimo: { titolo: "Mimmedesimo", icona: "🙋", tipo: "penitenza", pen: "terza", turni: 1, inizio: true, errore: 2,
       testo: "Sappiamo che hai molta fiducia nelle tue capacità, ma per tutto il round sarai il tuo stesso ammiratore, parla in 3° persona, se sbagli bevi 2 shottini e la penitenza si allunga di un'altro round" },
     flautaro: { titolo: "Flautaro nelle big", icona: "👻", tipo: "penitenza", pen: "fantasma", turni: 1, inizio: true,
       testo: "Sei Lautaro Martinez nelle big quindi letteralmente un fantasma, da questo momento, nessuno può parlarti o risponderti. Se qualcuno lo fa, beve. Se tu riesci a far parlare qualcuno, beve lui e tu torni visibile." },
@@ -90,7 +90,7 @@ window.SG_TABELLONE_MAZZI.amici = {
       testo: "Credi che il tuo amico abbia avuto contatti con Alfonso Signorini di recente ma non hai le prove? La gara degli sguardi chiarirà tutto, scegli il tuo avversario, chi ride o distoglie lo sguardo per primo, beve." },
     sottrazione: { titolo: "Sottrazione not stonks", icona: "📉", tipo: "muovi", verso: -1,
       testo: "Cacchiarola quell'imprudente di Alessio ti ha tranciato, lancia di nuovo il dado e scopri di quante caselle torni indietro (nun t preoccupà e ra n'facc)." },
-    paccr: { titolo: "O'paccr ro'surdat", icona: "🫳", tipo: "testo",
+    paccr: { titolo: "O'paccr ro'surdat", icona: "👋", tipo: "testo",
       preset: [{ t: "Indovinato: bevono tutti", chi: "tutti", n: 1 }, { t: "Sbagliato: bevi tu", chi: "io", n: 1 }],
       testo: "Chi capita qui deve poggiare la fronte sul tavolo, uno da dietro ti toccherà il collo o la spalla se indovini chi è stato bevono tutti. Sennò bevi tu." },
     democrazia: { titolo: "Democrazia", icona: "🗳️", tipo: "democrazia",
@@ -99,7 +99,7 @@ window.SG_TABELLONE_MAZZI.amici = {
       testo: "Qui vince l'ignoranza, 4 domande a risposta multipla, ma devi dire quella sbagliata, se dici quella giusta bevi." },
     goat: { titolo: "IL GOAT", icona: "🐐", tipo: "goat", volte: 3, shot: 1,
       testo: "Che per te sia Messi, Ronaldo o Berardi non importa, dai la lista degli scioglilingua alla persona alla tua destra o alla tua sinistra che ne sceglierà uno per te, da ripetere 3 volte velocemente, se sbagli bevi." },
-    mezzostack: { titolo: "Mezzo stack", icona: "🂡", tipo: "mani", avversari: 3, rifiuta: 3, cosa: "7 e mezzo",
+    mezzostack: { titolo: "Mezzo stack", icona: "🎴", tipo: "mani", avversari: 3, rifiuta: 3, cosa: "7 e mezzo",
       testo: "32.. per i veri esperti il \u201cmezzo stack\u201d Scegli 3 avversari con cui giocare a 7 e mezzo, bevi per ogni mano che perdi e bevono gli altri quando perdono loro." },
     balzamo: { titolo: "Balzamo st'ora", icona: "🌍", tipo: "penitenza", pen: "lingua", turni: 1, inizio: true, errore: 2,
       testo: "Casella di Imma, se in futuro vuoi trovare lavoro scegli una lingua e per tutta la durata del round parla quella lingua, se parli italiano per sbaglio bevi 2 shottini." },
@@ -111,8 +111,8 @@ window.SG_TABELLONE_MAZZI.amici = {
       testo: "Sei nel confessionale del grande fratello, prima che arrivi Signorini a giocare con te, scrivi su un foglio il nome di chi vuoi far bere, il nome con più voti beve." },
     titolare: { titolo: "Voglio essere titolare", icona: "🦵", tipo: "titolare",
       testo: "BASTA PANCHINA!! Entra a gamba tesa nelle caviglie del primo sul tabellone e scambiatevi il posto, se invece sei già primo scambiati di posto con l'ultimo." },
-    leftright: { titolo: "Left or right", icona: "↔️", tipo: "leftright",
-      testo: "Scegli destra o sinistra, l'intelligenza artificiale sceglierà e dirà chi è salvo." },
+    leftright: { titolo: "Left or right", icona: "↔️", tipo: "leftright", shot: 1,   // (la regola l'ha detta il proprietario al Cervello il 28 dic 2026)
+      testo: "Tutti al tavolo: ognuno sceglie destra o sinistra, poi la ruota decide quale lato beve. Una parte beve, una parte no." },
     fantastici: { titolo: "I Fantastici 4", icona: "👏", tipo: "testo", bevono: { chi: "tutti", piu: true, domanda: "Chi sbaglia? Ogni tocco sul nome è 1 shottino (− per toglierlo)." },
       testo: "Si inizia a contare a giro: 1, 2, 3... ma ogni volta che si incontra il numero 4, un suo multiplo quindi (8, 12 e via discorrendo) o un numero che lo contiene (come 14, 24 eccetera..), bisogna battere le mani invece di dirlo. Chi sbaglia, beve." },
     zolla: { titolo: "Zolla di campo", icona: "🕳️", tipo: "zolla", esce: 5,
