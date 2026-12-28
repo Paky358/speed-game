@@ -6,7 +6,7 @@
 (function () {
   "use strict";   // (solo i posti accesi per tutti; --opz '{"stemmiTutti":1}' anche le proposte, '{"stemmiLenti":1}' stemmi che arrivano 5 secondi dopo)
   var W = window, A = COPIONE.aiuti, no = A.no;
-  if (!W.__apriTelSenza) { W.__apriTelSenza = W.apriTel; W.apriTel = function (n, o) { o = Object.assign({}, o || {}); if (!W.__STEMMI_SPENTI) { var pr = o.prima; o.prima = function (w) { w.localStorage.setItem("sg-stemmi-veri", W.__STEMMI_TUTTI ? "tutti" : "1"); if (W.__STEMMI_LENTI) lenti(w); if (pr) pr(w); }; } return W.__apriTelSenza(n, o); }; }
+  if (!W.__apriTelSenza) { W.__apriTelSenza = W.apriTel; W.apriTel = function (n, o) { o = Object.assign({}, o || {}); var pr = o.prima; o.prima = function (w) { w.localStorage.setItem("sg-stemmi-veri", W.__STEMMI_SPENTI ? "0" : W.__STEMMI_TUTTI ? "tutti" : "1"); if (W.__STEMMI_LENTI && !W.__STEMMI_SPENTI) lenti(w); if (pr) pr(w); }; return W.__apriTelSenza(n, o); }; }
   if (!W.__guardaTab) {
     W.__guardaTab = 1; W.__tab = { visti: 0, no: [], da: {} };
     setInterval(function () {
@@ -48,5 +48,20 @@
     if (con === senza) no("la figurina è uguale con e senza stemma");
     var e = W.erroriTel(); if (e.length) no("errori: " + e.slice(0, 3).join(" | "));
     return "album: 20 squadre col loro stemma, figurina cambiata, " + n + " immagini chieste solo entrando nel gioco";
+  } });
+  // le tele che si vedono nell'album (copertine dello scaffale, poi le figurine del catalogo), come impronte
+  function tele(w) { return [].map.call(w.document.querySelectorAll(".cat-cop canvas, .cat-sq canvas, .lb-fig canvas"), function (c) { return c.width ? c.toDataURL().length + c.toDataURL().slice(-60) : ""; }).filter(Boolean); }
+  COPIONE.aggiungi("sm3", { nome: "Stemmi veri, rete lenta: nell'album le copertine e le figurine disegnate prima che lo stemma arrivi si sistemano da sole", fai: async function () {
+    var T = {};
+    async function giro(nome, lento, dx) {
+      W.__STEMMI_LENTI = lento; W.__arrivati = []; var P = await W.apriTel(nome, { x: dx }), L = {}; await P.SGCuore.caricaPezzo("asta");
+      P.SGCuore.apriAlbum(); await W.dorme(3200); L.cop0 = tele(P); await W.dorme(9000); L.cop = tele(P);
+      return L;
+    }
+    try { T.svelto = await giro("Paky", 0, 0); T.lento = await giro("Giulia", 1, 400); } finally { W.__STEMMI_LENTI = 0; }
+    if (T.svelto.cop.length < 8) no("sullo scaffale solo " + T.svelto.cop.length + " calciatori"); if (T.svelto.cop.length !== T.lento.cop.length) no("calciatori diversi: " + T.svelto.cop.length + " e " + T.lento.cop.length);
+    if (T.lento.cop0.join() === T.lento.cop.join()) no("con la rete lenta non è cambiato niente: lo stemma non è mai arrivato sulle copertine");
+    var vecchi = T.lento.cop.filter(function (c, i) { return c !== T.svelto.cop[i]; }).length; if (vecchi) no(vecchi + " calciatori su " + T.lento.cop.length + " sono rimasti con lo scudetto vecchio");
+    return T.lento.cop.length + " calciatori sulle copertine, tutti con lo stemma vero anche con la rete lenta";
   } });
 })();

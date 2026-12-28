@@ -10,6 +10,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 843,
+    data: "28 dicembre 2026",
+    titolo: "🛡️ Mini Asta del Fanta: gli stemmi delle squadre",
+    descrizione: [
+      "🃏 Sulle figurine, al posto dello scudetto con la sigla, c’è lo stemma vero della squadra: in alto a sinistra e sulla maglia.",
+      "🔨 All’asta lo stemma sta accanto al nome della squadra: capisci al volo di chi è il calciatore.",
+      "📒 Anche nell’album ogni squadra ha il suo stemma, e quando la completi entra nello scudo dal bordo d’oro. Vale anche per le stagioni passate."
+    ]
+  },
+  {
     v: 842,
     data: "28 dicembre 2026",
     titolo: "✋ La Linea del Tempo: il furto è più chiaro (e più giusto)",

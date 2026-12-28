@@ -3865,8 +3865,8 @@
   //  logo»). UN interruttore: STEMMI_VERI = false → tutto come prima (scudetti nostri, sigle e magliette) e non si scarica niente. STEMMI_DOVE: i posti, ognuno si
   //  accende da solo. Le immagini: carte/asta-stemmi/<Squadra>.webp (fatte da D:/SG-stemmi/fai-stemmi.js, lato lungo 192 px, un filo bianco intorno perché
   //  stacchino dal fondo scuro; da dove vengono: docs/giochi/astafanta-facce.md). Chi non è in STEMMI_CI tiene quello di prima. Sempre FOTO, mai SVG.
-  //  Per provarli da spenti, solo su quel telefono: localStorage "sg-stemmi-veri" = "1" (i posti accesi qui sotto), "tutti" (anche le proposte) o i posti separati da virgole.
-  var STEMMI_VERI = false, STEMMI_VER = 1;
+  //  Per provare su un telefono solo: localStorage "sg-stemmi-veri" = "0" (spenti), "1" (i posti accesi qui sotto), "tutti" (anche le proposte) o i posti separati da virgole.
+  var STEMMI_VERI = true, STEMMI_VER = 1;
   var STEMMI_DOVE = { asta: true, figurina: true, petto: true, album: true, risultati: false, barra: false, annuncio: false, gol: false, stagione: false };   // (i falsi sono pronti ma sono solo proposte: aspettano il sì del proprietario)
   var STEMMI_CI = {}; "Atalanta Benevento Bologna Brescia Cagliari Carpi Chievo Como Cremonese Crotone Empoli Fiorentina Frosinone Genoa Inter Juventus Lazio Lecce Milan Monza Napoli Palermo Parma Pescara Pisa Roma Salernitana Sampdoria Sassuolo SPAL Spezia Torino Udinese Venezia Verona".split(" ").forEach(function (q) { STEMMI_CI[q] = 1; });
   try { (function (v) { if (!v) return; STEMMI_VERI = true; if (v !== "1") Object.keys(STEMMI_DOVE).forEach(function (k) { STEMMI_DOVE[k] = v === "tutti" || v.split(",").indexOf(k) >= 0; }); })(localStorage.getItem("sg-stemmi-veri")); } catch (e) {}
@@ -3877,6 +3877,17 @@
     var o = ST_IMG[sq]; if (o) return o.ok ? o.im : null;
     o = ST_IMG[sq] = { im: new Image(), ok: false }; o.im.onload = function () { var f = function () { if (!o.im.naturalWidth) return; try { var t = document.createElement("canvas"); t.width = o.im.naturalWidth; t.height = o.im.naturalHeight; t.getContext("2d").drawImage(o.im, 0, 0); o.im.__tela = t; } catch (e) {} o.ok = true; (o.poi || []).splice(0).forEach(function (fn) { fn(); }); }; if (o.im.decode) o.im.decode().then(f, f); else f(); }; o.im.onerror = function () { setTimeout(function () { if (ST_IMG[sq] === o) delete ST_IMG[sq]; }, 15000); };
     o.im.src = stemmaSrc(sq); return null;
+  }
+  // 🛡️ (28 dic 2026, il proprietario: «togliamo quello scudetto brutto») nell'album una figurina disegnata prima che lo stemma arrivi si ridisegna lì dov'è, sulla
+  //  stessa tela (niente lampeggio), una per fotogramma. rifai() torna la tela nuova
+  var ST_RIFARE = [];
+  function stemmaPoi(sq, cv, rifai) {
+    var o = STEMMI_VERI && ST_IMG[sq]; if (!cv || !o || o.ok) return cv;
+    (o.poi = o.poi || []).push(function () { if (ST_RIFARE.push([cv, rifai]) === 1) requestAnimationFrame(stemmiRifai); }); return cv;
+  }
+  function stemmiRifai() {
+    var x = ST_RIFARE[0], cv = x[0]; try { var n = cv.width && x[1](); if (n && n !== cv && n.width === cv.width) { var q = cv.getContext("2d"); q.setTransform(1, 0, 0, 1, 0, 0); q.clearRect(0, 0, cv.width, cv.height); q.drawImage(n, 0, 0); } } catch (e) {}
+    ST_RIFARE.shift(); if (ST_RIFARE.length) requestAnimationFrame(stemmiRifai);
   }
   function preparaStemmi() {   // (quelli delle 20 squadre della stagione in gioco: circa 170 KB in tutto, prima che serva il primo)
     if (!STEMMI_VERI) return; var Q = window.SG_FANTA_SQUADRE; Object.keys((Q && Q.squadre) || {}).forEach(function (sq) { for (var k in STEMMI_DOVE) if (STEMMI_DOVE[k]) { stemmaVero(k, sq); break; } });
@@ -18596,7 +18607,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     if (!x) x = LIB.coda.shift();
     if (x) {
       var c = x.parentNode.__c, w = Math.max(40, Math.round(x.parentNode.clientWidth || 90));
-      try { var src = conStag(c.stag, function () { return figurinaCanvas(c, null, w, false); }); if (src) { var cv = document.createElement("canvas"); cv.width = src.width; cv.height = src.height; cv.getContext("2d").drawImage(src, 0, 0); var a = x.querySelector(".alb-attesa"); if (a) a.remove(); x.insertBefore(cv, x.firstChild); } } catch (e) {}
+      try { var fa = function () { return conStag(c.stag, function () { return figurinaCanvas(c, null, w, false); }); }, src = fa(); if (src) { var cv = document.createElement("canvas"); cv.width = src.width; cv.height = src.height; cv.getContext("2d").drawImage(src, 0, 0); stemmaPoi(c.squadra, cv, fa); var a = x.querySelector(".alb-attesa"); if (a) a.remove(); x.insertBefore(cv, x.firstChild); } } catch (e) {}
       x.__ok = true; libLc(x);
     }
     if (LIB.coda.length) LIB.raf = requestAnimationFrame(libFigura);
@@ -18638,7 +18649,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     for (var i = 0; i < 3; i++) o += ("0" + Math.round(p(h, i) + (p(a, i) - p(h, i)) * k).toString(16)).slice(-2); return o;
   }
   function copBusto(stag, x, w) {   // il busto del calciatore x = [squadra, nome] (disegnato una volta sola a quella misura; poi si copia)
-    var k = (stag || "oggi") + "|" + x[1] + "|" + x[0] + "|" + w;
+    var k = (stag || "oggi") + "|" + x[1] + "|" + x[0] + "|" + w + (stemmaVero("petto", x[0]) ? "|pe" : "");
     if (!(k in COP_BUSTI)) {
       COP_BUSTI[k] = null;
       try { conStag(stag, function () {
@@ -18647,7 +18658,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       }); } catch (e) {}
     }
     var src = COP_BUSTI[k]; if (!src) return null;
-    var cv = document.createElement("canvas"); cv.width = src.width; cv.height = src.height; cv.getContext("2d").drawImage(src, 0, 0); cv.style.width = cv.style.height = w + "px"; return cv;
+    var cv = document.createElement("canvas"); cv.width = src.width; cv.height = src.height; cv.getContext("2d").drawImage(src, 0, 0); cv.style.width = cv.style.height = w + "px"; return stemmaPoi(x[0], cv, function () { return copBusto(stag, x, w); });
   }
   function copScritte(tx, basta) {   // ✍️ (28 nov 2026, il proprietario: «le scritte escono dai bordi»): le pillole dei metalli su una riga se ci stanno
     //  (più piccole fino a 0,8), se no vanno a capo; poi tutte le scritte più piccole (--k fino a 0,72) finché i calciatori hanno il loro posto
@@ -18948,7 +18959,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var src = conStag(c.stag, function () { return figurinaCanvas(c, null, w, false); }), cv = null;
     if (src) { cv = document.createElement("canvas"); cv.width = src.width; cv.height = src.height; cv.getContext("2d").drawImage(src, 0, 0); }
     var cw = Math.max(40, Math.round(cas.clientWidth)), s2 = conStag(c.stag, function () { return figurinaCanvas(c, null, cw, false); });
-    if (s2) { var c2 = document.createElement("canvas"); c2.width = s2.width; c2.height = s2.height; c2.getContext("2d").drawImage(s2, 0, 0); var a = fg.querySelector(".alb-attesa"); if (a) a.remove(); fg.insertBefore(c2, fg.firstChild); fg.__ok = true; libLc(fg); }
+    if (s2) { var c2 = document.createElement("canvas"); c2.width = s2.width; c2.height = s2.height; c2.getContext("2d").drawImage(s2, 0, 0); stemmaPoi(c.squadra, c2, function () { return conStag(c.stag, function () { return figurinaCanvas(c, null, cw, false); }); }); var a = fg.querySelector(".alb-attesa"); if (a) a.remove(); fg.insertBefore(c2, fg.firstChild); fg.__ok = true; libLc(fg); }
     var v = el("div", { class: "lb-vola", style: "left:" + x0 + "px;top:" + y0 + "px;width:" + w + "px" }); if (cv) v.appendChild(cv); document.body.appendChild(v);
     var lampo = el("div", { class: "lb-lampo" }); cas.appendChild(lampo);
     var stelle = [0, 1, 2, 3, 4, 5].map(function (i) { var an = i / 6 * Math.PI * 2 + 0.4, s = el("div", { class: "lb-stella", html: LIB_STELLA, style: "left:" + (50 + Math.cos(an) * 62) + "%;top:" + (50 + Math.sin(an) * 52) + "%" }); cas.appendChild(s); return s; });
@@ -19257,7 +19268,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       function fai() { try { var src = conStag(c.stag, function () { return figurinaCanvas({ nome: c.nome, squadra: c.squadra, ruolo: c.ruolo, metFisso: o.met }, null, w, false); }); return src ? copiaTela(src) : null; } catch (er) { return null; } }
       if (FIG_N > 12) { FIG_CACHE = {}; FIG_N = 0; }   // (qui le copie le teniamo noi)
       var cv = fai(); if (!cv) { liberaPronte(0); FIG_CACHE = {}; FIG_N = 0; cv = fai(); }
-      if (cv) { pronte[k] = cv; pronteK.push(k); liberaPronte(PK_PRONTE); } return cv;
+      if (cv) { stemmaPoi(c.squadra, cv, fai); pronte[k] = cv; pronteK.push(k); liberaPronte(PK_PRONTE); } return cv;
     }
     function prepara(lista, w, fatto) {   // a pacchetto chiuso: una figurina per volta, quando il telefono è libero
       var q = lista.slice(), fs0 = festa, dopo = window.requestIdleCallback ? function (f) { requestIdleCallback(f); } : function (f) { setTimeout(f, 60); };   // (solo quando il telefono è davvero libero: mai in mezzo a un movimento)
@@ -19757,7 +19768,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     while (CAT.coda.length && !x) { var y = CAT.coda.shift(); if (y.isConnected && !y.__ok) x = y; }
     if (x) {
       var cas = x.parentNode, c = cas && cas.__c, w = Math.max(40, CAT.fw || Math.round(cas.clientWidth || 80));
-      try { var src = c && conStag(c.stag, function () { return figurinaCanvas(c, null, w, false); }); if (src) { var cv = document.createElement("canvas"); cv.width = src.width; cv.height = src.height; cv.getContext("2d").drawImage(src, 0, 0); var a = x.querySelector(".alb-attesa"); if (a) a.remove(); x.insertBefore(cv, x.firstChild); } } catch (e) {}
+      try { var fa = function () { return conStag(c.stag, function () { return figurinaCanvas(c, null, w, false); }); }, src = c && fa(); if (src) { var cv = document.createElement("canvas"); cv.width = src.width; cv.height = src.height; cv.getContext("2d").drawImage(src, 0, 0); stemmaPoi(c.squadra, cv, fa); var a = x.querySelector(".alb-attesa"); if (a) a.remove(); x.insertBefore(cv, x.firstChild); } } catch (e) {}
       x.__ok = true; libLc(x); if (cas.__aspetta) catArriva(cas);
     }
     if (CAT.coda.length) CAT.raf = requestAnimationFrame(catFigura);
@@ -19891,7 +19902,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     velo.appendChild(f);
     // la figurina (o la sagoma) con la luce del suo metallo
     var fig = el("div", { class: "ask-fig" }, [ el("div", { class: "ask-alone" }) ]);
-    if (x) { var src = conStag(c.stag, function () { return figurinaCanvas(c, null, 220, false); }); if (src) { var cc = document.createElement("canvas"); cc.width = src.width; cc.height = src.height; cc.getContext("2d").drawImage(src, 0, 0); fig.appendChild(cc); } }
+    if (x) { var src = conStag(c.stag, function () { return figurinaCanvas(c, null, 220, false); }); if (src) { var cc = document.createElement("canvas"); cc.width = src.width; cc.height = src.height; cc.getContext("2d").drawImage(src, 0, 0); stemmaPoi(c.squadra, cc, function () { return conStag(c.stag, function () { return figurinaCanvas(c, null, 220, false); }); }); fig.appendChild(cc); } }
     else fig.appendChild(el("div", { class: "alb-slot", style: "position:relative" }, [ el("div", { class: "alb-vuota", html: ALB_OMBRA }, [ el("div", { class: "num", text: c.num }), el("div", { class: "nm", text: nomeGiusto(c.nome) }), el("div", { class: "ru", text: ALB_SIGLA[c.ruolo] }) ]) ]));
     var scu = scudettoAlbum(sq, {}), ico = function (k) { var n = el("span", { class: "ico ask-icona" }); if (k === "coppa") n.innerHTML = ASK_COPPA; else if (k === "voto") n.innerHTML = ASK_VOTO; else if (k === "rigore") n.innerHTML = ASK_RIGORE; else if (k === "campo") n.innerHTML = CAT_CAMPO; else bonusIcone(n, k); return n; };
     var pa = x ? x[6] : 0, voto = pa ? virgolaA(x[7] / 10 / pa) : "–", fm = pa ? virgolaA(x[8] / 10 / pa) : "–";
@@ -19970,7 +19981,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       corpo = [ fig ].concat(tit, [ el("div", { class: "alb-mai", text: "Non l'hai ancora preso. Compralo all'asta e la figurina si attacca qui." }) ]);
     } else {
       var src = conStag(c.stag, function () { return figurinaCanvas(c, null, 170, false); });
-      if (src) { var cv = document.createElement("canvas"); cv.width = src.width; cv.height = src.height; cv.getContext("2d").drawImage(src, 0, 0); fig.appendChild(cv); }
+      if (src) { var cv = document.createElement("canvas"); cv.width = src.width; cv.height = src.height; cv.getContext("2d").drawImage(src, 0, 0); stemmaPoi(c.squadra, cv, function () { return conStag(c.stag, function () { return figurinaCanvas(c, null, 170, false); }); }); fig.appendChild(cv); }
       var pa = x[6], part = pa + (pa === 1 ? " partita" : " partite"), righe = [];
       //  (💰 29 nov 2026, il proprietario: niente prezzi nella scheda, «con tanti scambi non hanno senso»: via «Comprato all'asta N volte» e
       //   «💰 Prezzo». I numeri x[0]-x[3] restano salvati come prima, solo non si mostrano: serviranno alla scheda rifatta)
