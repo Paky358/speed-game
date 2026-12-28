@@ -443,7 +443,7 @@
     if (!await W.aspetta(function () { return P.document.querySelector(".bp-gioca"); }, 10000)) no("non si apre «Come ti chiami?»");
     W.clicca(P, /Gioca/, ".bp-gioca");
     var b = await W.aspetta(function () { return [].filter.call(P.document.querySelectorAll(".modo-grande"), function (x) { return /Trova la partita/.test(x.textContent); })[0]; }, 15000); if (!b) no("manca «Trova la partita»");
-    b.click();
+    b.click(); await W.scegliAnno(P);
     if (!await W.aspetta(function () { return (P.SGNumeri._ctx() || {}).m; }, 15000)) no("la ricerca non parte");
     if (P.SGNumeri._ctx().m !== "t") no("il modo è «" + P.SGNumeri._ctx().m + "» invece di «t»");
     await svuota(P); attesi("cerca", tutti("Tro10"), { "g.astafanta_t_s": 1, "g.astafanta_t_c": 0, "g.astafanta_l_c": 0, "m.i_ig_c": 0, "m.tp_cerca": 1 });

@@ -3022,6 +3022,18 @@
       subentro: function (o) { if (viva()) P.subentro = o || null; },
       // 🔎 chi tiene la partita esce apposta ma la partita continua: la passa subito al primo vice (true = passata; vedi passaTavolo)
       passaTavolo: function () { return viva() && cuore.passaTavolo ? cuore.passaTavolo(P) : false; },
+      // 🔎👥 (28 dic 2026) la Sala che si siede al tavolo di un altro gruppo (js/cuore/sala.js, «LA SALA OSPITE A UN ALTRO TAVOLO»; oggi solo la Mini Asta)
+      // sala(): null = non gioco da una Sala; { host: la tengo io, fuori: siamo ospiti al tavolo di altri, s: la stagione, ids: chi c'è (solo per chi la tiene) }
+      sala: function () {
+        if (!viva() || !salaCtx || salaCtx.tabellone) return null;
+        var SA = cuore.sala, G = cuore.salaG, tp = SA ? SA.tp : G ? G.tp : null;
+        return { host: !!SA, fuori: !!salaCtx.tpFuori, s: (tp && tp.s) || null, ids: SA ? SA.membri.map(function (m) { return m.id; }) : [] };
+      },
+      salaPuo: function () { return !!(viva() && cuore.salaPuo && cuore.salaPuo(P)); },
+      salaVaiA: function (codice, id, ids, s) { return viva() && cuore.salaVaiA ? cuore.salaVaiA(P, codice, id, ids, s) : false; },
+      salaTorna: function (opz) { return viva() && salaCtx && cuore.sala && cuore.salaTorna ? cuore.salaTorna(opz) : false; },
+      salaCerca: function () { return viva() && salaCtx && cuore.sala && cuore.salaCerca ? cuore.salaCerca() : null; },
+      salaFinita: function () { if (!viva()) return; if (salaCtx && salaCtx.finita) return salaCtx.finita(); tavolo.esci(); },
       // (host di riserva) chi porta avanti la partita se l'host sparisce: il gioco può sceglierlo lui (es. prima chi guarda).
       // lista di id in ordine; null = i primi due arrivati (di partenza)
       vici: function (lista) {
