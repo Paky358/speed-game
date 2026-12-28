@@ -14,7 +14,8 @@
   // i traguardi (dall'amico esperto del proprietario, 27 dic 2026): profili salvati sui telefoni nuovi, e chi torna il giorno dopo
   var META_PROFILI = 12, META_TORNA = [19, 22];
   var VIVO = 200000;          // 🟢 un biglietto fermo da più di così non conta (il telefono lo rinnova ogni 90 secondi)
-  var CANALE_TROVA = "astafanta-oggi";   // (la bacheca di «Trova la partita»: lo stesso nome di CANALE_TROVA in js/games/asta.js)
+  // 📅 le bacheche di «Trova la partita»: "" = quest'anno, poi la stagione del giorno e quella di ieri (chi era entrato prima di mezzanotte): vedi canaleTrova in js/games/asta.js
+  function anniTrova() { var S = cuore.stagioneGiorno; return [""].concat(S ? [S.oggi(), S.ieri()] : []).filter(function (a, i, l) { return l.indexOf(a) === i; }); }
 
   var LETTI = null;   // { t, docs: { giorno: {somma dei 4 pezzi} } }
   cuore.numeriScorda = function () { LETTI = null; };
@@ -346,18 +347,21 @@
     // =====================================================
     //  1) 🟢 ADESSO
     // =====================================================
-    var AN = { stato: U.adessoSu() ? "attesa" : "spento", l: [], t: 0 }, TAV = {}, B = null, firmaAd = "";
+    var anniB = "", AN = { stato: U.adessoSu() ? "attesa" : "spento", l: [], t: 0 }, TAV = {}, B = null, firmaAd = "";
     function tavoliVivi() {   // i tavoli di «Trova la partita» che si vedono sulla bacheca (chi ospita li riscrive ogni 2 secondi)
       var P = prova(), ora1 = Date.now(); if (P && P.tavoli) return P.tavoli();
       return Object.keys(TAV).filter(function (x) { return ora1 - TAV[x].t < 7000; }).map(function (x) { return TAV[x].m; });
     }
     function ascoltaTavoli() {
-      if (B || (prova() && prova().tavoli) || !window.SGNet || !SGNet.bacheca) return;
+      if ((prova() && prova().tavoli) || !window.SGNet || !SGNet.bacheca) return;
+      var anni = anniTrova(); if (B && anniB === anni.join()) return;
+      if (B) { B.chiudi(false); B = null; } anniB = anni.join();   // (la pagina è rimasta aperta a mezzanotte: si ascolta la stagione nuova)
       try {
-        B = SGNet.bacheca(CANALE_TROVA, { onAnnuncio: function (chi, m, vecchio) {
-          if (!m) delete TAV[chi]; else if (!vecchio && m.t === "coda") TAV[chi] = { m: { n: Math.max(0, +m.n || 0), p: Math.max(1, Math.min(8, +m.p || 4)), via: m.via ? 1 : 0 }, t: Date.now() };   // (rimasto lì da prima: può essere di un telefono sparito)
+        var L = anni.map(function (anno) { return SGNet.bacheca("astafanta-" + (anno || "oggi"), { onAnnuncio: function (chi, m, vecchio) {
+          if (!m) delete TAV[chi]; else if (!vecchio && m.t === "coda") TAV[chi] = { m: { a: anno, n: Math.max(0, +m.n || 0), p: Math.max(1, Math.min(8, +m.p || 4)), via: m.via ? 1 : 0 }, t: Date.now() };   // (rimasto lì da prima: può essere di un telefono sparito)
           disegnaAdesso();
-        } }, {});
+        } }, {}); }).filter(Boolean);
+        B = L.length ? { chiudi: function (x) { L.forEach(function (b) { try { b.chiudi(x); } catch (e) {} }); } } : null;
       } catch (e) { B = null; }
     }
     function giroAdesso(subito) {
@@ -408,7 +412,7 @@
       var giocati = su ? Object.keys(T).map(function (x) { return { n: T[x], p: 4 }; }) : inGioco;
       tre.appendChild(spiega((attesa.length || giocati.length ? "Un pallino verde è una persona vera, uno vuoto è un posto libero o un Bot." : "Nessun tavolo con persone vere in questo momento.") + (su ? " Se giochi tu, a quel tavolo c'è una persona in più." : " Per ora si vedono i tavoli che cercano gente e i primi 2 minuti di partita. Se giochi tu, sei contato anche tu.")));
       var lt = el("div", { class: "np-tav" });
-      attesa.map(function (t) { return [t, "cerca gente"]; }).concat(giocati.map(function (t) { return [t, "in partita"]; })).sort(function (a, b) { return b[0].n - a[0].n; }).slice(0, 8)
+      attesa.map(function (t) { return [t, "cerca gente" + (t.a ? " · " + t.a : "")]; }).concat(giocati.map(function (t) { return [t, "in partita" + (t.a ? " · " + t.a : "")]; })).sort(function (a, b) { return b[0].n - a[0].n; }).slice(0, 8)
         .forEach(function (x) { lt.appendChild(el("div", null, [ el("span", null, [ posti(x[0].n, x[0].p), el("b", { text: persone(x[0].n) }) ]), el("small", { text: x[1] }) ])); });
       if (lt.children.length) tre.appendChild(lt);
       var pt = tp[0] + tp[1] + tp[2] + tp[3], vere = tp[1] + tp[2] + tp[3];
@@ -733,7 +737,7 @@
     var tDocs = Date.now(), giro = setInterval(function () {
       if (!s.isConnected) { try { sessionStorage.removeItem(U.K_PAG); } catch (e) {} return ferma(); }
       if (document.visibilityState === "hidden") return;
-      giroAdesso(false); disegnaAdesso();
+      giroAdesso(false); ascoltaTavoli(); disegnaAdesso();
       if (Date.now() - tDocs > 120000) { tDocs = Date.now(); if (docs) prendi(true); }
     }, 2000);
     function ferma() { clearInterval(giro); if (B) { try { B.chiudi(false); } catch (e) {} B = null; } }

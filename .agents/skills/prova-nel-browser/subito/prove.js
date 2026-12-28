@@ -46,7 +46,8 @@
     
     if (!await W.aspetta(function () { return /Trova la partita/.test(A.T(P)); }, 8000)) no("niente «Trova la partita»");
     lento(2000);
-    var r = spia("Paky", ".tp-attesa", IOT, ".tp-posto"); W.clicca(P, /Trova la partita/, ".modo-grande");
+    W.clicca(P, /Trova la partita/, ".modo-grande"); await W.aspetta(function () { return P.document.querySelector(".tp-anno"); }, 8000); await W.dorme(400);
+    var r = spia("Paky", ".tp-attesa:not(.tp-scelta)", IOT, ".tp-posto"); await W.scegliAnno(P);
     await W.dorme(300); await W.scatta("Paky", "sb1-subito");
     if (!await W.aspetta(function () { return /Si parte tra/.test(A.T(P)); }, 15000)) no("il tavolo non si apre («" + A.T(P).slice(0, 120) + "»)");
     await W.dorme(1500); r.via = true; await W.scatta("Paky", "sb1-tavolo"); lento(0);

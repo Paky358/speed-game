@@ -1089,6 +1089,15 @@
     ".tp-nota{margin:0;font-size:.9rem;font-weight:600;opacity:.86;line-height:1.3;min-height:2.6em;display:flex;align-items:center;justify-content:center;}",
     ".tp-come{margin:0;font-size:.8rem;opacity:.6;line-height:1.35;}",
     "@media (max-height:700px){.tp-attesa .tp-box{gap:9px;}.tp-orol{padding:7px 12px 9px;}.tp-conta{font-size:1.45rem;}.tp-posti{gap:6px;}.tp-come{font-size:.76rem;}}",
+    // 📅 (28 dic 2026) la scelta della stagione dopo «Trova la partita»: un riquadro per anno, coi suoi tre campioni; un tocco e si cerca
+    ".tp-testa small.anno{opacity:1;font-size:.88rem;font-weight:800;color:#ffe066;}",
+    ".tp-anni{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr);gap:12px;max-height:600px;margin:auto 0;width:100%;}",
+    ".tp-anno{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:0;padding:12px 14px;border:0;border-radius:18px;overflow:hidden;font:inherit;color:var(--o-testo,#f4f5fb);text-align:center;cursor:pointer;background:rgba(20,24,52,.78);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);}",
+    ".tp-anno:active{background:rgba(255,255,255,.16);}.tp-anno.base{outline:2px solid var(--n-lampone,#e0225a);outline-offset:-2px;}",
+    ".tp-anno-giorno{flex:none;font-size:.8rem;font-weight:800;line-height:1.3;color:#ffe066;}",
+    ".tp-anno-foto{flex:1 1 0;min-height:0;width:100%;max-height:176px;display:flex;align-items:center;justify-content:center;}.tp-anno-foto img{display:block;max-width:100%;max-height:100%;object-fit:contain;}",
+    ".tp-anno-dice{flex:none;display:flex;flex-direction:column;gap:2px;min-width:0;max-width:100%;}.tp-anno-dice b{font-size:1.12rem;font-weight:800;line-height:1.2;}.tp-anno-dice span{font-size:.82rem;font-weight:600;opacity:.75;line-height:1.3;}",
+    ".tp-anni.tanti{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:none;margin:0;}.tp-anni.tanti .tp-anno{padding:6px 8px;gap:3px;border-radius:14px;}.tp-anni.tanti .tp-anno-dice b{font-size:.95rem;}.tp-anni.tanti .tp-anno-dice span{display:none;}",
     "@keyframes tpGira{to{transform:rotate(360deg);}}",
     "@keyframes tpRespira{0%,100%{transform:scale(.7);opacity:.45;}50%{transform:scale(1);opacity:1;}}",
     "@keyframes tpLuce{0%{transform:translateX(-110%);}60%,100%{transform:translateX(330%);}}",
@@ -2799,7 +2808,7 @@
       "<b>20 crediti</b> a testa per una rosa da 5 (1 portiere, 1 difensore, 2 centrocampisti, 1 attaccante). <b>In 2 e in 3 c'è un calciatore in più per ogni ruolo</b>: l'ultimo che deve ancora prenderlo sceglie (lo prende o aspetta l'altro) e a ruolo pieno uno resta fuori. I calciatori escono a caso uno alla volta e partono da <b>1 credito</b>; si offre a salto: <b>+1</b>, <b>+2</b> o <b>+5</b>. Ci sono <b>6 secondi</b> per la prima offerta e <b>5</b> dopo ogni rilancio, poi chi offre di più se lo prende. Se nessuno lo vuole <b>torna in fondo al mazzo</b> e si va avanti; solo quando tutti quelli rimasti di un ruolo sono stati rifiutati <b>2 volte</b>, vanno a caso a chi ne ha ancora bisogno.",
       "Chi ha già l'offerta più alta <b>può rialzare ancora</b> (tocca di nuovo la sua faccina, o il tasto): è strategia, così chi ha pochi crediti non ci arriva più. Sotto ogni squadra si leggono i crediti e <b>fin dove può arrivare</b>.",
       "Sul maxischermo, accanto al calciatore all'asta: <b>🎯 RIGORISTA</b>, <b>🦶 PUNIZIONI</b> e <b>🚩 ANGOLI</b> col numero (1°, 2° o 3° della squadra), quelli veri della stagione. Nella giornata contano: il rigore e la punizione diretta li segna chi li batte, e l'assist sull'angolo e sulla punizione messa in mezzo è di chi la batte.",
-      "<b>📅 Stagione</b> (in cima alle regole): si gioca con la Serie A di oggi o con una degli <b>11 campionati passati</b>, dal 2015-16 al 2025-26, coi calciatori, i numeri e le maglie di quell'anno; negli anni passati escono soprattutto i <b>nomi forti</b>. Vale sullo stesso telefono, coi Bot e con gli amici; in <b>«Trova la partita»</b> si gioca sempre quella di oggi.",
+      "<b>📅 Stagione</b> (in cima alle regole): si gioca con la Serie A di oggi o con una degli <b>11 campionati passati</b>, dal 2015-16 al 2025-26, coi calciatori, i numeri e le maglie di quell'anno; negli anni passati escono soprattutto i <b>nomi forti</b>. Vale sullo stesso telefono, coi Bot e con gli amici; in <b>«Trova la partita»</b> scegli tra quest'anno e la <b>stagione del giorno</b>, uguale per tutti, e trovi solo chi ha scelto la stessa.",
       "<b>🏷️ Come si compra</b> (nel ⚙️): 🔨 l'asta normale coi rilanci; <b>✉️ tutta a buste</b>: ognuno scrive in segreto quanto offre (o passa), si aprono le buste una alla volta <b>in ordine a caso</b> (👑 su chi è in testa, 🥁 il rullo sull'ultima) e vince la più alta, che paga quello che ha scritto; <b>✉️ buste solo per i big</b>: a busta solo i più forti, gli altri all'asta normale. A pari offerta più alta <b>spareggio</b> a busta solo tra loro (almeno +1); se sono ancora pari decide la <b>ruota</b> (e se nessuno dei pari può alzare, perché ha già offerto il suo massimo, subito la ruota). Mai «vince chi ha chiuso prima».",
       (ovrAcceso() ? "Alla fine si scopre l'<b>overall</b> di ogni calciatore (quanto vale davvero, da 68 a 93, come nei videogiochi di calcio), dalla rosa più debole alla più forte." : "Alla fine si scoprono le <b>quotazioni vere</b> dei calciatori, dalla rosa che vale meno a quella che vale di più.") + " Poi si gioca <b>⚽ una giornata di Serie A finta</b>, come nel fantacalcio vero: i vostri calciatori non giocano tra di loro, ognuno gioca con la sua squadra contro chi capita (le 20 squadre si sorteggiano; i risultati dipendono soprattutto da quanto sono forti le squadre, cioè dall'overall dei loro titolari, e un po' dai gol veri dell'anno scorso). I gol li segnano soprattutto i più quotati e gli attaccanti; i rigori li tirano i <b>🎯 rigoristi</b> di quest'anno (all'asta c'è la scritta sul maxischermo); i cartellini dipendono da quanti ne ha presi davvero ognuno. Chi comprate gioca sempre. Tutti partono da 6 in pagella (il portiere di solito resta a 6), poi voti e bonus come nel fantacalcio: <b>gol +3</b>, <b>assist +1</b>, <b>giallo −0,5</b>, <b>rosso −1</b>, <b>rigore sbagliato −3</b>, <b>autogol −2</b>; per il portiere <b>gol subito −1</b>, <b>porta inviolata +1</b> (ce l'ha già dal fischio d'inizio e la perde al primo gol subito), <b>rigore parato +3</b>. Sul campo si vedono con calma i momenti dei vostri calciatori (anche i pali e le parate), col nome e la faccina di chi li ha comprati; a fine primo tempo e al fischio finale arrivano le pagelle. Vince chi fa <b>più fantapunti</b> (a pari punti la rosa che vale di più, poi chi ha più crediti avanzati).",
       "La giornata si spegne nel ⚙️: allora vince la rosa che <b>vale di più</b> (a pari valore chi ha <b>più crediti avanzati</b>).",
@@ -3324,9 +3333,9 @@
       if (rs && rs.formato && t.impostazioni && (t.impostazioni.modo === "online" || t.impostazioni.modo === "bot")) formato = rs.formato;   // (la partita ripresa decide la modalità)
       if (formato === "fanta") {
         var sgF = rs && rs.formato === "fanta" ? stagioneDi(rs) : stagioneNuova(t.impostazioni);   // 📅 la stagione (la partita ripresa decide la sua)
-        if (t.impostazioni && t.impostazioni.modo === "trova") {   // 🔎 (in «Trova la partita» si gioca solo «Oggi»: la partita ripresa riprende)
-          if (rs && rs.formato === "fanta") return conStagione(t, null, function () { if (t.ripresa.sola) riprendiSola(t); else hostFanta(t, false, { ripreso: 1 }); });   // (🔁 sola: la partita coi soli Bot ripresa dopo la ricarica, senza rete)
-          return trovaFanta(t);
+        if (t.impostazioni && t.impostazioni.modo === "trova") {   // 🔎 (la partita ripresa riprende, con la sua stagione; una nuova: si sceglie l'anno)
+          if (rs && rs.formato === "fanta") return conStagione(t, sgF, function () { if (t.ripresa.sola) riprendiSola(t); else hostFanta(t, false, { ripreso: 1 }); });   // (🔁 sola: la partita coi soli Bot ripresa dopo la ricarica, senza rete)
+          return scegliTrova(t);
         }
         return conStagione(t, sgF, function () {
           if (t.impostazioni && t.impostazioni.modo === "online") return hostFanta(t);
@@ -14624,7 +14633,8 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     pulisciCache();
     if (!(window.SGNet && SGNet.disponibile())) return senzaRete(t);
     // 🔎 il tavolo non c'è più, è pieno o non risponde: si cerca di nuovo (al massimo 3 volte, poi coi Bot)
-    function cercaAncora() { if (cb._via) return; if (TRV && TRV.rientro && !S.dentro) return finitoRientro(); cb._via = true; cb._uscito = true; fermaTutto(); try { if (S.rete) S.rete.chiudi(); } catch (e) {} trovaFanta(t, ((TRV && TRV.tent) || 0) + 1); }
+    function annoMio() { return S.vm ? stagioneDi(S.vm) : TRV && TRV.stag !== undefined ? TRV.stag : (trovaTav(codice) || {}).g || null; }   // 📅 (la stagione del tavolo in cui sono, o che cercavo)
+    function cercaAncora() { if (cb._via) return; if (TRV && TRV.rientro && !S.dentro) return finitoRientro(); cb._via = true; cb._uscito = true; fermaTutto(); try { if (S.rete) S.rete.chiudi(); } catch (e) {} trovaFanta(t, ((TRV && TRV.tent) || 0) + 1, annoMio()); }
     // 🔁 rientravo nella partita (ricaricata la pagina, riaperta l'app) ma non c'è più, o è finita sul podio senza di me
     function finitoRientro() { if (cb._via) return; cb._via = true; cb._uscito = true; fermaTutto(); try { if (S.rete) S.rete.chiudi(); } catch (e) {} rientroFinito(t, codice); }
     // 🔁 il tavolo di «Trova la partita» in cui giocavo: ci rientro (anche se arrivo dal «Rientra» del cuore, senza saperlo)
@@ -14656,7 +14666,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       onAlbo: function (ab) { manda({ t: "ab", ab: ab }); },   // 🏅 (fanta, in saletta) il mio record di sempre, per la corona
       onScambio: function (x) { manda({ t: "sc", a: x.a, n: x.n, con: x.con, dai: x.dai, vuoi: x.vuoi, si: x.si }); },   // 🔄 (fanta) una mossa negli scambi
       onFrase: function (i) { manda({ t: "frase", i: i }); },   // 💬 (fanta) una frase da asta
-      onAncora: function () { numeriTrova("tp_altra"); cb.onEsci(function () { trovaFanta(t); }); },   // 🔎 «Un'altra partita»
+      onAncora: function () { numeriTrova("tp_altra"); var an = annoMio(); cb.onEsci(function () { ancoraTrova(t, an); }); },   // 🔎 «Un'altra partita» (nella stessa stagione)
       onEsci: function (poi) { if (!t.guarda) escoDaTrova(S.vm, S.myId); if (TRV) dimenticaRientro(codice); cb._via = true; cb._uscito = true; fermaTutto(); if (S.rete) S.rete.chiudi(); if (typeof poi === "function") poi(); else t.esci(); }
     };
     var ancoraT = cb.onAncora; if (!TRV) delete cb.onAncora;
@@ -14668,7 +14678,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     }
 
     if (TRV) {   // 🔎 niente schermata del nome: si entra col nome del profilo, e intanto si vede la ricerca
-      vistaTrova(t, { cerca: true, k: "entro|" + codice, nota: TRV.rientro ? "🔁 Rientro nella partita…" : "Ho trovato un tavolo: entro…", onEsci: function () { cb.onEsci(); } });
+      vistaTrova(t, { cerca: true, stag: annoMio(), k: "entro|" + codice, nota: TRV.rientro ? "🔁 Rientro nella partita…" : "Ho trovato un tavolo: entro…", onEsci: function () { cb.onEsci(); } });
       S.nome = (t.nomeProfilo && t.nomeProfilo()) || "Giocatore"; S.msg = null; collega();
       setTimeout(function () { if (!S.vm && !cb._uscito) cercaAncora(); }, 7000);
       if (TRV.rientro) setTimeout(function () { if (!S.dentro && !cb._uscito) finitoRientro(); }, 15000);   // (chi teneva il tavolo non mi rimette al mio posto: è finita)
@@ -14697,7 +14707,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
           if (m.t === "pieno" && TRV && m.a === S.myId) return cercaAncora();   // 🔎 il tavolo si è riempito proprio adesso
           if (m.t === "vm" && TRV && m.vm && m.vm.trovaVai && m.vm.fase === "lobby") {   // 🔎 due tavoli insieme: andiamo in quello nato prima
             S.vm = m.vm; disegna(); cb._via = true; cb._uscito = true; var vai = m.vm.trovaVai;
-            return setTimeout(function () { fermaTutto(); try { S.rete.chiudi(); } catch (e) {} ospiteAsta(t, vai, { trova: 1, tent: TRV.tent || 0 }); }, 300);
+            return setTimeout(function () { fermaTutto(); try { S.rete.chiudi(); } catch (e) {} ospiteAsta(t, vai, { trova: 1, tent: TRV.tent || 0, stag: annoMio() }); }, 300);
           }
           if (m.t === "vm" && m.vm && m.vm.trova && !TRV && m.vm.fase !== "lobby") {   // (in saletta no: è la stanza tra amici che cerca altri allenatori)
             TRV = { trova: 1, tent: 0, rientro: S.vm ? 0 : 1 };   // (S.vm: ero già in saletta, un amico che cerca insieme: non è un rientro)
@@ -14740,7 +14750,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
             return;
           }
           finisciCorso();   // (la stanza si è chiusa per tutti: per me non conta)
-          if (TRV) { try { SGCuore.allenatori.togliSospesa("astafanta", S.vm.sessione); } catch (e) {} dimenticaRientro(codice); return erroreSchermo(t, "La partita si è interrotta per un problema di collegamento: per te non conta nella classifica.", function () { trovaFanta(t, 0); }); }
+          if (TRV) { try { SGCuore.allenatori.togliSospesa("astafanta", S.vm.sessione); } catch (e) {} dimenticaRientro(codice); return erroreSchermo(t, "La partita si è interrotta per un problema di collegamento: per te non conta nella classifica.", function () { ancoraTrova(t, annoMio()); }); }
           erroreSchermo(t, perche && perche.voluto ? "L'host ha chiuso la partita." : "Collegamento perso. L'host potrebbe aver chiuso la partita.");
         },
         // (arriva solo se il primo collegamento non riesce: dopo, se la rete salta, il core mostra «📶 Mi ricollego…» e si continua)
@@ -16626,17 +16636,26 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   // =========================================================
   //  🔎 TROVA LA PARTITA (19 dic 2026, fase 2 del pacchetto voluto dal proprietario; decisioni in docs/giochi/astafanta-bot.md,
   //  il piano in D:/SG-trova-partita/piano.md). In «Come giocate?» della Mini Asta il tasto lampone: si cerca subito, senza amici.
-  //  COME SI INCONTRANO: sulla BACHECA (SGNet.bacheca, canale CANALE_TROVA) chi tiene un tavolo che si sta riempiendo lascia il suo
+  //  COME SI INCONTRANO: sulla BACHECA (SGNet.bacheca, una per stagione: canaleTrova) chi tiene un tavolo che si sta riempiendo lascia il suo
   //  annuncio (il codice della sua stanza, quanti ci sono già) e lo riscrive ogni 2 secondi; chi cerca legge per 2,6 s: se c'è un
   //  tavolo vivo con un posto entra (come un amico col codice), se no apre il suo. Due tavoli aperti insieme: resta quello nato prima
   //  (poi il telefono, poi la sessione: la stessa regola su tutti i telefoni) e chi perde ci porta i suoi.
   //  IL TAVOLO: sempre TROVA_POSTI posti; si parte quando è pieno o allo scadere del conto (niente «Parti subito» dal 21 dic 2026); i posti vuoti
   //  li prendono i Bot, con nomi da persone e senza 🤖 (il proprietario: non si deve capire chi è un Bot, «come Fortnite»). Nei primi
-  //  2 minuti chi cerca può prendere il posto di un Bot (al prossimo calciatore, con la sua rosa e i suoi crediti). Si gioca solo
-  //  «Oggi», scambi spenti e tempi più corti (partita veloce, circa 8 minuti). I nomi di chi cerca passano da un filtro.
+  //  2 minuti chi cerca può prendere il posto di un Bot (al prossimo calciatore, con la sua rosa e i suoi crediti). Si gioca quest'anno
+  //  o la stagione del giorno, scambi spenti e tempi più corti (partita veloce, circa 8 minuti). I nomi di chi cerca passano da un filtro.
   //  Senza rete (la bacheca non risponde in 7 s): la partita coi Bot sul telefono.
   // =========================================================
-  var CANALE_TROVA = "astafanta-oggi";
+  // 📅 (28 dic 2026, il proprietario: «quando clicchi trova la partita scegli l'anno che vuoi giocare… scegli se quest'anno o il 2018 e basta», e poi:
+  // «ogni giorno facciamo un anno diverso, così diamo un motivo alla gente per aprire l'app») LE STAGIONI DI «TROVA LA PARTITA»: quest'anno (null) e LA
+  // STAGIONE DEL GIORNO, uguale per tutti: il calendario è in js/cuore/stagione-giorno.js. Ogni stagione ha la SUA bacheca: chi cerca un anno trova solo
+  // chi cerca lo stesso. Quella di oggi si chiama come prima (chi ha ancora l'app vecchia continua a trovarsi con gli altri)
+  function stagGiorno() { var C = window.SGCuore, s = null; try { s = C && C.stagioneGiorno ? C.stagioneGiorno.oggi() : null; } catch (e) {} return s && STAGIONI[s] ? s : null; }
+  function domaniCambia() { var C = window.SGCuore; try { return C.stagioneGiorno.domani() !== C.stagioneGiorno.oggi(); } catch (e) { return false; } }
+  function anniTrova() { if (soloOggi()) return [null]; if (window.__tpAnniProva) return window.__tpAnniProva; var s = stagGiorno(); return s ? [null, s] : [null]; }   // (__tpAnniProva: solo per le foto delle prove)
+  function annoTrova(s) { return s && STAGIONI[s] && !soloOggi() ? s : null; }   // (anche quella di ieri: chi cercava a mezzanotte finisce con la sua)
+  function ancoraTrova(t, s) { if (s && s !== stagGiorno()) return scegliTrova(t); trovaFanta(t, 0, s); }   // «Un'altra partita»: nella stessa stagione; se intanto è passata la mezzanotte si sceglie di nuovo
+  function canaleTrova(s) { return "astafanta-" + (s && STAGIONI[s] ? s : "oggi"); }
   // ⏱️ dal tocco all'asta sono circa 28 s (quasi 3 di ricerca + 25 di tavolo): VOLUTI, non si accorciano (21 dic 2026 sera, il proprietario: «per cercare di
   // far trovare più giocatori possibili rimane più tempo in attesa»)
   var TROVA_ATTESA = 25000, TROVA_SUBITO = 10000, TROVA_POSTO_BOT = 120000, TROVA_LEGGO = 2600;
@@ -16714,7 +16733,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   }
   function salvaRientro(codice, st, io) {   // (st: la foto o lo stato: sessione, giocatori, amichevole)
     var C = window.SGCuore, cod = String(codice || "").toUpperCase(); if (!/^[A-Z0-9]{4,8}$/.test(cod)) return;
-    try { localStorage.setItem(K_TAV, JSON.stringify({ c: cod, s: st.sessione || null, n: (st.giocatori || []).length, t: Date.now() })); } catch (e) {}
+    try { localStorage.setItem(K_TAV, JSON.stringify({ c: cod, s: st.sessione || null, g: st.stagione || null, n: (st.giocatori || []).length, t: Date.now() })); } catch (e) {}
     try { if (io && window.SGNet && SGNet.ricordaId) SGNet.ricordaId(cod, io); } catch (e) {}   // (chi teneva il tavolo rientra col suo posto)
     try { if (st.sessione && C && C.allenatori && C.allenatori.sospesa) C.allenatori.sospesa({ gioco: "astafanta", id: st.sessione, posti: (st.giocatori || []).length }); } catch (e) {}   // (se sparisco e non torno: ultimo, alla prossima apertura)
     try { if (C && C.ricordaStanza) { C.ricordaStanza({ gioco: "astafanta", stanza: cod }); C.segnaLinkSessione({ gioco: "astafanta", stanza: cod }); } } catch (e) {}
@@ -16731,11 +16750,11 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     dimenticaRientro(codice); numeriTrova("tp_rientro_tardi");
     var s = t.schermata({ chiara: true, icona: "🏁", titolo: "La partita è finita" });
     s._contenuto.appendChild(t.el("p", { text: "È finita mentre eri via" + (o ? ": per te conta come ultimo posto." : "."), style: "font-size:1.05rem;line-height:1.5" }));
-    s._piede.appendChild(t.el("button", { class: "btn btn-primario", text: "🔎 Trova un'altra partita", onclick: function () { trovaFanta(t, 0); } }));
+    s._piede.appendChild(t.el("button", { class: "btn btn-primario", text: "🔎 Trova un'altra partita", onclick: function () { ancoraTrova(t, o && o.g); } }));
     s._piede.appendChild(t.el("button", { class: "btn btn-fantasma", text: "🏠 Torna all'inizio", onclick: t.esci }));
     t.mostra(s);
   }
-  function regoleTrova(im) { return Object.assign({}, im || {}, { formato: "fanta", modo: "trova", stagione: null, scambi: false, giornata: true, giornate: 1, compra: "normale" }); }
+  function regoleTrova(im, stag) { return Object.assign({}, im || {}, { formato: "fanta", modo: "trova", stagione: stag || null, scambi: false, giornata: true, giornate: 1, compra: "normale" }); }
   // 👥 I PERSONAGGI DI «TROVA LA PARTITA» (19 dic 2026, il proprietario: «col fatto che pensavo che questo Tommy75 fosse un giocatore
   // online… ero molto più felice di fare l'asta»; «facciamo dei bot che giocano solo a determinate ore e ne facciamo tanti… 50 nomi inventati,
   // che chiaramente subentrano solo nel momento in cui non ci sono persone vere»). 50 personaggi FISSI, uguali su tutti i telefoni: nome,
@@ -16865,16 +16884,45 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     return String(a.s || "") <= String(b.s || "") ? a : b;
   }
 
+  // 📅 LA SCELTA DELLA STAGIONE (vedi anniTrova): un riquadro per anno coi suoi tre campioni (le stesse foto delle regole); quest'anno è il primo, col
+  // bordo lampone. Un tocco solo: si cerca subito. Con una stagione sola la scelta non c'è. Se la schermata resta aperta a mezzanotte (o l'ora del sito
+  // dice che il telefono ha la data sbagliata) cambia solo il riquadro della stagione del giorno
+  function scegliTrova(t) {
+    var el = t.el, anni = anniTrova(); if (anni.length < 2) return trovaFanta(t);
+    var s = t.schermata({ chiara: true, indietro: t.esci }), fatto = false;
+    s.classList.add("tp-attesa", "tp-scelta"); sfondoTrova(s);
+    function riquadro(a, i) {
+      var k = a || "oggi", foto = el("span", { class: "tp-anno-foto" }), giorno = a && a === stagGiorno();
+      fotoAnnata(k, function (ok) { if (ok) { var im = ANNATE_FOTO[k].im.cloneNode(); im.alt = ""; foto.appendChild(im); } });
+      return el("button", { class: "tp-anno" + (i ? "" : " base"), type: "button", onclick: function () { if (fatto) return; fatto = true; smetti(); vibra(15); trovaFanta(t, 0, a); } }, [
+        giorno ? el("span", { class: "tp-anno-giorno", text: "La stagione del giorno" + (domaniCambia() ? " · domani un'altra" : "") }) : null,
+        foto, el("span", { class: "tp-anno-dice" }, [ el("b", { text: a ? "Serie A " + a : "Quest'anno" }), el("span", { text: a ? ANNATE[k][0] : "La Serie A di oggi" }) ]) ].filter(Boolean));
+    }
+    var griglia = el("div", { class: "tp-anni" + (anni.length > 3 ? " tanti" : "") }, anni.map(riquadro)), firma = firmaG(), iv = null;
+    function firmaG() { return stagGiorno() + "|" + domaniCambia(); }
+    function smetti() { clearInterval(iv); }
+    function controlla() {
+      if (fatto || !document.body.contains(s)) return smetti();
+      var f = firmaG(); if (f === firma || window.__tpAnniProva) return; firma = f; anni = anniTrova();
+      if (anni[1] && griglia.children[1]) griglia.replaceChild(riquadro(anni[1], 1), griglia.children[1]);
+    }
+    s._contenuto.appendChild(el("div", { class: "tp-box" }, [
+      el("div", { class: "tp-testa" }, [ el("b", { text: "🔎 Trova la partita" }), el("small", { text: "Che stagione giochi?" }) ]), griglia ]));
+    t.mostra(s);
+    iv = setInterval(controlla, 1000); try { window.SGCuore.stagioneGiorno.sicura(controlla); } catch (e) {}
+  }
   // la ricerca: T = { tent: quante volte ho già provato a entrare (un tavolo pieno o sparito: si ricomincia, al massimo 3 volte) }
-  function trovaFanta(t, tent) {
+  // stag: la stagione che cerco (null = quest'anno); «Un'altra partita» e le ricerche dopo restano nella stessa
+  function trovaFanta(t, tent, stag) {
     pulisciCache();
-    tent = tent || 0;
-    t.impostazioni = regoleTrova(t.impostazioni);
+    tent = tent || 0; stag = annoTrova(stag);
+    t.impostazioni = regoleTrova(t.impostazioni, stag);
+    if (stag) caricaStagione(stag);   // (i dati di quell'anno arrivano mentre si cerca)
     var T = { tent: tent, finito: false, B: null, annunci: {}, tP: 0, tDec: null };
     if (!tent) { numeriTrova("tp_cerca"); numeriTrova("tp_utenti", true); }
     if (CPG) CPG.aggiornaPresi();   // 👥 (i nomi già di una persona: quei personaggi non si siedono)
     function esci() { if (T.finito) return; T.finito = true; clearTimeout(T.tDec); if (T.B) T.B.chiudi(false); numeriTrova("tp_annulla"); t.esci(); }
-    vistaTrova(t, { cerca: true, onEsci: esci, k: "cerca" });
+    vistaTrova(t, { cerca: true, onEsci: esci, k: "cerca", stag: stag });
     if (!(window.SGNet && SGNet.disponibile && SGNet.disponibile() && SGNet.bacheca) || tent >= 3) return trovaCoiBot(t, T);
     function decidi() {
       if (T.finito) return;
@@ -16886,10 +16934,10 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       lib.sort(function (a, b) { return ((+b.n || 0) - (+a.n || 0)) || ((+a.nato || 0) - (+b.nato || 0)); });
       var scelta = lib[0] || dopo[0] || null;
       T.finito = true; clearTimeout(T.tDec); if (T.B) T.B.chiudi(false);
-      if (scelta) return conStagione(t, null, function () { ospiteAsta(t, scelta.x, { trova: 1, tent: tent }); });
-      conStagione(t, null, function () { hostFanta(t, false, { tent: tent }); });
+      if (scelta) return conStagione(t, stag, function () { ospiteAsta(t, scelta.x, { trova: 1, tent: tent, stag: stag }); });
+      conStagione(t, stag, function () { hostFanta(t, false, { tent: tent, stag: stag }); });
     }
-    T.B = SGNet.bacheca(CANALE_TROVA, {
+    T.B = SGNet.bacheca(canaleTrova(stag), {
       onPronta: function () { if (T.finito) return; T.tP = Date.now(); T.tDec = setTimeout(decidi, TROVA_LEGGO); },
       onAnnuncio: function (chi, m, trat) {
         if (T.finito) return;
@@ -16906,10 +16954,10 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   function trovaCoiBot(t, T) {
     if (T) { T.finito = true; clearTimeout(T.tDec); try { if (T.B) T.B.chiudi(false); } catch (e) {} }
     numeriTrova("tp_senza_rete");
-    vistaTrova(t, { cerca: true, nota: "📶 Non riesco a cercare adesso: giochi coi Bot", k: "senza", onEsci: t.esci });
+    vistaTrova(t, { cerca: true, nota: "📶 Non riesco a cercare adesso: giochi coi Bot", k: "senza", onEsci: t.esci, stag: stagioneDi(t.impostazioni) });
     setTimeout(function () {
       t.impostazioni = Object.assign({}, t.impostazioni, { modo: "bot" });
-      conStagione(t, null, function () { hostFanta(t, true); });
+      conStagione(t, stagioneDi(t.impostazioni), function () { hostFanta(t, true); });
     }, 1800);
   }
   // la schermata dell'attesa (la stessa per chi cerca, per chi tiene il tavolo e per chi è entrato): i posti che si riempiono, il conto
@@ -16944,7 +16992,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       }
       VT.nota = el("p", { class: "tp-nota" });
       s._contenuto.appendChild(el("div", { class: "tp-box" }, [
-        el("div", { class: "tp-testa" }, [ el("b", { text: "🔎 Trova la partita" }), el("small", { text: "Mini Asta del Fanta · Serie A di oggi" }) ]),
+        el("div", { class: "tp-testa" }, [ el("b", { text: "🔎 Trova la partita" }), VT.anno = el("small") ]),
         VT.orol, VT.griglia,
         el("div", { class: "tp-sotto" }, [ VT.nota, el("p", { class: "tp-come", text: "20 crediti, 5 calciatori veri di Serie A: rilancia o passa. Poi si gioca la giornata e vince chi fa più fantapunti." }) ]) ]));
       // (21 dic 2026, il proprietario: «il parti subito non deve esistere, tanto alla fine sono solo 20 secondi di attesa»: si aspetta sempre il conto intero)
@@ -16952,6 +17000,8 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       VT.iv = setInterval(function () { if (!VT || !document.body.contains(VT.s)) { if (VT) clearInterval(VT.iv); return; } segnaConta(); }, 250);
     }
     VT.d = d;
+    var txA = "Mini Asta del Fanta · " + (d.stag ? nomeStagione(d.stag) : "Serie A di oggi"); if (VT.anno.textContent !== txA) VT.anno.textContent = txA;   // 📅 (in che stagione sto entrando)
+    VT.anno.classList.toggle("anno", !!d.stag);
     if (d.resta != null) { VT.fine = Date.now() + d.resta; VT.tot = Math.max(VT.tot, d.resta, TROVA_ATTESA); } else VT.fine = 0;
     VT.orol.classList.toggle("cerca", !VT.fine);
     VT.titolo.textContent = d.cerca ? "Cerco una partita…" : "Si parte tra";
@@ -16996,7 +17046,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     if (sfondoTrovaC === true) { s.classList.add("tp-con-sfondo"); return; }
     if (sfondoTrovaC === false) return;
     sfondoTrovaC = "prova"; var im = new Image();
-    im.onload = function () { sfondoTrovaC = true; if (VT && VT.s && document.body.contains(VT.s)) VT.s.classList.add("tp-con-sfondo"); };
+    im.onload = function () { sfondoTrovaC = true; [].forEach.call(document.querySelectorAll(".schermata.tp-attesa"), function (x) { x.classList.add("tp-con-sfondo"); }); };
     im.onerror = function () { sfondoTrovaC = false; };
     im.src = SFONDO_TROVA;
   }
@@ -17032,7 +17082,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   }
   function attesaTrova(t, vm, cb) {
     var tr = vm.trova || {};
-    vistaTrova(t, { k: "t|" + (vm.codice || ""), p: tr.p || TROVA_POSTI, resta: tr.resta,
+    vistaTrova(t, { stag: stagioneDi(vm), k: "t|" + (vm.codice || ""), p: tr.p || TROVA_POSTI, resta: tr.resta,
       posti: (vm.giocatori || []).map(function (g) { return { nome: g.nome, omino: g.omino || null, tu: g.id === cb.myId, al: g.al, id: g.id }; }),
       nota: vm.trovaVai ? "Ho trovato un tavolo con più gente: ci andiamo" : "", onEsci: function () { cb.onEsci(); } });
   }
@@ -17059,10 +17109,10 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     // la partita di prima (t.ripresa): stesse rose, stessi crediti, stesso mazzo (vedi riprendi)
     var R0 = prendiRipresa(t, "fanta"), ripresa = !!R0, attesi = {}, tAttesi = null;
     st.frasiOn = botFantaOn() || TRV ? 1 : 0;   // 💬 (le frasi da asta: per ora con l'interruttore dei Bot)
-    if (TRV && !TRV.ripreso) {   // 🔎 il tavolo di «Trova la partita»: Serie A di oggi, niente scambi, tempi corti; il mio nome passa dal filtro
+    if (TRV && !TRV.ripreso) {   // 🔎 il tavolo di «Trova la partita»: la stagione scelta, niente scambi, tempi corti; il mio nome passa dal filtro
       var oraT = Date.now();
       st.trova = { p: TROVA_POSTI, nato: oraT, fine: oraT + TROVA_ATTESA, subito: oraT + TROVA_SUBITO };
-      st.stagione = null; st.scambiOn = false; st.compra = "normale"; st.giornata = true; st.giornate = 1;
+      st.stagione = TRV.stag || null; st.scambiOn = false; st.compra = "normale"; st.giornata = true; st.giornate = 1;
       st.giocatori[0].nome = nomePulito(st.giocatori[0].nome, Math.random, []); st.giocatori[0].al = gradoMio();
     }
     if (!soloBot && st.giocatori[0].al == null) st.giocatori[0].al = gradoMio();   // 🏆 il mio gradino, sotto il mio nome in saletta
@@ -17581,7 +17631,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     function chiudiAnn() { clearInterval(ANN.iv); ANN.iv = null; if (ANN.B) { ANN.B.chiudi(); ANN.B = null; } }
     function apriBacheca() {
       if (ANN.B || ANN.perso || !window.SGNet || !SGNet.bacheca || !st.codice || st.codice === "…") return;
-      ANN.B = SGNet.bacheca(CANALE_TROVA, {
+      ANN.B = SGNet.bacheca(canaleTrova(st.stagione), {
         onAnnuncio: function (chi, m, trat) {
           if (chi === ANN.id) return;
           if (!m) { delete ANN.altri[chi]; return; }
@@ -17609,7 +17659,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       setTimeout(function () {
         if (st.morto || cb._uscito) return;
         st.morto = true; cb._uscito = true; TM.smetti(); clearTimeout(ANN.tParti); clearTimeout(ANN.tSub); fermaSiede(); chiudiAnn(); fermaTutto(); rete.chiudi();
-        ospiteAsta(t, meglio.x, { trova: 1, tent: (TRV && TRV.tent) || 0 });
+        ospiteAsta(t, meglio.x, { trova: 1, tent: (TRV && TRV.tent) || 0, stag: st.stagione || null });
       }, 1500);
     }
     function arrivaTrova(id, m) {
@@ -17722,7 +17772,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         if (window.__botLog) { window.__stFanta = st; window.__vmFanta = function () { return vmFanta(st); }; }
         numeriTrova("tp_gruppo"); apriBacheca(); bd();
       },
-      onAncora: function () { numeriTrova("tp_altra"); cb.onEsci(function () { trovaFanta(t); }); },   // 🔎 «Un'altra partita»: si esce e si cerca di nuovo
+      onAncora: function () { numeriTrova("tp_altra"); cb.onEsci(function () { ancoraTrova(t, st.stagione); }); },   // 🔎 «Un'altra partita»: si esce e si cerca di nuovo
       onBot: function (piu) {   // 🤖 (in saletta, solo con l'interruttore) aggiungo o tolgo un Bot: a giro 1 difficile, 1 medio, 1 facile
         if (st.iniziata || !botFantaOn()) return;
         var nb = st.giocatori.filter(function (g) { return g.bot; }).length;

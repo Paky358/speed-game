@@ -530,6 +530,11 @@ window.NOMI_NUOVI = { "Scarabocchio": "Disegna e Indovina", "L'Impostore": "L'In
   "Drop 4": "Quattro in Fila", "Calcio Biliardo": "Calcio a Dischi", "Da dove viene?": "Indovina il Paese", "Sì... però": "Una Vita Perfetta… Quasi", "Horto Muso": "Al Galoppo!",
   "La Ruota della Fortuna": "La Ruota Fortunata", "Il Prezzo è Giusto!": "Indovina il prezzo", "Il Prezzo è Giusto": "Indovina il prezzo", "Mini Asta Fantacalcio": "Mini Asta del Fanta", "Glow Hockey": "Air Hockey" };
 window.nomeOra = n => (typeof n === "string" && window.NOMI_NUOVI[n]) || n;
+// 📅 (28 dic 2026) dopo «🔎 Trova la partita» si sceglie la stagione: anno = "2018-19" o niente (quest'anno, il primo riquadro)
+window.scegliAnno = async function (w, anno) {
+  const b = await aspetta(() => { const l = [...w.document.querySelectorAll(".tp-anno")]; return anno ? l.find(x => x.textContent.includes(anno)) : l[0]; }, 8000);
+  if (!b) throw new Error("non trovo la scelta della stagione" + (anno ? " " + anno : "")); b.click(); return b;
+};
 // l'host apre una stanza online di un gioco (nome come nella tessera, es. "Tris"): restituisce il codice
 window.apriStanza = async function (w, nomeGioco) {
   nomeGioco = nomeOra(nomeGioco);

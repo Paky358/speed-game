@@ -112,10 +112,10 @@
     await W.dorme(1200); await foto("Paky", ST + "-podio-bot"); err();
     return ST + " coi Bot fino al podio («" + A.T(P).replace(/\s+/g, " ").slice(0, 160) + "»)";
   } });
-  COPIONE.aggiungi("si4", { nome: "«Trova la partita» con la regola ricordata di un anno passato: sempre quest'anno, coi personaggi, fino al podio", fai: async function () {
+  COPIONE.aggiungi("si4", { nome: "«Trova la partita» con la regola ricordata di un anno passato: toccando «Quest'anno» si gioca quest'anno, coi personaggi, fino al podio", fai: async function () {
     var P = await W.apriTel("Paky", { x: 0, pa: true, prima: function (w) { w.__imp = { formato: "fanta", stagione: "2015-16" }; w.__trovaProva = 1; } });
     var t = await W.aspetta(function () { return A.tessera(P, "Mini Asta Fantacalcio"); }, 20000); t.click(); await W.dorme(800);
-    if (!await W.aspetta(function () { return W.clicca(P, /Trova la partita/, ".modo-grande"); }, 15000)) no("manca «Trova la partita»");
+    if (!await W.aspetta(function () { return W.clicca(P, /Trova la partita/, ".modo-grande"); }, 15000)) no("manca «Trova la partita»"); await W.scegliAnno(P);
     await fino("in «Trova la partita» l'asta non parte («" + A.T(P).slice(0, 150) + "»)", function () { return q(P, ".st-stadio"); }, 150000, function () { W.clicca(P, /Comincia subito|Si parte|Comincia/); });
     await W.dorme(1500); if (q(P, ".as-stagione")) no("in «Trova la partita» è uscito un anno passato");
     await fino("l'asta di «Trova» non finisce", function () { return q(P, ".st-rivela") || q(P, ".st-bar-vel") || quante(P); }, 900000, function () { var b = bott(P, ".st-piede .btn", /Lo prendo a/); if (b && Math.random() < 0.3) b.click(); });
