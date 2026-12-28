@@ -1147,7 +1147,22 @@
     var pp = vm.premio && vm.premio.pub && vm.premio.pub.prod;
     if (pp) (Array.isArray(pp) ? pp : [pp]).forEach(function (x) { Z().precarica(x, 500); Z().precarica(x, 330); });
   }
+  // 📊 (28 dic 2026) i conti anonimi: a quale giro si arriva (finito = la classifica dopo l'Offerta e il gioco a premi; «rip» = quella di una partita
+  // ripresa a metà giro, non conta), a quale oggetto nella partita a soli oggetti, la Ruota e la Vetrina finali, e di ogni gioco a premi
+  // chi lo comincia («pi…») e chi ne vede il risultato («pf…»): la differenza è chi si è fermato lì
+  function contaPunto(vm, cb) {
+    try {
+      if (!cb.locale && idxDi(vm, cb.myId) < 0) return;   // (chi guarda soltanto non gioca)
+      var C = window.SGCuore, f = vm.fase, s = vm.sotto;
+      if (vm.formato === "solo") { if (f === "offerta" && s === "rivela") C.numeriPunto("prezzo", "og" + vm.iOff); }
+      else if (f === "punti" && !vm.rip) C.numeriManche("prezzo", vm.iOff);
+      if (f === "ruota" && vm.nRuota === vm.ruoteTot) C.numeriPunto("prezzo", "ruota");
+      if (f === "vetrina") C.numeriPunto("prezzo", "vetrina");
+      if (f === "premio" && vm.premio) C.numeriPunto("prezzo", (s === "riv" ? "pf" : "pi") + vm.premio.tipo);
+    } catch (e) {}
+  }
   function disegnaVM(t, vm, cb) {
+    if (vm.fase !== "lobby") contaPunto(vm, cb);
     Z().stile();
     if (vm.fase === "lobby") { if (R) { try { R.pan.giu(); } catch (e) {} } R = null; return lobbyP(t, vm, cb); }
     if (!R || R.t !== t) R = nuovaRegia(t, vm, cb);

@@ -682,6 +682,39 @@
       b.appendChild(fk.length ? tabella(null, fk.map(function (x) { return { c: [nomeFonte(x), f[x] * k] }; })) : spiega("Ancora nessuno."));
       if (pk.length) { b.appendChild(sotto("Le nostre pagine lette da chi cerca su Google")); b.appendChild(tabella(null, pk.map(function (x) { return { c: ["«" + x.replace(/_/g, "-") + "»", pg[x] * k] }; }))); }
     }
+    // 🎡 (28 dic 2026) fin dove arrivano, nei giochi che lo contano (cuore.numeriManche e cuore.numeriPunto). dal = il primo giorno intero contato:
+    // «Cominciano» e «Arrivano alla classifica» si sommano solo da lì, se no le percentuali sarebbero false
+    var FINDOVE = {
+      ruota: { dal: "2026-12-26", passi: [["m1", "Finiscono la manche 1"], ["m2", "Finiscono la manche 2"], ["m3", "Finiscono la manche 3"], ["m4", "Finiscono la manche 4"], ["m5", "Arrivano alla quinta o più in là"]] },
+      prezzo: { dal: "2026-12-29", passi: [["m1", "Finiscono il giro 1"], ["m2", "Finiscono il giro 2"], ["m3", "Finiscono il giro 3"], ["m4", "Finiscono il giro 4"], ["ruota", "Arrivano alla Ruota finale"], ["vetrina", "Arrivano alla Vetrina finale"]],
+        nota: "Un giro è un'offerta con il suo gioco a premi: la partita veloce ne ha 2, la puntata 3, la serata lunga 4.",
+        premi: { piuomeno: "Più o meno", alpinista: "L'Alpinista", ordine: "Mettili in ordine", troppo: "È troppo!", plinko: "La Cascata", spesa: "La Spesa", cassaforte: "La Cassaforte", dadi: "Il Gioco dei Dadi", mirino: "Il Mirino", prova5: "La Prova del 5", togli: "Togli la cifra" } },
+      timeline: { dal: "2026-12-29", passi: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return ["m" + n, n < 10 ? "Giocano la carta " + n : "Giocano la carta 10 o più in là"]; }),
+        nota: "Di solito le carte sono 5 a testa." }
+    };
+    function contiFinDove(P) {
+      return Object.keys(FINDOVE).map(function (id) {
+        var pv = U.prova(), F = FINDOVE[id], l = P.giorni.filter(function (g) { return g >= ((pv && pv.dal) || F.dal); }), G = contiGiochi(somme(l)).G[id] || {};
+        return { id: id, F: F, v: function (p) { return p === "c" || p === "f" ? G[p] || 0 : MODI.reduce(function (t, m) { return t + (G[m[0] + p] || 0); }, 0); }, tutti: Object.keys(G) };
+      });
+    }
+    function finDove(b, P) {
+      b.appendChild(spiega("Di chi comincia, quanti arrivano a ogni punto della partita: dove il numero cala di più, lì se ne vanno. Persone, una volta al giorno a testa."));
+      contiFinDove(P).forEach(function (x) {
+        var c = x.v("c"), riga = function (p) { var n = x.v(p[0]); return { c: [p[1], [num(n), perc(n, c)]] }; };
+        b.appendChild(sotto(nomeGioco(x.id)));
+        if (P.giorni[0] < x.F.dal) b.appendChild(spiega("Si conta dal " + dataCorta(x.F.dal) + "."));
+        if (!c) return b.appendChild(spiega("Ancora nessuno."));
+        b.appendChild(tabella(null, [ { c: ["Cominciano", num(c)] } ].concat(x.F.passi.filter(function (p) { return x.v(p[0]); }).map(riga), [ riga(["f", "Arrivano alla classifica finale"]) ])));
+        if (x.F.nota) b.appendChild(spiega(x.F.nota));
+        if (!x.F.premi) return;
+        var og = {}; x.tutti.forEach(function (y) { var r = /^[otlb]og(\d+)$/.exec(y); if (r) og[r[1]] = 1; });
+        og = Object.keys(og).map(Number).sort(function (p, q) { return p - q; });
+        if (og.length) { b.appendChild(sotto("Partite a soli oggetti: a quale arrivano")); b.appendChild(tabella(null, og.map(function (n) { return { c: ["Oggetto " + n, num(x.v("og" + n))] }; }))); }
+        var pr = Object.keys(x.F.premi).map(function (t) { var i = x.v("pi" + t), f = Math.min(i, x.v("pf" + t)); return { i: i, via: i - f, c: [x.F.premi[t], i, i - f] }; }).filter(function (r) { return r.i; }).sort(function (p, q) { return q.via - p.via || q.i - p.i; });
+        if (pr.length) { b.appendChild(sotto("In quale gioco a premi si fermano")); b.appendChild(tabella(["Gioco a premi", "Cominciano", "Si fermano lì"], pr)); }
+      });
+    }
     function conCosa(b, m) {
       var tel = (m.d_t || 0) * k, pc = (m.d_c || 0) * k, inst = (m.d_i || 0) * k, t = tel + pc;
       b.appendChild(spiega("Una volta al giorno a testa, dal 27 dicembre. «App installata»: l'hanno messa tra le app del telefono o del computer."));
@@ -696,6 +729,7 @@
       d.appendChild(sezione("imbuto", "Chi arriva e chi resta", I.n ? num(I.n) + " nuovi → " + num(I.p) + (I.p === 1 ? " profilo" : " profili") : "", function (b, r) { imbuto(b, r, P); }));
       d.appendChild(sezione("tornano", "Chi torna, per provenienza", "", tornano));
       d.appendChild(sezione("link", "Link per link", num(tot(P.giorni, campo("n"))) + " arrivi", function (b) { linkPerLink(b, X); }));
+      d.appendChild(sezione("findove", "Fin dove arrivano nelle partite", "Ruota, Prezzo, Linea del Tempo", function (b) { finDove(b, P); }));
       d.appendChild(sezione("quando", "Con cosa e con chi giocano", "", function (b) { conCosa(b, m); }));
       var tp = {};
       Object.keys(X.tp || {}).forEach(function (x) { tp[x] = (tp[x] || 0) + X.tp[x]; });
