@@ -1,7 +1,7 @@
 // 🛡️ GLI SCUDETTI DELLE SQUADRE (28 nov 2026, nell'album della Mini Asta dalla novità v463; forma A scelta dal proprietario; il proprietario: quelli di prima «sono proprio a
 // livello 0… colori un po' più seri», gli piace lo scudo col bordo d'oro lucido e dentro il segno della squadra).
 // Disegni NOSTRI: la forma dello scudo, l'oro e le luci sono nostre (stile Notte vivace); dentro solo il SEGNO della squadra coi suoi
-// colori (righe, croce, V, punta, onda, metà e metà): niente stemmi veri, niente lettere, niente animali, niente scritte dei club,
+// colori (righe, croce, V, punta, onda, metà e metà): niente stemmi veri (dal 28 dic 2026 quelli veri ci sono, dietro STEMMI_VERI di js/games/asta.js: questi restano quando è spento), niente lettere, niente animali, niente scritte dei club,
 // niente maglie. SVG piccoli fatti dal codice: window.SG_SCUDETTI.svg(squadra, { forma: "A"|"B", bordo: "argento"|"oro" }) → testo svg
 // (viewBox 100×116). Il bordo (il proprietario, 28 nov 2026): «le facciamo tutte con il bordo argento… la squadra che completi ha il bordo oro».
 (function () {
