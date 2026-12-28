@@ -427,7 +427,7 @@
   // tb8: «riprendi la partita» dopo aver ricaricato la pagina a metà (anche con la pedina che cammina)
   COPIONE.aggiungi("tb8", { nome: NOME + ": ricarico la pagina a metà e riprendo la partita", fai: async function () {
     var P = await X.apri(3), A = P.__tabellone;
-    for (var i = 0; i < 4; i++) { A.vai(20 + i * 2); await W.dorme(150); A.fai({ t: "beve", id: X.S(P).players[i % 3].id, n: 1 }); P.document.querySelector(".tabellone-avanti").click(); await W.dorme(150); }
+    for (var i = 0; i < 4; i++) { A.vai([10, 22, 50, 60][i]); await W.dorme(150); A.fai({ t: "beve", id: X.S(P).players[i % 3].id, n: 1 }); P.document.querySelector(".tabellone-avanti").click(); await W.dorme(150); }
     P.document.querySelector(".tabellone-tira").click(); await W.dorme(250);   // ricarico mentre la pedina cammina
     var prima = JSON.parse(P.localStorage.getItem("sg-tabellone-partita"));
     clearInterval(W.__autoConferma); W.__autoConferma = null; W.__siFermo = true;   // (i telefoni finti premono da soli i tasti rossi: «Riprendi» lo tocca la prova)
