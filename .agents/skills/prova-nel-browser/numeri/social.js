@@ -1,5 +1,6 @@
 // 📣 I NOSTRI SOCIAL nella testata della prima schermata (28 dic 2026): caricare prima numeri/prove.js.
 // so1: le foto e le misure a 320, 360, 412 e sul computer, app installata e no (W.__pfOpz = { tag: "prima" } = solo foto, senza controlli).
+// so3: l'ospite che ha già giocato, dal browser.
 // so2: i tocchi contati, i collegamenti giusti, le Speed Coins restano nel Profilo, la ruota del giorno si apre, la pagina Numeri.
 (function () {
   "use strict";
@@ -18,27 +19,44 @@
 
   COPIONE.aggiungi("so1", { nome: "I segni dei social nella testata: misure e foto", fai: async function () {
     var tag = (W.__pfOpz || {}).tag || "dopo", righe = [], male = [];
-    var giri = [[320, 640, 1], [360, 740, 1], [412, 915, 1], [1366, 768, 1], [360, 740, 0], [1366, 768, 0], [1920, 1080, 0]];
+    var B = (W.__pfOpz || {}).basso;   // (basso = la prova con «Installa l'app» fisso sopra il menu, solo per le foto)
+    var giri = B ? [[320, 640, 0], [360, 740, 0], [412, 915, 0]] : [[320, 640, 0], [360, 740, 0], [412, 915, 0], [600, 900, 0], [1366, 768, 0], [320, 640, 1], [360, 740, 1], [412, 915, 1], [1366, 768, 1]];
+    if (B) tag = "basso";
     for (var i = 0; i < giri.length; i++) {
       var L = giri[i][0], Al = giri[i][1], app = giri[i][2], nome = "So" + L + (app ? "a" : "b"), w = await home(nome, app, L, Al), d = w.document;
+      if (B) { var st = d.createElement("style"); st.textContent = ".oro.home.home-menu-sotto .ms-installa{ position:fixed; z-index:39; left:12px; right:12px; bottom:78px; min-height:38px; background:#3a1230; }"; d.head.appendChild(st); await W.dorme(200); }
       await W.scatta(nome, "home-" + tag + "-" + L + (app ? "-app" : "-browser"));
       var h = d.querySelector(".home-titolo"), hero = d.querySelector(".home-hero"), so = [].slice.call(d.querySelectorAll(".ms-social a")), ins = d.querySelector(".ms-installa"), r = h.getBoundingClientRect();
-      var p = [], attesi = app || L > 900 ? 3 : 0;
+      var p = [], attesi = 3, tes = d.querySelector(".griglia-giochi .tessera");
       if (tag === "dopo") {
         if (so.length !== attesi) p.push("segni " + so.length + " invece di " + attesi);
         if (!!ins === !!app) p.push("tasto Installa sbagliato");
         if (d.querySelector(".ms-monete")) p.push("c'è ancora la pillola");
         so.forEach(function (a) { var b = a.getBoundingClientRect(); if (b.width < 42 || b.height < 44) p.push("area " + b.width + "x" + b.height); if (b.left < r.right - 1) p.push("tocca il titolo"); if (b.right > w.innerWidth) p.push("esce dallo schermo"); if (w.getComputedStyle(a).color !== "rgb(255, 92, 138)") p.push("colore " + w.getComputedStyle(a).color); });
-        if (ins && so.length && so[2].getBoundingClientRect().right > ins.getBoundingClientRect().left) p.push("i segni toccano Installa");
+        if (ins && so.length) { var bi = ins.getBoundingClientRect(), bs = so[2].getBoundingClientRect(), sotto1 = bi.top >= bs.bottom, accanto = bi.left >= bs.right; if (!sotto1 && !accanto) p.push("i segni toccano Installa"); if (sotto1 !== (L < 520)) p.push("Installa " + (sotto1 ? "sotto" : "accanto")); }
       }
       if (r.height > parseFloat(w.getComputedStyle(h).fontSize) * 2) p.push("titolo su due righe");
       if (d.scrollingElement.scrollWidth > w.innerWidth + 1 || hero.scrollWidth > hero.clientWidth + 11) p.push("scorre di lato");
-      righe.push(L + (app ? " app" : " browser") + ": " + so.length + " segni, titolo " + w.getComputedStyle(h).fontSize + ", testata alta " + Math.round(hero.getBoundingClientRect().height) + (p.length ? " ✗ " + p.join(", ") : ""));
+      righe.push(L + (app ? " app" : " browser") + ": " + so.length + " segni, titolo " + w.getComputedStyle(h).fontSize + ", testata alta " + Math.round(hero.getBoundingClientRect().height) + ", prime tessere a " + Math.round(tes.getBoundingClientRect().top) + (p.length ? " ✗ " + p.join(", ") : ""));
       if (p.length) male.push(righe[righe.length - 1]);
       var fr = document.getElementById("tel-" + nome); if (fr) fr.remove();
     }
     if (male.length && tag === "dopo") no(male.join(" · "));
     return righe.join(" · ");
+  } });
+
+  // so3: il caso più affollato: l'ospite dal browser che ha già giocato (segni, «Installa l'app» e «Salva il tuo profilo» insieme)
+  COPIONE.aggiungi("so3", { nome: "Ospite che ha già giocato, dal browser: testata, Installa e Salva il profilo", fai: async function () {
+    var mis = [[320, 640], [360, 740], [412, 915]], righe = [], male = [];
+    for (var i = 0; i < mis.length; i++) {
+      var nome = "Osp" + mis[i][0], w = await W.apriTel(nome, { x: 0, profilo: false }), d = w.document;
+      await W.aspetta(function () { return d.querySelector(".bp-gioca"); }, 10000); W.clicca(w, /Gioca/, ".bp-gioca"); await W.aspetta(function () { return d.querySelector(".home .home-titolo"); }, 10000);
+      W.misuraTel(nome, mis[i][0], mis[i][1], 0); w.SGCuore.totaliGiocato = function () { return { p: 3 }; }; w.SGCuore.schermataHome(); await W.dorme(900); w.scrollTo(0, 0); await W.dorme(200);
+      var av = d.querySelector(".osp-avviso"), ins = d.querySelector(".ms-installa"), t = d.querySelector(".griglia-giochi .tessera"); if (!av || !ins || d.querySelectorAll(".ms-social a").length !== 3) no(nome + ": manca qualcosa (avviso " + !!av + ", installa " + !!ins + ")");
+      if (av.getBoundingClientRect().top < ins.getBoundingClientRect().bottom) male.push(nome + " si toccano"); if (d.scrollingElement.scrollWidth > w.innerWidth + 1) male.push(nome + " scorre di lato");
+      righe.push(mis[i][0] + ": prime tessere a " + Math.round(t.getBoundingClientRect().top)); await W.scatta(nome, "ospite-" + mis[i][0]); var fr = document.getElementById("tel-" + nome); if (fr) fr.remove();
+    }
+    if (male.length) no(male.join(" · ")); return righe.join(" · ");
   } });
 
   COPIONE.aggiungi("so2", { nome: "I segni dei social: collegamenti, tocchi contati, monete nel Profilo, pagina Numeri", fai: async function () {

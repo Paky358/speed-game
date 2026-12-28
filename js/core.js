@@ -987,11 +987,11 @@
     if (HOME_MENU_SOTTO) {
       s.classList.add("home-menu-sotto");
       // 📲 chi non ha installato l'app vede in alto a destra «Installa l'app» al posto delle monete (31 ott 2026: in fondo alla pagina
-      //  nessuno lo trovava). Chi l'ha installata vede i segni dei nostri social (28 dic 2026, il proprietario: «in alto al posto
-      //  degli Speed Coins»; le monete restano nel Profilo). Sul computer c'è posto per tutti e due
+      //  nessuno lo trovava). I segni dei nostri social li vedono tutti (28 dic 2026, il proprietario: «in alto al posto degli Speed
+      //  Coins» e «anche per chi non ha ancora installato l'app»; le monete restano nel Profilo). Sul telefono «Installa l'app» passa
+      //  in una riga sottile sotto (css: .ms-destra), dove c'è posto sta accanto ai segni
       var bInst = giaApp ? null : el("button", { class: "ms-installa", onclick: installa }, [ el("span", { text: "📲 Installa l'app" }) ]);
-      if (!bInst) testaCorta = segniSocial();
-      else testaCorta = SG.computer() ? el("div", { class: "ms-destra" }, [segniSocial(), bInst]) : bInst;
+      testaCorta = el("div", { class: "ms-destra" }, [segniSocial(), bInst]);
       s._menu = "giochi";
     }
     s._contenuto.appendChild(el("div", { class: "home-hero" }, [
