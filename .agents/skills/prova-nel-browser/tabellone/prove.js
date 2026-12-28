@@ -164,7 +164,7 @@
       if (!await W.aspetta(function () { return X.S(P).fase === "casella" && X.carta(P); }, 20000)) no("turno " + (i + 1) + ": la casella non si apre (fase " + X.S(P).fase + ")");
       S = X.S(P); visti[S.cas.k] = 1;
       if (S.cas.k !== "zolla" && S.players[chi].pos - prima !== S.dado.v && S.players[chi].pos !== 69) no("la pedina non ha fatto " + S.dado.v + " passi");
-      var tes = P.document.querySelectorAll(".tabellone-tes"), tipoC = (P.SG_TABELLONE_MAZZI.amici.sfide[S.cas.k] || {}).tipo, dura = /penitenza|compagno|rima/.test(tipoC);
+      var tes = P.document.querySelectorAll(".tabellone-tes"), tipoC = (P.SG_TABELLONE_MAZZI.amici.sfide[S.cas.k] || P.SG_TABELLONE_MAZZI.amici.tolte[S.cas.k] || {}).tipo, dura = /penitenza|compagno|rima/.test(tipoC);
       if (dura ? tes.length : tes.length !== 4) no(dura ? "sulle penitenze che durano non deve esserci «Chi beve?»" : "in «Chi beve?» non ci sono tutti e 4");
       if (!dura) {
         var tot0 = S.players.reduce(function (a, p) { return a + p.shot; }, 0);
@@ -695,11 +695,12 @@
     // ricarica: i colori restano gli stessi
     var prima = [birre(0).join(), birre(1).join(), birre(3).join()].join("|");
     await W.dorme(500);
+    clearInterval(W.__autoConferma); W.__autoConferma = null; W.__siFermo = true;   // («Riprendi» lo tocca la prova, non il «sì» da solo)
     P = await W.ricarica("Paky");
     (await W.aspetta(function () { return tessera(P); }, 8000)).click();
     await X.gente(P, ["Paky", "Giulia", "Luca", "Marco"]);
     var rp = await W.aspetta(function () { return [].find.call(P.document.querySelectorAll(".conferma-sfondo button"), function (x) { return /Riprendi/.test(x.textContent) && !x.disabled; }); }, 5000);
-    if (!rp) no("non chiede di riprendere"); rp.click(); await W.dorme(400);
+    if (!rp) no("non chiede di riprendere"); rp.click(); await W.dorme(400); if (COPIONE.aiuti && COPIONE.aiuti.riprendiSiDaSolo) COPIONE.aiuti.riprendiSiDaSolo();
     A = P.__tabellone;
     var dopo = [birre(0).join(), birre(1).join(), birre(3).join()].join("|");
     if (dopo !== prima) no("dopo la ripresa i colori cambiano: " + prima + " → " + dopo);
@@ -1161,5 +1162,29 @@
     W.clicca(P, /Torna al tabellone/, ".tabellone-velo button"); await W.dorme(200); if (S.fase !== "tira") no("«Torna al tabellone» non torna");
     if (COPIONE.aiuti && COPIONE.aiuti.riprendiSiDaSolo) COPIONE.aiuti.riprendiSiDaSolo();
     errori(); return "conferma, poi vince chi è arrivato prima sulla stessa casella; si può tornare indietro";
+  } });
+
+  // tb26: La Mano de Dios (tre volte, fino al suo turno) e Zona Cesarini (una volta, la sfida di un altro vale doppio)
+  COPIONE.aggiungi("tb26", { nome: NOME + ": La Mano de Dios e Zona Cesarini", fai: async function () {
+    var P = await X.apri(4), A = P.__tabellone, S = X.S(P), p = S.players, C = P.SG_TABELLONE_MAZZI.amici.caselle, re = +Object.keys(C).filter(function (k) { return C[k] === "retegui"; })[0], cs = +Object.keys(C).filter(function (k) { return C[k] === "casa"; })[1];
+    C[5] = "mano"; C[25] = "cesarini";
+    function sh() { return p.map(function (x) { return x.shot; }).join(); }
+    A.vai(5); await W.dorme(250); if (!/La Mano de Dios/.test(await X.cartaTx(P))) no("la casella non si apre"); A.fai({ t: "avanti" });
+    A.vai(25); await W.dorme(200); A.fai({ t: "avanti" });   // Giulia si tiene la Cesarini
+    var r = P.document.querySelectorAll(".tabellone-riga"); if (!/✋×3/.test(r[0].textContent) || !/⏱️/.test(r[1].textContent)) no("mancano i segni sotto i nomi");
+    A.vai(re); await W.dorme(250);   // Luca: 4 shottini
+    [].find.call(r[0].querySelectorAll(".tabellone-segno"), function (x) { return /✋/.test(x.textContent); }).click(); await W.dorme(100);
+    [].find.call(P.document.querySelectorAll(".tabellone-menu.su .tabellone-voce"), function (x) { return x.textContent.indexOf(p[3].nome) >= 0; }).click();
+    if (sh() !== "0,0,0,1") no("Mano: " + sh());
+    var t = X.tasto(P, /beve 4/); t.click(); if (sh() !== "0,0,4,1") no("Re te gui: " + sh());
+    var ce = X.tasto(P, /Cesarini!/); if (!ce) no("manca il tasto di Giulia"); ce.click(); await W.dorme(100);
+    if (p[2].shot !== 8) no("raddoppio di quelli già segnati: " + sh());
+    A.fai({ t: "beve", id: p[2].id, n: 1 }); if (p[2].shot !== 10) no("dopo Cesarini un tocco deve valere 2: " + sh());
+    if (p[1].cesarini) no("la Cesarini non si è consumata"); if (X.tasto(P, /Cesarini!/)) no("il tasto c'è ancora");
+    A.fai({ t: "annulla" }); if (p[2].shot !== 8) no("annulla dopo il raddoppio: " + sh()); A.fai({ t: "avanti" });
+    var pr = p.map(function (x) { return x.shot; }); A.vai(cs); A.fai({ t: "preset", chi: "tutti", n: 1 }); p.forEach(function (x, k) { if (x.shot - pr[k] !== 1) no("la sfida dopo vale ancora doppio"); });
+    A.fai({ t: "mano", id: p[0].id, chi: p[1].id }); if (p[0].pen[0].usi !== 1) no("usi: " + p[0].pen[0].usi);
+    A.fai({ t: "avanti" }); if (S.turno !== 0 || p[0].pen.length) no("al suo turno la Mano deve sparire");
+    errori(); return "✋ tre volte e sparisce al suo turno · ⏱️ raddoppia anche il già segnato, una volta sola, poi tutto normale";
   } });
 })();

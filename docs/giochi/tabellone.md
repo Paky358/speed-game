@@ -131,3 +131,11 @@ Il proprietario: 24 caselle sono «veramente troppo poche», «non vorrei usare 
 - **Durata simulata** (8.000 partite per numero; tempi per sfida nostri, da 0,2 a 3 minuti): così com'è 2h55 in 8, 3h15 in 9, 3h35 in 10. Con «col 6 si tira ancora» e la Somma che vale il doppio (PROPOSTE, non decise): 1h58, 2h10, 2h21.
 - **🏁 «Chiudiamo qui»** (già nel gioco, al posto di «Fine»): con la conferma, la partita finisce subito e vince chi è più avanti; a pari casella chi ci è arrivato prima (`quando` nel giocatore, `davanti`). Prova tb25.
 - Rima Sosa aveva due tasti «Si rifiuta: beve 3»: ne resta uno.
+
+### Sfide tolte e sfide nuove (28 dic 2026, il proprietario col Cervello)
+- **Tolte**: «Il GOAT» (scioglilingua), «Zolla di campo», «Memery», «Il T-Rex». I testi stanno in `tolte` di `data/tabellone-amici.js`: le leggono solo le caselle del tabellone vecchio (`sfidaK`), sulla mappa a polpo NON ci vanno.
+- **Nuove, scelte da lui** (gliene servono «almeno 2 o 3» nuove «fighe»), già funzionanti ma per ora in nessuna casella:
+  - **✋ La Mano de Dios**: fino al suo prossimo turno, tre volte; ✋×3 sotto il nome, si clicca e si sceglie l'ultimo che se n'è accorto (beve 1).
+  - **⏱️ Zona Cesarini**: una volta sola, sulla sfida di un ALTRO; il ⏱️ resta sotto il nome finché non la usa, nella casella c'è il tasto «Cesarini!» col suo nome. Raddoppia anche gli shottini già segnati in quella sfida; non raddoppia il +1 a mano, la Mano de Dios e gli errori delle penitenze. Prova tb26.
+- **Bocciate**: le altre proposte del Cervello («fanno schifo e alcune ne abbiamo già simili»: Uno Reverse come il Toty-jolly, L'Innominabile come Flautaro), «ne stai facendo troppe a tema calcio», e le classiche da gioco da tavolo (bomba a categorie, rigori, asta di prove, mimo, regola del mister).
+- **Da scegliere** (verdi col «?» nello schema): una prova veloce da soli (7 caselle), una penitenza fisica che resta addosso (4), una trappola per il finale (1, la 51). Le 15 candidate: `D:/SG-tabellone-prove/capodanno/giro2/candidate15.md`.

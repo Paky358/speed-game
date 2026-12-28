@@ -75,8 +75,6 @@ window.SG_TABELLONE_MAZZI.amici = {
       testo: "ZIKULII MA CHE FAI?? Tradisci un tuo compagno e lo obblighi a bere." },
     paianty: { titolo: "Paianty", icona: "🎨", tipo: "paianty", shot: 2, secondi: 60,
       testo: "Ei Ei Ei.. Disegna con la bocca, se gli altri non capiscono cosa hai disegnato, bevi 2 shottini." },
-    trex: { titolo: "Il T-Rex", icona: "🦖", tipo: "penitenza", pen: "trex", turni: 1,
-      testo: "Le maiste chiede il conto, sono 7.30€ per una bottiglietta d'acqua, se non vuoi pagare devi tenere i gomiti attaccati ai fianchi come un T-Rex fino al prossimo turno. Se devi bere, devi farlo in questa posizione, se tiri i dadi devi farlo in questa posizione. Se stacchi i gomiti bevi doppio." },
     serenata: { titolo: "Serenata", icona: "🎧", tipo: "serenata", shot: 2,
       testo: "Disperenati perché ora c'è da fare la classica whisper challenge, scopri il pezzo scelto per te, ascoltalo a tutto volume nelle orecchie e cerca di capire cosa ti sta dicendo una persona scelta dalla ruota dei nomi, se non capisci bevi 2 shottini, scopriamo se sei una vera baddies." },
     bimbum: { titolo: "Bim-Bum-Bamba", icona: "✊", tipo: "mani", avversari: 3, rifiuta: 3, cosa: "carta sasso forbici",
@@ -97,16 +95,12 @@ window.SG_TABELLONE_MAZZI.amici = {
       testo: "Da questo momento contano solo i numeri. Scegli un tema dal foglio democrazia, scrivi il tuo voto segreto sul fogliettino. Chi si ritrova nel gruppo più piccolo (la minoranza) beve. Se c'è un pareggio, meglio ancora, bevono tutti!" },
     contrario: { titolo: "Tutto al contrario", icona: "🙃", tipo: "contrario", domande: 4, shot: 1,
       testo: "Qui vince l'ignoranza, 4 domande a risposta multipla, ma devi dire quella sbagliata, se dici quella giusta bevi." },
-    goat: { titolo: "IL GOAT", icona: "🐐", tipo: "goat", volte: 3, shot: 1,
-      testo: "Che per te sia Messi, Ronaldo o Berardi non importa, dai la lista degli scioglilingua alla persona alla tua destra o alla tua sinistra che ne sceglierà uno per te, da ripetere 3 volte velocemente, se sbagli bevi." },
     mezzostack: { titolo: "Mezzo stack", icona: "🎴", tipo: "mani", avversari: 3, rifiuta: 3, cosa: "7 e mezzo",
       testo: "32.. per i veri esperti il \u201cmezzo stack\u201d Scegli 3 avversari con cui giocare a 7 e mezzo, bevi per ogni mano che perdi e bevono gli altri quando perdono loro." },
     balzamo: { titolo: "Balzamo st'ora", icona: "🌍", tipo: "penitenza", pen: "lingua", turni: 1, inizio: true, errore: 2,
       testo: "Casella di Imma, se in futuro vuoi trovare lavoro scegli una lingua e per tutta la durata del round parla quella lingua, se parli italiano per sbaglio bevi 2 shottini." },
     retegui: { titolo: "Re te gui", icona: "⚽", tipo: "retegui", shot: 4,
       testo: "Chiudi gli occhi ed immagina, sei contro Antonio al fantacalcio ed hai subito poker da retegui, bevi 4 shottini." },
-    memery: { titolo: "Memery", icona: "🧠", tipo: "memery", carte: 8, secondi: 15, shot: 2,
-      testo: "Vediamo se sei ancora lucido, hai 15 secondi ricorda la sequenza di 8 carte, se non la ricordi bevi 2 shottini." },
     voto: { titolo: "Voto segreto", icona: "🤫", tipo: "voto",
       testo: "Sei nel confessionale del grande fratello, prima che arrivi Signorini a giocare con te, scrivi su un foglio il nome di chi vuoi far bere, il nome con più voti beve." },
     titolare: { titolo: "Voglio essere titolare", icona: "🦵", tipo: "titolare",
@@ -115,15 +109,30 @@ window.SG_TABELLONE_MAZZI.amici = {
       testo: "Tutti al tavolo: ognuno sceglie destra o sinistra, poi la ruota decide quale lato beve. Una parte beve, una parte no." },
     fantastici: { titolo: "I Fantastici 4", icona: "👏", tipo: "testo", bevono: { chi: "tutti", piu: true, domanda: "Chi sbaglia? Ogni tocco sul nome è 1 shottino (− per toglierlo)." },
       testo: "Si inizia a contare a giro: 1, 2, 3... ma ogni volta che si incontra il numero 4, un suo multiplo quindi (8, 12 e via discorrendo) o un numero che lo contiene (come 14, 24 eccetera..), bisogna battere le mani invece di dirlo. Chi sbaglia, beve." },
-    zolla: { titolo: "Zolla di campo", icona: "🕳️", tipo: "zolla", esce: 5,
-      testo: "Accidenti a te, hai scelto di prenotare il campo alla gioventù parthenope a scampia e caschi in una zolla. Non puoi passare finché non fai un numero tra 5 e 6 ogni volta che tiri il dado bevi, se vuoi che il signore delle casacche venga prima senza aspettare di nuovo il tuo turno puoi bere un altro shottino per tirare la seconda volta, ma se vuoi tirare per la terza volta ne bevi 2, per la quarta 3 e così via." },
     // (68 e 70: la regola l'ha detta il proprietario al Cervello il 13 dic 2026; la frase è nostra)
     indietro: { titolo: "Sottrazione not stonks ×2", icona: "📉", tipo: "muovi", verso: -2,
       testo: "Come la Sottrazione not stonks, ma doppia: lancia di nuovo il dado e torni indietro del doppio del numero che fai." },
     bollito: { titolo: "Sei un bollito", icona: "🍲", tipo: "arrivo",
       testo: "Sei arrivato in fondo al tabellone: la partita è finita." },
+    // (28 dic 2026: le due sfide nuove scelte dal proprietario; per ora in nessuna casella: vanno sulla mappa a polpo)
+    mano: { titolo: "La Mano de Dios", icona: "✋", tipo: "penitenza", pen: "mano", turni: 1, inizio: true, usi: 3,
+      testo: "Da adesso fino al tuo prossimo turno hai la Mano de Dios: quando vuoi, anche durante la sfida di un altro, alzi la mano in silenzio. Tutti devono alzarla e l'ultimo che se ne accorge beve. Puoi farlo tre volte." },
+    cesarini: { titolo: "Zona Cesarini", icona: "⏱️", tipo: "tieni", cosa: "cesarini",
+      testo: "Questa te la tieni. Una volta sola, quando vuoi, gridi «Cesarini!» sulla sfida di un altro: quella sfida vale doppio, chi beve beve il doppio." },
     vuota: { titolo: "Casella libera", icona: "😮‍💨", tipo: "vuota",
       testo: "Qui non succede niente: respira." }
+  },
+  // 🗑️ TOLTE dal proprietario il 28 dic 2026 («Il GOAT», «Zolla di campo», «Memery», «Il T-Rex»): NON vanno sulla mappa a polpo.
+  // I testi restano qui; finché c'è il tabellone vecchio le sue caselle le leggono ancora da qui.
+  tolte: {
+    trex: { titolo: "Il T-Rex", icona: "🦖", tipo: "penitenza", pen: "trex", turni: 1,
+      testo: "Le maiste chiede il conto, sono 7.30€ per una bottiglietta d'acqua, se non vuoi pagare devi tenere i gomiti attaccati ai fianchi come un T-Rex fino al prossimo turno. Se devi bere, devi farlo in questa posizione, se tiri i dadi devi farlo in questa posizione. Se stacchi i gomiti bevi doppio." },
+    goat: { titolo: "IL GOAT", icona: "🐐", tipo: "goat", volte: 3, shot: 1,
+      testo: "Che per te sia Messi, Ronaldo o Berardi non importa, dai la lista degli scioglilingua alla persona alla tua destra o alla tua sinistra che ne sceglierà uno per te, da ripetere 3 volte velocemente, se sbagli bevi." },
+    memery: { titolo: "Memery", icona: "🧠", tipo: "memery", carte: 8, secondi: 15, shot: 2,
+      testo: "Vediamo se sei ancora lucido, hai 15 secondi ricorda la sequenza di 8 carte, se non la ricordi bevi 2 shottini." },
+    zolla: { titolo: "Zolla di campo", icona: "🕳️", tipo: "zolla", esce: 5,
+      testo: "Accidenti a te, hai scelto di prenotare il campo alla gioventù parthenope a scampia e caschi in una zolla. Non puoi passare finché non fai un numero tra 5 e 6 ogni volta che tiri il dado bevi, se vuoi che il signore delle casacche venga prima senza aspettare di nuovo il tuo turno puoi bere un altro shottino per tirare la seconda volta, ma se vuoi tirare per la terza volta ne bevi 2, per la quarta 3 e così via." }
   },
   liste: {
     // IL GOAT: gli scioglilingua del proprietario (SCIOGLILINGUA.pdf, 13 dic 2026), così come sono (solo «trenitni» → «trentini»)
