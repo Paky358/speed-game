@@ -3875,14 +3875,14 @@
   function stemmaVero(posto, sq) {   // l'immagine dello stemma se in quel posto è acceso ed è già arrivata, se no null (e comincia ad arrivare): finché manca resta quello di prima
     if (!STEMMI_VERI || !STEMMI_DOVE[posto] || !sq || !STEMMI_CI[sq]) return null;
     var o = ST_IMG[sq]; if (o) return o.ok ? o.im : null;
-    o = ST_IMG[sq] = { im: new Image(), ok: false }; o.im.onload = function () { var f = function () { o.ok = !!o.im.naturalWidth; }; if (o.im.decode) o.im.decode().then(f, f); else f(); }; o.im.onerror = function () { setTimeout(function () { if (ST_IMG[sq] === o) delete ST_IMG[sq]; }, 15000); };
+    o = ST_IMG[sq] = { im: new Image(), ok: false }; o.im.onload = function () { var f = function () { if (!o.im.naturalWidth) return; try { var t = document.createElement("canvas"); t.width = o.im.naturalWidth; t.height = o.im.naturalHeight; t.getContext("2d").drawImage(o.im, 0, 0); o.im.__tela = t; } catch (e) {} o.ok = true; }; if (o.im.decode) o.im.decode().then(f, f); else f(); }; o.im.onerror = function () { setTimeout(function () { if (ST_IMG[sq] === o) delete ST_IMG[sq]; }, 15000); };
     o.im.src = stemmaSrc(sq); return null;
   }
   function preparaStemmi() {   // (quelli delle 20 squadre della stagione in gioco: circa 170 KB in tutto, prima che serva il primo)
     if (!STEMMI_VERI) return; var Q = window.SG_FANTA_SQUADRE; Object.keys((Q && Q.squadre) || {}).forEach(function (sq) { for (var k in STEMMI_DOVE) if (STEMMI_DOVE[k]) { stemmaVero(k, sq); break; } });
   }
   function stemmaTela(cx, im, x, y, lato) {   // lo stemma sul canvas, intero, centrato in (x, y), dentro un quadrato di quel lato
-    var k = lato / Math.max(im.naturalWidth, im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k, q = cx.imageSmoothingQuality; cx.imageSmoothingQuality = "high"; cx.drawImage(im, x - w / 2, y - h / 2, w, h); cx.imageSmoothingQuality = q;
+    var k = lato / Math.max(im.naturalWidth, im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k, q = cx.imageSmoothingQuality; cx.imageSmoothingQuality = "high"; cx.drawImage(im.__tela || im, x - w / 2, y - h / 2, w, h); cx.imageSmoothingQuality = q;   // (la copia già aperta: l'immagine non si riapre a metà di una scena)
   }
   function stemmaNodo(posto, sq, classe) { var im = stemmaVero(posto, sq); if (!im) return null; var n = document.createElement("img"); n.className = classe; n.alt = ""; n.src = im.src; return n; }
   function stemmaOMaglia(posto, sq, src) { var im = stemmaVero(posto, sq); return im ? im.src : src; }

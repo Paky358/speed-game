@@ -23,4 +23,5 @@ I due uid si copiano dalla console (Authentication → Users → colonna «User 
   - Nell'album lo stemma sta nudo e grande; a squadra completa entra nello scudo dal bordo d'oro, che resta il premio. Nelle stagioni passate c'è lo stemma di OGGI (la Juventus del 2015 con la J), tranne il Palermo, che ha quello dei suoi anni di Serie A.
   - Le tre figurine della scelta dell'anno sono foto: con gli stemmi stanno in `carte/asta-stagioni/stemmi/` (si rifanno con `fai-annate.js --stemmi`).
   - Gli stemmi sono marchi delle società: se qualcuna protesta si spengono con l'interruttore.
+  - Fluidità delle buste (computer rallentato 4 volte, 8 buste per parte): fotogrammi persi nell'apertura 14 accesi e 17 spenti, dopo «Aggiudicato!» 12 e 14: uguale. Lo stemma si copia da una tela già pronta (`__tela`): con l'immagine diretta dopo «Aggiudicato!» ne perdeva 15 contro 10.
   - Prove: `preferiti/asta-stemmi-accesi.js` (sm1 spenti = niente; sm2 accesi) e, caricato insieme alle altre prove, le rifà con gli stemmi accesi.
