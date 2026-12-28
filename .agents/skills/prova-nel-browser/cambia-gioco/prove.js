@@ -6,7 +6,7 @@
 //     Solo Paky ha «🎮 Cambia gioco»; un tocco: Paky nell'elenco dei giochi, Giulia nella Sala («Paky sceglie il prossimo gioco»),
 //     stessa Sala, stesso id, nessuno fuori; Paky sceglie Tris, tutti e due nella saletta del Tris e la partita comincia.
 // cg2 ospite + 3 dal ‹: la scelta «Cosa vuoi fare?» con «Cambia gioco» per primo e «Chiudi la stanza» dopo; «Resta» non cambia niente;
-//     «Cambia gioco»: tutti e 3 nella Sala; Giulia ricarica la pagina e rientra con lo stesso id; Paky sceglie La linea del tempo,
+//     «Cambia gioco»: tutti e 3 nella Sala; Giulia ricarica la pagina e rientra con lo stesso id; Paky sceglie La Linea del Tempo,
 //     tutti e 4 nella saletta e la partita comincia.
 // cg3 il tasto «indietro» del telefono (ospite + 1): apre la stessa scelta, un altro «indietro» la chiude (la saletta resta);
 //     di nuovo «indietro» e «Cambia gioco»: tutti nella Sala; poi «Chiudi la stanza» dalla saletta di un gioco: come prima,
@@ -91,7 +91,7 @@
     return "Sala " + S + " sempre aperta; Giulia nella Sala con «Paky sceglie…», stesso id; il Tris comincia (" + C + ")";
   } });
 
-  COPIONE.aggiungi("cg2", { nome: "Cambia gioco: ospite + 3 dal ‹, Resta, chi ricarica rientra, La linea del tempo per tutti", fai: async function () {
+  COPIONE.aggiungi("cg2", { nome: "Cambia gioco: ospite + 3 dal ‹, Resta, chi ricarica rientra, La Linea del Tempo per tutti", fai: async function () {
     ferma();
     var am = ["Giulia", "Marco", "Sara"], O = await apriDaGioco("quiz", am), S = O.S, w = O.w;
     await pausa(500);
@@ -115,8 +115,8 @@
     if (!await W.aspetta(function () { return inSalaOspite(w.Giulia) && sceglie(w.Giulia); }, 10000)) no("Giulia ricaricata non è nella Sala con «Paky sceglie…» («" + A.T(w.Giulia).slice(0, 80) + "»)");
     if (A.idInSala(S, "Giulia") !== idPrima.Giulia) no("Giulia ricaricata ha un id nuovo");
     if ((A.vm(S).membri || []).length !== 4) no("dopo la ricarica nella Sala sono " + (A.vm(S).membri || []).length);
-    await giocaQui(w, S, "La linea del tempo", am);
-    return "scelta del ‹: " + ordine.join(" / ") + "; Resta ok; tutti e 3 nella Sala; Giulia ricarica e rientra con lo stesso id; La linea del tempo comincia in 4";
+    await giocaQui(w, S, "La Linea del Tempo", am);
+    return "scelta del ‹: " + ordine.join(" / ") + "; Resta ok; tutti e 3 nella Sala; Giulia ricarica e rientra con lo stesso id; La Linea del Tempo comincia in 4";
   } });
 
   COPIONE.aggiungi("cg3", { nome: "Cambia gioco: il tasto «indietro» del telefono e «Chiudi la stanza» (tutti nella Sala, mai in home)", fai: async function () {
@@ -135,8 +135,8 @@
     await toccaScelta(w.Paky, /Cambia gioco/, "Paky (indietro)");
     await dopoCambio(S, w, ["Giulia"], idPrima);
     // un altro gioco, poi «Chiudi la stanza» dalla sua saletta: come prima, tutti nella Sala
-    var t = await W.aspetta(function () { return A.tessera(w.Paky, "Il Muro") || A.tessera(w.Paky, "La linea del tempo"); }, 4000);
-    if (!t) no("nell'elenco non trovo Il Muro né La linea del tempo");
+    var t = await W.aspetta(function () { return A.tessera(w.Paky, "Il Muro") || A.tessera(w.Paky, "La Linea del Tempo"); }, 4000);
+    if (!t) no("nell'elenco non trovo Il Muro né La Linea del Tempo");
     t.click(); await A.passaChiGioca(w.Paky);
     if (!await W.aspetta(function () { return w.Paky.document.querySelector(".saletta-schermo .sl-go") && A.dentro(w.Giulia); }, 10000)) no("il gioco nuovo non apre la saletta per tutti e due");
     W.clicca(w.Paky, /‹/, ".saletta-schermo .testa button");
