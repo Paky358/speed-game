@@ -10,6 +10,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 844,
+    data: "28 dicembre 2026",
+    titolo: "🃏 Mini Asta del Fanta: figurine più pulite",
+    descrizione: [
+      "🛡️ In alto a sinistra resta solo lo stemma della squadra: via il cerchietto con la stella che c’era sotto.",
+      "🥇 Oro, argento o bronzo? Lo dice la cornice, come sempre. Le carte RARA ed EX tengono la loro targhetta."
+    ]
+  },
+  {
     v: 843,
     data: "28 dicembre 2026",
     titolo: "🛡️ Mini Asta del Fanta: gli stemmi delle squadre",

@@ -3577,7 +3577,7 @@
   // 🃏 (27 dic 2026, il proprietario: «Quella con i 3 calciatori per ogni anno, con le figurine, mi piace moltissimo») LA SCELTA DELLA STAGIONE: gli anni come
   // numeri e sotto una fascia con tre campioni di quell'anno e la sua riga. Per ogni anno: [riga, il simbolo (al centro), gli altri due (altre squadre)].
   // Le figurine sono foto già pronte, una per anno: carte/asta-stagioni/<anno>.webp (le fa asta-grafica/fai-annate.js; se cambiano, si alza ANNATE_VER)
-  var ANNATE_VER = 1, ANNATE = {
+  var ANNATE_VER = 2, ANNATE = {
     "oggi": ["I calciatori di quest'anno", "Malen|Roma", "Thuram|Inter", "Pulisic|Milan"],
     "2025-26": ["Dimarco miglior giocatore e lo scudetto all'Inter", "Dimarco|Inter", "Hojlund|Napoli", "Paz N.|Como"],
     "2024-25": ["McTominay e il quarto scudetto del Napoli", "McTominay|Napoli", "Retegui|Atalanta", "Orsolini|Bologna"],
@@ -10900,14 +10900,14 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   var FASCE_PERC = [0.15, 0.35];   // (solo per una stagione senza numeri qui sopra: si calcolano così, una volta per stagione)
   var FASCE_CALC = {};
   var METALLI = {
-    oro: { fondo: [[0, "#fff1b0"], [0.35, "#f2c94c"], [0.55, "#fff4c4"], [0.8, "#d4a032"], [1, "#f7dc7a"]], filo: "#9a6b12", stella: "#b8860b", bordo: "#fff4c4", riflesso: 0.1, ovr: "#ffe9a6", medio: "#f0cf6a", inchiostro: "#5b3c06" },
-    argento: { fondo: [[0, "#f9fbfe"], [0.33, "#b9c2d0"], [0.54, "#ffffff"], [0.78, "#8b95a8"], [1, "#e3e8f0"]], filo: "#4e596c", stella: "#66717f", bordo: "#ffffff", riflesso: 0.16, ovr: "#f1f5fc", medio: "#d4dae4", inchiostro: "#1f2632" },
-    bronzo: { fondo: [[0, "#f4cba7"], [0.33, "#b96d3c"], [0.54, "#f0c29b"], [0.78, "#81441f"], [1, "#d99b6f"]], filo: "#552810", stella: "#8a461c", bordo: "#fde3cb", riflesso: 0.1, ovr: "#ffe4cc", medio: "#cf9466", inchiostro: "#3a1806" },
+    oro: { fondo: [[0, "#fff1b0"], [0.35, "#f2c94c"], [0.55, "#fff4c4"], [0.8, "#d4a032"], [1, "#f7dc7a"]], filo: "#9a6b12", bordo: "#fff4c4", riflesso: 0.1, ovr: "#ffe9a6", medio: "#f0cf6a", inchiostro: "#5b3c06" },
+    argento: { fondo: [[0, "#f9fbfe"], [0.33, "#b9c2d0"], [0.54, "#ffffff"], [0.78, "#8b95a8"], [1, "#e3e8f0"]], filo: "#4e596c", bordo: "#ffffff", riflesso: 0.16, ovr: "#f1f5fc", medio: "#d4dae4", inchiostro: "#1f2632" },
+    bronzo: { fondo: [[0, "#f4cba7"], [0.33, "#b96d3c"], [0.54, "#f0c29b"], [0.78, "#81441f"], [1, "#d99b6f"]], filo: "#552810", bordo: "#fde3cb", riflesso: 0.1, ovr: "#ffe4cc", medio: "#cf9466", inchiostro: "#3a1806" },
     // 📦 (29 nov 2026) i colori delle due carte speciali, che si trovano SOLO nei pacchetti (quale colore a quale carta: ALB_SPECIALI)
-    viola: { fondo: [[0, "#e7d4ff"], [0.33, "#8a4fd8"], [0.54, "#d9bfff"], [0.78, "#5a259e"], [1, "#b58cf0"]], filo: "#3a1270", stella: "#6b2fc0", bordo: "#f1e6ff", riflesso: 0.16, ovr: "#f0e4ff", medio: "#a97de8", inchiostro: "#24074d" },
-    nero: { fondo: [[0, "#5a6070"], [0.3, "#181b24"], [0.52, "#3c414f"], [0.78, "#0b0d13"], [1, "#2b2f3b"]], filo: "#d7dde8", stella: "#c3cad6", bordo: "#eef2f8", riflesso: 0.22, ovr: "#eef2f8", medio: "#2a2e3a", inchiostro: "#eef2f8" },
-    turchese: { fondo: [[0, "#c8fbf4"], [0.33, "#1fb8b0"], [0.54, "#b2f5ee"], [0.78, "#0d7a78"], [1, "#5fd8cf"]], filo: "#064a49", stella: "#0e8c86", bordo: "#e6fffb", riflesso: 0.14, ovr: "#e2fffb", medio: "#4cc9c0", inchiostro: "#043332" },
-    arancione: { fondo: [[0, "#ffe0c2"], [0.33, "#f07a1e"], [0.54, "#ffd2a8"], [0.78, "#b34f08"], [1, "#f9a55c"]], filo: "#5c2400", stella: "#c45a0c", bordo: "#fff0e2", riflesso: 0.12, ovr: "#fff0e2", medio: "#f39a55", inchiostro: "#3b1700" }
+    viola: { fondo: [[0, "#e7d4ff"], [0.33, "#8a4fd8"], [0.54, "#d9bfff"], [0.78, "#5a259e"], [1, "#b58cf0"]], filo: "#3a1270", bordo: "#f1e6ff", riflesso: 0.16, ovr: "#f0e4ff", medio: "#a97de8", inchiostro: "#24074d" },
+    nero: { fondo: [[0, "#5a6070"], [0.3, "#181b24"], [0.52, "#3c414f"], [0.78, "#0b0d13"], [1, "#2b2f3b"]], filo: "#d7dde8", bordo: "#eef2f8", riflesso: 0.22, ovr: "#eef2f8", medio: "#2a2e3a", inchiostro: "#eef2f8" },
+    turchese: { fondo: [[0, "#c8fbf4"], [0.33, "#1fb8b0"], [0.54, "#b2f5ee"], [0.78, "#0d7a78"], [1, "#5fd8cf"]], filo: "#064a49", bordo: "#e6fffb", riflesso: 0.14, ovr: "#e2fffb", medio: "#4cc9c0", inchiostro: "#043332" },
+    arancione: { fondo: [[0, "#ffe0c2"], [0.33, "#f07a1e"], [0.54, "#ffd2a8"], [0.78, "#b34f08"], [1, "#f9a55c"]], filo: "#5c2400", bordo: "#fff0e2", riflesso: 0.12, ovr: "#fff0e2", medio: "#f39a55", inchiostro: "#3b1700" }
   };
   // le due carte speciali dei pacchetti: «RARA» = chi non è mai andato all'asta (gruppo X, solo per il campo); «EX» = chi è uscito dal listone.
   // Il colore di ognuna si sceglie qui (il proprietario sulle foto): viola, nero (nero lucido col filo d'argento), turchese, arancione.
@@ -11025,8 +11025,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     sagoma(m - sm / 2); cx.lineWidth = sm; cx.strokeStyle = gs; cx.stroke();
     sagoma(m); cx.lineWidth = Math.max(0.7, w * 0.005); cx.strokeStyle = "rgba(12,14,24,.75)"; cx.stroke();
     sagoma(w * 0.005); cx.lineWidth = Math.max(0.7, w * 0.008); cx.strokeStyle = lu; cx.globalAlpha = 0.85; cx.stroke(); cx.globalAlpha = 1;
-    if (MT) {   // ⭐ la stellina del metallo e il riflesso olografico (fermo: quello che passa lo fa il volo)
-      cx.font = "900 " + Math.round(w * 0.06) + "px system-ui,sans-serif"; cx.textAlign = "center"; cx.textBaseline = "middle"; var stx = m + w * 0.035 + w * 0.075, sty = m + w * 0.035 + w * 0.18 + w * 0.075 + ovOff; cx.beginPath(); cx.arc(stx, sty, w * 0.055, 0, Math.PI * 2); cx.fillStyle = MT.stella; cx.fill(); cx.lineWidth = Math.max(1, w * 0.01); cx.strokeStyle = MT.bordo; cx.stroke(); cx.fillStyle = contrasto(MT.stella, "#ffffff") < 2 ? "#16161a" : "#fff"; cx.fillText("★", stx, sty + w * 0.004);   // (la stellina sotto lo scudetto)
+    if (MT) {   // il riflesso olografico (fermo: quello che passa lo fa il volo). Il metallo lo dice la cornice: niente cerchietto con la stella sotto lo stemma (28 dic 2026, il proprietario)
       cx.save(); sagoma(0); cx.clip(); cx.globalAlpha = MT.riflesso; cx.fillStyle = "#fff"; [0.18, 0.62].forEach(function (p, i) { cx.beginPath(); cx.moveTo(w * (p - 0.3), h); cx.lineTo(w * (p - 0.3 + (i ? 0.1 : 0.18)), h); cx.lineTo(w * (p + 0.5 + (i ? 0.1 : 0.18)), 0); cx.lineTo(w * (p + 0.5), 0); cx.closePath(); cx.fill(); }); cx.restore();
     }
     if (ALB_NOME_SPECIALE[fascia] && MT) {   // 📦 la carta speciale: il suo nome corto in un nastrino in alto a destra («RARA», «EX»)

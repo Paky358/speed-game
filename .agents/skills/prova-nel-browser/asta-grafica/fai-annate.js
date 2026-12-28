@@ -20,7 +20,7 @@ process.on("exit", () => { try { fs.unlinkSync(lock); } catch (e) {} });
   p.on("pageerror", e => console.log("errore", e.message));
   await p.goto(BASE + "/sw.js");
   await p.evaluate(async () => { const s = await (await fetch("/.agents/skills/prova-nel-browser/copione-prova.js")).text(); (0, eval)(s); const t = await (await fetch("/.agents/skills/prova-nel-browser/telefoni-finti.js")).text(); (0, eval)(t.split("// ===== ESEMPIO =====")[0]); window.COPIONE.aiuti.pulisci(); });
-  await p.evaluate(on => window.apriTel("Luca", { x: 0, prima: w => on && w.localStorage.setItem("sg-stemmi-veri", "1") }), STEMMI);
+  await p.evaluate(on => window.apriTel("Luca", { x: 0, prima: w => w.localStorage.setItem("sg-stemmi-veri", on ? "1" : "0") }), STEMMI);
   await p.evaluate(() => window.aspetta(() => { const w = window.finestra("Luca"); return w && w.document.querySelector(".home [data-gioco]"); }, 20000));
   await p.evaluate(() => { const w = window.finestra("Luca"); return new Promise(ok => w.SGCuore.aspettaGioco(w.SGCuore.giocoDa("astafanta"), ok)); });
   await p.waitForTimeout(1500);
@@ -37,7 +37,7 @@ process.on("exit", () => { try { fs.unlinkSync(lock); } catch (e) {} });
         diario.push(k + " " + c.ruolo + " faccia " + A.vero(k).fonte); if (!c.ruolo) throw new Error(k + " non c'è nel " + id);
         // (di lato la riga piccola «SQUADRA · RUOLO» sarebbe illeggibile e un po' coperta: lì la targa resta pulita, si legge il cognome)
         P.fillText = i ? function (t) { if (/ · (PORTIERE|DIFENSORE|CENTROCAMPISTA|ATTACCANTE)$/.test(t)) return; return vera.apply(this, arguments); } : vera;
-        const w0 = 200 + i; if (id === "oggi" || w.localStorage.getItem("sg-stemmi-veri")) { A.figurina(c, null, w0); await new Promise(ok => setTimeout(ok, 2500)); }   // (le carte di oggi hanno dietro la città: si aspetta che arrivi)
+        const w0 = 200 + i; if (id === "oggi" || w.localStorage.getItem("sg-stemmi-veri") === "1") { A.figurina(c, null, w0); await new Promise(ok => setTimeout(ok, 2500)); }   // (le carte di oggi hanno dietro la città: si aspetta che arrivi)
         const f = A.figurina(c, null, w0), n = document.createElement("canvas"); P.fillText = vera; n.width = f.width; n.height = f.height; n.getContext("2d").drawImage(f, 0, 0); carte.push(n);
       }
       A.stagione(null);
