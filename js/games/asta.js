@@ -11816,16 +11816,16 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       ctx.restore();
     }
     // 🥅 LE PORTE NUOVE (28 dic 2026, il proprietario: «le porte nel campo della mia asta possono essere rese un po' più realistiche? O comunque
-    // possono essere migliorate?»). SPENTE finché non dice sì sulle foto (PORTE_NUOVE = false; per le foto window.__portaNuova = true). Cambia solo
+    // possono essere migliorate?»). ACCESE il 28 dic 2026 sera (il proprietario sul secondo giro: «le porte sono eccezionali»; window.__portaNuova = false le spegne per le prove). Cambia solo
     // COME si vede: 1) la rete si GONFIA dove entra il pallone (indietro e tirata verso quel punto) e torna piano, solo DOPO che il pallone è
     // entrato (sc.rete); 2) la profondità: la rete più fitta sopra e ai lati, i sostegni dietro; 3) i pali più bianchi e staccati dai
     // cartelloni, l'ombra della porta sul prato; 4) il legno che trema di più quando il pallone lo colpisce (solo dopo il colpo). Tutto canvas
-    var PORTE_NUOVE = false;
+    var PORTE_NUOVE = true;
     function portaN() { var f = window.__portaNuova; return f === true || (f !== false && PORTE_NUOVE); }
     // 🥅 (secondo giro, 28 dic 2026, il Cervello: «la porta sembra ancora un rettangolo piatto»): la rete più profonda (NET_NU) e il fondo più
     // stretto (RETE_STRETTA); il pallone che entra va fino al fondo nuovo, la rete lo TIENE un attimo (RETE_TIENE) dove si gonfia e poi cade.
     // Solo dopo che il pallone è entrato (sc.rete): prima tutto identico, in ogni esito
-    var NET_NU = 1.012, NET_NU_VIC = 0.988, RETE_STRETTA = 0.009, RETE_TIENE = 0.045;   // (la porta vicina, vista da dietro e da vicino, meno profonda: se no la rete arriva sui cartelloni)
+    var NET_NU = 1.012, NET_NU_VIC = 0.988, RETE_STRETTA = 0.009, RETE_TIENE = 0.045, RIGA_SOFFIO = 0.012;   // (la porta vicina, vista da dietro e da vicino, meno profonda: se no la rete arriva sui cartelloni)
     function netNu(vic) { return vic ? NET_NU_VIC : NET_NU; }
     function ampRete(tt, vic) { var a = 0.022, su = Math.min(1, tt / a), d = Math.max(0, tt - a); return (vic ? 0.02 : 0.034) * su * Math.exp(-d * 5) * (0.62 + 0.38 * Math.cos(d * 32)); }
     function tFondo(sc) {   // quando il pallone arriva in fondo alla rete (dai dati dell'azione)
@@ -11834,12 +11834,17 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       return (sc._tN = t);
     }
     function pallaNu(sc, p) {   // dove si DISEGNA il pallone con le porte nuove (la strada dell'azione resta quella: cambia solo dopo il gol)
-      var pb = lungo(sc.palla, p, true); if (!pb || !portaN() || sc.rete == null || p < sc.rete) return pb;
-      var vic = vrs(sc) > 0, NN = netNu(vic), tN = tFondo(sc), KD = (NN - GL) / (NET - GL), q;
+      // (28 dic 2026 sera, il proprietario: «quando interviene la goal line technology, se il pallone arriva fino in fondo alla rete non ha senso»):
+      // la rete più profonda vale SOLO oltre RIGA_SOFFIO dalla linea (il pallone sulla riga o appena oltre si disegna dov’è sempre stato, in ogni
+      // esito); è solo geometria della strada, uguale in ogni esito; la rete che TIENE il pallone e si gonfia solo dopo «GOL!» (sc.rete)
+      var pb = lungo(sc.palla, p, true); if (!pb || !portaN()) return pb;
+      var vic = vrs(sc) > 0, NN = netNu(vic), GS = GL + RIGA_SOFFIO, KD = (NN - GS) / (NET - GS), dopo = sc.rete != null && p >= sc.rete, tN = dopo ? tFondo(sc) : null, q;
+      var dentro = function (b) { return b[1] >= 0.416 && b[1] <= 0.584 && (b[3] || 0) <= 2.5; };   // (solo dentro la porta: un tiro fuori o alto che va dietro la linea resta dov’è)
+      if (!dopo && (pb[2] <= GS || !dentro(pb))) return pb;
       if (tN == null || p < tN) q = pb.slice();
       else if (p < tN + RETE_TIENE) { q = (lungo(sc.palla, tN, true) || pb).slice(); q[3] = (q[3] || 0) * (1 - 0.2 * (p - tN) / RETE_TIENE); }
       else q = (lungo(sc.palla, p - RETE_TIENE, true) || pb).slice();
-      if (q[2] > GL) { q[2] = GL + (q[2] - GL) * KD; var kd = Math.min(1, (q[2] - GL) / (NN - GL)), m = (RETE_STRETTA / 0.84 + 0.006) * kd; q[1] = Math.max(0.416 + m, Math.min(0.584 - m, q[1])); }
+      if (q[2] > GS && dentro(q)) { q[2] = GS + (q[2] - GS) * KD; var kd = Math.min(1, (q[2] - GL) / (NN - GL)), m = (RETE_STRETTA / 0.84 + 0.006) * kd; q[1] = Math.max(0.416 + m, Math.min(0.584 - m, q[1])); }
       if (tN != null && p >= tN) q[2] += ampRete(p - tN, vic) / 0.496 * 0.85;   // (spinto indietro insieme alla rete)
       return q;
     }
@@ -12782,6 +12787,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     A.comparse = comparse;   // (solo per le prove: chi c'è in campo, senza disegnare)
     A.foto = function (sc, p) { A.ferma(); A.sc = sc; if (!sc.folla) sc.folla = comparse(sc); senzaLimite(function () { disegna(sc, p); }); };   // 🗣️ (TESTE_TUTTE)
     A.camera = function (sc, p) { return camera(sc, p); };
+    A.pallaNu = function (sc, p) { return pallaNu(sc, p); };   // 🥅 (per le prove: dove si disegna il pallone con le porte nuove)
     A.sagoma = { punti: SAG_P, dentro: inSagoma, schermo: function (sc, t) { return sepSchermo(sc, t, A.u * 1.12); }, vis: sepVis };   // (per le prove: la sagoma degli omini)   // (per le prove: la telecamera a un momento, senza disegnare)
     A.festaDopo = function (sc, sq, R, pp) {   // 📣 (11 dic 2026) dopo la decisione del VAR: l'ultimo istante dell'azione, fermo, e chi l'ha avuta vinta esulta (tifosi, allenatore,
       // riserve); l'altra parte delusa. Il tempo dal tempo di gioco: uguale su tutti i telefoni. pp: l'istante fermo (di solito la fine; il rigore tolto: il fermo sul contatto)
