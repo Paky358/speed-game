@@ -948,7 +948,7 @@
     ".st-magliabox{flex:0 0 27%;height:100%;display:flex;align-items:center;justify-content:center;position:relative;}",
     ".st-ovr-asta{position:absolute;left:0;bottom:4px;padding:1px 6px;border-radius:8px;background:#ffd43b;color:#3a2200;font-weight:900;font-size:.8rem;line-height:1.3;box-shadow:0 2px 6px rgba(0,0,0,.45);}.st-ovr-asta:empty{display:none;}",   // ⭐ l'overall all'asta (⚙️)
     ".st-maglia{max-height:100%;max-width:100%;}",
-    ".st-stemma{position:absolute;right:-4%;bottom:-1px;width:36%;height:36%;object-fit:contain;object-position:right bottom;}",   // 🛡️
+    ".st-stemma{flex:none;height:24px;max-width:24px;margin:-4px 0;object-fit:contain;}@media (max-height:700px){.st-stemma.anno{height:19px;margin:-1px 0;}}",   // 🛡️
     ".st-dati{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:3px 8px;border-radius:8px;background:rgba(0,0,0,.34);text-shadow:0 2px 4px rgba(0,0,0,.7);}",
     ".st-dati .st-riga{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;min-width:0;margin-top:0;}",   // (st-riga c'è anche nelle statistiche dell'app, che la mandano a capo: qui sempre su una riga)
     ".st-ruolo{flex:none;font-size:.62rem;font-weight:900;letter-spacing:.04em;padding:2px 6px;border-radius:6px;color:#0d1230;text-shadow:none;}",
@@ -3865,17 +3865,17 @@
   //  logo»). UN interruttore: STEMMI_VERI = false → tutto come prima (scudetti nostri, sigle e magliette) e non si scarica niente. STEMMI_DOVE: i posti, ognuno si
   //  accende da solo. Le immagini: carte/asta-stemmi/<Squadra>.webp (fatte da D:/SG-stemmi/fai-stemmi.js, lato lungo 192 px, un filo bianco intorno perché
   //  stacchino dal fondo scuro; da dove vengono: docs/giochi/astafanta-facce.md). Chi non è in STEMMI_CI tiene quello di prima. Sempre FOTO, mai SVG.
-  //  Per provarli da spenti, solo su quel telefono: localStorage "sg-stemmi-veri" = "1" (tutti) o i posti separati da virgole.
+  //  Per provarli da spenti, solo su quel telefono: localStorage "sg-stemmi-veri" = "1" (i posti accesi qui sotto), "tutti" (anche le proposte) o i posti separati da virgole.
   var STEMMI_VERI = false, STEMMI_VER = 1;
-  var STEMMI_DOVE = { figurina: true, petto: true, album: true, asta: true, risultati: true, barra: true, annuncio: true, gol: true, stagione: true };
+  var STEMMI_DOVE = { asta: true, figurina: true, petto: true, album: true, risultati: false, barra: false, annuncio: false, gol: false, stagione: false };   // (i falsi sono pronti ma sono solo proposte: aspettano il sì del proprietario)
   var STEMMI_CI = {}; "Atalanta Benevento Bologna Brescia Cagliari Carpi Chievo Como Cremonese Crotone Empoli Fiorentina Frosinone Genoa Inter Juventus Lazio Lecce Milan Monza Napoli Palermo Parma Pescara Pisa Roma Salernitana Sampdoria Sassuolo SPAL Spezia Torino Udinese Venezia Verona".split(" ").forEach(function (q) { STEMMI_CI[q] = 1; });
-  try { (function (v) { if (!v) return; STEMMI_VERI = true; if (v !== "1") Object.keys(STEMMI_DOVE).forEach(function (k) { STEMMI_DOVE[k] = v.split(",").indexOf(k) >= 0; }); })(localStorage.getItem("sg-stemmi-veri")); } catch (e) {}
+  try { (function (v) { if (!v) return; STEMMI_VERI = true; if (v !== "1") Object.keys(STEMMI_DOVE).forEach(function (k) { STEMMI_DOVE[k] = v === "tutti" || v.split(",").indexOf(k) >= 0; }); })(localStorage.getItem("sg-stemmi-veri")); } catch (e) {}
   var ST_IMG = {};
   function stemmaSrc(sq) { return "carte/asta-stemmi/" + sq + ".webp?v=" + STEMMI_VER; }
   function stemmaVero(posto, sq) {   // l'immagine dello stemma se in quel posto è acceso ed è già arrivata, se no null (e comincia ad arrivare): finché manca resta quello di prima
     if (!STEMMI_VERI || !STEMMI_DOVE[posto] || !sq || !STEMMI_CI[sq]) return null;
     var o = ST_IMG[sq]; if (o) return o.ok ? o.im : null;
-    o = ST_IMG[sq] = { im: new Image(), ok: false }; o.im.onload = function () { var f = function () { if (!o.im.naturalWidth) return; try { var t = document.createElement("canvas"); t.width = o.im.naturalWidth; t.height = o.im.naturalHeight; t.getContext("2d").drawImage(o.im, 0, 0); o.im.__tela = t; } catch (e) {} o.ok = true; }; if (o.im.decode) o.im.decode().then(f, f); else f(); }; o.im.onerror = function () { setTimeout(function () { if (ST_IMG[sq] === o) delete ST_IMG[sq]; }, 15000); };
+    o = ST_IMG[sq] = { im: new Image(), ok: false }; o.im.onload = function () { var f = function () { if (!o.im.naturalWidth) return; try { var t = document.createElement("canvas"); t.width = o.im.naturalWidth; t.height = o.im.naturalHeight; t.getContext("2d").drawImage(o.im, 0, 0); o.im.__tela = t; } catch (e) {} o.ok = true; (o.poi || []).splice(0).forEach(function (fn) { fn(); }); }; if (o.im.decode) o.im.decode().then(f, f); else f(); }; o.im.onerror = function () { setTimeout(function () { if (ST_IMG[sq] === o) delete ST_IMG[sq]; }, 15000); };
     o.im.src = stemmaSrc(sq); return null;
   }
   function preparaStemmi() {   // (quelli delle 20 squadre della stagione in gioco: circa 170 KB in tutto, prima che serva il primo)
@@ -4697,7 +4697,7 @@
     S.ticker = el("div", { class: "st-ticker" });
     S.schermo = el("div", { class: "st-schermo vuoto" }, [ S.colA, S.colB,
       el("div", { class: "st-dentro" }, [
-        (S.magliaBox = el("div", { class: "st-magliabox" }, [ S.magliaImg, (S.ovrB = el("b", { class: "st-ovr-asta" })) ])),
+        el("div", { class: "st-magliabox" }, [ S.magliaImg, (S.ovrB = el("b", { class: "st-ovr-asta" })) ]),
         el("div", { class: "st-dati" }, [ el("div", { class: "st-riga" }, [ S.ruolo, S.squadra, S.vs ]), S.nome, el("div", { class: conContatore ? "st-prezzo st-contatore" : "st-prezzo" }, [ S.prezzoN, S.chi ]),
           (S.tiriD = el("div", { class: "st-tiri-d", style: "display:none" }, [ S.rig, S.pun, S.ang ])) ])
       ]), S.ticker, el("div", { class: "st-led" }) ]);
@@ -4857,7 +4857,7 @@
       S.schermo.classList.toggle("vuoto", !c);
       if (c) {
         var ru = FANTA_RUOLI[c.ruolo] || {};
-        S.magliaImg.src = magliaDietro(c); if (S.stemma) { S.stemma.remove(); S.stemma = null; } if ((S.stemma = stemmaNodo("asta", c.squadra, "st-stemma"))) S.magliaBox.appendChild(S.stemma); S.ruolo.textContent = ru.breve || ""; S.ruolo.className = "st-ruolo as-rb-" + c.ruolo;
+        S.magliaImg.src = magliaDietro(c); stemmiAsta(S, c.squadra); S.ruolo.textContent = ru.breve || ""; S.ruolo.className = "st-ruolo as-rb-" + c.ruolo;
         S.squadra.textContent = S.squadraPiena = c.squadra || ""; S.nome.textContent = nomeLetto(c); rianima(S.schermo, "entra");
         S.vsOra = avversariDi(c.squadra); vsMetti(S, S.vsOra);   // 🆚 (13 nov 2026: l'overall dell'avversario sempre intero, vsAdatta)
         if (S.ovrB) S.ovrB.textContent = OVR_ASTA && OVR.on ? "⭐ " + overallDi(c) : "";   // ⭐ (⚙️ «L'overall all'asta»: si vede già adesso)
@@ -6656,6 +6656,12 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   function coloriVicini(a, b) {   // due colori che sul campetto si confondono
     var x = parseInt(String(a).slice(1), 16), y = parseInt(String(b).slice(1), 16);
     return Math.sqrt(Math.pow((x >> 16) - (y >> 16), 2) + Math.pow((x >> 8 & 255) - (y >> 8 & 255), 2) + Math.pow((x & 255) - (y & 255), 2)) < 120;
+  }
+  function stemmiAsta(S, sq, giro) {   // 🛡️ il tabellone dell'asta: lo stemma accanto al nome della squadra (il proprietario, 28 dic 2026: «troviamo un posto dove metterli nel tabellone»); la riga resta alta uguale
+    if (S.stemma) { S.stemma.remove(); S.stemma = null; }
+    S.stemmaSq = sq; S.stemma = stemmaNodo("asta", sq, "st-stemma");
+    if (S.stemma) { var im = ST_IMG[sq].im; S.stemma.style.aspectRatio = im.naturalWidth + " / " + im.naturalHeight; if (STAG_ATT) S.stemma.classList.add("anno"); S.squadra.parentNode.insertBefore(S.stemma, S.squadra); if (giro) vsAdatta(S); }
+    else if (!giro && STEMMI_VERI && STEMMI_DOVE.asta && ST_IMG[sq]) (ST_IMG[sq].poi = ST_IMG[sq].poi || []).push(function () { if (S.stemmaSq === sq && !S.stemma && S.squadra.isConnected) stemmiAsta(S, sq, 1); });   // (rete lenta: arriva col calciatore già sul tabellone)
   }
   function risStemmi(el, P, tx) { var a = stemmaNodo("risultati", P.c, "st-ris-st"), b = stemmaNodo("risultati", P.f, "st-ris-st"); return a && b ? el("div", { class: "st-ris-r" }, [ a, tx, b ]) : tx; }   // 🛡️ (i due stemmi ai lati del risultato, senza alzare il riquadro)
   function sigla(sq) { return String(sq || "?").slice(0, 3).toUpperCase(); }
@@ -10841,11 +10847,14 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     if (S.squadraPiena == null) S.squadraPiena = S.squadra.textContent;
     S.squadra.textContent = S.squadraPiena; S.squadra.style.display = ""; S.squadra.style.fontSize = ""; S.vs.style.fontSize = "";
     var tanti = S.vsL.length > 1; vsDisegna(S, tanti);   // (con 3 giornate le sigle da subito: «🆚 GEN 77 · FRO 81 · TOR 79»)
-    function fuori() { var u = S.vs.lastChild, r = S.vs.getBoundingClientRect(); return S.vs.scrollWidth > S.vs.clientWidth || (u && u.nodeType === 1 && u.getBoundingClientRect().right > r.right + 0.25); }   // (anche mezzo pixel: l'ultima cifra intera)
+    function fuori() { var u = S.vs.lastChild, r = S.vs.getBoundingClientRect(); return S.vs.scrollWidth > S.vs.clientWidth || (u && u.nodeType === 1 && u.getBoundingClientRect().right > r.right + (S.stemma ? 0.03 : 0.25)); }   // (anche mezzo pixel: l'ultima cifra intera)
     var fv = parseFloat(getComputedStyle(S.vs).fontSize) || 11;
     function giu(min) { while (fuori() && fv > min) { fv -= 0.5; S.vs.style.fontSize = fv + "px"; } }
+    if (S.stemma && fuori()) {   // 🛡️ (con lo stemma accanto: prima il nome della squadra un filo più piccolo, poi l'avversario, poi in sigla ma alla misura sua)
+      var fs = parseFloat(getComputedStyle(S.squadra).fontSize) || 11; while (fuori() && fs > 10.5) { fs -= 0.5; S.squadra.style.fontSize = fs + "px"; }
+    }
     giu(9.5);
-    if (fuori() && !tanti) { vsDisegna(S, true); giu(9.5); }   // (gli avversari in sigla)
+    if (fuori() && !tanti) { if (S.stemma) { S.vs.style.fontSize = ""; fv = parseFloat(getComputedStyle(S.vs).fontSize) || 11; } vsDisegna(S, true); giu(9.5); }   // (gli avversari in sigla)
     giu(8);
     if (fuori()) {   // (la squadra del calciatore: prima più piccola, poi in sigla)
       var fq = parseFloat(getComputedStyle(S.squadra).fontSize) || 11;
