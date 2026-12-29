@@ -130,3 +130,8 @@ Il proprietario: «un'altra cosa da migliorare è questa schermata dei voti, per
 - Il bordo lampone del migliore della rosa: DA SCEGLIERE. Acceso per ora; interruttore `PAG_TOP` (false = nessun segno del migliore). Foglio 24 (412x915) e 25 (360x640): le due versioni affiancate, stessa partita.
 - La riga «voto» con lo stemma si allarga quanto la casella permette (sul 360 più leggibile), mai oltre la misura della partita piena.
 - Prove al20 (anche: nessuna corona, nessun bordo quando è spento) e al16 OK.
+
+### Senza bordo del migliore (29 dic 2026; il proprietario: «tu le preferisci con o senza bordo? Boh, forse senza? Non lo so»; il Cervello ha consigliato senza: senza corona il riquadro rosso non si capisce, e accanto al verde dei bonus confonde)
+
+- `PAG_TOP = false`: nella pagella nessun segno del migliore della rosa. `true` lo riaccende.
+- Fogli 20 rifatti (in 4, 3 e 2; 412, 360, computer). Prove al20 (anche: nessun segno del migliore) e al16 OK.

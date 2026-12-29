@@ -18579,7 +18579,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   //  scoperta (niente spoiler). Le misure sono quelle di oggi (in pochi niente caselle più grandi). Per le prove window.__pagStile
   // 👑 (29 dic 2026, il proprietario: «l'unica cosa che toglierei è quella corona… occupa solo spazio e non serve») la corona del migliore TOLTA.
   //  PAG_TOP: il bordo lampone del migliore della rosa (a rosa scoperta). Acceso finché il proprietario non sceglie; false = nessun segno del migliore
-  var PAG_TOP = true;
+  var PAG_TOP = false;   // (29 dic 2026, il proprietario: «Boh, forse senza?»: senza bordo, nessun segno del migliore; true lo riaccende)
   function pagTop() { return window.__pagTop != null ? !!window.__pagTop : PAG_TOP; }
   var PAG_STILE = "C";   // (29 dic 2026 mattina, il proprietario: «la pagella direi c»; NON ancora online)
   function pagStile() { return window.__pagStile != null ? window.__pagStile : PAG_STILE; }
