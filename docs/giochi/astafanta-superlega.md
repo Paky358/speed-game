@@ -20,26 +20,46 @@ Il nome nell'app NON è deciso: nei testi per chi gioca non si scrive «Superleg
   NON collegato al gioco. Si rifà con `D:\SG-superlega\strumenti\genera.js <cartella del progetto>` (mai a mano); i conti in `D:\SG-superlega\conti.md`.
 - I fogli delle facce: `D:\SG-superlega\fogli\<file>.png` (`strumenti\fogli.js`: teste disegnate col motore vero, bordo giallo = da controllare).
 
-## Le quotazioni dei calciatori stranieri: una PROPOSTA (da guardare col proprietario)
-Il listone della Serie A usa la quotazione di fantacalcio.it, che segue i bonus del fantacalcio (gol, assist, partite giocate), non la fama.
-Per gli stranieri la stessa scala si ottiene col **modello delle quotazioni finali di fantacalcio.it** di 11 stagioni (2015-16 … 2025-26,
-3.399 calciatori con almeno 10 partite a voto, `D:\SG-stagione-lavoro\raccolta\fc*.txt`, `strumenti\fit.js`), una formula per ruolo:
-- Portieri: 13,92 − 7,36 × gol subiti a partita + 8,21 × quota di partite giocate (errore medio ±2,0)
-- Difensori: −1,17 + 45,28 × gol a partita + 19,94 × assist a partita + 8,99 × quota di partite giocate (±2,3)
-- Centrocampisti: −1,49 + 41,11 × gol a partita + 23,08 × assist a partita + 9,49 × quota (±2,7)
-- Attaccanti: −1,94 + 37,01 × gol a partita + 28,53 × assist a partita + 9,79 × quota (±3,4)
-**I numeri: 2/3 quest'anno e 1/3 l'anno scorso.** La quotazione di quest'anno (mezza stagione) pesa 2/3, quella del 2025-26 1/3,
-ma solo se l'anno scorso giocava in uno dei 5 grandi campionati con almeno 5 presenze (altrimenti conta solo quest'anno). Prova:
-lo stesso modello sui numeri dell'anno scorso dà per gli italiani di oggi quasi le quotazioni vere (in media −2,9 i portieri, −0,6 i difensori,
-+0,9 i centrocampisti, −1,2 gli attaccanti), ma chi va forte quest'anno sale molto (Zaccagni da 10 a 27): per questo pesa di più quest'anno.
-Con mezza stagione i numeri ballano: gol e assist si contano come se ci fossero 3 partite in più alla media del ruolo (chi ha giocato poco
-si avvicina alla media). Tetto: portieri 22, difensori 30, centrocampisti 36, attaccanti 45 (in Serie A il più alto oggi è Malen, 40).
-Chi in campionato non ha giocato va solo in campo (gruppo X), come difensori fino a 4 e centrocampisti e attaccanti fino a 5.
-Fasce A/B/C: sulle 30 squadre insieme, con le stesse proporzioni del listone di oggi; gli italiani tengono il gruppo X che hanno nel listone;
-ogni squadra ha almeno un portiere all'asta. Conti dell'ultima volta (30 squadre, 761 calciatori):
+## Le quotazioni: un metro solo per tutti, italiani compresi (PROPOSTA)
+Il proprietario (29 dic sera, tramite il Cervello): «una roba bella bilanciata, pure se bilanciarla vuol dire cambiare le quotazioni degli italiani».
+Quindi nella superlega TUTTI hanno una quotazione rifatta con la stessa regola; **il listone della Serie A resta com'è e vale solo nella Mini Asta di Serie A.**
+Si rifà con `D:\SG-superlega\strumenti\genera.js` (la regola sta in `strumenti\metro.js`); il foglio di controllo per il proprietario è
+`D:\SG-superlega\quotazioni-controllo.md` (`strumenti\controllo-quot.js`). I numeri della regola sono anche nel file dei dati, alla voce `METRO`.
 
-I più cari (proposta): Mbappé 43, Lamine Yamal 42, Haaland 41, Kane e Schick 40 (come Malen, il più alto della Serie A), Raphinha 39,
-João Pedro 37, Olise 35, Gouiri 34, Fermín 31. L'elenco intero e i conti squadra per squadra sono in `D:\SG-superlega\conti.md`.
+1. **La regola si ricava dalla Serie A di oggi.** Per i 291 calciatori all'asta del listone (quotazione vera di fantacalcio.it, 21 dic 2026) si sono
+   raccolti i numeri di campionato di quest'anno (16 giornate: presenze, gol, assist; portieri gol subiti; aiutanti, `raccolta\parti\seriea-*.json`,
+   dai tabellini ESPN e dai dati della Lega; i gol di ogni squadra tornano con la classifica) e della stagione scorsa (fantacalcio.it 2025-26).
+   Da questi si ricava, ruolo per ruolo, quanto pesano sulla quotazione (minimi quadrati con un piccolo freno):
+   - **le voci:** gol a partita, assist a partita (portieri: gol subiti a partita), quanta parte delle partite ha giocato in tutto, e quanta quest'anno;
+   - **la stagione scorsa conta a metà:** una partita dell'anno scorso vale mezza partita di quest'anno. Così chi è forte e ha giocato poco per un
+     infortunio non crolla (provato anche 0, ¼, ¾ e 1: con ½ la regola resta precisa quasi come con 0 e i casi come Kane, Lautaro e Yildiz non crollano);
+     conta solo se l'anno scorso giocava in uno dei 5 grandi campionati con almeno 5 presenze;
+   - con poche partite i numeri si avvicinano alla media del ruolo (come 3 partite in più alla media).
+   Quanto è precisa sulla Serie A: in media sbaglia di ±2,5 crediti i portieri, ±2,7 i difensori, ±2,8 i centrocampisti, ±3,5 gli attaccanti.
+2. **Il peso della lega.** Un gol vale uguale dappertutto, ma dove si segna di più un gol conta un po' meno: gol, assist e gol subiti si moltiplicano per
+   (gol a partita della Serie A ÷ gol a partita di quella lega), in questa stagione, dalle classifiche ESPN del 29 dic (gol fatti di tutte le squadre ÷ partite):
+   | Lega | Gol a partita per squadra | Peso |
+   |---|---|---|
+   | Italia | 1,556 | 1 |
+   | Inghilterra | 1,397 | 1,114 |
+   | Francia | 1,460 | 1,066 |
+   | Spagna | 1,523 | 1,022 |
+   | Germania | 1,750 | 0,889 |
+   La stagione scorsa usa il peso della lega in cui giocava (con i gol a partita di quest'anno).
+3. **La scala del listone.** La stessa regola dà un punteggio a tutti; poi, ruolo per ruolo, i punteggi si mettono in fila e prendono i prezzi del listone
+   nello stesso ordine e nella stessa proporzione: il più caro della superlega vale quanto il più caro del listone (attaccanti 40, centrocampisti 32,
+   difensori 23, portieri 19) e ci sono, in proporzione, tanti cari, medi e da poco quanti in Serie A (i crediti all'asta sono gli stessi). Le fasce
+   A/B/C escono da queste quotazioni, con le proporzioni del listone. Chi va solo in campo (X) si decide coi numeri: gli italiani come nel listone, gli
+   stranieri se quasi non hanno giocato.
+4. **Il controllo** (`quotazioni-controllo.md`): i 40 più cari, i 10 più cari per ruolo, squadra italiana per squadra italiana «in Serie A valeva X,
+   qui vale Y», confronti tra uno straniero e l'italiano coi numeri più simili, e i casi che a occhio non tornano (segnalati, NON aggiustati a mano:
+   per esempio Thuram 39 → 30, Gila 16 → 6, Raimondo 20 → 28, e gli infortunati di quest'anno che con i numeri dell'anno scorso varrebbero di più).
+   Le italiane all'asta scendono un po' in totale (Inter 328 → 293), perché nello stesso listone ci sono più campioni.
+5. **Il bilanciamento vero si chiude quando il gioco c'è:** si fanno giocare al motore tante giornate e si controlla che chi costa di più faccia davvero
+   più punti. Fino ad allora queste quotazioni sono una PROPOSTA.
+
+Prima (29 dic pomeriggio) gli stranieri avevano una quotazione dal modello delle quotazioni finali di fantacalcio.it di 11 stagioni (`strumenti\fit.js`)
+e gli italiani tenevano quella del listone: superata da questa regola unica.
 
 ## I nomi e gli stemmi
 - Un nome per squadra uguale ovunque (dati, SQUADRE, stemmi): Man City, Man United, Newcastle, Aston Villa, Tottenham, Arsenal, Chelsea,
