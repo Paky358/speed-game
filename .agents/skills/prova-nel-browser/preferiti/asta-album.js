@@ -43,24 +43,27 @@
       [].slice.call(a[4] || []).forEach(function (kv) { if (/^al_/.test(kv[0])) { (salvati[nome] = salvati[nome] || []).push({ k: kv[0], x: kv[1], podio: !!(w && w.document && w.document.querySelector(".st-gradini")) }); } });
       return interno(nome, a, w);
     }; }, set: function (f) { interno = f; } });
-    var guarda = setInterval(function () { ["Paky", "Giulia", "Luca"].forEach(function (n) { var w = W.finestra(n); if (!w) return; qa(w, ".avviso-trofeo").forEach(function (b) { if (/Nell'album/.test(b.textContent)) avvisi[n] = b.textContent.replace(/\s+/g, " ").trim(); }); }); }, 150);
+    var guarda = setInterval(function () { ["Paky", "Giulia", "Luca"].forEach(function (n) { var w = W.finestra(n); if (!w) return; qa(w, ".avviso-trofeo").forEach(function (b) { var tx = b.textContent.replace(/\s+/g, " ").trim().slice(0, 50); W.__visti1 = W.__visti1 || {}; (W.__visti1[n] = W.__visti1[n] || []).indexOf(tx) < 0 && W.__visti1[n].push(tx); if (/Nell'album/.test(b.textContent)) avvisi[n] = b.textContent.replace(/\s+/g, " ").trim(); }); }); }, 150);
     var x = [];
     try {
       var r = await cap.tf1.fai();
-      await W.dorme(14000);   // (gli avvisi dei trofei vengono prima; poi «📒 Nell'album»)
+      for (var at = 0; at < 30 && !(avvisi.Paky && avvisi.Luca); at++) { ["Paky", "Giulia", "Luca"].forEach(function (n) { var w = W.finestra(n); if (w && q(w, ".al-esito")) W.clicca(w, /Avanti/); }); await W.dorme(1000); }   // (gli avvisi dei trofei vengono prima; poi «📒 Nell'album»; 21 dic 2026: dietro i punti da allenatore aspettano «Avanti»)
       ["Paky", "Giulia", "Luca"].forEach(function (n) {
         var l = salvati[n] || [];
         if (l.length !== 5) no(n + ": figurine salvate " + l.length + " (voluto 5, una per calciatore)");
         l.forEach(function (s) {
           if (!s.podio) no(n + ": album salvato prima del podio (" + s.k + ")");
           if (!/^al_oggi\.(fc\d+|k[A-Za-z]+)$/.test(s.k)) no(n + ": chiave strana " + s.k);
-          if (!s.x || s.x.length !== 25) no(n + ": la voce " + s.k + " non ha 25 numeri");
-          else if (!(s.x[18] > 0)) no(n + ": la voce " + s.k + " non dice quando l'hai presa (x[18])");
-          else if ([0, 1, 2].indexOf(s.x[16]) < 0 || s.x[17] !== 0) no(n + ": la voce " + s.k + " ha metallo/pacchetti " + s.x[16] + "/" + s.x[17]);
+          // 📦 (29 dic 2026: l'album solo dai pacchetti) la voce ha 26 numeri: i numeri «con te» sì, la figurina no (x[25] = 1), né il metallo né il «quando»
+          if (!s.x || s.x.length !== 26) no(n + ": la voce " + s.k + " non ha 26 numeri");
+          else if (s.x[25] !== 1) no(n + ": la voce " + s.k + " attacca la figurina giocando (x[25] = " + s.x[25] + ", voluto 1: solo i numeri)");
+          else if (s.x[18] !== 0) no(n + ": la voce " + s.k + " dice quando l'hai presa, ma non l'hai presa (x[18] = " + s.x[18] + ")");
+          else if (s.x[16] !== -1 || s.x[17] !== 0) no(n + ": la voce " + s.k + " ha metallo/pacchetti " + s.x[16] + "/" + s.x[17] + " (voluto -1/0)");
           else { if (s.x[6] !== 1) no(n + ": " + s.k + " partite " + s.x[6]); if (s.x[0] + s.x[4] + s.x[5] !== 1) no(n + ": " + s.k + " comprato/ufficio/scambio " + s.x.slice(0, 6)); if (s.x[0] && (s.x[2] !== s.x[1] || s.x[3] !== s.x[1])) no(n + ": " + s.k + " prezzo più basso e più alto sbagliati " + s.x.slice(0, 4)); }
         });
-        var pk = pacchi[n] || []; if (pk.length !== 1 || pk[0].n !== 1 || !pk[0].podio) no(n + ": pacchetti salvati " + JSON.stringify(pk) + " (voluto uno, +1, sul podio)");
-        if (!avvisi[n] && n !== "Giulia") no(n + ": niente avviso «📒 Nell'album» dopo il podio");   // (Giulia in tf1 ricarica sul podio prima del suo avviso: le figurine restano salvate una volta, l'avviso non torna)
+        var pk = pacchi[n] || []; if (pk.length !== 1 || (pk[0].n !== 1 && pk[0].n !== 2) || !pk[0].podio) no(n + ": pacchetti salvati " + JSON.stringify(pk) + " (voluto uno, +1 o +2 per chi vince, sul podio)");
+        var pos = (r && r.pos) || null; void pos;
+        if (!avvisi[n] && n !== "Giulia") no(n + ": niente avviso «📒 Nell'album» dopo il podio (visti: " + JSON.stringify((W.__visti1 || {})[n] || []) + ")");   // (Giulia in tf1 ricarica sul podio prima del suo avviso: le figurine restano salvate una volta, l'avviso non torna)
       });
       // 📦 (29 nov 2026) il «+1» con la busta sul tasto della Rivincita: chi gioca col profilo sì, Bea che guarda no; e col tetto del giorno raggiunto no
       ["Paky", "Giulia", "Luca"].forEach(function (n) { var w = W.finestra(n); if (w && !q(w, ".pk-piu")) no(n + ": a fine partita niente «+1» sulla Rivincita"); });
@@ -76,12 +79,16 @@
         if (await caso({}, true)) no("chi guarda vede il «+1»");
       } finally { wp.SGNube.statGioco = ng; }
       x.push("«+1»: Paky, Giulia e Luca sì, Bea no; il tetto del giorno lo toglie");
+      // 🏆 (29 dic 2026) chi vince ne prende 2, gli altri 1: almeno uno con 2 (chi è primo; a pari punti tutti i primi), mai tutti
+      var due = ["Paky", "Giulia", "Luca"].filter(function (n) { return (pacchi[n] || [])[0] && pacchi[n][0].n === 2; });
+      if (!due.length) no("nessuno ha preso 2 pacchetti: chi vince doveva averne uno in più " + JSON.stringify(pacchi));
+      x.push("pacchetti: " + ["Paky", "Giulia", "Luca"].map(function (n) { return n + " +" + ((pacchi[n] || [])[0] || {}).n; }).join(", "));
       if (salvati.Bea) no("Bea guarda e salva l'album");
       if (pacchi.Bea) no("Bea guarda e prende un pacchetto");
       var uff = 0; ["Paky", "Giulia", "Luca"].forEach(function (n) { (salvati[n] || []).forEach(function (s) { uff += s.x[4]; }); });
       if (uff < 3) no("d'ufficio nell'album " + uff + " (tf1 ne conta almeno uno per ruolo)");
       x.push("tf1: " + String(r).slice(0, 90) + "…");
-      x.push("album: 5 figurine a testa sul podio, d'ufficio " + uff + "; Paky «" + (avvisi.Paky || "").slice(0, 60) + "»");
+      x.push("album: 5 voci a testa sul podio (solo i numeri, niente figurine), d'ufficio " + uff + "; Paky «" + (avvisi.Paky || "").slice(0, 60) + "»");
       var ese = (salvati.Paky || [])[0]; if (ese) x.push("es. " + ese.k + " = " + JSON.stringify(ese.x));
     } finally { clearInterval(guarda); delete W.__spiaProgressi; W.__spiaProgressi = null; }
     return x.join(" · ");
@@ -122,7 +129,7 @@
     try {
       var P = await W.apriTel("Paky", { x: 0 });
       if (!P.SG_FANTA_IDS) await new Promise(function (ok) { P.SGCuore.caricaPezzo("asta").then(ok, ok); });
-      var d = datiFinti(P); stat.al_oggi = d.st.al_oggi; stat.al_201718 = d.st.al_201718; pulisciViste(P); senzaScelte(P);
+      var d = datiFinti(P); stat.al_oggi = d.st.al_oggi; stat.al_201718 = d.st.al_201718; stat.puScelto = "fc0"; pulisciViste(P);   // (29 dic 2026: il pupillo già scelto, di nessuno: la riga resta «Il tuo album») senzaScelte(P);
       // 1. la prima schermata della Mini Asta: «📒 Il tuo album · 3 figurine»
       var g = P.SGCuore.giochi.filter(function (y) { return y.id === "astafanta"; })[0]; P.SGCuore.schermataModo(g); await W.dorme(300);
       if (!/Il tuo album/.test(testo(P, ".alb-entra")) || !/3 figurine/.test(testo(P, ".alb-entra"))) no("nella prima schermata della Mini Asta: «" + testo(P, ".alb-entra") + "»");
@@ -173,7 +180,7 @@
       // uno mai preso: il fumetto, niente scheda
       var mai = [].filter.call(si.querySelectorAll(".lb-cas"), function (b) { return !b.__c.x && !b.__c.esce && b.__c.met !== "rara"; })[0]; mai.click(); await W.dorme(300);
       if (q(P, ".alb-velo")) no("toccando uno mai preso si apre la scheda");
-      if (!/Non l'hai ancora preso/.test(testo(P, ".lb-fum"))) no("toccando uno mai preso non c'è «Non l'hai ancora preso…»");
+      if (!/Non ce l'hai ancora/.test(testo(P, ".lb-fum")) || !/pacchetti/.test(testo(P, ".lb-fum"))) no("toccando uno mai preso non c'è «Non ce l'hai ancora… si trova nei pacchetti»");   // (29 dic 2026: l'album si riempie solo dai pacchetti)
       x.push("schede: Martinez L. (senza prezzi) e Barella; mai preso: il fumetto");
       // 5. «Ordina»: per ruolo (4 sezioni, l'indice dei ruoli), per rarità, per ottenimento (le prese in alto), per copie; si ricorda
       await ordina(P, "ruolo");
@@ -186,7 +193,7 @@
       var giusto = ["ex", "rara", "oro", "argento", "bronzo"].filter(function (m) { return ks.indexOf(m) >= 0; }); if (ks.join(",") !== giusto.join(",")) no("per rarità l'ordine è " + ks.join(","));
       await ordina(P, "presa"); var tutte = qa(P, ".cat-lista .lb-cas"); if (qa(P, ".cat-sq").length !== 1 || q(P, ".cat-ind")) no("per ottenimento ci vuole la griglia sola, senza sezioni né indice");
       if (!tutte.slice(0, 3).every(function (b) { return b.__c.x; })) no("per ottenimento le prese non sono in alto");
-      await ordina(P, "copie"); tutte = qa(P, ".cat-lista .lb-cas"); if (tutte[0].__c.nome !== "Martinez L." || !/×3/.test(tutte[0].textContent)) no("per copie in cima c'è «" + tutte[0].__c.nome + "» (voluto Martinez L. ×3)");
+      await ordina(P, "copie"); tutte = qa(P, ".cat-lista .lb-cas"); var cp = function (e) { var m = /×(\d+)/.exec(e.textContent); return m ? +m[1] : (e.__c.x ? 1 : 0); }, mx = Math.max.apply(null, tutte.map(cp)); if (cp(tutte[0]) !== mx) no("per copie in cima c'è «" + tutte[0].__c.nome + "» ×" + cp(tutte[0]) + " (la più copiata ne ha " + mx + ")");   // (29 dic 2026: le copie sono quelle dei pacchetti, più 1 se presa giocando prima)
       if (P.localStorage.getItem("sg-alb-ordine") !== "copie") no("l'ordine non si ricorda sul telefono");
       await ordina(P, "squadra");
       x.push("Ordina: ruolo (4 sezioni), rarità " + giusto.join("/") + ", ottenimento, copie (Martinez L. ×3 in cima)");
@@ -318,7 +325,7 @@
         await apriCatalogo(P, "oggi");
         if (qa(P, ".cat-sq").length !== 20) no("nel catalogo ci sono " + qa(P, ".cat-sq").length + " sezioni (volute le 20 squadre, niente aggiornamenti in fondo)");
         await salta(P, "Inter");
-        var bis = carta(P, "Inter", "Bisseck"); if (!bis || !bis.querySelector(".cat-pkv svg")) no("Bisseck (uscito, non preso) non ha la scatolina 📦");
+        var bis = carta(P, "Inter", "Bisseck"); if (!bis || bis.querySelector(".cat-pkv")) no("Bisseck (uscito, non preso) ha ancora la scatolina 📦 (dal 29 dic 2026 tutte si trovano solo nei pacchetti: la scatolina non c'è più)");
         if (/Solo nei pacchetti/.test(bis.textContent)) no("sulla sagoma di Bisseck c'è ancora la scritta «Solo nei pacchetti»");
         bis.click(); await W.dorme(200); if (!/Solo nei pacchetti/.test(testo(P, ".lb-fum"))) no("il fumetto di Bisseck non dice «Solo nei pacchetti»");
         var mar = carta(P, "Inter", "Martinez L."); if (!mar || !mar.querySelector(".lb-fig") || !mar.__c.esce) no("Martinez L. (uscito, preso) non resta al suo posto con la figurina");
@@ -327,7 +334,7 @@
         var arrInter = ((P.SG_ALBUM_ARRIVI || {}).oggi || {}).Inter || [], nBar = 245 + arrInter.length;
         if (!bar || !bar.__c.arrivo || bar.__c.num !== nBar) no("Barella (arrivato dopo) non ha il n. " + nBar + " (" + (bar && bar.__c.num) + ")");
         var l = si.__lista, ib = l.indexOf(bar.__c); if (ib < 0 || l.slice(0, ib).some(function (c) { return "PDCA".indexOf(c.ruolo) > 2; }) || l.slice(ib + 1).some(function (c) { return "PDCA".indexOf(c.ruolo) < 2; })) no("Barella non è tra i centrocampisti dell'Inter");
-        x.push("Inter «" + si.querySelector(".cat-tit .lb-conto .n").textContent + "»: Barella arrivato dopo tra i centrocampisti (n. " + nBar + "), Martinez L. al suo posto, Bisseck con la 📦");
+        x.push("Inter «" + si.querySelector(".cat-tit .lb-conto .n").textContent + "»: Barella arrivato dopo tra i centrocampisti (n. " + nBar + "), Martinez L. al suo posto, Bisseck senza scatolina");
       } finally { var D0 = JSON.parse(salvaD), F0 = JSON.parse(salvaF); Object.keys(D0).forEach(function (k) { DAT[k] = D0[k]; }); Object.keys(F0).forEach(function (k) { FIS[k] = F0[k]; }); }
       var err = W.erroriTel(); if (err.length) no("errori: " + err.slice(0, 3).join(" | "));
     } finally { W.__statFinte = null; }
@@ -422,7 +429,7 @@
       if (!await W.aspetta(function () { return /Oro!/.test(testo(P, ".lb-su")); }, 60000)) no("niente festa «⬆ Oro!» quando il metallo sale");   // (prima volano le figurine nuove dei pacchetti)
       await W.aspetta(function () { return !album(P).cat.festeggia; }, 90000);
       // 9. per numero di copie: in cima quella con più copie
-      await ordina(P, "copie"); var copieDi = function (x) { return x ? (x[0] || 0) + (x[4] || 0) + (x[5] || 0) + (x[17] || 0) : 0; }, cas4 = qa(P, ".cat-lista .lb-cas").slice(0, 4), cc = cas4.map(function (b) { return copieDi(b.__c.x); });   // (29 nov 2026: le copie dai DATI. Il «×N» c'è solo sulle carte già viste: quelle appena trovate nei pacchetti arrivano col loro volo, e prima la prova le leggeva vuote, a volte sì e a volte no)
+      await ordina(P, "copie"); var copieDi = function (x) { return x ? (x[17] || 0) + (x[25] === 0 || x[25] === 3 ? 1 : 0) : 0; }, cas4 = qa(P, ".cat-lista .lb-cas").slice(0, 4), cc = cas4.map(function (b) { return copieDi(b.__c.x); });   // (29 nov 2026: le copie dai DATI. Il «×N» c'è solo sulle carte già viste: quelle appena trovate nei pacchetti arrivano col loro volo, e prima la prova le leggeva vuote, a volte sì e a volte no)
       cas4.forEach(function (b) { var e = b.querySelector(".lb-copie"); if (b.querySelector(".lb-fig") && copieDi(b.__c.x) >= 2 && (!e || e.textContent !== "×" + copieDi(b.__c.x))) no(b.__c.nome + ": già nell'album ma il «×» dice «" + (e ? e.textContent : "niente") + "» (voluto ×" + copieDi(b.__c.x) + ")"); });
       if (!cc[0] || cc.some(function (n, i) { return i && n > cc[i - 1]; })) no("per copie l'ordine in cima è " + cc.join(", "));
       senzaScelte(P);
@@ -596,5 +603,234 @@
       x.push("l'ultimo aperto salvato uguale");
     } finally { W.__statFinte = null; }
     return x.join(" · ");
+  } });
+
+  // ===================== 📦🎁✨ 29 dic 2026: l'album solo dai pacchetti, il pupillo in regalo, la versione speciale =====================
+  // al14 l'album si riempie solo dai pacchetti: la voce coi soli numeri (x[25] = 1) è una sagoma, quella di prima (presa giocando) resta, il
+  //      pacchetto la attacca tenendo i numeri «con te» di prima; niente scatolina «solo nei pacchetti»; il fumetto non dice più «compralo all'asta»
+  // al15 il pupillo in regalo: la riga della Mini Asta, la scelta che si apre da sola la prima volta (una volta), ‹ torna allo scaffale con la
+  //      casella del regalo, la ricerca, «Ci penso» non salva, «Sì, è lui» salva UNA volta (un secondo salvataggio tiene il primo), la figurina
+  //      olografica in oggi e in una stagione passata, la riga della Mini Asta torna «Il tuo album»
+  // al16 la versione speciale online (la partita di tf1: Paky, Giulia, Luca + Bea che guarda): Giulia ha tutti i calciatori d'oro dai pacchetti
+  //      (le arriva col join), a Paky chi tiene la partita dà il pupillo sulla sua prima carta; sugli altri telefoni la rosa all'asta, la giornata e
+  //      le pagelle mostrano le carte speciali. opz.giro 1 o 2 cambia stile e misura di ogni telefono; opz.foto: le foto (W.__scatta)
+  // al17 le foto della scelta del pupillo e della figurina olografica (PUP_OLO A e B) su 360x640 e 412x915 (solo con opz.foto)
+  function misuraTel(w, l, h) { var fe = w.frameElement; fe.style.width = l + "px"; fe.style.height = h + "px"; try { w.dispatchEvent(new w.Event("resize")); } catch (e) {} }
+  async function scattaTel(w, n) {
+    if (!W.__conFoto) return; var fe = w.frameElement, tr0 = fe.style.transform, z0 = fe.style.zIndex; fe.style.transform = "none"; fe.style.zIndex = "9";
+    var an = (w.document.getAnimations ? w.document.getAnimations() : []).filter(function (a) { return /^sp[AB]$/.test(a.animationName || ""); });   // (la luce che pulsa: la foto nel momento più acceso)
+    an.forEach(function (a) { try { a.pause(); a.currentTime = a.effect.getTiming().duration; } catch (e) {} }); await W.dorme(160);
+    var r = fe.getBoundingClientRect(); W.__scatta = { n: n, x: r.left, y: r.top, w: r.width, h: r.height }; await W.aspetta(function () { return !W.__scatta; }, 10000); W.__scatta = null; an.forEach(function (a) { try { a.play(); } catch (e) {} });
+    fe.style.transform = tr0; fe.style.zIndex = z0;
+  }
+  COPIONE.aggiungi("al14", { nome: "📦 Album solo dai pacchetti: la voce coi soli numeri è una sagoma, quella di prima resta, il pacchetto la attacca coi numeri di prima", fai: async function () {
+    var x = [], stat = { al_oggi: {}, pk: { oggi: 1 }, puScelto: "fc0" }, salvate = [];
+    statConSpia(stat, salvate);
+    try {
+      var P = await W.apriTel("Paky", { x: 0 });
+      if (!P.SG_FANTA_IDS) await new Promise(function (ok) { P.SGCuore.caricaPezzo("asta").then(ok, ok); });
+      pulisciViste(P); senzaScelte(P); try { P.localStorage.removeItem("sg-pk-visto"); } catch (e) {}
+      var id = function (k) { return "fc" + P.SG_FANTA_IDS[k]; }, iB = id("Barella (Inter)"), iL = id("Martinez L. (Inter)");
+      if (!P.SG_FANTA_IDS["Martinez L. (Inter)"]) no("non trovo Martinez L. dell'Inter");
+      stat.al_oggi[iB] = [1, 14, 14, 14, 0, 0, 1, 65, 75, 0, 1, 0, 0, 0, 75, "2026-11-20|Lecce|0", 1, 0, 5000000];   // (di prima: presa giocando, RESTA)
+      stat.al_oggi[iL] = [1, 30, 30, 30, 0, 0, 3, 200, 230, 2, 0, 0, 0, 0, 90, "2026-12-29|Roma|2", -1, 0, 0, 0, 0, 0, 0, 0, 0, 1];   // (comprato all'asta dopo il 29 dic: solo i numeri)
+      var g = P.SGCuore.giochi.filter(function (y) { return y.id === "astafanta"; })[0], rigaN = function () { var pk = stat.pk; stat.pk = {}; try { return P.SGCuore.rigaAlbum(g); } finally { stat.pk = pk; } }, riga = rigaN();   // (coi pacchetti da aprire la riga dice quelli)
+      if (!riga || !/1 figurina/.test(riga.textContent)) no("la riga della Mini Asta non dice «1 figurina» (" + (riga && riga.textContent) + ")");
+      await apriCatalogo(P, "oggi"); await salta(P, "Inter");
+      var cb = carta(P, "Inter", "Barella"), cl = carta(P, "Inter", "Martinez L.");
+      if (!cb || !cb.__c.x) no("Barella (presa giocando prima del 29 dic) non è più nell'album");
+      if (!cb.querySelector(".cat-come")) no("Barella: manca il simbolino di come l'hai presa");
+      if (!cl || cl.__c.x || !cl.querySelector(".lb-vuoto")) no("Martinez L. (solo i numeri, comprato all'asta) è nell'album come figurina");
+      if (qa(P, ".cat-pkv").length) no("c'è ancora la scatolina «solo nei pacchetti» (" + qa(P, ".cat-pkv").length + ")");
+      if (!/2 \//.test(testo(P, ".cat-riga")) && !/1 \//.test(testo(P, ".cat-riga"))) x.push("riga: " + testo(P, ".cat-riga"));
+      cl.click(); await W.dorme(300); var tf = testo(P, ".lb-fum");
+      if (/compralo all'asta|si attacca qui/i.test(tf) || !/pacchetti/.test(tf)) no("il fumetto di chi manca: «" + tf + "»");
+      x.push("Barella resta, Martinez L. è una sagoma; fumetto «" + tf.slice(0, 60) + "»");
+      P.SG_PROVA_PACCO = function (pacchi, ab) { var c = ab.tutte.filter(function (y) { return y.id === iL; })[0]; pacchi[0][0] = { c: c, id: iL, nuova: true, sale: false, met: c.met }; return pacchi; };
+      var e = await album(P).prendi(null, 1); P.SG_PROVA_PACCO = null;
+      var v = stat.al_oggi[iL]; if (!e || !e.uscite.length) no("il pacchetto non si apre");
+      if (!e.uscite.filter(function (o) { return o.id === iL; })[0].nuova) no("Martinez L. non esce come NUOVA");
+      if (!v || v[25] !== 2) no("dopo il pacchetto la voce di Martinez L. non dice «trovata in un pacchetto» (x[25] = " + (v && v[25]) + ")");
+      if (!(v[18] > 0) || v[17] !== 1) no("dopo il pacchetto: quando " + v[18] + ", pacchetti " + v[17]);
+      if (v[6] !== 3 || v[9] !== 2 || v[7] !== 200) no("i numeri «con te» di prima sono cambiati: partite " + v[6] + ", gol " + v[9] + ", voti " + v[7]);
+      if (v[16] < 0) no("dopo il pacchetto il metallo preso è " + v[16]);
+      var vb = stat.al_oggi[iB]; e.uscite.forEach(function (o) { var y = stat.al_oggi[o.id]; if (!y || (o.id !== iB && y[25] !== 2)) no(o.c.nome + ": voce dopo il pacchetto " + JSON.stringify(y)); });
+      if (vb && vb[25] === 1) no("Barella è diventata «solo i numeri»");
+      riga = rigaN(); var nn = (riga.textContent.match(/(\d+) figurin/) || [])[1];
+      var attese = {}; attese[iB] = 1; e.uscite.forEach(function (o) { attese[o.id] = 1; });
+      if (+nn !== Object.keys(attese).length) no("dopo il pacchetto la riga dice «" + riga.textContent + "» (volute " + Object.keys(attese).length + ")");
+      q(P, ".cat-riga .ind").click(); await W.aspetta(function () { return q(P, ".cat-scaff"); }, 8000);
+      var cc = testo(P, ".cat-cop[data-stag=oggi] .cat-pc"); if (!new RegExp("^" + Object.keys(attese).length + " / ").test(cc)) no("lo scaffale dice «" + cc + "» (volute " + Object.keys(attese).length + ")");
+      await apriCatalogo(P, "oggi"); await salta(P, "Inter"); cl = carta(P, "Inter", "Martinez L.");
+      if (!cl || !cl.__c.x) no("dopo il pacchetto Martinez L. non è nell'album");
+      x.push("il pacchetto lo attacca coi numeri di prima (3 partite, 2 gol); scaffale «" + cc + "», riga «" + riga.textContent.replace(/\s+/g, " ").slice(0, 50) + "»");
+      var err = W.erroriTel(); if (err.length) no("errori: " + err.slice(0, 3).join(" | "));
+    } finally { W.__statFinte = null; W.__spiaProgressi = null; }
+    return x.join(" · ");
+  } });
+  COPIONE.aggiungi("al15", { nome: "🎁 Il pupillo in regalo: la riga, la scelta (una volta, si apre da sola la prima volta), la conferma, salvato una volta, olografico in ogni stagione", fai: async function () {
+    var x = [], stat = { al_oggi: {} }, salvate = [];
+    statConSpia(stat, salvate);
+    try {
+      var P = await W.apriTel("Paky", { x: 0 });
+      if (!P.SG_FANTA_IDS) await new Promise(function (ok) { P.SGCuore.caricaPezzo("asta").then(ok, ok); });
+      var kReg = "sg-pup-regalo-" + (((P.SGNube.utente && P.SGNube.utente()) || {}).uid || "io");   // (la memoria dei telefoni finti ha un altro nome: la chiave si toglie per nome)
+      pulisciViste(P); senzaScelte(P); P.localStorage.removeItem(kReg);
+      if (!P.SGCuore.profiloVero()) no("il telefono finto non ha un profilo vero");
+      var iL = "fc" + P.SG_FANTA_IDS["Martinez L. (Inter)"], g = P.SGCuore.giochi.filter(function (y) { return y.id === "astafanta"; })[0], riga = P.SGCuore.rigaAlbum(g);
+      if (!riga || !/regalo/i.test(riga.textContent)) no("la riga della Mini Asta non offre il regalo (" + (riga && riga.textContent) + ")");
+      riga.click(); if (!await W.aspetta(function () { return q(P, ".pup-sc .pup-c canvas"); }, 20000)) no("il tocco sulla riga non apre la scelta del pupillo");
+      x.push("riga «" + riga.textContent.replace(/\s+/g, " ").slice(0, 40) + "» → la scelta");
+      q(P, ".pup-sc .ind").click(); if (!await W.aspetta(function () { return q(P, ".cat-scaff"); }, 8000)) no("‹ dalla scelta non torna allo scaffale");
+      await W.dorme(700); if (q(P, ".pup-sc")) no("tornato allo scaffale, la scelta si riapre da sola");
+      if (!q(P, ".alb-regalo")) no("sullo scaffale manca la casella del regalo");
+      // la prima volta dai Trofei (senza la riga) si apre da sola: un altro telefono, pulito
+      P.localStorage.removeItem(kReg);
+      P.SGCuore.apriAlbum(); if (!await W.aspetta(function () { return q(P, ".pup-sc"); }, 15000)) no("la prima volta la scelta non si apre da sola");
+      q(P, ".pup-sc .ind").click(); await W.aspetta(function () { return q(P, ".cat-scaff"); }, 8000);
+      P.SGCuore.apriAlbum(); await W.aspetta(function () { return q(P, ".cat-scaff"); }, 8000); await W.dorme(700);
+      if (q(P, ".pup-sc")) no("la seconda volta la scelta si apre di nuovo da sola");
+      q(P, ".alb-regalo").click(); if (!await W.aspetta(function () { return q(P, ".pup-sc .pup-c canvas"); }, 15000)) no("la casella del regalo non apre la scelta");
+      var nSq = qa(P, ".pup-sqb").length; if (nSq !== 20) no("nella scelta ci sono " + nSq + " squadre");
+      var inp = q(P, ".pup-cerca"); inp.value = "martinez l"; inp.dispatchEvent(new P.Event("input")); await W.dorme(700);
+      var cel = qa(P, ".pup-c"); cel = cel.filter(function (c) { return c.getAttribute("data-id") === iL; }); if (!cel.length) no("cercando «martinez l»: " + cel.map(function (c) { return c.textContent; }).join(", "));
+      cel[0].click(); await W.dorme(300);
+      if (!q(P, ".pup-conf") || !/per sempre/.test(testo(P, ".pup-conf"))) no("la conferma non dice «per sempre»: " + testo(P, ".pup-conf"));
+      if (!q(P, ".pup-conf .pup-olo")) no("nella conferma la figurina non è olografica");
+      q(P, ".pup-tasti .sec").click(); await W.dorme(250); if (q(P, ".pup-conf") || stat.puScelto) no("«Ci penso» non chiude o salva lo stesso");
+      cel[0].click(); await W.dorme(300); q(P, ".pup-si").click();
+      if (!await W.aspetta(function () { return q(P, ".cat-scaff") && !q(P, ".pup-sc"); }, 8000)) no("dopo «Sì, è lui» non torna allo scaffale");
+      if (stat.puScelto !== iL) no("salvato il pupillo «" + stat.puScelto + "» (voluto " + iL + ")");
+      var nS = salvate.filter(function (s) { return s.set.some(function (kv) { return kv[0] === "puScelto"; }); }).length; if (nS !== 1) no("il pupillo salvato " + nS + " volte");
+      if (q(P, ".alb-regalo")) no("scelto il pupillo, sullo scaffale c'è ancora il regalo");
+      var e2 = await P.__astaSpec.pupSalva("fc1"); if (stat.puScelto !== iL || !e2 || e2.gia !== iL) no("un secondo salvataggio cambia il pupillo (" + stat.puScelto + ")");
+      x.push("«Ci penso» non salva; «Sì, è lui» salva una volta; un secondo tentativo tiene il primo");
+      await apriCatalogo(P, "oggi"); await salta(P, "Inter"); var cl = carta(P, "Inter", "Martinez L.");
+      if (!cl || !cl.__c.x || !cl.__c.pup || !cl.querySelector(".pup-olo")) no("nell'album di oggi Martinez L. non è olografico");
+      cl.click(); await W.dorme(500); if (!q(P, ".alb-foglio .pup-olo")) no("nella scheda la figurina non è olografica"); var ax = q(P, ".alb-foglio .ask-x"); if (ax) ax.click(); await W.dorme(200);
+      q(P, ".cat-riga .ind").click(); await W.aspetta(function () { return q(P, ".cat-scaff"); }, 8000);
+      await apriCatalogo(P, "2020-21"); await salta(P, "Inter"); var c2 = carta(P, "Inter", "Martinez L.") || carta(P, "Inter", "Lautaro");
+      if (!c2 || !c2.__c.pup || !c2.querySelector(".pup-olo")) no("nel 2020-21 il pupillo non è olografico");
+      x.push("olografico oggi e nel 2020-21");
+      riga = P.SGCuore.rigaAlbum(g); if (/regalo/i.test(riga.textContent) || !/Il tuo album/.test(riga.textContent)) no("dopo la scelta la riga dice «" + riga.textContent + "»");
+      var err = W.erroriTel(); if (err.length) no("errori: " + err.slice(0, 3).join(" | "));
+    } finally { W.__statFinte = null; W.__spiaProgressi = null; }
+    return x.join(" · ");
+  } });
+  COPIONE.aggiungi("al16", { nome: "✨ Versione speciale online in 3 + Bea che guarda: le carte d'oro dai pacchetti e il pupillo speciali nella rosa all'asta, nella giornata e nelle pagelle, per tutti", fai: async function (opz) {
+    opz = opz || {}; var giro = +opz.giro || 1, x = [];
+    var PIANO = giro === 1 ? { Paky: ["A", 412, 915], Giulia: ["A", 360, 640], Luca: ["B", 360, 640], Bea: ["C", 412, 915] } : { Paky: ["B", 412, 915], Giulia: ["B", 360, 640], Luca: ["C", 360, 640], Bea: ["A", 412, 915] };
+    var NOMI = Object.keys(PIANO), cap = {}, orig = COPIONE.aggiungi;
+    COPIONE.aggiungi = function (n, s) { cap[n] = s; return orig(n, s); };
+    try { await COPIONE.carica("preferiti/asta-trofei.js"); } finally { COPIONE.aggiungi = orig; }
+    if (!cap.tf1) no("non trovo la prova tf1");
+    var fin = null, seme = null;
+    function semeGiulia() {
+      if (seme) return seme; var w = W.finestra("Giulia"); if (!w || !w.SG_FANTA_IDS || !w.SG_ALBUM_OGGI) return null; var al = {};
+      Object.keys(w.SG_ALBUM_OGGI).forEach(function (sq) { w.SG_ALBUM_OGGI[sq].forEach(function (v) { var k = w.SG_FANTA_IDS[v.slice(2) + " (" + sq + ")"]; if (k) al["fc" + k] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "", 2, 1, 5000000, 0, 0, 0, 0, 0, 0, 2]; }); });
+      return (seme = al);
+    }
+    Object.defineProperty(W, "__statFinte", { configurable: true, get: function () { return fin && function (nome, g) { var o = fin(nome, g); if (g === "astafanta" && nome === "Giulia") { var s = semeGiulia(); if (s) { o.al_oggi = s; o.puScelto = "fc0"; } } return o; }; }, set: function (f) { fin = f; } });
+    var fatto = false, visti = { slot: {}, pup: {}, az: {}, azPup: {} }, pag = {}, pagPup = {}, foto = {}, pupNome = null, coda = Promise.resolve();
+    function foto1(nome, cosa) { var k = nome + cosa; if (foto[k] || !W.__conFoto) return; foto[k] = 1; var w = W.finestra(nome), P2 = PIANO[nome]; coda = coda.then(function () { return scattaTel(w, "g" + giro + "-" + P2[0] + "-" + P2[1] + "x" + P2[2] + "-" + cosa + "-" + nome); }); }
+    function azXY(n, k) { var w = W.finestra(n); if (!w.__spXY) return; W.__trMis = W.__trMis || {}; W.__trMis[n + k] = w.__spXY.slice(); }
+    function rett(k, e) { var r = e.getBoundingClientRect(); W.__trMis = W.__trMis || {}; W.__trMis[k] = [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)]; }
+    var mon = (async function () {
+      while (!fatto) {
+        NOMI.forEach(function (n) {
+          var w = W.finestra(n); if (!w || !w.document || !w.document.body) return;
+          if (!w.__spPrep) { w.__spPrep = 1; w.__specStile = PIANO[n][0]; w.__spVisto = function (v, sx, sy, cv) { var r = cv.getBoundingClientRect(), X = r.left + sx * r.width, Y = r.top + sy * r.height, L = w.innerWidth, H = w.innerHeight; w.__spT = Date.now(); w.__spV = v; w.__spIn = X > L * 0.2 && X < L * 0.8 && Y > H * 0.3 && Y < H * 0.72; if (w.__spIn) w.__spXY = [Math.round(X), Math.round(Y)]; }; misuraTel(w, PIANO[n][1], PIANO[n][2]); if (n === "Paky") w.__stSempre = true; }
+          var st = w.__stFanta; if (n === "Paky" && st && !pupNome) { var gp = st.giocatori.filter(function (y) { return y.nome === "Paky"; })[0]; if (gp && gp.kit.length) { gp.sp = Object.assign({ s: {} }, gp.sp || {}, { p: w.__astaPup.idAlbum(gp.kit[0]) }); pupNome = gp.kit[0].nome; } }
+          var vis = function (e) { var r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4; };
+          var sl = qa(w, ".st-slot.sp" + PIANO[n][0]).filter(vis); if (sl.length) { visti.slot[n] = 1; if (!foto[n + "rosa"]) rett(n + "-rosa", sl[0]); foto1(n, "rosa"); if (!visti.dg) visti.dg = {}; if (!visti.dg[n]) { var sp0 = sl[0].querySelector("span:not(.sp-luce)"), cs = sp0 && w.getComputedStyle(sp0); visti.dg[n] = sl.map(function (e) { return (e.querySelector("span:not(.sp-luce)") || {}).textContent; }).join("/") + " " + (cs ? cs.borderTopColor + " " + cs.boxShadow.slice(0, 40) : "") + (w.document.getElementById("sg-spec") ? " css" : " NOcss") + (w.document.querySelector(".st-gr-carte.basso") ? " basso" : ""); } }
+          if (qa(w, ".st-slot.sp-pup").filter(vis).length) { visti.pup[n] = 1; foto1(n, "rosa-pupillo"); }
+          var pv = qa(w, ".st-pag.on .st-pv.sp"); if (pv.length) { pag[n] = Math.max(pag[n] || 0, pv.length); pagPup[n] = Math.max(pagPup[n] || 0, qa(w, ".st-pag.on .st-pv.sp-pup").length); var nTot = pv.length; if (nTot !== w.__pagN) { w.__pagN = nTot; w.__pagT = Date.now(); } if (nTot >= 3 && w.__pagT < Date.now() - 1300) { if (!foto[n + "pagelle"]) { rett(n + "-pag", pv[0]); var pp = q(w, ".st-pag.on .st-pv.sp-pup"); if (pp) rett(n + "-pagpup", pp); } foto1(n, "pagelle"); } }
+          if (w.__spT && Date.now() - w.__spT < 160) { visti.az[n] = 1; if (w.__spV === 2) visti.azPup[n] = 1; if (w.__spIn && w.__spV === 1 && (w.__azN = (w.__azN || 0) + 1) === 4) { azXY(n, "-az"); foto1(n, "azione"); } if (w.__spIn && w.__spV === 2 && (w.__azP = (w.__azP || 0) + 1) === 4) { azXY(n, "-azpup"); foto1(n, "azione-pupillo"); } }
+        });
+        await W.dorme(130);
+      }
+    })();
+    try {
+      var r = await cap.tf1.fai();
+      fatto = true; await mon; await coda;
+      x.push("tf1 OK: " + String(r).slice(0, 70) + "…");
+      var altri = ["Luca", "Bea"];
+      if (!altri.some(function (n) { return visti.slot[n]; })) no("né Luca né Bea vedono le carte speciali di Giulia nella rosa all'asta (" + JSON.stringify(visti.slot) + ")");
+      if (!NOMI.some(function (n) { return visti.az[n]; })) no("nella giornata nessuno vede un calciatore speciale in un'azione");
+      var p5 = NOMI.filter(function (n) { return pag[n] >= 3; }); if (p5.length < NOMI.length) no("nelle pagelle meno di 3 carte speciali su qualche telefono: " + JSON.stringify(pag));
+      NOMI.forEach(function (n) { if (pag[n] > 6) no(n + ": nelle pagelle " + pag[n] + " carte speciali (al massimo 5 di Giulia + il pupillo di Paky)"); if (pagPup[n] > 1) no(n + ": " + pagPup[n] + " pupilli nelle pagelle"); });
+      if (pupNome && !NOMI.some(function (n) { return pagPup[n] === 1; })) no("il pupillo di Paky (" + pupNome + ") non è speciale nelle pagelle");
+      x.push("rosa: " + JSON.stringify(visti.dg || {}) + " " + Object.keys(visti.slot).join(", ") + "; pupillo in rosa: " + (Object.keys(visti.pup).join(", ") || "-") + "; giornata: " + Object.keys(visti.az).join(", ") + " (pupillo " + (Object.keys(visti.azPup).join(", ") || "-") + "); pagelle " + JSON.stringify(pag) + ", pupillo " + JSON.stringify(pagPup) + " (" + (pupNome || "nessun pupillo") + ")");
+      if (W.__conFoto) x.push("foto: " + Object.keys(foto).length);
+      var err = W.erroriTel(); if (err.length) no("errori: " + err.slice(0, 3).join(" | "));
+    } finally { fatto = true; delete W.__statFinte; W.__statFinte = null; }
+    return x.join(" · ");
+  } });
+  COPIONE.aggiungi("al17", { nome: "🎁 Le foto: la scelta del pupillo, la conferma, la figurina olografica nell'album e nella scheda (A e B), su 360x640 e 412x915", fai: async function () {
+    var x = [], stat = { al_oggi: {} };
+    statConSpia(stat, []);
+    try {
+      var P = await W.apriTel("Paky", { x: 0 });
+      if (!P.SG_FANTA_IDS) await new Promise(function (ok) { P.SGCuore.caricaPezzo("asta").then(ok, ok); });
+      pulisciViste(P); senzaScelte(P); P.localStorage.setItem("sg-pup-regalo-" + (((P.SGNube.utente && P.SGNube.utente()) || {}).uid || "io"), "1");
+      var iL = "fc" + P.SG_FANTA_IDS["Martinez L. (Inter)"];
+      var MIS = [[360, 640], [412, 915]], n = 0;
+      for (var i = 0; i < MIS.length; i++) {
+        misuraTel(P, MIS[i][0], MIS[i][1]); await W.dorme(400); var M = MIS[i][0] + "x" + MIS[i][1];
+        delete stat.puScelto; P.__pupOlo = "A";
+        P.__astaSpec.pupScegli(function () { P.SGCuore.apriAlbum(); });
+        await W.aspetta(function () { return qa(P, ".pup-c canvas").length >= 8; }, 15000); await W.dorme(600);
+        await scattaTel(P, "pup-" + M + "-1-scelta"); n++;
+        var inp = q(P, ".pup-cerca"); inp.value = "martinez l"; inp.dispatchEvent(new P.Event("input")); await W.dorme(800); var cL = function () { return q(P, ".pup-c[data-id='" + iL + "']") || qa(P, ".pup-c")[0]; }; cL().click(); await W.dorme(900);
+        await scattaTel(P, "pup-" + M + "-2-conferma-A"); n++;
+        q(P, ".pup-tasti .sec").click(); P.__pupOlo = "B"; cL().click(); await W.dorme(900);
+        await scattaTel(P, "pup-" + M + "-3-conferma-B"); n++;
+        q(P, ".pup-tasti .sec").click();
+        stat.puScelto = iL;
+        for (var o = 0; o < 2; o++) {
+          P.__pupOlo = o ? "B" : "A";
+          await apriCatalogo(P, "oggi"); await salta(P, "Inter"); var cl = carta(P, "Inter", "Martinez L.");
+          if (cl) cl.scrollIntoView({ block: "center" }); await W.dorme(1100);
+          await scattaTel(P, "pup-" + M + "-4-album-" + P.__pupOlo); n++;
+          if (cl) { cl.click(); await W.dorme(1100); await scattaTel(P, "pup-" + M + "-5-scheda-" + P.__pupOlo); n++; var ax = q(P, ".alb-foglio .ask-x"); if (ax) ax.click(); await W.dorme(200); }
+          q(P, ".cat-riga .ind").click(); await W.aspetta(function () { return q(P, ".cat-scaff"); }, 8000);
+        }
+      }
+      x.push(n + " foto");
+    } finally { W.__statFinte = null; W.__spiaProgressi = null; }
+    return x.join(" · ");
+  } });
+
+  // al18 (29 dic 2026) il conto: quante partite servono per finire l'album di oggi, con le regole nuove (solo pacchetti: 1 a partita, +1 a chi
+  //  vince) e con quelle di prima (1 pacchetto + le 5 della rosa). La pesca è quella vera del gioco (provaAlbum.pesca); 200 album a testa
+  COPIONE.aggiungi("al18", { nome: "📦 Il conto: quante partite per finire l'album di oggi (prima e adesso, in 2, 4 e 8)", fai: async function (opz) {
+    opz = opz || {}; var N = +opz.n || 200, P = await W.apriTel("Paky", { x: 0 });
+    if (!P.SG_FANTA_IDS) await new Promise(function (ok) { P.SGCuore.caricaPezzo("asta").then(ok, ok); });
+    W.__statFinte = function () { return { al_oggi: {} }; };
+    try {
+      var pr = album(P), ab = pr.lista(null), tot = ab.tutte.length, asta = ab.tutte.filter(function (c) { return c.asta && !c.esce; });
+      var met = {}; ab.tutte.forEach(function (c) { met[c.met] = (met[c.met] || 0) + 1; });
+      function rnd(l) { return l[Math.floor(Math.random() * l.length)]; }
+      function una(modo, gioc) {   // modo "prima": 1 pacchetto + 5 della rosa; "ora": 1 pacchetto, +1 se vinci (1 volta su gioc)
+        var presi = {}, n = 0, part = 0, prima = 0, metà = 0, sq = {};
+        while (n < tot && part < 3000) {
+          part++;
+          var pk = modo === "ora" ? 1 + (Math.random() < 1 / gioc ? 1 : 0) : 1;
+          if (modo === "prima") for (var r = 0; r < 5; r++) { var c = rnd(asta), m = ["bronzo", "argento", "oro", "rara", "ex"].indexOf(c.met); if (presi[c.id] == null) { presi[c.id] = m; n++; } }
+          for (var k = 0; k < pk; k++) pr.pesca(ab, presi).forEach(function (o) { if (o.nuova) n++; });
+          if (!prima && ab.squadre.some(function (s) { return ab.per[s].every(function (c) { return presi[c.id] != null; }); })) prima = part;
+          if (!metà && n >= tot / 2) metà = part;
+        }
+        return [prima, metà, part];
+      }
+      function med(l) { l = l.slice().sort(function (a, b) { return a - b; }); return l[Math.floor(l.length / 2)]; }
+      var out = { figurine: tot, metalli: met, casi: {} };
+      [["prima", 4], ["ora", 2], ["ora", 4], ["ora", 8]].forEach(function (cs) {
+        var R = []; for (var i = 0; i < N; i++) R.push(una(cs[0], cs[1]));
+        out.casi[cs[0] + (cs[0] === "ora" ? " in " + cs[1] : "")] = { primaSquadra: med(R.map(function (r) { return r[0]; })), metà: med(R.map(function (r) { return r[1]; })), tutto: med(R.map(function (r) { return r[2]; })) };
+      });
+      W.__trMis = out;
+      return JSON.stringify(out);
+    } finally { W.__statFinte = null; }
   } });
 })();

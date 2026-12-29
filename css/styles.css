@@ -2482,6 +2482,8 @@ input, textarea, [contenteditable="true"]{ -webkit-user-select:text; user-select
   --n-festa:#ff9a4a; --n-parole:#b39bff; --n-sfida:#4fd8ff; --n-carte:#3ee0a8; --n-mini:#ffd24a;
   --n-novita:#ff6d97; --n-monete:#ffc247;
   --n-lampone:#e0225a;
+  /* ✨ la versione speciale della Mini Asta e il pupillo olografico (29 dic 2026): gli stessi colori dei metalli dei trofei (.oro), per tutta l app */
+  --o-sp-oro:#ffd84a; --o-sp-oro-2:#f2c230; --o-sp-oro-b:#5c4a0c; --o-sp-oro-scuro:#2e2608; --o-sp-pla:#d9d1ff; --o-sp-pla-2:#a99bff; --o-sp-pla-b:#3b3586; --o-sp-pla-scuro:#1e1a3d; --o-sp-dia:#4fd8ff; --o-sp-dia-chiaro:#8fe8ff;
 }
 
 /* dentro .oro le variabili di sempre diventano quelle della notte */

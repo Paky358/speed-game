@@ -817,7 +817,7 @@
   function apriAlbum(opz) {
     var g = giocoAlbum(); if (!g) return;
     opz = opz || {};
-    function vai() { var gg = giocoAlbum(); if (gg && gg.album) gg.album({ menu: opz.menu === undefined ? "trofei" : opz.menu, tabs: opz.tabs === undefined ? function (s) { tabTrofei(s, "album"); } : opz.tabs, indietro: opz.indietro || schermataSfide }); }
+    function vai() { var gg = giocoAlbum(); if (gg && gg.album) gg.album({ menu: opz.menu === undefined ? "trofei" : opz.menu, tabs: opz.tabs === undefined ? function (s) { tabTrofei(s, "album"); } : opz.tabs, indietro: opz.indietro || schermataSfide, pupillo: !!opz.pupillo }); }
     if (!(cuore.aspettaGioco && cuore.aspettaGioco(g, vai, { indietro: opz.indietro || schermataSfide }))) vai();
   }
   // 🎨 (21 dic 2026, il proprietario: «a me non si vede sempre il libro nuovo… altrimenti vedo sempre l’emoticon vecchia») un’emoji che la Mini Asta
@@ -834,9 +834,14 @@
   function rigaAlbum(g) {
     if (!g || g.id !== GIOCO_ALBUM) return null;
     var p = (window.SGNube && SGNube.disponibile && SGNube.disponibile()) ? SGNube.profilo() : null; if (!p) return null;
-    var st = SGNube.statGioco ? (SGNube.statGioco(GIOCO_ALBUM) || {}) : {}, n = Object.keys(st.al_oggi || {}).length;
+    // 📦 (29 dic 2026) l'album si riempie solo dai pacchetti: le voci con solo i numeri (x[25] = 1) non sono figurine. 🎁 Il pupillo in regalo: finché
+    //  un profilo vero non l'ha scelto, la riga lo dice e il tocco apre la scelta
+    var st = SGNube.statGioco ? (SGNube.statGioco(GIOCO_ALBUM) || {}) : {}, al = st.al_oggi || {}, n = Object.keys(al).filter(function (k) { return !(Array.isArray(al[k]) && al[k][25] === 1); }).length;
+    var regalo = !st.puScelto && cuore.profiloVero && cuore.profiloVero();
+    if (regalo) return el("button", { class: "alb-entra", onclick: function () { apriAlbum({ menu: null, tabs: null, pupillo: true, indietro: function () { cuore.schermataModo(g); } }); } }, [
+      el("div", { class: "ic" }, [ el("i", { class: "fx-e", text: "🎁" }) ]), el("div", {}, [ el("b", { text: "Un regalo nel tuo album" }), el("span", { text: "Scegli il tuo pupillo: la sua figurina olografica, per sempre" }) ]), el("div", { class: "fr", text: "›" }) ]);
     return el("button", { class: "alb-entra", onclick: function () { apriAlbum({ menu: null, tabs: null, indietro: function () { cuore.schermataModo(g); } }); } }, [
-      el("div", { class: "ic" }, [ emoFx("📒"), pacchiAlbum() ? el("span", { class: "alb-pallino", text: String(pacchiAlbum()) }) : null ]), el("div", {}, [ el("b", { text: "Il tuo album" }), pacchiAlbum() ? el("span", {}, [ emoFx("📦"), " " + (pacchiAlbum() === 1 ? "1 pacchetto" : pacchiAlbum() + " pacchetti") + " da aprire" ]) : el("span", { text: n ? (n === 1 ? "1 figurina" : n + " figurine") + " nella Serie A di oggi" : "Compra i calciatori e attacca le figurine" }) ]), el("div", { class: "fr", text: "›" })
+      el("div", { class: "ic" }, [ emoFx("📒"), pacchiAlbum() ? el("span", { class: "alb-pallino", text: String(pacchiAlbum()) }) : null ]), el("div", {}, [ el("b", { text: "Il tuo album" }), pacchiAlbum() ? el("span", {}, [ emoFx("📦"), " " + (pacchiAlbum() === 1 ? "1 pacchetto" : pacchiAlbum() + " pacchetti") + " da aprire" ]) : el("span", { text: n ? (n === 1 ? "1 figurina" : n + " figurine") + " nella Serie A di oggi" : "Vinci i pacchetti online e attacca le figurine" }) ]), el("div", { class: "fr", text: "›" })
     ]);
   }
   // schermata di un singolo gioco: platino in cima + trofei per livello
