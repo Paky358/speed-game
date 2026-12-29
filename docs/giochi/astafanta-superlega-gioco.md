@@ -69,3 +69,28 @@ Questo file è della chat che costruisce il modo nel gioco. I dati (le 30 squadr
 - Mancano ancora gli stemmi di Augusta, Friburgo, Betis, Real Sociedad e Siviglia: al loro posto il tondino coi colori e la sigla.
 - Dalla revisione dell'online (Opus): sistemati la rivincita (le 20 che si vedono sono quelle che si giocano), chi tiene la partita e ricarica (riparte subito con le sue 20), le fasce oro/argento/bronzo (calcolate su tutto il gruppo), la pesca delle carte come oggi, mai in «Trova la partita».
 - Dalle foto della giornata coi nomi lunghi: la banda del gol in basso usa la sigla quando il nome è troppo lungo («⚽ GOL · SGE», «AVL 2-4 SGE»); solo in questo modo, la Serie A non cambia. Da guardare: la scheda all'asta («BVB VS COM» piccolo).
+
+## Il ramo completo (29-30 dic 2026)
+- Uniti nel ramo `superlega-gioco` il ramo dei dati `superlega` (dcf9ca48: quotazioni ribilanciate) e quello degli stemmi `claude/superlega-stemmi-807660` (b5b24868: 31 stemmi, prima e seconda maglia, sigle). I due rami non sono stati toccati. Ora il ramo si costruisce da solo.
+- Il pezzo `asta-superlega` porta due file: i dati (`data/fanta-superlega-2026.js`) e le squadre della chat degli stemmi (`data/fanta-superlega-squadre.js`); quando ci sono tutti e due vincono maglie, sigle, paesi e nomi interi del secondo (`slSquadre`).
+- **Le sigle**: quelle della chat degli stemmi (CIT, UTD, BIL, RBL, EIN, AST, MAR, LIO…), ma **Friburgo SCF** (FRI si confondeva con FRO del Frosinone). Tutte e 41 diverse (prova sl5).
+- **La maglia di chi è in trasferta** (`slFuori`, solo in questo modo; la Serie A resta «in bianco quando i primi colori si confondono»):
+  - chi è fuori cambia quando la sua maglia è vicina al primo colore di casa; se chi è in casa è a righe, anche al secondo (così Milan–Eintracht coi colori scambiati e Juventus/Newcastle contro una maglia bianca); se è lui a righe, quando il suo secondo colore è vicino al primo di casa;
+  - prova in ordine la seconda maglia, l'altra divisa e la bianca, e mette la prima lontana (120) da tutti e due i colori di casa; se nessuna lo è, la più lontana, ma solo se è meglio della sua (Real Madrid–Juventus: la Juve resta a righe invece di andare in bianco contro il bianco);
+  - le italiane non hanno la seconda: vanno in bianco come oggi.
+  - Su 1.640 partite possibili tra le 41, chi è fuori cambia in circa 480: circa 276 con la seconda, 106 con l'altra divisa, 97 in bianco.
+  - La maglia disegnata della seconda è quella vera (`«Squadra|2»`, `«Squadra|3»` in `SGAstaArte.stagione`).
+- **Difetto trovato e chiuso**: in questo modo le italiane perdevano le righe in campo (Inter, Milan, Juve…), perché la tabella delle righe aveva solo le straniere; ora tengono quelle di oggi.
+- **La carta all'asta coi nomi lunghi**: se «squadra 🆚 avversario» non ci sta, prima l'avversario in sigla, poi la squadra in sigla («BVB 🆚 COM») a grandezza normale, e solo dopo si rimpicciolisce (solo in questo modo).
+- Prove nuove: sl5 (maglie e sigle), sl6 (online in 2, 3, 4 con chi guarda e chi ricarica, fino al podio), sl7 (stesso telefono in 3 fino al podio), sl8 (coi Bot fino al podio).
+
+## La scelta a mano e la griglia (30 dic 2026, decisioni del proprietario)
+- **La griglia (proposta A)**: scelta dal proprietario; la B (per paese) è tolta dal codice (`slProp()` dà sempre "A").
+- **La scelta a mano** (il proprietario: «chi vuole giocare entra e gioca direttamente; chi si vuole mettere a scegliere le squadre deve farlo comodamente premendo una X sullo stemma, ad esempio del Siviglia. Al posto del Siviglia vuole il Frosinone, fa entrare il Frosinone»):
+  - di base si parte subito con le 20 pescate tra le più forti (`slForti`: quelle col `LIVELLO` 1 nel file, quando ci sarà; finché non c'è, tutte quelle dei 5 campionati);
+  - ogni stemma della griglia ha una piccola ✕ («Cambia <squadra>»): apre l'elenco di TUTTE le squadre, coi 6 gruppi in alto (il paese della squadra tolta già scelto) e la ricerca; quella toccata prende il posto; sempre 20 esatte;
+  - la lista scelta sta nelle regole (`slScelte`): vince sul seme, resta la volta dopo (anche alla rivincita) e online la vede tutta la stanza (`vm.venti`); la fa chi tiene la partita (sono le sue regole);
+  - «↩ Torna alle più forti» toglie la scelta e rimette le 20 pescate; «🔀 Pesca altre 20» pesca da capo (e toglie la scelta).
+- **Il sesto gruppo «Resto d'Europa»** (Benfica, Porto, Sporting Lisbona, Ajax, PSV, Feyenoord, Galatasaray, Fenerbahçe, Celtic; i dati arrivano dalle altre chat): nella pesca di base non ha il minimo di 2 squadre; si aggiunge a mano o entra se il suo livello lo merita (senza `LIVELLO` nel file non entra da solo).
+- Dalle foto coi nomi lunghi: «allo Metropolitano» e simili (l'articolo dei dati era sempre «allo») ora seguono il nome (`slArticolo`: «al Metropolitano», «all'Anfield», «allo Stamford Bridge», «alla Cartuja»; senza le parentesi); la radio con due stadi lunghi dice «Gol su due campi!», con uno solo lungo lascia lo stadio; in saletta la riga delle regole dice «🌍 Grandi d'Europa» e non «superlega-2026»; mentre arrivano i dati «Arrivano le squadre di Grandi d'Europa».
+- Prove nuove: sl10 (la ✕, l'elenco, la ricerca, «Torna alle più forti», la scelta che resta), sl11 (online con le squadre scelte: tutti, anche chi guarda, le stesse 20).

@@ -965,6 +965,12 @@
     ".st-ticker.via{animation:stTicker .35s ease-out;}",
     // 📅 la scritta dell'anno (le stagioni del passato): piccola, sempre in vista, mai sopra a quello che si tocca
     ".as-stagione{position:absolute;z-index:6;left:50%;transform:translateX(-50%);pointer-events:none;white-space:nowrap;font-size:.66rem;font-weight:900;letter-spacing:.04em;color:#ffe066;background:rgba(10,14,30,.72);border:1px solid rgba(255,224,102,.45);border-radius:999px;padding:1px 9px;line-height:1.45;}",
+    ".eu-pz{position:relative;display:inline-flex;}.eu-x{position:absolute;top:-5px;right:-7px;width:18px;height:18px;padding:0;border-radius:50%;border:1px solid var(--o-filo);background:var(--o-fondo-2,#141a33);color:var(--o-testo);font:inherit;font-size:.56rem;font-weight:900;line-height:16px;text-align:center;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.5);}" +
+    ".eu-x::before{content:'';position:absolute;inset:-8px;}.eu-tasti{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;}.eu-forti{color:var(--o-tenue);}" +
+    ".eu-sc-box{display:flex;flex-direction:column;gap:8px;height:min(100%,560px);overflow:hidden;}.eu-sc-via{display:flex;align-items:center;gap:8px;min-width:0;--sl-l:30px;}" +
+    ".eu-sc-paesi{display:flex;gap:5px;flex-wrap:wrap;}.eu-sc-chip{font:inherit;font-size:.72rem;font-weight:800;padding:4px 9px;border-radius:999px;border:1px solid var(--o-filo);background:var(--o-carta-2);color:var(--o-tenue);cursor:pointer;}.eu-sc-chip.on{color:var(--o-testo);border-color:var(--o-lampone,#e0225a);}" +
+    ".eu-cerca{font:inherit;font-size:16px;padding:8px 12px;border-radius:12px;border:1px solid var(--o-filo);background:var(--o-carta-2);color:var(--o-testo);width:100%;box-sizing:border-box;}" +
+    ".eu-sc-lista{flex:1;min-height:0;overflow:auto;align-content:start;}.eu-sc-sq{font:inherit;background:none;border:0;padding:4px 2px;text-align:left;cursor:pointer;border-radius:10px;}.eu-sc-sq:hover{background:var(--o-carta-2);}" +
     ".eu-regole{margin-top:8px;}.eu-regole[hidden]{display:none;}.eu-dice{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:.78rem;font-weight:700;color:var(--o-tenue);}" +
     ".eu-ripesca{flex:none;font:inherit;font-size:.74rem;font-weight:800;color:var(--o-testo);background:var(--o-carta-2);border:1px solid var(--o-filo);border-radius:999px;padding:4px 10px;cursor:pointer;}.eu-attesa{font-size:.78rem;color:var(--o-tenue);padding:6px 0;}" +
     ".eu-st{position:relative;display:inline-flex;align-items:center;justify-content:center;width:var(--sl-l,34px);height:var(--sl-l,34px);flex:none;overflow:hidden;}.eu-st img{max-width:var(--sl-l,34px);max-height:var(--sl-l,34px);width:auto;height:auto;display:block;}" +
@@ -2974,11 +2980,11 @@
       imp = imp || {};
       // (ripasso del 12 nov 2026: la saletta taglia oltre 90 lettere, e si perdeva proprio quello che cambia da una sera all'altra: niente nome del gioco, prima le scelte)
       if ((imp.formato || f) === "fanta") {
-        var rf = [stagioneDi(imp) ? "🕰️ Serie A " + stagioneDi(imp) : "", "⚽ " + FANTA_BUDGET + " crediti",
+        var rf = [stagioneDi(imp) ? (eSL(stagioneDi(imp)) ? "🌍 " + SL.nome : "🕰️ Serie A " + stagioneDi(imp)) : "", "⚽ " + FANTA_BUDGET + " crediti",
  "rosa da 5", imp.compra === "buste" ? "✉️ tutta a buste" : imp.compra === "big" ? "✉️ buste per i big" : "",
           imp.giornata === false ? "💎 vince la rosa più forte" : giornateDi(imp) === 3 ? "🏆 3 giornate" : "⚽ 1 giornata", imp.giornata !== false && vsDi(imp) ? "🆚 avversari già all'asta" : "", imp.ovrAsta ? "⭐ overall all'asta" : "", imp.scambi === false ? "🔒 niente scambi" : ""].filter(Boolean);
         // (la saletta taglia oltre 90 caratteri: se non ci sta, prima via «rosa da 5», poi le scritte più corte)
-        var corte = [["rosa da 5", ""], ["🕰️ Serie A " + stagioneDi(imp), "🕰️ " + stagioneDi(imp)],
+        var corte = [["rosa da 5", ""], eSL(stagioneDi(imp)) ? ["🌍 " + SL.nome, "🌍 " + SL.corto] : ["🕰️ Serie A " + stagioneDi(imp), "🕰️ " + stagioneDi(imp)],
  ["🆚 avversari già all'asta", "🆚 avversari noti"], ["✉️ buste per i big", "✉️ big a busta"], ["⭐ overall all'asta", "⭐ overall visibile"]], rr = rf.join(" · ");
         for (var ci = 0; rr.length > 90 && ci < corte.length; ci++) { rf = rf.map(function (x) { return x === corte[ci][0] ? corte[ci][1] : x; }).filter(Boolean); rr = rf.join(" · "); }
         return rr;
@@ -3118,11 +3124,14 @@
         if (!slB.firstChild) slB.appendChild(el("div", { class: "eu-attesa", text: "⏳ Arrivano le squadre…" }));
         caricaStagione(SL.id, function (ok) {
           if (tok !== slTok) return;
-          var venti = ok ? slPesca(seme) : null; svuotaNodo(slB);
+          if (dove.slScelte && !slSceltaOk(dove.slScelte)) dove.slScelte = null;
+          var venti = ok ? slLista(seme, dove.slScelte) : null; svuotaNodo(slB);
           if (!venti) { slB.appendChild(el("div", { class: "eu-attesa", text: "📶 Le squadre non arrivano: controlla la rete" })); return; }
-          var lista = slElenco(el, venti); lista.onclick = function () { slFoglio(el, venti, slB); };
-          slB.appendChild(el("div", { class: "eu-dice" }, [ el("span", { text: "Le " + venti.length + " squadre di questa partita" }),
-            el("button", { class: "eu-ripesca", type: "button", text: "🔀 Pesca altre " + venti.length, onclick: function (e) { e.stopPropagation(); dove.slSeme = slSeme(); slMostra(dove.stagione); } }) ]));
+          var cambia = function (q) { slScegli(el, venti, q, slB, function (nuova) { var l = venti.slice(); l[l.indexOf(q)] = nuova; dove.slScelte = l; slMostra(dove.stagione); }); };
+          var lista = slElenco(el, venti, cambia); lista.onclick = function () { slFoglio(el, venti, slB); };
+          var tasti = [ el("button", { class: "eu-ripesca", type: "button", text: "🔀 Pesca altre " + venti.length, onclick: function (e) { e.stopPropagation(); dove.slScelte = null; dove.slSeme = slSeme(); slMostra(dove.stagione); } }) ];
+          if (dove.slScelte) tasti.unshift(el("button", { class: "eu-ripesca eu-forti", type: "button", text: "↩ Torna alle più forti", onclick: function (e) { e.stopPropagation(); dove.slScelte = null; slMostra(dove.stagione); } }));
+          slB.appendChild(el("div", { class: "eu-dice" }, [ el("span", { text: dove.slScelte ? "Le tue " + venti.length + " squadre" : "Le " + venti.length + " squadre di questa partita" }), el("span", { class: "eu-tasti" }, tasti) ]));
           slB.appendChild(lista);
         });
       }
@@ -3704,7 +3713,57 @@
   function stagioneNuova(im) { if (!soloOggi()) return stagioneDi(im); if (im) im.stagione = null; return null; }   // (corregge anche le regole: così la riga in saletta dice il vero)
   function stagioneProva() { try { return (window.top && window.top.__SG_STAGIONE_PROVA) || null; } catch (e) { return null; } }
 
-  function datiStagione(id) { return id ? ((window.SG_FANTA_STAGIONI || {})[id] || null) : null; }
+  function datiStagione(id) { var S = id ? ((window.SG_FANTA_STAGIONI || {})[id] || null) : null; if (S && !S.__slSq && eSL(id)) slSquadre(S); return S; }
+  // 🌍 LE MAGLIE, LE SIGLE E I NOMI DELLE STRANIERE (29 dic 2026, data/fanta-superlega-squadre.js della chat degli stemmi: vince sul file dei dati).
+  //  Prima e seconda maglia (colori2, maglie2: «<Squadra>|2»), l'altra divisa (colori3), le sigle (Friburgo SCF: FRI si confondeva con FRO del Frosinone)
+  var SL_SIGLE_NOSTRE = { Friburgo: "SCF" };
+  function slArticolo(d) {   // «allo Anfield» → «all'Anfield», «allo Camp Nou» → «al Camp Nou»; «allo Stadium», «allo Stade Vélodrome» restano
+    d = String(d || "").replace(/\s*\([^)]*\)\s*$/, "");   // («al Groupama Stadium (Parc Olympique Lyonnais)»: senza la parentesi)
+    var m = /^(allo |all'|al |alla |a )(.*)$/.exec(d); if (!m || !/^(allo |all'|al )$/.test(m[1])) return d;
+    var n = m[2]; if (/^La /.test(n)) return "alla " + n.slice(3); if (/^El /.test(n)) return "al " + n.slice(3);
+    var a = /^[aeiouhAEIOUHÀ-Ýà-ý]/.test(n) && !/^(Hi|Ho|Ha|He)/.test(n) ? "all'" : /^(s[^aeiouAEIOU]|S[^aeiouAEIOU]|[zZ]|[gG]n|[pP]s|[xXyY])/.test(n) ? "allo " : "al ";
+    if (/^[hH]/.test(n)) a = "all'"; return a + n;
+  }
+  function slSquadre(S) {
+    var X = window.SG_FANTA_SUPERLEGA_SQUADRE; S.__slSq = X ? 1 : 0; if (!X) return;
+    var T = S.squadre20 = S.squadre20 || {}, Y = X.squadre20 || {}, tutte = X.ordine || Object.keys(X.SIGLE || {});
+    Object.keys(Y).forEach(function (k) { var o = T[k] = T[k] || {}; if (typeof Y[k] !== "object" || !Y[k]) return; tutte.forEach(function (q) { if (Y[k][q] === undefined) delete o[q]; else o[q] = Y[k][q]; }); });
+    var mg = T.maglie, nu = T.numero; T.maglie = {}; T.numero = {};   // (le maglie disegnate: la prima col nome, la seconda e l'altra con «|2» e «|3»)
+    [[mg, nu, ""], [T.maglie2, T.numero2, "|2"], [T.maglie3, T.numero3, "|3"]].forEach(function (z) { Object.keys(z[0] || {}).forEach(function (q) { T.maglie[q + z[2]] = z[0][q]; if (z[1] && z[1][q] != null) T.numero[q + z[2]] = z[1][q]; }); });
+    var sg = S.SIGLE = S.SIGLE || {}; [X.SIGLE || {}, SL_SIGLE_NOSTRE].forEach(function (o) { Object.keys(o).forEach(function (q) { sg[q] = o[q]; }); });
+    var lg = S.LEGHE = S.LEGHE || {}; Object.keys(X.LEGHE || {}).forEach(function (q) { lg[q] = X.LEGHE[q]; });
+    var sd = T.stadi || {}; Object.keys(sd).forEach(function (q) { sd[q] = slArticolo(sd[q]); });
+    var nl = S.NOMI_LUNGHI = S.NOMI_LUNGHI || {}; Object.keys(X.NOMI || {}).forEach(function (q) { var n = X.NOMI[q] && X.NOMI[q][1]; if (n && n !== q) nl[q] = n; });
+  }
+  // 👕 IN TRASFERTA (solo Grandi d'Europa; la Serie A di sempre resta «in bianco quando i primi colori si confondono»). Chi è fuori cambia quando la sua
+  //  maglia si confonde col primo colore di casa, o col secondo se chi è in casa è a righe (Milan-Eintracht coi colori scambiati, Juventus-Newcastle
+  //  in casa contro una maglia bianca), o quando è lui a righe col secondo colore vicino al primo di casa. Prova in ordine la seconda, l'altra divisa e la
+  //  bianca, e mette la prima lontana da tutti e due i colori di casa; se nessuna lo è, la più lontana. Le italiane (senza seconda) vanno in bianco
+  function distCol(a, b) { var x = parseInt(String(a).slice(1), 16), y = parseInt(String(b).slice(1), 16); return Math.sqrt(Math.pow((x >> 16) - (y >> 16), 2) + Math.pow((x >> 8 & 255) - (y >> 8 & 255), 2) + Math.pow((x & 255) - (y & 255), 2)); }
+  var SL_FUORI = {};
+  function slFuori(P) {   // → null (la sua maglia), o { k: "2" | "3" | "b", c: [maglia, dettagli, pantaloncini], calz }
+    var key = P.c + ">" + P.f + "|" + (SL_K || ""); if (key in SL_FUORI) return SL_FUORI[key];
+    var T = slDati().squadre20 || {}, h = kitDi(P.c, false), f = coloriSquadra(P.f) || ["#adb5bd", "#868e96"], fr = !!RIGHE_SQ[P.f];
+    var casa = h.righe ? [h.a, h.b] : [h.a];
+    var urta = function (c, righe, c2) { return casa.some(function (x) { return distCol(x, c) < 120; }) || (righe && c2 && distCol(c2, h.a) < 120); };
+    var r = null;
+    if (urta(f[0], fr, f[1])) {
+      var cand = [];
+      if (T.colori2 && T.colori2[P.f]) cand.push({ k: (T.quale2 && T.quale2[P.f]) === "bianca" ? "b2" : "2", c: T.colori2[P.f], calz: (T.calz2 || {})[P.f] });
+      if (T.colori3 && T.colori3[P.f]) cand.push({ k: "3", c: T.colori3[P.f], calz: null });
+      cand.push({ k: "b", c: ["#f4f4f4", f[0], f[0]], calz: "#f4f4f4" });
+      var dd = function (z) { var m = 1e9; [h.a, h.b].forEach(function (x) { (z.cs || [z.c[0]]).forEach(function (y) { m = Math.min(m, distCol(x, y)); }); }); return m; };
+      r = cand.filter(function (z) { return dd(z) >= 120; })[0] || [{ k: null, cs: fr ? [f[0], f[1]] : [f[0]] }].concat(cand).sort(function (a, b) { return dd(b) - dd(a); })[0];
+      if (!r.k) r = null;   // (nessuna maglia è meglio della sua: Real Madrid-Juventus, la Juve resta a righe invece di andare in bianco)
+    }
+    return (SL_FUORI[key] = r);
+  }
+  function kitFuori(P) {   // la maglia di chi è in trasferta, in campo
+    if (!eSL(STAG_ATT)) return kitDi(P.f, coloriVicini(kitDi(P.c, false).a, (coloriSquadra(P.f) || ["#adb5bd"])[0]));
+    var z = slFuori(P); if (!z) return kitDi(P.f, false);
+    if (z.k === "b") return kitDi(P.f, true);
+    return { a: z.c[0], b: z.c[1] || z.c[0], righe: false, pant: z.c[2] || z.c[0], calz: z.calz || z.c[0], coll: z.c[1] || z.c[0] };
+  }
   function stagionePronta(id) { return !id || !!datiStagione(id); }
   function caricaStagione(id, fatto) {   // scarica il pezzo della stagione (se non c'è già); fatto(ok)
     if (stagionePronta(id)) { if (fatto) fatto(true); return; }
@@ -3718,6 +3777,7 @@
     });
   }
   function nomeStagione(id) { return id && STAGIONI[id] ? STAGIONI[id].nome : ""; }
+  function arrivaStag(id, no) { return eSL(id) ? (no ? "Le squadre di " + SL.nome + " non arrivano" : "Arrivano le squadre di " + SL.nome) : no ? "La " + nomeStagione(id) + " non arriva" : "Arriva la " + nomeStagione(id); }   // 🌍 (mai «la Grandi d'Europa»)
   function tabelleSquadre() {   // (le tabelle delle squadre che una stagione può cambiare: copia di quelle di oggi la prima volta)
     return { colori: COLORI_SQUADRE, righe: RIGHE_SQ, pant: PANT_SQ, calz: CALZ_SQ, stadi: STADI, stadiComuni: STADI_COMUNI, derby: DERBY, neve: NEVE_SQ, pioggia: PIOGGIA_SQ, nebbia: NEBBIA_SQ };
   }
@@ -3730,7 +3790,7 @@
     var S = datiStagione(id), T = S ? S.squadre20 || {} : {}, O = STAG_OGGI.tab;
     if (S && eSL(id)) { slTutte(S).forEach(function (q) { STEMMI_CI[q] = 1; }); S = vistaSL(S, SL_VENTI); }   // 🌍 (solo le 20 pescate; gli stemmi delle 30 li porta la chat dei dati)
     DATI_FANTA.forEach(function (n) { window["SG_FANTA_" + n] = S ? (S[n] || (n === "CAMPO" ? { calciatori: {} } : {})) : STAG_OGGI[n]; });
-    COLORI_SQUADRE = sopra(O.colori, T.colori); RIGHE_SQ = S ? sopra({}, T.righe) : O.righe; PANT_SQ = sopra(O.pant, T.pant); CALZ_SQ = sopra(O.calz, T.calz);
+    COLORI_SQUADRE = sopra(O.colori, T.colori); RIGHE_SQ = S ? sopra(eSL(id) ? O.righe : {}, T.righe) : O.righe;   /* 🌍 (le italiane delle Grandi d'Europa tengono le righe di oggi) */ PANT_SQ = sopra(O.pant, T.pant); CALZ_SQ = sopra(O.calz, T.calz);
     STADI = sopra(O.stadi, T.stadi); NEVE_SQ = sopra(O.neve, T.neve); PIOGGIA_SQ = sopra(O.pioggia, T.pioggia); NEBBIA_SQ = sopra(O.nebbia, T.nebbia);
     STADI_COMUNI = (S && T.stadiComuni) || O.stadiComuni; DERBY = (S && T.derby) || O.derby;
     if (window.SGAstaArte && SGAstaArte.stagione) SGAstaArte.stagione(S ? T.maglie || null : null, S ? T.numero || null : null);
@@ -3760,7 +3820,7 @@
   var SUPERLEGA = false;
   var SL = { id: "superlega-2026", pezzo: "asta-superlega", nome: "Grandi d'Europa", corto: "Europa" };   // ✏️ IL NOME PER CHI GIOCA: solo qui (provvisorio, lo sceglie il proprietario)
   var SL_FISSE = ["Inter", "Napoli", "Milan", "Juventus"], SL_N = 20, SL_MIN_PAESE = 2, SL_STESSO = 0.25;   // (SL_STESSO: quante giornate su 1 possono avere una partita tra due squadre dello stesso paese)
-  var SL_PAESI = ["Italia", "Inghilterra", "Spagna", "Germania", "Francia"], SL_BANDIERA = { Italia: "🇮🇹", Inghilterra: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", Spagna: "🇪🇸", Germania: "🇩🇪", Francia: "🇫🇷" };
+  var SL_GRANDI = ["Italia", "Inghilterra", "Spagna", "Germania", "Francia"], SL_PAESI = SL_GRANDI.concat(["Resto d'Europa"]),   /* 🌍 (30 dic 2026, il proprietario: il sesto gruppo, Benfica, Porto, Ajax, Celtic…: nella pesca di base senza il minimo, si aggiunge a mano o entra col suo livello) */ SL_BANDIERA = { Italia: "🇮🇹", Inghilterra: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", Spagna: "🇪🇸", Germania: "🇩🇪", Francia: "🇫🇷" };
   function slOn() { if (SUPERLEGA) return true; try { return !!(window.__superlega || (window.top && window.top.__superlega)); } catch (e) { return !!window.__superlega; } }
   function eSL(id) { return id === SL.id; }
   STAGIONI[SL.id] = { pezzo: SL.pezzo, nome: SL.nome, corto: SL.corto, sl: true };   // (fuori da ELENCO_STAGIONI: album, schede e «Trova la partita» non la vedono)
@@ -3773,14 +3833,22 @@
     var T = slTutte(S), p = function (q) { var i = SL_PAESI.indexOf(slLega(S, q)); return i < 0 ? 9 : i; };
     return l.slice().sort(function (a, b) { return p(a) - p(b) || T.indexOf(a) - T.indexOf(b); });
   }
+  // 🎛️ LA SCELTA A MANO (30 dic 2026, il proprietario: «chi vuole giocare entra e gioca direttamente; chi si vuole mettere a scegliere le squadre deve farlo
+  //  comodamente premendo una X sullo stemma, ad esempio del Siviglia. Al posto del Siviglia vuole il Frosinone, fa entrare il Frosinone»). Di base le 20
+  //  pescate tra le più forti (slForti: livello 1 nel file, quando c'è il «LIVELLO»; se no tutte); la ✕ su uno stemma apre l'elenco di TUTTE le squadre
+  //  (per paese, con la ricerca) e quella scelta prende il posto; la lista scelta (impostazioni.slScelte, sempre 20) vince sul seme e resta la volta dopo.
+  //  «↩ Torna alle più forti» la toglie. Lo fa chi tiene la partita (sono le sue regole); tutti vedono le 20 nella foto (vm.venti)
+  function slForti(S) { var L = S && S.LIVELLO, t = slTutte(S); if (!L) return t.filter(function (q) { return SL_GRANDI.indexOf(slLega(S, q)) >= 0; }); var f = t.filter(function (q) { return L[q] === 1 || SL_FISSE.indexOf(q) >= 0; }); return f.length >= SL_N ? f : t; }
+  function slSceltaOk(l, S) { S = S || datiStagione(SL.id); if (!S || !l || l.length !== SL_N) return false; var t = slTutte(S), u = {}; return l.every(function (q) { if (u[q] || t.indexOf(q) < 0) return false; u[q] = 1; return true; }); }
+  function slLista(seme, scelte, S) { S = S || datiStagione(SL.id); if (!S) return null; return slSceltaOk(scelte, S) ? slOrdina(scelte, S) : slPesca(seme, S); }
   function slPesca(seme, S) {   // le 20 di quel seme: sempre le stesse su ogni telefono
     S = S || datiStagione(SL.id); if (!S) return null;
-    var tutte = slTutte(S), R = rngBot("sl|" + seme), fisse = SL_FISSE.filter(function (q) { return tutte.indexOf(q) >= 0; });
+    var tutte = slForti(S), R = rngBot("sl|" + seme), fisse = SL_FISSE.filter(function (q) { return tutte.indexOf(q) >= 0; });
     var resto = tutte.filter(function (q) { return fisse.indexOf(q) < 0; });
     for (var i = resto.length - 1; i > 0; i--) { var j = Math.floor(R() * (i + 1)), x = resto[i]; resto[i] = resto[j]; resto[j] = x; }
     var dentro = fisse.slice(), paesi = [];
     tutte.forEach(function (q) { var p = slLega(S, q); if (paesi.indexOf(p) < 0) paesi.push(p); });
-    paesi.forEach(function (p) { var n = dentro.filter(function (q) { return slLega(S, q) === p; }).length; resto.forEach(function (q) { if (n < SL_MIN_PAESE && dentro.length < SL_N && slLega(S, q) === p && dentro.indexOf(q) < 0) { dentro.push(q); n++; } }); });
+    paesi.filter(function (p) { return SL_GRANDI.indexOf(p) >= 0; }).forEach(function (p) { var n = dentro.filter(function (q) { return slLega(S, q) === p; }).length; resto.forEach(function (q) { if (n < SL_MIN_PAESE && dentro.length < SL_N && slLega(S, q) === p && dentro.indexOf(q) < 0) { dentro.push(q); n++; } }); });
     resto.forEach(function (q) { if (dentro.length < SL_N && dentro.indexOf(q) < 0) dentro.push(q); });
     return slOrdina(dentro, S);
   }
@@ -3788,7 +3856,7 @@
   function slVentiDi(st) {   // (chi tiene la partita: le 20 della partita, pescate la prima volta che servono)
     if (!st || !eSL(st.stagione)) return null;
     if (!st.slSeme) st.slSeme = slSeme();
-    if (!st.venti && stagionePronta(SL.id)) st.venti = slPesca(st.slSeme);
+    if (!st.venti && stagionePronta(SL.id)) st.venti = slLista(st.slSeme, st.slScelte);
     return st.venti || null;
   }
   var SL_VISTA = null;
@@ -3808,7 +3876,7 @@
   }
   if (slOn()) window.SGSuperlega = {   // 🧪 (solo con l'interruttore acceso: per le prove sl*)
     pesca: function (s) { return slPesca(s); }, usa: function (v) { slImposta(v); usaStagione(SL.id); return STAG_ATT; }, oggi: function () { usaStagione(null); },
-    coppie: function () { return sorteggioCoppie(); }, mazzo: function (n) { return costruisciMazzoFanta(n || 4); }, rose: function () { return roseSerieA(); }, nome: SL.nome, id: SL.id
+    coppie: function () { return sorteggioCoppie(); }, fuori: function (c, f) { var P = { c: c, f: f }; return { z: slFuori(P), kit: kitFuori(P), mg: magliaPartita(P, f) }; }, sigla: function (q) { return slSigla(q); }, mazzo: function (n) { return costruisciMazzoFanta(n || 4); }, rose: function () { return roseSerieA(); }, nome: SL.nome, id: SL.id
   };
   function slCorto(sq, max) { sq = String(sq || ""); return eSL(STAG_ATT) && sq.length > max ? slSigla(sq) : sq; }   // 🌍 (la banda del gol: «EINTRACHT FRANCOFORTE» non ci sta, diventa «SGE»; la Serie A resta com'è)
   function slSigla(sq) { var S = eSL(STAG_ATT) ? datiStagione(SL.id) : null, g = S && S.SIGLE && S.SIGLE[sq]; return g || String(sq || "?").slice(0, 3).toUpperCase(); }
@@ -3816,7 +3884,7 @@
   //  l'asta e la giornata, toccando la scritta in alto (il foglio con nome e stemma di tutte). Due aspetti da scegliere (SL_PROPOSTA):
   //  "A" = la griglia degli stemmi, 5 per riga, la sigla sotto; "B" = una riga per paese, gli stemmi in fila. window.__slProposta: per le foto
   var SL_PROPOSTA = "A";
-  function slProp() { var p = window.__slProposta; try { p = p || (window.top && window.top.__slProposta); } catch (e) {} return p === "A" || p === "B" ? p : SL_PROPOSTA; }
+  function slProp() { return "A"; }   // (30 dic 2026: il proprietario ha scelto la griglia)
   function slDati() { return datiStagione(SL.id) || {}; }
   function slSiglaDi(q) { var g = (slDati().SIGLE || {})[q]; return g || String(q || "?").slice(0, 3).toUpperCase(); }
   function slNomeLungo(q) { return (slDati().NOMI_LUNGHI || {})[q] || q; }
@@ -3827,13 +3895,36 @@
     im.alt = ""; im.decoding = "async"; im.onerror = function () { if (im.parentNode) im.parentNode.removeChild(im); b.classList.add("no"); b.textContent = slSiglaDi(q); };
     im.src = stemmaSrc(q); b.appendChild(im); return b;
   }
-  function slElenco(el, venti) {
+  function slElenco(el, venti, cambia) {   // la griglia (scelta dal proprietario il 30 dic 2026: la proposta A, 5 stemmi per riga con la sigla sotto; la B per paese tolta). cambia: la ✕ su ogni stemma, solo nelle regole di chi tiene la partita
     var S = slDati();
-    if (slProp() === "B") return el("div", { class: "eu-paesi" }, SL_PAESI.map(function (pa) {
-      var l = venti.filter(function (q) { return slLega(S, q) === pa; }); if (!l.length) return null;
-      return el("div", { class: "eu-riga" }, [ el("span", { class: "eu-paese", text: pa }), el("span", { class: "eu-fila" }, l.map(function (q) { return slStemma(el, q); })) ]);
-    }).filter(Boolean));
-    return el("div", { class: "eu-griglia" }, venti.map(function (q) { return el("div", { class: "eu-cella", title: q }, [ slStemma(el, q), el("b", { text: slSiglaDi(q) }) ]); }));
+    var x = function (q) { return cambia ? el("button", { class: "eu-x", type: "button", "aria-label": "Cambia " + slNomeLungo(q), text: "✕", onclick: function (e) { e.stopPropagation(); cambia(q); } }) : null; };
+    return el("div", { class: "eu-griglia" + (cambia ? " conx" : "") }, venti.map(function (q) { return el("div", { class: "eu-cella", title: q }, [ cambia ? el("span", { class: "eu-pz" }, [ slStemma(el, q), x(q) ]) : slStemma(el, q), el("b", { text: slSiglaDi(q) }) ]); }));
+  }
+  function slPiano(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  function slScegli(el, venti, via, dove, fatto) {   // l'elenco di tutte le squadre (per paese, con la ricerca): quella toccata prende il posto di «via»
+    var S = slDati(), casa = (dove && dove.closest && dove.closest(".schermata")) || document.querySelector("#app > .schermata:last-of-type") || document.body;
+    var vec = casa.querySelector(":scope > .eu-foglio"); if (vec) vec.parentNode.removeChild(vec);
+    var chiudi = function () { if (f.parentNode) f.parentNode.removeChild(f); };
+    var paese = slLega(S, via), cerca = el("input", { class: "eu-cerca", type: "search", placeholder: "🔎 Cerca una squadra", "aria-label": "Cerca una squadra", autocomplete: "off" });
+    var chip = {}, lista = el("div", { class: "eu-fo-lista eu-sc-lista" });
+    function disegna() {
+      var t = slPiano(cerca.value).trim(); svuotaNodo(lista);
+      Object.keys(chip).forEach(function (p) { chip[p].classList.toggle("on", !t && p === paese); });
+      var n = 0;
+      SL_PAESI.forEach(function (pa) {
+        if (!t && pa !== paese) return;
+        var l = slTutte(S).filter(function (q) { return slLega(S, q) === pa && venti.indexOf(q) < 0 && (!t || slPiano(q + " " + slNomeLungo(q) + " " + slSiglaDi(q)).indexOf(t) >= 0); });
+        if (!l.length) return;
+        lista.appendChild(el("div", { class: "eu-fo-paese" }, [ el("i", { text: pa }) ].concat(l.map(function (q) { n++; return el("button", { class: "eu-fo-sq eu-sc-sq", type: "button", onclick: function () { chiudi(); fatto(q); } }, [ slStemma(el, q), el("span", { text: slNomeLungo(q) }) ]); }))));
+      });
+      if (!n) lista.appendChild(el("div", { class: "eu-attesa", text: t ? "Nessuna squadra con «" + cerca.value + "»" : "Ci sono già tutte" }));
+    }
+    var f = el("div", { class: "eu-foglio", onclick: function (e) { if (e.target === f) chiudi(); } }, [ el("div", { class: "eu-fo-box eu-sc-box" }, [
+      el("div", { class: "eu-fo-testa" }, [ el("span", { class: "eu-sc-via" }, [ slStemma(el, via), el("b", { text: "Al posto di " + slNomeLungo(via) }) ]), el("button", { class: "eu-fo-x", type: "button", "aria-label": "Chiudi", text: "✕", onclick: chiudi }) ]),
+      el("div", { class: "eu-sc-paesi" }, SL_PAESI.map(function (pa) { return (chip[pa] = el("button", { class: "eu-sc-chip", type: "button", text: pa, onclick: function () { paese = pa; cerca.value = ""; disegna(); } })); })),
+      cerca, lista
+    ]) ]);
+    cerca.oninput = disegna; disegna(); casa.appendChild(f);
   }
   function slFoglio(el, venti, dove) {   // il foglio con le 20 (nome intero e stemma), per paese; ✕ «Chiudi» (il tasto indietro del telefono lo chiude)
     if (!venti || !venti.length) return;
@@ -3859,14 +3950,14 @@
   function aspettaStagioneVM(t, id, cb) {
     if (cb._attStag === id) return;
     cb._attStag = id;
-    var s = t.schermata({ chiara: true, indietro: t.esci }), riga = t.el("p", { class: "as-attesa-stag", text: "⏳ Arriva la " + nomeStagione(id) + "…" });
+    var s = t.schermata({ chiara: true, indietro: t.esci }), riga = t.el("p", { class: "as-attesa-stag", text: "⏳ " + arrivaStag(id) + "…" });
     s._contenuto.appendChild(riga); t.mostra(s);
     (function prova() {
       caricaStagione(id, function (ok) {
         if (cb._attStag !== id || cb._uscito) return;
         if (ok) { cb._attStag = null; if (cb._vmA) disegnaFantaVM(t, cb._vmA, cb); return; }
-        riga.textContent = "📶 La " + nomeStagione(id) + " non arriva: controlla la rete";
-        svuotaNodo(s._piede); s._piede.appendChild(t.el("button", { class: "btn btn-primario", text: "↻ Riprova", onclick: function () { riga.textContent = "⏳ Arriva la " + nomeStagione(id) + "…"; svuotaNodo(s._piede); prova(); } }));
+        riga.textContent = "📶 " + arrivaStag(id, true) + ": controlla la rete";
+        svuotaNodo(s._piede); s._piede.appendChild(t.el("button", { class: "btn btn-primario", text: "↻ Riprova", onclick: function () { riga.textContent = "⏳ " + arrivaStag(id) + "…"; svuotaNodo(s._piede); prova(); } }));
       });
     })();
   }
@@ -3874,14 +3965,14 @@
 
   function conStagione(t, id, fn) {
     if (stagionePronta(id)) { usaStagione(id); return fn(); }
-    var s = t.schermata({ chiara: true, indietro: t.esci }), riga = t.el("p", { class: "as-attesa-stag", text: "⏳ Arriva la " + nomeStagione(id) + "…" });
+    var s = t.schermata({ chiara: true, indietro: t.esci }), riga = t.el("p", { class: "as-attesa-stag", text: "⏳ " + arrivaStag(id) + "…" });
     s._contenuto.appendChild(riga); t.mostra(s);
     (function prova() {
       caricaStagione(id, function (ok) {
         if (!s.isConnected) return;   // (si è usciti nel frattempo)
         if (ok) { usaStagione(id); return fn(); }
-        riga.textContent = "📶 La " + nomeStagione(id) + " non arriva: controlla la rete";
-        svuotaNodo(s._piede); s._piede.appendChild(t.el("button", { class: "btn btn-primario", text: "↻ Riprova", onclick: function () { riga.textContent = "⏳ Arriva la " + nomeStagione(id) + "…"; svuotaNodo(s._piede); prova(); } }));
+        riga.textContent = "📶 " + arrivaStag(id, true) + ": controlla la rete";
+        svuotaNodo(s._piede); s._piede.appendChild(t.el("button", { class: "btn btn-primario", text: "↻ Riprova", onclick: function () { riga.textContent = "⏳ " + arrivaStag(id) + "…"; svuotaNodo(s._piede); prova(); } }));
         s._piede.appendChild(t.el("button", { class: "btn btn-fantasma", text: "Esci", onclick: function () { t.esci(); } }));
       });
     })();
@@ -4065,7 +4156,11 @@
   }
   // 👕 (21 dic 2026) in campo, coi colori simili, chi è in trasferta gioca in bianco: la stessa maglia bianca anche nella barra e in «… attacca»
   function inBianco(P) { return coloriVicini(kitDi(P.c, false).a, (coloriSquadra(P.f) || ["#adb5bd"])[0]); }
-  function magliaPartita(P, sq) { var A = window.SGAstaArte; return sq === P.f && A && A.biancaSrc && inBianco(P) ? A.biancaSrc((coloriSquadra(sq) || ["#2b3550"])[0]) : maglia(sq); }
+  function magliaPartita(P, sq) {
+    var A = window.SGAstaArte;
+    if (sq === P.f && A && eSL(STAG_ATT)) { var z = slFuori(P); if (!z) return maglia(sq); if (z.k === "b") return A.biancaSrc ? A.biancaSrc((coloriSquadra(sq) || ["#2b3550"])[0]) : maglia(sq); return arte("maglia", magliaRis(sq), sq + "|" + (z.k === "3" ? "3" : "2")); }   // 🌍 la seconda maglia vera
+    return sq === P.f && A && A.biancaSrc && inBianco(P) ? A.biancaSrc((coloriSquadra(sq) || ["#2b3550"])[0]) : maglia(sq);
+  }
   // i numeri di maglia VERI 2026/27 (data/fanta-numeri.js, 6 nov 2026, il proprietario: «devono essere quelli reali: non si può vedere
   // Yildiz con la 15»). Chi non ha un numero sicuro (due fonti d'accordo) non ce l'ha: meglio niente che sbagliato.
   // { n: numero o null, nome: il nome scritto sulla maglia (quello vero se si sa, se no il cognome del listone senza le iniziali) }
@@ -7435,7 +7530,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     if (zona) R.minBat = Math.max(R.minBat || 75, e.m);   // (💓 il minuto del battito: un passo del piano, uguale anche per chi recupera)
     if (zona && t !== "rig" && t !== "inv") T = [T[0] * 0.6, T[1] * 0.5, T[2], t === "gol" || t === "ann" || t === "aut" || t === "spz" ? T[3] : T[3] * 0.7];
     var lato = e.s || (x.chi[0] && x.chi[0].c.squadra === P.f ? "f" : "c"), sqA = lato === "c" ? P.c : P.f, sqB = lato === "c" ? P.f : P.c;   // sqA: la squadra del momento
-    var K = {}; K[P.c] = kitDi(P.c, false); K[P.f] = kitDi(P.f, coloriVicini(K[P.c].a, (coloriSquadra(P.f) || ["#adb5bd"])[0]));   // (maglie simili: chi è in trasferta gioca in bianco)
+    var K = {}; K[P.c] = kitDi(P.c, false); K[P.f] = kitFuori(P);   // (maglie simili: chi è in trasferta gioca in bianco)
     // i vostri calciatori di queste due squadre (chi è stato espulso prima non c'è più)
     var noti = [];
     R.righe.forEach(function (r) { r.kit.forEach(function (c) { var k = chiaveCalc(c); if ((c.squadra === P.c || c.squadra === P.f) && !(R.fuori && R.fuori[k] < e.m)) noti.push({ k: k, nome: nomeCampo(c.nome), pr: r.nome, faccia: R.facce[r.id], pc: R.colP[r.id], ruolo: c.ruolo, sq: c.squadra, r: r, num: numeroMaglia(c).n, asp: aspCampo(k) }); }); });
@@ -7921,7 +8016,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     if (inRitardo(R)) return;
     var dove = [], y = l[l.length - 1];
     l.forEach(function (z) { var d = STADI[z.P.c] || ("a " + z.P.c); if (dove.indexOf(d) < 0) dove.push(d); });
-    striscia(R, l.length === 1 ? "📻 Interrompo! Gol " + dove[0] + " · " + sigla(y.P.c) + " " + y.e.r[0] + "-" + y.e.r[1] + " " + sigla(y.P.f) : "📻 Interrompo! Gol " + dove.slice(0, 2).join(" e ") + "!", "radio");
+    striscia(R, l.length === 1 ? "📻 Interrompo! Gol " + (eSL(STAG_ATT) && dove[0].length > 24 ? "" : dove[0] + " ") + "· " + sigla(y.P.c) + " " + y.e.r[0] + "-" + y.e.r[1] + " " + sigla(y.P.f) : eSL(STAG_ATT) && dove.slice(0, 2).join(" e ").length > 30 ? "📻 Interrompo! Gol su due campi!" : "📻 Interrompo! Gol " + dove.slice(0, 2).join(" e ") + "!", "radio");   /* 🌍 (gli stadi d'Europa: due nomi lunghi non ci stanno) */
     FX.radio();
   }
   // 🙈 I PUNTI COPERTI DAL 75' (15 dic 2026, giro 2, strada a; il proprietario: «sono assolutamente d'accordo»): nei quadretti in alto dal 75' niente
@@ -11105,6 +11200,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     }
     giu(9.5);
     if (fuori() && !tanti) { if (S.stemma) { S.vs.style.fontSize = ""; fv = parseFloat(getComputedStyle(S.vs).fontSize) || 11; } vsDisegna(S, true); giu(9.5); }   // (gli avversari in sigla)
+    if (fuori() && eSL(STAG_ATT)) { S.squadra.textContent = sigla(S.squadraPiena); S.squadra.style.fontSize = ""; S.vs.style.fontSize = ""; fv = parseFloat(getComputedStyle(S.vs).fontSize) || 11; vsDisegna(S, true); giu(9.5); }   // 🌍 (i nomi lunghi d'Europa: «BORUSSIA DORTMUND» diventa «BVB» prima di rimpicciolire tutto; la Serie A resta com'è)
     giu(8);
     if (fuori()) {   // (la squadra del calciatore: prima più piccola, poi in sigla)
       var fq = parseFloat(getComputedStyle(S.squadra).fontSize) || 11;
@@ -16267,7 +16363,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     };
     if (t.impostazioni && t.impostazioni.modo === "bot") prendiBotFanta(3, t.giocatori).forEach(function (b) { st.giocatori.push(nuovoBotFanta(b)); });   // 🤖 «Gioca coi Bot»: tu + 3 Bot (1 difficile, 1 medio, 1 facile)
     if (window.__botLog) window.__stFanta = st;   // (solo per le prove)
-    if (eSL(st.stagione)) { st.slSeme = (t.impostazioni && t.impostazioni.slSeme) || slSeme(); slImposta(slVentiDi(st)); if (t.impostazioni) t.impostazioni.slSeme = slSeme(); slRidisegna(); }   // 🌍 le 20 che si vedevano in «Prepariamo la partita» (la prossima volta altre 20)
+    if (eSL(st.stagione)) { st.slScelte = (t.impostazioni && t.impostazioni.slScelte) || null; st.slSeme = (t.impostazioni && t.impostazioni.slSeme) || slSeme(); slImposta(slVentiDi(st)); if (t.impostazioni) t.impostazioni.slSeme = slSeme(); slRidisegna(); }   // 🌍 le 20 che si vedevano in «Prepariamo la partita» (la prossima volta altre 20)
     usaStagione(st.stagione);   // 📅 (i dati dell'anno scelto: il pezzo è già arrivato, vedi conStagione)
     st.mazzo = costruisciMazzoFanta(st.giocatori.length, st.sessione);
     st.coppie = st.vs && st.giornata ? coppieGiornate(st.giornate) : null; COPPIE_ORA = st.coppie;   // 🆚 le partite si sorteggiano adesso
@@ -17494,7 +17590,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var IO = t.mioId || "host";   // io che tengo la partita ("host", o l'amico che ha preso il posto dell'host)
     var st = {
       formato: "fanta", stagione: stagioneDi(t.impostazioni), crediti: FANTA_BUDGET, sessione: null, mazzo: [], asta: null, esito: null, classifica: null,
-      slSeme: (t.impostazioni && t.impostazioni.slSeme) || null, venti: null,   // 🌍 (le Grandi d'Europa: il seme della pesca e le 20)
+      slSeme: (t.impostazioni && t.impostazioni.slSeme) || null, slScelte: (t.impostazioni && t.impostazioni.slScelte) || null, venti: null,   // 🌍 (le Grandi d'Europa: il seme della pesca e le 20)
       giornata: !(t.impostazioni && t.impostazioni.giornata === false),   // ⚽ la giornata dopo l'asta (di partenza sì)
       prova: !!((t.linkParams && t.linkParams.prova) || (t.impostazioni && t.impostazioni.prova)),   // (in prova niente corona del record)
       giornate: giornateDi(t.impostazioni),   // 🏆 1 giornata o 3 (di partenza 1; le 3 spente dal 16 nov 2026)
@@ -17536,7 +17632,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     t.onRegole = function (im) {
       if (st.trova) return;   // 🔎 (in «Trova la partita» le regole sono quelle: Oggi, niente scambi, tempi corti)
       if (!st.iniziata && formatoDi(t, im) !== "fanta") { st.morto = true; TM.smetti(); avviaAsta(t); return; }
-      if (!st.iniziata) { var sgP = st.stagione; st.stagione = stagioneNuova(im); caricaStagione(st.stagione); if (sgP !== st.stagione || (im.slSeme && im.slSeme !== st.slSeme)) { st.slSeme = im.slSeme || null; st.venti = null; } }   // 📅 (il pezzo della stagione comincia ad arrivare subito; 🌍 ripescate: altre 20)
+      if (!st.iniziata) { var sgP = st.stagione; st.stagione = stagioneNuova(im); caricaStagione(st.stagione); if (sgP !== st.stagione || (im.slSeme && im.slSeme !== st.slSeme) || JSON.stringify(im.slScelte || null) !== JSON.stringify(st.slScelte || null)) { st.slSeme = im.slSeme || null; st.slScelte = im.slScelte || null; st.venti = null; } }   // 📅 (il pezzo della stagione comincia ad arrivare subito; 🌍 ripescate: altre 20)
       if (!st.iniziata) { st.giornata = im.giornata !== false; st.giornate = giornateDi(im);
  st.vs = vsDi(im); st.nomiChi = false; st.ban = im.ban !== false; st.compra = compraDi(im); st.ovrAsta = im.ovrAsta === true; st.scambiOn = scambiOn(im); }   // ⚽ la giornata (e 🏆 quante): si decide in saletta
     };

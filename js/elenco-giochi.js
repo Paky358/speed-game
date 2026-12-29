@@ -59,7 +59,7 @@
   pezzo("asta-2023", "data/fanta-2023.js data/album-2023.js");   // 📅 la Serie A 2023-24 (solo se si sceglie quella stagione)
   pezzo("asta-2024", "data/fanta-2024.js data/album-2024.js");   // 📅 la Serie A 2024-25 (solo se si sceglie quella stagione)
   pezzo("asta-2025", "data/fanta-2025.js data/album-2025.js");   // 📅 la Serie A 2025-26 (solo se si sceglie quella stagione)
-  pezzo("asta-superlega", "data/fanta-superlega-2026.js");   // 🌍 le Grandi d'Europa (nome provvisorio) della Mini Asta: solo se si sceglie quel modo (il file lo fa la chat dei dati, ramo superlega)
+  pezzo("asta-superlega", "data/fanta-superlega-2026.js data/fanta-superlega-squadre.js");   // 🌍 le Grandi d'Europa (nome provvisorio) della Mini Asta: solo se si sceglie quel modo (il file lo fa la chat dei dati, ramo superlega)
   pezzo("nomicose", "data/ncc-categorie.js js/games/nomicoseecitta.js", "studio");
 
   pezzo("impostore", "data/impostore-parole.js js/games/impostore.js");
