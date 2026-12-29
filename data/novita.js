@@ -10,6 +10,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 849,
+    data: "29 dicembre 2026",
+    titolo: "📣 Seguici su Instagram, TikTok e YouTube",
+    descrizione: [
+      "📣 Nella prima schermata, in alto a destra, ci sono i segni di Instagram, TikTok e YouTube: un tocco e sei sulla nostra pagina.",
+      "🪙 Le tue Speed Coins ora le trovi nel Profilo e nei giochi che le usano."
+    ]
+  },
+  {
     v: 847,
     data: "28 dicembre 2026",
     titolo: "🥅 Porte più vere nella Mini Asta",
