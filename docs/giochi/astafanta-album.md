@@ -115,3 +115,11 @@ Il proprietario: «un'altra cosa da migliorare è questa schermata dei voti, per
 - Vale per le pagelle finali (anche «📋 Le pagelle» dal podio); quelle dell'intervallo non le ho toccate.
 - Da sistemare dopo la scelta: sul computer il fantavoto delle proposte viene più piccolo di oggi; in C la corona va un po' addosso alla ✦.
 - Fogli 10-19 in D:/SG-album-prove/speciale/fogli (412x915, 360x640, computer; in 4, 3 e 2; foglio 19 ingrandito). Prova al20 (foto col motore vero delle pagelle: tutto in una pagina, nomi interi).
+
+### ✅ Scelta la C (29 dic 2026 mattina; il proprietario: «la pagella direi c»). Accesa (`PAG_STILE = "C"`), NON ancora online
+
+- Sistemati: la ✦ del calciatore d'oro e del pupillo ora sta accanto al fantavoto (sopra il nome copriva la prima lettera: era una regola vecchia che metteva ogni «i» della casella in alto); la 👑 del migliore sta nella riga dei bonus, mai addosso alla ✦; il fantavoto ha la stessa misura del numero di oggi, così anche sul computer la pagina resta «grande» come prima; la riga «voto» con lo stemma si stringe da sola sulle caselle piccole.
+- Colori: il fondo della casella prende i colori della squadra molto scuriti (24% e 14% sul blu notte); la luce verde dei bonus più tenue. Provato su tutte le squadre (foglio 23).
+- La corona non occupa posto finché la rosa non è tutta scoperta (niente indizi).
+- A e B restano nel codice, spente. Le pagelle dell'intervallo sono ancora quelle di prima: portarle allo stesso stile è una scelta del proprietario.
+- Fogli 20-23 in D:/SG-album-prove/speciale/fogli. Prove al20 (con il controllo che niente esca dalle caselle) e al16 (online in 3 + chi guarda) OK.

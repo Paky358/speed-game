@@ -18577,7 +18577,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   //  figurina: i colori della squadra nel fondo, lo stemma grande, chi ha fatto gol, assist, parata o porta inviolata si accende, il migliore con la
   //  corona. Cambia solo COME si vede: i voti, i punti e l'ordine di uscita sono gli stessi, e il migliore si accende solo quando la rosa è tutta
   //  scoperta (niente spoiler). Le misure sono quelle di oggi (in pochi niente caselle più grandi). Per le prove window.__pagStile
-  var PAG_STILE = "";
+  var PAG_STILE = "C";   // (29 dic 2026 mattina, il proprietario: «la pagella direi c»; NON ancora online)
   function pagStile() { return window.__pagStile != null ? window.__pagStile : PAG_STILE; }
   var PS_ACC = { gol: 1, ass: 1, par: 1, inv: 1 };
   function pagDecora(el, tiles, kit, cal, nodo) {
@@ -18588,32 +18588,34 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       if (col) { t.style.setProperty("--sq1", col[0]); t.style.setProperty("--sq2", col[1] || col[0]); }
       var nu = t.querySelector(".st-pv-num"), fv = nu && nu.querySelector(".st-pv-c.fv"), vo = nu && nu.querySelector(".st-pv-c:not(.fv)"); if (fv && fv !== nu.firstChild) nu.insertBefore(fv, nu.firstChild);   // (il fantavoto primo: misuraPv misura la prima casella dei numeri)
       if (vo && STEMMI_VERI && sq && STEMMI_CI[sq]) vo.appendChild(el("img", { class: "ps-st", src: stemmaSrc(sq), alt: "" }));   // (lo stemma a fianco del voto: niente altezza in più)
+      var spS = t.querySelector(":scope>.sp-st"); if (spS && fv) fv.appendChild(spS);   // ✦ (la stellina dell'oro e del pupillo accanto al fantavoto: sopra il nome copriva la prima lettera)
       if (st !== "A" && c.fv === max) t.classList.add("ps-top");
       if (st === "C" && (c.ev || []).some(function (e) { return PS_ACC[e.t]; })) t.classList.add("ps-acc");
-      if (st === "C" && c.fv === max) t.appendChild(el("i", { class: "ps-cor", text: "👑" }));
+      var ic = t.querySelector(".st-pv-ic"); if (st === "C" && c.fv === max && ic) ic.insertBefore(el("i", { class: "ps-cor", text: "👑" }), ic.firstChild);   // 👑 (nella riga dei bonus: mai addosso alla stellina né al nome)
     });
   }
   function cssPag() {
     if (document.getElementById("sg-pagstile")) return;
     var css = [
       // tutte: il fantavoto davanti, il voto piccolo accanto (stessa casella, stesse misure di oggi)
-      ".ps .st-pv-num{flex-direction:column;align-items:center;gap:0;align-self:stretch;width:100%}.ps .st-pv-c.fv{width:50%;text-align:center;position:relative;z-index:1}.ps .st-pv-c.fv b{font-size:calc(var(--pvf,1.08rem) * 1.18);line-height:1.05}.ps .st-pv-c.fv small{display:none}",
-      ".ps .st-pv-c:not(.fv){display:flex;flex-direction:row-reverse;align-items:baseline;gap:2px;line-height:1.1}.ps .st-pv-c:not(.fv){border:0!important;padding:0}.ps .st-pv-c:not(.fv) b{font-size:clamp(.62rem,calc(var(--pvf,1.08rem) * .42),.9rem);color:var(--o-testo)!important;opacity:.85}.ps .st-pv-c:not(.fv) small{font-size:clamp(.45rem,calc(var(--pvf,1.08rem) * .3),.62rem)}",
-      ".ps .st-pv-c>.ps-st{flex:none;align-self:center;width:clamp(11px,calc(var(--pvf,1.08rem) * .62),17px);height:clamp(11px,calc(var(--pvf,1.08rem) * .62),17px);margin-right:1px;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}",
+      ".ps .st-pv-num{flex-direction:column;align-items:center;gap:0;align-self:stretch;width:100%}.ps .st-pv-c.fv{width:50%;text-align:center;position:relative;z-index:1}.ps .st-pv-c.fv b{font-size:var(--pvf,1.08rem);line-height:1}.ps .st-pv-c.fv small{display:none}",
+      ".ps .st-pv-c:not(.fv){display:flex;flex-direction:row-reverse;align-items:baseline;gap:2px;line-height:1.1}.ps .st-pv-c:not(.fv){border:0!important;padding:0}.ps .st-pv{container-type:inline-size}.ps .st-pv-c:not(.fv) b{font-size:min(clamp(.62rem,calc(var(--pvf,1.08rem) * .42),.9rem),14cqw);color:var(--o-testo)!important;opacity:.85}.ps .st-pv-c:not(.fv) small{font-size:min(clamp(.45rem,calc(var(--pvf,1.08rem) * .3),.62rem),10cqw)}",
+      ".ps .st-pv-c>.ps-st{flex:none;align-self:center;width:min(clamp(11px,calc(var(--pvf,1.08rem) * .62),17px),16cqw);height:min(clamp(11px,calc(var(--pvf,1.08rem) * .62),17px),16cqw);margin-right:1px;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}",
       ".ps .st-pv>span,.ps .st-pv>.st-pv-ic{position:relative;z-index:1}",
       // B · la striscia della maglia in alto e il migliore della rosa (solo quando la rosa è tutta scoperta)
       ".ps-B .st-pv{padding-bottom:6px}",
       ".ps-B .st-pv::after{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--sq1,var(--o-filo)) 50%,var(--sq2,var(--o-filo)) 50%)}",
       ".ps-B.st-pfb:not(:has(.nasc)) .st-pv.ps-top,.ps-C.st-pfb:not(:has(.nasc)) .st-pv.ps-top{box-shadow:0 0 0 1.5px var(--n-lampone),0 0 10px rgba(224,34,90,.45);transform:translateY(-1px)}",
       // C · la figurina: i colori della squadra nel fondo (scuriti, il voto resta leggibile), lo stemma più grande, i bonus belli accesi, la corona
-      ".ps-C .st-pv{background:linear-gradient(160deg,color-mix(in srgb,var(--sq1,#334) 42%,var(--o-fondo)) 0,color-mix(in srgb,var(--sq2,#334) 30%,var(--o-fondo)) 100%)}",
+      ".ps-C .st-pv{background:linear-gradient(160deg,color-mix(in srgb,var(--sq1,var(--o-fondo)) 24%,var(--o-fondo)) 0,color-mix(in srgb,var(--sq2,var(--o-fondo)) 14%,var(--o-fondo)) 100%)}",
 
-      ".ps-C .st-pv.ps-acc{box-shadow:inset 0 0 0 1.5px var(--o-verde),inset 0 -10px 14px -8px var(--o-verde)}",
-      ".ps-C .st-pv.ps-acc .st-pv-ic{filter:drop-shadow(0 0 3px var(--o-verde))}",
-      ".ps-C .ps-cor{position:absolute;right:2px;top:1px;font-style:normal;font-size:.7rem;line-height:1;opacity:0;transform:scale(.4);transition:opacity .3s,transform .35s cubic-bezier(.2,1.3,.4,1)}",
-      ".ps-C.st-pfb:not(:has(.nasc)) .ps-cor{opacity:1;transform:none}",
+      ".ps-C .st-pv.ps-acc{box-shadow:inset 0 0 0 1px var(--o-verde),inset 0 -8px 10px -8px var(--o-verde)}",
+      ".ps-C .st-pv.ps-acc .st-pv-ic{filter:drop-shadow(0 0 2px rgba(52,209,122,.6))}",
+      ".ps-C .ps-cor{display:none;font-style:normal}",
+      ".ps-C.st-pfb:not(:has(.nasc)) .ps-cor{display:inline-block;animation:psCor .4s cubic-bezier(.2,1.3,.4,1) both}",   // (solo a rosa scoperta: prima non occupa nemmeno posto, niente indizi)
+      "@keyframes psCor{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}",
       // la versione speciale (oro dei pacchetti, pupillo) resta la sua: la riga a sinistra e la ✦, sopra a tutto questo
-      ".ps .st-pv.sp>.sp-st{z-index:2}"
+      ".ps .st-pv-c.fv>.sp-st{position:absolute;left:100%;right:auto;top:0;height:auto;margin-left:1px;line-height:1;font-size:max(.55rem,calc(var(--pvf,1.08rem) * .5))}"
     ].join("\n");
     var s = document.createElement("style"); s.id = "sg-pagstile"; s.textContent = css; document.head.appendChild(s);
   }

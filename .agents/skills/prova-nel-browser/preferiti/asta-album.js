@@ -889,7 +889,8 @@
       ["Luca", "#ffd84a", "🐯", [["Falcone", "P", "Lecce", 7, 10, "par sub"], ["Dimarco", "D", "Inter", 7, 8, "ass"], ["Zaccagni", "C", "Lazio", 6, 6], ["Ferguson", "C", "Roma", 5, 4.5, "amm"], ["Kean", "A", "Fiorentina", 6, 6]]],
       ["Marta", "#9b8cff", "🐙", [["Svilar", "P", "Roma", 6, 5, "sub"], ["Bremer", "D", "Juventus", 6, 6], ["Lobotka", "C", "Napoli", 6.5, 6.5], ["Calhanoglu", "C", "Inter", 7, 10, "gol"], ["Pulisic", "A", "Milan", 6.5, 9.5, "gol", 2]]]
     ];
-    ROSE[0][3][4][6] = 1;   // (Martinez L.: d'oro trovato nel pacchetto; Pulisic: il pupillo)
+    ROSE[0][3][4][6] = 1;
+    if (opz.colori) { var SQ = ["Juventus", "Lazio", "Lecce", "Roma", "Milan", "Udinese", "Parma", "Verona", "Torino", "Fiorentina", "Genoa", "Cagliari", "Bologna", "Atalanta", "Napoli", "Inter", "Sassuolo", "Como", "Cremonese", "Pisa"]; ROSE.forEach(function (R, i) { R[3].forEach(function (g, k) { g[2] = SQ[i * 5 + k]; }); }); }   // (la prova dei colori: tutte le squadre, le chiare, le gialle e le rosse)   // (Martinez L.: d'oro trovato nel pacchetto; Pulisic: il pupillo)
     var EVI = { gol: "⚽", ass: "👟", amm: "🟨", esp: "🟥", sub: "🥅", par: "🧤", inv: "🔒", rig: "❌", aut: "🙈" };
     function blocco(R, pos) {
       var kit = [], cal = [];
@@ -920,16 +921,16 @@
         var tM = el("div", { class: "st-pag-tit", text: "📋 La pagella della giornata" }), bM = el("button", { class: "btn st-pag-av", text: "Avanti ▶" });
         var sc = F.pagine(pag, bl, tM, bM, "st-pag fin");
         var cls = pag.className; while (pag.firstChild) pag.removeChild(pag.firstChild); pag.className = cls + " on"; pag.style.opacity = "1";
-        pag.appendChild(tM); bl.slice(0, sc.per).forEach(function (b) { pag.appendChild(b); }); pag.appendChild(bM); F.misuraPv(pag);
+        pag.appendChild(tM); bl.slice(0, sc.per).forEach(function (b) { pag.appendChild(b); }); pag.appendChild(bM); F.misuraPv(pag); if (opz.mezza) [].slice.call(bl[bl.length - 1].querySelectorAll(".st-pv")).slice(-2).forEach(function (t) { t.classList.add("nasc"); });   // (la rosa di chi vince a metà: la corona non c'è ancora)
         await W.dorme(700);   // (gli stemmi arrivano, le rose finiscono di entrare)
         [].forEach.call(pag.querySelectorAll(".st-pv>span.nm,.st-pv>span:not([class])"), function (e) { if (e.scrollWidth > e.clientWidth + 1) ko.push(mw + " " + n + (s || "oggi") + ": «" + e.textContent + "» tagliato"); });
-        if (sc.per < n) ko.push(mw + " " + n + (s || "oggi") + ": non stanno in una pagina");
+        [].forEach.call(pag.querySelectorAll(".st-pv"), function (t) { var r = t.getBoundingClientRect(); [].forEach.call(t.querySelectorAll(".st-pv-c>*,.sp-st,.ps-cor"), function (e) { var q = e.getBoundingClientRect(); if (q.width && (q.left < r.left - 0.5 || q.right > r.right + 0.5)) ko.push(mw + " " + n + (s || "oggi") + ": «" + e.textContent + "» esce dalla casella"); }); }); if (sc.per < n) ko.push(mw + " " + n + (s || "oggi") + ": non stanno in una pagina");
         var ult = pag.lastElementChild.getBoundingClientRect(), pr = pag.getBoundingClientRect(); var tt = pag.firstElementChild.getBoundingClientRect(); if (tt.top < pr.top - 1) ko.push(mw + " " + n + (s || "oggi") + ": il titolo esce in alto"); if (ult.bottom > pr.bottom + 1) ko.push(mw + " " + n + (s || "oggi") + ": esce dalla pagina");
-        await scattaTel(P, "pag-" + mw + "-in" + n + "-" + (s || "oggi"));
+        var c0 = pag.querySelector(".st-pv-c"); x.push(mw + "/" + n + (s || "o") + " pvf " + pag.__pvf + " cella " + (c0 && c0.clientWidth) + " " + pag.className.replace(/st-pag|fin|on/g, "").trim()); await scattaTel(P, (opz.colori ? "col-" : opz.mezza ? "mez-" : "") + "pag-" + mw + "-in" + n + "-" + (s || "oggi"));
       }
     }
     if (ko.length) no(ko.slice(0, 6).join(" · "));
     var err = W.erroriTel(); if (err.length) no("errori: " + err.slice(0, 3).join(" | "));
-    return MIS.length * NN.length * STILI.length + " foto";
+    return MIS.length * NN.length * STILI.length + " foto · " + x.join(" · ");
   } });
 })();
