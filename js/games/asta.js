@@ -3124,7 +3124,9 @@
         if (!slB.firstChild) slB.appendChild(el("div", { class: "eu-attesa", text: "⏳ Arrivano le squadre…" }));
         caricaStagione(SL.id, function (ok) {
           if (tok !== slTok) return;
+          if (dove.slScelte === undefined) dove.slScelte = slScelteRicordate();   // 💾 (le squadre scelte a mano restano anche dopo una ricarica dell'app)
           if (dove.slScelte && !slSceltaOk(dove.slScelte)) dove.slScelte = null;
+          slRicordaScelte(dove.slScelte);
           var venti = ok ? slLista(seme, dove.slScelte) : null; svuotaNodo(slB);
           if (!venti) { slB.appendChild(el("div", { class: "eu-attesa", text: "📶 Le squadre non arrivano: controlla la rete" })); return; }
           var cambia = function (q) { slScegli(el, venti, q, slB, function (nuova) { var l = venti.slice(); l[l.indexOf(q)] = nuova; dove.slScelte = l; slMostra(dove.stagione); }); };
@@ -3839,6 +3841,9 @@
   //  (per paese, con la ricerca) e quella scelta prende il posto; la lista scelta (impostazioni.slScelte, sempre 20) vince sul seme e resta la volta dopo.
   //  «↩ Torna alle più forti» la toglie. Lo fa chi tiene la partita (sono le sue regole); tutti vedono le 20 nella foto (vm.venti)
   function slForti(S) { var L = S && S.LIVELLO, t = slTutte(S); if (!L) return t.filter(function (q) { return SL_GRANDI.indexOf(slLega(S, q)) >= 0; }); var f = t.filter(function (q) { return L[q] === 1 || SL_FISSE.indexOf(q) >= 0; }); return f.length >= SL_N ? f : t; }
+  var SL_MEMO = "sg-fanta-europa-scelte";   // 💾 la lista scelta a mano, sul telefono (la stagione si sceglie ogni volta, come le altre)
+  function slScelteRicordate() { try { var l = JSON.parse(localStorage.getItem(SL_MEMO) || "null"); return l instanceof Array && slSceltaOk(l) ? l : null; } catch (e) { return null; } }
+  function slRicordaScelte(l) { try { if (l) localStorage.setItem(SL_MEMO, JSON.stringify(l)); else localStorage.removeItem(SL_MEMO); } catch (e) {} }
   function slSceltaOk(l, S) { S = S || datiStagione(SL.id); if (!S || !l || l.length !== SL_N) return false; var t = slTutte(S), u = {}; return l.every(function (q) { if (u[q] || t.indexOf(q) < 0) return false; u[q] = 1; return true; }); }
   function slLista(seme, scelte, S) { S = S || datiStagione(SL.id); if (!S) return null; return slSceltaOk(scelte, S) ? slOrdina(scelte, S) : slPesca(seme, S); }
   function slPesca(seme, S) {   // le 20 di quel seme: sempre le stesse su ogni telefono

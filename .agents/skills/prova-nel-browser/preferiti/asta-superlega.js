@@ -300,6 +300,21 @@
     var er = W.erroriTel(); if (er.length) no("errori: " + er.slice(0, 3).join(" | "));
     chiudi(); return x.join("; ");
   } });
+  // sl12 La scelta a mano resta dopo una ricarica intera dell'app (sullo stesso telefono): Europa e la squadra cambiata ci sono ancora
+  COPIONE.aggiungi("sl12", { nome: "Grandi d'Europa: la scelta a mano resta dopo una ricarica intera", fai: async function () {
+    var w = await apri(360, 640), n0 = celle(w), via = n0[6]; xDi(w, via).click(); await W.dorme(300); var b = qa(w, ".eu-sc-sq")[0], nuova = b.querySelector("span:last-child").textContent; b.click(); await W.dorme(300);
+    var scelte = celle(w); if (scelte.indexOf(via) >= 0) no("il cambio non è avvenuto");
+    w = await W.ricarica("Anna", { pa: true, soloVisibili: true }); await W.dorme(1500);
+    await w.SG.scaricaGioco("asta"); await w.SGCuore.caricaPezzo("asta-superlega");
+    var t = await W.aspetta(function () { return q(w, '.tessera[data-gioco="astafanta"]'); }, 25000); t.click(); await W.aspetta(function () { return q(w, ".modo-grande"); }, 25000); await W.dorme(500);
+    W.clicca(w, /Su questo telefono/, ".modo-grande"); await W.aspetta(function () { return q(w, ".pp-regole .as-annata"); }, 15000); await W.dorme(800);
+    var eu = qa(w, ".as-anni > .modo-chip").filter(function (b0) { return /Europa/.test(b0.textContent); })[0];
+    if (!eu) no("niente «Europa»"); if (!/attiva/.test(eu.className)) { eu.click(); await W.aspetta(function () { return celle(w).length === 20; }, 10000); }   // (la stagione si sceglie ogni volta, come le altre regole)
+    var dopo = celle(w);
+    if (dopo.slice().sort().join() !== scelte.slice().sort().join()) no("dopo la ricarica le 20 non sono quelle scelte (" + dopo.length + ")");
+    if (!bott(w, ".eu-ripesca", /Torna alle più forti/)) no("dopo la ricarica manca «Torna alle più forti»");
+    chiudi(); return "cambiato " + via + " con " + nuova + "; dopo la ricarica intera, toccando «Europa», le 20 sono quelle scelte (con «Torna alle più forti»)";
+  } });
   // sl9 Le foto per i fogli (la griglia): le regole con le ✕, l'elenco aperto, la ricerca, dopo il cambio, il foglio, all'asta
   COPIONE.aggiungi("sl9", { nome: "Grandi d'Europa: le foto della griglia con la ✕ e l'elenco", fai: async function () {
     var MIS = [[360, 640, "360"], [412, 915, "412"], [1366, 768, "pc"]], fatte = [];
