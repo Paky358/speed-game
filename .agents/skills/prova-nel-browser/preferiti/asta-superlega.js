@@ -275,7 +275,7 @@
     xDi(w, via).click(); await W.dorme(400);
     var fo = q(w, ".eu-foglio .eu-sc-box"); if (!fo) no("la ✕ non apre l'elenco");
     if (!/Al posto di/.test(fo.textContent)) no("l'elenco non dice al posto di chi");
-    if (qa(w, ".eu-sc-chip").length !== 6) no("i gruppi sono " + qa(w, ".eu-sc-chip").length);
+    var gr = {}; tutte.forEach(function (z) { gr[S.LEGHE[z]] = 1; }); if (qa(w, ".eu-sc-chip").length !== Object.keys(gr).length) no("i gruppi sono " + qa(w, ".eu-sc-chip").length + " (con squadre: " + Object.keys(gr).length + ")");
     var vis0 = qa(w, ".eu-sc-sq").map(function (b) { return b.textContent; }); if (!vis0.length) no("l'elenco è vuoto");
     // la ricerca: un nome che non c'è nelle 20
     var cerca = fuori[fuori.length - 1], inp = q(w, ".eu-cerca"); inp.value = cerca.slice(0, 4); inp.dispatchEvent(new w.Event("input", { bubbles: true })); await W.dorme(200);

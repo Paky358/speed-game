@@ -3721,8 +3721,8 @@
     d = String(d || "").replace(/\s*\([^)]*\)\s*$/, "");   // («al Groupama Stadium (Parc Olympique Lyonnais)»: senza la parentesi)
     var m = /^(allo |all'|al |alla |a )(.*)$/.exec(d); if (!m || !/^(allo |all'|al )$/.test(m[1])) return d;
     var n = m[2]; if (/^La /.test(n)) return "alla " + n.slice(3); if (/^El /.test(n)) return "al " + n.slice(3);
-    var a = /^[aeiouhAEIOUHÀ-Ýà-ý]/.test(n) && !/^(Hi|Ho|Ha|He)/.test(n) ? "all'" : /^(s[^aeiouAEIOU]|S[^aeiouAEIOU]|[zZ]|[gG]n|[pP]s|[xXyY])/.test(n) ? "allo " : "al ";
-    if (/^[hH]/.test(n)) a = "all'"; return a + n;
+    var a = /^[aeiouhAEIOUHÀÁÂÄÈÉÊËÌÍÎÏÒÓÔÖÙÚÛÜàáâäèéêëìíîïòóôöùúûü]/.test(n) ? "all'" : /^(s[^aeiouAEIOU]|S[^aeiouAEIOU]|[zZ]|[gG]n|[pP]s|[xXyY])/.test(n) ? "allo " : "al ";
+    return a + n;
   }
   function slSquadre(S) {
     var X = window.SG_FANTA_SUPERLEGA_SQUADRE; S.__slSq = X ? 1 : 0; if (!X) return;
@@ -3921,7 +3921,7 @@
     }
     var f = el("div", { class: "eu-foglio", onclick: function (e) { if (e.target === f) chiudi(); } }, [ el("div", { class: "eu-fo-box eu-sc-box" }, [
       el("div", { class: "eu-fo-testa" }, [ el("span", { class: "eu-sc-via" }, [ slStemma(el, via), el("b", { text: "Al posto di " + slNomeLungo(via) }) ]), el("button", { class: "eu-fo-x", type: "button", "aria-label": "Chiudi", text: "✕", onclick: chiudi }) ]),
-      el("div", { class: "eu-sc-paesi" }, SL_PAESI.map(function (pa) { return (chip[pa] = el("button", { class: "eu-sc-chip", type: "button", text: pa, onclick: function () { paese = pa; cerca.value = ""; disegna(); } })); })),
+      el("div", { class: "eu-sc-paesi" }, SL_PAESI.filter(function (pa) { return slTutte(S).some(function (q) { return slLega(S, q) === pa; }); }).map(function (pa) { return (chip[pa] = el("button", { class: "eu-sc-chip", type: "button", text: pa, onclick: function () { paese = pa; cerca.value = ""; disegna(); } })); })),
       cerca, lista
     ]) ]);
     cerca.oninput = disegna; disegna(); casa.appendChild(f);
@@ -8016,7 +8016,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     if (inRitardo(R)) return;
     var dove = [], y = l[l.length - 1];
     l.forEach(function (z) { var d = STADI[z.P.c] || ("a " + z.P.c); if (dove.indexOf(d) < 0) dove.push(d); });
-    striscia(R, l.length === 1 ? "📻 Interrompo! Gol " + (eSL(STAG_ATT) && dove[0].length > 24 ? "" : dove[0] + " ") + "· " + sigla(y.P.c) + " " + y.e.r[0] + "-" + y.e.r[1] + " " + sigla(y.P.f) : eSL(STAG_ATT) && dove.slice(0, 2).join(" e ").length > 30 ? "📻 Interrompo! Gol su due campi!" : "📻 Interrompo! Gol " + dove.slice(0, 2).join(" e ") + "!", "radio");   /* 🌍 (gli stadi d'Europa: due nomi lunghi non ci stanno) */
+    striscia(R, l.length === 1 ? (eSL(STAG_ATT) && dove[0].length > 24 ? "📻 Interrompo! Gol! " : "📻 Interrompo! Gol " + dove[0] + " · ") + sigla(y.P.c) + " " + y.e.r[0] + "-" + y.e.r[1] + " " + sigla(y.P.f) : eSL(STAG_ATT) && dove.slice(0, 2).join(" e ").length > 30 ? "📻 Interrompo! Gol su due campi!" : "📻 Interrompo! Gol " + dove.slice(0, 2).join(" e ") + "!", "radio");   /* 🌍 (gli stadi d'Europa: due nomi lunghi non ci stanno) */
     FX.radio();
   }
   // 🙈 I PUNTI COPERTI DAL 75' (15 dic 2026, giro 2, strada a; il proprietario: «sono assolutamente d'accordo»): nei quadretti in alto dal 75' niente
