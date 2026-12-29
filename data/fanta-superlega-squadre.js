@@ -78,7 +78,7 @@ window.SG_FANTA_SUPERLEGA_SQUADRE = {
       "Chelsea": { b: "#1f4fcf", trama: { t: "rombi", c: "#2c5cd9" }, col: { t: "tondo", c: "#1f4fcf", f: "#d6b25e" }, pol: [["#d6b25e", 1]] },   // blu a due toni, filetti oro
       "Man United": { b: "#da1a26", pip: "#f6f4ef", col: { t: "polo", c: "#f6f4ef", f: "#da1a26" }, pol: [["#f6f4ef", 1.4], ["#141414", 0.8]] },   // rossa col colletto bianco
       "Tottenham": { b: "#f7f7f5", col: { t: "tondo", c: "#f7f7f5", f: "#131f53" }, pol: [["#131f53", 1.3]] },   // bianca, filetti blu notte
-      "Newcastle": { b: "#161616", r: ["#f4f4f2", 7.6, 7.6], man: "#161616", pip: "#7fd0ee", col: { t: "tondo", c: "#161616", f: "#7fd0ee" }, pol: [["#7fd0ee", 1.5]] },   // righe bianche e nere, filetti celesti
+      "Newcastle": { b: "#161616", r: ["#f4f4f2", 8, 5.6], man: "#f4f4f2", pip: "#7fd0ee", col: { t: "tondo", c: "#161616", f: "#7fd0ee" }, pol: [["#161616", 1.7], ["#7fd0ee", 0.9]] },   // righe nere e bianche, maniche bianche, filetti celesti
       "Aston Villa": { b: "#6b1730", pip: "#a9d0ee", col: { t: "tondo", c: "#a9d0ee" }, pol: [["#a9d0ee", 2.2]] },   // bordeaux tutta intera, collo e polsini celesti
       "PSG": { b: "#1d3a9f", palo: [["#ffffff", 38.2, 61.8], ["#e11b2a", 40.8, 59.2]], col: { t: "tondo", c: "#1d3a9f", f: "#ffffff" }, pol: [["#e11b2a", 1], ["#ffffff", 0.8]] },   // blu con la banda rossa bordata di bianco al centro
       "Marsiglia": { b: "#f8f8f6", col: { t: "tondo", c: "#2a8fd8", f: "#d8b25a" }, pol: [["#2a8fd8", 1.3], ["#d8b25a", 0.8]] },   // bianca, collo e polsini azzurri e oro

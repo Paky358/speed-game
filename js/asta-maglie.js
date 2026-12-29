@@ -154,7 +154,7 @@
       s += "<path d='" + bande(50, d.r[1], d.r[2], 30) + "' fill='" + d.r[0] + "'/>";
       if (d.oro) s += "<path d='" + fili(50, d.r[1], d.r[2], 30) + "' stroke='" + d.oro + "' stroke-width='.55'/>";
     }
-    if (d.diag) s += "<path d='" + (dietro ? "M100,-31.4L0,129.5H100Z" : "M0,-31.4L100,129.5H0Z") + "' fill='" + d.diag + "'/>";   // 🌍 metà e metà in diagonale (da dietro, a specchio)
+    if (d.diag) s += "<path d='" + (dietro ? "M100,4.2L0,139.3H100Z" : "M0,4.2L100,139.3H0Z") + "' fill='" + d.diag + "'/>";   // 🌍 metà e metà in diagonale (da dietro, a specchio)
     if (d.palo) d.palo.forEach(function (f) { s += "<rect x='" + f[1] + "' y='-20' width='" + n1(f[2] - f[1]) + "' height='140' fill='" + f[0] + "'/>"; });   // 🌍 la banda dritta al centro
     if (d.trama) s += "<rect width='100' height='100' fill='url(#" + p + "t)'/>";
     if (d.sfuma) s += "<rect width='100' height='100' fill='url(#" + p + "f)'/>";   // 🌍 sfuma verso l'orlo
