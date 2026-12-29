@@ -1,0 +1,62 @@
+# 🌍 Mini Asta: le «Grandi d'Europa» (nome provvisorio) — il gioco
+
+Questo file è della chat che costruisce il modo nel gioco. I dati (le 30 squadre, le quotazioni, gli stemmi) li fa un'altra chat:
+`docs/giochi/astafanta-superlega.md` e `data/fanta-superlega-2026.js`, sul ramo `superlega`.
+
+## Le decisioni del proprietario (29 dic 2026 sera, col Cervello)
+- «Vai, fai cominciare a costruire la Superlega»: un modo nuovo della Mini Asta, costruito SPENTO e nascosto.
+- Si gioca identico alla Mini Asta di oggi (un'asta, una giornata di 10 partite, stessa durata), ma con un gruppo di **30 squadre** dei 5 grandi
+  campionati, stagione 2026-27. A ogni partita il gioco ne pesca **20**: «così la Superlega è sempre varia… una volta può uscire il Como, una volta
+  la Lazio, una volta il Tottenham».
+- «Mettiamo in un posto che si vede dove ci sono le 20 squadre che partecipano».
+- Inter, Napoli, Milan e Juventus ci sono sempre; le altre 16 a caso tra le 26, con almeno 2 squadre per paese.
+- Il nome nell'app NON è deciso: sta in UN punto solo (`SL.nome` / `SL.corto` in js/games/asta.js, oggi «Grandi d'Europa» / «Europa»). Nei testi per
+  chi gioca mai «Superlega», «Champions» né «UEFA».
+- Per ora NIENTE album, figurine, pacchetti e trofei nuovi (vedi in fondo cosa servirebbe).
+
+## Com'è fatto (29 dic 2026, ramo `superlega-gioco`)
+- **Interruttore** `SUPERLEGA = false` in js/games/asta.js: spento per tutti. Spento, la scelta non c'è, la stagione «superlega-2026» non si può
+  usare (una foto che la dicesse gioca oggi) e la Mini Asta resta identica (prove sl1, sp1, st0, st1, st4, so5, gs0). `window.__superlega = true` la
+  accende solo per prove e foto.
+- **Una «stagione» in più** (`SL.id = "superlega-2026"`, pezzo `asta-superlega` = `data/fanta-superlega-2026.js`, che si scarica solo quando la si
+  sceglie), fuori da `ELENCO_STAGIONI`: album, schede delle facce e «Trova la partita» non la vedono. `usaStagione` non mette i dati interi ma la
+  **vista delle 20** (`vistaSL`: listone, squadre con la forza e campo solo di quelle 20): l'asta, la giornata, i Bot, le pagelle leggono 20 squadre
+  come in Serie A e non cambiano.
+- **La pesca** (`slPesca(seme)`): le 4 fisse, poi le altre in ordine a caso col seme, prima 2 per ogni paese che non ne ha ancora 2, poi le altre fino
+  a 20. Il seme lo decide chi tiene la partita (`im.slSeme` nelle regole, `st.slSeme` nella partita): le 20 viaggiano nella foto (`vm.venti`) e nella
+  copia per il vice, mai `Math.random` sui telefoni degli altri. Chi rientra, chi riprende la partita e chi guarda ha le stesse 20 (prove sl3, sl4).
+  Conti su 3.000 semi: ognuna delle altre 26 esce dal 59% al 66% delle volte.
+- **Una partita, altre 20**: sullo stesso telefono, appena si comincia, le regole ricordate prendono un seme nuovo (la volta dopo «Prepariamo la
+  partita» ne mostra altre 20); online la rivincita ripesca.
+- **La giornata**: le 10 partite col sorteggio di sempre (le ultime giornate non si ripetono), con in più le squadre di paesi diversi: circa una
+  giornata su 4 può avere UNA partita tra due squadre dello stesso paese (`SL_STESSO = 0.25`: i derby possono capitare), mai di più. Su 400
+  giornate: 73 con una partita tra squadre dello stesso paese, nessuna con due.
+- **Sigle**: dove il nome non ci sta (barra della partita, risultati, figurine) la sigla del file (`SIGLE`: «MCI», «RMA»…) al posto delle prime 3 lettere.
+- **Stemmi**: quelli veri delle 30 li porta la chat dei dati (`carte/asta-stemmi/<Squadra>.webp`, i nomi con spazi e accenti vanno bene). Finché uno
+  manca, nell'elenco c'è un tondino coi due colori della squadra e la sigla.
+- **L'asta**: stessi crediti e stesse regole di oggi, le fasce A/B/C dal file.
+- **Sul podio**: niente trofei, album, figurine, pacchetti, pupilli, albo d'oro né classifica degli allenatori (si salva niente).
+
+## Dove si vedono le 20 (due proposte da scegliere: `SL_PROPOSTA`)
+- In «Prepariamo la partita», nel riquadro della stagione: il tasto «🌍 Europa» dopo «Oggi»; scelto, al posto della fascia dell'anno le 20 di questa
+  partita e «🔀 Pesca altre 20» (lo tocca solo chi tiene la partita, prima di cominciare). Toccando l'elenco si apre il foglio con nome e stemma di tutte,
+  per paese (✕ «Chiudi», anche col tasto indietro del telefono).
+- Durante l'asta e la giornata la scritta in alto («🌍 Grandi d'Europa · 20 squadre ›», al posto di «⚽ Serie A 2017-18») si tocca e apre lo stesso foglio.
+- **Proposta A** («griglia»): 5 stemmi per riga, la sigla piccola sotto. **Proposta B** («per paese»): una riga per paese, il nome del paese e gli
+  stemmi in fila. Fogli: `D:/SG-superlega-gioco-prove/fogli/` (360x640, 412x915, computer), accanto a com'è oggi la scelta della stagione.
+
+## Cosa aspetta i dati veri
+- Il file vero (`data/fanta-superlega-2026.js` del ramo `superlega`): finché non c'è, per provare si mette nella cartella il finto
+  (`.agents/skills/prova-nel-browser/preferiti/superlega/finto.js`, fatto da `fai-finto.js`: le squadre già raccolte più le altre fatte con calciatori
+  di Serie A del passato rinominati), SENZA salvarlo. Il ramo di questo lavoro ha la riga `pezzo("asta-superlega", …)`: per costruire il sito serve
+  prima il file vero (si unisce il ramo `superlega`).
+- Gli stemmi delle 30 (la chat dei dati). Quello che serve al gioco è scritto in `D:\SG-superlega\raccolta\SERVE-AL-GIOCO.md`.
+
+## Cosa servirebbe per album, figurine, pacchetti e trofei (da decidere)
+- Album: le figurine dei 30 club (le facce le fa già il motore), una chiave d'album sua (`al_superlega2026`), la pagina delle squadre straniere e le città
+  dietro le carte (oggi solo italiane).
+- Pacchetti: un pacchetto suo o lo stesso del giorno; le figurine che escono solo dalle 20 della partita o da tutte le 30.
+- Trofei e albo d'oro: separati da quelli della Serie A, o insieme; la classifica degli allenatori a parte.
+
+## Prove
+`prova.js --porta <porta> --carica preferiti/asta.js,preferiti/asta-superlega.js --prova sl0,sl1,sl2,sl3,sl4` (sl9 = le foto delle proposte).
