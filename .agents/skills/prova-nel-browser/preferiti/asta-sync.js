@@ -188,4 +188,56 @@
     if (r.s.max > 150) no("telefoni sfasati: " + testo(r));
     return testo(r);
   } });
+
+  // gs5 (29 dic 2026, il proprietario: chi ricarica la pagina durante la giornata resta indietro) LA MISURA: host + 2 amici, rete a 300 ms, orologi
+  //  sfasati; Giulia ricarica (o mette da parte l'app, opz.quando "pausa") in un momento: "azione" (mentre c'è un annuncio), "tra" (tra due azioni),
+  //  "intervallo" (alle pagelle del primo tempo). Poi per ogni scritta che vede anche Paky: di quanto è indietro (ms veri), a 3, 10, 30 s e alla fine,
+  //  e quando arriva al podio. opz.soglia: NO se dopo 5 s dal ritorno è ancora indietro più di tanti ms (senza soglia misura e basta)
+  COPIONE.aggiungi("gs5", { nome: "Giornata del fanta online: chi ricarica (o mette da parte l'app) a metà giornata, di quanto resta indietro", fai: async function (opz) {
+    opz = opz || {}; var quando = opz.quando || "azione";
+    var NOMI = ["Paky", "Giulia", "Luca"], vecchio = W.BR.ritardo, LOG = [], tG = null, note = [];
+    try {
+      W.BR.ritardo = 300;
+      var o = await telefoni({ formato: "fanta" }, NOMI), P = o.P, C = o.C;
+      var PI = { Paky: [], Giulia: [] }, aggancia = function (n) { return function (w) { w.SG_PROVA_PIANO = function (cosa, g, o) { PI[n].push({ cosa: cosa, g: Math.round(g), pt: Math.round((o && o.pt) || 0), t: performance.now(), off: o && o.off != null ? Math.round(o.off) : null, rtt: o && o.rtt != null ? Math.round(o.rtt) : null, mis: o && o.mis }); }; }; };
+      aggancia("Paky")(P); aggancia("Giulia")(W.finestra("Giulia"));
+      await astaVeloce(P, C);
+      NOMI.forEach(function (n) { spia(n, LOG); });
+      var fino = Date.now() + 420000, minP = 0;
+      while (Date.now() < fino && tG == null) {
+        var lp = LOG.filter(function (e) { return e.nome === "Paky"; }), mm = q(P, ".st-bar-min"), mi = mm ? parseInt(mm.textContent, 10) || 0 : 0;
+        var su = !!q(P, ".st-msg.on"), pag = lp.some(function (e) { return /^p:/.test(e.k); }) && !lp.some(function (e) { return /SI RIPARTE/.test(e.k); });
+        var ora = quando === "intervallo" ? pag : quando === "azione" ? su && mi >= 20 && mi < 40 : !su && mi >= 20 && mi < 40 && lp.length > 6;
+        if (quando === "pausa" && mi >= 25 && mi < 40) ora = true;
+        if (ora) {
+          note.push("al " + (mm ? mm.textContent : "?") + (su ? " con l'annuncio «" + q(P, ".st-msg.on").textContent.slice(0, 40) + "»" : " senza annuncio"));
+          if (quando === "pausa") {   // (l'app messa da parte: la pagina dice «nascosta» e la rete cade; 8 s dopo torna. I timer qui non si fermano come su un iPhone vero)
+            var wg = W.finestra("Giulia"), nas = function (si) { try { Object.defineProperty(wg.document, "hidden", { configurable: true, get: function () { return si; } }); Object.defineProperty(wg.document, "visibilityState", { configurable: true, get: function () { return si ? "hidden" : "visible"; } }); wg.document.dispatchEvent(new wg.Event("visibilitychange")); } catch (e) {} };
+            nas(true); W.spegni("Giulia"); await W.dorme(8000); W.riaccendi("Giulia"); nas(false); tG = performance.now(); }
+          else { PI.Giulia = []; await W.ricarica("Giulia", { prima: aggancia("Giulia") }); tG = performance.now(); await W.aspetta(function () { var w = W.finestra("Giulia"); return w && q(w, ".st-rivela"); }, 15000); spia("Giulia", LOG); }
+        }
+        await W.dorme(100);
+      }
+      if (tG == null) no("il momento «" + quando + "» non arriva");
+      var t1 = Date.now() + 360000;
+      while (Date.now() < t1 && !NOMI.every(function (n) { var w = W.finestra(n); return w && q(w, ".st-gradini"); })) await W.dorme(200);
+      var podio = {}; NOMI.forEach(function (n) { var w = W.finestra(n); podio[n] = !!(w && q(w, ".st-gradini")); });
+      // per ogni scritta vista da Giulia dopo il ritorno, quella stessa di Paky (la chiave col minuto e il numero di volta)
+      var per = {}; LOG.forEach(function (e) { (per[e.k] = per[e.k] || {})[e.nome] = e.t; });
+      var d = []; Object.keys(per).forEach(function (k) { var x = per[k]; if (x.Giulia != null && x.Paky != null && x.Giulia > tG) d.push({ dopo: (x.Giulia - tG) / 1000, ritardo: Math.round(x.Giulia - x.Paky), k: k }); });
+      d.sort(function (a, b) { return a.dopo - b.dopo; });
+      function a(s) { var x = d.filter(function (e) { return e.dopo >= s; })[0]; return x ? x.ritardo + " ms (" + x.k.slice(0, 30) + ")" : "-"; }
+      var tardi = d.filter(function (e) { return e.dopo >= 5; }).map(function (e) { return e.ritardo; }), mx = tardi.length ? Math.max.apply(null, tardi) : 0, fin = d.length ? d[d.length - 1].ritardo : 0;
+      var vista = d.filter(function (e) { return e.dopo < 5; }).length;
+      // 🔎 il piano: per ogni momento visto da tutti e due, quanto Giulia è spostata sul piano (pt) e nel tempo vero; il primo momento spostato
+      var pP = {}; PI.Paky.forEach(function (e) { if (pP[e.cosa] == null) pP[e.cosa] = e; });
+      var sp = [], primo = null; PI.Giulia.forEach(function (e) { var p = pP[e.cosa]; if (!p) return; var dpt = e.pt - p.pt; sp.push(e.cosa + " " + dpt + "/" + Math.round(e.t - p.t) + " [orologio " + e.off + "±" + e.rtt + (e.mis ? "" : " non misurato") + "]"); if (primo == null && Math.abs(dpt) > 150) primo = e.cosa + " (" + dpt + " ms sul piano)"; });
+      note.push("piano Giulia−Paky (pt / tempo vero): " + sp.slice(0, 40).join(" ") + " · primo momento spostato: " + (primo || "nessuno"));
+      W.__gs5 = { d: d, note: note, PI: PI };
+      var r = quando + " · " + note.join(" ") + " · scritte dopo il ritorno " + d.length + " (nei primi 5 s " + vista + ") · ritardo: a 3 s " + a(3) + ", a 10 s " + a(10) + ", a 30 s " + a(30) + ", alla fine " + fin + " ms; il più grande dopo 5 s " + mx + " ms · podio " + JSON.stringify(podio);
+      if (!podio.Giulia) no("Giulia non arriva al podio · " + r);
+      if (opz.soglia && mx > opz.soglia) no(r);
+      return r;
+    } finally { W.BR.ritardo = vecchio; }
+  } });
 })();

@@ -12786,7 +12786,11 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       return { tab: tab, N: N, tot: tab[N] };
     }
     function pDiT(T, x) { var i = 0; while (i < T.N - 1 && T.tab[i + 1] < x) i++; return Math.max(0, Math.min(1, (i + (x - T.tab[i]) / (T.tab[i + 1] - T.tab[i])) / T.N)); }
-    A.durata = function (sc, dur) { return Math.max(0, dur * (tempi(sc, dur).tot - (sc.parti || 0))); };   // (quanto dura l'azione, col rallentatore)
+    function durataPiena(sc, dur) { return Math.max(0, dur * (tempi(sc, dur).tot - (sc.parti || 0))); }   // (quanto dura l'azione, col rallentatore, fino all'ultimo fotogramma)
+    // ⏱️ (29 dic 2026, il proprietario: chi ricarica a metà giornata vedeva tutto con un secondo di ritardo fino all'intervallo) quanto dura DAVVERO
+    // l'azione: col tiro che non entra (sc.corto, DOPO_CORTO) si chiude poco dopo l'esito, come in giocaPiano. Prima qui c'era la durata piena:
+    // chi recupera saltando i momenti già passati li contava più lunghi (circa 0,6 s per ogni tiro fuori) e restava indietro di tanto
+    A.durata = function (sc, dur) { var l = durataPiena(sc, dur); if (sc.corto != null) { var lc = A.fino(sc, dur, sc.dunque) + sc.corto; if (lc < l) l = lc; } return l; };
     A.fino = function (sc, dur, p) {   // quanti ms dall'inizio dell'azione per arrivare al punto p (0-1), col rallentatore (come giocaPiano)
       var T = tempi(sc, dur), k = Math.max(0, Math.min(1, p)) * T.N, i = Math.min(T.N - 1, Math.floor(k));
       return Math.max(0, dur * (T.tab[i] + (k - i) * (T.tab[i + 1] - T.tab[i]) - (sc.parti || 0)));
@@ -12794,7 +12798,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     // l'azione col piano della giornata: ogni fotogramma si calcola dal tempo di gioco (uguale su tutti i telefoni) e la fine ha la sua ora
     A.giocaPiano = function (sc, dur, R, alDunque, poi) {
       A.ferma(); A.sc = sc; if (!sc.folla) sc.folla = comparse(sc);
-      var T = tempi(sc, dur), g0 = R.pt, inizio = (sc.parti || 0) * dur, lungo = A.durata(sc, dur), fatto = false, finita = false, suoni = suoniDi(sc), sentiti = 0, pFine = 1, primoF = 0;
+      var T = tempi(sc, dur), g0 = R.pt, inizio = (sc.parti || 0) * dur, lungo = durataPiena(sc, dur), fatto = false, finita = false, suoni = suoniDi(sc), sentiti = 0, pFine = 1, primoF = 0;
       if (sc.corto != null) { var lc = A.fino(sc, dur, sc.dunque) + sc.corto; if (lc < lungo) { lungo = lc; pFine = pDiT(T, (lungo + inizio) / dur); } }   // ⏱️ (DOPO_CORTO: il tiro che non entra si chiude poco dopo l'esito, sull'immagine di quell'istante)
       while (sentiti < suoni.length && suoni[sentiti].t < (sc.parti || 0)) sentiti++;
       function dunque() { if (fatto) return; fatto = true; var pt = R.pt; R.pt = Math.min(R.g(), g0 + lungo); alDunque(); R.pt = pt; }   // (puntuale: niente «ritardo»)
