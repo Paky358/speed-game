@@ -10,6 +10,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 850,
+    data: "29 dicembre 2026",
+    titolo: "📜 La Linea del Tempo: se chi ospita esce, si continua",
+    descrizione: [
+      "🚪 Online, se chi ospita esce o chiude l’app, la partita non finisce più: la porta avanti un amico, con gli stessi punti e le stesse carte.",
+      "👋 Chi è uscito può rientrare e ritrova il suo posto."
+    ]
+  },
+  {
     v: 849,
     data: "29 dicembre 2026",
     titolo: "📣 Seguici su Instagram, TikTok e YouTube",
