@@ -105,3 +105,13 @@ Spostato da AGENTS.md il 4 dic 2026 parola per parola: niente è stato tolto né
   - **L'apertura dei pacchetti NON si tocca**: il proprietario la vuole rifare «con delle belle animazioni, ce le dobbiamo studiare bene», prima se ne parla con lui.
   - **Il testo pronto della novità** (NON scritto in data/novita.js): «📒 L'album adesso si riempie coi pacchetti: le figurine si trovano solo lì, e chi vince ne prende uno in più. Quelle che hai già restano tue. I calciatori d'oro trovati nei pacchetti, quando li prendi all'asta, brillano in campo e li vedono tutti. E c'è un regalo: scegli il tuo pupillo, la sua figurina diventa olografica per sempre.»
   - Prove: al14 (album solo dai pacchetti), al15 (il pupillo), al16 (la versione speciale online, in 3 + chi guarda; `giro` 1 e 2 per le foto), al17 (le foto del pupillo), al18 (il conto dei pacchetti) in `preferiti/asta-album.js`; al1, al4, al5 aggiornate.
+
+## 📋 Le pagelle più belle: proposte (29 dic 2026 notte, NON online, da scegliere)
+
+Il proprietario: «un'altra cosa da migliorare è questa schermata dei voti, perché se la vedi è l'unica cosa piatta del gioco a livello grafico. Magari ora che abbiamo gli stemmi possiamo mettere gli stemmi delle squadre a fianco ai giocatori, non lo so, però dobbiamo trovarci un modo per farla bella.»
+
+- Interruttore `PAG_STILE` in js/games/asta.js (oggi "" = come prima, spento). "A" = il fantavoto grande in mezzo, sotto in piccolo lo stemma vero e «voto 6,5» · "B" = A più la striscia coi due colori della maglia in fondo alla casella e il migliore della rosa col bordo lampone · "C" = la casella diventa una figurina: il fondo coi colori della squadra (scuriti), chi fa gol, assist, parata o porta inviolata si accende di verde, il migliore ha il bordo e la corona.
+- Cambia solo come si vede: voti, punti e ordine di uscita uguali; il migliore si accende solo quando la rosa è tutta scoperta (niente spoiler); le caselle sono alte come oggi, in pochi non crescono; la versione speciale (✦ e riga d'oro o lilla) resta sopra a tutto.
+- Vale per le pagelle finali (anche «📋 Le pagelle» dal podio); quelle dell'intervallo non le ho toccate.
+- Da sistemare dopo la scelta: sul computer il fantavoto delle proposte viene più piccolo di oggi; in C la corona va un po' addosso alla ✦.
+- Fogli 10-19 in D:/SG-album-prove/speciale/fogli (412x915, 360x640, computer; in 4, 3 e 2; foglio 19 ingrandito). Prova al20 (foto col motore vero delle pagelle: tutto in una pagina, nomi interi).
