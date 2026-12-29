@@ -19,6 +19,15 @@ window.SG_NOVITA = [
     ]
   },
   {
+    v: 848,
+    data: "29 dicembre 2026",
+    titolo: "📋 Pagelle a ruota in «Trova la partita»",
+    descrizione: [
+      "⚡ Mini Asta del Fanta: in «Trova la partita» i voti escono uno dopo l'altro, una squadra dopo l'altra, senza aspettare nessuno.",
+      "👆 «Avanti» ora ce l'hanno tutti: quando lo tocca metà del tavolo si passa subito alla squadra dopo."
+    ]
+  },
+  {
     v: 847,
     data: "28 dicembre 2026",
     titolo: "🥅 Porte più vere nella Mini Asta",
