@@ -18577,6 +18577,10 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   //  figurina: i colori della squadra nel fondo, lo stemma grande, chi ha fatto gol, assist, parata o porta inviolata si accende, il migliore con la
   //  corona. Cambia solo COME si vede: i voti, i punti e l'ordine di uscita sono gli stessi, e il migliore si accende solo quando la rosa è tutta
   //  scoperta (niente spoiler). Le misure sono quelle di oggi (in pochi niente caselle più grandi). Per le prove window.__pagStile
+  // 👑 (29 dic 2026, il proprietario: «l'unica cosa che toglierei è quella corona… occupa solo spazio e non serve») la corona del migliore TOLTA.
+  //  PAG_TOP: il bordo lampone del migliore della rosa (a rosa scoperta). Acceso finché il proprietario non sceglie; false = nessun segno del migliore
+  var PAG_TOP = true;
+  function pagTop() { return window.__pagTop != null ? !!window.__pagTop : PAG_TOP; }
   var PAG_STILE = "C";   // (29 dic 2026 mattina, il proprietario: «la pagella direi c»; NON ancora online)
   function pagStile() { return window.__pagStile != null ? window.__pagStile : PAG_STILE; }
   var PS_ACC = { gol: 1, ass: 1, par: 1, inv: 1 };
@@ -18589,9 +18593,8 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       var nu = t.querySelector(".st-pv-num"), fv = nu && nu.querySelector(".st-pv-c.fv"), vo = nu && nu.querySelector(".st-pv-c:not(.fv)"); if (fv && fv !== nu.firstChild) nu.insertBefore(fv, nu.firstChild);   // (il fantavoto primo: misuraPv misura la prima casella dei numeri)
       if (vo && STEMMI_VERI && sq && STEMMI_CI[sq]) vo.appendChild(el("img", { class: "ps-st", src: stemmaSrc(sq), alt: "" }));   // (lo stemma a fianco del voto: niente altezza in più)
       var spS = t.querySelector(":scope>.sp-st"); if (spS && fv) fv.appendChild(spS);   // ✦ (la stellina dell'oro e del pupillo accanto al fantavoto: sopra il nome copriva la prima lettera)
-      if (st !== "A" && c.fv === max) t.classList.add("ps-top");
+      if (st !== "A" && c.fv === max && pagTop()) t.classList.add("ps-top");
       if (st === "C" && (c.ev || []).some(function (e) { return PS_ACC[e.t]; })) t.classList.add("ps-acc");
-      var ic = t.querySelector(".st-pv-ic"); if (st === "C" && c.fv === max && ic) ic.insertBefore(el("i", { class: "ps-cor", text: "👑" }), ic.firstChild);   // 👑 (nella riga dei bonus: mai addosso alla stellina né al nome)
     });
   }
   function cssPag() {
@@ -18599,8 +18602,8 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var css = [
       // tutte: il fantavoto davanti, il voto piccolo accanto (stessa casella, stesse misure di oggi)
       ".ps .st-pv-num{flex-direction:column;align-items:center;gap:0;align-self:stretch;width:100%}.ps .st-pv-c.fv{width:50%;text-align:center;position:relative;z-index:1}.ps .st-pv-c.fv b{font-size:var(--pvf,1.08rem);line-height:1}.ps .st-pv-c.fv small{display:none}",
-      ".ps .st-pv-c:not(.fv){display:flex;flex-direction:row-reverse;align-items:baseline;gap:2px;line-height:1.1}.ps .st-pv-c:not(.fv){border:0!important;padding:0}.ps .st-pv{container-type:inline-size}.ps .st-pv-c:not(.fv) b{font-size:min(clamp(.62rem,calc(var(--pvf,1.08rem) * .42),.9rem),14cqw);color:var(--o-testo)!important;opacity:.85}.ps .st-pv-c:not(.fv) small{font-size:min(clamp(.45rem,calc(var(--pvf,1.08rem) * .3),.62rem),10cqw)}",
-      ".ps .st-pv-c>.ps-st{flex:none;align-self:center;width:min(clamp(11px,calc(var(--pvf,1.08rem) * .62),17px),16cqw);height:min(clamp(11px,calc(var(--pvf,1.08rem) * .62),17px),16cqw);margin-right:1px;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}",
+      ".ps .st-pv-c:not(.fv){display:flex;flex-direction:row-reverse;align-items:baseline;gap:2px;line-height:1.1}.ps .st-pv-c:not(.fv){border:0!important;padding:0}.ps .st-pv{container-type:inline-size}.ps .st-pv-c:not(.fv) b{font-size:min(.9rem,max(calc(var(--pvf,1.08rem) * .42),18cqw));color:var(--o-testo)!important;opacity:.85}.ps .st-pv-c:not(.fv) small{font-size:min(.62rem,max(calc(var(--pvf,1.08rem) * .3),11cqw))}",
+      ".ps .st-pv-c>.ps-st{flex:none;align-self:center;width:min(17px,max(calc(var(--pvf,1.08rem) * .62),19cqw));height:min(17px,max(calc(var(--pvf,1.08rem) * .62),19cqw));margin-right:1px;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}",
       ".ps .st-pv>span,.ps .st-pv>.st-pv-ic{position:relative;z-index:1}",
       // B · la striscia della maglia in alto e il migliore della rosa (solo quando la rosa è tutta scoperta)
       ".ps-B .st-pv{padding-bottom:6px}",
@@ -18611,9 +18614,6 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
 
       ".ps-C .st-pv.ps-acc{box-shadow:inset 0 0 0 1px var(--o-verde),inset 0 -8px 10px -8px var(--o-verde)}",
       ".ps-C .st-pv.ps-acc .st-pv-ic{filter:drop-shadow(0 0 2px rgba(52,209,122,.6))}",
-      ".ps-C .ps-cor{display:none;font-style:normal}",
-      ".ps-C.st-pfb:not(:has(.nasc)) .ps-cor{display:inline-block;animation:psCor .4s cubic-bezier(.2,1.3,.4,1) both}",   // (solo a rosa scoperta: prima non occupa nemmeno posto, niente indizi)
-      "@keyframes psCor{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}",
       // la versione speciale (oro dei pacchetti, pupillo) resta la sua: la riga a sinistra e la ✦, sopra a tutto questo
       ".ps .st-pv-c.fv>.sp-st{position:absolute;left:100%;right:auto;top:0;height:auto;margin-left:1px;line-height:1;font-size:max(.55rem,calc(var(--pvf,1.08rem) * .5))}"
     ].join("\n");

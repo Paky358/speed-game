@@ -123,3 +123,10 @@ Il proprietario: «un'altra cosa da migliorare è questa schermata dei voti, per
 - La corona non occupa posto finché la rosa non è tutta scoperta (niente indizi).
 - A e B restano nel codice, spente. Le pagelle dell'intervallo sono ancora quelle di prima: portarle allo stesso stile è una scelta del proprietario.
 - Fogli 20-23 in D:/SG-album-prove/speciale/fogli. Prove al20 (con il controllo che niente esca dalle caselle) e al16 (online in 3 + chi guarda) OK.
+
+### 👑 Tolta la corona (29 dic 2026; il proprietario: «l'unica cosa che toglierei è quella corona che tra virgolette fa vedere l'MVP della tua squadra, occupa solo spazio e non serve»)
+
+- La corona non c'è più, né prima né dopo la rivelazione.
+- Il bordo lampone del migliore della rosa: DA SCEGLIERE. Acceso per ora; interruttore `PAG_TOP` (false = nessun segno del migliore). Foglio 24 (412x915) e 25 (360x640): le due versioni affiancate, stessa partita.
+- La riga «voto» con lo stemma si allarga quanto la casella permette (sul 360 più leggibile), mai oltre la misura della partita piena.
+- Prove al20 (anche: nessuna corona, nessun bordo quando è spento) e al16 OK.
