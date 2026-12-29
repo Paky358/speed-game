@@ -145,7 +145,17 @@ Il proprietario: 24 caselle sono «veramente troppo poche», «non vorrei usare 
 - **Cosa gli piace**: le scene assurde da guardare che tirano dentro un altro con la ruota, e i giochi di rischio con la suspense sulla TV. Gli serve ancora una sfida a tema palestra. Candidate in questa direzione: `candidate15-giro2.md` nella stessa cartella.
 - **La forma a polpo NON è decisa**: il 28 dic ha detto «domani ti dico come fare il tabellone». Schema e conti sono solo una proposta. Durate con le sfide nuove: 3h02, 3h22, 3h43 in 8, 9, 10 così com'è; 2h03, 2h15, 2h28 con le due regole proposte (sostituiscono quelle del «Giro 2»).
 
-## 🐙 POLPO DECISO: la mappa coi suoi numeri (28 dic 2026, notte) — nel codice, NON pubblicato
+## 🐙 POLPO A 4 TENTACOLI (29 dic 2026) — nel codice, NON pubblicato
+Il proprietario, dopo aver visto la foto della TV: «per farla un po' meno confusionaria, la mappa dei tentacoli: ne facciamo solo 4, così la gente si divide a caso su quei 4 e non su 8-10» · «sì, fai ridisegnare 4 tentacoli».
+- **La strada**: 8 caselle del tentacolo, il giro del corpo (20), 8 attorno al centro, il centro. Caselle disegnate 61 (prima 147), larghe quasi il doppio, ognuna col suo nome sopra.
+- **Chi parte da dove** lo decide il caso, il più pari possibile (in 10: 3, 3, 2, 2).
+- **I giri del corpo sono UN numero solo**: `giri` in `mappa` (`data/tabellone-amici.js`). **1** (montato, consigliato, NON ancora scelto da lui) = 36 sfide a testa: tutte e 32, quattro due volte. **2** = 56 sfide a testa, esattamente i suoi numeri. Una partita cominciata resta coi giri con cui è partita.
+- **Ogni tentacolo comincia diverso** (con un giro): le prime quattro caselle sono sfide diverse nei quattro tentacoli, quelle che poi si ritrovano più avanti; le altre quattro (Nomignolo, Carta più bassa, Le prove, Retegui) sono in tutti, in ordine diverso. Divise per far bere uguale (simulato: 18-19 shottini a testa in tutti e quattro). Con due giri le prime quattro sono le stesse in ordine diverso, se no i suoi numeri non tornano.
+- **Durata simulata** (8.000 partite, un dado, tempi per sfida nostri): un giro 1h49 / 2h01 / 2h12 in 8 / 9 / 10; due giri 2h55 / 3h14 / 3h32.
+- **I disegni** (`carte/tabellone/caselle.webp`) sono ritagliati a mano dal suo tabellone, senza i vecchi numeri né i titoli (`giro5/ritagli5.js`). Senza disegno, con la faccina: Mano de Dios, Baka, Guglielmo Tell, Roulette Russa, Nomignolo, Carta più bassa, Daltony, Attento che ti cito.
+- Generatore, simulazione, schemi, guida e testi per Gemini: `D:/SG-tabellone-prove/capodanno/giro5/`. Prova: tb19 (tutti e due i giri).
+
+## 🐙 Il polpo a dieci tentacoli (28 dic 2026, notte) — SUPERATO dai 4 tentacoli qui sopra (numeri, Daltony, valori e bocciature valgono)
 Vale al posto della mappa ad anello qui sotto. Il proprietario ha scelto il polpo: dieci partenze, ognuno entra nel corpo dal suo tentacolo.
 - **I suoi numeri sono quante volte OGNUNO incontra quella sfida sulla sua strada.** Due volte (24): Casa, Compagno di bevute, President (Kekko), Totynema, Ruota, Somma, Not stonks, Rima Sosa, To promett, Mimmedesimo, Flautaro, La Talpa, Daltony, Serenata, Bim-Bum-Bamba, Mi Guardi, Attento che ti cito, O'paccr, Balzamo, Voto segreto, Left or right, La Mano de Dios, Guglielmo Tell, Baka. Una volta (8): Non ho le prove, Democrazia, 7 e mezzo, Retegui, Fantastici 4, Roulette Russa, Nomignolo, Carta più bassa. **56 sfide, poi il centro (57 = arrivo).** Fuori: Tutto al contrario, Tentacolo, Paianty, Beer Bong.
 - **La strada**: 10 caselle del tentacolo (le stesse dieci sfide veloci in ordine diverso, ognuno comincia con una diversa), 20 dell'anello largo, 20 dello stretto, 6 in fila e il centro. Caselle disegnate: 147.

@@ -14,16 +14,17 @@
   var ID = "tabellone";
   var MIN = 2, MAX = 12;
   // 🗺️ LA MAPPA (28 dic 2026, per Capodanno): l'anello del mazzo («mappa»), oppure il vecchio disegno «drago» (71 caselle).
-  // 🐙 il polpo: p.via = il suo tentacolo (0-9), p.pos = quanti passi ha fatto sulla SUA strada. Le caselle vere hanno un numero solo:
-  // 1-100 i tentacoli, 101-120 l'anello largo, 121-140 lo stretto, 141… le ultime, poi il centro; 201-210 le partenze
-  var MAPPA_NUOVA = true, BRACCI = 10;
+  // 🐙 il polpo: p.via = il suo tentacolo (0-3), p.pos = quanti passi ha fatto sulla SUA strada. Le caselle vere hanno un numero solo:
+  // 1-32 i tentacoli, 101-120 il corpo, 121-128 attorno al centro, 129 il centro; 201-204 le partenze
+  var MAPPA_NUOVA = true, BRACCI = 4, LB = 8, LC = 20, LD = 8;
   function polpo() { return !S || S.mappa !== "drago"; }
-  function passi() { return polpo() ? 50 + mazzo().mappa.gorgo.length + 1 : 71; }   // quante caselle fa ognuno: basta arrivarci o superarla
+  function giri() { return (S && S.giri) || mazzo().mappa.giri || 1; }   // (scritto nella partita: una partita salvata resta com'è cominciata)
+  function passi() { return polpo() ? LB + LC * giri() + LD + 1 : 71; }   // quante caselle fa ognuno: basta arrivarci o superarla
   function cellaA(via, pos) {
     if (!polpo()) return pos;
-    via = (via || 0) % BRACCI; if (pos <= 0) return 201 + via; if (pos <= 10) return via * 10 + pos;
-    if (pos <= 30) return 101 + (2 * via + pos - 11) % 20; if (pos <= 50) return 121 + (2 * via + 19 + pos - 31) % 20;
-    return 140 + Math.min(pos, passi()) - 50;
+    via = (via || 0) % BRACCI; if (pos <= 0) return 201 + via; if (pos <= LB) return via * LB + pos;
+    pos -= LB; if (pos <= LC * giri()) return 101 + (5 * via + pos - 1) % LC;
+    pos -= LC * giri(); return pos <= LD ? 121 + (2 * via + pos - 1) % LD : 129;
   }
   function cella(p, pos) { return cellaA(p.via, pos == null ? p.pos : pos); }
   var K_SALVA = "sg-tabellone-partita";   // la partita in corso, su questo computer
@@ -82,7 +83,7 @@
 
   function mazzo() { var M = window.SG_TABELLONE_MAZZI || {}; return M[(S && S.mazzo) || "amici"] || M.amici; }
   function sfidaK(k) { var M = mazzo(); if (!polpo() && (M.tolte || {})[k]) return M.tolte[k]; return M.sfide[k] || (M.tolte || {})[k]; }   // (tolte: le leggono solo le caselle del tabellone vecchio)
-  function sfidaDi(n) { var M = mazzo(), m = M.mappa, k = (polpo() ? n <= 0 || n > 200 ? null : n <= 100 ? m.bracci[Math.floor((n - 1) / 10)][(n - 1) % 10] : n <= 120 ? m.largo[n - 101] : n <= 140 ? m.stretto[n - 121] : m.gorgo[n - 141] : (M.caselle || {})[n]) || "vuota"; return { k: k, s: sfidaK(k) || M.sfide.vuota }; }
+  function sfidaDi(n) { var M = mazzo(), m = M.mappa, k = (polpo() ? n <= 0 || n > 128 ? null : n <= 100 ? (m.sue[giri()] || m.sue[1])[Math.floor((n - 1) / LB)].concat(m.comuni[Math.floor((n - 1) / LB)])[(n - 1) % LB] : n <= 120 ? m.corpo[n - 101] : m.dentro[n - 121] : (M.caselle || {})[n]) || "vuota"; return { k: k, s: sfidaK(k) || M.sfide.vuota }; }
   function sfidaCas(c) { if (c && c.forza) { return { k: c.forza, s: sfidaK(c.forza) || mazzo().sfide.vuota }; } return { k: c.k, s: sfidaK(c.k) || mazzo().sfide.vuota }; }
   function sfidaPos(p) { return S.provaK ? { k: S.provaK, s: sfidaK(S.provaK) } : p.pos <= 0 ? sfidaDi(-1) : p.pos >= passi() ? { k: "bollito", s: sfidaK("bollito") } : sfidaDi(cella(p)); }   // (la casella dove sta: VIA = niente, in fondo = l'arrivo)
   function lista(nome) { var L = (mazzo() || {}).liste || {}; return (L[nome] || []).concat(L[nome + "Aggiunte"] || []); }   // (le voci del proprietario, poi le nostre)
@@ -116,10 +117,10 @@
   }
   function nuovoStato(nomi) {
     var pv = window.__tabProva || {}, nuova = pv.mappa ? pv.mappa !== "drago" : MAPPA_NUOVA;
-    var via = mescola([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);   // (ognuno un tentacolo suo, a sorte; oltre i 10 due nello stesso)
-    return { v: 1, mazzo: "amici", k: 0, mappa: nuova ? "polpo" : "drago",
+    var via = mescola([0, 1, 2, 3]); via = mescola(nomi.map(function (n, i) { return via[i % BRACCI]; }));   // (a sorte, il più pari possibile: in 10 fanno 3, 3, 2 e 2)
+    return { v: 1, mazzo: "amici", k: 0, mappa: nuova ? "polpo" : "drago", giri: window.SG_TABELLONE_MAZZI.amici.mappa.giri || 1,
       pid: Math.random().toString(36).slice(2, 8), tel: {}, tvCodice: null,   // (pid: questa partita, per i telefoni; tel: chi gioca → il suo telefono)
-      players: nomi.map(function (n, i) { return { id: "g" + i, nome: n, gt: gettoneDi(n, i), via: nuova ? via[i % BRACCI] : 0, pos: 0, shot: 0, nt: 0, pen: [], jolly: 0 }; }),
+      players: nomi.map(function (n, i) { return { id: "g" + i, nome: n, gt: gettoneDi(n, i), via: nuova ? via[i] : 0, pos: 0, shot: 0, nt: 0, pen: [], jolly: 0 }; }),
       turno: 0, fase: "tira", dado: null, cam: null, cas: null, log: [], ruota: null, zollaTiri: 0, arrivato: null };
   }
 
@@ -860,29 +861,24 @@
   // =========================================================
   var UI = null;
   function img() { return polpo() ? null : IMMAGINE; }
-  // 🐙 IL POLPO: le misure sono su un foglio 1380x1000. Lo sfondo è il disegno di Gemini quando c'è (POLPO_IMG), se no il polpo semplice
+  // 🐙 IL POLPO: le misure sono su un foglio 1420x1050. Lo sfondo è il disegno di Gemini quando c'è (POLPO_IMG), se no il polpo semplice
   // disegnato qui sotto; le caselle ci vanno sopra, tonde, coi disegni del proprietario (il foglio caselle.webp) o la faccina
-  var POLPO_IMG = null, PW = 1380, PH = 1000;
-  var BR5 = [[[1178,38],[1122,37],[1066,36],[1010,35],[954,35],[898,36],[842,41],[791,65],[824,110],[801,161],[783,214]],
-    [[1345,128],[1340,72],[1288,50],[1251,92],[1205,124],[1158,155],[1112,188],[1068,222],[1023,256],[978,290],[933,324]],
-    [[1183,376],[1231,347],[1283,325],[1332,353],[1311,405],[1258,426],[1207,448],[1156,472],[1102,488],[1046,495],[990,500]],
-    [[1346,898],[1328,845],[1309,792],[1286,741],[1254,694],[1207,664],[1151,674],[1098,691],[1042,699],[986,693],[932,678]],
-    [[1098,961],[1042,966],[986,966],[930,966],[874,966],[818,966],[762,966],[766,910],[819,892],[800,839],[783,786]]];
+  var POLPO_IMG = null, PW = 1420, PH = 1050, RCAS = 48;
+  var TENT = [[1235, 425], [1336, 464], [1344, 365], [1344, 261], [1327, 158], [1254, 82], [1152, 72], [1052, 105], [1023, 205]];   // (quello in alto a destra, dalla punta; gli altri tre sono allo specchio)
   var DISEGNI = "casa compagno president toty ruota somma rima promett mimmedesimo flautaro talpa serenata bimbum miguardi prove sottrazione paccr democrazia mezzostack balzamo retegui voto leftright fantastici bollito".split(" ");
-  var CORTI = { president: "President", flautaro: "Flautaro", ruota: "Ruota", paccr: "O'paccr", mezzostack: "7 e mezzo", cito: "Ti cito", compagno: "Compagno di bevute", toty: "Totynema", sottrazione: "Not stonks", mano: "Mano de Dios", balzamo: "Balzamo", rima: "Rima Sosa", bollito: "Arrivo" };
+  var CORTI = { president: "President", flautaro: "Flautaro", ruota: "Ruota", paccr: "O'paccr", mezzostack: "7 e mezzo", cito: "Ti cito", compagno: "Compagno", toty: "Totynema", somma: "Somma", sottrazione: "Not stonks", mano: "Mano de Dios", balzamo: "Balzamo", rima: "Rima Sosa", bollito: "Arrivo", talpa: "La Talpa", bimbum: "Bim Bum", prove: "Le prove", retegui: "Retegui", voto: "Voto segreto", fantastici: "Fantastici 4", roulette: "Roulette", cartabassa: "Carta bassa", tell: "Tell" };
   var FAM = { casa: "mini", miguardi: "mini", leftright: "mini", democrazia: "mini", voto: "mini", fantastici: "mini", cartabassa: "mini", rima: "mini",
     mimmedesimo: "parole", flautaro: "parole", balzamo: "parole", mano: "parole", nomignolo: "parole", baka: "parole", compagno: "parole", somma: "sfida", sottrazione: "sfida" };
-  function braccio(k) { return k < 5 ? BR5[k] : BR5[9 - k].map(function (p) { return [PW - p[0], p[1]]; }); }
+  function braccio(k) { return TENT.map(function (p) { return [k > 1 ? PW - p[0] : p[0], k === 1 || k === 2 ? PH - p[1] : p[1]]; }); }   // 0 alto destra, 1 basso destra, 2 basso sinistra, 3 alto sinistra
   function giroP(R, n, da) { var o = []; for (var j = 0; j < n; j++) { var a = (da + 360 / n * j) * Math.PI / 180; o.push([PW / 2 + R * Math.cos(a), PH / 2 + R * Math.sin(a)]); } return o; }
   var POSTI = null;
   function posti() {   // [x, y, raggio] di ogni casella vera
     if (POSTI) return POSTI;
-    var o = {}, k, G = mazzo().mappa.gorgo.length;
-    for (k = 0; k < BRACCI; k++) braccio(k).forEach(function (p, j) { o[j ? k * 10 + j : 201 + k] = [p[0], p[1], 26]; });
-    giroP(240, 20, -72).forEach(function (p, j) { o[101 + j] = [p[0], p[1], 31]; });
-    giroP(176, 20, -72).forEach(function (p, j) { o[121 + j] = [p[0], p[1], 25]; });
-    giroP(108, G, -90).forEach(function (p, j) { o[141 + j] = [p[0], p[1], 27]; });
-    o[141 + G] = [PW / 2, PH / 2, 62];
+    var o = {}, k;
+    for (k = 0; k < BRACCI; k++) braccio(k).forEach(function (p, j) { o[j ? k * LB + j : 201 + k] = [p[0], p[1], RCAS]; });
+    giroP(345, LC, -45).forEach(function (p, j) { o[101 + j] = [p[0], p[1], 50]; });
+    giroP(213, LD, -45).forEach(function (p, j) { o[121 + j] = [p[0], p[1], 52]; });
+    o[129] = [PW / 2, PH / 2, 112];
     return (POSTI = o);
   }
   function figura(k, cls) {   // il disegno tondo di una sfida
@@ -891,22 +887,24 @@
   }
   function mappaPolpo(box) {
     box.classList.add("polpo");
-    var o = "", a1 = giroP(240, 20, -72);
+    var o = "", a1 = giroP(345, LC, -45);
     function curva(v) { return v.map(function (p, j) { if (!j) return "M" + p[0] + " " + p[1]; var a = v[j - 2] || v[j - 1], b = v[j - 1], n = v[j + 1] || p; return "C" + [b[0] + (p[0] - a[0]) / 6, b[1] + (p[1] - a[1]) / 6, p[0] - (n[0] - b[0]) / 6, p[1] - (n[1] - b[1]) / 6, p[0], p[1]].map(function (x) { return x.toFixed(1); }).join(" "); }).join(""); }
     if (POLPO_IMG) box.appendChild(el("img", { class: "tabellone-img", src: POLPO_IMG, alt: "" }));
     else {
-      for (var g = 0; g < 2; g++) for (var k = 0; k < BRACCI; k++) o += "<path d='" + curva(braccio(k).concat([a1[k * 2]])) + "' fill='none' stroke='" + (g ? "#5d3690" : "#3f2263") + "' stroke-width='" + (g ? 64 : 73) + "' stroke-linecap='round' stroke-linejoin='round'/>";
-      o += "<circle cx='690' cy='500' r='284' fill='#3f2263'/><circle cx='690' cy='500' r='279' fill='#633a99'/>";
+      for (var g = 0; g < 2; g++) for (var k = 0; k < BRACCI; k++) o += "<path d='" + curva(braccio(k).concat([a1[k * 5]])) + "' fill='none' stroke='" + (g ? "#5d3690" : "#3f2263") + "' stroke-width='" + (g ? 101 : 111) + "' stroke-linecap='round' stroke-linejoin='round'/>";
+      o += "<circle cx='710' cy='525' r='411' fill='#3f2263'/><circle cx='710' cy='525' r='405' fill='#633a99'/>";
     }
-    o += "<g fill='none' stroke='#fff' stroke-opacity='.28' stroke-width='4'><circle cx='690' cy='500' r='240'/><circle cx='690' cy='500' r='176'/></g>";
-    [[240, 1], [176, 1]].forEach(function (x) { for (var j = 0; j < 20; j++) { var a = (-63 + 18 * j) * Math.PI / 180; o += "<path fill='#ffd36b' transform='translate(" + (690 + x[0] * Math.cos(a)).toFixed(1) + " " + (500 + x[0] * Math.sin(a)).toFixed(1) + ") rotate(" + (27 + 18 * j) + ")' d='M-4-6L5 0L-4 6Z'/>"; } });
+    o += "<g fill='none' stroke='#fff' stroke-opacity='.28' stroke-width='4'><circle cx='710' cy='525' r='345'/><circle cx='710' cy='525' r='213'/></g>";
+    [[345, LC], [213, LD]].forEach(function (x) { for (var j = 0; j < x[1]; j++) { var gr = -45 + 360 / x[1] * (j + .5), a = gr * Math.PI / 180; o += "<path fill='#ffd36b' transform='translate(" + (710 + x[0] * Math.cos(a)).toFixed(1) + " " + (525 + x[0] * Math.sin(a)).toFixed(1) + ") rotate(" + (gr + 90) + ")' d='M-6-10L8 0L-6 10Z'/>"; } });
     var st = el("div", { class: "tabellone-polpo-svg" }); st.innerHTML = "<svg viewBox='0 0 " + PW + " " + PH + "' width='100%' height='100%'>" + o + "</svg>"; box.appendChild(st);
-    var P = posti(), ult = 141 + mazzo().mappa.gorgo.length;
+    var P = posti(), ult = 129, nomi = [];
     Object.keys(P).forEach(function (n) {
       n = +n; if (n > 200) return;
-      var p = P[n], f = figura(n === ult ? "bollito" : sfidaDi(n).k, "tabellone-u");
+      var p = P[n], sk = n === ult ? "bollito" : sfidaDi(n).k, f = figura(sk, "tabellone-u"), nm = CORTI[sk] || (sfidaK(sk) || {}).titolo || "";
+      nomi.push(el("b", { class: "tabellone-nm" + (nm.length > 10 ? " lungo" : ""), text: nm, "data-n": n, style: "left:" + p[0] / PW * 100 + "%;top:" + (p[1] + p[2]) / PH * 100 + "%" }));   // (il nome sulla casella: si capisce dal divano senza guardare l'elenco)
       f.style.left = p[0] / PW * 100 + "%"; f.style.top = p[1] / PH * 100 + "%"; f.style.setProperty("--r", p[2]); f.setAttribute("data-n", n); box.appendChild(f);
     });
+    nomi.forEach(function (x) { box.appendChild(x); });   // (sopra a tutte le caselle: nessun nome coperto)
   }
   // la partenza di ognuno (il suo gettone in punta al tentacolo) e i numeri del dado sulle sei caselle davanti a chi tira
   function bandierine() {
@@ -914,8 +912,12 @@
     var c = cur(), tira = S.fase === "tira" ? c.id + c.pos : "", k = tira + "|" + S.players.map(function (p) { return p.id + p.via; }).join(); if (UI.bandiere._k === k) return; UI.bandiere._k = k;
     svuota(UI.bandiere); var P = posti();
     function su(q, cls, figli, r) { var n = el("div", { class: cls, style: "left:" + q[0] / PW * 100 + "%;top:" + q[1] / PH * 100 + "%" }, figli); n.style.setProperty("--r", r || q[2]); UI.bandiere.appendChild(n); }
-    for (var b = 0; b < BRACCI; b++) { var chi = S.players.filter(function (p) { return p.via === b; }); su(P[201 + b], "tabellone-via", chi.length ? [disco(chi[0].gt, 60)] : []); }
-    if (tira) for (var v = 1; v <= 6 && c.pos + v <= passi(); v++) su(P[cella(c, c.pos + v)], "tabellone-davanti-n", [el("b", { text: String(v) })]);
+    for (var b = 0; b < BRACCI; b++) { su(P[201 + b], "tabellone-via", [el("b", { text: "VIA" })]); }
+    if (tira) for (var v = 1; v <= 6 && c.pos + v <= passi(); v++) {
+      // (il numero sta di lato alla strada, verso l'alto: non copre il nome della casella accanto)
+      var q0 = P[cella(c, c.pos + v)], qa = P[cella(c, c.pos + v - 1)], qb = P[cella(c, Math.min(passi(), c.pos + v + 1))], lx = qa[1] - qb[1], ly = qb[0] - qa[0], ll = Math.hypot(lx, ly) || 1; if (ly > 0) { lx = -lx; ly = -ly; }
+      su(q0, "tabellone-davanti-n", [el("b", { text: String(v), style: "left:calc(50% + var(--u)*" + (lx / ll * q0[2] - 17).toFixed(1) + ");top:calc(50% + var(--u)*" + (ly / ll * q0[2] - 17).toFixed(1) + ")" })]);
+    }
   }
   // «cosa c'è davanti»: le sei caselle che può prendere chi tira, col nome grande (dal divano i disegni del polpo sono piccoli)
   function davantiLista() {
@@ -948,7 +950,7 @@
     else if (IMMAGINE) UI.tavola.appendChild(el("img", { class: "tabellone-img", src: IMMAGINE, alt: "" }));
     else percorsoProvvisorio(UI.tavola);
     UI.bandiere = el("div", { class: "tabellone-pedine" }); UI.tavola.appendChild(UI.bandiere);
-    UI.pedLayer = el("div", { class: "tabellone-pedine" }); UI.tavola.appendChild(UI.pedLayer);
+    UI.pedLayer = el("div", { class: "tabellone-pedine", style: "z-index:2" }); UI.tavola.appendChild(UI.pedLayer);
     UI.dado = el("div", { class: "tabellone-dado" }); UI.tavola.appendChild(UI.dado);
     UI.carta = el("div", { class: "tabellone-carta" });
     UI.tav = el("div", { class: "tabellone-tav" }, [UI.tavola, UI.carta]);
@@ -1084,7 +1086,7 @@
       testo(r.nome, p.nome + (legato(p.id) ? " 📱" : ""));
       testo(r.shot, "🥃 " + fmtN(p.shot));
       var vp = S.fase === "cammina" && S.cam && S.cam.id === p.id ? (UI.cammina && UI.cammina.id === p.id ? UI.cammina.ora : S.cam.da) : p.pos;   // (mentre cammina: dove è adesso, non dove arriva)
-      testo(r.cas, vp >= passi() ? "🏁" : polpo() ? vp + "/" + passi() : vp === 0 ? "VIA" : "n° " + vp);
+      testo(r.cas, vp >= passi() ? "🏁" : polpo() ? (giri() > 1 && vp > LB + LC && vp <= LB + LC * 2 ? "2° giro · " : "") + vp + "/" + passi() : vp === 0 ? "VIA" : "n° " + vp);
       // i segni: si cliccano (T-Rex, terza persona, lingua: ha sbagliato; fantasma: chi ha parlato)
       var cps = coppieDi(p.id), kC = cps.map(function (c) { return c.a + ">" + c.b + ":" + c.col; }).join(",");
       var tent = S.players.filter(function (q) { var x = penDi(q, "tentacolo"); return x && x.con === p.id; });   // (🐙 a braccetto: il segno a tutti e due)
@@ -1215,8 +1217,8 @@
   // ---- le pedine ----
   function xy(p, pos, i, n) {
     if (polpo()) {   // (in più d'uno: a cerchio attorno al centro della casella)
-      var Q = posti()[cella(p, pos)], u = UI.bw / PW, rr = n > 1 ? Q[2] * (Q[2] > 40 ? .75 : .62) : 0, aa = i / n * Math.PI * 2 - Math.PI / 2;
-      return [(Q[0] + Math.cos(aa) * rr) * u, (Q[1] + Math.sin(aa) * rr) * u];
+      var Q = posti()[cella(p, pos)], u = UI.bw / PW, rr = n > 1 ? Q[2] * .56 : 0, aa = i / n * Math.PI * 2 - Math.PI / 2;
+      return [(Q[0] + Math.cos(aa) * rr) * u, (Q[1] - 8 + Math.sin(aa) * rr) * u];
     }
     var P = POSIZIONI[Math.max(0, Math.min(POSIZIONI.length - 1, pos))], x = P[0] / 100 * UI.bw, y = P[1] / 100 * UI.bh;
     if (n > 1) { var r = Math.min(UI.bw, UI.bh) * (IMMAGINE ? .045 : .035), a = (i / n) * Math.PI * 2 - Math.PI / 2; x += Math.cos(a) * r; y += Math.sin(a) * r; }
@@ -1234,7 +1236,7 @@
   function piazzaPedine(subito) {
     if (!UI.bw) return;
     var lato = Math.max(26, Math.round(Math.min(UI.bw, UI.bh) * (IMMAGINE ? .095 : .065)));
-    if (polpo()) lato = Math.max(16, Math.round(UI.bw / PW * 44));
+    if (polpo()) lato = Math.max(16, Math.round(UI.bw / PW * 54));
     bandierine();
     var gruppi = {};
     S.players.forEach(function (p) {
@@ -2334,9 +2336,9 @@
       // 🐙 il polpo
       ".tabellone-tavola.polpo{background:none}.tabellone-polpo-svg{position:absolute;inset:0}",
       ".tabellone-fig{display:flex;align-items:center;justify-content:center;box-sizing:border-box;border-radius:50%;background:#12162a url(carte/tabellone/caselle.webp) 0 0/500% 500% no-repeat;border:3px solid var(--c);line-height:1;color:#fff}.tabellone-fig.senza-foto{background-image:none}.tabellone-fig.p{width:clamp(26px,2.3vw,50px);height:clamp(26px,2.3vw,50px);flex:none;font-size:clamp(13px,1.25vw,28px)}.tabellone-fig.g{width:clamp(44px,4.2vw,92px);height:clamp(44px,4.2vw,92px);flex:none}",
-      ".tabellone-u{position:absolute;transform:translate(-50%,-50%);width:calc(var(--u)*var(--r)*2);height:calc(var(--u)*var(--r)*2);font-size:calc(var(--u)*var(--r)*1.08)}",
-      ".tabellone-via{position:absolute;box-sizing:border-box;transform:translate(-50%,-50%);width:calc(var(--u)*54);height:calc(var(--u)*54);border-radius:50%;background:#0b0e1c;border:3px dashed rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center}.tabellone-via .tabellone-disco{width:72%;height:72%;opacity:.45}.tabellone-via .tabellone-disco svg{width:100%;height:100%}",
-      ".tabellone-davanti-n{position:absolute;box-sizing:border-box;transform:translate(-50%,-50%);width:calc(var(--u)*(var(--r)*2 + 8));height:calc(var(--u)*(var(--r)*2 + 8));border-radius:50%;border:calc(var(--u)*4) solid #fff}.tabellone-davanti-n b{position:absolute;right:calc(var(--u)*-7);bottom:calc(var(--u)*-7);width:calc(var(--u)*25);height:calc(var(--u)*25);border-radius:50%;background:#fff;color:#12162a;font-weight:900;font-size:calc(var(--u)*19);line-height:calc(var(--u)*25);text-align:center}",
+      ".tabellone-u.senza-foto{padding-bottom:calc(var(--u)*20)}.tabellone-nm{position:absolute;z-index:1;transform:translate(-50%,-100%);padding:calc(var(--u)*2.5) calc(var(--u)*8);border-radius:calc(var(--u)*12);background:#0b0e1c;color:#fff;font-weight:900;font-size:calc(var(--u)*18.5);line-height:1.08;white-space:nowrap;letter-spacing:-.01em}.tabellone-nm.lungo{font-size:calc(var(--u)*16)}.tabellone-u{position:absolute;transform:translate(-50%,-50%);width:calc(var(--u)*var(--r)*2);height:calc(var(--u)*var(--r)*2);font-size:calc(var(--u)*var(--r)*1.08)}",
+      ".tabellone-via{position:absolute;box-sizing:border-box;transform:translate(-50%,-50%);width:calc(var(--u)*96);height:calc(var(--u)*96);border-radius:50%;background:#0b0e1c;border:3px dashed rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center}.tabellone-via b{font-weight:900;font-size:calc(var(--u)*26);color:#fff;opacity:.85}",
+      ".tabellone-davanti-n{position:absolute;box-sizing:border-box;transform:translate(-50%,-50%);width:calc(var(--u)*(var(--r)*2 + 8));height:calc(var(--u)*(var(--r)*2 + 8));border-radius:50%;border:calc(var(--u)*4) solid #fff}.tabellone-davanti-n b{position:absolute;width:calc(var(--u)*34);height:calc(var(--u)*34);border-radius:50%;background:#fff;color:#12162a;font-weight:900;font-size:calc(var(--u)*25);line-height:calc(var(--u)*34);text-align:center}",
       ".tabellone-davanti{display:none}.solo-tv .tabellone-davanti.su{display:grid;grid-template-columns:1fr 1fr;gap:clamp(3px,.35vw,8px)}.tabellone-dv{display:flex;align-items:center;gap:6px;min-width:0;padding:3px 6px;border-radius:12px;background:var(--o-carta);border:1px solid var(--o-filo)}.tabellone-dv small{font-weight:900;font-size:clamp(14px,1.15vw,25px);width:.8em;text-align:center}.tabellone-dv b{min-width:0;font-size:clamp(11px,.92vw,20px);line-height:1.05;overflow:hidden}",
       ".tabellone-daltony{align-self:center;padding:.1em .5em;border-radius:24px;background:#05060d;font-weight:900;font-size:clamp(56px,13vw,270px);line-height:1.1;letter-spacing:.02em}",
       ".tabellone-tavola.polpo .tabellone-pedina.di-turno::after{inset:-4px;border-width:4px}",
@@ -2522,13 +2524,13 @@
     giocatoriMin: MIN, giocatoriMax: MAX, difficolta: 1,
     faccine: "tutte",   // (in «Prepariamo la partita» la scelta larga delle faccine, js/cuore/prepara.js)
     modi: [{ modo: "telefono", icona: "🖥️", nome: "Sul computer", sotto: "Tutti davanti alla TV", amici: true, min: 2 }],
-    riassunto: function () { return "Un polpo con dieci partenze"; },
+    riassunto: function () { return "Un polpo con quattro partenze"; },
     regole: [
       "Il gioco sta su <b>un computer attaccato alla TV</b>. Un telefono inquadra il <b>QR</b> e fa da <b>telecomando</b>: tira il dado, sceglie e conta gli shottini.",
       "Ogni casella ha la sua <b>sfida</b>: si apre a tutto schermo, poi <b>«Chi beve?»</b> (tocca un nome: +1 shottino).",
       "Le <b>penitenze che durano</b> (fantasma, nomignolo, compagno di bevute…) le ricorda l'app accanto al nome.",
       "<b>Rima Sosa</b>: il gioco delle rime parte dalla casella (<b>🎤 Apri il gioco delle rime</b>: 8 barre, si sceglie la categoria); chi <b>si rifiuta</b> beve <b>3</b> shottini, chi lo fa <b>male</b> ne beve <b>1</b>.",
-      "Ognuno parte dalla punta di <b>un tentacolo diverso</b>, gira tutto il corpo del polpo e vince chi arriva per primo <b>al centro</b>. Alla fine la classifica di <b>chi ha bevuto di più</b>.",
+      "Il gioco vi divide a caso sui <b>quattro tentacoli</b>. Si fa il giro del corpo del polpo e vince chi arriva per primo <b>al centro</b>. Alla fine la classifica di <b>chi ha bevuto di più</b>.",
       "Si gioca solo da maggiorenni e con la testa: <b>bevete responsabilmente</b>."
     ],
     avvia: function (t) { return locale(t); },

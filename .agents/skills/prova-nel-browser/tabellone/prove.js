@@ -971,28 +971,30 @@
   // sulla TV non si deve vedere nessun tasto (tranne quelli di riserva, nascosti finché il mouse non si muove)
   X.tastiTv = function (P) { return [].filter.call(P.document.querySelectorAll(".tabellone-scena button"), function (b) { return b.offsetParent && P.getComputedStyle(b).visibility !== "hidden" && P.getComputedStyle(b).pointerEvents !== "none" && !b.closest(".tabellone-carta:not(.su)"); }).map(function (b) { return b.textContent.trim().slice(0, 24); }); };
 
-  COPIONE.aggiungi("tb19", { nome: NOME + ": il polpo coi numeri giusti, dieci partenze, fino al centro", fai: async function () {
-    var P = await X.apri(10, true, false, { nuova: true }), A = P.__tabellone, S = X.S(P), M = P.SG_TABELLONE_MAZZI.amici, m = M.mappa, ko = [], prime = {};
+  COPIONE.aggiungi("tb19", { nome: NOME + ": il polpo a quattro tentacoli, con uno e con due giri del corpo", fai: async function () {
+    var P = await X.apri(10, true, false, { nuova: true }), A = P.__tabellone, S = X.S(P), ko = [], note = [];
     var due = "casa compagno president toty ruota somma sottrazione rima promett mimmedesimo flautaro talpa daltony serenata bimbum miguardi cito paccr balzamo voto leftright mano tell baka".split(" "), una = "prove democrazia mezzostack retegui fantastici roulette nomignolo cartabassa".split(" ");
-    // la strada di ognuno si legge dal gioco: la pedina a ogni passo, com'è disegnata, e la sfida della casella dove sta
-    var U = {}; [].forEach.call(P.document.querySelectorAll(".tabellone-u"), function (e) { var r = e.getBoundingClientRect(); U[e.getAttribute("data-n")] = [r.left + r.width / 2, r.top + r.height / 2, r.width]; });
-    if (Object.keys(U).length !== 147) ko.push("caselle disegnate " + Object.keys(U).length);
-    var tav = P.document.querySelector(".tabellone-tavola").getBoundingClientRect(), vie = {};
-    Object.keys(U).forEach(function (n) { if (U[n][0] < tav.left || U[n][0] > tav.right || U[n][1] < tav.top || U[n][1] > tav.bottom) ko.push("casella " + n + " fuori"); });
-    S.players.forEach(function (p) { vie[p.via] = 1; }); if (Object.keys(vie).length !== 10) ko.push("partenze uguali");
-    for (var g = 0; g < 10; g++) {
-      var c = {}, p = S.players[g];
-      for (var q = 1; q <= 56; q++) { S.turno = g; S.fase = "tira"; S.cas = null; S.players.forEach(function (x) { x.pos = 0; x.pen = []; }); A.vai(q); c[S.cas.k] = (c[S.cas.k] || 0) + 1; if (q === 1) prime[S.cas.k] = 1; if (S.cas.fin) ko.push("arrivo alla " + q); }
-      due.forEach(function (k) { if (c[k] !== 2) ko.push(p.nome + ": " + k + " " + c[k]); }); una.forEach(function (k) { if (c[k] !== 1) ko.push(p.nome + ": " + k + " " + c[k]); });
-      if (Object.keys(c).length !== 32) ko.push(p.nome + ": " + Object.keys(c).length + " sfide diverse");
-    }
-    if (Object.keys(prime).length !== 10) ko.push("le prime sfide sono solo " + Object.keys(prime).length);
-    var z = S.players[0]; S.turno = 0; S.fase = "tira"; S.cas = null; z.pos = 56; A.fai({ t: "tira" });
-    if (!await W.aspetta(function () { return S.fase === "casella"; }, 9000)) ko.push("non arriva");
-    if (z.pos !== 57 || S.cas.k !== "bollito" || !S.cas.fin) ko.push("al centro non c'è l'arrivo (" + z.pos + " " + S.cas.k + ")");
-    A.fai({ t: "avanti" }); await W.dorme(300); if (S.fase !== "fine" || S.arrivato !== z.id) ko.push("il centro non fa vincere");
+    var tav = P.document.querySelector(".tabellone-tavola").getBoundingClientRect(), C = [];
+    [].forEach.call(P.document.querySelectorAll(".tabellone-u"), function (e) { var r = e.getBoundingClientRect(), n = P.document.querySelector(".tabellone-nm[data-n='" + e.getAttribute("data-n") + "']"); C.push([r.left + r.width / 2, r.top + r.height / 2, r.width / 2, n.textContent]); if (r.left < tav.left || r.right > tav.right || r.top < tav.top || r.bottom > tav.bottom) ko.push("fuori: " + n.textContent); var rn = n.getBoundingClientRect(); if (rn.width > r.width * 1.32 || rn.left < tav.left || rn.right > tav.right || rn.bottom > tav.bottom) ko.push("nome troppo lungo: " + n.textContent); });
+    if (C.length !== 61) ko.push("caselle disegnate " + C.length);
+    C.forEach(function (a, x) { C.forEach(function (b, y) { if (y > x && Math.hypot(a[0] - b[0], a[1] - b[1]) < a[2] + b[2] - 1) ko.push("si toccano " + a[3] + " e " + b[3]); }); });
+    var quanti = [0, 0, 0, 0]; S.players.forEach(function (p) { quanti[p.via]++; }); if (quanti.slice().sort().join() !== "2,2,3,3") ko.push("divisi male " + quanti);
+    [1, 2].forEach(function (giri) {
+      S.giri = giri; var N = giri === 1 ? 37 : 57, prime = {};
+      for (var b = 0; b < 4; b++) {
+        var c = {}, g = S.players.findIndex(function (p) { return p.via === b; });
+        for (var q = 1; q < N; q++) { S.turno = g; S.fase = "tira"; S.cas = null; S.players.forEach(function (x) { x.pos = 0; x.pen = []; }); A.vai(q); c[S.cas.k] = (c[S.cas.k] || 0) + 1; if (q <= 4) prime[S.cas.k] = 1; if (S.cas.fin) ko.push("arrivo alla " + q); }
+        var doppie = due.filter(function (k) { return c[k] === 2; }).length;
+        if (Object.keys(c).length !== 32 || una.some(function (k) { return c[k] !== 1; }) || due.some(function (k) { return c[k] > 2 || !c[k]; }) || doppie !== (giri === 1 ? 4 : 24)) ko.push(giri + " giri, tentacolo " + b + ": conti sbagliati " + JSON.stringify(c));
+      }
+      if (giri === 1 && Object.keys(prime).length !== 16) ko.push("le prime quattro non sono diverse: " + Object.keys(prime).length);
+      var z = S.players[0]; S.turno = 0; S.fase = "casella"; z.pos = N - 1; S.players.forEach(function (x, k) { if (k) x.pos = 0; }); S.cas = null; S.fase = "tira"; A.vai(N);
+      if (!S.cas.fin || S.cas.k !== "bollito") ko.push(giri + " giri: al centro non c'è l'arrivo");
+      note.push(giri + " giro/i: " + (N - 1) + " sfide a testa");
+    });
+    A.fai({ t: "avanti" }); await W.dorme(300); if (S.fase !== "fine") ko.push("il centro non fa vincere");
     errori(); if (ko.length) no(ko.slice(0, 12).join(" · "));
-    return "56 sfide a testa coi suoi numeri per tutti e dieci i tentacoli, 10 prime sfide diverse, al centro si vince";
+    return note.join(", ") + " · 61 caselle, nomi che ci stanno, nessuna si tocca, in 10 divisi 3-3-2-2, al centro si vince";
   } });
 
   COPIONE.aggiungi("tb20", { nome: NOME + ": Nomignolo, Carta più bassa, Tentacolo, Baka e Daltony", fai: async function () {

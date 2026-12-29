@@ -10,25 +10,34 @@
 window.SG_TABELLONE_MAZZI = window.SG_TABELLONE_MAZZI || {};
 window.SG_TABELLONE_MAZZI.amici = {
   nome: "Il mazzo degli amici",
-  // 🐙 LA MAPPA (28 dic 2026, il proprietario): un polpo. Ognuno parte dalla punta del suo tentacolo (10 sfide veloci, le stesse in ordine
-  // diverso), poi un giro intero dell'anello largo (20), uno dello stretto (20), le ultime 6 e il centro. I suoi numeri («Casa 2»…) sono quante
-  // volte OGNUNO incontra quella sfida. La fa D:/SG-tabellone-prove/capodanno/giro4/mappa4.js: coi numeri nuovi la controlla per tutti e dieci
+  // 🐙 LA MAPPA (29 dic 2026, il proprietario: «ne facciamo solo 4, così la gente si divide a caso su quei 4»): un polpo con 4 tentacoli.
+  // Ognuno: 8 caselle del suo tentacolo (4 «sue» + 4 «comuni»), il giro del corpo (20), le 8 attorno al centro, il centro.
+  // 👉 giri: quante volte si fa il giro del corpo. 1 = 36 sfide a testa (tutte e 32, 4 due volte), circa 2 ore. 2 = 56 sfide a testa, esattamente
+  // i numeri del proprietario (24 due volte, 8 una), circa 3 ore. Si cambia SOLO questo numero. La fa D:/SG-tabellone-prove/capodanno/giro5/mappa5.js
   mappa: {
-    bracci: [
-      ["mano", "somma", "compagno", "toty", "miguardi", "casa", "cartabassa", "leftright", "baka", "talpa"],
-      ["compagno", "somma", "mano", "toty", "casa", "miguardi", "leftright", "talpa", "cartabassa", "baka"],
-      ["miguardi", "leftright", "compagno", "talpa", "mano", "casa", "somma", "toty", "cartabassa", "baka"],
-      ["somma", "casa", "miguardi", "baka", "toty", "compagno", "talpa", "leftright", "mano", "cartabassa"],
-      ["cartabassa", "baka", "somma", "compagno", "leftright", "miguardi", "talpa", "casa", "mano", "toty"],
-      ["talpa", "leftright", "toty", "baka", "casa", "mano", "somma", "compagno", "cartabassa", "miguardi"],
-      ["baka", "talpa", "cartabassa", "compagno", "toty", "leftright", "somma", "miguardi", "casa", "mano"],
-      ["toty", "baka", "leftright", "cartabassa", "somma", "compagno", "talpa", "mano", "miguardi", "casa"],
-      ["casa", "compagno", "somma", "miguardi", "baka", "toty", "mano", "talpa", "leftright", "cartabassa"],
-      ["leftright", "cartabassa", "baka", "casa", "talpa", "mano", "miguardi", "somma", "compagno", "toty"]
-    ],
-    largo: ["democrazia", "toty", "nomignolo", "ruota", "balzamo", "daltony", "president", "talpa", "rima", "promett", "tell", "cito", "voto", "flautaro", "sottrazione", "bimbum", "serenata", "mimmedesimo", "paccr", "somma"],
-    stretto: ["daltony", "cito", "mimmedesimo", "serenata", "baka", "tell", "flautaro", "paccr", "ruota", "president", "balzamo", "rima", "sottrazione", "mezzostack", "mano", "prove", "fantastici", "promett", "voto", "bimbum"],
-    gorgo: ["leftright", "compagno", "casa", "retegui", "miguardi", "roulette"]
+    giri: 1,
+    sue: {   // le prime 4 di ogni tentacolo: col giro solo sono diverse in ognuno (shottini pari), con due giri sono le stesse in ordine diverso
+      1: [
+        ["talpa", "president", "mimmedesimo", "leftright"],
+        ["mano", "daltony", "toty", "flautaro"],
+        ["bimbum", "compagno", "miguardi", "baka"],
+        ["paccr", "somma", "ruota", "balzamo"]
+      ],
+      2: [
+        ["casa", "leftright", "compagno", "miguardi"],
+        ["leftright", "compagno", "miguardi", "casa"],
+        ["compagno", "miguardi", "casa", "leftright"],
+        ["miguardi", "casa", "leftright", "compagno"]
+      ]
+    },
+    comuni: [
+        ["nomignolo", "prove", "cartabassa", "retegui"],
+        ["cartabassa", "nomignolo", "retegui", "prove"],
+        ["prove", "retegui", "nomignolo", "cartabassa"],
+        ["cartabassa", "prove", "retegui", "nomignolo"]
+      ],
+    corpo: ["serenata", "president", "mano", "bimbum", "voto", "somma", "baka", "cito", "tell", "talpa", "ruota", "rima", "toty", "mimmedesimo", "sottrazione", "paccr", "flautaro", "daltony", "balzamo", "promett"],
+    dentro: ["casa", "democrazia", "leftright", "roulette", "compagno", "fantastici", "miguardi", "mezzostack"]
   },
   // (il tabellone vecchio, il disegno «drago»: resta solo per le prove e le partite salvate prima)
   caselle: {
