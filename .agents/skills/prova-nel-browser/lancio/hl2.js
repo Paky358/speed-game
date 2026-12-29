@@ -227,8 +227,8 @@
       await W.aspetta(function () { return w.document.querySelector(".home .home-titolo"); }, 10000); await W.dorme(900); suCima(w);
       var d = w.document, h = d.querySelector(".home .home-titolo"), b = d.querySelector(".home .ms-installa"), hero = d.querySelector(".home .home-hero");
       var lh = parseFloat(w.getComputedStyle(h).lineHeight) || parseFloat(w.getComputedStyle(h).fontSize) * 1.05, r = h.getBoundingClientRect();
-      var nr = Math.round(r.height / lh), lato = d.scrollingElement.scrollWidth > w.innerWidth + 1 || hero.scrollWidth > hero.clientWidth + 1;
-      var sopra = b && b.getBoundingClientRect().left < r.right - 1;
+      var nr = Math.round(r.height / lh), lato = d.scrollingElement.scrollWidth > w.innerWidth + 1 || hero.scrollWidth > hero.clientWidth + 11;   // (i segni dei social sporgono di 10 px nel margine, allineati alle tessere)
+      var sopra = b && b.getBoundingClientRect().left < r.right - 1 && b.getBoundingClientRect().top < r.bottom - 1;   // (dal 28 dic 2026 sul telefono il tasto sta sotto)
       var buono = nr === 1 && !lato && !sopra && (ins ? !!b : !b);
       if (!buono) tutto = false;
       righe.push(nome + ": " + nr + " riga/e, titolo " + w.getComputedStyle(h).fontSize + (b ? ", tasto " + Math.round(b.getBoundingClientRect().width) + "px " + w.getComputedStyle(b).fontSize : ", senza tasto") + (lato ? ", SCORRE DI LATO" : "") + (sopra ? ", SI TOCCANO" : "") + (buono ? "" : " ✗"));
