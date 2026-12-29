@@ -13,6 +13,17 @@ Il nome nell'app NON è deciso: nei testi per chi gioca non si scrive «Superleg
   Spagna 5 (Real Madrid, Barcellona, Atlético Madrid, Athletic Bilbao, Villarreal); Germania 5 (Bayern, Borussia Dortmund, Bayer Leverkusen,
   Lipsia, Eintracht Francoforte). Spagna e Germania le raccoglie la chat «🆕 Progetto nuovo»; Inghilterra, Francia e il file finale questa chat.
 
+## Il gruppo si allarga: 41 squadre (29 dic, sera)
+Il proprietario: «ne aggiungiamo di più, se troviamo altre squadre forti». Si aggiungono le più in alto nella classifica di oggi (ESPN) tra quelle
+che non c'erano: Inghilterra **Brighton** (3ª) e **Leeds** (6ª); Francia **Paris FC** (3ª) e **Rennes** (6ª); Italia **Frosinone** (7ª) e **Bologna** (8ª),
+già nel listone; Spagna Betis, Siviglia, Real Sociedad e Germania Friburgo, Augusta (dall'altra chat). Il gruppo diventa di **41 squadre**:
+Italia 10, Inghilterra 10, Francia 6, Spagna 8, Germania 7 (elenco in `D:\SG-superlega\raccolta\SQUADRE-AGGIUNTE.md`). Quante se ne pescano
+per partita resta da decidere col gioco (oggi l'idea era 20).
+Le 4 nuove di questa chat sono state raccolte da quattro aiutanti per squadra (portieri e difensori · centrocampisti · attaccanti · dati di squadra
+e formazione tipo), messe insieme con `strumenti\unisci.js`, poi un controllo finale per squadra: Rennes 28, Brighton 32, Leeds 24,
+Paris FC 26 calciatori, nessun errore di squadra, ruolo o numero (dubbi: Wieffer del Brighton difensore o centrocampista; il nome del portiere
+n. 50 del Rennes, Meuraillon o Meuraillo).
+
 ## Dove sta il lavoro
 - Raccolta (un file per squadra, con le fonti di ogni dato): `D:\SG-superlega\raccolta\<lega>-<squadra>.json`; istruzioni date agli aiutanti in
   `D:\SG-superlega\ISTRUZIONI.md`; diari degli aiutanti in `D:\SG-superlega\diari\`.
