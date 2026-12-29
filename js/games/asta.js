@@ -3810,6 +3810,7 @@
     pesca: function (s) { return slPesca(s); }, usa: function (v) { slImposta(v); usaStagione(SL.id); return STAG_ATT; }, oggi: function () { usaStagione(null); },
     coppie: function () { return sorteggioCoppie(); }, mazzo: function (n) { return costruisciMazzoFanta(n || 4); }, rose: function () { return roseSerieA(); }, nome: SL.nome, id: SL.id
   };
+  function slCorto(sq, max) { sq = String(sq || ""); return eSL(STAG_ATT) && sq.length > max ? slSigla(sq) : sq; }   // 🌍 (la banda del gol: «EINTRACHT FRANCOFORTE» non ci sta, diventa «SGE»; la Serie A resta com'è)
   function slSigla(sq) { var S = eSL(STAG_ATT) ? datiStagione(SL.id) : null, g = S && S.SIGLE && S.SIGLE[sq]; return g || String(sq || "?").slice(0, 3).toUpperCase(); }
   // 👀 DOVE SI VEDONO LE 20: in «Prepariamo la partita» (sotto la scelta della stagione, con «🔀 Pesca altre 20» per chi tiene la partita) e, durante
   //  l'asta e la giornata, toccando la scritta in alto (il foglio con nome e stemma di tutte). Due aspetti da scegliere (SL_PROPOSTA):
@@ -7729,8 +7730,8 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       var nm = numeroMaglia(qGol.c), dRig = t === "rig" ? (esito === "cucchiaio" ? " COL CUCCHIAIO" : " SU RIGORE") : "";
       var altri = chi.filter(function (r) { return r.id !== qGol.r.id; }).map(function (r) { return r.nome + " " + icone[r.id] + " " + segnoFanta(somma[r.id]); });
       if (persa.length) altri.push("🧤 Porta inviolata persa" + (persa.length > 1 || chi.length > persa.length + 1 ? " (" + elencoNomi(persa.filter(function (n, i) { return persa.indexOf(n) === i; })) + ")" : ""));
-      bandaTV(R, { sq: sqA, c: qGol.c, maglia: magliaDietro(qGol.c), min: minTxt(e.m), tit: (/^⚽ GOL/.test(tit) ? "⚽ GOL" + dRig : tit) + " · " + String(sqA).toUpperCase(),
-        nome: nm.nome || maiuscNome(nomeCampo(qGol.c.nome)), sotto: sotto || "", ris: x.P.c + " " + e.r[0] + "-" + e.r[1] + " " + x.P.f, altri: altri.join(" · "),
+      bandaTV(R, { sq: sqA, c: qGol.c, maglia: magliaDietro(qGol.c), min: minTxt(e.m), tit: (/^⚽ GOL/.test(tit) ? "⚽ GOL" + dRig : tit) + " · " + slCorto(sqA, 13).toUpperCase(),
+        nome: nm.nome || maiuscNome(nomeCampo(qGol.c.nome)), sotto: sotto || "", ris: (x.P.c.length + x.P.f.length > 24 && eSL(STAG_ATT) ? sigla(x.P.c) : x.P.c) + " " + e.r[0] + "-" + e.r[1] + " " + (x.P.c.length + x.P.f.length > 24 && eSL(STAG_ATT) ? sigla(x.P.f) : x.P.f), altri: altri.join(" · "),
         chi: qGol.r.nome, faccia: R.busti[qGol.r.id], pc: R.colP[qGol.r.id], pt: somma[qGol.r.id] || 0 });
       if (!inRitardo(R)) chi.forEach(function (r, i) {   // i punti volano sui quadretti (prima chi ha segnato, poi gli altri)
         if (!somma[r.id]) return;

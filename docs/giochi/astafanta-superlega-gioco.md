@@ -61,3 +61,11 @@ Questo file è della chat che costruisce il modo nel gioco. I dati (le 30 squadr
 
 ## Prove
 `prova.js --porta <porta> --carica preferiti/asta.js,preferiti/asta-superlega.js --prova sl0,sl1,sl2,sl3,sl4` (sl9 = le foto delle proposte).
+
+## Coi dati veri (29 dic 2026 sera)
+- Portato nel ramo `superlega-gioco` il file dei dati del ramo `superlega` (salvataggio b7186252: 41 squadre, 1.041 calciatori) e i suoi stemmi; il ramo `superlega` non è stato toccato. Il file e gli stemmi NON sono nel salvataggio di questo ramo: arrivano col ramo dei dati quando si uniscono.
+- Prove coi dati veri: sl0 (gruppo di 41; le 37 non fisse escono dal 41% al 47% delle partite; 80 giornate su 400 con una partita tra squadre dello stesso paese, mai due), sl2 (19 stemmi veri su 20 nella pesca provata), sl3 online OK.
+- Le italiane non hanno i colori nel file: il gioco usa quelli della Serie A di oggi (va bene così).
+- Mancano ancora gli stemmi di Augusta, Friburgo, Betis, Real Sociedad e Siviglia: al loro posto il tondino coi colori e la sigla.
+- Dalla revisione dell'online (Opus): sistemati la rivincita (le 20 che si vedono sono quelle che si giocano), chi tiene la partita e ricarica (riparte subito con le sue 20), le fasce oro/argento/bronzo (calcolate su tutto il gruppo), la pesca delle carte come oggi, mai in «Trova la partita».
+- Dalle foto della giornata coi nomi lunghi: la banda del gol in basso usa la sigla quando il nome è troppo lungo («⚽ GOL · SGE», «AVL 2-4 SGE»); solo in questo modo, la Serie A non cambia. Da guardare: la scheda all'asta («BVB VS COM» piccolo).
