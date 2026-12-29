@@ -135,3 +135,6 @@ Il proprietario: «un'altra cosa da migliorare è questa schermata dei voti, per
 
 - `PAG_TOP = false`: nella pagella nessun segno del migliore della rosa. `true` lo riaccende.
 - Fogli 20 rifatti (in 4, 3 e 2; 412, 360, computer). Prove al20 (anche: nessun segno del migliore) e al16 OK.
+
+### 📋 Le pagelle dell'intervallo come la C (29 dic 2026)
+Il proprietario col Cervello: anche le pagelle del primo tempo nello stile della pagella C. Stessa cosa della pagella finale (`pagDecora`, interruttore `PAG_INT` in asta.js; false = come prima): i colori della squadra scuri nel fondo della casella, lo stemma vero accanto a «voto», il fantavoto in mezzo, la casella accesa di verde coi bonus (gol, assist, rigore parato, porta inviolata, presi dalle icone già viste: niente spoiler), la ✦ accanto al fantavoto per l'oro e il pupillo, NESSUN segno del migliore. Voti, punti e misure delle scritte uguali a oggi (stessa misura in 2, 3 e 4; tutto in una pagina). Fogli 26-intervallo-C-in4/3/2 in D:/SG-album-prove/speciale/fogli (oggi e C, 360, 412 e computer). Prove al20 `{"int":1}` e al16 OK.

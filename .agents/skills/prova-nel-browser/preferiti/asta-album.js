@@ -903,6 +903,7 @@
           F.bonusIcone(el("em", { class: "st-pv-ic" }), ev.map(function (e) { return EVI[e.t]; }).join("")) ]);
       });
       var tot = 0; cal.forEach(function (c) { tot += c.fv; });
+      if (opz.int) { var nI = el("div", { class: "st-pag-p" }, [ el("div", { class: "st-pag-testa" }, [ el("span", { class: "ps-finto", text: R[2], style: "flex:none;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:15px" }), el("span", { text: R[0], style: "color:" + R[1] }), el("b", { text: F.num(tot) }) ]), el("div", { class: "st-pag-voti" }, tiles) ]); F.decora(el, tiles, kit, cal, nI); return nI; }   // (📋 l'intervallo: come nel gioco, niente posizione né trofeo)
       var nodo = el("div", { class: "st-pag-p st-pfb" + (pos === 1 ? " st-oro" : "") }, [ el("div", { class: "st-pag-testa st-pf-testa" }, [ el("span", { class: "ps-finto", text: R[2], style: "flex:none;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:15px" }), el("span", { text: R[0], style: "color:" + R[1] }), el("i", { class: "st-pf-pos", text: pos + "°" + (pos === 1 ? " 🏆" : "") }), el("b", { class: "st-pf-tot", text: F.num(tot) }) ]), el("div", { class: "st-pag-voti" }, tiles) ]);
       F.decora(el, tiles, kit, cal, nodo);
       return nodo;
@@ -918,15 +919,15 @@
         var n = NN[ni], s = STILI[si]; P.__pagStile = s; P.__pagTop = opz.top == null ? null : opz.top;
         var ord = ROSE.slice(0, n).map(function (R) { var t = 0; R[3].forEach(function (g) { t += g[4]; }); return { R: R, t: t }; }).sort(function (a, b) { return b.t - a.t; });
         var bl = ord.slice().reverse().map(function (o, i) { return blocco(o.R, n - i); });   // (come nel gioco: dall'ultimo al primo, il primo in fondo)
-        var tM = el("div", { class: "st-pag-tit", text: "📋 La pagella della giornata" }), bM = el("button", { class: "btn st-pag-av", text: "Avanti ▶" });
-        var sc = F.pagine(pag, bl, tM, bM, "st-pag fin");
-        var cls = pag.className; while (pag.firstChild) pag.removeChild(pag.firstChild); pag.className = cls + " on"; pag.style.opacity = "1";
+        var tM = el("div", { class: "st-pag-tit", text: opz.int ? "📋 Le pagelle del primo tempo" : "📋 La pagella della giornata" }), bM = el("button", { class: "btn st-pag-av", text: "Avanti ▶" });
+        var sc = F.pagine(pag, bl, tM, bM, opz.int ? "st-pag" : "st-pag fin");
+        var cls = pag.className; while (pag.firstChild) pag.removeChild(pag.firstChild); pag.className = cls + (opz.int ? " corta" : "") + " on"; pag.style.opacity = "1";
         pag.appendChild(tM); bl.slice(0, sc.per).forEach(function (b) { pag.appendChild(b); }); pag.appendChild(bM); F.misuraPv(pag); if (opz.mezza) [].slice.call(bl[bl.length - 1].querySelectorAll(".st-pv")).slice(-2).forEach(function (t) { t.classList.add("nasc"); });   // (la rosa di chi vince a metà: la corona non c'è ancora)
         await W.dorme(700);   // (gli stemmi arrivano, le rose finiscono di entrare)
         [].forEach.call(pag.querySelectorAll(".st-pv>span.nm,.st-pv>span:not([class])"), function (e) { if (e.scrollWidth > e.clientWidth + 1) ko.push(mw + " " + n + (s || "oggi") + ": «" + e.textContent + "» tagliato"); });
         [].forEach.call(pag.querySelectorAll(".st-pv"), function (t) { var r = t.getBoundingClientRect(); [].forEach.call(t.querySelectorAll(".st-pv-c>*,.sp-st,.ps-cor"), function (e) { var q = e.getBoundingClientRect(); if (q.width && (q.left < r.left - 0.5 || q.right > r.right + 0.5)) ko.push(mw + " " + n + (s || "oggi") + ": «" + e.textContent + "» esce dalla casella"); }); }); if (sc.per < n) ko.push(mw + " " + n + (s || "oggi") + ": non stanno in una pagina");
         var ult = pag.lastElementChild.getBoundingClientRect(), pr = pag.getBoundingClientRect(); var tt = pag.firstElementChild.getBoundingClientRect(); if (tt.top < pr.top - 1) ko.push(mw + " " + n + (s || "oggi") + ": il titolo esce in alto"); if (ult.bottom > pr.bottom + 1) ko.push(mw + " " + n + (s || "oggi") + ": esce dalla pagina");
-        var c0 = pag.querySelector(".st-pv-c"); x.push(mw + "/" + n + (s || "o") + " pvf " + pag.__pvf + " cella " + (c0 && c0.clientWidth) + " " + pag.className.replace(/st-pag|fin|on/g, "").trim()); if (s === "C" && pag.querySelector(".ps-cor")) ko.push("c'è ancora la corona"); if (s === "C" && !opz.top && pag.querySelector(".ps-top")) ko.push("senza bordo ma il migliore è segnato"); await scattaTel(P, (opz.top === 0 ? "nobordo-" : "") + (opz.colori ? "col-" : opz.mezza ? "mez-" : "") + "pag-" + mw + "-in" + n + "-" + (s || "oggi"));
+        var c0 = pag.querySelector(".st-pv-c"); x.push(mw + "/" + n + (s || "o") + " pvf " + pag.__pvf + " cella " + (c0 && c0.clientWidth) + " " + pag.className.replace(/st-pag|fin|on/g, "").trim()); if (s === "C" && pag.querySelector(".ps-cor")) ko.push("c'è ancora la corona"); if (s === "C" && !opz.top && pag.querySelector(".ps-top")) ko.push("senza bordo ma il migliore è segnato"); await scattaTel(P, (opz.int ? "int-" : "") + (opz.top === 0 ? "nobordo-" : "") + (opz.colori ? "col-" : opz.mezza ? "mez-" : "") + "pag-" + mw + "-in" + n + "-" + (s || "oggi"));
       }
     }
     if (ko.length) no(ko.slice(0, 6).join(" · "));

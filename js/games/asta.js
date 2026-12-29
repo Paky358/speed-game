@@ -8200,9 +8200,11 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
               el("div", { class: "st-pv-c fv" }, [ numPv(el, vv + b), el("small", { text: "fanta" }) ]) ]),
             bonusIcone(el("em", { class: "st-pv-ic" }), g.ic[kk] || "") ]);
         });
-        return el("div", { class: "st-pag-p", style: "animation-delay:" + (j * 0.15) + "s" }, [
+        var nodoI = el("div", { class: "st-pag-p", style: "animation-delay:" + (j * 0.15) + "s" }, [
           el("div", { class: "st-pag-testa" }, [ segnoChi(g.r.id, "ang"), el("img", { src: R.busti[g.r.id], alt: "" }), el("span", { text: g.r.nome, style: "color:" + R.colP[g.r.id] }), el("b", { text: g.base ? numFanta(totGio(g) - g.base) + " · tot " + numFanta(totGio(g)) : numFanta(totGio(g)) }) ]),   // (🏆 3ª giornata: la giornata e i punti sommati)
           el("div", { class: "st-pag-voti" }, voti) ]);
+        if (PAG_INT) pagDecora(el, voti, g.r.kit, g.r.kit.map(function (c, kk) { return { v: g.vv[kk], fv: g.vv[kk] + g.bon[kk], ev: evDaIcone(g.ic[kk]) }; }), nodoI);   // 📋 (29 dic 2026) anche l'intervallo nello stile della pagella C: solo quello che si vede già (le icone di adesso)
+        return nodoI;
     }
     function mostra() {
       if (!vivoRivela(R)) return;
@@ -18586,6 +18588,8 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   var PAG_TOP = false;   // (29 dic 2026, il proprietario: «Boh, forse senza?»: senza bordo, nessun segno del migliore; true lo riaccende)
   function pagTop() { return window.__pagTop != null ? !!window.__pagTop : PAG_TOP; }
   var PAG_STILE = "C";   // (29 dic 2026 mattina, il proprietario: «la pagella direi c»; NON ancora online)
+  var PAG_INT = true;   // (29 dic 2026, il proprietario col Cervello: le pagelle dell'intervallo nello stesso stile; false = come prima)
+  function evDaIcone(ic) { var l = []; Object.keys(PS_ACC).forEach(function (t) { if (ic && EV_GIO[t] && ic.indexOf(EV_GIO[t]) >= 0) l.push({ t: t }); }); return l; }   // (i bonus già visti, dalle icone della pagella: gol, assist, rigore parato, porta inviolata)
   function pagStile() { return window.__pagStile != null ? window.__pagStile : PAG_STILE; }
   var PS_ACC = { gol: 1, ass: 1, par: 1, inv: 1 };
   function pagDecora(el, tiles, kit, cal, nodo) {
