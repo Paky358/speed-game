@@ -1,0 +1,131 @@
+# ⚽🌍 Mini Asta: la «superlega» 2026-27 (dati e facce, NON ancora nel gioco)
+
+Il nome nell'app NON è deciso: nei testi per chi gioca non si scrive «Superlega», «Champions» né «UEFA» («superlega» solo nei nomi dei file).
+
+## L'idea (decisa dal proprietario col Cervello, 29 dic 2026 sera)
+- Il proprietario: «fagli scrivere nomi, numeri, tutto di quest'anno». Prima l'idea era un «Fanta Champions» con le 36 squadre della
+  Champions: sostituita da questa.
+- Una Mini Asta con solo squadre forti dei 5 grandi campionati, **stagione 2026-27** (quella in corso, una sola: niente anni mescolati).
+- Un GRUPPO di **30 squadre**; a ogni partita il gioco ne pesca **20** (10 partite, come la giornata di Serie A), così non sono sempre le stesse;
+  chi gioca vede in un posto chiaro quali sono le 20 di quella volta. Per il resto si gioca identico alla Mini Asta di oggi: un'asta, una giornata.
+- Le 30: Italia 8 (Inter, Napoli, Milan, Juventus, Roma, Lazio, Atalanta, Como: **identiche al listone di oggi**, che non si tocca);
+  Inghilterra 8 (Man City, Liverpool, Arsenal, Chelsea, Man United, Tottenham, Newcastle, Aston Villa); Francia 4 (PSG, Marsiglia, Monaco, Lione);
+  Spagna 5 (Real Madrid, Barcellona, Atlético Madrid, Athletic Bilbao, Villarreal); Germania 5 (Bayern, Borussia Dortmund, Bayer Leverkusen,
+  Lipsia, Eintracht Francoforte). Spagna e Germania le raccoglie la chat «🆕 Progetto nuovo»; Inghilterra, Francia e il file finale questa chat.
+
+## Il gruppo si allarga: 41 squadre (29 dic, sera)
+Il proprietario: «ne aggiungiamo di più, se troviamo altre squadre forti». Si aggiungono le più in alto nella classifica di oggi (ESPN) tra quelle
+che non c'erano: Inghilterra **Brighton** (3ª) e **Leeds** (6ª); Francia **Paris FC** (3ª) e **Rennes** (6ª); Italia **Frosinone** (7ª) e **Bologna** (8ª),
+già nel listone; Spagna Betis, Siviglia, Real Sociedad e Germania Friburgo, Augusta (dall'altra chat). Il gruppo diventa di **41 squadre**:
+Italia 10, Inghilterra 10, Francia 6, Spagna 8, Germania 7 (elenco in `D:\SG-superlega\raccolta\SQUADRE-AGGIUNTE.md`). Quante se ne pescano
+per partita resta da decidere col gioco (oggi l'idea era 20).
+Le 4 nuove di questa chat sono state raccolte da quattro aiutanti per squadra (portieri e difensori · centrocampisti · attaccanti · dati di squadra
+e formazione tipo), messe insieme con `strumenti\unisci.js`, poi un controllo finale per squadra: Rennes 28, Brighton 32, Leeds 24,
+Paris FC 26 calciatori, nessun errore di squadra, ruolo o numero (dubbi: Wieffer del Brighton difensore o centrocampista; il nome del portiere
+n. 50 del Rennes, Meuraillon o Meuraillo).
+
+## La prova col motore vero (29 dic 2026, sera: PROPOSTA)
+Il Cervello col proprietario («su come bilanciarla pensaci tu»): chiudere il bilanciamento col motore vero, senza aspettare la chat del gioco.
+Il motore della giornata di oggi (`js/games/asta.js`, lo stesso codice) gira senza browser coi dati della superlega
+(`D:\SG-superlega\strumenti\sim-motore.js`): 4.000-6.000 giornate a prova, ogni giornata 20 squadre (Inter, Napoli, Milan, Juventus sempre, le
+altre 16 a caso con almeno 2 per paese), accoppiamenti a caso, 10 rose finte da 5. Per confronto la stessa prova con la Serie A del gioco.
+- **Cosa fa il motore**: i gol di una squadra vengono per il 70% dalla forza della rosa (quotazioni degli 11 migliori, reparto contro reparto) e per
+  il 30% dai gol veri fatti e subiti; chi segna si pesca tra i calciatori della squadra, di più chi costa di più; anche il voto sale un po' con la quotazione.
+- **Gol troppi, sistemato**: coi gol di quest'anno così com'erano il motore faceva 2,05 gol a squadra a partita (la Serie A del gioco 1,50). Ora i gol
+  fatti e subiti di ogni squadra si dividono per i gol a partita della sua lega e si portano sulla media della Serie A del gioco (1,22 e 1,18); le
+  italiane coi gol di quest'anno (classifica di Wikipedia, 20 dic), non più dell'anno scorso. Adesso 1,49. In `SQUADRE.squadre[x].veri` i numeri veri.
+- **Nessuna lega favorita**: a parità di quotazione il fantavoto è uguale in tutti e cinque i campionati (scarti di pochi centesimi).
+- **Le squadre forti favorite due volte, corretto**: la quotazione viene dai gol veri (che contano già la forza della squadra) e il motore dà in più i gol
+  della squadra forte. A ogni squadra una correzione in crediti trovata col motore in 4 giri (`correzione-squadre.js` → `sim/correzione.json`, la legge
+  genera.js; portieri a parte, al massimo ±6 crediti ai portieri e ±4 agli altri). Scarto tipico tra squadre da 0,122 a 0,079 fantapunti (la Serie A
+  del gioco ha 0,125). Non si toglie del tutto: alzare le quotazioni di una squadra la rende anche più forte nel motore.
+- **Cosa cambia nelle quotazioni**: 672 su 1.007, 195 di 3 crediti o più. Salgono i portieri e i difensori delle squadre che subiscono poco (Inter,
+  Roma, Barcellona, Bayern, Arsenal) e l'Inter in tutto (all'asta da 328 a 372); scendono Liverpool, Tottenham, Siviglia, Real Sociedad, Newcastle
+  (Virgil 11 → 6, Wirtz 23 → 18, Oyarzabal 26 → 20). Restano le differenze dei rigoristi (Raphinha rende più di Lamine Yamal, stessa quotazione): segnalate, non toccate.
+- Il foglio con prima e dopo: `D:\SG-superlega\quotazioni-controllo.md` (in fondo «La prova col MOTORE VERO»). Quando il gioco della superlega
+  ci sarà, la stessa prova si rifà col gioco vero (il sorteggio delle 20 squadre potrebbe essere diverso).
+
+## I dubbi chiusi dai cercatori (29 dic 2026, sera)
+Tre cercatori (Inghilterra in due, Francia) sui dubbi delle 16 squadre di questa chat: 207 voci, 175 chiuse. Le correzioni sicure entrano da sole
+(`verifica/dubbi-*-esito.json`, lette da genera.js): altezze, valori di mercato, assist, la stagione scorsa di chi aveva giocato in due squadre, le scritte
+sulle maglie (il nome nel gioco resta quello di prima: cambia solo la scritta, es. Rúben Dias con «RÚBEN»). Wieffer del Brighton resta **difensore**
+(come nel fantasy della Premier). Il portiere n. 50 del Rennes resta **Meuraillon** (comunicato del club; UEFA e Ligue 1 scrivono «Meuraillo»).
+Restano dubbi: De Cuyper (Brighton) D o C (gioca alto a sinistra), qualche altezza con fonti discordi, valori di mercato del Rennes che Transfermarkt
+non lascia leggere. I dubbi in tutto da 365 a 132.
+
+## Dove sta il lavoro
+- Raccolta (un file per squadra, con le fonti di ogni dato): `D:\SG-superlega\raccolta\<lega>-<squadra>.json`; istruzioni date agli aiutanti in
+  `D:\SG-superlega\ISTRUZIONI.md`; diari degli aiutanti in `D:\SG-superlega\diari\`.
+- Il file dei dati: `data/fanta-superlega-2026.js` (`window.SG_FANTA_STAGIONI["superlega-2026"]`, stesse forme delle stagioni del passato),
+  NON collegato al gioco. Si rifà con `D:\SG-superlega\strumenti\genera.js <cartella del progetto>` (mai a mano); i conti in `D:\SG-superlega\conti.md`.
+- I fogli delle facce: `D:\SG-superlega\fogli\<file>.png` (`strumenti\fogli.js`: teste disegnate col motore vero, bordo giallo = da controllare).
+
+## Le quotazioni: un metro solo per tutti, italiani compresi (PROPOSTA)
+Il proprietario (29 dic sera, tramite il Cervello): «una roba bella bilanciata, pure se bilanciarla vuol dire cambiare le quotazioni degli italiani».
+Quindi nella superlega TUTTI hanno una quotazione rifatta con la stessa regola; **il listone della Serie A resta com'è e vale solo nella Mini Asta di Serie A.**
+Si rifà con `D:\SG-superlega\strumenti\genera.js` (la regola sta in `strumenti\metro.js`); il foglio di controllo per il proprietario è
+`D:\SG-superlega\quotazioni-controllo.md` (`strumenti\controllo-quot.js`). I numeri della regola sono anche nel file dei dati, alla voce `METRO`.
+
+1. **La regola si ricava dalla Serie A di oggi.** Per i 291 calciatori all'asta del listone (quotazione vera di fantacalcio.it, 21 dic 2026) si sono
+   raccolti i numeri di campionato di quest'anno (16 giornate: presenze, gol, assist; portieri gol subiti; aiutanti, `raccolta\parti\seriea-*.json`,
+   dai tabellini ESPN e dai dati della Lega; i gol di ogni squadra tornano con la classifica) e della stagione scorsa (fantacalcio.it 2025-26).
+   Da questi si ricava, ruolo per ruolo, quanto pesano sulla quotazione (minimi quadrati con un piccolo freno):
+   - **le voci:** gol a partita, assist a partita (portieri: gol subiti a partita), quanta parte delle partite ha giocato in tutto, e quanta quest'anno;
+   - **la stagione scorsa conta a metà:** una partita dell'anno scorso vale mezza partita di quest'anno. Così chi è forte e ha giocato poco per un
+     infortunio non crolla (provato anche 0, ¼, ¾ e 1: con ½ la regola resta precisa quasi come con 0 e i casi come Kane, Lautaro e Yildiz non crollano);
+     conta solo se l'anno scorso giocava in uno dei 5 grandi campionati con almeno 5 presenze;
+   - con poche partite i numeri si avvicinano alla media del ruolo (come 3 partite in più alla media).
+   Quanto è precisa sulla Serie A: in media sbaglia di ±2,5 crediti i portieri, ±2,7 i difensori, ±2,8 i centrocampisti, ±3,5 gli attaccanti.
+2. **Il peso della lega.** Un gol vale uguale dappertutto, ma dove si segna di più un gol conta un po' meno: gol, assist e gol subiti si moltiplicano per
+   (gol a partita della Serie A ÷ gol a partita di quella lega), in questa stagione, dalle classifiche ESPN del 29 dic (gol fatti di tutte le squadre ÷ partite):
+   | Lega | Gol a partita per squadra | Peso |
+   |---|---|---|
+   | Italia | 1,556 | 1 |
+   | Inghilterra | 1,397 | 1,114 |
+   | Francia | 1,460 | 1,066 |
+   | Spagna | 1,523 | 1,022 |
+   | Germania | 1,750 | 0,889 |
+   La stagione scorsa usa il peso della lega in cui giocava (con i gol a partita di quest'anno).
+3. **La scala del listone.** La stessa regola dà un punteggio a tutti; poi, ruolo per ruolo, i punteggi si mettono in fila e prendono i prezzi del listone
+   nello stesso ordine e nella stessa proporzione: il più caro della superlega vale quanto il più caro del listone (attaccanti 40, centrocampisti 32,
+   difensori 23, portieri 19) e ci sono, in proporzione, tanti cari, medi e da poco quanti in Serie A (i crediti all'asta sono gli stessi). Le fasce
+   A/B/C escono da queste quotazioni, con le proporzioni del listone. Chi va solo in campo (X) si decide coi numeri: gli italiani come nel listone, gli
+   stranieri se quasi non hanno giocato.
+4. **Il controllo** (`quotazioni-controllo.md`): i 40 più cari, i 10 più cari per ruolo, squadra italiana per squadra italiana «in Serie A valeva X,
+   qui vale Y», confronti tra uno straniero e l'italiano coi numeri più simili, e i casi che a occhio non tornano (segnalati, NON aggiustati a mano:
+   per esempio Thuram 39 → 30, Gila 16 → 6, Raimondo 20 → 28, e gli infortunati di quest'anno che con i numeri dell'anno scorso varrebbero di più).
+   Le italiane all'asta scendono un po' in totale (Inter 328 → 293), perché nello stesso listone ci sono più campioni.
+5. **Il bilanciamento vero si chiude quando il gioco c'è:** si fanno giocare al motore tante giornate e si controlla che chi costa di più faccia davvero
+   più punti. Fino ad allora queste quotazioni sono una PROPOSTA.
+
+Prima (29 dic pomeriggio) gli stranieri avevano una quotazione dal modello delle quotazioni finali di fantacalcio.it di 11 stagioni (`strumenti\fit.js`)
+e gli italiani tenevano quella del listone: superata da questa regola unica.
+
+## I nomi e gli stemmi
+- Un nome per squadra uguale ovunque (dati, SQUADRE, stemmi): Man City, Man United, Newcastle, Aston Villa, Tottenham, Arsenal, Chelsea,
+  Liverpool, PSG, Marsiglia, Monaco, Lione, Bayern, Borussia Dortmund, Bayer Leverkusen, Lipsia, Eintracht Francoforte, Real Madrid,
+  Barcellona, Atlético Madrid, Athletic Bilbao, Villarreal; sigle tutte diverse (`SIGLE`), le leghe in `LEGHE`.
+- Il nome del calciatore è quello scritto sulla maglia, con gli accenti del nome vero («HRADECKY» → Hrádecký); l'iniziale solo quando lo stesso
+  cognome c'è in un'altra squadra delle 30 (come nel listone: Fernandes B. del Man United, Fernandes M. del Tottenham).
+- Ogni dato ha la sua fonte in `FONTI` (calciatore per calciatore; per la squadra `#Nome`: stemma, colori, classifica).
+- Stemmi delle 22 straniere: `carte/asta-stemmi/<Squadra>.webp` (192 px, dagli SVG di Wikipedia, `D:\SG-superlega\strumenti\fai-stemmi.js`;
+  foglio di prova `D:\SG-superlega\stemmi-webp\foglio.png`).
+
+## I controlli (29 dic 2026)
+- Doppio controllo di squadra, ruolo, numero e nome, riga per riga, su una rosa ufficiale di oggi (aiutanti Sonnet, `D:\SG-superlega\verifica\`):
+  Inghilterra 222 righe, Francia + Aston Villa 133, Spagna 132, Germania 139.
+- Tolti: Richarlison (Tottenham: ceduto al Trabzonspor, annunciato il 25 dic, già fuori dalla lista del campionato); Oermann (Leverkusen, in
+  prestito al Wolfsburg dal 1° gennaio), Akhomach e Pitarch (tolti dalla raccolta di Spagna e Germania). Entrato Hamache (Villarreal).
+  De Carvalho (Lione) non c'è: ceduto ad Al Diriyah a settembre.
+- **Dal 1-2 gennaio il mercato riapre: le rose si ricontrollano prima di pubblicare.**
+- Milan e Lazio hanno 2 attaccanti, come nel listone di oggi (un centrocampista fa il terzo davanti): lasciati così.
+- Borussia Dortmund non ha tirato rigori in campionato: rigorista l'attaccante più quotato (Guirassy).
+
+## I dubbi (da guardare)
+- Le scritte sulle maglie non controllate una per una per molti calciatori; alcune altezze dove le fonti non sono d'accordo.
+- Rigoristi, punizioni e angoli ricavati dalle cronache e dai numeri: indicativi. Colori delle maglie approssimati; vestito dei mister non controllato.
+- Aspetti incerti (`dc: 1`, bordo giallo nei fogli): l'elenco è in `conti.md`.
+- Gli stemmi vengono da Wikipedia (sono marchi delle squadre, non immagini libere): vanno bene per provare, da decidere prima di pubblicare.
+- Archie Gray (Tottenham) messo difensore: le fonti lo danno centrocampista, quest'anno gioca terzino.
+- Ben Seghir (Leverkusen, zero presenze): il 29 dic una notizia dice che andrà in prestito.
+- Il proprietario deve dire sì alle facce (`D:\SG-superlega\fogli\`, un foglio per squadra) prima che qualcosa vada online.
