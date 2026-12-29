@@ -3187,8 +3187,19 @@
       onComincia: comincia, onNuova: function () { if (st.fase === "fine") nuova(); },
       onFinisci: function () { if (st.fase === "attesa") finisci(); },   // chi manca non torna più: si chiude qui
       onEsci: function (soloRete) {
-        clearTo(); t.ricorda(null); rete.chiudi(); if (soloRete !== true) t.esci();
+        clearTo();
+        if (soloRete !== true && passa()) return t.esci();
+        t.ricorda(null); rete.chiudi(); if (soloRete !== true) t.esci();
       } };
+    // (29 dic 2026) esco io che tengo la partita, ma a metà gli altri continuano: la copia di adesso al primo vice e il tavolo passa
+    // a lui (t.passaTavolo: il core). false = niente da passare (saletta, classifica finale, nessun altro): si chiude come prima
+    function passa() {
+      if (!st.iniziata || st.fase === "lobby" || st.fase === "fine" || !t.passaTavolo) return false;
+      salva();
+      var C = rete.codice; if (!t.passaTavolo()) return false;
+      if (SGNet.ricordaId && C) SGNet.ricordaId(C, IO);   // (se rientra è la stessa persona: il suo posto e i suoi punti)
+      return true;
+    }
     // la Rivincita dei tasti di fine comuni: tutti di nuovo nella saletta, stessi amici (il core fa il 3-2-1)
     t.onRivincita = cb.onNuova;
     function disegna() {
@@ -3202,6 +3213,8 @@
 
   function ospiteEntra(t, codice) {
     if (!(window.SGNet && SGNet.disponibile())) return schermataNoNet(t);
+    // chi tiene la partita sparisce: 6 secondi (se ricarica fa in tempo a tornare), 15 se ha chiuso l'app o risponde a un messaggio
+    if (t.subentro) t.subentro({ ms: 6000, pausa: 15000, testo: "⏳ Un attimo: la partita continua…" });
     REG = null;
     var el = t.el, S = { myId: null, vm: null, rete: null, nome: "", msg: null, T: null, tFatto: false, tVia: null };
     function invia(m) { if (S.rete) { if (S.vm) { m.n = S.vm.n; if (m.t === "scelta") m.c = S.vm.cambi || 0; } S.rete.invia(m); } }
