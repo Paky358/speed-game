@@ -1,5 +1,5 @@
 // 🌍 PROVE DELLE «GRANDI D'EUROPA» DELLA MINI ASTA (nome provvisorio; 29 dic 2026 sera, il proprietario: «Vai, fai cominciare a costruire la Superlega»).
-// Un gruppo di 30 squadre forti d'Europa, a ogni partita se ne pescano 20 (Inter, Napoli, Milan e Juventus sempre, almeno 2 per paese). Spento per tutti
+// Un gruppo di squadre forti d'Europa (30, poi circa 41: quelle che ci sono nel file), a ogni partita se ne pescano 20 (Inter, Napoli, Milan e Juventus sempre, almeno 2 per paese). Spento per tutti
 // (SUPERLEGA in js/games/asta.js); qui window.__superlega lo accende. I dati: data/fanta-superlega-2026.js della chat dei dati; finché non c'è, nella
 // cartella di prova si mette il finto (preferiti/superlega/finto.js, fatto da fai-finto.js) con lo stesso nome, SENZA salvarlo.
 // Uso: prova.js --porta 8991 --carica preferiti/asta.js,preferiti/asta-superlega.js --prova sl0,sl1,sl2,sl3,sl4
@@ -27,10 +27,11 @@
   function misura(nome, L, H) { var f = document.getElementById("tel-" + nome); f.style.cssText = "position:absolute;top:0;left:0;border:0;width:" + L + "px;height:" + H + "px"; f.contentWindow.dispatchEvent(new Event("resize")); }
   function chiudi() { [].forEach.call(document.querySelectorAll("iframe"), function (f) { f.remove(); }); W.BR.tel = {}; }
   async function dati(w) { await w.SG.scaricaGioco("asta"); await w.SGCuore.caricaPezzo("asta-superlega"); var S = (w.SG_FANTA_STAGIONI || {})[SL]; if (!S) no("il pezzo asta-superlega non porta i dati"); return S; }
+  function tutte(S) { return (S.SQUADRE30 || Object.keys(S.SQUADRE.squadre)).slice(); }   // (il gruppo è quello del file: 30, poi circa 41)
   function paesiOk(S, l) { var n = {}; l.forEach(function (x) { n[S.LEGHE[x]] = (n[S.LEGHE[x]] || 0) + 1; }); return Object.keys(n).length === 5 && Object.keys(n).every(function (p) { return n[p] >= 2; }) ? null : JSON.stringify(n); }
   function controllaVenti(S, l, dove) {
     if (!l || l.length !== 20) no(dove + ": " + (l ? l.length : 0) + " squadre");
-    var u = {}; l.forEach(function (x) { if (u[x]) no(dove + ": " + x + " due volte"); u[x] = 1; if (S.SQUADRE30.indexOf(x) < 0) no(dove + ": " + x + " non è delle 30"); });
+    var u = {}; l.forEach(function (x) { if (u[x]) no(dove + ": " + x + " due volte"); u[x] = 1; if (tutte(S).indexOf(x) < 0) no(dove + ": " + x + " non è del gruppo"); });
     FISSE.forEach(function (x) { if (!u[x]) no(dove + ": manca " + x); });
     var p = paesiOk(S, l); if (p) no(dove + ": i paesi " + p);
   }
@@ -43,13 +44,13 @@
   COPIONE.aggiungi("sl0", { nome: "Grandi d'Europa: i dati, la pesca delle 20 col seme, la vista con solo le 20, la giornata", fai: async function () {
     var w = await W.apriTel("Paky", { x: 0 }), x = [], S = await dati(w), G = w.SGSuperlega;
     if (!G) no("SGSuperlega non c'è con l'interruttore acceso");
-    if (!S.SQUADRE30 || S.SQUADRE30.length !== 30) no("le squadre del gruppo sono " + (S.SQUADRE30 || []).length);
+    if (tutte(S).length < 24) no("le squadre del gruppo sono " + tutte(S).length);
     var volte = {}, conta = 0;
     for (var s = 1; s <= 3000; s++) { var l = G.pesca(s); controllaVenti(S, l, "seme " + s); l.forEach(function (q0) { volte[q0] = (volte[q0] || 0) + 1; }); conta++; }
     if (JSON.stringify(G.pesca(777)) !== JSON.stringify(G.pesca(777))) no("lo stesso seme dà squadre diverse");
-    var mai = S.SQUADRE30.filter(function (q0) { return !volte[q0]; }); if (mai.length) no("non escono mai: " + mai.join(", "));
-    var altre = S.SQUADRE30.filter(function (q0) { return FISSE.indexOf(q0) < 0; }).map(function (q0) { return volte[q0] / conta; }), mn = Math.min.apply(null, altre), mx = Math.max.apply(null, altre);
-    x.push("3.000 pesche giuste; le altre 26 escono dal " + Math.round(mn * 100) + "% al " + Math.round(mx * 100) + "% delle volte");
+    var mai = tutte(S).filter(function (q0) { return !volte[q0]; }); if (mai.length) no("non escono mai: " + mai.join(", "));
+    var altre = tutte(S).filter(function (q0) { return FISSE.indexOf(q0) < 0; }).map(function (q0) { return volte[q0] / conta; }), mn = Math.min.apply(null, altre), mx = Math.max.apply(null, altre);
+    x.push("gruppo di " + tutte(S).length + " squadre; 3.000 pesche giuste; le altre " + (tutte(S).length - 4) + " escono dal " + Math.round(mn * 100) + "% al " + Math.round(mx * 100) + "% delle volte");
     var V = G.pesca(4242); G.usa(V);
     var sqs = Object.keys(w.SG_FANTA_SQUADRE.squadre); if (sqs.sort().join() !== V.slice().sort().join()) no("nella vista le squadre sono " + sqs.join(", "));
     var DB = w.SG_FANTA_CALCIATORI, fuori = [];

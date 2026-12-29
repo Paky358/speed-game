@@ -15,6 +15,7 @@ Questo file è della chat che costruisce il modo nel gioco. I dati (le 30 squadr
 - Per ora NIENTE album, figurine, pacchetti e trofei nuovi (vedi in fondo cosa servirebbe).
 
 ## Com'è fatto (29 dic 2026, ramo `superlega-gioco`)
+- **Il gruppo è quello che c'è nel file** (29 dic sera, il Cervello: si allarga a circa 41 squadre, 10 italiane, 10 inglesi, 6 francesi, 8 spagnole, 7 tedesche): il gioco legge `SQUADRE30` (o, se manca, le squadre di `SQUADRE.squadre`) e i paesi da `LEGHE`; niente «30» scritto nel codice. La pesca ne prende sempre 20.
 - **Interruttore** `SUPERLEGA = false` in js/games/asta.js: spento per tutti. Spento, la scelta non c'è, la stagione «superlega-2026» non si può
   usare (una foto che la dicesse gioca oggi) e la Mini Asta resta identica (prove sl1, sp1, st0, st1, st4, so5, gs0). `window.__superlega = true` la
   accende solo per prove e foto.
