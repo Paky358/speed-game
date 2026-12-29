@@ -13,6 +13,7 @@
 // nu8: la pagina a parte dei numeri (js/numeri-pagina.js) coi dati finti: adesso, oggi, periodi, traguardi (foto con foto.js).
 // nu12: 🟢 adesso, i biglietti di un telefono vero e quello che ne vede IL PAPPONE. nu13: revelhouse.it/#numeri.
 // nu14: (28 dic 2026) «Fin dove arrivano nelle partite» nella pagina: manche della Ruota, giri e giochi a premi del Prezzo, carte della Linea.
+// nu18: (29 dic 2026) le frasi sotto i numeri dicono quello che si conta davvero, a 360x640 e 412x915.
 // nu15, nu16, nu17: i punti contati in partite vere del Prezzo (Bot, Bot a soli oggetti, online in 3 con chi ricarica): prima si carica prezzo/base.js.
 // nu9: (27 dic 2026) l'imbuto vero: da TikTok, ospite, una partita finita, salva il profilo dal Profilo, torna il giorno dopo.
 // nu10: «Trova la partita»: ha il suo modo (t), non più «stesso telefono»; comincia, finisce e i minuti che viaggiano col primo invio.
@@ -367,6 +368,31 @@
     var com = 0; Object.keys(g).forEach(function (x) { if (/_c$/.test(x)) com += g[x]; }); if (numeroDi(P, "Cominciano una partita") !== c(com)) no("cominciano: " + numeroDi(P, "Cominciano una partita") + " invece di " + com);
     W.misuraTel("Padrone14", 360, 740, 0); await W.dorme(500); largo(P, "360"); await intera(P, "Padrone14", 412, "telefono-fin-dove"); W.misuraTel("Padrone14", 1366, 768, 0); await W.dorme(500); largo(P, "1366"); await intera(P, "Padrone14", 1366, "computer-fin-dove");
     if (errori(P).length) no("errori: " + errori(P).join(" | ")); azzera(); return "righe giuste, in ordine, a 360 e 1366";
+  } });
+  // nu18 (29 dic 2026): le frasi sotto i numeri dicono quello che si conta, a cavallo del primo giorno dell'imbuto; 360x640 e 412x915
+  COPIONE.aggiungi("nu18", { nome: "Le frasi della pagina Numeri: chi ha letto solo una pagina, prima e dopo il primo giorno dell'imbuto", fai: async function () {
+    azzera(); var P = await apriPagina("Padrone18"), oggi = P.SGNumeri.giorno(), F = W.__NU.finti = datiFinti(oggi, 40, 4), c = P.SGCuore.cifre;
+    P.__numeriProva.dal = F[3].id.split("_")[0];   // (l'imbuto parte 3 giorni fa: «7 giorni» sta a cavallo)
+    var aperti = function (d) { return Object.keys(d.m).reduce(function (t, x) { return t + (/^i_.._a$/.test(x) ? d.m[x] : 0); }, 0); }, dopo = 0, prima = 0;
+    for (var i = 1; i <= 7; i++) if (i <= 3) dopo += F[i].dati.n - aperti(F[i].dati); else prima += F[i].dati.n - F[i].dati.ia;
+    P.SGCuore.schermataNumeri(function () {}); await aspettaPagina(P);
+    var o = F[0].dati, t = boxDi(P, "Da dove arrivano").textContent, so = o.n - aperti(o);
+    if (t.indexOf("In più " + c(so) + " hanno letto solo una di quelle pagine, senza aprire l'app: non sono contati nelle barre.") < 0 || /Attenzione/.test(t)) no("oggi: " + t.slice(-500));
+    q(P, '.np-per button[data-p="7"]').click(); await W.dorme(200); t = boxDi(P, "Da dove arrivano").textContent;
+    if (t.indexOf("In più " + c(dopo) + " hanno") < 0 || t.indexOf("(qui sono " + c(prima) + ")") < 0) no("7 giorni, attesi " + dopo + " e " + prima + ": " + t.slice(-600));
+    // le barre: quello che dice la frase (prima ci sono dentro, dopo no)
+    var att = 0; for (i = 1; i <= 7; i++) att += i <= 3 ? F[i].dati.m.i_gg_a : F[i].dati.f.gp_mini_asta;
+    var gg = [].filter.call(boxDi(P, "Da dove arrivano").querySelectorAll(".nu-b"), function (x) { return /^Google e simili/.test(x.textContent); })[0]; if (gg.querySelector("b").textContent !== c(att)) no("Google e simili " + gg.querySelector("b").textContent + " invece di " + att);
+    pieghe(P).forEach(function (d) { d.open = true; }); await W.dorme(500);
+    var x = q(P, ".np").textContent; ["prima della giornata", "per ogni modo", "Tra i nuovi, ", "tra i nuovi c'è anche chi ha letto solo", "Aste arrivate alla fine", "Le nostre pagine fatte per Google", "Telefono o tablet", "presenze"].forEach(function (y) { if (x.indexOf(y) < 0) no("manca «" + y + "»"); });
+    if (/trovata su Google|Usciti a metà|NaN|undefined/.test(x)) no("c'è ancora una frase vecchia o un conto rotto");
+    var mis = [[360, 640], [412, 915]];
+    for (i = 0; i < 2; i++) {
+      W.misuraTel("Padrone18", mis[i][0], mis[i][1], 0); await W.dorme(600); largo(P, mis[i].join("x")); giganti(P);
+      [].forEach.call(P.document.querySelectorAll(".np p, .np small, .np td, .np th, .np .nu-ria, .np .nu-tit"), function (e) { var r = e.getBoundingClientRect(); if (r.width && (r.right > P.innerWidth - 6 || r.left < 6 || e.scrollWidth > e.clientWidth + 1 && P.getComputedStyle(e).display !== "inline")) no(mis[i].join("x") + ": frase tagliata «" + e.textContent.slice(0, 70) + "»"); });
+      await W.scatta("Padrone18", "frasi-" + mis[i][0] + "-in-alto"); await intera(P, "Padrone18", mis[i][0], "frasi-" + mis[i][0] + "-intera");
+    }
+    if (errori(P).length) no("errori: " + errori(P).join(" | ")); azzera(); return "oggi " + so + " solo lette; 7 giorni " + dopo + " fuori e " + prima + " dentro; frasi intere a 360x640 e 412x915";
   } });
   // i punti di una partita vera: si gioca con le prove del Prezzo (prezzo/base.js), poi si guarda cosa ha contato ogni telefono
   function puntiPrezzo(tel, m) { var t = tutti(tel), o = {}; Object.keys(t).forEach(function (x) { var r = new RegExp("^g\\.prezzo_" + m + "_(.+)$").exec(x); if (r) o[r[1]] = t[x]; }); return o; }
