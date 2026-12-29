@@ -39,7 +39,7 @@ Niente di questo è online e niente è collegato al gioco: il proprietario guard
 - **Liverpool**: lo stemma intero (con le fiamme e i cancelli), non l'uccello da solo che sta sulle maglie.
 - **Man City, calzettoni della prima maglia**: le fonti non sono d'accordo (bianchi, celesti o blu scuro); messi bianchi.
 - **Atlético Madrid, calzettoni**: Wikipedia li dà blu (di solito sono rossi); messi blu.
-- **Newcastle, la riga al centro**: messa nera (dal disegno piccolo di Wikipedia non si capisce se al centro c'è il nero o il bianco).
+- **Newcastle, prima maglia**: riga nera al centro, righe nere più larghe delle bianche, maniche bianche coi bordi neri e celesti (così nel disegno di Wikipedia, guardato ingrandito). In casa del Newcastle la Juventus gioca in bianco, come farebbe oggi contro l'Udinese: bianco contro righe bianche e nere, non è l'ideale.
 - **Eintracht Francoforte in trasferta contro Juventus e Newcastle**: la sua seconda è bianca, contro due squadre a righe bianche e nere non è l'ideale (la terza vera è grigio chiaro: non migliora). Resta così.
 - Le maglie del PSG e del Lione da dietro non hanno la banda al centro (ci stanno nome e numero): non è detto che quelle vere siano così. Il Monaco tiene la diagonale anche dietro, a specchio.
 - I codici dei colori sono «a occhio» sulle divise vere (Wikipedia li dà approssimati): se un colore non convince si cambia in una riga del file.
