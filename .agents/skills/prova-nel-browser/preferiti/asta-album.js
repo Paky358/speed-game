@@ -833,4 +833,40 @@
       return JSON.stringify(out);
     } finally { W.__statFinte = null; }
   } });
+
+  // al19 (29 dic 2026) le quattro olografiche del pupillo (PUP_OLO A, B, C, D): la conferma su 412x915, ferma e col dito che si muove sopra
+  //  (il riflesso lo segue); con opz.filmato il telefono va in alto a sinistra a grandezza vera, per la registrazione (pup-video.js)
+  COPIONE.aggiungi("al19", { nome: "🌈 Le quattro olografiche del pupillo: foto ferme e il riflesso che segue il dito", fai: async function (opz) {
+    opz = opz || {}; var x = [], stat = { al_oggi: {} };
+    statConSpia(stat, []);
+    try {
+      var P = await W.apriTel("Paky", { x: 0 });
+      if (!P.SG_FANTA_IDS) await new Promise(function (ok) { P.SGCuore.caricaPezzo("asta").then(ok, ok); });
+      pulisciViste(P); senzaScelte(P); P.localStorage.setItem("sg-pup-regalo-" + (((P.SGNube.utente && P.SGNube.utente()) || {}).uid || "io"), "1");
+      var iL = "fc" + P.SG_FANTA_IDS["Martinez L. (Inter)"], fe = P.frameElement;
+      misuraTel(P, 412, 915); await W.dorme(300);
+      if (opz.filmato) { fe.style.transform = "none"; fe.style.left = "0px"; fe.style.top = "0px"; fe.style.zIndex = "9"; }
+      P.__astaSpec.pupScegli(function () {});
+      await W.aspetta(function () { return qa(P, ".pup-c canvas").length >= 8; }, 15000);
+      var inp = q(P, ".pup-cerca"); inp.value = "martinez l"; inp.dispatchEvent(new P.Event("input")); await W.dorme(800);
+      var cL = function () { return q(P, ".pup-c[data-id='" + iL + "']") || qa(P, ".pup-c")[0]; };
+      var dito = function (x, y) { P.dispatchEvent(new P.PointerEvent("pointermove", { bubbles: true, clientX: x, clientY: y, pointerId: 3 })); };
+      var n = 0;
+      for (var s of ["A", "B", "C", "D"]) {
+        P.__pupOlo = s; cL().click(); await W.dorme(900);
+        if (!q(P, ".pup-conf .pup-olo.o" + s + " u")) no(s + ": nella conferma manca il riflesso");
+        if (!opz.filmato) { dito(330, 300); await W.dorme(700); await scattaTel(P, "olo-" + s + "-1-luce-a-destra"); dito(80, 760); await W.dorme(700); await scattaTel(P, "olo-" + s + "-2-luce-in-basso"); n += 2; }
+        else {   // 3,5 s: il dito disegna un otto sopra la figurina, poi lo lascia e la luce gira piano da sola
+          W.__cartello = s; var t0 = Date.now(); while (Date.now() - t0 < 3500) { var k = (Date.now() - t0) / 3500 * Math.PI * 2; dito(206 + Math.sin(k) * 170, 460 + Math.sin(k * 2) * 260); await W.dorme(30); }
+          await W.dorme(2000); }
+        var u = q(P, ".pup-conf .pup-olo u"), tr = u && u.style.transform; if (!/translate/.test(tr || "")) no(s + ": il riflesso non si muove (" + tr + ")");
+        x.push(s + " " + tr);
+        q(P, ".pup-tasti .sec").click(); await W.dorme(300);
+      }
+      if (q(P, ".pup-conf")) no("la conferma non si chiude");
+      var err = W.erroriTel(); if (err.length) no("errori: " + err.slice(0, 3).join(" | "));
+      x.push(n + " foto");
+    } finally { W.__statFinte = null; W.__spiaProgressi = null; }
+    return x.join(" · ");
+  } });
 })();

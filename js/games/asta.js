@@ -18457,12 +18457,35 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   //  (scelta 4 del proprietario: per sempre, con la conferma). Il regalo si trova aprendo l'album (la prima volta si apre da solo) e nella prima
   //  schermata della Mini Asta (rigaAlbum in js/cuore/trofei.js). Non c'entra coi pupilli dei crediti (PUPILLI, qui sopra): quelli restano com'erano.
   //  PUP_REGALO = false: il regalo non si offre più (chi l'ha già scelto lo tiene)
-  var PUP_REGALO = true, PUP_OLO = "A";
+  var PUP_REGALO = true, PUP_OLO = "A";   // (A arcobaleno che passa, B brillantini, C lamina a righe, D cristallo che gira; in tutte il riflesso che segue il dito)
   function pupOlo() { return window.__pupOlo || PUP_OLO; }
   function profVero() { try { var C = window.SGCuore; if (C && C.profiloVero) return !!C.profiloVero(); return !!(window.SGNube && SGNube.profilo && SGNube.profilo() && !SGNube.profilo().ospite); } catch (e) { return false; } }
   function pupScelto() { var s = albStat().puScelto; return typeof s === "string" && s && s.length < 40 ? s : null; }
   function pupDaScegliere() { return PUP_REGALO && profVero() && !pupScelto(); }
-  function pupOloNodo() { var el = window.SGCuore.el; return el("span", { class: "pup-olo o" + pupOlo() }, [ el("i"), el("b") ]); }   // (il velo olografico sopra la figurina: solo transform e opacity)
+  function pupOloNodo() { var el = window.SGCuore.el; pupSegui(); return el("span", { class: "pup-olo o" + pupOlo() }, [ el("i"), el("b"), el("u") ]); }
+  // 🌈 (29 dic 2026) il riflesso che segue il dito (e l'inclinazione del telefono, dove il telefono la dà): una macchia di luce (u) che si sposta
+  //  sopra la figurina, come una carta olografica girata sotto la lampada. Solo transform; il giro si ferma da solo quando non c'è più nessuna
+  //  figurina olografica sullo schermo
+  var PSG = { x: 0, y: 0, tx: 0, ty: 0, raf: 0, su: false, t0: 0 };
+  function pupSegui() {
+    if (!PSG.su) {
+      PSG.su = true;
+      var punta = function (x, y) { PSG.tx = Math.max(-1, Math.min(1, (x / (window.innerWidth || 1) - 0.5) * 2)); PSG.ty = Math.max(-1, Math.min(1, (y / (window.innerHeight || 1) - 0.5) * 2)); PSG.t0 = Date.now(); };
+      window.addEventListener("pointermove", function (e) { punta(e.clientX, e.clientY); pupSegui(); }, { passive: true });
+      window.addEventListener("pointerdown", function (e) { punta(e.clientX, e.clientY); pupSegui(); }, { passive: true });
+      window.addEventListener("deviceorientation", function (e) { if (e.gamma == null || e.beta == null) return; PSG.tx = Math.max(-1, Math.min(1, e.gamma / 30)); PSG.ty = Math.max(-1, Math.min(1, (e.beta - 45) / 30)); PSG.t0 = Date.now(); pupSegui(); }, { passive: true });
+    }
+    if (PSG.raf) return;
+    var giro = function () {
+      var l = document.querySelectorAll(".pup-olo u"); if (!l.length) { PSG.raf = 0; return; }
+      if (Date.now() - PSG.t0 > 2500) { var k = Date.now() / 1400; PSG.tx = Math.sin(k) * 0.7; PSG.ty = Math.cos(k * 0.8) * 0.5; }   // (fermo: gira piano da solo)
+      PSG.x += (PSG.tx - PSG.x) * 0.15; PSG.y += (PSG.ty - PSG.y) * 0.15;
+      var tr = "translate(" + (PSG.x * 28).toFixed(1) + "%," + (PSG.y * 22).toFixed(1) + "%)";
+      for (var i = 0; i < l.length; i++) l[i].style.transform = tr;
+      PSG.raf = requestAnimationFrame(giro);
+    };
+    PSG.raf = requestAnimationFrame(giro);
+  }   // (il velo olografico sopra la figurina: solo transform e opacity)
   function pupScegli(indietro, fatto) {
     var C = window.SGCuore, el = C.el; libStile(); catStile(); cssSpec(); preparaStemmi();
     var torna = function () { (indietro || C.tornaHome)(); };
@@ -18553,7 +18576,17 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       // 🎁 la figurina olografica del pupillo (nell'album e nella scelta)
       ".lb-fig.olo{box-shadow:0 0 0 1.5px var(--o-sp-pla),0 0 12px var(--o-sp-pla-2);border-radius:6px}",
       ".pup-olo{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:3}",
-      ".pup-olo i,.pup-olo b{position:absolute;inset:0;display:block}",
+      ".pup-olo i,.pup-olo b,.pup-olo u{position:absolute;inset:0;display:block}",
+      ".pup-olo u{inset:-35%;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.5) 0,rgba(255,255,255,.16) 16%,transparent 34%);will-change:transform}",
+      // C · la lamina a righe: righe sottili d'arcobaleno di traverso che scorrono, come le figurine «foil» vere
+      ".pup-olo.oC i{background:linear-gradient(135deg,rgba(255,109,151,.12),rgba(79,216,255,.12) 50%,rgba(255,216,74,.12))}",
+      ".pup-olo.oC b{inset:-20% -60%;opacity:.5;background:repeating-linear-gradient(115deg,rgba(255,79,134,.55) 0 3px,rgba(255,216,74,.55) 3px 6px,rgba(62,224,168,.55) 6px 9px,rgba(79,216,255,.55) 9px 12px,rgba(143,123,255,.55) 12px 15px,transparent 15px 26px);animation:pupC 5s linear infinite}",
+      "@keyframes pupC{from{transform:translateX(-18%)}to{transform:translateX(18%)}}",
+      // D · il cristallo: un arcobaleno a raggiera grande che gira piano sotto un velo, con un lampo bianco ogni tanto
+      ".pup-olo.oD i{inset:-60%;opacity:.38;background:conic-gradient(from 0deg,var(--n-novita),var(--o-sp-oro),var(--n-carte),var(--o-sp-dia),var(--o-sp-pla-2),var(--n-novita));animation:pupD 9s linear infinite}",
+      "@keyframes pupD{to{transform:rotate(360deg)}}",
+      ".pup-olo.oD b{inset:-10% -70%;background:linear-gradient(105deg,transparent 44%,rgba(255,255,255,.7) 50%,transparent 56%);animation:pupDl 4.5s ease-in-out infinite}",
+      "@keyframes pupDl{0%,55%{transform:translateX(-45%)}85%,100%{transform:translateX(45%)}}",
       ".pup-olo.oA i{background:linear-gradient(135deg,rgba(255,79,134,.16),rgba(79,216,255,.16) 50%,rgba(255,216,74,.16));}",
       ".pup-olo.oA b{inset:-10% -70%;background:linear-gradient(105deg,transparent 34%,rgba(255,109,151,.45) 41%,rgba(255,216,74,.5) 46%,rgba(62,224,168,.45) 51%,rgba(143,123,255,.5) 56%,transparent 63%);animation:pupA 3.4s linear infinite}",
       "@keyframes pupA{from{transform:translateX(-42%)}to{transform:translateX(42%)}}",
