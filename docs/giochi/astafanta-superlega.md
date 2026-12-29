@@ -24,6 +24,25 @@ e formazione tipo), messe insieme con `strumenti\unisci.js`, poi un controllo fi
 Paris FC 26 calciatori, nessun errore di squadra, ruolo o numero (dubbi: Wieffer del Brighton difensore o centrocampista; il nome del portiere
 n. 50 del Rennes, Meuraillon o Meuraillo).
 
+## Le squadre complete e il secondo giro del motore (29 dic 2026, notte)
+Il Cervello: ogni squadra almeno 2 portieri, 6 difensori, 6 centrocampisti e 4 attaccanti veri; le italiane dal listone di oggi così com'è.
+- **Il listone della Serie A NON cambia.** Dove il listone non basta (7 italiane) i calciatori veri che mancano vanno SOLO in campo (gruppo X:
+  giocano nella giornata, non vanno all'asta), così all'asta delle italiane ci sono gli stessi di oggi. Trovati da un cercatore
+  (`raccolta/aggiunte-italia.json`): Lazio Motta (P) e Serra (A); Como Sanchez R. (P) e Addai (A); Milan Torriani (P); Juventus Neto (P);
+  Bologna Pessina (P), Enem e Lo Monaco (A); Atalanta Sportiello (P); Frosinone Desplanches (P), Cittadini (D), Hasa (C). Dubbi: Serra e Lo Monaco
+  sono della Primavera, senza presenze; i vice di Lazio e Frosinone non sono sicuri; ruoli e nomi da ricontrollare su Fantacalcio.it (non si lascia leggere).
+- **Restano corte Lazio (3 attaccanti) e Milan (2)**: in prima squadra non ci sono altre punte; gli esterni (Zaccagni, Isaksen, Chukwueze,
+  Cissè A.) sono centrocampisti nel listone. Se il proprietario vuole, se ne sposta uno in attacco SOLO nella superlega.
+- **Inglesi con 3 attaccanti** (`raccolta/aggiunte-inghilterra.json`): all'Arsenal si aggiunge Harriman-Annous (punta dell'Under 21, 0 presenze:
+  solo in campo); Ndiaye (Man City), Kudus (Tottenham) e Pedro Neto (Chelsea) passano da centrocampisti ad attaccanti (giocano nel tridente; nel
+  fantasy della Premier restano centrocampisti: scelta di gioco, da confermare).
+- **Spagna e Germania**: rilette le 15 squadre aggiornate dalla loro chat (maglie, altezze, stagione scorsa); tolto Gorka Carrera (Real Sociedad, 0 partite).
+- **Stemmi** di Betis, Siviglia, Real Sociedad, Friburgo e Augusta fatti (`carte/asta-stemmi/`): ora ci sono tutti e 41.
+- **Il motore rifatto** (6.000 giornate, un giro di correzione di squadra in più): 1,51 gol a squadra a partita, scarto tra squadre 0,075,
+  nessuna lega favorita. Rispetto al salvataggio di prima cambiano 255 quotazioni, solo 8 di 3 crediti o più (soprattutto portieri).
+- **La pagina per il proprietario**: `D:\SG-superlega\per-il-proprietario.md` (i 30 più cari, le italiane prima e dopo, i nomi poco famosi
+  che costano come un campione coi numeri che lo spiegano). Niente è cambiato a mano: decide lui.
+
 ## La prova col motore vero (29 dic 2026, sera: PROPOSTA)
 Il Cervello col proprietario («su come bilanciarla pensaci tu»): chiudere il bilanciamento col motore vero, senza aspettare la chat del gioco.
 Il motore della giornata di oggi (`js/games/asta.js`, lo stesso codice) gira senza browser coi dati della superlega
