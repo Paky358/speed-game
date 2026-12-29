@@ -24,6 +24,35 @@ e formazione tipo), messe insieme con `strumenti\unisci.js`, poi un controllo fi
 Paris FC 26 calciatori, nessun errore di squadra, ruolo o numero (dubbi: Wieffer del Brighton difensore o centrocampista; il nome del portiere
 n. 50 del Rennes, Meuraillon o Meuraillo).
 
+## La prova col motore vero (29 dic 2026, sera: PROPOSTA)
+Il Cervello col proprietario («su come bilanciarla pensaci tu»): chiudere il bilanciamento col motore vero, senza aspettare la chat del gioco.
+Il motore della giornata di oggi (`js/games/asta.js`, lo stesso codice) gira senza browser coi dati della superlega
+(`D:\SG-superlega\strumenti\sim-motore.js`): 4.000-6.000 giornate a prova, ogni giornata 20 squadre (Inter, Napoli, Milan, Juventus sempre, le
+altre 16 a caso con almeno 2 per paese), accoppiamenti a caso, 10 rose finte da 5. Per confronto la stessa prova con la Serie A del gioco.
+- **Cosa fa il motore**: i gol di una squadra vengono per il 70% dalla forza della rosa (quotazioni degli 11 migliori, reparto contro reparto) e per
+  il 30% dai gol veri fatti e subiti; chi segna si pesca tra i calciatori della squadra, di più chi costa di più; anche il voto sale un po' con la quotazione.
+- **Gol troppi, sistemato**: coi gol di quest'anno così com'erano il motore faceva 2,05 gol a squadra a partita (la Serie A del gioco 1,50). Ora i gol
+  fatti e subiti di ogni squadra si dividono per i gol a partita della sua lega e si portano sulla media della Serie A del gioco (1,22 e 1,18); le
+  italiane coi gol di quest'anno (classifica di Wikipedia, 20 dic), non più dell'anno scorso. Adesso 1,49. In `SQUADRE.squadre[x].veri` i numeri veri.
+- **Nessuna lega favorita**: a parità di quotazione il fantavoto è uguale in tutti e cinque i campionati (scarti di pochi centesimi).
+- **Le squadre forti favorite due volte, corretto**: la quotazione viene dai gol veri (che contano già la forza della squadra) e il motore dà in più i gol
+  della squadra forte. A ogni squadra una correzione in crediti trovata col motore in 4 giri (`correzione-squadre.js` → `sim/correzione.json`, la legge
+  genera.js; portieri a parte, al massimo ±6 crediti ai portieri e ±4 agli altri). Scarto tipico tra squadre da 0,122 a 0,079 fantapunti (la Serie A
+  del gioco ha 0,125). Non si toglie del tutto: alzare le quotazioni di una squadra la rende anche più forte nel motore.
+- **Cosa cambia nelle quotazioni**: 672 su 1.007, 195 di 3 crediti o più. Salgono i portieri e i difensori delle squadre che subiscono poco (Inter,
+  Roma, Barcellona, Bayern, Arsenal) e l'Inter in tutto (all'asta da 328 a 372); scendono Liverpool, Tottenham, Siviglia, Real Sociedad, Newcastle
+  (Virgil 11 → 6, Wirtz 23 → 18, Oyarzabal 26 → 20). Restano le differenze dei rigoristi (Raphinha rende più di Lamine Yamal, stessa quotazione): segnalate, non toccate.
+- Il foglio con prima e dopo: `D:\SG-superlega\quotazioni-controllo.md` (in fondo «La prova col MOTORE VERO»). Quando il gioco della superlega
+  ci sarà, la stessa prova si rifà col gioco vero (il sorteggio delle 20 squadre potrebbe essere diverso).
+
+## I dubbi chiusi dai cercatori (29 dic 2026, sera)
+Tre cercatori (Inghilterra in due, Francia) sui dubbi delle 16 squadre di questa chat: 207 voci, 175 chiuse. Le correzioni sicure entrano da sole
+(`verifica/dubbi-*-esito.json`, lette da genera.js): altezze, valori di mercato, assist, la stagione scorsa di chi aveva giocato in due squadre, le scritte
+sulle maglie (il nome nel gioco resta quello di prima: cambia solo la scritta, es. Rúben Dias con «RÚBEN»). Wieffer del Brighton resta **difensore**
+(come nel fantasy della Premier). Il portiere n. 50 del Rennes resta **Meuraillon** (comunicato del club; UEFA e Ligue 1 scrivono «Meuraillo»).
+Restano dubbi: De Cuyper (Brighton) D o C (gioca alto a sinistra), qualche altezza con fonti discordi, valori di mercato del Rennes che Transfermarkt
+non lascia leggere. I dubbi in tutto da 365 a 132.
+
 ## Dove sta il lavoro
 - Raccolta (un file per squadra, con le fonti di ogni dato): `D:\SG-superlega\raccolta\<lega>-<squadra>.json`; istruzioni date agli aiutanti in
   `D:\SG-superlega\ISTRUZIONI.md`; diari degli aiutanti in `D:\SG-superlega\diari\`.
