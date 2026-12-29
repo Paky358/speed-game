@@ -128,6 +128,9 @@
         var V = w.SGSuperlega && Object.keys(w.SG_FANTA_SQUADRE.squadre); if (V.slice().sort().join() !== tieni.slice().sort().join()) no("all'asta le squadre non sono quelle scelte: " + V.join(", "));
         await W.dorme(1500); await foto("sl2", "asta-" + L); c.click(); await W.dorme(400); if (qa(w, ".eu-fo-sq").length !== 20) no("all'asta la scritta non apre le 20"); await foto("sl2", "asta-foglio-" + L);
         x.push("si comincia con quelle 20 e all'asta la scritta in alto le apre");
+        var nuove = [].map.call(box.querySelectorAll(".eu-cella"), function (c) { return c.title; }); controllaVenti(S, nuove, "le 20 della prossima partita");
+        if (nuove.join() === tieni.join()) no("cominciata la partita, le regole (riusate dalla rivincita) mostrano ancora le stesse 20");
+        x.push("le regole mostrano già altre 20 per la rivincita");
       } else x.push("(non sono arrivato all'asta: «" + A.T(w).slice(0, 80) + "»)");
     }
     var er = W.erroriTel(); if (er.length) no("errori: " + er.slice(0, 3).join(" | "));
