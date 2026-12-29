@@ -722,8 +722,8 @@ window.SG_FANTA_SUPERLEGA_SQUADRE = {
       n3: "nera col disegno rosso e rosa" },
     "Porto": { lega: "Resto d'Europa", sigla: "POR", nomi: ["Porto", "Porto"],
       c1: ["#1a3fd0", "#f4f4f4"], righe: 1, pant: "#1a3fd0", calz: "#1a3fd0", num: "#d0102a",
-      m1: { b: "#1a3fd0", r: ["#f7f7f5", 11, 11], man: "#1a3fd0", col: { t: "v", c: "#f7f7f5" } },
-      n1: "righe larghe blu e bianche, maniche blu, collo a V bianco, numero rosso",
+      m1: { b: "#f7f7f5", r: ["#1a3fd0", 16, 16], man: "#1a3fd0", retro: { r: 0 }, col: { t: "tondo", c: "#f7f7f5", f: "#1a3fd0" }, pol: [["#f7f7f5", 1.8]] },
+      n1: "righe larghe bianche e blu (bianca al centro), maniche blu col polsino bianco, colletto bianco; dietro bianca col numero rosso",
       c2: ["#520d28", "#e9dcc0", "#520d28"], calz2: "#520d28", quale2: "seconda", num2: "#e9dcc0",
       m2: { b: "#520d28", trama: { t: "fili", c: "#440a20" }, col: { t: "polo", c: "#520d28", f: "#e9dcc0" }, pol: [["#e9dcc0", 0.8]] },
       n2: "vinaccia scuro (il colore del vino Porto) a righine tono su tono, dettagli crema",
@@ -732,8 +732,8 @@ window.SG_FANTA_SUPERLEGA_SQUADRE = {
       n3: "celeste chiaro, collo e polsini blu col filo bianco" },
     "Sporting Lisbona": { lega: "Resto d'Europa", sigla: "SPO", nomi: ["Sporting", "Sporting Lisbona"],
       c1: ["#00804c", "#f4f4f4"], righe: 1, pant: "#141414", calz: "#00804c", num: "#17171b",
-      m1: { b: "#f8f8f6", oriz: ["#00804c", 12, 14, 7, 6], retro: { oriz: ["#00804c", 12, 14, 7, 6] }, col: { t: "v", c: "#f8f8f6" } },
-      n1: "fasce bianche e verdi per traverso (anche su maniche e schiena), collo a V bianco, pantaloncini neri",
+      m1: { b: "#f8f8f6", oriz: ["#00804c", 12, 14, 7, 6], retro: { oriz: ["#00804c", 12, 14, 7, 6] }, col: { t: "v", c: "#00804c" } },
+      n1: "fasce bianche e verdi per traverso (anche su maniche e schiena), colletto verde, pantaloncini neri",
       c2: ["#d3b06c", "#141414", "#d3b06c"], calz2: "#d3b06c", quale2: "seconda", num2: "#17171b",
       m2: { b: "#d3b06c", pip: "#161616", col: { t: "v", c: "#d3b06c", f: "#161616" }, pol: [["#161616", 1.4]] },
       n2: "oro coi profili e i polsini neri",
@@ -771,9 +771,9 @@ window.SG_FANTA_SUPERLEGA_SQUADRE = {
       m3: { b: "#1f2240", trama: { t: "rombi", c: "#2a2e55" }, col: { t: "tondo", c: "#1f2240", f: "#f28c28" }, pol: [["#f28c28", 0.8]] },
       n3: "blu notte col disegno tono su tono, dettagli arancioni" },
     "Galatasaray": { lega: "Resto d'Europa", sigla: "GAL", nomi: ["Gala", "Galatasaray"],
-      c1: ["#ffb300", "#a32638"], righe: 1, pant: "#a32638", calz: "#8b0e2c", num: "#ffffff",
-      m1: { b: "#a32638", meta: ["#ffb300", "#a32638"], man: ["#a32638", "#ffb300"], col: { t: "tondo", c: "#a32638" } },
-      n1: "metà gialla e metà rosso scuro con le maniche scambiate; dietro le metà sono al contrario",
+      c1: ["#ffb300", "#b8142e"], righe: 1, pant: "#b8142e", calz: "#8b0e2c", num: "#ffffff",
+      m1: { b: "#b8142e", meta: ["#fdb52a", "#b8142e"], man: ["#b8142e", "#fdb52a"], retro: { meta: 0, man: ["#b8142e", "#fdb52a"] }, col: { t: "tondo", c: "#b8142e" } },
+      n1: "metà gialla e metà rossa con le maniche scambiate (rossa dalla parte gialla); dietro tutta rossa con una manica gialla",
       c2: ["#35363a", "#6e2c6b", "#161616"], calz2: "#161616", quale2: "seconda",
       m2: { b: "#35363a", col: { t: "tondo", c: "#6e2c6b" }, pol: [["#6e2c6b", 1.4]] },
       n2: "grigio molto scuro, collo e polsini viola",
@@ -782,8 +782,8 @@ window.SG_FANTA_SUPERLEGA_SQUADRE = {
       n3: "bianca, collo e polsini rossi e gialli" },
     "Fenerbahçe": { lega: "Resto d'Europa", sigla: "FNB", nomi: ["Fenerbahçe", "Fenerbahçe"],
       c1: ["#ffe500", "#0b1f4d"], righe: 1, pant: "#0b1f4d", calz: "#0b1f4d", num: "#ffffff",
-      m1: { b: "#0b1f4d", r: ["#ffe500", 10, 10], man: "#ffe500", col: { t: "tondo", c: "#0b1f4d", f: "#f7f7f5" }, pol: [["#f7f7f5", 0.8]] },
-      n1: "righe larghe gialle e blu notte, maniche gialle, profili bianchi",
+      m1: { b: "#0b1f4d", r: ["#ffe500", 7, 11], man: "#ffe500", pip: "#0b1f4d", col: { t: "tondo", c: "#0b1f4d", f: "#f7f7f5" }, pol: [["#f7f7f5", 0.8], ["#0b1f4d", 2]] },
+      n1: "righe gialle larghe e blu notte più strette (blu al centro), maniche gialle col polsino blu, profili bianchi",
       c2: ["#0c1633", "#f4f4f4", "#0c1633"], calz2: "#0c1633", quale2: "terza",
       m2: { b: "#0c1633", trama: { t: "rombi", c: "#16224a" }, pip: "#f7f7f5", col: { t: "v", c: "#0c1633" } },
       n2: "blu notte col disegno tono su tono, strisce bianche sulle spalle",
@@ -792,8 +792,8 @@ window.SG_FANTA_SUPERLEGA_SQUADRE = {
       n3: "righe morbide bianco sporco e giallo pallido" },
     "Celtic": { lega: "Resto d'Europa", sigla: "CLT", nomi: ["Celtic", "Celtic"],
       c1: ["#018749", "#f4f4f4"], righe: 1, pant: "#f4f4f4", calz: "#f4f4f4", num: "#17171b",
-      m1: { b: "#f8f8f6", oriz: ["#018749", 19, 17, 8.5, 5], retro: { oriz: ["#018749", 19, 17, 8.5, 5] }, pip: "#018749", col: { t: "tondo", c: "#f8f8f6" } },
-      n1: "fasce verdi e bianche per traverso (anche dietro e sulle maniche), colletto bianco, pantaloncini bianchi",
+      m1: { b: "#f8f8f6", oriz: ["#018749", 14, 17, 8.5, 5], retro: { oriz: ["#018749", 14, 17, 8.5, 5] }, man: "#f8f8f6", pol: [["#f8f8f6", 2.4], ["#018749", 3.6]], pip: "#018749", col: { t: "tondo", c: "#f8f8f6" } },
+      n1: "cinque fasce verdi e bianche per traverso (anche dietro), maniche bianche con una fascia verde sola, colletto bianco, pantaloncini bianchi",
       c2: ["#161616", "#114b40", "#161616"], calz2: "#161616", quale2: "seconda", num2: "#ffffff",
       m2: { b: "#161616", r: ["#114b40", 8.5, 8.5], man: "#114b40", col: { t: "v", c: "#161616", f: "#f7f7f5" } },
       n2: "righe nere e verde scuro, collo a V",
@@ -808,6 +808,22 @@ window.SG_FANTA_SUPERLEGA_SQUADRE = {
     T.colori2[n] = a.c2; T.calz2[n] = a.calz2; T.quale2[n] = a.quale2; T.maglie2[n] = a.m2; if (a.num2) T.numero2[n] = a.num2;
     if (a.m3) { T.maglie3[n] = a.m3; T.colori3[n] = a.c3; if (a.num3) T.numero3[n] = a.num3; }
   });
+  // ---- le maglie SCURE IN PIÙ di Parma e Lazio (29 dic 2026, il sì del proprietario dal Cervello): SOLO per il modo nuovo ----
+  // Nel gioco di oggi le italiane in trasferta mettono il bianco, e così resta (le maglie di oggi non cambiano). Nel modo nuovo Parma (bianca) e Lazio
+  // (celeste chiaro) in casa di una squadra chiara non staccano nemmeno in bianco: lì mettono questa. Stessa forma delle altre tabelle
+  // (colori = [maglia, dettagli, pantaloncini]). Non sono divise vere di quest'anno: il gialloblù a fasce è la maglia storica di trasferta del Parma, il blu notte coi bordi celesti è della Lazio.
+  D.scure = {
+    colori: { "Parma": ["#1c3f94", "#f6c800", "#1c3f94"], "Lazio": ["#14213d", "#72bfee", "#14213d"] },
+    righe: { "Parma": 1 },
+    calz: { "Parma": "#1c3f94", "Lazio": "#14213d" },
+    maglie: {
+      "Parma": { b: "#1c3f94", oriz: ["#f6c800", 14, 17, 8.5, 5], col: { t: "v", c: "#f6c800" }, pol: [["#f6c800", 2]] },
+      "Lazio": { b: "#14213d", rag: 1, col: { t: "polo", c: "#72bfee" }, pol: [["#72bfee", 3]] }
+    },
+    numero: { "Parma": "#f6c800", "Lazio": "#ffffff" },
+    note: { "Parma": "gialloblù: blu con le fasce gialle per traverso sul davanti, collo a V e polsini gialli; dietro blu col numero giallo",
+      "Lazio": "blu notte col colletto a polo e i polsini celesti, come la maglia di casa a colori rovesciati" }
+  };
   // l'ordine: lega per lega (prima le 31 del primo giro, poi le altre)
   var per = ["Inghilterra", "Francia", "Spagna", "Germania", "Resto d'Europa"], tutte = D.ordine;
   D.ordine = [];
