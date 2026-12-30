@@ -872,10 +872,10 @@
   var UI = null;
   function img() { return polpo() ? null : IMMAGINE; }
   // 🐙 IL POLPO: le misure sono su un foglio 1420x1050. Lo sfondo è il disegno di Gemini quando c'è (POLPO_IMG), se no il polpo semplice
-  // disegnato qui sotto; le caselle ci vanno sopra, tonde, coi disegni del proprietario (il foglio caselle.webp) o la faccina
+  // disegnato qui sotto; le caselle ci vanno sopra, tonde, coi disegni del proprietario (il foglio caselle2.webp) o la faccina
   var POLPO_IMG = null, PW = 1420, PH = 1050, RCAS = 48;
   var TENT = [[1235, 425], [1336, 464], [1344, 365], [1344, 261], [1327, 158], [1254, 82], [1152, 72], [1052, 105], [1023, 205]];   // (quello in alto a destra, dalla punta; gli altri tre sono allo specchio)
-  var DISEGNI = "casa compagno president toty ruota somma rima promett mimmedesimo flautaro talpa serenata bimbum miguardi prove sottrazione paccr democrazia mezzostack balzamo retegui voto leftright fantastici bollito".split(" ");
+  var DISEGNI = "casa compagno president toty ruota somma rima promett mimmedesimo flautaro talpa serenata bimbum miguardi prove sottrazione paccr democrazia mezzostack balzamo retegui voto leftright fantastici bollito mano baka tell roulette nomignolo cartabassa daltony".split(" ");   // (il foglio caselle2.webp: 5 per fila, 7 file; dalla 26ª le immagini di Gemini del 30 dic 2026)
   var CORTI = { president: "President", flautaro: "Flautaro", ruota: "Ruota", paccr: "O'paccr", mezzostack: "7 e mezzo", compagno: "Compagno", toty: "Totynema", somma: "Somma", sottrazione: "Not stonks", mano: "Mano de Dios", balzamo: "Balzamo", rima: "Rima Sosa", bollito: "Arrivo", talpa: "La Talpa", bimbum: "Bim Bum", prove: "Le prove", retegui: "Retegui", voto: "Voto segreto", fantastici: "Fantastici 4", roulette: "Roulette", cartabassa: "Carta bassa", tell: "Tell" };
   var FAM = { casa: "mini", miguardi: "mini", leftright: "mini", democrazia: "mini", voto: "mini", fantastici: "mini", cartabassa: "mini", 
     mimmedesimo: "parole", flautaro: "parole", balzamo: "parole", mano: "parole", nomignolo: "parole", baka: "parole", rima: "parole", compagno: "parole", somma: "sfida", sottrazione: "sfida" };
@@ -893,7 +893,7 @@
   }
   function figura(k, cls) {   // il disegno tondo di una sfida
     var i = DISEGNI.indexOf(k), s = sfidaK(k) || mazzo().sfide.vuota;
-    return el("span", { class: "tabellone-fig " + cls + (i < 0 ? " senza-foto" : ""), style: "--c:var(--n-" + (k === "bollito" ? "lampone" : FAM[k] || "carte") + ")" + (i < 0 ? "" : ";background-position:" + (i % 5) * 25 + "% " + Math.floor(i / 5) * 25 + "%"), text: i < 0 ? s.icona : "" });
+    return el("span", { class: "tabellone-fig " + cls + (i < 0 ? " senza-foto" : ""), style: "--c:var(--n-" + (k === "bollito" ? "lampone" : FAM[k] || "carte") + ")" + (i < 0 ? "" : ";background-position:" + (i % 5) * 25 + "% " + Math.floor(i / 5) * 100 / 6 + "%"), text: i < 0 ? s.icona : "" });
   }
   function mappaPolpo(box) {
     box.classList.add("polpo");
@@ -2377,7 +2377,7 @@
       ".tabellone-t-segreto{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:20px;background:var(--o-carta-viva);border:2px solid var(--n-lampone);text-align:center}.tabellone-t-segreto b{font-size:2em;line-height:1.15}.tabellone-t-segreto small{font-weight:800;opacity:.85}.tabellone-t-segreto span{font-size:.85em;opacity:.7}",
       // 🐙 il polpo
       ".tabellone-tavola.polpo{background:none}.tabellone-polpo-svg{position:absolute;inset:0}",
-      ".tabellone-fig{display:flex;align-items:center;justify-content:center;box-sizing:border-box;border-radius:50%;background:#12162a url(carte/tabellone/caselle.webp) 0 0/500% 500% no-repeat;border:3px solid var(--c);line-height:1;color:#fff}.tabellone-fig.senza-foto{background-image:none}.tabellone-fig.p{width:clamp(26px,2.3vw,50px);height:clamp(26px,2.3vw,50px);flex:none;font-size:clamp(13px,1.25vw,28px)}.tabellone-fig.g{width:clamp(44px,4.2vw,92px);height:clamp(44px,4.2vw,92px);flex:none}",
+      ".tabellone-fig{display:flex;align-items:center;justify-content:center;box-sizing:border-box;border-radius:50%;background:#12162a url(carte/tabellone/caselle2.webp) 0 0/500% 700% no-repeat;border:3px solid var(--c);line-height:1;color:#fff}.tabellone-fig.senza-foto{background-image:none}.tabellone-fig.p{width:clamp(26px,2.3vw,50px);height:clamp(26px,2.3vw,50px);flex:none;font-size:clamp(13px,1.25vw,28px)}.tabellone-fig.g{width:clamp(44px,4.2vw,92px);height:clamp(44px,4.2vw,92px);flex:none}",
       ".tabellone-u.senza-foto{padding-bottom:calc(var(--u)*20)}.tabellone-nm{position:absolute;z-index:1;transform:translate(-50%,-100%);padding:calc(var(--u)*2.5) calc(var(--u)*8);border-radius:calc(var(--u)*12);background:#0b0e1c;color:#fff;font-weight:900;font-size:calc(var(--u)*18.5);line-height:1.08;white-space:nowrap;letter-spacing:-.01em}.tabellone-nm.lungo{font-size:calc(var(--u)*15.5);padding-left:calc(var(--u)*6);padding-right:calc(var(--u)*6)}.tabellone-u{position:absolute;transform:translate(-50%,-50%);width:calc(var(--u)*var(--r)*2);height:calc(var(--u)*var(--r)*2);font-size:calc(var(--u)*var(--r)*1.08)}",
       ".tabellone-via{position:absolute;box-sizing:border-box;transform:translate(-50%,-50%);width:calc(var(--u)*96);height:calc(var(--u)*96);border-radius:50%;background:#0b0e1c;border:3px dashed rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center}.tabellone-via b{font-weight:900;font-size:calc(var(--u)*26);color:#fff;opacity:.85}",
       ".tabellone-davanti-n{position:absolute;box-sizing:border-box;transform:translate(-50%,-50%);width:calc(var(--u)*(var(--r)*2 + 8));height:calc(var(--u)*(var(--r)*2 + 8));border-radius:50%;border:calc(var(--u)*4) solid #fff}.tabellone-davanti-n b{position:absolute;width:calc(var(--u)*34);height:calc(var(--u)*34);border-radius:50%;background:#fff;color:#12162a;font-weight:900;font-size:calc(var(--u)*25);line-height:calc(var(--u)*34);text-align:center}",
