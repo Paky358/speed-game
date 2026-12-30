@@ -148,3 +148,23 @@ e gli italiani tenevano quella del listone: superata da questa regola unica.
 - Archie Gray (Tottenham) messo difensore: le fonti lo danno centrocampista, quest'anno gioca terzino.
 - Ben Seghir (Leverkusen, zero presenze): il 29 dic una notizia dice che andrà in prestito.
 - Il proprietario deve dire sì alle facce (`D:\SG-superlega\fogli\`, un foglio per squadra) prima che qualcosa vada online.
+
+## Tutte le squadre dei campionati, la base e il livello (30 dic 2026)
+Il proprietario (dal Cervello, 29 dic notte): «la Superlega avrà TUTTE le squadre dei 5 campionati 2026-27; di base il gioco parte con le più forti e chi vuole toglie una squadra e ne mette un'altra», più un sesto gruppo «Resto d'Europa» (Benfica, Porto, Sporting, Ajax, PSV, Feyenoord, Galatasaray, Fenerbahçe, Celtic) che «entra solo se il livello della squadra lo merita o se la sceglie chi gioca».
+- Nel file `data/fanta-superlega-2026.js`:
+  - `BASE`: le squadre da cui il gioco pesca di base. Sono le 41 di prima più le squadre del Resto d'Europa di livello 1; per il Resto d'Europa non vale il minimo di 2 squadre.
+  - `LIVELLI`: squadra → 1, 2 o 3. `FORZA`: la forza nel motore. `LIVELLI_COME`: la spiegazione in una riga. `PAESI`: il paese vero delle squadre del Resto d'Europa, la cui `LEGHE` è «Resto d'Europa».
+  - Le squadre fuori dalla base entrano solo se le sceglie chi gioca. Il gioco deve tenere dentro `CALCIATORI` solo le squadre scelte.
+- **Come si calcola il livello.**
+  1. Il motore vero della giornata (lo stesso di asta.js, fatto girare senza browser) gioca 3.000 giornate. Ogni giornata ha 20 squadre a caso tra TUTTE, così ognuna incontra forti e deboli.
+  2. Per ogni squadra si prende la differenza reti a partita (gol fatti meno gol subiti): è la sua forza.
+  3. Livello 1 se la forza è da +0,30 in su, livello 3 se è sotto −0,30, livello 2 in mezzo.
+  4. Il 30 dic, con 78 squadre, ne sono uscite 22 di livello 1, 23 di livello 2 e 33 di livello 3.
+- **Il livello è di QUEST'ANNO.** Juventus, Liverpool, Man United e Newcastle vanno male e sono di livello 3, ma restano nella base.
+- **Il Resto d'Europa, cosa cambia nei conti.**
+  - I gol dei calciatori pesano come il campionato: peso di lega × la radice del coefficiente UEFA del paese diviso la media dei 5 grandi. Così Portogallo vale 0,88, Olanda 0,80, Turchia 0,78 e Scozia 0,56.
+  - I gol di squadra si dividono per i gol a partita del loro campionato, poi si pesano col coefficiente pieno: i fatti × il rapporto, i subiti ÷ il rapporto.
+  - Prima, col peso più leggero, il Fenerbahçe veniva più forte del Marsiglia.
+- **Squadre nuove fuori dalla base.** La correzione di squadra del motore si calcola per loro da un giro con tutte (`SOLO_NUOVE`) e non cambia quella delle 41 di base. I loro prezzi stanno sulla stessa scala, con lo stesso punto in classifica dei calciatori della base.
+- **Le prove con le 78 squadre.** Nessun calciatore costa 0. Le squadre deboli costano poco: per esempio il Parma ha in media 6,7, il Fulham 5,1, l'Inter 17.
+- Le 10 italiane in più (Torino, Monza, Cagliari, Genoa, Sassuolo, Lecce, Fiorentina, Udinese, Venezia, Parma) vengono dal listone di oggi così com'è. Torino, Parma e Fiorentina hanno pochi calciatori in alcuni reparti.
