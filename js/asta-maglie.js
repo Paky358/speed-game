@@ -55,6 +55,10 @@
   // meta = [sinistra, destra] di chi guarda; man = maniche (colore, [sinistra, destra] o "righe"; manC = manica scura con una riga chiara); rag = maniche raglan
   // col = colletto { t: tondo | v | polo | aperto, c: colore, f/f2: filetti, pt: filetto a puntini }; pol = polsini [[colore, larghezza], ...] dal bordo
   // trama = disegno leggero nel tessuto; spalla = fascia sulle spalle; pip = filetto sulle spalle (o sulla cucitura raglan)
+  // 🌍 (29 dic 2026, le squadre straniere: data/fanta-superlega-squadre.js) palo = fasce dritte dall'alto in basso [[colore, da x, a x], ...] (la banda al centro del PSG);
+  //  diag = il colore della metà in basso a sinistra, tagliata in diagonale (Monaco); sfuma = il colore in cui la maglia sfuma verso l'orlo; retro = { chiave: valore } quello che cambia da dietro;
+  //  trama "diag" = strisce spezzate in diagonale (c, c2); oriz può essere una lista di righine di colori diversi; tracolla = fascia in diagonale, chevron = V sul petto (tutte e due solo davanti),
+  //  quarti = maglia a quarti, trama "scacchi"; (30 dic, le nazionali) croce con 3-5 numeri = spostata di lato, chevron col terzo numero = più giù. Chi non le ha non cambia.
   var DATI = {
     Napoli:     { b: "#2f8fd8", col: { t: "aperto", c: "#3f9ce0", f: "#1d5f9e" }, pol: [["#2276bd", 2.6]] },
     Juventus:   { b: "#f6f4ef", r: ["#1d1d1d", 6.1, 6.1], man: "#f6f4ef", col: { t: "polo", c: "#f6f4ef", f: "#1d1d1d" }, pol: [["#1d1d1d", 1.3]] },
@@ -128,7 +132,8 @@
       var o = {}; for (var k in d) o[k] = d[k];
       if (d.meta) o.meta = [d.meta[1], d.meta[0]];
       if (typeof d.man === "object" && d.man) o.man = [d.man[1], d.man[0]];
-      delete o.fascia; delete o.oriz; d = o;
+      delete o.fascia; delete o.oriz; delete o.tracolla; delete o.chevron; if (d.quarti) o.quarti = [d.quarti[0], d.quarti[1] ? 0 : 1]; if (d.retro) for (var kr in d.retro) o[kr] = d.retro[kr];   // 🌍 retro = le chiavi che da dietro cambiano (0 = tolta)
+      d = o;
     }
     var s = "<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' viewBox='0 0 100 100'><defs><clipPath id='" + p + "s'><path d='" + SAGOMA + "'/></clipPath><path id='" + p + "p' d='" + PIEGHE + "'/>";
     var reg = d.rag ? MANICA_R : MANICA, i;
@@ -136,12 +141,15 @@
     if (d.trama) {   // il disegno leggero del tessuto: rombi (Fiorentina), filetti (Como), righine scure (Venezia)
       var tt = d.trama.t;
       s += "<pattern id='" + p + "t' patternUnits='userSpaceOnUse' " + (tt === "rombi" ? "width='6' height='6' patternTransform='rotate(45)'><path d='M0,0H6M0,0V6' stroke='" + d.trama.c + "' stroke-width='1.1' opacity='.55'/>" :
+        tt === "diag" ? "width='13' height='9.6' patternTransform='rotate(-38)'><path d='M0.6,2H9.4' stroke='" + d.trama.c + "' stroke-width='1.2' opacity='.7'/><path d='M5.4,6.8H11.2' stroke='" + (d.trama.c2 || d.trama.c) + "' stroke-width='1' opacity='.65'/>" :   // 🌍 strisce spezzate in diagonale, due colori
+        tt === "scacchi" ? "width='16' height='16'><path d='M0,0h8v8h-8zM8,8h8v8h-8z' fill='" + d.trama.c + "'/>" :   // 🌍 scacchi grandi, colore pieno
         tt === "fili" ? "width='3.4' height='10'><path d='M1.7,0V10' stroke='" + d.trama.c + "' stroke-width='.55' opacity='.7'/>" :
         "width='4.6' height='10'><rect width='2.1' height='10' fill='" + d.trama.c + "' opacity='.28'/>") + "</pattern>";
     }
     // il volume: luce in alto a sinistra e ombra in basso a destra; il corpo è un cilindro (fianchi più scuri)
     s += "<linearGradient id='" + p + "l' x1='.1' y1='0' x2='.9' y2='1'>" + stop(0, "#fff", 0.32) + stop(0.36, "#fff", 0) + stop(0.62, "#000", 0) + stop(1, "#000", 0.36) + "</linearGradient>";
     s += "<linearGradient id='" + p + "c'>" + stop(0, "#000", 0.3) + stop(0.14, "#000", 0.04) + stop(0.32, "#fff", 0.08) + stop(0.55, "#fff", 0) + stop(0.86, "#000", 0.06) + stop(1, "#000", 0.32) + "</linearGradient>";
+    if (d.sfuma) s += "<linearGradient id='" + p + "f' x1='0' y1='0' x2='0' y2='1'>" + stop(0.4, d.sfuma, 0) + stop(0.86, d.sfuma, 1) + "</linearGradient>";
     s += "<radialGradient id='" + p + "r'>" + stop(0, "#fff", 0.2) + stop(1, "#fff", 0) + "</radialGradient></defs>";
     s += "<ellipse cx='50' cy='94.6' rx='31' ry='3.6' fill='#000' opacity='.15'/>";   // l'ombra morbida sotto
     s += "<g clip-path='url(#" + p + "s)'><rect width='100' height='100' fill='" + (d.meta ? d.meta[1] : d.b) + "'/>";
@@ -151,13 +159,26 @@
       s += "<path d='" + bande(50, d.r[1], d.r[2], 30) + "' fill='" + d.r[0] + "'/>";
       if (d.oro) s += "<path d='" + fili(50, d.r[1], d.r[2], 30) + "' stroke='" + d.oro + "' stroke-width='.55'/>";
     }
+    if (d.diag) s += "<path d='" + (dietro ? "M100,4.5L0,118.5H100Z" : "M0,4.5L100,118.5H0Z") + "' fill='" + d.diag + "'/>";   // 🌍 metà e metà in diagonale (da dietro, a specchio)
+    if (d.quarti) s += "<path d='" + (d.quarti[1] ? "M50,0h50v47h-50zM0,47h50v60h-50z" : "M0,0h50v47h-50zM50,47h50v60h-50z") + "' fill='" + d.quarti[0] + "'/>";   // 🌍 a quarti: [colore, 0 = in alto a sinistra e in basso a destra | 1 = al contrario]
+    if (d.palo) d.palo.forEach(function (f) { s += "<rect x='" + f[1] + "' y='-20' width='" + n1(f[2] - f[1]) + "' height='140' fill='" + f[0] + "'/>"; });   // 🌍 la banda dritta al centro
     if (d.trama) s += "<rect width='100' height='100' fill='url(#" + p + "t)'/>";
-    if (d.croce) s += "<path d='M44.45,0h11.1v35.85H100v10.3H55.55V100h-11.1V46.15H0V35.85h44.45Z' fill='" + d.croce[1] + "'/><path d='M45.2,0h9.6v36.6H100v8.8H54.8V100h-9.6V45.4H0V36.6h45.2Z' fill='" + d.croce[0] + "'/>";
+    if (d.sfuma) s += "<rect width='100' height='100' fill='url(#" + p + "f)'/>";   // 🌍 sfuma verso l'orlo
+    if (d.croce && d.croce.length > 2) {   // 🌍 la croce spostata di lato (la Norvegia): [colore, bordo, x del braccio dritto, quanto è larga, quanto è largo il bordo]
+      var kx = d.croce[2], kw = d.croce[3] || 9.6, kb = d.croce[4] || 0.75, kq = function (w, c) { return "<path d='M" + n1(kx - w / 2) + ",0h" + w + "V100h-" + w + "ZM0," + n1(41 - w / 2) + "H100v" + w + "H0Z' fill='" + c + "'/>"; };
+      s += kq(n1(kw + 2 * kb), d.croce[1]) + kq(kw, d.croce[0]);
+    } else if (d.croce) s += "<path d='M44.45,0h11.1v35.85H100v10.3H55.55V100h-11.1V46.15H0V35.85h44.45Z' fill='" + d.croce[1] + "'/><path d='M45.2,0h9.6v36.6H100v8.8H54.8V100h-9.6V45.4H0V36.6h45.2Z' fill='" + d.croce[0] + "'/>";
+    if (d.tracolla) d.tracolla.forEach(function (f) {   // 🌍 la fascia in diagonale [[colore, larghezza, spostata di quanto], ...] dalla più larga (il bordo) alla più stretta; tracollaSx = nell'altro verso, tracollaX = tutte e due (la croce a X)
+      var tr = f[2] ? " transform='translate(" + f[2] + " 0)'" : "", at = "' fill='none' stroke='" + f[0] + "' stroke-width='" + f[1] + "'" + tr + "/>";
+      if (d.tracollaX || !d.tracollaSx) s += "<path d='M80,4L18,96" + at;
+      if (d.tracollaX || d.tracollaSx) s += "<path d='M20,4L82,96" + at;
+    });
+    if (d.chevron) d.chevron.forEach(function (f) { s += "<path d='M14,27L50,50L86,27' fill='none' stroke='" + f[0] + "' stroke-width='" + f[1] + "' stroke-linejoin='miter'" + (f[2] ? " transform='translate(0 " + f[2] + ")'" : "") + "/>"; });   // 🌍 la V sul petto [[colore, larghezza, più giù di quanto], ...]
     if (d.fascia) {   // la fascia sul petto che sventola come una bandiera: sopra verde, sotto arancio, tagliata in diagonale
       var su = "M22,35.9C34,33.2 44,36.4 56,34.2S72,32.2 78,33.2";
       s += "<path d='" + su + "L78,45.9C72,45 64,47.2 56,46.6S34,47.6 22,48.6Z' fill='" + d.fascia[1] + "' stroke='#000' stroke-opacity='.3' stroke-width='.6'/><path d='" + su + "L78,42.4C64,41.6 40,38.6 22,36.7Z' fill='" + d.fascia[0] + "'/>";
     }
-    if (d.oriz) for (i = 0; i < d.oriz[4]; i++) s += "<rect x='0' y='" + n1(d.oriz[1] + i * d.oriz[2]) + "' width='100' height='" + d.oriz[3] + "' fill='" + d.oriz[0] + "'/>";   // 📅 (27 dic 2026, il Carpi 2015-16) righine per traverso sul petto: [colore, da dove, ogni quanto, alte, quante]
+    if (d.oriz) (typeof d.oriz[0] === "string" ? [d.oriz] : d.oriz).forEach(function (z) { for (i = 0; i < z[4]; i++) s += "<rect x='0' y='" + n1(z[1] + i * z[2]) + "' width='100' height='" + z[3] + "' fill='" + z[0] + "'/>"; });   // 📅 (27 dic 2026, il Carpi 2015-16) righine per traverso sul petto: [colore, da dove, ogni quanto, alte, quante]
     if (d.banda) {   // 📅 (16 nov 2026, la Sampdoria 2017-18) la banda dritta sul petto: bianca, con dentro una riga rossa e una nera
       s += "<rect x='0' y='36' width='100' height='12' fill='" + d.banda[0] + "'/><rect x='0' y='39.6' width='100' height='2.2' fill='" + d.banda[1] + "'/><rect x='0' y='42.2' width='100' height='2.2' fill='" + d.banda[2] + "'/>";
     }
