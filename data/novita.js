@@ -10,6 +10,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 851,
+    data: "30 dicembre 2026",
+    titolo: "⚽ In arrivo nella Mini Asta: i grandi club d'Europa e le Nazionali",
+    descrizione: [
+      "🌍 Stiamo per aprire un modo nuovo della Mini Asta del Fanta: l'asta e la giornata con i grandi club d'Europa, da Madrid a Monaco, da Londra a Parigi.",
+      "🔀 Le 20 squadre le scegli tu: parti con le più forti e, se vuoi, ne togli una e metti la tua.",
+      "🏳️ E poi le Nazionali: 20 nazionali che si sfidano in una giornata, come un campionato.",
+      "🧪 Li stiamo provando in questi giorni: arrivano presto per tutti."
+    ]
+  },
+  {
     v: 850,
     data: "29 dicembre 2026",
     titolo: "📜 La Linea del Tempo: se chi ospita esce, si continua",
