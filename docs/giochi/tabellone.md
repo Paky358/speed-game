@@ -191,3 +191,25 @@ Il proprietario: «una persona da telefono entra e tira i dadi da telefono, senz
 - **Le mosse accettate dal telecomando** sono solo quelle di `azione(a)`, coi valori controllati.
 - **I segreti**: il voto passa di mano («Passa il telefono a X»); la frase della Serenata arriva al telecomando solo a ruota ferma e si legge tenendo premuto. Mai sulla TV.
 - Prove: tb19 (l'anello e i numeri), tb20 (le quattro sfide), tb28 (TV e telecomando, spegnimenti, secondo telefono), tb29 e tb30 (partita intera in 8 e in 10 solo dal telefono).
+
+## 30 dic 2026: le ultime risposte e il giro finale prima di Capodanno
+**Le risposte del proprietario (dettate a voce, via il Cervello):**
+- «io direi un giro»: il corpo si fa una volta (`giri: 1`).
+- «Attento che ti cito non c'è»: tolta, niente casella né immagine.
+- «Claudio Equilibrio e To promett devono essere la stessa casella, ma ancora non abbiamo scelto la sfida»: una casella sola, «To promett». Finché non sceglie valgono le 5 flessioni di prima. **MANCA LA SUA SCELTA.**
+- «Rima-sto e Rima Sosa sono la stessa cosa. E la regola è che ogni volta che parli devi parlare in rima per un intero turno»; poi «serve solo la regola del parlare in rima, non serve il gioco»: una casella sola, è una penitenza col segno 🎤 che dura finché non tocca di nuovo a chi l'ha presa; ogni volta che non fa la rima beve 1 (l'1 è nostro) e non si allunga. Il tasto «Apri il gioco delle rime» è tolto.
+- «Voglio essere titolare e Zona Cesarini fuori».
+- «il nomignolo per tutta la partita», «uno shottino per ogni baka dimenticato e uno per ogni errore al Daltony».
+
+**Il conto:** 61 caselle (32 nei tentacoli, 20 nel corpo, 8 attorno al centro, il centro) più le 4 partenze; 31 sfide diverse. Ognuno ne incontra 36: tutte e 31, cinque due volte. Al posto di «Attento che ti cito» nel corpo c'è la seconda Rima. Stime della simulazione (i minuti per sfida sono ipotesi nostre): 1h43 in 8, 1h53 in 9, 2h04 in 10; 18-19 shottini a testa, pari tra i tentacoli entro 0,7.
+
+**La ruota e il telefono** («deve essere perfetto anche con la ruota, ci deve essere il controllo da telefono, mentre il PC presenta solo lo schermo in grande»):
+- Sulla TV la ruota prende tutta l'altezza della casella (da 253 a circa 560 punti a 1366x768); a ruota ferma resta acceso solo lo spicchio uscito.
+- Mentre gira il telefono non ha tasti e non dice niente; quando è ferma scrive l'esito.
+- Ruota Fortunata e Left or right segnano da sole gli shottini a ruota ferma («Annulla l'ultimo» li toglie).
+- Sulla TV niente tasti né freccia del mouse; note più leggibili; la domanda del quiz al posto della regola lunga.
+- Sul telefono i nomi lunghi si accorciano ma il conto si legge sempre; gli argomenti stanno interi; le caselle senza tasti dicono «Leggete la sfida sulla TV, poi toccate Avanti».
+- Prove nuove: tb31 (le ruote dal telefono, senza spoiler), tb32 (partita in 9 con telefono ricaricato, spento, cambiato e computer ricaricato). Tolta tb15 (il gioco delle rime).
+- Come si avvia la serata: `docs/giochi/tabellone-la-sera-del-31.md`.
+- **Mai provato davvero:** una TV vera, telefoni veri, il suono.
+- **Le immagini di Gemini** (il polpo e 7 sfide: mano, baka, tell, roulette, nomignolo, cartabassa, daltony) mancano: finché non arrivano ci sono il polpo disegnato e le faccine. I testi sono in `D:/SG-tabellone-prove/capodanno/giro5/gemini.md`.

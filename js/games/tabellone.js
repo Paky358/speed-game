@@ -61,6 +61,7 @@
     nomignolo: { icona: "🏷️", nome: "Nomignolo" },
     tentacolo: { icona: "🐙", nome: "Tentacolo: a braccetto" },
     baka: { icona: "🗯️", nome: "Deve dire «baka» a ogni frase" },
+    rima: { icona: "🎤", nome: "Parla in rima" },
     zolla: { icona: "🕳️", nome: "Nella zolla: serve 5 o 6" }
   };
   var FACCINE_SALA = ["😀","😎","🤠","🥳","🤩","😈"];   // (le faccine gialle della vecchia «La sala» non hanno il gettone grande: al loro posto l'animaletto)
@@ -511,7 +512,7 @@
         break;
       case "penErr":   // ha sbagliato con la penitenza addosso (terza persona, lingua): beve e (terza persona) un round in più
         var pp = pById(a.id), xp = pp && penDi(pp, a.k); if (!xp) return;
-        beve(pp.id, a.k === "baka" ? 1 : a.n || 2); if (xp.fino != null && a.k !== "baka") xp.fino++;   // (ogni errore allunga di un turno: T-Rex, terza persona e lingua)
+        beve(pp.id, a.k === "baka" || a.k === "rima" ? 1 : a.n || 2); if (xp.fino != null && a.k !== "baka" && a.k !== "rima") xp.fino++;   // (ogni errore allunga di un turno: T-Rex, terza persona e lingua)
         break;
       case "mano":   // ✋🏼 La Mano de Dios (28 dic 2026): tre volte, l'ultimo che se ne accorge beve 1
         var mp = pById(a.id), xm = mp && penDi(mp, "mano"); if (!xm || !pById(a.chi)) return;
@@ -697,11 +698,12 @@
     var el_ = [], l = [], zone = [], conf = document.querySelector(".conferma-sfondo"), rime = RIME_IN && document.querySelector(".rime-scena");
     if (!UI && !rime && !conf) return { el: el_, l: l, k: "", kk: 0 };
     if (!S) return { el: el_, l: l, k: "", kk: 0 };
+    if (!conf && !rime && giraRuota()) return { el: el_, l: l, k: "", kk: 0, gira: 1 };   // (mentre la ruota gira: niente tasti e niente esito, così non si salta e non si sa prima)
     if (conf) zone.push(conf);   // (una domanda sullo schermo: si risponde dal telefono)
     else if (rime) zone.push(rime);
     else if (UI.velo.classList.contains("su")) zone.push(UI.velo);
     else if (S.fase === "casella" && UI.carta.classList.contains("su")) zone.push(UI.carta);
-    var scelta = UI && UI.carta.querySelector(".tabellone-arg");   // (mentre si sceglie l'argomento o il tema: niente «Chi beve?», come sul telefono)
+    var scelta = UI && (UI.carta.querySelector(".tabellone-arg") || (S.cas && sfidaCas(S.cas).s.tipo === "mani" && !S.cas.d.avv));   // (mentre si sceglie l'argomento, il tema o chi si sfida: niente «Chi beve?», come sul telefono)
     zone.forEach(function (z) {
       [].forEach.call(z.querySelectorAll("button, [role=button]"), function (b) {
         if (b.disabled || b.closest("[data-tel=no], .tabellone-segreto, .tabellone-regola-v") || b.classList.contains("tabellone-regola-b")) return;
@@ -723,9 +725,17 @@
     var kk = S.cas ? S.cas.kk : 0;
     return { el: el_, l: l, kk: kk, q: conf || rime ? 1 : 0, k: S.k + "|" + (S.cas ? kk + "." + S.cas.rev : "") + "|" + l.map(function (x) { return x.tx; }).join("¦") };
   }
+  function giraRuota() { return !!(UI && UI.gira && document.body.contains(UI.gira) && (UI.velo.contains(UI.gira) || !UI.velo.classList.contains("su"))); }
+  // quello che è uscito, scritto anche sul telecomando (è già sulla TV: solo a ruota ferma, a colpo fatto, a carte girate)
+  function esitoTv() {
+    if (!UI || giraRuota() || RIME_IN) return null;
+    var z = UI.velo.classList.contains("su") ? UI.velo : S.fase === "casella" ? UI.carta : null; if (!z || S.fase === "fine") return null;
+    var n = z.querySelector(".tabellone-velo-box > .tabellone-grande, .tabellone-dopo-ruota .tabellone-grande, .tabellone-tamb-l .tabellone-grande, .tabellone-napoli + .tabellone-grande");
+    return n && n.textContent && n.textContent !== "…" ? n.textContent : null;
+  }
   function mandaTasti(forza) {
     if (!RETE || !RETE.h || !S || !S.com || !S.com.from) return;
-    var tt = tastiTel(), m = { t: "com", a: S.com.from, p: S.pid, f: S.fase, q: tt.q || 0, k: tt.k, kk: tt.kk, l: tt.l, sg: segretoCom() }, tx = JSON.stringify(m);
+    var tt = tastiTel(), m = { t: "com", a: S.com.from, p: S.pid, f: S.fase, q: tt.q || 0, k: tt.k, kk: tt.kk, l: tt.l, gira: tt.gira || 0, es: esitoTv(), sg: segretoCom() }, tx = JSON.stringify(m);
     if (!forza && tx === RETE.comTx) return;
     RETE.comTx = tx; RETE.h.inviaA(S.com.from, m);
   }
@@ -866,9 +876,9 @@
   var POLPO_IMG = null, PW = 1420, PH = 1050, RCAS = 48;
   var TENT = [[1235, 425], [1336, 464], [1344, 365], [1344, 261], [1327, 158], [1254, 82], [1152, 72], [1052, 105], [1023, 205]];   // (quello in alto a destra, dalla punta; gli altri tre sono allo specchio)
   var DISEGNI = "casa compagno president toty ruota somma rima promett mimmedesimo flautaro talpa serenata bimbum miguardi prove sottrazione paccr democrazia mezzostack balzamo retegui voto leftright fantastici bollito".split(" ");
-  var CORTI = { president: "President", flautaro: "Flautaro", ruota: "Ruota", paccr: "O'paccr", mezzostack: "7 e mezzo", cito: "Ti cito", compagno: "Compagno", toty: "Totynema", somma: "Somma", sottrazione: "Not stonks", mano: "Mano de Dios", balzamo: "Balzamo", rima: "Rima Sosa", bollito: "Arrivo", talpa: "La Talpa", bimbum: "Bim Bum", prove: "Le prove", retegui: "Retegui", voto: "Voto segreto", fantastici: "Fantastici 4", roulette: "Roulette", cartabassa: "Carta bassa", tell: "Tell" };
-  var FAM = { casa: "mini", miguardi: "mini", leftright: "mini", democrazia: "mini", voto: "mini", fantastici: "mini", cartabassa: "mini", rima: "mini",
-    mimmedesimo: "parole", flautaro: "parole", balzamo: "parole", mano: "parole", nomignolo: "parole", baka: "parole", compagno: "parole", somma: "sfida", sottrazione: "sfida" };
+  var CORTI = { president: "President", flautaro: "Flautaro", ruota: "Ruota", paccr: "O'paccr", mezzostack: "7 e mezzo", compagno: "Compagno", toty: "Totynema", somma: "Somma", sottrazione: "Not stonks", mano: "Mano de Dios", balzamo: "Balzamo", rima: "Rima Sosa", bollito: "Arrivo", talpa: "La Talpa", bimbum: "Bim Bum", prove: "Le prove", retegui: "Retegui", voto: "Voto segreto", fantastici: "Fantastici 4", roulette: "Roulette", cartabassa: "Carta bassa", tell: "Tell" };
+  var FAM = { casa: "mini", miguardi: "mini", leftright: "mini", democrazia: "mini", voto: "mini", fantastici: "mini", cartabassa: "mini", 
+    mimmedesimo: "parole", flautaro: "parole", balzamo: "parole", mano: "parole", nomignolo: "parole", baka: "parole", rima: "parole", compagno: "parole", somma: "sfida", sottrazione: "sfida" };
   function braccio(k) { return TENT.map(function (p) { return [k > 1 ? PW - p[0] : p[0], k === 1 || k === 2 ? PH - p[1] : p[1]]; }); }   // 0 alto destra, 1 basso destra, 2 basso sinistra, 3 alto sinistra
   function giroP(R, n, da) { var o = []; for (var j = 0; j < n; j++) { var a = (da + 360 / n * j) * Math.PI / 180; o.push([PW / 2 + R * Math.cos(a), PH / 2 + R * Math.sin(a)]); } return o; }
   var POSTI = null;
@@ -1008,6 +1018,7 @@
     });
   }
 
+  // (SPENTO dal 30 dic 2026: «serve solo la regola del parlare in rima, non serve il gioco»; nessuna sfida ha più il tipo «rima»)
   // 🎤 Rima Sosa → il gioco delle rime (14 dic 2026, il Cervello per il proprietario): «Apri il gioco delle rime» lo scarica in silenzio,
   // si sceglie la categoria con un tocco e parte un giro corto (8 barre, la base di partenza: 🌙 Trap, 75 rimbalzi) per chi è sulla casella;
   // finito (o uscito) si torna alla casella coi suoi tasti. Senza rete la casella resta com'era, con una riga che lo dice.
@@ -1095,7 +1106,7 @@
         r.kS = kS; svuota(r.segni);
         p.pen.forEach(function (x) {
           if (x.k === "compagno") return;   // (i 🍻 vanno dopo, uno per coppia)
-          var sp = el("span", { class: "tabellone-segno" + (SBAGLIA[x.k] || CHIEDE[x.k] ? " si" : ""), role: "button", text: PEN[x.k].icona + (x.usi ? "×" + x.usi : "") + (x.nome ? " " + x.nome : ""), title: PEN[x.k].nome });
+          var sp = el("span", { class: "tabellone-segno" + (SBAGLIA[x.k] || CHIEDE[x.k] ? " si" : ""), role: "button", text: PEN[x.k].icona + (x.usi ? "×" + x.usi : "") + (x.nome ? " " + x.nome : ""), style: x.nome ? "flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis" : null, title: PEN[x.k].nome });
           sp.addEventListener("click", function (e) { e.stopPropagation(); segnoClic(p.id, x.k, r.box); });
           r.segni.appendChild(sp);
         });
@@ -1122,7 +1133,7 @@
     }
   }
   // cliccare il segno: chi sbaglia beve e la penitenza dura un turno in più (il fantasma: chi ha parlato)
-  var SBAGLIA = { trex: 2, terza: 2, lingua: 2, baka: 1 };
+  var SBAGLIA = { trex: 2, terza: 2, lingua: 2, baka: 1, rima: 1 };
   var CHIEDE = { fantasma: 1, mano: 1, nomignolo: 1, tentacolo: 1 };   // (il segno chiede un nome)
   function segnoClic(id, k, vicino) {
     if (SBAGLIA[k]) return fai({ t: "penErr", id: id, k: k, n: SBAGLIA[k] });
@@ -1169,6 +1180,7 @@
       if (x.k === "lingua") voce("🌍 Ha parlato italiano: beve 2 e un giro in più", function () { fai({ t: "penErr", id: id, k: "lingua", n: 2 }); });
       if (x.k === "trex") voce("🦖 Ha staccato i gomiti: beve 2 e un turno in più", function () { fai({ t: "penErr", id: id, k: "trex", n: 2 }); });
       if (x.k === "baka") voce("🗯️ Non ha detto «baka»: beve 1", function () { fai({ t: "penErr", id: id, k: "baka" }); });
+      if (x.k === "rima") voce("🎤 Non ha fatto la rima: beve 1", function () { fai({ t: "penErr", id: id, k: "rima" }); });
       if (x.k === "nomignolo" || x.k === "tentacolo") voce(PEN[x.k].icona + (x.k === "nomignolo" ? " Chi non l'ha chiamato così?" : " Chi si è staccato?"), function () { segnoClic(id, x.k, vicino); });
       if (x.k === "mano") voce("✋🏼 Mano alzata: chi è l'ultimo?", function () { segnoClic(id, "mano", vicino); });
       if (x.k === "fantasma") return voce("👻 Fantasma: chi ha parlato?", function () { segnoClic(id, "fantasma", vicino); });
@@ -1335,7 +1347,7 @@
     } }));
     if (c.d.nota) corpo.appendChild(el("p", { class: "tabellone-c-nota", text: c.d.nota }));
     if (c.d.arrivo) { var sv = sfidaK(c.d.arrivo); if (sv) testa.appendChild(el("span", { class: "tabellone-pill tabellone-arrivo", text: "↪ arrivato con «" + sv.titolo + "»" })); }
-    if (c.d.brindisi) corpo.appendChild(el("p", { class: "tabellone-c-nota tabellone-brindisi", text: "🥂 Brindisi! " + chi.nome + " è arrivato da " + c.d.brindisi.map(nome).join(", ") + ": uno shottino a testa (già segnato)." }));
+    if (c.d.brindisi) corpo.appendChild(el("p", { class: "tabellone-c-nota tabellone-brindisi", text: "🥂 Brindisi! " + chi.nome + " ha raggiunto " + c.d.brindisi.map(nome).join(", ") + ": uno shottino a testa (già segnato)." }));
     if (c.doppio) corpo.appendChild(el("p", { class: "tabellone-c-nota tabellone-brindisi", text: "⏱️ Zona Cesarini di " + nome(c.doppio) + ": questa sfida vale doppio. Toccate i tasti come sempre, il raddoppio lo segna il gioco." }));
     var w = el("div", { class: "tabellone-c-widget" }); corpo.appendChild(w);
     box.appendChild(corpo);
@@ -1426,9 +1438,9 @@
         var pn = PEN[s.pen];
         add(grande(pn.icona + " " + pn.nome));
         if (s.pen === "mano") { add(nota("Fino al prossimo turno di " + chi.nome + ", tre volte: quando vuole alza la mano in silenzio. Poi " + dove("la ✋🏼") + " e scegliete l'ultimo che se n'è accorto: beve 1.")); break; }
-        add(nota(s.pen === "fantasma" ? "Il segno 👻 resta sotto il nome di " + chi.nome + " fino al suo prossimo turno. Chi gli parla beve 1; se lui fa parlare qualcuno, beve l'altro e lui torna visibile: " + dove("il 👻") + "." :
-          "Il segno " + pn.icona + " resta sotto il nome di " + chi.nome + (s.inizio ? " finché non tocca di nuovo a lui" : " fino alla fine del suo prossimo turno") + ", poi sparisce da solo." +
-          (SBAGLIA[s.pen] ? " Se sbaglia, " + dove("il " + pn.icona) + ": beve " + SBAGLIA[s.pen] + (s.pen === "baka" ? "." : " e dura un turno in più.") : "")));
+        add(nota(s.pen === "fantasma" ? "Il segno 👻 resta sotto il nome di " + chi.nome + " fino al suo prossimo turno. Chi parla al fantasma beve 1; se il fantasma fa parlare qualcuno, beve l'altro e il fantasma torna visibile: " + dove("il 👻") + "." :
+          "Il segno " + pn.icona + " resta sotto il nome di " + chi.nome + (s.inizio ? " fino al suo prossimo turno" : " fino alla fine del suo prossimo turno") + ", poi sparisce da solo." +
+          (SBAGLIA[s.pen] ? " Se sbaglia, " + dove("il " + pn.icona) + ": beve " + SBAGLIA[s.pen] + (s.pen === "baka" || s.pen === "rima" ? "." : " e dura un turno in più.") : "")));
         break;
       case "nomignolo":
       case "tentacolo":
@@ -1448,7 +1460,10 @@
           }
           return dn;
         };
-        if (d.fermo) { add(dopoR()); break; }
+        if (d.fermo) {   // (sulla TV la ruota ferma resta in vista finché non c'è il nomignolo)
+          if (!telefono() && !d.nomignolo) { UI.giri[d.nr.k] = true; add(ruotaNodo(d.nr.voci.map(nome), d.nr.v, d.nr.k, function () {}, d.nr.piano)); }
+          add(dopoR()); break;
+        }
         add(ruotaNodo(d.nr.voci.map(nome), d.nr.v, d.nr.k, function () { setTimeout(function () { fai({ t: "ruotaAltroFerma", k: d.nr.k }); }, 900); }, d.nr.piano));   // (un attimo per vedere dove si è fermata)
         break;
       case "cartabassa":
@@ -1573,9 +1588,9 @@
         add(ruotaNodo(d.gn.voci.map(nome), d.gn.v, d.gn.k, function () {
           if (w.querySelector(".tabellone-dopo-ruota")) return;
           var dr = el("div", { class: "tabellone-dopo-ruota" }, [grande("🍻 " + chiBeve.nome + " beve " + nShot)]);
-          if (!d.esito) dr.appendChild(tasto("🍻 Segna: " + chiBeve.nome + " +" + nShot, function () { fai({ t: "esito", id: chiBeve.id, n: nShot, testo: "🍻 " + chiBeve.nome + " ha bevuto " + nShot }); }, "forte"));
-          else dr.appendChild(esitoFatto(c));
+          if (d.esito) dr.appendChild(esitoFatto(c));
           w.appendChild(dr);
+          if (!d.esito) fai({ t: "esito", id: chiBeve.id, n: nShot, testo: "Già segnato" + (c.doppio ? ", raddoppiato" : "") + "." });   // (30 dic 2026: lo segna il gioco, nessuno se lo scorda; «Annulla l'ultimo» lo toglie)
         }, d.gn.piano));
         break;
       case "muovi":
@@ -1672,9 +1687,9 @@
           if (w.querySelector(".tabellone-dopo-ruota")) return;
           var dl = el("div", { class: "tabellone-dopo-ruota" }, [grande(d.gl.v ? "Beve la DESTRA ➡️" : "⬅️ Beve la SINISTRA")]);
           if (!chiLato.length) dl.appendChild(nota("😅 Di qua non c'è nessuno: salvi tutti."));
-          else if (!d.esito) dl.appendChild(tasto("🍻 Segna: " + chiLato.map(nome).join(", ") + " +" + (s.shot || 1), function () { fai({ t: "latoBeve" }); }, "forte"));
-          else dl.appendChild(esitoFatto(c));
+          else if (d.esito) dl.appendChild(esitoFatto(c));
           w.appendChild(dl);
+          if (chiLato.length && !d.esito) fai({ t: "latoBeve" });   // (lo segna il gioco, come la ruota dei nomi)
         }, d.gl.piano));
         break;
       case "rima":   // 🎤 (14 dic 2026, il proprietario: il gioco delle rime dal telefono; chi si rifiuta beve 3, chi lo fa male 1)
@@ -1707,7 +1722,7 @@
     // 🍻 chi beve, con un tocco sul nome (14 dic 2026, il proprietario: «alcune volte il gioco non li conta in automatico»)
     if (s.bevono) {
       var bv = s.bevono, cnt = d.conta || {};
-      add(nota(bv.domanda));
+      add(nota(soloTv() ? bv.domanda.replace(/\?.*$/, "?") + (bv.uno ? " Beve 1: lo segna il telefono." : bv.piu ? " Ogni errore 1 shottino: li segna il telefono." : " 1 shottino a testa: li segna il telefono.") : bv.domanda));
       var gb = el("div", { class: "tabellone-nomi-b" });
       S.players.filter(function (p) { return bv.chi !== "altri" || p.id !== chi.id; }).forEach(function (p) {
         var n = (cnt[p.id] || []).length;
@@ -1816,7 +1831,7 @@
   function carteGiro(w, c, s) {
     var cb = c.d.cb;
     if (!cb) { w.appendChild(tasto("🃏 Dai una carta a testa", function () { fai({ t: "carteDai" }); }, "forte")); return; }
-    var gente = S.players.filter(function (p) { return cb.c[p.id]; }), bassi = cb.fine ? carteBasse(c) : [], g = el("div", { class: "tabellone-napoli", style: "--n:" + gente.length });
+    var gente = S.players.filter(function (p) { return cb.c[p.id]; }), bassi = cb.fine ? carteBasse(c) : [], g = el("div", { class: "tabellone-napoli", style: "--n:" + (gente.length > 6 ? Math.ceil(gente.length / 2) : gente.length) });
     if (!UI.cb || UI.cb.k !== cb.k) UI.cb = { k: cb.k, t: Date.now() + 700, parte: false };
     function quando(i) { return UI.cb.t + i * CARTA_MS + (i === gente.length - 1 ? CARTA_ULTIMA - CARTA_MS : 0); }
     var nodi = gente.map(function (p, i) {
@@ -1911,10 +1926,11 @@
       g.addColorStop(0, chiaroDi(col, 0.45)); g.addColorStop(1, col);
       c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, r - 2, a0, a0 + passo); c.closePath(); c.fillStyle = g; c.fill(); c.strokeStyle = "rgba(255,255,255,.75)"; c.lineWidth = 2; c.stroke();
       c.save(); c.rotate(a0 + passo / 2); c.textAlign = "right"; c.textBaseline = "middle"; c.font = "900 " + fs + "px system-ui,sans-serif";
-      var t = voci[i], mx = r * 0.6;
+      var t = voci[i], mx = r * 0.5;
+      for (var f2 = fs; c.measureText(t).width > mx && f2 > fs * 0.6; ) { f2 -= 1; c.font = "900 " + f2 + "px system-ui,sans-serif"; }   // (un nome lungo: prima un po' più piccolo, poi coi puntini)
       if (c.measureText(t).width > mx) { while (t.length > 1 && c.measureText(t + "…").width > mx) t = t.slice(0, -1); t = t.replace(/\s+$/, "") + "…"; }   // (accorciato bene)
       c.shadowColor = "rgba(0,0,0,.45)"; c.shadowBlur = 3; c.fillStyle = "#fff"; c.fillText(t, r - lato * 0.08, 0); c.restore();
-      if (vinto != null && i !== vinto) { c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, r - 2, a0, a0 + passo); c.closePath(); c.fillStyle = "rgba(8,10,22,.62)"; c.fill(); }
+      if (vinto != null && j !== vinto) { c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, r - 2, a0, a0 + passo); c.closePath(); c.fillStyle = "rgba(8,10,22,.62)"; c.fill(); }
     }
     var pg = Math.max(4, Math.round(lato * 0.024 * 10) / 10), rp = r - 5 - pg;
     c.save(); c.shadowColor = "rgba(0,0,0,.5)"; c.shadowBlur = 3; c.shadowOffsetY = 1;
@@ -1933,7 +1949,8 @@
     pi = pi || { K: N * ripRuota(N), sp: idx, fra: 0.5, giri: 5 };   // (partite salvate prima della ruota nuova)
     var K = pi.K, passoG = 360 / K, fin = pi.giri * 360 - (pi.sp + pi.fra) * passoG;
     var w = window.innerWidth || 360, h = window.innerHeight || 640;
-    var lato = Math.round(telefono() && !grande ? Math.max(200, Math.min(w - 64, h * 0.62)) : w < 700 ? Math.max(200, Math.min(w * 0.8 - 22, h * 0.42)) : grande ? Math.min(560, h * 0.56) : Math.max(220, Math.min(380, w * 0.21, h * 0.33)));
+    var largo = !telefono() && !grande;   // (🖥️ sulla TV la ruota della casella prende tutta l'altezza della carta, la regola e l'esito a sinistra)
+    var lato = Math.round(telefono() && !grande ? Math.max(200, Math.min(w - 64, h * 0.62)) : w < 700 ? Math.max(200, Math.min(w * 0.8 - 22, h * 0.42)) : grande ? Math.min(900, h * (soloTv() ? 0.66 : 0.56)) : Math.max(220, Math.min(380, w * 0.21, h * 0.33)));
     var cv = el("canvas", { class: "rg-disco disco" }); cv.setAttribute("data-voci", voci.join(",")); cv.setAttribute("data-spicchi", K);
     discoRuota(cv, K, voci, lato, null);
     var luci = ""; for (var q = 0; q < 24; q++) { var an = q * Math.PI * 2 / 24; luci += '<circle cx="' + (50 + 48.3 * Math.sin(an)).toFixed(2) + '" cy="' + (50 - 48.3 * Math.cos(an)).toFixed(2) + '" r="1.35" class="' + (q % 2 ? "rg-l2" : "rg-l1") + '"/>'; }
@@ -1942,6 +1959,11 @@
     // 📱 sul telefono la ruota si fa grande quanto lo spazio libero nella carta, col posto per l'esito e il tasto sotto (niente scorrimento)
     var adattata = false, fermo = false;
     function adatta() {
+      if (!adattata && largo) {
+        var cl = tutto.closest(".tabellone-c-corpo"); if (!cl || !document.body.contains(cl) || !cl.clientHeight) return;
+        adattata = true; lato = Math.max(200, Math.floor(Math.min(cl.clientHeight - 40, cl.clientWidth * 0.62)));
+        tutto.style.width = tutto.style.height = (lato + 22) + "px"; cl.style.setProperty("--ruota", (lato + 22) + "px"); discoRuota(cv, K, voci, lato, fermo ? pi.sp : null); return;
+      }
       if (adattata || !telefono() || grande) return;
       var corpo = tutto.parentNode && tutto.closest(".tabellone-c-corpo"), wg = tutto.parentNode; if (!corpo || !document.body.contains(corpo)) return;
       adattata = true;
@@ -1950,18 +1972,21 @@
       var troppo = fondo + dopoC - corpo.clientHeight;
       if (troppo <= 0) return;
       var nuovo = Math.max(140, Math.floor(lato - troppo)); if (nuovo >= lato) return;
-      lato = nuovo; tutto.style.width = tutto.style.height = (lato + 22) + "px"; discoRuota(cv, K, voci, lato, fermo ? idx : null);
+      lato = nuovo; tutto.style.width = tutto.style.height = (lato + 22) + "px"; discoRuota(cv, K, voci, lato, fermo ? pi.sp : null);
     }
     function fermata(vivo) {
-      fermo = true; adatta();
-      discoRuota(cv, K, voci, lato, idx); tutto.classList.add("vinto"); perno.textContent = voci[idx].length <= 2 ? voci[idx] : "🎯";
+      if (fermo) return; fermo = true; if (UI.gira === tutto) UI.gira = null; adatta();
+      discoRuota(cv, K, voci, lato, pi.sp); tutto.classList.add("vinto"); perno.textContent = voci[idx].length <= 2 ? voci[idx] : "🎯";
       cv.style.transform = "rotate(" + fin.toFixed(2) + "deg)";
       if (vivo) { try { if (navigator.vibrate) navigator.vibrate([30, 40, 30]); } catch (e) {} }
-      setTimeout(function () { if (document.body.contains(tutto)) { adatta(); dopo(); } }, 0);
+      setTimeout(function () { if (document.body.contains(tutto)) { adatta(); dopo(); if (RETE) mandaTasti(false); } }, 0);
     }
     if (UI.giri[k]) { fermata(false); return tutto; }
     var parte = null, tacca = null;
+    UI.gira = tutto;
+    setTimeout(function () { if (!fermo && UI && document.body.contains(tutto)) { UI.giri[k] = true; fermata(true); } }, RUOTA_MS + 1500);   // (una finestra coperta non disegna: la ruota si ferma lo stesso)
     function giro(t) {
+      if (fermo) return;
       if (!document.body.contains(tutto)) { if (parte !== null && t - parte > 200) return; }   // (tolta dallo schermo: si ferma)
       if (parte === null) { parte = t; adatta(); }
       var x = Math.max(0, Math.min(1, (t - parte) / RUOTA_MS)), e = 1 - Math.pow(1 - x, 3), ang = fin * e;
@@ -1982,7 +2007,7 @@
     if (UI.ruotaK === r.k) return;
     UI.ruotaK = r.k; svuota(v); v.classList.add("su");
     var voci = r.tipo === "shot" ? VOCI_SHOT() : r.voci.map(nome);
-    var esito = el("div", { class: "tabellone-grande" });
+    var esito = el("div", { class: "tabellone-grande tabellone-velo-es" });
     var box = el("div", { class: "tabellone-velo-box" }, [el("h2", { text: r.tipo === "shot" ? "🥃 La ruota degli shottini" : "🎡 La ruota dei nomi" }),
       ruotaNodo(voci, r.v, "v" + r.k, function () { testo(esito, r.tipo === "shot" ? "🥃 " + (r.v + 1) + (r.v ? " shottini" : " shottino") : "👉 " + voci[r.v]); }, r.piano, true),
       esito, el("div", { class: "tabellone-riga-t" }, [tasto("🔄 Gira ancora", function () { fai({ t: "ruota", tipo: r.tipo }); }), chiudiEt(tasto("✕ Chiudi", function () { fai({ t: "ruotaChiudi" }); }, "forte"))])]);
@@ -2111,7 +2136,7 @@
     function render() {
       var me = io(), vm = T.vm, cm = comando();
       var chiave = JSON.stringify([T.stato, me, cm, cm && T.tab, T.passa, T.solo, T.perso, vm && [vm.p, vm.f, vm.turno, vm.cas, vm.tel, vm.chiuso, vm.com, vm.ruota, vm.ann, vm.players.map(function (p) { return p.nome + p.gt.e + (cm && T.tab === "conta" ? JSON.stringify(p.pen) : ""); })],
-        T.priv && T.priv.s, cm && T.tab === "gioco" && T.com && [T.com.k, T.com.l, T.com.sg]]);
+        T.priv && T.priv.s, cm && T.tab === "gioco" && T.com && [T.com.k, T.com.l, T.com.sg, T.com.gira, T.com.es]]);
       if (cm && T.tab === "conta") conti();   // (i numeri cambiano sul posto: due tocchi in fila valgono due)
       if (chiave === T.chiave) return; T.chiave = chiave;
       svuota(box); T.conti = null; box.classList.toggle("tc", cm && !(vm && vm.chiuso));
@@ -2221,19 +2246,36 @@
           foglio("Il nomignolo per " + nomeDi(c.chi), [campo, grande_("✅ Fatto", ok, "forte")]); campo.focus();
         } }));
       }
+      if (tc && tc.gira) return msg("🎡", "La ruota gira…", "Guardate la TV.", corpo);
+      if (tc && tc.es && !sg && !(c && c.nomig) && vm.f !== "fine") corpo.appendChild(el("div", { class: "tabellone-t-es", text: tc.es }));
       if (!L.length) return msg("📺", "Guardate la TV", "", corpo);
       var tasti = el("div", { class: "tabellone-t-tasti" }), piede = el("div", { class: "tabellone-t-riga piede" }), griglia = null, ultimo = null;
       L.forEach(function (x, i) {
         if (x.g === "meno") { if (ultimo) ultimo.appendChild(el("span", { class: "tabellone-t-meno", role: "button", "aria-label": "Togli uno shottino", text: "−", onclick: function (e) { e.stopPropagation(); toccaTv(x, i); } })); return; }
         var b = tastoTv(x, i);
-        if (x.g === "nome" || x.g === "corto") { if (!griglia || griglia._g !== x.g) { griglia = el("div", { class: "tabellone-t-griglia" + (x.g === "corto" ? " corti" : "") }); griglia._g = x.g; tasti.appendChild(griglia); } griglia.appendChild(b); ultimo = b; return; }
+        if (x.g === "nome" || x.g === "corto") { if (!griglia || griglia._g !== x.g) { griglia = el("div", { class: "tabellone-t-griglia" + (x.g === "corto" ? " corti" + (L.length < 25 ? " due" : "") : "") }); griglia._g = x.g; tasti.appendChild(griglia); } griglia.appendChild(b); ultimo = b; return; }
         griglia = null; ultimo = null;
         if (x.g === "avanti" || x.g === "piccolo") piede.appendChild(b); else tasti.appendChild(b);
       });
-      corpo.appendChild(tasti); corpo.appendChild(piede);
+      if (!tasti.firstChild && !sg && !(tc && tc.es)) msg("📺", "Leggete la sfida sulla TV", "Poi toccate Avanti.", corpo);
+      corpo.appendChild(tasti); corpo.appendChild(piede); allarga(tasti, corpo);
     }
     function toccaTv(x, i) { invia({ t: "clic", k: T.com.k, kk: T.com.kk, i: i, id: x.id }); vibra(15); }
-    function tastoTv(x, i) { return el("button", { class: "tabellone-t-b " + x.g + (x.s ? " scelto" : ""), text: x.tx, onclick: function () { toccaTv(x, i); } }); }
+    function tastoTv(x, i) {   // (nei nomi il conto resta sempre intero: si accorcia solo il nome)
+      var m = x.g === "nome" && /^(.*?)( \+1)?(?: · )?(🥃.*)?$/.exec(x.tx), b = el("button", { class: "tabellone-t-b " + x.g + (x.s ? " scelto" : ""), onclick: function () { toccaTv(x, i); } });
+      if (m) { b.appendChild(el("span", { class: "tabellone-t-nm", text: m[1] })); b.appendChild(el("span", { class: "tabellone-t-nc", text: (m[2] || "") + (m[3] ? " " : "") + (m[3] || "") })); }
+      else b.textContent = x.tx;
+      return b;
+    }
+    function allarga(tasti, corpo) {   // (dove c'è posto i tasti si fanno più alti: si toccano meglio)
+      requestAnimationFrame(function () {
+        if (!document.body.contains(tasti)) return;
+        var b = [].slice.call(tasti.querySelectorAll(".tabellone-t-b")), y = {}, piede = corpo.querySelector(".piede"); if (!b.length || !piede) return;
+        b.forEach(function (x) { y[x.offsetTop + "|" + x.offsetParent.className] = 1; });
+        var libero = piede.offsetTop - (tasti.offsetTop + tasti.offsetHeight) - 12, piu = Math.min(22, Math.floor(libero / Object.keys(y).length)); if (piu < 2) return;
+        b.map(function (x) { return x.offsetHeight; }).forEach(function (h, i) { b[i].style.minHeight = Math.max(h, Math.min(h + piu, h > 60 ? h : 54)) + "px"; });
+      });
+    }
     // ---- 🥃 il conto: − totale + per ognuno, e i segni delle penitenze da toccare
     function contaLista(corpo) {
       var vm = T.vm, L = el("div", { class: "tabellone-t-conti" });
@@ -2460,6 +2502,11 @@
       ".tabellone-segreto-e{font-weight:800;font-size:1.1em}.tabellone-segreto-v{display:none;font-size:clamp(28px,3vw,64px);font-weight:900;color:var(--n-mini)}",
       ".tabellone-segreto.vedo .tabellone-segreto-e{display:none}.tabellone-segreto.vedo .tabellone-segreto-v{display:block}.tabellone-segreto.vedo{border-style:solid;border-color:var(--n-mini)}",
       ".tabellone-voti{display:flex;flex-wrap:wrap;gap:8px}.tabellone-voto{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;background:var(--o-carta);font-size:1.1em}",
+      "@media (min-aspect-ratio:1/1){.tabellone-c-corpo:has(.tabellone-rg){position:relative;overflow:hidden;padding-right:calc(var(--ruota,50%) + 24px)}.tabellone-c-corpo .tabellone-rg{position:absolute;right:4px;top:50%;margin:0;transform:translateY(-50%)}.tabellone-c-corpo:has(.tabellone-rg) .tabellone-dopo-ruota{flex-direction:column;align-items:flex-start;margin-top:8px}.tabellone-c-corpo:has(.tabellone-rg) .tabellone-dopo-ruota .tabellone-grande{font-size:clamp(26px,2.7vw,56px);line-height:1.12;overflow-wrap:anywhere}.solo-tv .tabellone-c-corpo:has(.tabellone-rg) .tabellone-c-testo{font-size:clamp(17px,1.4vw,28px)}}" +
+      ".solo-tv .tabellone-carta .tabellone-c-nota{font-size:clamp(17px,1.45vw,29px);line-height:1.3;max-width:60ch}.solo-tv .tabellone-c-corpo:has(.domanda) .tabellone-c-testo{display:none}.solo-tv .tabellone-grande.domanda{font-size:clamp(28px,3vw,58px)}.solo-tv .tabellone-carta .tabellone-o{font-size:clamp(20px,1.9vw,38px)}.solo-tv .tabellone-tamb{width:clamp(130px,min(27vw,46vh),560px)}.solo-tv .tabellone-carta .tabellone-voto,.solo-tv .tabellone-carta .tabellone-nb{font-size:clamp(16px,1.4vw,28px)}.solo-tv .tabellone-arg .tabellone-nb{font-size:clamp(15px,1.15vw,22px)}" +
+      ".tabellone-t-griglia .tabellone-t-b.nome{display:flex;align-items:center}.tabellone-t-nm{min-width:0;overflow:hidden;text-overflow:ellipsis}.tabellone-t-nc{flex:none;white-space:pre}.tabellone-t-griglia.corti.due{grid-template-columns:repeat(2,minmax(0,1fr))}.tabellone-t-griglia.corti .tabellone-t-b{white-space:normal!important}" +
+      ".solo-tv .tabellone-segni{flex-wrap:nowrap;overflow:hidden;max-width:100%}.solo-tv .tabellone-segno{white-space:nowrap;flex:none}" +
+      ".tabellone-velo-es{min-height:1.2em;font-size:clamp(28px,3vw,60px)}.solo-tv:not(.topo){cursor:none}.tabellone-t-es{flex:none;padding:10px 12px;border-radius:14px;background:var(--o-carta-viva);border:1px solid var(--o-filo-oro);font-weight:900;font-size:1.2em;line-height:1.2;text-align:center;overflow-wrap:anywhere}" +
       ".tabellone-dopo-ruota{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}",   // (in riga: sotto la ruota il tasto resta in vista)
       // «Chi beve?»
       ".tabellone-striscia{flex:none;display:flex;flex-direction:column;gap:8px;padding-top:10px;border-top:1px solid var(--o-filo-oro)}",
@@ -2529,7 +2576,7 @@
       "Il gioco sta su <b>un computer attaccato alla TV</b>. Un telefono inquadra il <b>QR</b> e fa da <b>telecomando</b>: tira il dado, sceglie e conta gli shottini.",
       "Ogni casella ha la sua <b>sfida</b>: si apre a tutto schermo, poi <b>«Chi beve?»</b> (tocca un nome: +1 shottino).",
       "Le <b>penitenze che durano</b> (fantasma, nomignolo, compagno di bevute…) le ricorda l'app accanto al nome.",
-      "<b>Rima Sosa</b>: il gioco delle rime parte dalla casella (<b>🎤 Apri il gioco delle rime</b>: 8 barre, si sceglie la categoria); chi <b>si rifiuta</b> beve <b>3</b> shottini, chi lo fa <b>male</b> ne beve <b>1</b>.",
+      "<b>Rima Sosa</b>: parli <b>in rima</b> finché non tocca di nuovo a te; ogni volta che non fai la rima bevi <b>1</b>.",
       "Il gioco vi divide a caso sui <b>quattro tentacoli</b>. Si fa il giro del corpo del polpo e vince chi arriva per primo <b>al centro</b>. Alla fine la classifica di <b>chi ha bevuto di più</b>.",
       "Si gioca solo da maggiorenni e con la testa: <b>bevete responsabilmente</b>."
     ],

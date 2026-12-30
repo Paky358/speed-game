@@ -12,8 +12,8 @@ window.SG_TABELLONE_MAZZI.amici = {
   nome: "Il mazzo degli amici",
   // 🐙 LA MAPPA (29 dic 2026, il proprietario: «ne facciamo solo 4, così la gente si divide a caso su quei 4»): un polpo con 4 tentacoli.
   // Ognuno: 8 caselle del suo tentacolo (4 «sue» + 4 «comuni»), il giro del corpo (20), le 8 attorno al centro, il centro.
-  // 👉 giri: quante volte si fa il giro del corpo. 1 = 36 sfide a testa (tutte e 32, 4 due volte), circa 2 ore. 2 = 56 sfide a testa, esattamente
-  // i numeri del proprietario (24 due volte, 8 una), circa 3 ore. Si cambia SOLO questo numero. La fa D:/SG-tabellone-prove/capodanno/giro5/mappa5.js
+  // 👉 giri: quante volte si fa il giro del corpo. 1 = 36 sfide a testa (tutte e 31, cinque due volte), circa 2 ore: «io direi un giro» (il
+  // proprietario, 30 dic). 2 = 56 sfide a testa, circa 3 ore.
   mappa: {
     giri: 1,
     sue: {   // le prime 4 di ogni tentacolo: col giro solo sono diverse in ognuno (shottini pari), con due giri sono le stesse in ordine diverso
@@ -36,7 +36,7 @@ window.SG_TABELLONE_MAZZI.amici = {
         ["prove", "retegui", "nomignolo", "cartabassa"],
         ["cartabassa", "prove", "retegui", "nomignolo"]
       ],
-    corpo: ["serenata", "president", "mano", "bimbum", "voto", "somma", "baka", "cito", "tell", "talpa", "ruota", "rima", "toty", "mimmedesimo", "sottrazione", "paccr", "flautaro", "daltony", "balzamo", "promett"],
+    corpo: ["daltony", "baka", "talpa", "somma", "mimmedesimo", "ruota", "rima", "tell", "toty", "paccr", "sottrazione", "flautaro", "president", "mano", "bimbum", "voto", "rima", "promett", "serenata", "balzamo"],   // (30 dic: via «Attento che ti cito», la seconda Rima al suo posto; la fa giro6/mappa6.js)
     dentro: ["casa", "democrazia", "leftright", "roulette", "compagno", "fantastici", "miguardi", "mezzostack"]
   },
   // (il tabellone vecchio, il disegno «drago»: resta solo per le prove e le partite salvate prima)
@@ -91,11 +91,12 @@ window.SG_TABELLONE_MAZZI.amici = {
       testo: "No, la sfida non è fare un intervento da cartellino rosso e portati a casa crociati e caviglie, bensì prendi e tira di nuovo il dado e scopri di quante caselle vai avanti, buona fortuna." },
     // (14 dic 2026, il proprietario: il gioco delle rime si fa dal telefono (28 dic 2026: «al di fuori dei telefoni personali», ora solo dallo schermo); chi si rifiuta beve 3, chi lo fa male ne beve 1)
     // (14 dic 2026, il Cervello per il proprietario: il tasto «🎤 Apri il gioco delle rime» apre «Rime a ritmo» da qui; senza rete la base si fa battendo le mani)
-    rima: { titolo: "Rima Sosa", icona: "🎤", tipo: "rima", male: 1, rifiuta: 3,
-      testo: "Sei un trapper, inizia dicendo una frase a cui tutti gli altri devono agganciarsi facendo una rima, ad esempio (io bevo vino…) se qualcuno si blocca o non fa la rima beve, in caso contrario devi essere tu a chiudere con l'ultima rima. Il gioco delle rime si apre qui sullo schermo: chi si rifiuta beve 3 shottini, chi lo fa male ne beve 1.",
-      nota: "🎤 Il gioco delle rime parte da qui: 8 barre sulla base Trap, le parole le scegliete voi." },
-    // la sfida di To promett la sceglie ancora il proprietario: si cambia SOLO questa riga (le 5 flessioni di prima sono in «tolte»)
-    promett: { titolo: "To promett", icona: "💪", tipo: "vuota", testo: "Questa sfida la deve ancora scegliere il padrone di casa." },
+    // 30 dic 2026, il proprietario: «Rima-sto e Rima Sosa sono la stessa cosa»; «serve solo la regola del parlare in rima, non serve il gioco»
+    rima: { titolo: "Rima Sosa", icona: "🎤", tipo: "penitenza", pen: "rima", turni: 1, inizio: true, errore: 1,
+      testo: "Sei un trapper: ogni volta che parli devi parlare in rima, per un intero turno, finché non tocca di nuovo a te. Ogni volta che parli senza fare la rima bevi 1 shottino." },
+    // To promett e Claudio Equilibrio sono la stessa casella (30 dic 2026). La sfida il proprietario non l'ha ancora scelta: fino ad allora le 5 flessioni di prima
+    promett: { titolo: "To promett", icona: "💪", tipo: "flessioni", quante: 5,
+      testo: "Uomo!! Fai subito 5 flessioni, se non arrivi a 5 bevi per quante flessioni ti mancano per arrivare a 5. V'facc fa nu grand' fisic, vo promett." },
     mimmedesimo: { titolo: "Mimmedesimo", icona: "🙋", tipo: "penitenza", pen: "terza", turni: 1, inizio: true, errore: 2,
       testo: "Sappiamo che hai molta fiducia nelle tue capacità, ma per tutto il round sarai il tuo stesso ammiratore, parla in 3° persona, se sbagli bevi 2 shottini e la penitenza si allunga di un'altro round" },
     flautaro: { titolo: "Flautaro nelle big", icona: "👻", tipo: "penitenza", pen: "fantasma", turni: 1, inizio: true,
@@ -162,15 +163,12 @@ window.SG_TABELLONE_MAZZI.amici = {
       testo: "Per un intero giro, ogni volta che dici una frase sei obbligato a dire «baka». Se te lo scordi, bevi." },
     daltony: { titolo: "Daltony", icona: "🌈", tipo: "daltony", quante: 6, shot: 1,
       testo: "Escono sei parole, una alla volta: ognuna è il nome di un colore scritto con un ALTRO colore. Devi dire il colore che vedi, non la parola che leggi. A ogni errore bevi." },
-    cito: { titolo: "Attento che ti cito", icona: "❔", tipo: "vuota", testo: "La regola di questa sfida deve ancora arrivare." },
     vuota: { titolo: "Casella libera", icona: "😮‍💨", tipo: "vuota",
       testo: "Qui non succede niente: respira." }
   },
   // 🗑️ TOLTE dal proprietario il 28 dic 2026 («Il GOAT», «Zolla di campo», «Memery», «Il T-Rex», «Beer Bong»: al suo posto Guglielmo Tell): NON vanno sulla mappa a polpo.
   // I testi restano qui; finché c'è il tabellone vecchio le sue caselle le leggono ancora da qui.
   tolte: {
-    promett: { titolo: "To promett", icona: "💪", tipo: "flessioni", quante: 5,
-      testo: "Uomo!! Fai subito 5 flessioni, se non arrivi a 5 bevi per quante flessioni ti mancano per arrivare a 5. V'facc fa nu grand' fisic, vo promett." },
     beerbong: { titolo: "Beer Bong", icona: "🏓", tipo: "beerbong", tentativi: 3,
       testo: "Questa è la classica sfida beer pong, hai 3 tentativi, per ogni centro scegli chi deve bere e per ogni errore bevi tu, scopriamo quanta aura hai." },
     trex: { titolo: "Il T-Rex", icona: "🦖", tipo: "penitenza", pen: "trex", turni: 1,
