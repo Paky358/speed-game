@@ -881,6 +881,36 @@ window.SG_FANTA_SUPERLEGA_SQUADRE = {
     T.colori2[n] = a.c2; T.calz2[n] = a.calz2; T.quale2[n] = a.quale2; T.maglie2[n] = a.m2; if (a.num2) T.numero2[n] = a.num2;
     if (a.m3) { T.maglie3[n] = a.m3; T.colori3[n] = a.c3; if (a.num3) T.numero3[n] = a.num3; }
   });
+  // ---- le TERZE vere 2026-27 che mancavano alle prime squadre (30 dic 2026, per le maglie di trasferta: data/fanta-trasferta-maglie.js) ----
+  // c = [maglia, dettagli, pantaloncini]. Il Tolosa non ne ha ancora una (esce a marzo 2027). calz3 e note3 nascono qui.
+  var TERZE = {
+    "Man City": { c: ["#fbfbf8", "#1c2c5b", "#1c2c5b"], calz: "#fbfbf8", num: "#1c2c5b", n: "bianca con la banda blu notte e celeste dall'alto in basso al centro, collo a V blu notte, pantaloncini blu notte",
+      m: { b: "#fbfbf8", palo: [["#1c2c5b", 42, 50], ["#7fb8e6", 50, 58]], retro: { palo: 0 }, col: { t: "v", c: "#1c2c5b" }, pol: [["#1c2c5b", 1.6]] } },
+    "Arsenal": { c: ["#faf7b4", "#13223f", "#13223f"], calz: "#13223f", num: "#13223f", n: "giallo pallido coi fulmini tono su tono, strisce sulle spalle e fianchi blu notte, collo e polsini bordeaux",
+      m: { b: "#faf7b4", trama: { t: "diag", c: "#efe98c" }, spalla: "#13223f", palo: [["#13223f", 22.8, 26.2], ["#13223f", 73.8, 77.2]], col: { t: "tondo", c: "#7a1f36", f: "#13223f" }, pol: [["#7a1f36", 1.6]] } },
+    "Man United": { c: ["#f3efe2", "#6e1a2a", "#f3efe2"], calz: "#f3efe2", num: "#6e1a2a", n: "avorio con le rose tono su tono, collo e bordi bordeaux, strisce verde scuro sulle spalle",
+      m: { b: "#f3efe2", trama: { t: "rombi", c: "#e7e0cd" }, spalla: "#14432f", col: { t: "tondo", c: "#6e1a2a" }, pol: [["#6e1a2a", 1.8]] } },
+    "Tottenham": { c: ["#5b2a86", "#f4f4f4", "#5b2a86"], calz: "#5b2a86", num: "#ffffff", n: "viola a righine più scure, colletto a polo viola scuro col filo bianco",
+      m: { b: "#5b2a86", trama: { t: "righine", c: "#3d1a5e" }, col: { t: "polo", c: "#3d1a5e", f: "#f4f4f4" }, pol: [["#3d1a5e", 1.6]] } },
+    "Marsiglia": { c: ["#aebbed", "#1a2250", "#aebbed"], calz: "#aebbed", num: "#1a2250", n: "color lavanda coi rami d'ulivo tono su tono, colletto, polsini e fianchi blu notte",
+      m: { b: "#aebbed", trama: { t: "rombi", c: "#a0aee5" }, palo: [["#1a2250", 22.8, 26.2], ["#1a2250", 73.8, 77.2]], col: { t: "polo", c: "#1a2250" }, pol: [["#1a2250", 2]] } },
+    "Lione": { c: ["#0a0a0a", "#ff5fa2", "#0a0a0a"], calz: "#0a0a0a", num: "#ffffff", n: "nera coi cerchi tono su tono (un disco in vinile), strisce e polsini rosa, blu e gialli",
+      m: { b: "#0a0a0a", trama: { t: "rombi", c: "#1d1d20" }, spalla: "#ff5fa2", pip: "#f6d32d", col: { t: "tondo", c: "#0a0a0a" }, pol: [["#ff5fa2", 1], ["#3a7bff", 1], ["#f6d32d", 1]] } },
+    "Real Madrid": { c: ["#d6336c", "#f4f0e4", "#d6336c"], calz: "#d6336c", num: "#f4f0e4", n: "rosa acceso con la trama tono su tono, collo a V, polsini alti e strisce sulle spalle color avorio",
+      m: { b: "#d6336c", trama: { t: "rombi", c: "#c72a60" }, spalla: "#f4f0e4", col: { t: "v", c: "#f4f0e4" }, pol: [["#f4f0e4", 2.6]] } },
+    "Villarreal": { c: ["#12a5a0", "#e6ff1a", "#12a5a0"], calz: "#12a5a0", num: "#e6ff1a", n: "turchese con le onde tono su tono, collo, polsini e filo sulle spalle giallo fluo",
+      m: { b: "#12a5a0", trama: { t: "fili", c: "#0e9691" }, pip: "#e6ff1a", col: { t: "tondo", c: "#e6ff1a" }, pol: [["#e6ff1a", 1.8]] } },
+    "Borussia Dortmund": { c: ["#843daf", "#e8ff00", "#843daf"], calz: "#843daf", num: "#e8ff00", n: "viola acceso a righine tono su tono, collo a V e polsini giallo fluo",
+      m: { b: "#843daf", trama: { t: "righine", c: "#7632a1" }, col: { t: "v", c: "#e8ff00" }, pol: [["#e8ff00", 1.4]] } },
+    "Bayer Leverkusen": { c: ["#fbfbf8", "#111111", "#fbfbf8"], calz: "#fbfbf8", num: "#111111", n: "bianca coi leoni tono su tono, collo e polsini neri e rossi",
+      m: { b: "#fbfbf8", trama: { t: "rombi", c: "#ecece8" }, col: { t: "tondo", c: "#111111", f: "#e32219" }, pol: [["#111111", 1.4], ["#e32219", 1.2]] } },
+    "Lipsia": { c: ["#0e1a45", "#2b5cff", "#0e1a45"], calz: "#0e1a45", num: "#ffffff", n: "blu notte col davanti pieno di segni blu elettrico e rossi, collo a V; dietro a tinta unita",
+      m: { b: "#0e1a45", trama: { t: "diag", c: "#2b5cff", c2: "#e0203a" }, retro: { trama: 0 }, col: { t: "v", c: "#0e1a45" } } },
+    "Eintracht Francoforte": { c: ["#b9c3cc", "#2b5fb8", "#8fc3e8"], calz: "#9aa0a6", num: "#111111", n: "grigio-azzurro chiaro coi riccioli blu sui fianchi, collo e polsini blu, strisce nere sulle spalle, numero nero",
+      m: { b: "#b9c3cc", spalla: "#111111", palo: [["#2b5fb8", 22.8, 26.4], ["#2b5fb8", 73.6, 77.2]], col: { t: "tondo", c: "#2b5fb8" }, pol: [["#2b5fb8", 2]] } }
+  };
+  T.calz3 = {}; D.note3 = {};
+  Object.keys(TERZE).forEach(function (n) { var a = TERZE[n]; T.maglie3[n] = a.m; T.colori3[n] = a.c; T.calz3[n] = a.calz; T.numero3[n] = a.num; D.note3[n] = a.n; });
   // ---- le maglie SCURE IN PIÙ di Parma e Lazio (29 dic 2026, il sì del proprietario dal Cervello): SOLO per il modo nuovo ----
   // Nel gioco di oggi le italiane in trasferta mettono il bianco, e così resta (le maglie di oggi non cambiano). Nel modo nuovo Parma (bianca) e Lazio
   // (celeste chiaro) in casa di una squadra chiara non staccano nemmeno in bianco: lì mettono questa. Stessa forma delle altre tabelle

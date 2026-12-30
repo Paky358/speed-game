@@ -17,6 +17,7 @@
 window.SG_FANTA_NAZIONALI_SQUADRE = {
   aggiornate: "30 dicembre 2026",
   ordine: [],
+  riserve: [],   // le nazionali di riserva (il Messico): hanno stemma, maglie, sigla e nome ma non sono tra le 20
   LEGHE: {},
   SIGLE: {},
   NOMI: {},   // [il nome corto (al massimo 10 lettere; Inghilterra resta intera, 11, come Bournemouth tra i club), il nome intero]
@@ -63,7 +64,10 @@ window.SG_FANTA_NAZIONALI_SQUADRE = {
       n1: "rosso mattone con le onde tono su tono, collo a V e polsini verde petrolio, calzettoni verdi",
       c2: ["#f4f4f4", "#3fb8a5", "#1f6b63"], calz2: "#f4f4f4", quale2: "seconda", num2: "#7a1f2b",
       m2: { b: "#f8f8f6", chevron: [["#8fd9c9", 24, -11], ["#bfeadf", 5, 5]], col: { t: "v", c: "#1f6b63" }, palo: [["#1f6b63", 24, 26], ["#1f6b63", 74, 76]] },
-      n2: "bianca con la grande onda verde acqua che scende a punta sul petto, collo a V e fianchi verde petrolio; dietro bianca" },
+      n2: "bianca con la grande onda verde acqua che scende a punta sul petto, collo a V e fianchi verde petrolio; dietro bianca",
+      c3: ["#0b0b0b", "#c9a24b", "#0b0b0b"], num3: "#c9a24b",
+      m3: { b: "#0b0b0b", trama: { t: "rombi", c: "#1c1c1e" }, col: { t: "tondo", c: "#0b0b0b", f: "#c9a24b" }, pol: [["#0a7a3d", 0.9], ["#c8102e", 0.9], ["#c9a24b", 0.9]] },
+      n3: "la speciale nera per Eusébio (in vendita come «speciale 2026», usata una volta sola a novembre 2025): nera con lo scudo antico tono su tono, bordi verdi, rossi e oro, numero oro" },
     "Brasile": { lega: "Nazionali", sigla: "BRA", nomi: ["Brasile", "Brasile"],
       c1: ["#ffdc2e", "#0b6b3a"], pant: "#2a55b8", calz: "#f4f4f4", num: "#0b6b3a",
       m1: { b: "#ffdc2e", palo: [["#0b6b3a", 24, 26.2], ["#0b6b3a", 73.8, 76]], col: { t: "v", c: "#0b6b3a" }, pol: [["#0b6b3a", 1.2]] },
@@ -175,11 +179,26 @@ window.SG_FANTA_NAZIONALI_SQUADRE = {
       n1: "rossa, collo a V col filo bianco, cuciture bianche sulle spalle, polsini a righine bianche, pantaloncini bianchi",
       c2: ["#f4f4f4", "#d0102a", "#f4f4f4"], calz2: "#f4f4f4", quale2: "seconda", num2: "#d0102a",
       m2: { b: "#f8f8f6", trama: { t: "fili", c: "#d0102a" }, col: { t: "v", c: "#d0102a" }, pol: [["#d0102a", 1.6]] },
-      n2: "bianca a righine rosse sottili, collo a V e polsini rossi" }
+      n2: "bianca a righine rosse sottili, collo a V e polsini rossi",
+      c3: ["#7a0f1a", "#111111", "#111111"], num3: "#ffffff",
+      m3: { b: "#8a101d", sfuma: "#111111", man: "#111111", pip: "#d0102a", col: { t: "tondo", c: "#111111" } },
+      n3: "la speciale dell'autunno 2026 (usata contro la Norvegia a novembre): sfuma dal rosso scuro al nero, maniche nere coi profili rossi" },
+    // ---- di RISERVA (30 dic 2026, dal Cervello: «più il Messico di riserva»): ha tutto come le altre ma NON entra nell'ordine delle 20 (sta in D.riserve) ----
+    "Messico": { lega: "Nazionali", sigla: "MEX", nomi: ["Messico", "Messico"], riserva: 1,
+      c1: ["#00603c", "#f4f4f4"], pant: "#f4f4f4", calz: "#c8102e", num: "#ffffff",
+      m1: { b: "#00603c", trama: { t: "rombi", c: "#004d30" }, spalla: "#f4f4f4", col: { t: "v", c: "#00603c", f: "#c8102e" }, pol: [["#c8102e", 1], ["#f4f4f4", 1]] },
+      n1: "verde scuro col disegno azteco tono su tono, strisce bianche sulle spalle, collo e polsini rossi e bianchi, pantaloncini bianchi e calzettoni rossi",
+      c2: ["#fbfbf8", "#12372b", "#12372b"], calz2: "#12372b", quale2: "seconda", num2: "#12372b",
+      m2: { b: "#fbfbf8", trama: { t: "rombi", c: "#ecebe5" }, spalla: "#12372b", pip: "#c8102e", col: { t: "v", c: "#12372b", f: "#c8102e" }, pol: [["#12372b", 1.4], ["#c8102e", 1.1]] },
+      n2: "bianca con le strisce sulle spalle, il collo a V largo e i polsini verde scuro e rossi, pantaloncini verde scuro",
+      c3: ["#111111", "#0a7a3d", "#111111"], num3: "#ffffff",
+      m3: { b: "#111111", trama: { t: "diag", c: "#222224" }, spalla: "#0a7a3d", pip: "#c8102e", col: { t: "v", c: "#111111", f: "#0a7a3d" }, pol: [["#0a7a3d", 1], ["#f4f4f4", 0.8], ["#c8102e", 1]] },
+      n3: "nera con lo zigzag azteco tono su tono, strisce e bordi verdi, bianchi e rossi" }
   };
   Object.keys(D.ALTRE).forEach(function (n) {
     var a = D.ALTRE[n];
-    D.ordine.push(n); D.LEGHE[n] = a.lega; D.SIGLE[n] = a.sigla; D.NOMI[n] = a.nomi;
+    if (a.riserva) D.riserve.push(n); else D.ordine.push(n);
+    D.LEGHE[n] = a.lega; D.SIGLE[n] = a.sigla; D.NOMI[n] = a.nomi;
     T.colori[n] = a.c1; if (a.righe) T.righe[n] = 1; T.pant[n] = a.pant; T.calz[n] = a.calz; T.maglie[n] = a.m1; if (a.num) T.numero[n] = a.num;
     T.colori2[n] = a.c2; T.calz2[n] = a.calz2; T.quale2[n] = a.quale2; T.maglie2[n] = a.m2; if (a.num2) T.numero2[n] = a.num2;
     if (a.m3) { T.maglie3[n] = a.m3; T.colori3[n] = a.c3; if (a.num3) T.numero3[n] = a.num3; }
