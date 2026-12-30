@@ -197,3 +197,17 @@ Il proprietario (dal Cervello, 29 dic notte): «la Superlega avrà TUTTE le squa
   - i livelli, su 8.000 giornate;
   - gli stemmi;
   - il controllo dei campionati.
+
+## 🌎 Il Resto del mondo (30 dic 2026, mattina)
+- È il settimo gruppo, `LEGHE` = «Resto del mondo», col paese vero in `PAESI`. Come il Resto d'Europa non ha un minimo nella pesca: entra nella base solo una squadra di livello 1, le altre solo se le sceglie chi gioca.
+- **I club.** Li ha scelti un aiutante con le notizie di oggi, prendendo quelli dove giocano i campioni che mancavano:
+  - Al-Nassr: Ronaldo, Mané, João Félix, Coman;
+  - Al-Hilal: Theo, Milinković-Savić, Neves, Watkins, Martinelli;
+  - Inter Miami: Messi, Suárez, De Paul, Casemiro;
+  - Santos: Neymar, Coutinho;
+  - Flamengo: Arrascaeta, Paquetá, Jorginho;
+  - Al-Qadsiah: Reijnders, Retegui, Nacho.
+  
+  Il Trabzonspor (Salah, Onana) è turco e va nel Resto d'Europa. Il primo club da aggiungere, se ne serve uno in più, è il Chicago Fire di Lewandowski.
+- **Il peso dei campionati.** Fuori dall'UEFA non c'è un coefficiente, quindi il livello è una STIMA da verificare: Brasile 0,80, Argentina 0,72, Arabia Saudita 0,62, Stati Uniti 0,60. Anche i gol a partita sono stime. I campionati di Brasile e Stati Uniti sono finiti: per loro valgono i numeri della stagione 2026 e la rosa di oggi.
+- **Prima prova** (8.000 giornate con tutte): Al-Nassr −0,45 e Inter Miami −1,06, tutti e due di livello 3.
