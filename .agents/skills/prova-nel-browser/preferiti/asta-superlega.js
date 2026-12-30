@@ -28,7 +28,7 @@
   function chiudi() { [].forEach.call(document.querySelectorAll("iframe"), function (f) { f.remove(); }); W.BR.tel = {}; }
   async function dati(w) { await w.SG.scaricaGioco("asta"); await w.SGCuore.caricaPezzo("asta-superlega"); var S = (w.SG_FANTA_STAGIONI || {})[SL]; if (!S) no("il pezzo asta-superlega non porta i dati"); return S; }
   function tutte(S) { return (S.SQUADRE30 || Object.keys(S.SQUADRE.squadre)).slice(); }   // (il gruppo è quello del file: 30, poi circa 41)
-  function paesiOk(S, l) { var n = {}; l.forEach(function (x) { n[S.LEGHE[x]] = (n[S.LEGHE[x]] || 0) + 1; }); return GRANDI.every(function (p) { return n[p] >= 2; }) && Object.keys(n).every(function (p) { return GRANDI.indexOf(p) >= 0 || p === "Resto d'Europa"; }) ? null : JSON.stringify(n); }
+  function paesiOk(S, l) { var n = {}; l.forEach(function (x) { n[S.LEGHE[x]] = (n[S.LEGHE[x]] || 0) + 1; }); return GRANDI.every(function (p) { return n[p] >= 2; }) && Object.keys(n).every(function (p) { return p && p !== "undefined"; }) ? null : JSON.stringify(n); }
   var GRANDI = ["Italia", "Inghilterra", "Spagna", "Germania", "Francia"];
   function giro(S) { var L = S.LIVELLI; if (!L) return tutte(S); return (S.BASE || tutte(S)).filter(function (q) { return L[q] === 1 || FISSE.indexOf(q) >= 0; }); }   // (da dove pesca la base: livello 1 della BASE più le 4 fisse)
   function controllaVenti(S, l, dove) {

@@ -3853,8 +3853,9 @@
   function slSeme() { return 1 + Math.floor(Math.random() * 2e9); }   // (solo chi tiene la partita, o sullo stesso telefono: poi il seme viaggia nelle regole e nella foto)
   function slLega(S, q) { return ((S && S.LEGHE) || {})[q] || "?"; }
   function slTutte(S) { return ((S && S.SQUADRE30) || Object.keys(((S && S.SQUADRE) || {}).squadre || {})).slice(); }
+  function slPaesi(S) { var o = SL_PAESI.slice(); slTutte(S).forEach(function (q) { var p = slLega(S, q); if (o.indexOf(p) < 0) o.push(p); }); return o; }   // (i gruppi: i 6 fissi, poi quelli nuovi del file nel loro ordine, es. «Resto del mondo»; senza minimo nella pesca)
   function slOrdina(l, S) {   // (per paese, poi nell'ordine del file)
-    var T = slTutte(S), p = function (q) { var i = SL_PAESI.indexOf(slLega(S, q)); return i < 0 ? 9 : i; };
+    var T = slTutte(S), PP = slPaesi(S), p = function (q) { return PP.indexOf(slLega(S, q)); };
     return l.slice().sort(function (a, b) { return p(a) - p(b) || T.indexOf(a) - T.indexOf(b); });
   }
   // 🎛️ LA SCELTA A MANO (30 dic 2026, il proprietario: «chi vuole giocare entra e gioca direttamente; chi si vuole mettere a scegliere le squadre deve farlo
@@ -3950,7 +3951,7 @@
       var t = slPiano(cerca.value).trim(); svuotaNodo(lista);
       Object.keys(chip).forEach(function (p) { chip[p].classList.toggle("on", !t && p === paese); });
       var n = 0;
-      SL_PAESI.forEach(function (pa) {
+      slPaesi(S).forEach(function (pa) {
         if (!t && pa !== paese) return;
         var l = slTutte(S).filter(function (q) { return slLega(S, q) === pa && venti.indexOf(q) < 0 && (!t || slPiano(q + " " + slNomeLungo(q) + " " + slSiglaDi(q) + " " + ((S.PAESI || {})[q] || "")).indexOf(t) >= 0); });
         if (!l.length) return;
@@ -3961,7 +3962,7 @@
     }
     var f = el("div", { class: "eu-foglio", onclick: function (e) { if (e.target === f) chiudi(); } }, [ el("div", { class: "eu-fo-box eu-sc-box" }, [
       el("div", { class: "eu-fo-testa" }, [ el("span", { class: "eu-sc-via" }, [ slStemma(el, via), el("b", { text: "Al posto di " + slNomeLungo(via) }) ]), el("button", { class: "eu-fo-x", type: "button", "aria-label": "Chiudi", text: "✕", onclick: chiudi }) ]),
-      el("div", { class: "eu-sc-paesi" }, SL_PAESI.filter(function (pa) { return slTutte(S).some(function (q) { return slLega(S, q) === pa; }); }).map(function (pa) { return (chip[pa] = el("button", { class: "eu-sc-chip", type: "button", text: pa, onclick: function () { paese = pa; cerca.value = ""; disegna(); } })); })),
+      el("div", { class: "eu-sc-paesi" }, slPaesi(S).filter(function (pa) { return slTutte(S).some(function (q) { return slLega(S, q) === pa; }); }).map(function (pa) { return (chip[pa] = el("button", { class: "eu-sc-chip", type: "button", text: pa, onclick: function () { paese = pa; cerca.value = ""; disegna(); } })); })),
       cerca, lista
     ]) ]);
     cerca.oninput = disegna; disegna(); casa.appendChild(f);
@@ -3973,7 +3974,7 @@
     var chiudi = function () { if (f.parentNode) f.parentNode.removeChild(f); };
     var f = el("div", { class: "eu-foglio", onclick: function (e) { if (e.target === f) chiudi(); } }, [ el("div", { class: "eu-fo-box" }, [
       el("div", { class: "eu-fo-testa" }, [ el("b", { text: "Le " + venti.length + " squadre di questa partita" }), el("button", { class: "eu-fo-x", type: "button", "aria-label": "Chiudi", text: "✕", onclick: chiudi }) ]),
-      el("div", { class: "eu-fo-lista" }, SL_PAESI.map(function (pa) {
+      el("div", { class: "eu-fo-lista" }, slPaesi(S).map(function (pa) {
         var l = venti.filter(function (q) { return slLega(S, q) === pa; }); if (!l.length) return null;
         return el("div", { class: "eu-fo-paese" }, [ el("i", { text: pa }) ].concat(l.map(function (q) { return el("div", { class: "eu-fo-sq" }, [ slStemma(el, q), el("span", { text: slNomeLungo(q) }) ]); })));
       }).filter(Boolean))
