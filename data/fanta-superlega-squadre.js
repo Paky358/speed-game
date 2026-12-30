@@ -767,7 +767,7 @@ window.SG_FANTA_SUPERLEGA_SQUADRE = {
       n1: "metà rossa e metà bianca con le maniche scambiate (bianca dalla parte rossa, rossa dalla parte bianca), collo e strisce sulle spalle neri",
       c2: ["#8fc4e8", "#e30613", "#8fc4e8"], calz2: "#8fc4e8", quale2: "seconda", num2: "#17171b",
       m2: { b: "#8fc4e8", col: { t: "polo", c: "#161616", f: "#e30613" }, pol: [["#161616", 1.6], ["#e30613", 0.8]] },
-      n2: "azzurro cielo, colletto a polo, dettagli rossi",
+      n2: "azzurro cielo, colletto a polo e polsini neri, dettagli rossi",
       c3: ["#1f2240", "#f28c28", "#1f2240"], num3: "#f28c28",
       m3: { b: "#1f2240", trama: { t: "rombi", c: "#2a2e55" }, col: { t: "tondo", c: "#1f2240", f: "#f28c28" }, pol: [["#f28c28", 0.8]] },
       n3: "blu notte col disegno tono su tono, dettagli arancioni" },
@@ -910,7 +910,7 @@ window.SG_FANTA_SUPERLEGA_SQUADRE = {
       m: { b: "#b9c3cc", spalla: "#111111", palo: [["#2b5fb8", 22.8, 26.4], ["#2b5fb8", 73.6, 77.2]], col: { t: "tondo", c: "#2b5fb8" }, pol: [["#2b5fb8", 2]] } }
   };
   T.calz3 = { "Chelsea": "#f0d104", "Everton": "#f4f4f4", "Hull City": "#f4f4f4", "Valencia": "#f29bc1", "Betis": "#1f4fd8", "Racing Santander": "#161616", "Amburgo": "#f4f4f4", "Schalke 04": "#f4f4f4", "Rennes": "#f4c2cf" };
-  T.numero3["Barcellona"] = "#c9a646";   // la seconda vera (nera e viola) ha numero e nome oro   // i calzettoni delle maglie scritte in maglie3, dove non sono del colore dei pantaloncini (controllo del 30 dic)
+  T.numero3["Barcellona"] = "#c9a646"; T.numero3["Aston Villa"] = "#ffffff";   // la seconda vera (nera e viola) ha numero e nome oro   // i calzettoni delle maglie scritte in maglie3, dove non sono del colore dei pantaloncini (controllo del 30 dic)
   D.note3 = {};
   // le seconde maglie delle prime 31 dette a parole (le stesse dei commenti nelle tabelle in alto), per chi le vuole leggere dal file delle maglie di trasferta
   D.note2 = {
