@@ -112,9 +112,9 @@
         if (K[1].profilo === false) { var g0 = await W.aspetta(function () { return q(w, ".bp-gioca") || q(w, ".tessera"); }, 25000); if (g0 && g0.classList.contains("bp-gioca")) { g0.click(); await W.dorme(800); } var io = await W.aspetta(function () { return w.SGCuore.profiloAttivo(); }, 8000); if (!io || !io.ospite) no("non è un ospite"); }   // (la prima volta «Come ti chiami?» e «▶ Gioca»)
         try { await tessera(w); } catch (e) { no(K[0] + ": " + (e.message || e)); } if (!W.clicca(w, /Su questo telefono/, ".modo-grande")) no(K[0] + ": manca il modo");
         if (!await W.aspetta(function () { return q(w, ".pp-regole .as-annata"); }, 15000)) no(K[0] + ": niente fascia dell'anno");
-        var eu = qa(w, ".as-anni > .modo-chip").filter(function (b) { return /Europa/.test(b.textContent); })[0];
+        var eu = qa(w, ".as-anni .modo-chip").filter(function (b) { return /Europa/.test(b.textContent); })[0];
         if (!!eu !== K[2]) no(K[0] + (K[2] ? ": non vede «Europa»" : ": vede «Europa»"));
-        var nz = qa(w, ".as-anni > .modo-chip").filter(function (b) { return /Nazionali/.test(b.textContent); })[0];
+        var nz = qa(w, ".as-anni .modo-chip").filter(function (b) { return /Nazionali/.test(b.textContent); })[0];
         if (!!nz !== K[2]) no(K[0] + (K[2] ? ": non vede «Nazionali»" : ": vede «Nazionali»"));
         if (w.SG_FANTA_STAGIONI && (w.SG_FANTA_STAGIONI[SL] || w.SG_FANTA_STAGIONI["nazionali-2026"])) no(K[0] + ": i dati del modo sono già scaricati prima di sceglierlo");
         if ([].some.call(w.document.querySelectorAll("script"), function (z) { return /superlega|nazionali/.test(z.src || ""); })) no(K[0] + ": un file dei modi nuovi è già scaricato");
@@ -137,7 +137,7 @@
       if (Object.keys(w.SG_FANTA_SQUADRE.squadre).indexOf("Torino") < 0) no("spento, le squadre non sono quelle di oggi");
       await tessera(w); if (!W.clicca(w, /Su questo telefono/, ".modo-grande")) no("manca il modo");
       if (!await W.aspetta(function () { return q(w, ".pp-regole .as-annata"); }, 15000)) no("niente fascia dell'anno");
-      var chip = qa(w, ".as-anni > .modo-chip"); if (chip.length !== 12) no("le stagioni sono " + chip.length + " (attese 12)");
+      var chip = qa(w, ".as-anni .modo-chip"); if (chip.length !== 12) no("le stagioni sono " + chip.length + " (attese 12)");
       if (q(w, ".eu-regole") || /Europa/.test(w.document.body.textContent)) no("si vede la scelta nuova");
       if (w.SG_FANTA_STAGIONI && w.SG_FANTA_STAGIONI[SL]) no("i dati del modo nuovo sono stati scaricati");
       if ([].some.call(w.document.querySelectorAll("script"), function (z) { return /superlega/.test(z.src || ""); })) no("è stato caricato un file del modo nuovo");
@@ -152,7 +152,7 @@
     var w = await W.apriTel("Anna", { x: 0, pa: true, soloVisibili: true }); misura("Anna", L, H); var S = await dati(w);
     await tessera(w); if (!W.clicca(w, /Su questo telefono/, ".modo-grande")) no("manca il modo");
     if (!await W.aspetta(function () { return q(w, ".pp-regole .as-annata"); }, 15000)) no("niente fascia dell'anno");
-    var chip = qa(w, ".as-anni > .modo-chip"); if (chip.length !== 14) no("le stagioni sono " + chip.length + " (attese 14: 12 anni, Europa e Nazionali)");
+    var chip = qa(w, ".as-anni .modo-chip"); if (chip.length !== 14) no("le stagioni sono " + chip.length + " (attese 14: 12 anni, Europa e Nazionali)");
     var eu = chip.filter(function (b) { return /Europa/.test(b.textContent); })[0]; if (!eu || chip.indexOf(eu) !== 1) no("il tasto «Europa» non è dopo «Oggi»");
     eu.scrollIntoView({ block: "center" }); eu.click();
     function venti() { return qa(w, ".eu-regole .eu-cella, .eu-regole .eu-st").length ? qa(w, ".eu-regole .eu-st").length : 0; }
@@ -293,7 +293,7 @@
     var t = await W.aspetta(function () { return q(w, '.tessera[data-gioco="astafanta"]'); }, 25000); t.click(); await W.aspetta(function () { return q(w, ".modo-grande"); }, 25000); await W.dorme(500);
     W.clicca(w, /Su questo telefono/, ".modo-grande");
     var F = await W.aspetta(function () { return q(w, ".pp-regole .as-annata"); }, 15000); if (!F) no("niente fascia");
-    var eu = qa(w, ".as-anni > .modo-chip").filter(function (b) { return /Europa/.test(b.textContent); })[0]; eu.click();
+    var eu = qa(w, ".as-anni .modo-chip").filter(function (b) { return /Europa/.test(b.textContent); })[0]; eu.click();
     if (!await W.aspetta(function () { return qa(w, ".eu-regole .eu-st").length === 20; }, 10000)) no("le 20 non arrivano");
     return w;
   }
@@ -343,7 +343,7 @@
     await w.SG.scaricaGioco("asta"); await w.SGCuore.caricaPezzo("asta-superlega");
     var t = await W.aspetta(function () { return q(w, '.tessera[data-gioco="astafanta"]'); }, 25000); t.click(); await W.aspetta(function () { return q(w, ".modo-grande"); }, 25000); await W.dorme(500);
     W.clicca(w, /Su questo telefono/, ".modo-grande"); await W.aspetta(function () { return q(w, ".pp-regole .as-annata"); }, 15000); await W.dorme(800);
-    var eu = qa(w, ".as-anni > .modo-chip").filter(function (b0) { return /Europa/.test(b0.textContent); })[0];
+    var eu = qa(w, ".as-anni .modo-chip").filter(function (b0) { return /Europa/.test(b0.textContent); })[0];
     if (!eu) no("niente «Europa»"); if (!/attiva/.test(eu.className)) { eu.click(); await W.aspetta(function () { return celle(w).length === 20; }, 10000); }   // (la stagione si sceglie ogni volta, come le altre regole)
     var dopo = celle(w);
     if (dopo.slice().sort().join() !== scelte.slice().sort().join()) no("dopo la ricarica le 20 non sono quelle scelte (" + dopo.length + ")");
@@ -463,8 +463,8 @@
     var t = await W.aspetta(function () { return A.tessera(P, "Mini Asta Fantacalcio"); }, 20000); if (!t) no("niente tessera"); t.click(); await W.dorme(800);
     if (!await W.aspetta(function () { return W.clicca(P, modo, ".modo-grande"); }, 15000)) no("manca il modo " + modo);
     await W.dorme(1200);
-    var eu = await W.aspetta(function () { return qa(P, ".as-anni > .modo-chip").filter(function (b) { return CHIP.test(b.textContent); })[0]; }, 10000);
-    if (!eu) { var al = bott(P, "button, summary, [role=button]", /Altre regole/); if (al) { al.click(); await W.dorme(600); } eu = qa(P, ".as-anni > .modo-chip").filter(function (b) { return CHIP.test(b.textContent); })[0]; }
+    var eu = await W.aspetta(function () { return qa(P, ".as-anni .modo-chip").filter(function (b) { return CHIP.test(b.textContent); })[0]; }, 10000);
+    if (!eu) { var al = bott(P, "button, summary, [role=button]", /Altre regole/); if (al) { al.click(); await W.dorme(600); } eu = qa(P, ".as-anni .modo-chip").filter(function (b) { return CHIP.test(b.textContent); })[0]; }
     if (!eu) no("niente «" + CHIP.source + "» nelle regole"); eu.click(); await W.dorme(600); if (CHIP !== /Europa/ && CHIP.source !== "Europa") await W.aspetta(function () { return qa(P, ".eu-regole .eu-cella").length === 20; }, 20000);
     var ok = bott(P, "button", /^(Fatto|Chiudi|Va bene|OK)/); if (ok && q(P, ".pp-foglio, .foglio")) { ok.click(); await W.dorme(300); }
     var vedo = qa(P, ".eu-regole .eu-cella").map(function (c) { return c.title; }).sort().join();
@@ -501,5 +501,103 @@
     await fino("coi Bot il podio non arriva", function () { return quante(P); }, 1200000, function () { spingi(P); });
     await W.dorme(1200); await foto("Paky", "sl8-podio"); err();
     return "coi Bot fino al podio" + (R.vedo ? ", con le 20 delle regole" : " (le regole non mostrano le 20)");
+  } });
+})();
+
+// ===================================================================== sl18: le foto della riga «Stagione» (Oggi, Europa, Nazionali scelti a turno)
+// a 360, 393 e 412 di larghezza, sullo stesso telefono e nella saletta online (prova solo di foto: con sf.js le salva in D:/SG-superlega-gioco-prove/foto)
+(function () {
+  "use strict";
+  var W = window, A = COPIONE.aiuti, no = A.no;
+  function q(w, s) { return w.document.querySelector(s); }
+  function qa(w, s) { return [].slice.call(w.document.querySelectorAll(s)); }
+  function chiudi() { [].slice.call(document.querySelectorAll("iframe")).forEach(function (f) { f.remove(); }); }
+  async function scatto(n) { var f = document.getElementById("tel-Anna"), r = f.getBoundingClientRect(); W.__scatta = { n: n, x: r.left, y: r.top, w: r.width, h: r.height }; await W.aspetta(function () { return !W.__scatta; }, 15000); }
+  COPIONE.aggiungi("sl18", { nome: "La riga «Stagione» con Oggi, Europa e Nazionali: le foto a 360, 393 e 412", fai: async function () {
+    var MIS = [[360, 640], [393, 852], [412, 915]], MODI = [["telefono", /Su questo telefono/], ["saletta", /Con gli amici/]], fatte = 0;
+    for (var m = 0; m < MIS.length; m++) for (var d = 0; d < MODI.length; d++) {
+      chiudi(); var L = MIS[m][0], H = MIS[m][1], w = await W.apriTel("Anna", { x: 0, pa: true, soloVisibili: true }), f = document.getElementById("tel-Anna");
+      f.style.cssText = "position:absolute;top:0;left:0;border:0;width:" + L + "px;height:" + H + "px"; f.contentWindow.dispatchEvent(new Event("resize"));
+      await w.SG.scaricaGioco("asta");
+      var t = await W.aspetta(function () { return q(w, '.tessera[data-gioco="astafanta"]'); }, 25000); t.click(); await W.aspetta(function () { return q(w, ".modo-grande"); }, 25000); await W.dorme(500);
+      if (!W.clicca(w, MODI[d][1], ".modo-grande")) no("manca il modo " + MODI[d][0]);
+      if (!await W.aspetta(function () { return qa(w, ".as-anni .modo-chip").length >= 14; }, 20000)) no(MODI[d][0] + " " + L + ": la riga Stagione non arriva");
+      var voci = ["Oggi", "Europa", "Nazionali"];
+      for (var v = 0; v < voci.length; v++) {
+        var b = qa(w, ".as-anni .modo-chip").filter(function (x) { return x.textContent.trim() === voci[v]; })[0]; if (!b) no("manca " + voci[v]); b.click();
+        await W.dorme(v ? 2500 : 1200);
+        var riq = q(w, ".as-anni").closest(".pp-riq") || q(w, ".as-anni"); riq.scrollIntoView({ block: "start" }); var sc = riq.parentNode; await W.dorme(400);
+        await scatto(L + "-" + MODI[d][0] + "-" + voci[v].toLowerCase()); fatte++;
+      }
+    }
+    chiudi(); return fatte + " foto";
+  } });
+})();
+
+// ===================================================================== mc1: le maglie in campo, TUTTE le coppie casa/trasferta di ogni modo
+// (30 dic 2026, regola fissa del proprietario: «chi sta in casa ha la priorità sui colori»). Per Grandi d'Europa (111 squadre: ogni coppia), Nazionali,
+// Serie A di oggi e di ogni stagione passata misura la distanza (ΔE, quella che vede l'occhio) tra la maglia di casa e quella che chi è fuori ha in
+// campo, e tra l'arbitro e i portieri e le due squadre: nessuna sotto la soglia (45). --opz '{"vecchi":1}' = com'era prima (per il foglio prima/dopo);
+// '{"serieA":1}' = anche la Serie A con la regola nuova (spenta online finché il proprietario non la vede). Con sf.js fa i fogli delle coppie peggiori.
+(function () {
+  "use strict";
+  var W = window, A = COPIONE.aiuti, no = A.no, SOGLIA = 45;
+  function chiudi() { [].slice.call(document.querySelectorAll("iframe")).forEach(function (f) { f.remove(); }); }
+  function omino(k) {   // un giocatore piccolo coi colori della maglia (righe comprese) e dei pantaloncini
+    var a = k.a, b = k.righe ? k.b : k.a;
+    return "<svg width='44' height='62' viewBox='0 0 44 62'><defs><pattern id='r" + (a + b).replace(/#/g, "") + "' width='10' height='10' patternUnits='userSpaceOnUse'><rect width='5' height='10' fill='" + a + "'/><rect x='5' width='5' height='10' fill='" + b + "'/></pattern></defs>" +
+      "<circle cx='22' cy='9' r='7' fill='#e0b48c'/><path d='M8 18h28l4 12-6 2v12H10V32l-6-2z' fill='" + (k.righe ? "url(#r" + (a + b).replace(/#/g, "") + ")" : a) + "' stroke='#000' stroke-width='1.2'/><rect x='10' y='44' width='24' height='8' fill='" + (k.pant || a) + "' stroke='#000' stroke-width='1'/><rect x='12' y='52' width='7' height='9' fill='" + (k.calz || a) + "'/><rect x='25' y='52' width='7' height='9' fill='" + (k.calz || a) + "'/></svg>";
+  }
+  COPIONE.aggiungi("mc1", { nome: "Le maglie in campo: tutte le coppie casa/trasferta, l'arbitro e i portieri", fai: async function (opz) {
+    opz = opz || {}; chiudi();
+    var w = await W.apriTel("Anna", { x: 0, pa: true }); if (opz.vecchi) w.__kitVecchi = true; if (opz.serieA) w.__kitSerieA = true;
+    await w.SG.scaricaGioco("asta"); var G = w.SGSuperlega; if (!G || !G.kit) no("manca l'aiuto delle prove");
+    var pz = ["asta-superlega", "asta-nazionali", "asta-2015", "asta-2016", "asta-2017", "asta-2018", "asta-2019", "asta-2020", "asta-2021", "asta-2022", "asta-2023", "asta-2024", "asta-2025"];
+    for (var i = 0; i < pz.length; i++) await w.SGCuore.caricaPezzo(pz[i]);
+    var ST = w.SG_FANTA_STAGIONI, modi = [["Europa", "superlega-2026"], ["Nazionali", "nazionali-2026"], ["Serie A oggi", null]];
+    Object.keys(ST).filter(function (k) { return /^20\d\d-\d\d$/.test(k); }).sort().reverse().forEach(function (k) { modi.push(["Serie A " + k, k]); });
+    var col = function (k) { return k.righe ? [k.a, k.b] : [k.a]; }, dK = function (x, y) { var m = 1e9; col(x).forEach(function (p) { col(y).forEach(function (q) { m = Math.min(m, G.dE(p, q)); }); }); return m; };
+    var tutte = [], righe = [], conta = {};
+    for (var m = 0; m < modi.length; m++) {
+      var id = modi[m][1], sq = id ? Object.keys(ST[id].SQUADRE.squadre) : Object.keys(w.SG_FANTA_SQUADRE.squadre), gruppi = [];
+      if (sq.length > 20) { for (var g = 0; g < sq.length; g += 10) gruppi.push(sq.slice(g, g + 10)); } else gruppi.push(sq);
+      var fatte = {}, c = { coppie: 0, maglie: 0, arbitro: 0, portieri: 0, cambi: {} };
+      for (var g1 = 0; g1 < gruppi.length; g1++) for (var g2 = g1; g2 < gruppi.length; g2++) {
+        var u = g1 === g2 ? gruppi[g1] : gruppi[g1].concat(gruppi[g2]); G.stag(id, id ? u : null);
+        u.forEach(function (h) { u.forEach(function (f) {
+          if (h === f || fatte[h + ">" + f]) return; fatte[h + ">" + f] = 1;
+          var K = G.kit(h, f), d = dK(K.h, K.a), dA = Math.min(dK({ a: K.ar.a }, K.h), dK({ a: K.ar.a }, K.a)), dP = Math.min(dK({ a: K.pc.a }, K.h), dK({ a: K.pc.a }, K.a), dK({ a: K.pf.a }, K.h), dK({ a: K.pf.a }, K.a), G.dE(K.pc.a, K.ar.a), G.dE(K.pf.a, K.ar.a), G.dE(K.pc.a, K.pf.a));
+          c.coppie++; if (d < SOGLIA) c.maglie++; if (dA < SOGLIA) c.arbitro++; if (dP < SOGLIA) c.portieri++; c.cambi[K.k || "?"] = (c.cambi[K.k || "?"] || 0) + 1;
+          var r = { modo: modi[m][0], h: h, f: f, d: d, dA: dA, dP: dP, kh: K.h, ka: K.a, ar: K.ar, pc: K.pc, pf: K.pf, mg: K.mg, k: K.k };
+          if (d < SOGLIA || (h === "Manchester City" && f === "Lazio") || (h === "Napoli" && f === "Manchester City") || (h === "Inter" && f === "Atalanta")) righe.push(r);
+          tutte.push({ modo: modi[m][0], h: h, f: f, d: d });
+        }); });
+      }
+      conta[modi[m][0]] = c;
+    }
+    G.stag(null);
+    W.__mcRis = { conta: conta, sotto: righe.length };
+    var tot = { coppie: 0, maglie: 0, arbitro: 0, portieri: 0 }; Object.keys(conta).forEach(function (k) { ["coppie", "maglie", "arbitro", "portieri"].forEach(function (x) { tot[x] += conta[k][x]; }); });
+    var riass = Object.keys(conta).map(function (k) { var c = conta[k]; return k + ": " + c.maglie + " maglie, " + c.arbitro + " arbitro, " + c.portieri + " portieri su " + c.coppie; }).join("; ");
+    // 🖼️ i fogli: City–Lazio e le altre coppie guardate a occhio, poi le 12 peggiori (le più vicine), coi giocatori in campo e la maglia accanto al risultato
+    if (W.__conFoto) {
+      var fisse = righe.filter(function (r) { return r.modo === "Europa" && (r.h === "Manchester City" && r.f === "Lazio" || r.h === "Napoli" && r.f === "Manchester City" || r.h === "Inter" && r.f === "Atalanta"); });
+      var peggio = tutte.slice().sort(function (a, b) { return a.d - b.d; }).slice(0, 12).map(function (t) { G.stag(t.modo === "Europa" ? "superlega-2026" : t.modo === "Nazionali" ? "nazionali-2026" : t.modo === "Serie A oggi" ? null : t.modo.slice(8), null); if (t.modo === "Europa") G.stag("superlega-2026", [t.h, t.f]); var K = G.kit(t.h, t.f); return { modo: t.modo, h: t.h, f: t.f, d: t.d, kh: K.h, ka: K.a, ar: K.ar, pc: K.pc, pf: K.pf, mg: K.mg, k: K.k }; });
+      G.stag(null);
+      var pag = [["citta", fisse], ["peggiori-1", peggio.slice(0, 6)], ["peggiori-2", peggio.slice(6, 12)]];
+      for (var p = 0; p < pag.length; p++) {
+        var box = document.createElement("div"); box.style.cssText = "position:absolute;left:0;top:0;width:1300px;background:#0b1020;color:#fff;font:16px system-ui;padding:14px;z-index:99999";
+        box.innerHTML = "<div style='font-weight:800;font-size:20px;margin-bottom:8px'>" + (opz.vecchi ? "PRIMA" : "DOPO") + " · " + (p ? "le coppie più vicine (" + (p * 6 - 5) + "-" + p * 6 + ")" : "City–Lazio e le coppie che si confondono a occhio") + " · soglia " + SOGLIA + "</div>" +
+          pag[p][1].map(function (r) { return "<div style='display:flex;align-items:center;gap:14px;background:#2e7d32;border-radius:10px;padding:8px 12px;margin:6px 0'><div style='width:330px;font-weight:700'>" + r.modo + ": " + r.h + " (casa) – " + r.f + "</div>" + omino(r.kh) + omino(r.kh) + "<span style='width:16px'></span>" + omino(r.ka) + omino(r.ka) + "<span style='width:16px'></span>" + omino(r.ar) + omino(r.pc) + omino(r.pf) +
+            "<img src='" + r.mg + "' style='width:46px;height:46px;background:#1d2436;border-radius:8px'><div style='margin-left:8px'>maglie <b style='color:" + (r.d < SOGLIA ? "#ff6b6b" : "#9cff9c") + "'>" + r.d.toFixed(0) + "</b><br>fuori: " + (r.k || "-") + "</div></div>"; }).join("") +
+          "<div style='color:#aab;margin-top:6px'>Ogni riga: 2 giocatori di casa, 2 di chi è fuori, poi arbitro, portiere di casa, portiere di fuori, la maglia accanto al risultato. Il numero: quanto le due maglie sono lontane (sotto " + SOGLIA + " in rosso).</div>";
+        document.body.appendChild(box); await W.dorme(300); var R = box.getBoundingClientRect();
+        W.__scatta = { n: pag[p][0], x: 0, y: 0, w: Math.ceil(R.width), h: Math.ceil(R.height) }; await W.aspetta(function () { return !W.__scatta; }, 15000); box.remove();
+      }
+    }
+    chiudi();
+    var esito = "sotto la soglia: " + tot.maglie + " maglie, " + tot.arbitro + " arbitro, " + tot.portieri + " portieri su " + tot.coppie + " coppie · " + riass;
+    if (opz.controlla && (conta.Europa.maglie || conta.Nazionali.maglie || conta.Europa.arbitro || conta.Nazionali.arbitro || conta.Europa.portieri || conta.Nazionali.portieri)) no(esito);
+    return esito;
   } });
 })();
