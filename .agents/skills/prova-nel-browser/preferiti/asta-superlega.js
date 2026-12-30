@@ -554,12 +554,12 @@
     await w.SG.scaricaGioco("asta"); var G = w.SGSuperlega; if (!G || !G.kit) no("manca l'aiuto delle prove");
     var pz = ["asta-superlega", "asta-nazionali", "asta-2015", "asta-2016", "asta-2017", "asta-2018", "asta-2019", "asta-2020", "asta-2021", "asta-2022", "asta-2023", "asta-2024", "asta-2025"];
     for (var i = 0; i < pz.length; i++) await w.SGCuore.caricaPezzo(pz[i]);
-    var ST = w.SG_FANTA_STAGIONI, modi = [["Europa", "superlega-2026"], ["Nazionali", "nazionali-2026"], ["Serie A oggi", null]];
+    var OGGI = Object.keys(w.SG_FANTA_SQUADRE.squadre), ST = w.SG_FANTA_STAGIONI, modi = [["Europa", "superlega-2026"], ["Nazionali", "nazionali-2026"], ["Serie A oggi", null]];
     Object.keys(ST).filter(function (k) { return /^20\d\d-\d\d$/.test(k); }).sort().reverse().forEach(function (k) { modi.push(["Serie A " + k, k]); });
     var col = function (k) { return k.righe ? [k.a, k.b] : [k.a]; }, dK = function (x, y) { var m = 1e9; col(x).forEach(function (p) { col(y).forEach(function (q) { m = Math.min(m, G.dE(p, q)); }); }); return m; };
     var tutte = [], righe = [], conta = {};
     for (var m = 0; m < modi.length; m++) {
-      var id = modi[m][1], sq = id ? Object.keys(ST[id].SQUADRE.squadre) : Object.keys(w.SG_FANTA_SQUADRE.squadre), gruppi = [];
+      var id = modi[m][1], sq = id ? Object.keys(ST[id].SQUADRE.squadre) : OGGI, gruppi = [];
       if (sq.length > 20) { for (var g = 0; g < sq.length; g += 10) gruppi.push(sq.slice(g, g + 10)); } else gruppi.push(sq);
       var fatte = {}, c = { coppie: 0, maglie: 0, arbitro: 0, portieri: 0, cambi: {} };
       for (var g1 = 0; g1 < gruppi.length; g1++) for (var g2 = g1; g2 < gruppi.length; g2++) {
@@ -567,9 +567,10 @@
         u.forEach(function (h) { u.forEach(function (f) {
           if (h === f || fatte[h + ">" + f]) return; fatte[h + ">" + f] = 1;
           var K = G.kit(h, f), d = dK(K.h, K.a), dA = Math.min(dK({ a: K.ar.a }, K.h), dK({ a: K.ar.a }, K.a)), dP = Math.min(dK({ a: K.pc.a }, K.h), dK({ a: K.pc.a }, K.a), dK({ a: K.pf.a }, K.h), dK({ a: K.pf.a }, K.a), G.dE(K.pc.a, K.ar.a), G.dE(K.pf.a, K.ar.a), G.dE(K.pc.a, K.pf.a));
+          if (opz.dbg && !c.coppie && modi[m][0] === opz.dbg) W.__dbg = JSON.stringify([h, f, K.h, K.a, K.ar]);
           c.coppie++; if (d < SOGLIA) c.maglie++; if (dA < SOGLIA) c.arbitro++; if (dP < SOGLIA) c.portieri++; c.cambi[K.k || "?"] = (c.cambi[K.k || "?"] || 0) + 1;
           var r = { modo: modi[m][0], h: h, f: f, d: d, dA: dA, dP: dP, kh: K.h, ka: K.a, ar: K.ar, pc: K.pc, pf: K.pf, mg: K.mg, k: K.k };
-          if (d < SOGLIA || (h === "Manchester City" && f === "Lazio") || (h === "Napoli" && f === "Manchester City") || (h === "Inter" && f === "Atalanta")) righe.push(r);
+          if (d < SOGLIA || (h === "Man City" && f === "Lazio") || (h === "Napoli" && f === "Man City") || (h === "Inter" && f === "Atalanta")) righe.push(r);
           tutte.push({ modo: modi[m][0], h: h, f: f, d: d });
         }); });
       }
@@ -581,21 +582,24 @@
     var riass = Object.keys(conta).map(function (k) { var c = conta[k]; return k + ": " + c.maglie + " maglie, " + c.arbitro + " arbitro, " + c.portieri + " portieri su " + c.coppie; }).join("; ");
     // 🖼️ i fogli: City–Lazio e le altre coppie guardate a occhio, poi le 12 peggiori (le più vicine), coi giocatori in campo e la maglia accanto al risultato
     if (W.__conFoto) {
-      var fisse = righe.filter(function (r) { return r.modo === "Europa" && (r.h === "Manchester City" && r.f === "Lazio" || r.h === "Napoli" && r.f === "Manchester City" || r.h === "Inter" && r.f === "Atalanta"); });
-      var peggio = tutte.slice().sort(function (a, b) { return a.d - b.d; }).slice(0, 12).map(function (t) { G.stag(t.modo === "Europa" ? "superlega-2026" : t.modo === "Nazionali" ? "nazionali-2026" : t.modo === "Serie A oggi" ? null : t.modo.slice(8), null); if (t.modo === "Europa") G.stag("superlega-2026", [t.h, t.f]); var K = G.kit(t.h, t.f); return { modo: t.modo, h: t.h, f: t.f, d: t.d, kh: K.h, ka: K.a, ar: K.ar, pc: K.pc, pf: K.pf, mg: K.mg, k: K.k }; });
+      var fisse = righe.filter(function (r) { return r.modo === "Europa" && (r.h === "Man City" && r.f === "Lazio" || r.h === "Napoli" && r.f === "Man City" || r.h === "Inter" && r.f === "Atalanta"); });
+      var base = opz.coppie ? opz.coppie.map(function (x) { return { modo: x[0], h: x[1], f: x[2] }; }) : tutte.filter(function (t) { return !opz.modo || t.modo === opz.modo; }).sort(function (a, b) { return a.d - b.d; }).slice(0, 12);
+      W.__mcCoppie = JSON.stringify(base.map(function (t) { return [t.modo, t.h, t.f]; }));
+      var peggio = base.map(function (t) { G.stag(t.modo === "Europa" ? "superlega-2026" : t.modo === "Nazionali" ? "nazionali-2026" : t.modo === "Serie A oggi" ? null : t.modo.slice(8), null); if (t.modo === "Europa") G.stag("superlega-2026", [t.h, t.f]); var K = G.kit(t.h, t.f); return { modo: t.modo, h: t.h, f: t.f, d: dK(K.h, K.a), kh: K.h, ka: K.a, ar: K.ar, pc: K.pc, pf: K.pf, mg: K.mg, k: K.k }; });
       G.stag(null);
       var pag = [["citta", fisse], ["peggiori-1", peggio.slice(0, 6)], ["peggiori-2", peggio.slice(6, 12)]];
       for (var p = 0; p < pag.length; p++) {
         var box = document.createElement("div"); box.style.cssText = "position:absolute;left:0;top:0;width:1300px;background:#0b1020;color:#fff;font:16px system-ui;padding:14px;z-index:99999";
         box.innerHTML = "<div style='font-weight:800;font-size:20px;margin-bottom:8px'>" + (opz.vecchi ? "PRIMA" : "DOPO") + " · " + (p ? "le coppie più vicine (" + (p * 6 - 5) + "-" + p * 6 + ")" : "City–Lazio e le coppie che si confondono a occhio") + " · soglia " + SOGLIA + "</div>" +
           pag[p][1].map(function (r) { return "<div style='display:flex;align-items:center;gap:14px;background:#2e7d32;border-radius:10px;padding:8px 12px;margin:6px 0'><div style='width:330px;font-weight:700'>" + r.modo + ": " + r.h + " (casa) – " + r.f + "</div>" + omino(r.kh) + omino(r.kh) + "<span style='width:16px'></span>" + omino(r.ka) + omino(r.ka) + "<span style='width:16px'></span>" + omino(r.ar) + omino(r.pc) + omino(r.pf) +
-            "<img src='" + r.mg + "' style='width:46px;height:46px;background:#1d2436;border-radius:8px'><div style='margin-left:8px'>maglie <b style='color:" + (r.d < SOGLIA ? "#ff6b6b" : "#9cff9c") + "'>" + r.d.toFixed(0) + "</b><br>fuori: " + (r.k || "-") + "</div></div>"; }).join("") +
+            "<img src=\"" + r.mg + "\" style='width:46px;height:46px;background:#1d2436;border-radius:8px'><div style='margin-left:8px'>maglie <b style='color:" + (r.d < SOGLIA ? "#ff6b6b" : "#9cff9c") + "'>" + r.d.toFixed(0) + "</b><br>fuori: " + (r.k || "-") + "</div></div>"; }).join("") +
           "<div style='color:#aab;margin-top:6px'>Ogni riga: 2 giocatori di casa, 2 di chi è fuori, poi arbitro, portiere di casa, portiere di fuori, la maglia accanto al risultato. Il numero: quanto le due maglie sono lontane (sotto " + SOGLIA + " in rosso).</div>";
         document.body.appendChild(box); await W.dorme(300); var R = box.getBoundingClientRect();
         W.__scatta = { n: pag[p][0], x: 0, y: 0, w: Math.ceil(R.width), h: Math.ceil(R.height) }; await W.aspetta(function () { return !W.__scatta; }, 15000); box.remove();
       }
     }
     chiudi();
+    if (opz.dbg) return W.__dbg; if (opz.modo) return "COPPIE " + W.__mcCoppie;
     var esito = "sotto la soglia: " + tot.maglie + " maglie, " + tot.arbitro + " arbitro, " + tot.portieri + " portieri su " + tot.coppie + " coppie · " + riass;
     if (opz.controlla && (conta.Europa.maglie || conta.Nazionali.maglie || conta.Europa.arbitro || conta.Nazionali.arbitro || conta.Europa.portieri || conta.Nazionali.portieri)) no(esito);
     return esito;
