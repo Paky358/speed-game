@@ -138,8 +138,8 @@
     if (!U || !U.host) return;
     if (ricalcola || U.regR == null) U.regR = U.R && haRegole(U.R.box) ? riassuntoRegole(U.R.box, giocoDa(U.gid), U.R.imp) : "";
     var SV = U.rete && U.rete._sv;
-    // 🧩 (saletta-fila) agli amici anche le regole intere (ri: le impostazioni del gioco), per vederle nei riquadri uguali a quelli di chi ospita
-    var riN = ""; if (U.fila && U.R && U.regR) { try { riN = JSON.stringify(U.R.imp) || ""; } catch (e) {} }
+    // 🧩 (saletta-fila) agli amici anche la «foto» delle regole (ri: cosa è scelto, i numeri), per vederle nei riquadri uguali a quelli di chi ospita
+    var riN = ""; if (U.fila && U.R && U.regR && cuore.salFila) { try { var fo = cuore.salFila.foto(U.R.box); riN = fo ? JSON.stringify(fo) : ""; } catch (e) {} }
     if (SV && SV.host && U.regR && (SV.regR !== U.regR || (riN && SV.impR !== riN))) { SV.regR = U.regR; if (riN) SV.impR = riN; SV.rvR = (SV.rvR || 0) + 1; svRiassunto(SV); }
     rigaRegole(U, false);
   }
@@ -444,6 +444,7 @@
     if (cuore.salFila && cuore.salFila.si(g)) cuore.salFila.monta(U2, g, {
       regoleCambiate: function () { var R2 = U2.R, fn = (U2.o && U2.o.onRegole) || (R2 && R2.tavolo && R2.tavolo.onRegole); if (fn && R2) fn(R2.imp); regoleHost(U2, true); },
       firma: function () { return U2.R ? firmaImp(U2.R.imp) : ""; },
+      rimanda: function () { regoleHost(U2, false); },
       haRegole: function () { return !!(U2.R && haRegole(U2.R.box)); },
       opzioni: function () { return opzioniSaletta(); },
       extra: function () { return nodiRegole(U2); },

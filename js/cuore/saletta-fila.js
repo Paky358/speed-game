@@ -56,13 +56,22 @@
     X.box = el("div", { class: "pp-regole" });
     X.reg.appendChild(X.regTit); X.reg.appendChild(X.box);
     X.reg.addEventListener("pointerdown", function () { X.toccate = true; }, true);
+    // chi entra non cambia le regole: nessun tocco (né tasto) arriva alle scelte del gioco; solo «Altre regole» si apre e si chiude
+    if (!U.host) ["click", "input", "change", "keydown", "pointerdown", "pointerup", "touchstart", "touchend", "mousedown", "mouseup"].forEach(function (ev) {
+      X.box.addEventListener(ev, function (e) {
+        var t = e.target;
+        if (!X.box.classList.contains("sf-sola") || !t || !t.closest || t.closest(".pp-altre-t, details > summary")) return;
+        if (!X.boxA || !X.boxA.contains(t)) return;   // (i pezzi del gioco sotto le regole, es. «I nostri ricordi», si toccano)
+        e.stopPropagation(); if (ev === "click" || ev === "keydown") e.preventDefault();
+      }, true);
+    });
     var dopo = C.querySelector(".sl-invito");
     if (dopo) { C.insertBefore(X.gente, dopo.nextSibling); C.insertBefore(X.reg, X.gente.nextSibling); }
     else { C.insertBefore(X.reg, C.firstChild); C.insertBefore(X.gente, X.reg); }
     if (U.extra) C.insertBefore(U.extra, X.reg);   // (le scelte del gioco in saletta, es. le squadre: sotto la fila, prima delle regole)
     // in fondo, per chi entra: la scritta d'attesa
     if (!U.host) { X.attesa = el("p", { class: "sf-attesa", "aria-live": "polite" }); s._piede.insertBefore(X.attesa, s._piede.firstChild); }
-    U.fila = { gente: function () { gente(X); regoleHost(X); }, regole: function (cambiate) { regoleAmici(X, cambiate); } };
+    U.fila = { gente: function () { gente(X); regoleHost(X); if (U.host && X.fatto) X.api.rimanda(); }, regole: function (cambiate) { regoleAmici(X, cambiate); } };
     regoleHost(X);
   }
 
@@ -136,9 +145,9 @@
     X.U.s.classList.toggle("sf-due-file", ordine.length > 6);
     // la scritta d'attesa (chi entra): lo stato del titolo finché non sono dentro, poi «Aspettiamo che Paky cominci»
     if (X.attesa) {
-      var t = U.statoTit && U.statoTit !== "dentro" && U.titolo ? U.titolo.textContent : (U.attesa ? U.attesa.textContent : "");
-      if (!t) t = "Aspettiamo che " + nomeHost(U) + " cominci la partita";
-      if (X.attesa.textContent !== t) X.attesa.textContent = t;
+      var fuori = U.statoTit && U.statoTit !== "dentro" && U.titolo, t1 = fuori ? U.titolo.textContent : "Sei dentro!";
+      var t2 = fuori ? "" : ((U.attesa && U.attesa.textContent) || "Aspetta che " + nomeHost(U) + " cominci la partita");
+      if (X.attesa._t !== t1 + "|" + t2) { X.attesa._t = t1 + "|" + t2; cuore.svuota(X.attesa); X.attesa.appendChild(el("b", { text: t1 })); if (t2) X.attesa.appendChild(document.createTextNode(" " + t2)); }
     }
   }
   // il mio gettone: i colori; quello di un altro, per chi ospita (tenendo premuto o toccando): «Fai uscire»
@@ -188,6 +197,7 @@
         var guarda = function () { clearTimeout(tm); tm = setTimeout(function () { var f = X.api.firma(); if (f !== ultima) { ultima = f; X.api.regoleCambiate(); } }, 220); };
         ["click", "input", "change"].forEach(function (ev) { R.box.addEventListener(ev, guarda, true); });
       }
+      X.api.rimanda();   // (le regole ora sono nei riquadri: agli amici la loro foto)
     }
     // la scelta della saletta («Parti da solo quando tutti sono pronti») in fondo, come un riquadro; poi i pezzi del gioco (es. «I nostri ricordi»)
     var op = X.api.opzioni(); if (op) { op.classList.add("pp-riq"); var sm = op.querySelector("small"); if (sm) sm.textContent = "Per far uscire qualcuno, tocca il suo gettone."; X.box.appendChild(op); }
@@ -204,14 +214,26 @@
     X.chi.textContent = ""; X.chi.appendChild(document.createTextNode("le sceglie ")); X.chi.appendChild(el("b", { text: nomeHost(U) }));
     if (!imp || imp === X.impFatto) { if (!X.boxA && !imp) mostraTesto(X, SV); return; }
     var o; try { o = JSON.parse(imp); } catch (e) { return; }
+    if (!o || typeof o !== "object" || !o.n) return;
+    X.impFatto = imp;
     var prima = {};
     if (X.boxA) [].forEach.call(X.boxA.querySelectorAll(".pp-riq"), function (r) { prima[chiaveRiq(r)] = firmaRiq(r); });
+    // la stessa forma di prima (lo stesso gioco con le stesse persone): si ricopia sopra, senza rifare niente (niente lampeggio)
+    if (X.boxA && X.boxA.querySelectorAll("*").length === o.n) {
+      metti(X.boxA, o);
+      requestAnimationFrame(function () {
+        [].forEach.call(X.boxA.querySelectorAll(".pp-riq"), function (r) { var k = chiaveRiq(r); if (prima[k] != null && prima[k] !== firmaRiq(r)) { r.classList.remove("sf-acceso"); void r.offsetWidth; r.classList.add("sf-acceso"); } });
+      });
+      return;
+    }
+    // le regole del gioco come le disegna lui (le sue di partenza), poi sopra quello che vede chi ospita
     var box = el("div", {}), ok = true;
-    senzaMemoria(function () { try { cuore.faiRegole(X.g, box, o, { el: el, modo: "online", giocatori: ((U.o && U.o.giocatori) || []).map(function (p) { return p.nome; }) }); } catch (e) { ok = false; } });
+    senzaMemoria(function () { try { cuore.faiRegole(X.g, box, {}, { el: el, modo: "online", giocatori: ((U.o && U.o.giocatori) || []).map(function (p) { return p.nome; }) }); } catch (e) { ok = false; } });
     if (!ok) { mostraTesto(X, SV); return; }
     cuore.prepara.regole(box, X.g);
+    metti(box, o);
     var vecchio = X.boxA, alto = X.reg.scrollTop, aperta = vecchio ? !!vecchio.__ppAperta : null;
-    X.boxA = box; X.impFatto = imp;
+    X.boxA = box;
     X.box.classList.add("sf-sola");
     if (X.testo && X.testo.parentNode) X.testo.parentNode.removeChild(X.testo);
     if (vecchio && vecchio.parentNode === X.box) X.box.replaceChild(box, vecchio); else X.box.insertBefore(box, X.box.firstChild);
@@ -226,6 +248,61 @@
       [].forEach.call(box.querySelectorAll(".pp-riq"), function (r) { var k = chiaveRiq(r); if (prima[k] != null && prima[k] !== firmaRiq(r)) r.classList.add("sf-acceso"); });
     });
   }
+  // ---- la «foto» delle regole di chi ospita: per ogni pezzo nell'ordine, se è nascosto, acceso (scelto), premuto, spuntato; le scritte
+  //  corte (i numeri, gli anni, «· 1 cambiata»); i valori di tendine e caselle. Chi entra la ricopia sopra le sue: SOLO testo e classi, mai html.
+  //  Se le forme non sono uguali (es. il gioco ha ridisegnato un pezzo) si ricopia riquadro per riquadro, solo le scelte e i numeri. ----
+  var SCELTE = ".modo-chip, .cat-chip, [aria-pressed], .stepper .valore, input, select";
+  function bit(n) {
+    return (n.hidden ? 1 : 0) | (n.classList.contains("attiva") ? 2 : 0) | (n.getAttribute("aria-pressed") === "true" ? 4 : 0) |
+      (n.checked ? 8 : 0) | (n.disabled ? 16 : 0);
+  }
+  function foto(box) {
+    if (!box || !box.querySelector(".pp-riq")) return null;
+    var tutti = box.querySelectorAll("*"), f = "", t = {}, v = {};
+    for (var i = 0; i < tutti.length; i++) {
+      var n = tutti[i];
+      f += bit(n).toString(32);
+      if (!n.firstElementChild) { var s = n.textContent; if (s && s.length <= 40) t[i] = s; }
+      if ((n.tagName === "INPUT" && n.type !== "checkbox" && n.type !== "radio") || n.tagName === "SELECT") v[i] = String(n.value);
+    }
+    var riq = [].map.call(box.querySelectorAll(".pp-riq"), function (r) {
+      return { h: r.hidden ? 1 : 0, c: [].map.call(r.querySelectorAll(SCELTE), function (n) { return bit(n).toString(32) + (n.classList.contains("valore") ? "=" + n.textContent : (n.tagName === "INPUT" || n.tagName === "SELECT") && n.type !== "checkbox" ? "=" + n.value : ""); }) };
+    });
+    return { n: tutti.length, f: f, t: t, v: v, r: riq };
+  }
+  function bitMetti(n, b) {
+    n.hidden = !!(b & 1);
+    n.classList.toggle("attiva", !!(b & 2));
+    if (n.hasAttribute("aria-pressed")) n.setAttribute("aria-pressed", b & 4 ? "true" : "false");
+    if ("checked" in n && n.tagName === "INPUT") n.checked = !!(b & 8);
+    if ("disabled" in n && (n.tagName === "BUTTON" || n.tagName === "INPUT" || n.tagName === "SELECT")) n.disabled = !!(b & 16);
+  }
+  function metti(box, o) {
+    var tutti = box.querySelectorAll("*");
+    if (tutti.length === o.n && typeof o.f === "string" && o.f.length === o.n) {
+      for (var i = 0; i < tutti.length; i++) {
+        var n = tutti[i];
+        if (n.classList.contains("pp-altre") || n.classList.contains("pp-altre-c")) { n.hidden = !!(parseInt(o.f.charAt(i), 32) & 1); continue; }   // (aperte o chiuse le decide chi guarda)
+        bitMetti(n, parseInt(o.f.charAt(i), 32) || 0);
+        if (o.t && o.t[i] != null && !n.firstElementChild && n.textContent !== String(o.t[i])) n.textContent = String(o.t[i]);
+        if (o.v && o.v[i] != null && "value" in n) n.value = String(o.v[i]);
+      }
+      return;
+    }
+    // (le forme sono diverse) riquadro per riquadro, solo le scelte e i numeri
+    var R = box.querySelectorAll(".pp-riq");
+    (o.r || []).forEach(function (q, i) {
+      var r = R[i]; if (!r || !q) return;
+      r.hidden = !!q.h;
+      var S = r.querySelectorAll(SCELTE); if (S.length !== (q.c || []).length) return;
+      [].forEach.call(S, function (n, j) {
+        var s = String(q.c[j]), k = s.indexOf("="), b = parseInt(k >= 0 ? s.slice(0, k) : s, 32) || 0, val = k >= 0 ? s.slice(k + 1) : null;
+        bitMetti(n, b);
+        if (val != null) { if (n.classList.contains("valore")) n.textContent = val; else if ("value" in n) n.value = val; }
+      });
+    });
+  }
+
   // (chi ospita ha un telefono con l'app di prima, o il gioco non si disegna qui): la riga del riassunto, come prima
   function mostraTesto(X, SV) {
     var tx = SV && SV.regR; if (!tx) return;
@@ -294,11 +371,12 @@
       ".oro .pp-riq.sf-acceso{ animation:sf-luce 1.6s ease-out; }",
       "@keyframes sf-luce{ 0%{ box-shadow:inset 0 0 0 1.5px rgba(255,79,134,.95), 0 0 22px -4px rgba(224,34,90,.8); transform:scale(1.012); } 100%{ box-shadow:inset 0 1px 0 rgba(255,255,255,.07); transform:none; } }",
       // in fondo
-      ".oro .sf-attesa{ margin:0 0 8px; text-align:center; font-size:.86rem; font-weight:600; color:var(--o-tenue); }"
+      ".oro .sf-attesa{ margin:0 0 8px; text-align:center; font-size:.86rem; font-weight:600; line-height:1.3; color:var(--o-tenue); }",
+      ".oro .sf-attesa b{ color:var(--o-testo); font-weight:800; }"
     ].join("\n");
     document.head.appendChild(st);
   }
   function montaConStile(U, g, api) { stile(); monta(U, g, api); }
 
-  cuore.salFila = { si: si, monta: montaConStile };
+  cuore.salFila = { si: si, monta: montaConStile, foto: foto };
 })();

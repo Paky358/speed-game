@@ -7,7 +7,8 @@
 // pp2: i giochi che guardano quanti siete: un gioco finto con una scelta e la stima «In N»: aggiungere e togliere qualcuno NON cancella la
 //      scelta fatta, la stima si rifà (aiuti.alCambioGiocatori, aiuti.giocatori vivo); le regole di partenza senza la memoria del telefono.
 // pp3: online nella Sala (La Patata Bollente): la saletta con la testata e il codice della Sala GRANDE (lo stesso del codice vero), anche
-//      sul telefono dell'amico; la finestra «⚙️ Regole» a tutto schermo coi riquadri e «Altre regole»; una regola cambiata resta contata.
+//      sul telefono dell'amico; (dal 30 dic 2026) la fila dei gettoni e le regole sotto: chi ospita cambia «2 vite», l'amica la vede uguale,
+//      illuminata e non toccabile.
 // pp4: «Contro il Bot» (Tris) con la testata e le regole nei riquadri; con l'interruttore spento (window.__prepara = "no") un gioco torna com'era (La sala di prima).
 // pp5: Indovina il prezzo sullo stesso telefono in 3: formato e durata in vista, le categorie (10 riquadri) in «Altre regole»; «Si può sforare?» (solo col formato «Solo il prezzo»)
 //      sparisce tutto quando il gioco lo nasconde, anche la sua frase, e ricompare cambiando formato.
@@ -183,23 +184,37 @@
     var G = await W.apriTel("Giulia", { x: 200, hash: "sala=" + cod, salaSempre: true, senzaVecchiaSala: true });
     var cg = await W.aspetta(function () { return q(G, ".saletta-schermo.pp .pp-cod"); }, 15000);
     if (!cg || tx(cg) !== cod) no("l'amica non vede il codice nella testata (" + tx(cg) + ")");
-    // la finestra delle regole
-    if (!await W.aspetta(function () { return W.clicca(P, /Regole/, ".sl-regole"); }, 5000)) no("niente «⚙️ Regole»");
-    var F = await W.aspetta(function () { return q(P, ".pp-finestra .pp-regole"); }, 5000);
-    if (!F) no("la finestra delle regole non è quella nuova");
-    var Ar = q(P, ".pp-finestra .pp-altre"); if (!Ar) no("niente «Altre regole» nella finestra");
-    await conto(P, "", "nella finestra");
-    await altre(P, true, ".pp-finestra");
-    chip(P, ".pp-finestra .pp-altre-c", "2").click();
+    // 🧩 (30 dic 2026) le regole stanno nella saletta, sotto la fila dei gettoni: chi ospita le cambia lì, l'amica le vede uguali e non le tocca
+    if (!q(P, ".saletta-schermo.sl-fila")) {
+      // (con la saletta di prima: la finestra «⚙️ Regole»)
+      if (!await W.aspetta(function () { return W.clicca(P, /Regole/, ".sl-regole"); }, 5000)) no("niente «⚙️ Regole»");
+      if (!await W.aspetta(function () { return q(P, ".pp-finestra .pp-regole"); }, 5000)) no("la finestra delle regole non è quella nuova");
+      await altre(P, true, ".pp-finestra");
+      chip(P, ".pp-finestra .pp-altre-c", "2").click();
+      await conto(P, "· 1 cambiata", "due vite");
+      W.clicca(P, /Fatto/, ".pp-finestra button"); await W.dorme(300);
+      return "codice " + cod + " grande (" + fs + " px) per tutti e due, la finestra delle regole (saletta di prima)";
+    }
+    if (q(P, ".sf-reg .pp-regole .pp-riq") == null) no("chi ospita non ha le regole nei riquadri sotto i gettoni");
+    if (!q(P, ".sf-fila .sf-g")) no("niente fila di gettoni");
+    if (!await W.aspetta(function () { return qa(P, ".sf-fila .sf-g").length === 2 && qa(G, ".sf-fila .sf-g").length === 2; }, 8000)) no("nella fila non sono in 2");
+    var corona = q(P, ".sf-fila .sf-g .sf-cor"); if (!corona) no("chi ospita non è segnato");
+    if (!await W.aspetta(function () { return q(G, ".sf-reg .sf-sola .pp-riq"); }, 8000)) no("l'amica non vede le regole nei riquadri");
+    if (P.getComputedStyle(q(G, ".sf-sola .pp-riq")).pointerEvents !== "none") no("l'amica può toccare le regole");
+    if (q(P, ".pp-finestra")) no("si è aperta una finestra");
+    await altre(P, true, ".sf-reg");
+    await conto(P, "", "nella saletta");
+    chip(P, ".sf-reg .pp-altre-c", "2").click();
     await conto(P, "· 1 cambiata", "due vite");
-    W.clicca(P, /Fatto/, ".pp-finestra button"); await W.dorme(300);
-    if (q(P, ".pp-finestra")) no("«Fatto» non chiude la finestra");
-    // (dopo «Fatto» il tasto dice «✅ Fatto» per un secondo e mezzo)
-    if (!await W.aspetta(function () { return W.clicca(P, /Regole/, ".sl-regole"); }, 5000)) no("niente «⚙️ Regole» dopo «Fatto»");
-    if (!await W.aspetta(function () { return q(P, ".pp-finestra .pp-altre"); }, 5000)) no("la finestra non si riapre");
-    await conto(P, "· 1 cambiata", "riaperta");
-    W.clicca(P, /Fatto/, ".pp-finestra button"); await W.dorme(200);
-    return "codice " + cod + " grande (" + fs + " px) per tutti e due, la finestra nuova, «1 cambiata» resta";
+    // l'amica: la stessa scelta accesa, e il riquadro che si illumina
+    var ok = await W.aspetta(function () { var c = chip(G, ".sf-reg .pp-altre-c", "2"); return c && c.classList.contains("attiva"); }, 6000);
+    if (!ok) no("l'amica non vede la regola cambiata («2» non acceso)");
+    var luce = await W.aspetta(function () { return q(G, ".sf-reg .pp-riq.sf-acceso"); }, 3000);
+    if (!luce) no("il riquadro cambiato non si illumina dall'amica");
+    // l'amica tocca un'altra scelta: non cambia niente
+    var c3 = chip(G, ".sf-reg .pp-altre-c", "3"); if (c3) { c3.click(); await W.dorme(400); if (!chip(G, ".sf-reg .pp-altre-c", "2").classList.contains("attiva")) no("l'amica ha cambiato una regola"); }
+    if (!chip(P, ".sf-reg .pp-altre-c", "2").classList.contains("attiva")) no("chi ospita ha perso la scelta");
+    return "codice " + cod + " grande (" + fs + " px) per tutti e due, fila coi gettoni (chi ospita segnato), le regole sotto: «2 vite» arriva all'amica uguale, illuminata e non toccabile";
   } });
 
   COPIONE.aggiungi("pp4", { nome: "Prepariamo la partita: Contro il Bot (Tris) e l'interruttore spento", fai: async function () {
