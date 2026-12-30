@@ -114,3 +114,8 @@ Questo file è della chat che costruisce il modo nel gioco. I dati (le 30 squadr
 - Il «Gol in…» delle nazionali: «in Brasile», «negli Stati Uniti». Il modulo scritto come «4-3-3» nel file si legge come quelli del gioco.
 - Album, pacchetti e trofei fuori, come per Europa.
 - Prove: sl15 (stesso telefono in 3), sl16 (Bot), sl17 (online in 2-3-4 con chi guarda e chi ricarica, IL PAPPONE ospita), sl13 (solo IL PAPPONE vede «Europa» e «Nazionali», gli altri non scaricano niente).
+
+## 30 dic 2026: la riga «Stagione» con le voci nuove
+- Il proprietario dal suo Galaxy (412): «c'è un po' di confusione nelle scritte» («Nazionali» finiva sopra «25-26»).
+- Chi vede Europa e Nazionali ha «Oggi», «Europa» e «Nazionali» su una PRIMA riga loro, gettoni larghi quanto la scritta (stessa misura delle scritte degli anni); sotto gli anni 6 per riga, con la distanza tra le righe di sempre. Il tocco da 46 px viene dall'area di tocco. Per tutti gli altri la riga è identica a prima.
+- Prove: so5 (anche: niente accavallato, scritte intere, 6 per riga, niente vuoto in più), sl18 (le foto a 360, 393, 412, stesso telefono e saletta). Foglio prima/dopo: D:/SG-superlega-gioco-prove/fogli/riga-stagione-360.png, -393, -412.

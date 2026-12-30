@@ -79,7 +79,7 @@
   COPIONE.aggiungi("so5", { nome: "Mini Asta: la fascia con le tre figurine di ogni stagione", fai: async function () { chiuse(false);
     var L = 360, H = 640, w = await apri("Anna", true, "profilo", L, H); await tessera(w); if (!W.clicca(w, /Su questo telefono/, ".modo-grande")) no("manca il modo"); 
     var d = w.document, F = await W.aspetta(function () { return d.querySelector(".pp-regole .as-annata"); }, 15000); if (!F) no("niente fascia");
-    var chip = [].slice.call(d.querySelectorAll(".as-anni > .modo-chip")).filter(function (b) { return !/Europa|Nazionali/.test(b.getAttribute("aria-label") || b.textContent); }); /* (🌍 «Europa» e 🌐 «Nazionali», in prova solo per IL PAPPONE, non sono anni) */ if (chip.length !== 12) no("gli anni sono " + chip.length);
+    var chip = [].slice.call(d.querySelectorAll(".as-anni .modo-chip")).filter(function (b) { return !/Europa|Nazionali/.test(b.getAttribute("aria-label") || b.textContent); }); /* (🌍 «Europa» e 🌐 «Nazionali», in prova solo per IL PAPPONE, non sono anni) */ if (chip.length !== 12) no("gli anni sono " + chip.length);
     F.scrollIntoView({ block: "center" }); await W.dorme(400);
     function src() { var i = F.querySelector("img"); return i && i.complete && i.naturalWidth ? (/asta-stagioni\/(?:stemmi\/)?([^.]+)\./.exec(i.src) || [])[1] : null; }
     if (!await W.aspetta(function () { return src() === "oggi"; }, 8000)) no("su Oggi non ci sono le figurine di oggi: " + src());
@@ -87,6 +87,18 @@
     var minimo = 99;
     chip.forEach(function (b) { var r = b.getBoundingClientRect(), x = (r.left + r.right) / 2, n = 0; for (var y = Math.floor(r.top) - 20; y < r.bottom + 20; y++) { var e = d.elementFromPoint(x, y); if (e && b.contains(e)) n++; } minimo = Math.min(minimo, n); });
     if (minimo < 44) no("un anno prende il dito solo per " + minimo + " px");
+    // 🌍🌐 (30 dic 2026) chi vede Europa e Nazionali: le voci a parole su una riga loro, larghe quanto la scritta, mai accavallate; gli anni sotto, 6 per riga, senza vuoto in più
+    var par = [].slice.call(d.querySelectorAll(".as-anni .as-parole > .modo-chip")), tutte = [].slice.call(d.querySelectorAll(".as-anni .modo-chip"));
+    if (par.length) {
+      if (par.map(function (b) { return b.textContent.trim(); }).join() !== "Oggi,Europa,Nazionali") no("la prima riga dice " + par.map(function (b) { return b.textContent.trim(); }).join());
+      par.forEach(function (b) { var m = b.querySelector(".mt"); if (m.scrollWidth > b.clientWidth + 1) no(b.textContent + ": la scritta è tagliata"); var r = b.getBoundingClientRect(), x = (r.left + r.right) / 2, n = 0; for (var y = Math.floor(r.top) - 20; y < r.bottom + 20; y++) { var e = d.elementFromPoint(x, y); if (e && b.contains(e)) n++; } if (n < 44) no(b.textContent + " prende il dito solo per " + n + " px"); });
+      var R = tutte.map(function (b) { return b.getBoundingClientRect(); });
+      for (var i1 = 0; i1 < R.length; i1++) for (var i2 = i1 + 1; i2 < R.length; i2++) if (R[i1].left < R[i2].right - 1 && R[i2].left < R[i1].right - 1 && R[i1].top < R[i2].bottom - 1 && R[i2].top < R[i1].bottom - 1) no(tutte[i1].textContent + " si accavalla con " + tutte[i2].textContent);
+      var yP = par[0].getBoundingClientRect().bottom, anni = chip.filter(function (b) { return !b.closest(".as-parole"); }), y1 = anni[0].getBoundingClientRect().top, y2 = anni[6].getBoundingClientRect().top;
+      if (anni.slice(0, 6).some(function (b) { return Math.abs(b.getBoundingClientRect().top - y1) > 1; }) || anni.length !== 11) no("gli anni non sono 6 per riga");
+      if (y2 - y1 > 37) no("tra le righe degli anni c'è un vuoto di " + Math.round(y2 - y1 - 36) + " px"); if (y1 < yP) no("gli anni stanno sopra le voci");
+      ["Europa", "Nazionali"].forEach(function (t) { var b = par.filter(function (x) { return x.textContent.trim() === t; })[0], m = b.querySelector(".mt"), fs0 = parseFloat(w.getComputedStyle(m).fontSize), fs1 = parseFloat(w.getComputedStyle(anni[0].querySelector(".mt")).fontSize); if (Math.abs(fs0 - fs1) > 0.5) no(t + ": scritta di " + fs0 + " px, gli anni " + fs1); });
+    }
     var h0 = F.offsetHeight, vuota = 0, altro = [], box = F.closest(".pp-regole");
     var oss = new w.MutationObserver(function (l) { l.forEach(function (m) { if (!F.contains(m.target) && m.target.closest && !m.target.closest(".as-anni")) altro.push(m.target.className); }); if (!F.querySelector("img")) vuota++; }); oss.observe(box, { subtree: true, childList: true, attributes: true, characterData: true });
     var alte = {};
@@ -101,7 +113,7 @@
     var V = w.Image; w = await apri("Rita", true, "profilo", L, H); await tessera(w); await W.dorme(500);
     var VI = w.Image; w.Image = function () { var im = new VI(), ds = Object.getOwnPropertyDescriptor(w.HTMLImageElement.prototype, "src"); Object.defineProperty(im, "src", { set: function (u) { ds.set.call(im, /asta-stagioni\/(stemmi\/)?2018/.test(u) ? "carte/asta-stagioni/non-ce.webp" : u); }, get: function () { return ds.get.call(im); } }); return im; };
     W.clicca(w, /Su questo telefono/, ".modo-grande"); F = await W.aspetta(function () { return w.document.querySelector(".pp-regole .as-annata"); }, 15000); await W.dorme(2500);
-    var c18 = [].filter.call(w.document.querySelectorAll(".as-anni > .modo-chip"), function (b) { return b.textContent === "2018-19"; })[0]; c18.click(); await W.dorme(700);
+    var c18 = [].filter.call(w.document.querySelectorAll(".as-anni .modo-chip"), function (b) { return b.textContent === "2018-19"; })[0]; c18.click(); await W.dorme(700);
     if (F.querySelector("img") || F.querySelector("b").textContent !== "2018-19" || !/Cristiano Ronaldo/.test(F.textContent)) no("senza la foto del 2018-19: «" + F.textContent + "», foto " + !!F.querySelector("img"));
     if ((w.__err || []).length) no(w.__err[0]); chiudi();
     return "12 anni, ognuno prende il dito per almeno " + minimo + " px; fascia alta " + h0 + " px sempre, mai vuota; senza foto restano anno e riga";

@@ -10,6 +10,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 852,
+    data: "30 dicembre 2026",
+    titolo: "👕 Mini Asta: mai più due squadre uguali in campo",
+    descrizione: [
+      "🏠 Chi gioca in casa tiene sempre i suoi colori.",
+      "🧳 Chi è in trasferta cambia maglia quando le due si confondono: la seconda, la terza, o una fatta apposta, sempre coi colori del club nel colletto, nei calzoncini e nella fascia sul petto (il Milan fuori casa in bianco coi dettagli rossi e neri).",
+      "🟨 Anche l’arbitro e i portieri non si confondono mai con le due squadre.",
+      "⚽ La maglietta accanto al risultato e quella girata dopo il gol sono quelle che la squadra ha in campo."
+    ]
+  },
+  {
     v: 851,
     data: "30 dicembre 2026",
     titolo: "⚽ In arrivo nella Mini Asta: i grandi club d'Europa e le Nazionali",
