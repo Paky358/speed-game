@@ -9,7 +9,7 @@
 
 ## Si comincia
 1. Apri **Il Tabellone**, metti i nomi di chi gioca e tocca **Comincia**.
-2. Sulla TV compare un QR grande. Un telefono solo lo inquadra e tocca **Prendi il telecomando**.
+2. Sulla TV compare un QR grande. Un telefono solo lo inquadra e tocca **Prendi il telecomando**. (Se quel telefono non ha mai aperto Revel House, prima chiede «Come ti chiami?»: basta toccare **Gioca**.)
 3. Da qui in poi mouse e tastiera non servono più: si fa tutto da quel telefono.
 
 ## Sul telefono

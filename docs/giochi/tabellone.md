@@ -213,3 +213,6 @@ Il proprietario: «una persona da telefono entra e tira i dadi da telefono, senz
 - Come si avvia la serata: `docs/giochi/tabellone-la-sera-del-31.md`.
 - **Mai provato davvero:** una TV vera, telefoni veri, il suono.
 - **Le immagini di Gemini** (il polpo e 7 sfide: mano, baka, tell, roulette, nomignolo, cartabassa, daltony) mancano: finché non arrivano ci sono il polpo disegnato e le faccine. I testi sono in `D:/SG-tabellone-prove/capodanno/giro5/gemini.md`.
+
+- **PUBBLICATO il 30 dic alle 5:45, nascosto** (salvataggio `a094aa7d`, sito v850 perché senza novità). Controllato su revelhouse.it con due browser separati e nomi finti: gioco aperto, telefono collegato col codice, due tiri dal telefono. Lo script: `D:/SG-tabellone-prove/capodanno/giro6/vero.js`.
+- Gemini: il caricamento della guida nel browser dell app chiede un sì sul computer (il proprietario dormiva): da riprendere quando è al PC.
