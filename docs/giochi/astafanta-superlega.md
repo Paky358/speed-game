@@ -211,3 +211,17 @@ Il proprietario (dal Cervello, 29 dic notte): «la Superlega avrà TUTTE le squa
   Il Trabzonspor (Salah, Onana) è turco e va nel Resto d'Europa. Il primo club da aggiungere, se ne serve uno in più, è il Chicago Fire di Lewandowski.
 - **Il peso dei campionati.** Fuori dall'UEFA non c'è un coefficiente, quindi il livello è una STIMA da verificare: Brasile 0,80, Argentina 0,72, Arabia Saudita 0,62, Stati Uniti 0,60. Anche i gol a partita sono stime. I campionati di Brasile e Stati Uniti sono finiti: per loro valgono i numeri della stagione 2026 e la rosa di oggi.
 - **Prima prova** (8.000 giornate con tutte): Al-Nassr −0,45 e Inter Miami −1,06, tutti e due di livello 3.
+- **Tutti e 6 i club (30 dic, ore 9:40)**, raccolti, controllati e corretti col controllo finale. Le squadre sono 111. Livelli: Flamengo 1 (+0,79), Al-Hilal 2, Al-Qadsiah 2, Al-Nassr 3, Santos 3, Inter Miami 3.
+- **Flamengo nella base: da decidere.** Con la regola del Resto d'Europa il Flamengo, di livello 1, entra nella base. Ma il peso del campionato brasiliano (0,80) è una stima: va deciso col proprietario.
+- **Diógenes (portiere del Santos) è stato tolto.** Risulta disperso in mare dopo un incidente del 29 dicembre e non mi sembrava giusto tenerlo in un gioco.
+
+## 🌍 Il modo «Nazionali» (30 dic 2026)
+- **Il file.** È a parte, `data/fanta-nazionali-2026.js` (`SG_FANTA_STAGIONI["nazionali-2026"]`), e non si mescola mai coi club. Lo crea `D:/SG-superlega/strumenti/genera-nazionali.js`, partendo dalle schede in `D:\SG-superlega\raccolta\nazionali\` (una per nazionale, compito `compiti/nazionale.md`).
+- **I calciatori.** Ogni convocato è lo stesso calciatore del suo club: stessa faccia, stessi numeri di stagione, stessa quotazione. Cambiano la squadra («Donnarumma (Italia)») e il numero di maglia, che è quello in nazionale.
+  - `CLUB` dice il club di ognuno.
+  - `R4` il ruolo classico P/D/C/A.
+  - `NON_TROVATI` i convocati che nei nostri club non ci sono (pochi: Ricci, Kumbedi, Nübel).
+- **Le fasce A/B/C** hanno le stesse proporzioni della Superlega.
+- **La forza per il motore.** Sui club della base si misura come i gol fatti e subiti a partita dipendono dalla quotazione media dei loro 11 migliori (1 P, 4 D, 3 C, 3 A). La stessa riga si applica agli 11 migliori di ogni nazionale.
+- **Rigoristi, punizioni, angoli, modulo, formazione tipo, ct, colori e ranking** sono presi dalla scheda.
+- **Fatte finora:** Italia, Francia, Spagna, Inghilterra, Germania. Le altre 15 arrivano man mano.
