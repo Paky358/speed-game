@@ -1,8 +1,9 @@
 /* =========================================================
-   DATI — le 85 squadre STRANIERE del modo nuovo della Mini Asta: TUTTE le squadre di Premier, Liga, Bundesliga e Ligue 1 2026-27
-   più le 9 del «Resto d'Europa» (Benfica, Porto, Sporting Lisbona, Ajax, PSV, Feyenoord, Galatasaray, Fenerbahçe, Celtic: in fondo al file, aggiunte la notte del 29 dic)
-   (con le 20 di Serie A, che hanno già tutto nel gioco, il gruppo è di 105):
-   stemma, prima maglia, seconda maglia, sigla di 3 lettere e nome corto. 29 dicembre 2026.
+   DATI — le 92 squadre STRANIERE del modo nuovo della Mini Asta: TUTTE le squadre di Premier, Liga, Bundesliga e Ligue 1 2026-27,
+   le 10 del «Resto d'Europa» (Benfica, Porto, Sporting Lisbona, Ajax, PSV, Feyenoord, Galatasaray, Fenerbahçe, Celtic, aggiunte la notte del 29 dic,
+   e il Trabzonspor, aggiunto il 30 dic) e le 6 del «Resto del mondo» (Al-Nassr, Al-Hilal, Inter Miami, Santos, Flamengo, Al-Qadsiah: 30 dic, in fondo al file)
+   (con le 20 di Serie A, che hanno già tutto nel gioco, il gruppo è di 112). Le 20 NAZIONALI sono un modo a parte: data/fanta-nazionali-squadre.js.
+   stemma, prima maglia, seconda maglia, sigla di 3 lettere e nome corto. 29-30 dicembre 2026.
    ⚠️ NON è collegato al gioco: nessuno lo carica. Serve alla chat che mette insieme i dati (data/fanta-superlega-2026.js) e a quella che
    costruisce il modo: le tabelle di `squadre20` hanno la STESSA forma di quelle delle stagioni passate (data/fanta-2017.js), si copiano così.
    Le 20 italiane non ci sono: hanno già tutto nel gioco.
@@ -25,7 +26,7 @@
    Decisioni e dubbi: docs/giochi/astafanta-superlega-stemmi.md
    ========================================================= */
 window.SG_FANTA_SUPERLEGA_SQUADRE = {
-  aggiornate: "29 dicembre 2026",
+  aggiornate: "30 dicembre 2026",
   // i nomi sono ESATTAMENTE quelli che usa il gioco (anche nei nomi dei file degli stemmi)
   ordine: ["Man City", "Liverpool", "Arsenal", "Chelsea", "Man United", "Tottenham", "Newcastle", "Aston Villa", "Brighton", "Leeds",
     "PSG", "Marsiglia", "Monaco", "Lione", "Paris FC", "Rennes",
@@ -799,7 +800,79 @@ window.SG_FANTA_SUPERLEGA_SQUADRE = {
       n2: "righe nere e verde scuro, collo a V",
       c3: ["#f4eedc", "#183f1f", "#183f1f"], num3: "#183f1f",
       m3: { b: "#f4eedc", col: { t: "tondo", c: "#f4eedc", f: "#183f1f" }, pol: [["#c9a646", 0.8], ["#183f1f", 0.8]] },
-      n3: "bianco panna coi bordi oro e verde scuro" }
+      n3: "bianco panna coi bordi oro e verde scuro" },
+    // ---- il Trabzonspor entra nel «Resto d'Europa» (30 dic 2026) ----
+    "Trabzonspor": { lega: "Resto d'Europa", sigla: "TRA", nomi: ["Trabzon", "Trabzonspor"],
+      c1: ["#6a1832", "#8cc4ec"], righe: 1, pant: "#6a1832", calz: "#6a1832", num: "#ffffff",
+      m1: { b: "#6a1832", r: ["#8cc4ec", 12, 12], man: "#6a1832", col: { t: "v", c: "#6a1832", f: "#8cc4ec" }, pol: [["#8cc4ec", 1.2]] },
+      n1: "righe molto larghe bordeaux e azzurre (bordeaux al centro), maniche bordeaux col polsino azzurro",
+      c2: ["#9ccbf0", "#6a1832", "#9ccbf0"], calz2: "#9ccbf0", quale2: "seconda", num2: "#6a1832",
+      m2: { b: "#9ccbf0", col: { t: "v", c: "#6a1832", f: "#f7f7f5" }, pol: [["#6a1832", 1], ["#f7f7f5", 0.5]] },
+      n2: "azzurra, collo a V e polsini bordeaux",
+      c3: ["#141414", "#8cc4ec", "#141414"], num3: "#8cc4ec",
+      m3: { b: "#141414", col: { t: "polo", c: "#141414", f: "#8cc4ec" }, pol: [["#8cc4ec", 1]] },
+      n3: "nera coi dettagli azzurri" },
+    // ---- il «Resto del mondo» (30 dic 2026): i club dove giocano i campioni rimasti fuori dall'Europa ----
+    "Al-Nassr": { lega: "Resto del mondo", sigla: "NAS", nomi: ["Al-Nassr", "Al-Nassr"],
+      c1: ["#ffe000", "#101a44"], pant: "#101a44", calz: "#ffe000", num: "#101a44",
+      m1: { b: "#ffe000", pip: "#101a44", col: { t: "tondo", c: "#101a44", f: "#ffe000" }, pol: [["#101a44", 1.2], ["#ffe000", 0.5], ["#101a44", 0.6]] },
+      n1: "gialla, colletto, polsini e strisce sulle spalle blu scuro, pantaloncini blu scuro",
+      c2: ["#00122c", "#f3e6a0", "#00122c"], calz2: "#00122c", quale2: "seconda", num2: "#f3e6a0",
+      m2: { b: "#00122c", trama: { t: "righine", c: "#2a5a9a" }, pip: "#f3e6a0", col: { t: "tondo", c: "#00122c", f: "#f3e6a0" }, pol: [["#f3e6a0", 0.8]] },
+      n2: "blu notte a righe tono su tono, dettagli giallo pallido",
+      c3: ["#f2f0e9", "#c9a646", "#f2f0e9"], num3: "#c9a646",
+      m3: { b: "#f2f0e9", pip: "#c9a646", col: { t: "tondo", c: "#f2f0e9", f: "#c9a646" }, pol: [["#c9a646", 0.9]] },
+      n3: "bianco sporco coi dettagli oro" },
+    "Al-Hilal": { lega: "Resto del mondo", sigla: "HIL", nomi: ["Al-Hilal", "Al-Hilal"],
+      c1: ["#1447d4", "#f4f4f4"], pant: "#1447d4", calz: "#1447d4",
+      m1: { b: "#1447d4", trama: { t: "diag", c: "#0c2f96" }, col: { t: "tondo", c: "#f7f7f5" }, pol: [["#f7f7f5", 1.6]] },
+      n1: "blu acceso col disegno a onde tono su tono (le dune), colletto e polsini bianchi",
+      c2: ["#f4f4f4", "#6fc7ee", "#f4f4f4"], calz2: "#f4f4f4", quale2: "seconda", num2: "#14213d",
+      m2: { b: "#f8f8f6", trama: { t: "diag", c: "#6fc7ee", c2: "#a9e0f7" }, retro: { trama: 0 }, palo: [["#14213d", 24, 26], ["#14213d", 74, 76]], col: { t: "v", c: "#14213d" } },
+      n2: "bianca col grande vortice azzurro sul davanti, collo a V e fianchi blu scuro; dietro bianca",
+      c3: ["#0a1030", "#8fd3f4", "#0a1030"], num3: "#8fd3f4",
+      m3: { b: "#0a1030", col: { t: "tondo", c: "#0a1030", f: "#8fd3f4" } },
+      n3: "blu notte coi dettagli azzurro chiaro" },
+    "Inter Miami": { lega: "Resto del mondo", sigla: "MIA", nomi: ["Miami", "Inter Miami"],
+      c1: ["#f7b5cd", "#141414"], pant: "#f7b5cd", calz: "#f7b5cd", num: "#17171b",
+      m1: { b: "#f7b5cd", r: ["#f08fb8", 11, 11], man: "#f7b5cd", pip: "#161616", col: { t: "tondo", c: "#161616" }, pol: [["#161616", 0.8]] },
+      n1: "rosa a righe larghe rosa su rosa, colletto, polsini e strisce sulle spalle neri, numero nero",
+      c2: ["#161616", "#f7b5cd", "#161616"], calz2: "#161616", quale2: "seconda", num2: "#f7b5cd",
+      m2: { b: "#161616", pip: "#4a4a4a", col: { t: "polo", c: "#161616" } },
+      n2: "nera col colletto a polo, strisce grigio scuro sulle spalle, scritte rosa",
+      c3: ["#f1eee6", "#f7b5cd", "#f1eee6"], num3: "#17171b",
+      m3: { b: "#f1eee6", trama: { t: "rombi", c: "#dcd6c6" }, col: { t: "tondo", c: "#f1eee6", f: "#f7b5cd" }, pol: [["#f7b5cd", 0.6], ["#39c6c0", 0.6], ["#161616", 0.6]] },
+      n3: "bianco sporco col disegno tono su tono, bordi rosa, turchese e neri" },
+    "Santos": { lega: "Resto del mondo", sigla: "SAN", nomi: ["Santos", "Santos"],
+      c1: ["#f4f4f4", "#141414"], pant: "#f4f4f4", calz: "#f4f4f4",
+      m1: { b: "#f8f8f6", col: { t: "tondo", c: "#e9dcc0", f: "#161616" }, pol: [["#c9a646", 0.6]] },
+      n1: "tutta bianca, colletto beige col filo nero, polsini col filo oro",
+      c2: ["#111111", "#f4f4f4", "#111111"], calz2: "#111111", quale2: "terza", num2: "#ffffff",
+      m2: { b: "#111111", trama: { t: "righine", c: "#3a3a3a" }, pip: "#f7f7f5", col: { t: "polo", c: "#111111", f: "#f7f7f5" } },
+      n2: "tutta nera col colletto a polo dal bordo bianco",
+      c3: ["#f4f4f4", "#141414", "#141414"], num3: "#c9a646",
+      m3: { b: "#f8f8f6", r: ["#111111", 9, 9], man: "righe", col: { t: "polo", c: "#111111", f: "#c9a646" }, pol: [["#111111", 1.4]] },
+      n3: "righe bianche e nere (bianca al centro), colletto a polo nero col filo oro" },
+    "Flamengo": { lega: "Resto del mondo", sigla: "FLA", nomi: ["Flamengo", "Flamengo"],
+      c1: ["#d7141a", "#141414"], righe: 1, pant: "#f4f4f4", calz: "#d7141a", num: "#ffffff",
+      m1: { b: "#161616", oriz: ["#d7141a", 25, 34, 17, 2], retro: { oriz: ["#d7141a", 25, 34, 17, 2] }, man: "#161616", pip: "#d7141a", col: { t: "polo", c: "#161616", f: "#d7141a" } },
+      n1: "fasce larghe nere e rosse per traverso (due rosse, anche dietro), maniche nere, strisce rosse sulle spalle, pantaloncini bianchi",
+      c2: ["#f4f4f4", "#d7141a", "#141414"], calz2: "#f4f4f4", quale2: "seconda", num2: "#17171b",
+      m2: { b: "#f8f8f6", oriz: [["#d7141a", 36, 0, 6.5, 1], ["#161616", 42.5, 0, 6.5, 1]], pip: "#d7141a", col: { t: "tondo", c: "#f8f8f6", f: "#d7141a" }, pol: [["#d7141a", 0.8], ["#161616", 0.8]] },
+      n2: "bianca con la fascia rossa e nera sul petto, strisce rosse sulle spalle, pantaloncini neri",
+      c3: ["#e0202a", "#f4f4f4", "#141414"], num3: "#ffffff",
+      m3: { b: "#e0202a", trama: { t: "diag", c: "#c2141e" }, pip: "#f7f7f5", col: { t: "tondo", c: "#e0202a", f: "#161616" } },
+      n3: "rossa chiara col disegno a onde tono su tono" },
+    "Al-Qadsiah": { lega: "Resto del mondo", sigla: "QAD", nomi: ["Al-Qadsiah", "Al-Qadsiah"],
+      c1: ["#e0141c", "#f6c800"], pant: "#e0141c", calz: "#e0141c", num: "#f6c800",
+      m1: { b: "#e0141c", pip: "#f6c800", col: { t: "tondo", c: "#e0141c", f: "#f6c800" }, pol: [["#f6c800", 1]] },
+      n1: "rossa a tinta unita, strisce sulle spalle e polsini gialli",
+      c2: ["#f4f4f4", "#e0141c", "#f4f4f4"], calz2: "#f4f4f4", quale2: "seconda", num2: "#e0141c",
+      m2: { b: "#f8f8f6", pip: "#e0141c", col: { t: "polo", c: "#e0141c" }, pol: [["#e0141c", 1]] },
+      n2: "bianca, colletto a polo, polsini e strisce sulle spalle rossi",
+      c3: ["#0b1440", "#e0141c", "#0b1440"], num3: "#f6c800",
+      m3: { b: "#0b1440", trama: { t: "fili", c: "#e0141c" }, retro: { trama: 0 }, man: "#e0141c", pip: "#f6c800", col: { t: "v", c: "#0b1440", f: "#f6c800" } },
+      n3: "blu notte a righine rosse sul davanti, maniche rosse, dettagli gialli" }
   };
   Object.keys(D.ALTRE).forEach(function (n) {
     var a = D.ALTRE[n];
@@ -825,7 +898,7 @@ window.SG_FANTA_SUPERLEGA_SQUADRE = {
       "Lazio": "blu notte col colletto a polo e i polsini celesti, come la maglia di casa a colori rovesciati" }
   };
   // l'ordine: lega per lega (prima le 31 del primo giro, poi le altre)
-  var per = ["Inghilterra", "Francia", "Spagna", "Germania", "Resto d'Europa"], tutte = D.ordine;
+  var per = ["Inghilterra", "Francia", "Spagna", "Germania", "Resto d'Europa", "Resto del mondo"], tutte = D.ordine;
   D.ordine = [];
   per.forEach(function (l) { tutte.forEach(function (n) { if (D.LEGHE[n] === l) D.ordine.push(n); }); });
 })(window.SG_FANTA_SUPERLEGA_SQUADRE);

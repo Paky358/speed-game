@@ -58,7 +58,7 @@
   // 🌍 (29 dic 2026, le squadre straniere: data/fanta-superlega-squadre.js) palo = fasce dritte dall'alto in basso [[colore, da x, a x], ...] (la banda al centro del PSG);
   //  diag = il colore della metà in basso a sinistra, tagliata in diagonale (Monaco); sfuma = il colore in cui la maglia sfuma verso l'orlo; retro = { chiave: valore } quello che cambia da dietro;
   //  trama "diag" = strisce spezzate in diagonale (c, c2); oriz può essere una lista di righine di colori diversi; tracolla = fascia in diagonale, chevron = V sul petto (tutte e due solo davanti),
-  //  quarti = maglia a quarti, trama "scacchi". Chi non le ha non cambia.
+  //  quarti = maglia a quarti, trama "scacchi"; (30 dic, le nazionali) croce con 3-5 numeri = spostata di lato, chevron col terzo numero = più giù. Chi non le ha non cambia.
   var DATI = {
     Napoli:     { b: "#2f8fd8", col: { t: "aperto", c: "#3f9ce0", f: "#1d5f9e" }, pol: [["#2276bd", 2.6]] },
     Juventus:   { b: "#f6f4ef", r: ["#1d1d1d", 6.1, 6.1], man: "#f6f4ef", col: { t: "polo", c: "#f6f4ef", f: "#1d1d1d" }, pol: [["#1d1d1d", 1.3]] },
@@ -164,13 +164,16 @@
     if (d.palo) d.palo.forEach(function (f) { s += "<rect x='" + f[1] + "' y='-20' width='" + n1(f[2] - f[1]) + "' height='140' fill='" + f[0] + "'/>"; });   // 🌍 la banda dritta al centro
     if (d.trama) s += "<rect width='100' height='100' fill='url(#" + p + "t)'/>";
     if (d.sfuma) s += "<rect width='100' height='100' fill='url(#" + p + "f)'/>";   // 🌍 sfuma verso l'orlo
-    if (d.croce) s += "<path d='M44.45,0h11.1v35.85H100v10.3H55.55V100h-11.1V46.15H0V35.85h44.45Z' fill='" + d.croce[1] + "'/><path d='M45.2,0h9.6v36.6H100v8.8H54.8V100h-9.6V45.4H0V36.6h45.2Z' fill='" + d.croce[0] + "'/>";
+    if (d.croce && d.croce.length > 2) {   // 🌍 la croce spostata di lato (la Norvegia): [colore, bordo, x del braccio dritto, quanto è larga, quanto è largo il bordo]
+      var kx = d.croce[2], kw = d.croce[3] || 9.6, kb = d.croce[4] || 0.75, kq = function (w, c) { return "<path d='M" + n1(kx - w / 2) + ",0h" + w + "V100h-" + w + "ZM0," + n1(41 - w / 2) + "H100v" + w + "H0Z' fill='" + c + "'/>"; };
+      s += kq(n1(kw + 2 * kb), d.croce[1]) + kq(kw, d.croce[0]);
+    } else if (d.croce) s += "<path d='M44.45,0h11.1v35.85H100v10.3H55.55V100h-11.1V46.15H0V35.85h44.45Z' fill='" + d.croce[1] + "'/><path d='M45.2,0h9.6v36.6H100v8.8H54.8V100h-9.6V45.4H0V36.6h45.2Z' fill='" + d.croce[0] + "'/>";
     if (d.tracolla) d.tracolla.forEach(function (f) {   // 🌍 la fascia in diagonale [[colore, larghezza, spostata di quanto], ...] dalla più larga (il bordo) alla più stretta; tracollaSx = nell'altro verso, tracollaX = tutte e due (la croce a X)
       var tr = f[2] ? " transform='translate(" + f[2] + " 0)'" : "", at = "' fill='none' stroke='" + f[0] + "' stroke-width='" + f[1] + "'" + tr + "/>";
       if (d.tracollaX || !d.tracollaSx) s += "<path d='M80,4L18,96" + at;
       if (d.tracollaX || d.tracollaSx) s += "<path d='M20,4L82,96" + at;
     });
-    if (d.chevron) d.chevron.forEach(function (f) { s += "<path d='M14,27L50,50L86,27' fill='none' stroke='" + f[0] + "' stroke-width='" + f[1] + "' stroke-linejoin='miter'/>"; });   // 🌍 la V sul petto [[colore, larghezza], ...]
+    if (d.chevron) d.chevron.forEach(function (f) { s += "<path d='M14,27L50,50L86,27' fill='none' stroke='" + f[0] + "' stroke-width='" + f[1] + "' stroke-linejoin='miter'" + (f[2] ? " transform='translate(0 " + f[2] + ")'" : "") + "/>"; });   // 🌍 la V sul petto [[colore, larghezza, più giù di quanto], ...]
     if (d.fascia) {   // la fascia sul petto che sventola come una bandiera: sopra verde, sotto arancio, tagliata in diagonale
       var su = "M22,35.9C34,33.2 44,36.4 56,34.2S72,32.2 78,33.2";
       s += "<path d='" + su + "L78,45.9C72,45 64,47.2 56,46.6S34,47.6 22,48.6Z' fill='" + d.fascia[1] + "' stroke='#000' stroke-opacity='.3' stroke-width='.6'/><path d='" + su + "L78,42.4C64,41.6 40,38.6 22,36.7Z' fill='" + d.fascia[0] + "'/>";
