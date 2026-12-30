@@ -226,6 +226,9 @@
   A.biancaSrc = function (colore) {   // la maglia bianca da trasferta, col colletto e i polsini del colore della squadra
     var id = "b" + colore; return CACHE_SRC[id] || (CACHE_SRC[id] = "data:image/svg+xml," + encodeURIComponent(disegna({ b: "#f4f4f4", col: { t: "tondo", c: colore }, pol: [[colore, 2.4]] }, "asb" + String(colore).replace(/\W/g, ""))));
   };
+  A.kitSrc = function (base, colore) {   // 👕 (30 dic 2026) una maglia da trasferta coi suoi colori: il fondo e il colletto e i polsini
+    var id = "k" + base + colore; return CACHE_SRC[id] || (CACHE_SRC[id] = "data:image/svg+xml," + encodeURIComponent(disegna({ b: base, col: { t: "tondo", c: colore }, pol: [[colore, 2.4]] }, "ask" + String(base + colore).replace(/\W/g, ""))));
+  };
   A.magliaSrc = function (squadra) {   // pronta per <img src> o background-image: url("...")
     var id = chiave(squadra);
     return CACHE_SRC[id] || (CACHE_SRC[id] = "data:image/svg+xml," + encodeURIComponent(A.maglia(squadra)));

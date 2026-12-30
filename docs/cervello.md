@@ -291,6 +291,7 @@ Grandezza: 🟢 piccola · 🟡 media · 🔴 grande.
 ## 5. 🗒️ Diario delle chat
 
 Una riga per ogni lavoro finito, salvato o pubblicato. **La più recente in cima.** Formato: `data ora · chat · salvato / PUBBLICATO · cosa (novità vN) · salvataggio`.
+- 30 dic 2026 ~13:33 · 🌍 Grandi d'Europa (dal Cervello) · PUBBLICATO · Mini Asta Europa e Nazionali (in prova, solo IL PAPPONE): REGOLA FISSA «chi sta in casa ha la priorità sui colori», chi è fuori cambia maglia (seconda, terza, bianca/scura/a colori), arbitro e portieri mai confusi; seconde e terze vere delle italiane; per la Serie A pronta ma SPENTA (foglio maglie-serie-a-a-parte); niente novità · superlega-gioco
 - 30 dic 2026 ~13:04 · 🌍 Grandi d'Europa (dal Cervello) · PUBBLICATO · Mini Asta (in prova, solo IL PAPPONE): nella riga «Stagione» Oggi, Europa e Nazionali su una riga loro sopra gli anni, niente scritte accavallate; per tutti gli altri la riga non cambia; niente novità · superlega-gioco
 - 30 dic 2026 ~12:03 · 🌍 Grandi d'Europa (dal Cervello) · PUBBLICATO · Mini Asta Europa e Nazionali (in prova, solo IL PAPPONE): unita la pulizia dei dati (scritte sulle maglie verificate, Kubo, Tangvik e Møller Wolfe nelle Nazionali); niente novità · superlega-gioco
 - 30 dic 2026 ~11:19 · 🌍 Grandi d'Europa (dal Cervello) · PUBBLICATO · Mini Asta: il modo «Nazionali» IN PROVA solo per IL PAPPONE (le 20 nazionali fisse, una giornata come in campionato; dati scaricati solo scegliendolo; niente novità; album e trofei fuori); Europa con 111 club · superlega-gioco
