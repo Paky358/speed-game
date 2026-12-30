@@ -168,7 +168,7 @@ window.SG_FANTA_TRASFERTA = {
   function daTabelle(G, gruppo) {
     if (!G) return; var T = G.squadre20;
     G.ordine.concat(G.riserve || []).forEach(function (q) {
-      var v2 = T.quale2[q] === "terza", due = { c: T.colori2[q], calz: T.calz2[q], num: T.numero2[q] || null, m: T.maglie2[q], n: (G.ALTRE && G.ALTRE[q] && G.ALTRE[q].n2) || "" },
+      var v2 = T.quale2[q] === "terza", due = { c: T.colori2[q], calz: T.calz2[q], num: T.numero2[q] || null, m: T.maglie2[q], n: (G.ALTRE && G.ALTRE[q] && G.ALTRE[q].n2) || (G.note2 && G.note2[q]) || "" },
         tre = T.maglie3[q] ? { c: T.colori3[q], calz: (T.calz3 && T.calz3[q]) || T.colori3[q][2] || T.colori3[q][0], num: T.numero3[q] || null, m: T.maglie3[q], n: (G.ALTRE && G.ALTRE[q] && G.ALTRE[q].n3) || (G.note3 && G.note3[q]) || "" } : null;
       metti(q, gruppo, T.colori[q], v2 ? tre : due, v2 ? due : tre, T.righe[q]);   // dove il gioco usa la terza come maglia di trasferta, qui tornano al loro posto vero
     });
@@ -178,4 +178,18 @@ window.SG_FANTA_TRASFERTA = {
   Object.keys(D.ITALIANE).forEach(function (q) { var I = D.ITALIANE[q]; metti(q, "club", D.PRIME_ITA[q], I.seconda, I.terza, D.RIGHE_ITA[q]); });
   daTabelle(window.SG_FANTA_SUPERLEGA_SQUADRE, "club");
   daTabelle(window.SG_FANTA_NAZIONALI_SQUADRE, "nazionali");
+  // ---- una PROPOSTA di scelta (la regola vera la scrive la chat del gioco): che maglia mette «fuori» in casa di «casa»? ----
+  // "prima" se le due prime non si confondono; se no, tra le maglie che non si confondono con chi è in casa (se è a righe: con nessuno dei due colori,
+  // quando si può) una divisa VERA, la più lontana dal colore di casa; se di vere non ce ne sono, la prima riserva dell'ordine.
+  D.scegli = function (casa, fuori) {
+    var C = D.squadre[casa], F = D.squadre[fuori]; if (!C || !F) return "prima";
+    if (!D.vicini(C.prima[0], F.prima[0])) return "prima";
+    var due = C.righe && C.prima[1];
+    function va(k, tutti) { var c = F[k].c[0]; return !D.vicini(C.prima[0], c) && !(tutti && due && D.vicini(C.prima[1], c)); }
+    var l = F.ordine.filter(function (k) { return va(k, 1); }); if (!l.length) l = F.ordine.filter(function (k) { return va(k, 0); });
+    if (!l.length) return F.ordine[0] || "prima";
+    var vere = l.filter(function (k) { return F[k].vera && !F[k].anonima && !F[k].simile; });
+    if (!vere.length) return l[0];
+    return vere.sort(function (x, y) { return dist(C.prima[0], F[y].c[0]) - dist(C.prima[0], F[x].c[0]); })[0];
+  };
 })(window.SG_FANTA_TRASFERTA);

@@ -910,6 +910,62 @@ window.SG_FANTA_SUPERLEGA_SQUADRE = {
       m: { b: "#b9c3cc", spalla: "#111111", palo: [["#2b5fb8", 22.8, 26.4], ["#2b5fb8", 73.6, 77.2]], col: { t: "tondo", c: "#2b5fb8" }, pol: [["#2b5fb8", 2]] } }
   };
   T.calz3 = {}; D.note3 = {};
+  // le seconde maglie delle prime 31 dette a parole (le stesse dei commenti nelle tabelle in alto), per chi le vuole leggere dal file delle maglie di trasferta
+  D.note2 = {
+    "Man City": "nera e oro (le api di Manchester)",
+    "Liverpool": "bianca coi filetti rossi",
+    "Arsenal": "blu notte col disegno giallo spento, filetti gialli e rossi",
+    "Chelsea": "(la terza) bianca a righine rosse sottili, polsini blu",
+    "Man United": "tutta blu reale, collo a V col bordo rosso, strisce rosse sulle spalle",
+    "Tottenham": "blu notte con le strisce spezzate rosa e arancio in diagonale, maniche blu",
+    "Newcastle": "(la terza) lilla, filetti viola scuro",
+    "Aston Villa": "(la terza) celeste, collo e polsini bordeaux",
+    "Brighton": "bianca a righine blu sottili, collo blu",
+    "Leeds": "gialla, collo a V e polsini blu notte",
+    "PSG": "bianca con la banda larga rossa che sfuma nel blu, collo a V e polsini blu notte; dietro bianca",
+    "Marsiglia": "blu mare scuro col disegno azzurro (le onde vere rese coi rombi), polsini azzurri alti; dietro liscia",
+    "Monaco": "(la terza) verde menta a righe color panna; dietro liscia",
+    "Lione": "rosso lampone a righine tono su tono, polsini alti e filo sulle spalle bordeaux",
+    "Paris FC": "celeste, colletto a polo e polsini blu notte",
+    "Rennes": "bianca con la croce nera, collo a V e polsini neri; dietro tutta bianca",
+    "Real Madrid": "verde scurissimo, bordi chiari",
+    "Barcellona": "(la terza) turchese metà scura e metà chiara; dietro tutta chiara",
+    "Atlético Madrid": "(la terza) grigio chiaro a righe rosse e blu per traverso",
+    "Athletic Bilbao": "(la terza) celeste con le linee bianche in diagonale",
+    "Villarreal": "grigio chiaro con le maniche azzurre, filetti gialli",
+    "Betis": "bianca coi bordi verdi, come la bianca delle italiane: la seconda vera (verde scuro) sparisce sul prato, la terza (blu e nera) si confonde con le nerazzurre",
+    "Siviglia": "rossa, colletto a polo e polsini neri, strisce bianche sulle spalle",
+    "Real Sociedad": "(la terza) rosso cremisi, profili bianchi e verdi",
+    "Bayern": "bianca, colletto a polo blu, bordi blu e rossi",
+    "Borussia Dortmund": "nera col disegno grigio, colletto bianco",
+    "Bayer Leverkusen": "grigio-azzurro chiarissimo, maniche azzurro-blu",
+    "Lipsia": "rossa col disegno, collo tondo e polsini blu scuro e gialli",
+    "Eintracht Francoforte": "bianca, collo a V col bordo nero, strisce nere sulle spalle",
+    "Friburgo": "bianca a righine rosse sottili",
+    "Augusta": "verde petrolio, filetti oro"
+  };
+  var NOTE3 = {   // le terze che c'erano già, dette a parole
+    "Liverpool": "(la terza) nera col disegno granata, strisce argento sulle spalle",
+    "Chelsea": "nera, bordi giallo oro",
+    "Newcastle": "blu notte, bordi celesti",
+    "Aston Villa": "nera a zigzag tono su tono, oro",
+    "Brighton": "(la terza) verde petrolio, bordi turchesi",
+    "Leeds": "(la terza) grigio carbone, strisce argento",
+    "PSG": "(la terza) nera con la banda stretta rossa e verde",
+    "Monaco": "vinaccia, colletto a polo, scritte oro",
+    "Paris FC": "(la terza) crema, collo a V blu e rosso scuro",
+    "Rennes": "(la terza) rosa, collo e polsini neri",
+    "Barcellona": "nera che sfuma nel viola",
+    "Atlético Madrid": "nera, profili giallo acceso",
+    "Athletic Bilbao": "nera, bordi rossi e bianchi",
+    "Betis": "(la terza) righe blu elettrico e nere, filetti verde acceso",
+    "Siviglia": "(la terza) nera, bordi rosa salmone e lilla",
+    "Real Sociedad": "(la seconda) nera, filetti bianchi",
+    "Bayern": "(la terza) blu-viola scuro a pennellate rosa, bordi rosso-arancio",
+    "Friburgo": "(la terza) nera che sfuma nel bordeaux",
+    "Augusta": "(la terza) granata, colletto e polsini verde scuro"
+  };
+  Object.keys(NOTE3).forEach(function (n) { D.note3[n] = NOTE3[n]; });
   Object.keys(TERZE).forEach(function (n) { var a = TERZE[n]; T.maglie3[n] = a.m; T.colori3[n] = a.c; T.calz3[n] = a.calz; T.numero3[n] = a.num; D.note3[n] = a.n; });
   // ---- le maglie SCURE IN PIÙ di Parma e Lazio (29 dic 2026, il sì del proprietario dal Cervello): SOLO per il modo nuovo ----
   // Nel gioco di oggi le italiane in trasferta mettono il bianco, e così resta (le maglie di oggi non cambiano). Nel modo nuovo Parma (bianca) e Lazio
