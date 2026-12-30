@@ -1248,8 +1248,10 @@
       var G = await W.apriTel("Giulia", { hash: "gioco=timeline&stanza=" + C, x: 185 });
       var L = await W.apriTel("Luca", { hash: "gioco=timeline&stanza=" + C, x: 370 });
       if (!await W.aspetta(function () { return (vm(C).giocatori || []).length === 3 && dentro(G) && dentro(L); }, 8000)) no("non sono entrati in 3");
-      if (!W.clicca(P, /Regole|⚙️/)) no("l'host non ha il ⚙️");
-      var chk = await W.aspetta(function () { return P.document.querySelector(".sl-velo .sl-interruttore input"); }, 2000);
+      // (30 dic 2026: nella saletta coi gettoni piccoli la scelta sta sotto le regole, senza ⚙️)
+      var fila = P.document.querySelector(".saletta-schermo.sl-fila");
+      if (!fila && !W.clicca(P, /Regole|⚙️/)) no("l'host non ha il ⚙️");
+      var chk = await W.aspetta(function () { return P.document.querySelector(fila ? ".sf-reg .sl-interruttore input" : ".sl-velo .sl-interruttore input"); }, 2000);
       if (!chk) no("nel ⚙️ non c'è «Parti da solo quando tutti sono pronti»");
       chk.click(); W.clicca(P, /Fatto/);
       await W.aspetta(function () { return W.clicca(G, /Sono pronto/); }, 3000);
