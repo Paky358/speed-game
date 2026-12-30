@@ -60,6 +60,7 @@
   pezzo("asta-2024", "data/fanta-2024.js data/album-2024.js");   // 📅 la Serie A 2024-25 (solo se si sceglie quella stagione)
   pezzo("asta-2025", "data/fanta-2025.js data/album-2025.js");   // 📅 la Serie A 2025-26 (solo se si sceglie quella stagione)
   pezzo("asta-superlega", "data/fanta-superlega-2026.js data/fanta-superlega-squadre.js");   // 🌍 le Grandi d'Europa (nome provvisorio) della Mini Asta: solo se si sceglie quel modo (il file lo fa la chat dei dati, ramo superlega)
+  pezzo("asta-nazionali", "data/fanta-nazionali-2026.js data/fanta-nazionali-squadre.js");   // 🌐 le 20 nazionali della Mini Asta (in prova, solo IL PAPPONE): si scarica solo scegliendo «Nazionali»
   pezzo("nomicose", "data/ncc-categorie.js js/games/nomicoseecitta.js", "studio");
 
   pezzo("impostore", "data/impostore-parole.js js/games/impostore.js");

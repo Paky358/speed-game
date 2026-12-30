@@ -2981,11 +2981,11 @@
       imp = imp || {};
       // (ripasso del 12 nov 2026: la saletta taglia oltre 90 lettere, e si perdeva proprio quello che cambia da una sera all'altra: niente nome del gioco, prima le scelte)
       if ((imp.formato || f) === "fanta") {
-        var rf = [stagioneDi(imp) ? (eSL(stagioneDi(imp)) ? "🌍 " + SL.nome : "🕰️ Serie A " + stagioneDi(imp)) : "", "⚽ " + FANTA_BUDGET + " crediti",
+        var rf = [stagioneDi(imp) ? (eSL(stagioneDi(imp)) ? slInfo(stagioneDi(imp)).icona + " " + slInfo(stagioneDi(imp)).nome : "🕰️ Serie A " + stagioneDi(imp)) : "", "⚽ " + FANTA_BUDGET + " crediti",
  "rosa da 5", imp.compra === "buste" ? "✉️ tutta a buste" : imp.compra === "big" ? "✉️ buste per i big" : "",
           imp.giornata === false ? "💎 vince la rosa più forte" : giornateDi(imp) === 3 ? "🏆 3 giornate" : "⚽ 1 giornata", imp.giornata !== false && vsDi(imp) ? "🆚 avversari già all'asta" : "", imp.ovrAsta ? "⭐ overall all'asta" : "", imp.scambi === false ? "🔒 niente scambi" : ""].filter(Boolean);
         // (la saletta taglia oltre 90 caratteri: se non ci sta, prima via «rosa da 5», poi le scritte più corte)
-        var corte = [["rosa da 5", ""], eSL(stagioneDi(imp)) ? ["🌍 " + SL.nome, "🌍 " + SL.corto] : ["🕰️ Serie A " + stagioneDi(imp), "🕰️ " + stagioneDi(imp)],
+        var corte = [["rosa da 5", ""], eSL(stagioneDi(imp)) ? [slInfo(stagioneDi(imp)).icona + " " + slInfo(stagioneDi(imp)).nome, slInfo(stagioneDi(imp)).icona + " " + slInfo(stagioneDi(imp)).corto] : ["🕰️ Serie A " + stagioneDi(imp), "🕰️ " + stagioneDi(imp)],
  ["🆚 avversari già all'asta", "🆚 avversari noti"], ["✉️ buste per i big", "✉️ big a busta"], ["⭐ overall all'asta", "⭐ overall visibile"]], rr = rf.join(" · ");
         for (var ci = 0; rr.length > 90 && ci < corte.length; ci++) { rf = rf.map(function (x) { return x === corte[ci][0] ? corte[ci][1] : x; }).filter(Boolean); rr = rf.join(" · "); }
         return rr;
@@ -3121,10 +3121,17 @@
       function slMostra(v) {
         if (!slB) return; if (slB.hidden !== !eSL(v)) slB.hidden = !eSL(v); if (!eSL(v)) return;
         if (!dove.slSeme) dove.slSeme = slSeme();
-        var tok = ++slTok, seme = dove.slSeme;
-        if (!slB.firstChild) slB.appendChild(el("div", { class: "eu-attesa", text: "⏳ Arrivano le squadre…" }));
-        caricaStagione(SL.id, function (ok) {
+        var tok = ++slTok, seme = dove.slSeme; SL_QUALE = v;
+        if (eNZ(v) || !slB.firstChild) { svuotaNodo(slB); slB.appendChild(el("div", { class: "eu-attesa", text: eNZ(v) ? "⏳ Arrivano le nazionali…" : "⏳ Arrivano le squadre…" })); }
+        caricaStagione(v, function (ok) {
           if (tok !== slTok) return;
+          if (eNZ(v)) {   // 🌐 (le nazionali: sempre tutte e 20, niente ✕ né pesca; toccando la griglia i nomi)
+            var nz = ok ? slTutte(datiStagione(v)) : null; svuotaNodo(slB);
+            if (!nz) { slB.appendChild(el("div", { class: "eu-attesa", text: "📶 Le nazionali non arrivano: controlla la rete" })); return; }
+            var gN = slElenco(el, nz, null); gN.onclick = function () { slFoglio(el, nz, slB); };
+            slB.appendChild(el("div", { class: "eu-dice" }, [ el("span", { text: "Le " + nz.length + " nazionali, tutte in campo" }) ])); slB.appendChild(gN); return;
+          }
+          if (dove.slScelte && dove.slScelte.some(function (q) { return slTutte(datiStagione(v)).indexOf(q) < 0; })) dove.slScelte = null;
           if (dove.slScelte === undefined) dove.slScelte = slScelteRicordate();   // 💾 (le squadre scelte a mano restano anche dopo una ricarica dell'app)
           if (dove.slScelte && !slSceltaOk(dove.slScelte)) dove.slScelte = null;
           slRicordaScelte(dove.slScelte);
@@ -3139,8 +3146,8 @@
         });
       }
       function scegliStagione(v) { dove.stagione = v; STAG_IMP = v; Object.keys(bS).forEach(function (k) { bS[k].className = "modo-chip" + ((k === "oggi" ? null : k) === v ? " attiva" : ""); }); if (fascia) { fascia.box.style.display = eSL(v) ? "none" : ""; if (!eSL(v)) fascia.mostra(v || "oggi"); } slMostra(v); if (v) caricaStagione(v); }
-      ["oggi"].concat(slB ? [SL.id] : [], ELENCO_STAGIONI.slice().sort().reverse()).forEach(function (s) {   // (Oggi, poi le stagioni dalla più recente; sul tasto si vede «18-19», l'anno intero è nella fascia)
-        bS[s] = el("button", { class: "modo-chip", type: "button", "aria-label": s === "oggi" ? "Oggi" : eSL(s) ? SL.nome : "Stagione " + s, onclick: function () { scegliStagione(s === "oggi" ? null : s); } }, [ el("div", { class: "mt" }, s === "oggi" ? ["Oggi"] : eSL(s) ? [SL.corto] : [el("i", { text: s.slice(0, 2) }), s.slice(2)]) ]);
+      ["oggi"].concat(slB ? [SL.id, NZ.id] : [], ELENCO_STAGIONI.slice().sort().reverse()).forEach(function (s) {   // (Oggi, poi le stagioni dalla più recente; sul tasto si vede «18-19», l'anno intero è nella fascia)
+        bS[s] = el("button", { class: "modo-chip", type: "button", "aria-label": s === "oggi" ? "Oggi" : eSL(s) ? slInfo(s).nome : "Stagione " + s, onclick: function () { scegliStagione(s === "oggi" ? null : s); } }, [ el("div", { class: "mt" }, s === "oggi" ? ["Oggi"] : eSL(s) ? [slInfo(s).corto] : [el("i", { text: s.slice(0, 2) }), s.slice(2)]) ]);
       });
       if (fascia) {   // (🔓 dal 27 dic 2026 per tutti: ANNI_A_TUTTI)
         wrapFanta.appendChild(titolino(el, "📅", "Stagione"));
@@ -3716,7 +3723,7 @@
   function stagioneNuova(im) { if (!soloOggi()) return stagioneDi(im); if (im) im.stagione = null; return null; }   // (corregge anche le regole: così la riga in saletta dice il vero)
   function stagioneProva() { try { return (window.top && window.top.__SG_STAGIONE_PROVA) || null; } catch (e) { return null; } }
 
-  function datiStagione(id) { var S = id ? ((window.SG_FANTA_STAGIONI || {})[id] || null) : null; if (S && !S.__slSq && eSL(id)) slSquadre(S); return S; }
+  function datiStagione(id) { var S = id ? ((window.SG_FANTA_STAGIONI || {})[id] || null) : null; if (S && !S.__slSq && eSL(id)) { S.__sid = id; slSquadre(S); } return S; }
   // 🌍 LE MAGLIE, LE SIGLE E I NOMI DELLE STRANIERE (29 dic 2026, data/fanta-superlega-squadre.js della chat degli stemmi: vince sul file dei dati).
   //  Prima e seconda maglia (colori2, maglie2: «<Squadra>|2»), l'altra divisa (colori3), le sigle (Friburgo SCF: FRI si confondeva con FRO del Frosinone)
   var SL_SIGLE_NOSTRE = { Friburgo: "SCF" };
@@ -3742,7 +3749,7 @@
     return Y;
   }
   function slSquadre(S) {
-    var X = window.SG_FANTA_SUPERLEGA_SQUADRE; S.__slSq = X ? 1 : 0; if (!X) return;
+    var X = eNZ(S.__sid) ? window.SG_FANTA_NAZIONALI_SQUADRE : window.SG_FANTA_SUPERLEGA_SQUADRE; S.__slSq = X ? 1 : 0; if (!X) return;
     X = slNomiUguali(S, X);
     var T = S.squadre20 = S.squadre20 || {}, Y = X.squadre20 || {}, tutte = X.ordine || Object.keys(X.SIGLE || {});
     Object.keys(Y).forEach(function (k) { var o = T[k] = T[k] || {}; if (typeof Y[k] !== "object" || !Y[k]) return; tutte.forEach(function (q) { if (Y[k][q] === undefined) delete o[q]; else o[q] = Y[k][q]; }); });
@@ -3750,7 +3757,17 @@
     [[mg, nu, ""], [T.maglie2, T.numero2, "|2"], [T.maglie3, T.numero3, "|3"]].forEach(function (z) { Object.keys(z[0] || {}).forEach(function (q) { T.maglie[q + z[2]] = z[0][q]; if (z[1] && z[1][q] != null) T.numero[q + z[2]] = z[1][q]; }); });
     var sg = S.SIGLE = S.SIGLE || {}; [X.SIGLE || {}, SL_SIGLE_NOSTRE].forEach(function (o) { Object.keys(o).forEach(function (q) { sg[q] = o[q]; }); });
     var lg = S.LEGHE = S.LEGHE || {}; Object.keys(X.LEGHE || {}).forEach(function (q) { lg[q] = X.LEGHE[q]; });
-    var sd = T.stadi || {}; Object.keys(sd).forEach(function (q) { sd[q] = slArticolo(sd[q]); });
+    var sd = T.stadi = T.stadi || {}; Object.keys(sd).forEach(function (q) { sd[q] = slArticolo(sd[q]); });
+    if (eNZ(S.__sid)) slTutte(S).forEach(function (q) { if (!sd[q]) sd[q] = (q === "Stati Uniti" ? "negli " : "in ") + q; });
+    var AL = S.allenatori || {}; Object.keys(AL).forEach(function (q) { if (AL[q] && !AL[q].n && AL[q].nome) AL[q].n = AL[q].nome; });   // (il mister: il gioco legge «n»)
+    var SQ = S.SQUADRE && S.SQUADRE.squadre; if (SQ) {
+      Object.keys(SQ).forEach(function (q) { ["punizioni", "angoli"].forEach(function (k) { if (SQ[q][k] instanceof Array) SQ[q][k] = SQ[q][k].filter(function (n) { return n && !/verificar/i.test(n); }); }); });   // (mai «da verificare» come nome)
+      if (!S.SQUADRE.media) { var gf = 0, gs = 0, n0 = 0; Object.keys(SQ).forEach(function (q) { if (typeof SQ[q].gf === "number") { gf += SQ[q].gf; gs += SQ[q].gs || 0; n0++; } }); if (n0) S.SQUADRE.media = { gf: +(gf / n0).toFixed(2), gs: +(gs / n0).toFixed(2) }; }
+    }
+    var MO = S.MODULI && S.MODULI.squadre; if (MO) Object.keys(MO).forEach(function (q) {   // (il modulo scritto solo come «4-2-3-1»: nella forma del gioco [modulo, difensori, centrocampisti, attaccanti])
+      if (typeof MO[q] !== "string") return; var n = MO[q].split("-").map(Number); if (n.length < 3 || n.some(isNaN)) { delete MO[q]; return; }
+      MO[q] = [MO[q], n[0], n.slice(1, -1).reduce(function (a, b) { return a + b; }, 0), n[n.length - 1]];
+    });   // 🌐 (le nazionali non hanno uno stadio: «Gol in Brasile», «negli Stati Uniti»)
     var nl = S.NOMI_LUNGHI = S.NOMI_LUNGHI || {}; Object.keys(X.NOMI || {}).forEach(function (q) { var n = X.NOMI[q] && X.NOMI[q][1]; if (n && n !== q) nl[q] = n; });
   }
   // 👕 IN TRASFERTA (solo Grandi d'Europa; la Serie A di sempre resta «in bianco quando i primi colori si confondono»). Chi è fuori cambia quando la sua
@@ -3795,7 +3812,7 @@
     });
   }
   function nomeStagione(id) { return id && STAGIONI[id] ? STAGIONI[id].nome : ""; }
-  function arrivaStag(id, no) { return eSL(id) ? (no ? "Le squadre di " + SL.nome + " non arrivano" : "Arrivano le squadre di " + SL.nome) : no ? "La " + nomeStagione(id) + " non arriva" : "Arriva la " + nomeStagione(id); }   // 🌍 (mai «la Grandi d'Europa»)
+  function arrivaStag(id, no) { return eNZ(id) ? (no ? "Le nazionali non arrivano" : "Arrivano le nazionali") : eSL(id) ? (no ? "Le squadre di " + SL.nome + " non arrivano" : "Arrivano le squadre di " + SL.nome) : no ? "La " + nomeStagione(id) + " non arriva" : "Arriva la " + nomeStagione(id); }   // 🌍 (mai «la Grandi d'Europa»)
   function tabelleSquadre() {   // (le tabelle delle squadre che una stagione può cambiare: copia di quelle di oggi la prima volta)
     return { colori: COLORI_SQUADRE, righe: RIGHE_SQ, pant: PANT_SQ, calz: CALZ_SQ, stadi: STADI, stadiComuni: STADI_COMUNI, derby: DERBY, neve: NEVE_SQ, pioggia: PIOGGIA_SQ, nebbia: NEBBIA_SQ };
   }
@@ -3816,7 +3833,7 @@
 
     // (i conti già fatti con i dati di prima)
     ROSE_SA = null; OVR.scala = null; OVR_SQ = {}; XI_SQ = {}; REP_SQ = {}; REP_MED = null; FIG_URL = {}; FIG_CACHE = {}; BUSTI_URL = {}; TESTE_CACHE = {}; TESTE_N = 0; TESTE_ULT = {}; COPPIE_ORA = null;
-    STAG_ATT = id; SL_K = eSL(id) ? S.__slK : null;
+    STAG_ATT = id; SL_K = eSL(id) ? S.__slK : null; if (eSL(id)) SL_QUALE = id;
     if (!id && CITTA_CARTE) { try { cittaCarta("Napoli"); } catch (e) {} }   // 🏙️ (la stagione di oggi: le città dietro le carte cominciano ad arrivare subito, così la prima carta le ha già)
     preparaStemmi();   // 🛡️
   }
@@ -3846,8 +3863,17 @@
   function slVede() { return slOn() || (SL_PROVA && eIlProprietario()); }
   function slAccetta() { return slOn() || SL_PROVA; }
   function slOn() { if (SUPERLEGA) return true; try { return !!(window.__superlega || (window.top && window.top.__superlega)); } catch (e) { return !!window.__superlega; } }
-  function eSL(id) { return id === SL.id; }
-  STAGIONI[SL.id] = { pezzo: SL.pezzo, nome: SL.nome, corto: SL.corto, sl: true };   // (fuori da ELENCO_STAGIONI: album, schede e «Trova la partita» non la vedono)
+  // 🌐 IL MODO «NAZIONALI» (30 dic 2026, il proprietario: «le nazionali sono chiaramente a parte e mettiamo 20 nazionali che si sfidano nella stessa
+  //  giornata come fossero squadre di campionato»). Lo stesso motore di Grandi d'Europa (eSL), con le 20 nazionali sempre tutte (niente pesca, niente ✕,
+  //  niente elenco: eNZ), un file a parte (data/fanta-nazionali-2026.js e le maglie in data/fanta-nazionali-squadre.js), mai mescolato coi club.
+  //  In prova come Europa: il tasto lo vede solo IL PAPPONE (slVede)
+  var NZ = { id: "nazionali-2026", pezzo: "asta-nazionali", nome: "Nazionali", corto: "Nazionali", icona: "🌐" };
+  SL.icona = "🌍";
+  function eNZ(id) { return id === NZ.id; }
+  function eSL(id) { return id === SL.id || id === NZ.id; }
+  function slInfo(id) { return eNZ(id) ? NZ : SL; }
+  STAGIONI[SL.id] = { pezzo: SL.pezzo, nome: SL.nome, corto: SL.corto, sl: true };
+  STAGIONI[NZ.id] = { pezzo: NZ.pezzo, nome: NZ.nome, corto: NZ.corto, sl: true };   // (fuori da ELENCO_STAGIONI: album, schede e «Trova la partita» non la vedono)
   var SL_VENTI = null, SL_K = null, SL_RIDISEGNA = null;
   function slRidisegna() { try { if (SL_RIDISEGNA) SL_RIDISEGNA(); } catch (e) {} }   // (le 20 della partita che si sta guardando, e quelle che la vista di adesso ha dentro)
   function slSeme() { return 1 + Math.floor(Math.random() * 2e9); }   // (solo chi tiene la partita, o sullo stesso telefono: poi il seme viaggia nelle regole e nella foto)
@@ -3880,9 +3906,9 @@
   function slScelteRicordate() { try { var l = JSON.parse(localStorage.getItem(SL_MEMO) || "null"); return l instanceof Array && slSceltaOk(l) ? l : null; } catch (e) { return null; } }
   function slRicordaScelte(l) { try { if (l) localStorage.setItem(SL_MEMO, JSON.stringify(l)); else localStorage.removeItem(SL_MEMO); } catch (e) {} }
   function slSceltaOk(l, S) { S = S || datiStagione(SL.id); if (!S || !l || l.length !== SL_N) return false; var t = slTutte(S), u = {}; return l.every(function (q) { if (u[q] || t.indexOf(q) < 0) return false; u[q] = 1; return true; }); }
-  function slLista(seme, scelte, S) { S = S || datiStagione(SL.id); if (!S) return null; return slSceltaOk(scelte, S) ? slOrdina(scelte, S) : slPesca(seme, S); }
+  function slLista(seme, scelte, S) { S = S || datiStagione(SL.id); if (!S) return null; if (eNZ(S.__sid)) return slTutte(S); return slSceltaOk(scelte, S) ? slOrdina(scelte, S) : slPesca(seme, S); }
   function slPesca(seme, S) {   // le 20 di quel seme: sempre le stesse su ogni telefono
-    S = S || datiStagione(SL.id); if (!S) return null;
+    S = S || datiStagione(SL.id); if (!S) return null; if (eNZ(S.__sid)) return slTutte(S);
     var tutte = slForti(S), R = rngBot("sl|" + seme), fisse = SL_FISSE.filter(function (q) { return tutte.indexOf(q) >= 0; });
     var resto = tutte.filter(function (q) { return fisse.indexOf(q) < 0; });
     for (var i = resto.length - 1; i > 0; i--) { var j = Math.floor(R() * (i + 1)), x = resto[i]; resto[i] = resto[j]; resto[j] = x; }
@@ -3896,7 +3922,7 @@
   function slVentiDi(st) {   // (chi tiene la partita: le 20 della partita, pescate la prima volta che servono)
     if (!st || !eSL(st.stagione)) return null;
     if (!st.slSeme) st.slSeme = slSeme();
-    if (!st.venti && stagionePronta(SL.id)) st.venti = slLista(st.slSeme, st.slScelte);
+    if (!st.venti && stagionePronta(st.stagione)) st.venti = slLista(st.slSeme, st.slScelte, datiStagione(st.stagione));
     return st.venti || null;
   }
   var SL_VISTA = null;
@@ -3919,13 +3945,14 @@
     coppie: function () { return sorteggioCoppie(); }, fuori: function (c, f) { var P = { c: c, f: f }; return { z: slFuori(P), kit: kitFuori(P), mg: magliaPartita(P, f) }; }, sigla: function (q) { return slSigla(q); }, mazzo: function (n) { return costruisciMazzoFanta(n || 4); }, rose: function () { return roseSerieA(); }, nome: SL.nome, id: SL.id
   };
   function slCorto(sq, max) { sq = String(sq || ""); return eSL(STAG_ATT) && sq.length > max ? slSigla(sq) : sq; }   // 🌍 (la banda del gol: «EINTRACHT FRANCOFORTE» non ci sta, diventa «SGE»; la Serie A resta com'è)
-  function slSigla(sq) { var S = eSL(STAG_ATT) ? datiStagione(SL.id) : null, g = S && S.SIGLE && S.SIGLE[sq]; return g || String(sq || "?").slice(0, 3).toUpperCase(); }
+  function slSigla(sq) { var S = eSL(STAG_ATT) ? datiStagione(STAG_ATT) : null, g = S && S.SIGLE && S.SIGLE[sq]; return g || String(sq || "?").slice(0, 3).toUpperCase(); }
   // 👀 DOVE SI VEDONO LE 20: in «Prepariamo la partita» (sotto la scelta della stagione, con «🔀 Pesca altre 20» per chi tiene la partita) e, durante
   //  l'asta e la giornata, toccando la scritta in alto (il foglio con nome e stemma di tutte). Due aspetti da scegliere (SL_PROPOSTA):
   //  "A" = la griglia degli stemmi, 5 per riga, la sigla sotto; "B" = una riga per paese, gli stemmi in fila. window.__slProposta: per le foto
   var SL_PROPOSTA = "A";
   function slProp() { return "A"; }   // (30 dic 2026: il proprietario ha scelto la griglia)
-  function slDati() { return datiStagione(SL.id) || {}; }
+  var SL_QUALE = null;   // (quale dei due modi si sta guardando: nelle regole quello scelto, in partita quello della partita)
+  function slDati() { return datiStagione(SL_QUALE || SL.id) || {}; }
   function slSiglaDi(q) { var g = (slDati().SIGLE || {})[q]; return g || String(q || "?").slice(0, 3).toUpperCase(); }
   function slNomeLungo(q) { return (slDati().NOMI_LUNGHI || {})[q] || q; }
   function slColori(q) { var T = slDati().squadre20 || {}; return (T.colori && T.colori[q]) || (STAG_OGGI ? STAG_OGGI.tab.colori[q] : COLORI_SQUADRE[q]) || ["#2b3550", "#dde3f0"]; }
@@ -3983,7 +4010,7 @@
   }
   // 📅 la scritta dell'anno («⚽ Serie A 2017-18»): all'asta e nella giornata, così si capisce subito che anno è (niente con la stagione di oggi)
   function bollinoStagione(el, id, classe) {
-    if (eSL(id) && SL_VENTI) { var v = SL_VENTI.slice(), b = el("button", { class: "as-stagione eu-bol " + (classe || ""), type: "button", "aria-label": "Le " + v.length + " squadre", onclick: function () { slFoglio(el, v, b); } }, [ "🌍 " + SL.nome + " · " + v.length + " squadre ", el("span", { class: "eu-bol-f", text: "›" }) ]); return b; }   // 🌍 (tocca: le 20 di questa partita)
+    if (eSL(id) && SL_VENTI) { var v = SL_VENTI.slice(), b = el("button", { class: "as-stagione eu-bol " + (classe || ""), type: "button", "aria-label": "Le " + v.length + " squadre", onclick: function () { slFoglio(el, v, b); } }, [ eNZ(id) ? NZ.icona + " Le " + v.length + " Nazionali " : SL.icona + " " + SL.nome + " · " + v.length + " squadre ", el("span", { class: "eu-bol-f", text: "›" }) ]); return b; }   // 🌍 (tocca: le 20 di questa partita)
     return id && STAGIONI[id] ? el("div", { class: "as-stagione " + (classe || ""), text: "⚽ " + STAGIONI[id].nome }) : null;
   }
   // ⏳ (online, chi entra) la foto dice una stagione che su questo telefono non è ancora arrivata: si aspetta una volta sola (le foto che
@@ -6460,7 +6487,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   function sorteggioCoppie() {
     var sq0 = Object.keys(((window.SG_FANTA_SQUADRE || {}).squadre) || {}); if (sq0.length < 2) sq0 = Object.keys(COLORI_SQUADRE);
     var viste = giornateViste(), meglio = null, mU = 99;
-    var SLd = eSL(STAG_ATT) ? datiStagione(SL.id) : null, slMax = Math.random() < SL_STESSO ? 1 : 0;   // 🌍 (le Grandi d'Europa: squadre di paesi diversi; una giornata su 4 circa UNA partita tra due dello stesso paese, mai di più)
+    var SLd = STAG_ATT === SL.id ? datiStagione(SL.id) : null, slMax = Math.random() < SL_STESSO ? 1 : 0;   // 🌍 (le Grandi d'Europa: squadre di paesi diversi; una giornata su 4 circa UNA partita tra due dello stesso paese, mai di più)
     for (var tent = 0; tent < (SLd ? 160 : 80) && mU > 1; tent++) {
       var sq = mischia(sq0), coppie = []; for (var i = 0; i + 1 < sq.length; i += 2) coppie.push([sq[i], sq[i + 1]]);
       var ch = chiaviCoppie(coppie), u = 0;
