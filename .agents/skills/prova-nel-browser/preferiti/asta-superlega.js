@@ -109,7 +109,8 @@
       for (var i = 0; i < casi.length; i++) {
         chiudi(); var K = casi[i], w = await W.apriTel(K[0], Object.assign({ x: 0, pa: true, soloVisibili: true }, K[1])); misura(K[0], 360, 640); await w.SG.scaricaGioco("asta");
         if (w.SGSuperlega) no(K[0] + ": c'è l'aiuto delle prove");
-        await tessera(w); if (!W.clicca(w, /Su questo telefono/, ".modo-grande")) no(K[0] + ": manca il modo");
+        if (K[1].profilo === false) { var g0 = await W.aspetta(function () { return q(w, ".bp-gioca") || q(w, ".tessera"); }, 25000); if (g0 && g0.classList.contains("bp-gioca")) { g0.click(); await W.dorme(800); } var io = await W.aspetta(function () { return w.SGCuore.profiloAttivo(); }, 8000); if (!io || !io.ospite) no("non è un ospite"); }   // (la prima volta «Come ti chiami?» e «▶ Gioca»)
+        try { await tessera(w); } catch (e) { no(K[0] + ": " + (e.message || e)); } if (!W.clicca(w, /Su questo telefono/, ".modo-grande")) no(K[0] + ": manca il modo");
         if (!await W.aspetta(function () { return q(w, ".pp-regole .as-annata"); }, 15000)) no(K[0] + ": niente fascia dell'anno");
         var eu = qa(w, ".as-anni > .modo-chip").filter(function (b) { return /Europa/.test(b.textContent); })[0];
         if (!!eu !== K[2]) no(K[0] + (K[2] ? ": non vede «Europa»" : ": vede «Europa»"));

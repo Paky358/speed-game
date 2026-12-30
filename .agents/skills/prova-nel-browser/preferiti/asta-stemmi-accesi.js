@@ -7,6 +7,7 @@
   "use strict";   // (solo i posti accesi per tutti; --opz '{"stemmiTutti":1}' anche le proposte, '{"stemmiLenti":1}' stemmi che arrivano 5 secondi dopo)
   var W = window, A = COPIONE.aiuti, no = A.no;
   if (!W.__apriTelSenza) { W.__apriTelSenza = W.apriTel; W.apriTel = function (n, o) { o = Object.assign({}, o || {}); var pr = o.prima; o.prima = function (w) { w.localStorage.setItem("sg-stemmi-veri", W.__STEMMI_SPENTI ? "0" : W.__STEMMI_TUTTI ? "tutti" : "1"); if (W.__STEMMI_LENTI && !W.__STEMMI_SPENTI) lenti(w); if (pr) pr(w); }; return W.__apriTelSenza(n, o); }; }
+  function siglaDi(w, nome, t) { try { var X = w.SG_FANTA_SUPERLEGA_SQUADRE, S = (w.SG_FANTA_STAGIONI || {})["superlega-2026"], k = [X && X.SIGLE, S && S.SIGLE]; return k.some(function (o) { return o && Object.keys(o).some(function (q) { return o[q] === t && (q === nome || nome.indexOf(q) === 0); }); }) || (t === "SCF" && nome === "Friburgo"); } catch (e) { return false; } }   // (🌍 Grandi d'Europa: coi nomi lunghi la carta mostra la sigla, «LEV» per il Bayer Leverkusen)
   if (!W.__guardaTab) {
     W.__guardaTab = 1; W.__tab = { visti: 0, no: [], da: {} };
     setInterval(function () {
@@ -16,7 +17,7 @@
         var k = f.id + nm.textContent; if (!T.da[k]) { T.da[k] = Date.now(); return; } if (T.da[k] < 0 || Date.now() - T.da[k] < 2200) return;
         var st = sc.querySelector(".st-stemma"), sq = sc.querySelector(".st-squadra"), vs = sc.querySelector(".st-vs"), n = vs && vs.querySelector(".st-vs-n:last-of-type"); if (!sq || !sq.textContent || !st && Date.now() - T.da[k] < 9000) return; T.da[k] = -1; T.visti++;   // (dopo una ricarica l'immagine può arrivare un attimo dopo)
         var nome = st && decodeURIComponent((/asta-stemmi\/([^.]+)\./.exec(st.src) || [])[1] || ""), t = sq.textContent;
-        if (!st) T.no.push(nm.textContent + " (" + t + ") senza stemma"); else if (nome.toUpperCase().indexOf(t.toUpperCase()) !== 0) T.no.push(t + " con lo stemma " + nome);
+        if (!st) T.no.push(nm.textContent + " (" + t + ") senza stemma"); else if (nome.toUpperCase().indexOf(t.toUpperCase()) !== 0 && !siglaDi(f.contentWindow, nome, t)) T.no.push(t + " con lo stemma " + nome);
         else if (st.getBoundingClientRect().width < 8) T.no.push("stemma di " + t + " schiacciato");
         if (vs && vs.style.display !== "none") { var tre = vs.querySelectorAll(".st-vs-n").length > 1; if (!tre && sq.style.display === "none") T.no.push("la squadra di " + nm.textContent + " è sparita"); if (vs.scrollWidth > vs.clientWidth || n && n.getBoundingClientRect().right > vs.getBoundingClientRect().right + 0.3) T.no.push("avversario tagliato: " + t + " " + vs.textContent); }
       });

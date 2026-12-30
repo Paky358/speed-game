@@ -79,7 +79,7 @@
   COPIONE.aggiungi("so5", { nome: "Mini Asta: la fascia con le tre figurine di ogni stagione", fai: async function () { chiuse(false);
     var L = 360, H = 640, w = await apri("Anna", true, "profilo", L, H); await tessera(w); if (!W.clicca(w, /Su questo telefono/, ".modo-grande")) no("manca il modo"); 
     var d = w.document, F = await W.aspetta(function () { return d.querySelector(".pp-regole .as-annata"); }, 15000); if (!F) no("niente fascia");
-    var chip = [].slice.call(d.querySelectorAll(".as-anni > .modo-chip")); if (chip.length !== 12) no("gli anni sono " + chip.length);
+    var chip = [].slice.call(d.querySelectorAll(".as-anni > .modo-chip")).filter(function (b) { return !/Europa/.test(b.getAttribute("aria-label") || b.textContent); }); /* (🌍 «Europa», in prova solo per IL PAPPONE, non è un anno) */ if (chip.length !== 12) no("gli anni sono " + chip.length);
     F.scrollIntoView({ block: "center" }); await W.dorme(400);
     function src() { var i = F.querySelector("img"); return i && i.complete && i.naturalWidth ? (/asta-stagioni\/(?:stemmi\/)?([^.]+)\./.exec(i.src) || [])[1] : null; }
     if (!await W.aspetta(function () { return src() === "oggi"; }, 8000)) no("su Oggi non ci sono le figurine di oggi: " + src());
