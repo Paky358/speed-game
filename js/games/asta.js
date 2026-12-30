@@ -971,6 +971,7 @@
     ".eu-sc-paesi{display:flex;gap:5px;flex-wrap:wrap;}.eu-sc-chip{font:inherit;font-size:.72rem;font-weight:800;padding:4px 9px;border-radius:999px;border:1px solid var(--o-filo);background:var(--o-carta-2);color:var(--o-tenue);cursor:pointer;}.eu-sc-chip.on{color:var(--o-testo);border-color:var(--o-lampone,#e0225a);}" +
     ".eu-cerca{font:inherit;font-size:16px;padding:8px 12px;border-radius:12px;border:1px solid var(--o-filo);background:var(--o-carta-2);color:var(--o-testo);width:100%;box-sizing:border-box;}" +
     ".eu-sc-lista{flex:1;min-height:0;overflow:auto;align-content:start;}.eu-sc-sq{font:inherit;background:none;border:0;padding:4px 2px;text-align:left;cursor:pointer;border-radius:10px;}.eu-sc-sq:hover{background:var(--o-carta-2);}" +
+    /* 🌍 (con «Europa» gli anni vanno su 3 righe: un filo di spazio tra le righe, così ognuna prende il dito per 46 px; con 12 gettoni non cambia niente) */ ".oro .pp-regole .pp-scelte.as-anni:has(> .modo-chip:nth-child(13)){row-gap:10px;}.oro .pp-regole .pp-scelte.as-anni:has(> .modo-chip:nth-child(13)) > .modo-chip::before{top:-5px;bottom:-5px;}.oro .pp-regole .pp-scelte.as-anni:has(> .modo-chip:nth-child(13)) > .modo-chip:nth-child(-n+6)::before{top:-10px;bottom:-5px;}.oro .pp-regole .pp-scelte.as-anni:has(> .modo-chip:nth-child(13)) > .modo-chip:nth-child(n+13)::before{top:-5px;bottom:-10px;}" +
     ".eu-regole{margin-top:8px;}.eu-regole[hidden]{display:none;}.eu-dice{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:.78rem;font-weight:700;color:var(--o-tenue);}" +
     ".eu-ripesca{flex:none;font:inherit;font-size:.74rem;font-weight:800;color:var(--o-testo);background:var(--o-carta-2);border:1px solid var(--o-filo);border-radius:999px;padding:4px 10px;cursor:pointer;}.eu-attesa{font-size:.78rem;color:var(--o-tenue);padding:6px 0;}" +
     ".eu-st{position:relative;display:inline-flex;align-items:center;justify-content:center;width:var(--sl-l,34px);height:var(--sl-l,34px);flex:none;overflow:hidden;}.eu-st img{max-width:var(--sl-l,34px);max-height:var(--sl-l,34px);width:auto;height:auto;display:block;}" +
@@ -3118,7 +3119,7 @@
       var slB = fascia && slVede() ? el("div", { class: "eu-regole", hidden: true }) : null, slTok = 0;
       if (slB) SL_RIDISEGNA = function () { if (eSL(dove.stagione)) slMostra(dove.stagione); };   // (le regole riusate dalla rivincita: le 20 del seme nuovo)
       function slMostra(v) {
-        if (!slB) return; slB.hidden = !eSL(v); if (!eSL(v)) return;
+        if (!slB) return; if (slB.hidden !== !eSL(v)) slB.hidden = !eSL(v); if (!eSL(v)) return;
         if (!dove.slSeme) dove.slSeme = slSeme();
         var tok = ++slTok, seme = dove.slSeme;
         if (!slB.firstChild) slB.appendChild(el("div", { class: "eu-attesa", text: "⏳ Arrivano le squadre…" }));
