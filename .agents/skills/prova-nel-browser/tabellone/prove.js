@@ -766,7 +766,7 @@
     var c = X.S(P).cas, cvs = P.document.querySelectorAll(".tabellone-carta canvas.rg-disco");
     if (sotto(cvs[cvs.length - 1]).voce !== X.S(P).players.filter(function (p) { return p.id === c.d.gn.voci[c.d.gn.v]; })[0].nome.slice(0, 1) && sotto(cvs[cvs.length - 1]).voce !== X.S(P).players.filter(function (p) { return p.id === c.d.gn.voci[c.d.gn.v]; })[0].nome) no("sulla casella la lancetta non è su chi beve");
     errori();
-    return "rime: Giulia +1 (male), Luca +3 (si rifiuta) · " + giri + " giri: lancetta sempre sull'esito, " + bordo + " fermate vicino al bordo dello spicchio · ruota della casella ok";
+    return "Rima Sosa: un errore vale 1, il segno sparisce quando tocca di nuovo a lui · " + giri + " giri: lancetta sempre sull'esito, " + bordo + " fermate vicino al bordo dello spicchio · ruota della casella ok";
   } });
 
   // tb16 (14 dic 2026, il proprietario dal telefono): sul telefono piccolo nessuna casella fa scorrere (la ruota intera, coi tasti e
