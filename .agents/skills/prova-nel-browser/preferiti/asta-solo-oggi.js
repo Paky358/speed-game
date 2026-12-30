@@ -1,12 +1,13 @@
 // 🚀 MINI ASTA: SOLO LA STAGIONE DI QUEST'ANNO COL LANCIO ACCESO (22 dic 2026, il proprietario: «gli anni passati sono nascosti. Quando
 // pubblichiamo l'app a tutti l'asta si può fare solamente per i giocatori di quest'anno»). Caricare: preferiti/asta.js,preferiti/asta-solo-oggi.js
 // so1 Dove si scelgono le regole (stesso telefono, coi Bot, la saletta con gli amici) a 412 e 360: ospite nuovo e profilo finto non vedono gli anni
-//     né il titolino «📅 Stagione»; IL PAPPONE (finto) sì; col lancio spento il profilo finto li vede come prima. «Trova la partita»: mai anni.
+//     né il titolino «📅 Stagione»; IL PAPPONE (finto) sì; col lancio spento il profilo finto li vede come prima. «Trova la partita»: chi vede gli anni sceglie tra quest'anno e la
+//     stagione del giorno e basta, gli altri cercano subito quest'anno.
 // so2 Una regola ricordata dice 2017-18: col lancio acceso Giulia apre la stanza e coi Bot e trova quest'anno (foto e riga delle regole), si
 //     comincia senza errori; IL PAPPONE con la 2017-18 ospita Giulia e Luca (lancio acceso anche da loro): giocano tutti la 2017-18.
 // 🔓 Dalla sera del 27 dic 2026 le stagioni sono APERTE A TUTTI (ANNI_A_TUTTI): so1-so3 provano l'interruttore spento (se un giorno si richiude);
 // so4 Aperte a tutti: ospite nuovo, profilo normale e lancio spento vedono la scelta dell'anno a 412 e 360 sullo stesso telefono, coi Bot e nella
-//     saletta, senza scorrere e con le scritte a misura; «Trova la partita» mai anni; toccato un anno si legge sotto e nella riga delle regole.
+//     saletta, senza scorrere e con le scritte a misura; «Trova la partita» solo quest'anno e la stagione del giorno; toccato un anno si legge sotto e nella riga delle regole.
 (function () {
   "use strict";
   var W = window, A = COPIONE.aiuti, no = A.no, S17 = "2017-18", ANNI = /📅 Stagione|20(1[5-9]|2[0-5])-\d\d/;
@@ -20,6 +21,19 @@
   async function tessera(w) {
     var t = await W.aspetta(function () { return w.document.querySelector('.tessera[data-gioco="astafanta"]'); }, 25000); if (!t) no("niente tessera della Mini Asta");
     t.click(); await W.aspetta(function () { return w.document.querySelector(".modo-grande"); }, 25000); await W.dorme(500);
+  }
+  // 🔎 (28 dic 2026) «Trova la partita» chiede quest'anno o la stagione del giorno, a chi può scegliere l'anno (di solito tutti): due riquadri e basta,
+  // mai la griglia degli anni né un'altra stagione. Con l'interruttore spento chi non può (sceglie = false) cerca subito quest'anno, senza vedere anni. Torna che cosa non va
+  async function trovaMale(w, sceglie) {
+    if (!sceglie) {
+      if (!await W.aspetta(function () { return w.document.querySelector(".tp-attesa .tp-testa"); }, 6000)) return "non comincia a cercare";
+      await W.dorme(500); var no1 = anni(w.document); return w.document.querySelector(".tp-anno") ? "si può scegliere la stagione" : no1 ? "si vede «" + no1 + "»" : null;
+    }
+    var l = await W.aspetta(function () { var q = w.document.querySelectorAll(".tp-anno"); return q.length ? [].slice.call(q) : null; }, 6000); if (!l) return "manca la scelta tra quest'anno e la stagione del giorno";
+    var g = w.SGCuore.stagioneGiorno.oggi(), tx = l.map(function (b) { return b.textContent; }), altri = (w.document.body.textContent.match(/20(1[5-9]|2[0-5])-\d\d/g) || []).filter(function (a) { return a !== g; });
+    if (l.length !== 2 || !vis(l[0]) || !vis(l[1]) || !/^Quest'anno/.test(tx[0]) || tx[1].indexOf("La stagione del giorno") !== 0 || tx[1].indexOf("Serie A " + g) < 0) return "i riquadri sono " + JSON.stringify(tx) + " (la stagione del giorno è " + g + ")";
+    if (altri.length || w.document.querySelector(".as-anni")) return "si vede anche " + (altri[0] || "la griglia degli anni");
+    return null;
   }
   function modi(w) { return [].filter.call(w.document.querySelectorAll(".modo-grande"), vis).map(function (b) { return b.textContent.trim().slice(0, 24); }).join(" / "); }
   function opz(nome, lancio, tipo, altro) {
@@ -51,8 +65,9 @@
           if (!await W.aspetta(function () { return [].filter.call(w.document.querySelectorAll(".sl-regole"), vis)[0]; }, 25000)) no(et + ": niente ⚙️ Regole in saletta");
           await W.dorme(500); [].filter.call(w.document.querySelectorAll(".sl-regole"), vis)[0].click(); await W.dorme(700);
         }
-        var a = anni(w.document), vuole = V[0] === "trova" ? false : K[3];
-        var regole = V[0] === "trova" || /Come si compra|Asta normale/.test(w.document.body.textContent);
+        if (V[0] === "trova") { var tm = await trovaMale(w, K[3]); if (tm) no(et + ", trova: " + tm); if ((w.__err || []).length) no(et + ", trova: " + w.__err[0]); await foto(nm, [aperte ? "aperte" : "spento", L, K[0], "trova"].join("-")); continue; }
+        var a = anni(w.document), vuole = K[3];
+        var regole = /Come si compra|Asta normale/.test(w.document.body.textContent);
         if (aperte && vuole && a) {   // la griglia degli anni: tutta in vista senza scorrere, 12 tasti, nessuna scritta tagliata; poi si tocca il 2015-16
           var chip = [].filter.call(w.document.querySelectorAll(".modo-chip"), function (b) { return vis(b) && /^(Oggi|20\d\d-\d\d)$/.test((b.querySelector(".mt") || {}).textContent || ""); }); if (chip.length !== 12) no(et + ", " + V[0] + ": gli anni sono " + chip.length);
           await foto(nm, "aperte-" + [L, K[0], V[0]].join("-"));
@@ -123,7 +138,7 @@
     var c = await W.aspetta(function () { var b = P.document.querySelector(".sl-cod b"); return b && /^[A-Z0-9]{4}$/.test(b.textContent) ? b.textContent : null; }, 25000); if (!c) no("la stanza non si apre"); return c;
   }
   // so3 Gli amici del proprietario (ANNI_ANCHE): «Il Duce» e « IL  DUCE 2 » (profili finti) vedono gli anni; Mario, «Il Duce 3» e un ospite che si
-  //     chiama «il duce» no; IL PAPPONE sì; «Trova la partita» senza anni. Poi «Il Duce» ospita la 2017-18: un amico e un ospite nuovo la giocano.
+  //     chiama «il duce» no; IL PAPPONE sì; in «Trova la partita» chi vede gli anni ha quest'anno e la stagione del giorno, gli altri niente. Poi «Il Duce» ospita la 2017-18: un amico e un ospite nuovo la giocano.
   COPIONE.aggiungi("so3", { nome: "Mini Asta, lancio: gli anni anche agli amici del proprietario", fai: async function () { chiuse(true);
     var casi = [["Il Duce", "Il Duce", true], ["Il Duce 2", " IL  DUCE 2 ", true], ["Pap", "IL PAPPONE", true], ["Mario", "Mario", false], ["Il Duce 3", "Il Duce 3", false], ["Ospite", null, false]];
     var vie = [["telefono", /Su questo telefono/], ["trova", /Trova la partita/]], out = [];
@@ -142,7 +157,8 @@
         await tessera(w); if (!W.clicca(w, vie[j][1], ".modo-grande")) no(K[0] + ": manca " + vie[j][0]);
         await W.dorme(1200); await foto(id, ["so3", K[0], vie[j][0]].join("-"));
         if (!j && !/Come si compra|Asta normale/.test(w.document.body.textContent)) no(K[0] + ": non sono alle regole");
-        var a = anni(w.document); if (!!a !== (!j && K[2])) no(K[0] + ", " + vie[j][0] + ": " + (a ? "si vede «" + a + "»" : "la scelta dell'anno non c'è"));
+        if (j) { var tm = await trovaMale(w, K[2]); if (tm) no(K[0] + ", trova: " + tm); if ((w.__err || []).length) no(K[0] + ": " + w.__err[0]); continue; }
+        var a = anni(w.document); if (!!a !== K[2]) no(K[0] + ", " + vie[j][0] + ": " + (a ? "si vede «" + a + "»" : "la scelta dell'anno non c'è"));
         if ((w.__err || []).length) no(K[0] + ": " + w.__err[0]);
       }
       out.push(K[0] + (K[2] ? " sì" : " no"));

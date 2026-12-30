@@ -4,7 +4,7 @@
 // Il RIALZO DA SOLI resta sempre (regola fissa del proprietario): qui si riprova anche coi salti.
 // Uso (dopo copione-prova.js): await COPIONE.carica("preferiti/asta.js"); await COPIONE.prova("pa1")
 //
-// pa0 Senza telefoni: riassunto, regole, ⚙️ «🎭 I round» (di base «Tutti diversi», riaprendo resta), scenari dei 17 temi.
+// pa0 Senza telefoni: riassunto, regole, ⚙️ «🎭 I round» (di base «Tutti diversi», riaprendo resta), scenari dei 26 temi (4 di tutti, 22 vecchi).
 // pa1 Stesso telefono, temi in 3: selettore «Rilancio di +1 +3» (+3 → 4, poi torna +1, rialzo da solo +3), nota «max» sotto gli
 //     avatar; round 2 ✉️ busta chiusa passando il telefono (3, 5, 0 → vince 5; poi a pari offerta vince chi ha chiuso prima);
 //     round 3 📦 lotto doppio (2 carte nel kit); round 4 🎁 pacco coperto che si scopre; voto a un tocco (3 passaggi); fasce
@@ -123,7 +123,22 @@
     new Function("SG", src)({ registra: function (x) { if (x.id === "asta") Object.assign(g, x); }, bot: W.SG && SG.bot });   // (L'Asta: la Mini Asta Fantacalcio si registra dopo)
     return g;
   }
-  var mk = function (tag, a, figli) { var e = document.createElement(tag); a = a || {}; Object.keys(a).forEach(function (k) { if (k === "text") e.textContent = a[k]; else if (k === "class") e.className = a[k]; else if (k === "style") e.style.cssText = a[k]; else if (k === "onclick") e.onclick = a[k]; else if (k === "hidden") e.hidden = true; else if (k === "html") e.innerHTML = a[k]; else e.setAttribute(k, a[k]); }); (figli || []).forEach(function (f) { if (f) e.appendChild(f); }); return e; };
+  var mk = function (tag, a, figli) { var e = document.createElement(tag); a = a || {}; Object.keys(a).forEach(function (k) { if (k === "text") e.textContent = a[k]; else if (k === "class") e.className = a[k]; else if (k === "style") e.style.cssText = a[k]; else if (k === "onclick") e.onclick = a[k]; else if (k === "hidden") e.hidden = true; else if (k === "html") e.innerHTML = a[k]; else e.setAttribute(k, a[k]); }); (figli || []).forEach(function (f) { if (f) e.appendChild(typeof f === "string" ? document.createTextNode(f) : f); }); return e; };
+  // 📦 (30 dic 2026) le carte dei temi, prese dagli stessi pezzi che scarica l'app (js/elenco-giochi.js): "asta-temi" = i temi di tutti, "asta-vecchi" = quelli col
+  // voto di una volta. Senza le carte il gioco conosce solo le schede dei temi in prova e il riassunto dice un tema che chi gioca non vede. Torna gli id caricati
+  A.temiAsta = async function (pezzo) {
+    var m = new RegExp('pezzo\\("' + pezzo + '", "([^"]+)"').exec(await (await fetch("/js/elenco-giochi.js?" + Date.now())).text()); if (!m) no("nell'elenco non c'è il pezzo «" + pezzo + "»");
+    var fatti = W.__temiAsta = W.__temiAsta || {};
+    if (!fatti[pezzo]) {
+      var n0 = (W.SG_ASTA_TEMI || []).length, l = m[1].split(" ").filter(function (x) { return x.indexOf("data/") === 0; });
+      for (var i = 0; i < l.length; i++) (0, eval)(await (await fetch("/" + l[i] + "?" + Date.now())).text());
+      fatti[pezzo] = (W.SG_ASTA_TEMI || []).slice(n0).map(function (t) { return t.id; });
+    }
+    return fatti[pezzo];
+  };
+  // 🚀 (30 dic 2026) dal lancio L'Asta coi temi sta tra i giochi in arrivo: la tessera ce l'ha solo IL PAPPONE, e
+  // il link di una sua stanza rimanda alla prima schermata (voluto: lancio/hl.js). In queste prove i telefoni la vedono come prima del lancio
+  function vedeAsta(w) { if (w.__lancio == null) w.__lancio = false; }
   function chipBox(box, re) { return [].find.call(box.querySelectorAll(".modo-chip"), function (b) { return re.test(b.textContent); }); }
 
   // la tessera del gioco delle regole: dal 29 ott 2026 il fantacalcio è la «Mini Asta Fantacalcio» (le prove pg1 e pg2 partono
@@ -132,7 +147,7 @@
   function idDiImp(imp) { return imp && imp.formato === "fanta" ? "astafanta" : "asta"; }
   // stesso telefono: dalla home fino al gioco (nomi e regole della prova)
   async function partitaLocale(imp, nomi, prima) {
-    var P = await W.apriTel("Paky", { x: 0, pa: true, prima: function (w) { w.__imp = imp; if (prima) prima(w); } });
+    var P = await W.apriTel("Paky", { x: 0, pa: true, prima: function (w) { if (idDiImp(imp) === "asta") vedeAsta(w); w.__imp = imp; if (prima) prima(w); } });
     senzaAnimazioni(P); spiaFoto(P);
     var tess = await W.aspetta(function () { return A.tessera(P, tesseraDi(imp)); }, 6000);
     if (!tess) no("non trovo la tessera dell'Asta");
@@ -154,14 +169,14 @@
   // ===================================================================== pa0
   COPIONE.aggiungi("pa0", { nome: "Asta: riassunto, regole, ⚙️ «🎭 I round», scenari dei temi", fai: async function () {
     W.__astaRoundSpeciali = true;   // 🔨 (3 dic 2026 notte) i round speciali sono spenti per tutti: qui si prova il codice spento (com'è davvero: nr0)
-    try { var g = await caricaGioco(); } finally { delete W.__astaRoundSpeciali; }
+    try { await A.temiAsta("asta-temi"); var g = await caricaGioco(); } finally { delete W.__astaRoundSpeciali; }
     var x = [];
     W.__astaRoundSpeciali = true;
     try {
     var r0 = g.riassunto({ crediti: 15 }), r1 = g.riassunto({ crediti: 15, round: "normali" }), r2 = g.riassunto({ formato: "fanta" });
     if (!/🎭 round ✉️ 📦 🎁/.test(r0) || !/🔨 round tutti normali/.test(r1) || !/^⚽ 20 crediti · rosa da 5/.test(r2)) no("riassunti: «" + r0 + "» / «" + r1 + "» / «" + r2 + "»");
     var reg = g.regole.join(" ");
-    [/<b>\+1<\/b> o <b>\+3<\/b>/, /busta chiusa/, /lotto doppio/, /pacco a sorpresa/, /Alla fine il racconto/, /Il Colpo in Banca/, /rialzare da solo/, /titoli scherzosi/].forEach(function (re) { if (!re.test(reg)) no("le regole non dicono " + re); });
+    [/<b>\+1<\/b> o <b>\+3<\/b>/, /busta chiusa/, /lotto doppio/, /pacco a sorpresa/, /Alla fine il racconto/, /Il Colpo in Banca/, /Chi ha già l'offerta più alta <b>può rialzare ancora<\/b>/, /titoli scherzosi/].forEach(function (re) { if (!re.test(reg)) no("le regole non dicono " + re); });
     var tieni = localStorage.getItem("sg_asta_formato"); localStorage.removeItem("sg_asta_formato");
     try {
       var box = document.createElement("div"), dove = {};
@@ -176,15 +191,12 @@
       if (dove.round !== "normali" || !/attiva/.test(chipBox(box2, /Tutti normali/).className)) no("riaprendo il ⚙️ i round tornano «Tutti diversi»");
     } finally { if (tieni == null) localStorage.removeItem("sg_asta_formato"); else localStorage.setItem("sg_asta_formato", tieni); }
     } finally { delete W.__astaRoundSpeciali; }
-    if (!W.SG_ASTA_TEMI || !W.SG_ASTA_TEMI.length) {   // (pagina vuota: i temi si caricano qui)
-      var nomi = ["carte", "pizza", "panino", "rapina", "supereroi", "appuntamento", "giardino", "vacanza", "coinquilino", "calcetto", "palestra", "capodanno", "universita", "roadtrip", "playstation", "halloween", "natale"];
-      for (var i = 0; i < nomi.length; i++) (0, eval)(await (await fetch("/data/asta-" + nomi[i] + ".js?" + Date.now())).text());
-    }
-    var temi = W.SG_ASTA_TEMI || [];
-    if (temi.length !== 17) no("i temi sono " + temi.length);
+    // (25 dic 2026: i temi stanno in due pezzi, i 4 di tutti e i 22 col voto di una volta, che restano per quando si riaccende il voto)
+    var diTutti = await A.temiAsta("asta-temi"), vecchi = await A.temiAsta("asta-vecchi"), temi = W.SG_ASTA_TEMI || [];
+    if (diTutti.join() !== "zombie,rapina,scuderia,naufraghi" || vecchi.length !== 22 || temi.length !== 26) no("i temi: di tutti " + diTutti.join() + ", vecchi " + vecchi.length + ", in tutto " + temi.length);
     temi.forEach(function (tm) {
       var s = tm.scenari || [];
-      if (s.length < 2) no("il tema " + tm.id + " ha " + s.length + " scenari");
+      if (s.length < (vecchi.indexOf(tm.id) >= 0 ? 2 : 1)) no("il tema " + tm.id + " ha " + s.length + " scenari");   // (i 4 di tutti finiscono col racconto: la carta-scenario esce solo se si torna al voto, ne basta una)
       s.forEach(function (c) { if (!c.emoji || !c.testo || c.testo.length > 80 || !/\?$|»$/.test(c.testo)) no("scenario strano in " + tm.id + ": " + JSON.stringify(c)); });
     });
     x.push("«" + r0 + "»", temi.length + " temi con " + temi.reduce(function (a, t) { return a + t.scenari.length; }, 0) + " scenari");
@@ -352,13 +364,13 @@
 
   // ===================================================================== pa3 (online temi)
   async function telefoniOnline(imp, nomi, guardano) {
-    var P = await W.apriTel("Paky", { x: 0, pa: true, prima: function (w) { w.__imp = imp; } }), C = await W.apriStanza(P, tesseraDi(imp));
+    var P = await W.apriTel("Paky", { x: 0, pa: true, prima: function (w) { if (idDiImp(imp) === "asta") vedeAsta(w); w.__imp = imp; } }), C = await W.apriStanza(P, tesseraDi(imp));
     senzaAnimazioni(P); spiaFoto(P);
-    for (var i = 1; i < nomi.length; i++) { var w = await W.apriTel(nomi[i], { hash: "gioco=" + idDiImp(imp) + "&stanza=" + C, x: 185 * i }); senzaAnimazioni(w); spiaFoto(w); }
+    for (var i = 1; i < nomi.length; i++) { var w = await W.apriTel(nomi[i], { hash: "gioco=" + idDiImp(imp) + "&stanza=" + C, x: 185 * i, prima: idDiImp(imp) === "asta" ? vedeAsta : null }); senzaAnimazioni(w); spiaFoto(w); }
     if (!await W.aspetta(function () { return (vm(C).giocatori || []).length === nomi.length; }, 12000)) no("non sono entrati in " + nomi.length + " (" + (vm(C).giocatori || []).length + ")");
     W.clicca(P, /Comincia/);
     if (!await W.aspetta(function () { return vm(C).fase && vm(C).fase !== "lobby"; }, 8000)) no("la partita non comincia");
-    for (var j = 0; j < (guardano || []).length; j++) { var g = await W.apriTel(guardano[j], { hash: "gioco=" + idDiImp(imp) + "&stanza=" + C, x: 185 * (nomi.length + j) }); senzaAnimazioni(g); }
+    for (var j = 0; j < (guardano || []).length; j++) { var g = await W.apriTel(guardano[j], { hash: "gioco=" + idDiImp(imp) + "&stanza=" + C, x: 185 * (nomi.length + j), prima: idDiImp(imp) === "asta" ? vedeAsta : null }); senzaAnimazioni(g); }
     return { P: P, C: C };
   }
   function idDi(nome) { return nome === "Paky" ? "host" : A.mioId(nome); }
@@ -373,10 +385,11 @@
     var fino = Date.now() + (dieci ? 600000 : 300000);
     while (Date.now() < fino && vm(C).fase !== "voto" && vm(C).fase !== "fine") {
       var v = vm(C);
-      // Bea (arrivata tardi) guarda: niente tasti, «Stai guardando»
+      // Bea (arrivata tardi) guarda: niente tasti, «Guardi questa partita» all'asta e «Stai guardando» alle buste
       if (GUARDA.indexOf("Bea") >= 0 && fatto.guarda.indexOf(v.fase) < 0 && (v.fase === "asta" || v.fase === "busta")) {
         var B = W.finestra("Bea");
-        if (await W.aspetta(function () { return /Stai guardando/.test(T(B)); }, 3000)) fatto.guarda.push(v.fase);
+        var gd = v.fase === "asta" ? /👀 Guardi questa partita · entri nella prossima/ : /Stai guardando: le buste/;   // (15 dic 2026: all'asta chi arriva tardi legge anche quando gioca)
+        if (await W.aspetta(function () { return gd.test(T(B)); }, 3000)) fatto.guarda.push(v.fase);
         if (qa(B, ".sa-piede .btn, .as-bus-piede .btn").length) no("Bea (guarda) ha dei tasti in fase " + v.fase);
       }
       if (v.fase === "scelta") {
@@ -643,7 +656,7 @@
     var IMP = { formato: "temi", crediti: 15, round: "normali", maledetta: true };
     var P = await W.apriTel("Paky", { x: 0, pa: true, prima: function (w) { w.__imp = IMP; w.__astaMalProva = { round: 1, quando: 2 }; } }), C = await W.apriStanza(P, "L'Asta");
     senzaAnimazioni(P);
-    for (var i = 1; i < 3; i++) { var w0 = await W.apriTel(["Paky", "Giulia", "Luca"][i], { hash: "gioco=asta&stanza=" + C, x: 185 * i }); senzaAnimazioni(w0); }
+    for (var i = 1; i < 3; i++) { var w0 = await W.apriTel(["Paky", "Giulia", "Luca"][i], { hash: "gioco=asta&stanza=" + C, x: 185 * i, prima: vedeAsta }); senzaAnimazioni(w0); }
     if (!await W.aspetta(function () { return (vm(C).giocatori || []).length === 3; }, 12000)) no("non sono entrati in 3");
     W.clicca(P, /Comincia/);
     if (!await W.aspetta(function () { return vm(C).fase && vm(C).fase !== "lobby"; }, 8000)) no("la partita non comincia");
@@ -713,17 +726,17 @@
   // il voto continua col suo voto; si arriva alla classifica.
   COPIONE.aggiungi("paP", { nome: "Asta online: la ripresa finta di Passo 5 (busta da capo senza segreti, lotto da capo, voto che continua)", fai: async function () {
     var IMP = { formato: "temi", crediti: 15, round: "misti", maledetta: false };
-    var P = await W.apriTel("Paky", { x: 0, pa: true, prima: function (w) { w.__imp = IMP; w.__ricordaSpia = true; } }), C = await W.apriStanza(P, "L'Asta");
+    var P = await W.apriTel("Paky", { x: 0, pa: true, prima: function (w) { vedeAsta(w); w.__imp = IMP; w.__ricordaSpia = true; } }), C = await W.apriStanza(P, "L'Asta");
     senzaAnimazioni(P);
     var NOMI = ["Paky", "Giulia", "Luca"];
-    for (var i = 1; i < NOMI.length; i++) { var w0 = await W.apriTel(NOMI[i], { hash: "gioco=asta&stanza=" + C, x: 185 * i }); senzaAnimazioni(w0); }
+    for (var i = 1; i < NOMI.length; i++) { var w0 = await W.apriTel(NOMI[i], { hash: "gioco=asta&stanza=" + C, x: 185 * i, prima: vedeAsta }); senzaAnimazioni(w0); }
     if (!await W.aspetta(function () { return (vm(C).giocatori || []).length === 3; }, 12000)) no("non sono entrati in 3");
     W.clicca(P, /Comincia/);
     if (!await W.aspetta(function () { return vm(C).fase && vm(C).fase !== "lobby"; }, 8000)) no("la partita non comincia");
     var x = [], fatto = { busta: false, asta: false, voto: false };
     async function ricaricaHost(cosa) {
       var R = W.__ricordo; if (!R) no("t.ricorda non ha ricevuto niente (" + cosa + ")");
-      P = await W.ricarica("Paky", { pa: true, prima: function (w) { w.__imp = IMP; w.__ricordaSpia = true; w.__ripresa = R; } }); senzaAnimazioni(P);
+      P = await W.ricarica("Paky", { pa: true, prima: function (w) { vedeAsta(w); w.__imp = IMP; w.__ricordaSpia = true; w.__ripresa = R; } }); senzaAnimazioni(P);
       if (!await W.aspetta(function () { return P.__t; }, 8000)) no("dopo la ricarica l'Asta non riparte sull'host («" + T(P).slice(0, 100) + "»)");
       return R;
     }
@@ -818,15 +831,15 @@
 
   // ===================================================================== nr0 (🔨 3 dic 2026 notte: niente round speciali)
   COPIONE.aggiungi("nr0", { nome: "🔨 L'Asta dei temi senza round speciali: riassunto, regole, ⚙️ senza «🎭 I round»; la Mini Asta del Fanta con le sue buste come prima", fai: async function () {
-    delete W.__astaRoundSpeciali;
+    delete W.__astaRoundSpeciali; await A.temiAsta("asta-temi");
     var src = await (await fetch("/js/games/asta.js?" + Date.now())).text(), g = {}, gf = {}, x = [];
     new Function("SG", src)({ registra: function (q) { if (q.id === "asta") Object.assign(g, q); if (q.id === "astafanta") Object.assign(gf, q); }, bot: W.SG && SG.bot });
     var r0 = g.riassunto({ crediti: 15, round: "misti" }), r1 = g.riassunto({ crediti: 15, round: "normali" }), r2 = g.riassunto({ crediti: 15, tema: "zombie" });
     if (/round|✉️|📦|🎭/.test(r0 + r1 + r2)) no("il riassunto parla ancora dei round: «" + r0 + "» / «" + r1 + "»");
-    if (!/^(🧟 Sopravvivenza Zombie|🎁 Temi classici) · 20 crediti$/.test(r2)) no("il riassunto dello Zombie: «" + r2 + "»");
+    if (!/^🧟 Sopravvivenza Zombie · 20 crediti$/.test(r2)) no("il riassunto dello Zombie: «" + r2 + "»");
     var reg = g.regole.join(" ");
     [/busta chiusa/, /lotto doppio/, /pacco a sorpresa/, /Quattro round diversi/].forEach(function (re) { if (re.test(reg)) no("le regole dicono ancora " + re); });
-    [/<b>\+1<\/b> o <b>\+3<\/b>/, /rialzare da solo/, /Alla fine il racconto/, /Il Colpo in Banca/].forEach(function (re) { if (!re.test(reg)) no("le regole non dicono più " + re); });
+    [/<b>\+1<\/b> o <b>\+3<\/b>/, /Chi ha già l'offerta più alta <b>può rialzare ancora<\/b>/, /Alla fine il racconto/, /Il Colpo in Banca/].forEach(function (re) { if (!re.test(reg)) no("le regole non dicono più " + re); });
     var tieni = localStorage.getItem("sg_asta_formato"); localStorage.removeItem("sg_asta_formato");
     try {
       var box = document.createElement("div"), dove = { round: "misti" };
@@ -839,7 +852,7 @@
     var f1 = gf.riassunto({ formato: "fanta", compra: "buste" }), f2 = gf.riassunto({ formato: "fanta", compra: "big" }), f3 = gf.riassunto({ formato: "fanta" });
     if (!/✉️ tutta a buste/.test(f1) || !/✉️ buste per i big/.test(f2) || !/^⚽ 20 crediti · rosa da 5/.test(f3)) no("i riassunti della Mini Asta: «" + f1 + "» / «" + f2 + "» / «" + f3 + "»");
     var regF = gf.regole.join(" ");
-    if (!/tutta a buste/.test(regF) || !/buste solo per i big/.test(regF) || !/rialzare da solo/.test(regF)) no("le regole della Mini Asta non dicono più le buste o il rialzo da soli");
+    if (!/tutta a buste/.test(regF) || !/buste solo per i big/.test(regF) || !/Chi ha già l'offerta più alta <b>può rialzare ancora<\/b>/.test(regF)) no("le regole della Mini Asta non dicono più le buste o il rialzo da soli");
     x.push("«" + r0 + "»", "regole " + g.regole.length + " paragrafi senza round", "Mini Asta «" + f1 + "»");
     return x.join(" · ");
   } });
@@ -847,10 +860,10 @@
   // ===================================================================== nr1, nr2 (aiuti comuni)
   var NR_NOMI = ["Paky", "Giulia", "Luca"], NR_IMP = { formato: "temi", tema: "zombie", crediti: 15, round: "misti", maledetta: false };
     async function apri(speciali) {
-      var o = { x: 0, pa: true, soloVisibili: !speciali, roundSpeciali: !!speciali, prima: function (w) { w.__imp = NR_IMP; w.__ricordaSpia = true; } };
+      var o = { x: 0, pa: true, soloVisibili: !speciali, roundSpeciali: !!speciali, prima: function (w) { vedeAsta(w); w.__imp = NR_IMP; w.__ricordaSpia = true; } };
       var P = await W.apriTel("Paky", o), C = await W.apriStanza(P, "L'Asta");
       senzaAnimazioni(P);
-      for (var i = 1; i < NR_NOMI.length; i++) { var w0 = await W.apriTel(NR_NOMI[i], { hash: "gioco=asta&stanza=" + C, x: 185 * i, soloVisibili: !speciali, roundSpeciali: !!speciali }); senzaAnimazioni(w0); }
+      for (var i = 1; i < NR_NOMI.length; i++) { var w0 = await W.apriTel(NR_NOMI[i], { hash: "gioco=asta&stanza=" + C, x: 185 * i, soloVisibili: !speciali, roundSpeciali: !!speciali, prima: vedeAsta }); senzaAnimazioni(w0); }
       if (!await W.aspetta(function () { return (vm(C).giocatori || []).length === 3; }, 12000)) no("non sono entrati in 3");
       W.clicca(P, /Comincia/);
       if (!await W.aspetta(function () { return vm(C).fase && vm(C).fase !== "lobby"; }, 8000)) no("la partita non comincia");
@@ -917,7 +930,7 @@
     await W.dorme(300);
     var R = W.__ricordo; if (!R || R.fase !== "busta") no("la copia ricordata non è nella busta: " + (R && R.fase));
     if ((R.tipi || []).join() !== "normale,busta,doppio,pacco") no("la copia ricordata non ha i round speciali: " + (R.tipi || []).join());
-    o2.P = await W.ricarica("Paky", { pa: true, soloVisibili: true, roundSpeciali: false, prima: function (w) { w.__imp = NR_IMP; w.__ricordaSpia = true; w.__ripresa = R; } }); senzaAnimazioni(o2.P);
+    o2.P = await W.ricarica("Paky", { pa: true, soloVisibili: true, roundSpeciali: false, prima: function (w) { vedeAsta(w); w.__imp = NR_IMP; w.__ricordaSpia = true; w.__ripresa = R; } }); senzaAnimazioni(o2.P);
     if (o2.P.__astaRoundSpeciali) no("dopo la ricarica l'host ha ancora la spia dei round speciali");
     if (!await W.aspetta(function () { var z = vm(o2.C); return z.fase === "asta" && z.asta && z.asta.carta && z.asta.carta.nome === b0.carta.nome; }, 10000)) no("dopo la ricarica la carta della busta non va all'asta normale (fase " + vm(o2.C).fase + ")");
     var z = vm(o2.C);

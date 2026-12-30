@@ -27,7 +27,7 @@
   COPIONE.aggiungi("dv1", { nome: "L'Asta e la Mini Asta Fantacalcio: due tessere, impostazioni a parte, stanza «astafanta», link vecchio che apre il fanta", fai: async function () {
     var x = [];
     // ---- le due registrazioni ----
-    var G = await giochi(), a = G.asta, f = G.astafanta;
+    await A.temiAsta("asta-temi"); var G = await giochi(), a = G.asta, f = G.astafanta;
     if (!a || !f) no("non ci sono tutte e due le registrazioni (" + Object.keys(G).join(", ") + ")");
     if (a.nome !== "L'Asta" || !/^Mini Asta (Fantacalcio|del Fanta)$/.test(f.nome) || f.icona !== "⚽") no("nomi o icone sbagliati: " + a.nome + " / " + f.icona + " " + f.nome);
     if (!f.provaDaSolo || !f.riprende || !f.riserva || f.postiOnline !== 12 || a.postiOnline !== 10) no("il fanta non ha prova da solo, ripresa, riserva o i suoi 12 posti (L'Asta 10): " + f.postiOnline + "/" + a.postiOnline);   // (13 nov 2026: la Mini Asta fino a 12)
@@ -35,12 +35,12 @@
     if (pa.dove.formato !== "temi" || pf.dove.formato !== "fanta" || pf.dove.crediti !== 20) no("formato o crediti: " + JSON.stringify(pa.dove) + " / " + JSON.stringify(pf.dove));
     if (/Modalità|giornata dopo l'asta/i.test(pa.testo) || /Crediti a testa|15 crediti/.test(pa.testo) || !/carta maledetta/i.test(pa.testo)) no("le impostazioni dell'Asta: «" + pa.testo.replace(/\s+/g, " ").slice(0, 200) + "»");   // (3 dic 2026 notte: niente round speciali, niente «🎭 I round» nel ⚙️)
     if (/Modalità|Crediti a testa|Tema|I round|maledetta/.test(pf.testo) || !/giornata dopo l'asta/i.test(pf.testo)) no("le impostazioni del fanta: «" + pf.testo.replace(/\s+/g, " ").slice(0, 200) + "»");
-    if (!/^(🎁 Temi classici|🧟 Sopravvivenza Zombie) · /.test(a.riassunto({})) || !/^⚽ \d+ crediti · rosa da 5/.test(f.riassunto({})) || !/^⚽/.test(a.riassunto({ formato: "fanta" }))) no("riassunti: " + a.riassunto({}) + " / " + f.riassunto({}));
+    if (!/^🧟 Sopravvivenza Zombie · /.test(a.riassunto({})) || !/^⚽ \d+ crediti · rosa da 5/.test(f.riassunto({})) || !/^⚽/.test(a.riassunto({ formato: "fanta" }))) no("riassunti: " + a.riassunto({}) + " / " + f.riassunto({}));
     var ra = a.regole.join(" "), rf = f.regole.join(" ");
-    if (/Fantacalcio|fantapunti/.test(ra) || !/RIGORISTA/.test(rf) || !/rialzare da solo/.test(rf) || /carta-scenario/.test(rf)) no("le regole non sono divise bene");
+    if (/Fantacalcio|fantapunti/.test(ra) || !/RIGORISTA/.test(rf) || !/Chi ha già l'offerta più alta <b>può rialzare ancora<\/b>/.test(rf) || /carta-scenario/.test(rf)) no("le regole non sono divise bene");
     x.push("registrazioni, impostazioni, riassunti e regole a parte");
     // ---- la home: due tessere ----
-    var P = await W.apriTel("Paky", { x: 0, pa: true, prima: function (w) { try { w.localStorage.setItem("sg_asta_formato", "fanta"); } catch (e) {} } });
+    var P = await W.apriTel("Paky", { x: 0, pa: true, prima: function (w) { w.__lancio = false; /* (dal lancio L'Asta ha la tessera solo da IL PAPPONE: qui come la vede lui; Bea, più sotto, è uno qualunque) */ try { w.localStorage.setItem("sg_asta_formato", "fanta"); } catch (e) {} } });
     var tA = await W.aspetta(function () { return A.tessera(P, "L'Asta"); }, 6000), tF = await W.aspetta(function () { return A.tessera(P, "Mini Asta Fantacalcio"); }, 6000);
     if (!tA || !tF) no("in home non ci sono le due tessere");
     if (tF.getAttribute("data-cat") !== "festa" || tF.getAttribute("data-gioco") !== "astafanta") no("la tessera del fanta: categoria «" + tF.getAttribute("data-cat") + "», gioco «" + tF.getAttribute("data-gioco") + "»");
@@ -52,7 +52,7 @@
     var meta = null;
     [BR].concat(Object.keys(BR.uffici || {}).map(function (k) { return BR.uffici[k]; })).forEach(function (u) { Object.keys(u.retained || {}).forEach(function (k) { if (k.slice(-(C.length + 5)) === C + "/meta") meta = u.retained[k]; }); });
     if (!meta || JSON.parse(meta).g !== "astafanta") no("la stanza del fanta non dice «astafanta» («" + meta + "»)");
-    await W.apriTel("Giulia", { hash: "gioco=asta&stanza=" + C, x: 185 });   // il link di prima
+    await W.apriTel("Giulia", { hash: "gioco=asta&stanza=" + C, x: 185, prima: function (w) { w.__lancio = false; } });   // il link di prima (col lancio acceso un link «gioco=asta» rimanda alla prima schermata: lancio/hl.js)
     await W.apriTel("Luca", { hash: "gioco=astafanta&stanza=" + C, x: 370 });
     if (!await W.aspetta(function () { return (vm(C).giocatori || []).length === 3; }, 12000)) no("non entrano in 3 (" + (vm(C).giocatori || []).length + ")");
     if (vm(C).formato !== "fanta") no("la stanza non è del fanta: " + vm(C).formato);
@@ -63,9 +63,10 @@
     // ---- un tocco dalla home: «Come giocate?» (su un altro telefono) ----
     var B = await W.apriTel("Bea", { x: 555 }), tB = await W.aspetta(function () { return A.tessera(B, "Mini Asta Fantacalcio"); }, 6000);
     if (!tB) no("Bea non vede la tessera del fanta");
+    if (A.tessera(B, "L'Asta")) no("col lancio acceso Bea ha anche la tessera de L'Asta");
     tB.click();
     if (!await W.aspetta(function () { return /Su questo telefono/.test(T(B)) && /Online|apro io/.test(T(B)); }, 4000)) no("dalla tessera del fanta non arriva «Come giocate?» («" + T(B).slice(0, 100) + "»)");
-    x.push("un tocco: «Come giocate?»");
+    x.push("un tocco: «Come giocate?»; L'Asta non si vede a chi non è IL PAPPONE");
     return x.join(" · ");
   } });
 })();
