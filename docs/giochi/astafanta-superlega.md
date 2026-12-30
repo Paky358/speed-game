@@ -224,4 +224,5 @@ Il proprietario (dal Cervello, 29 dic notte): «la Superlega avrà TUTTE le squa
 - **Le fasce A/B/C** hanno le stesse proporzioni della Superlega.
 - **La forza per il motore.** Sui club della base si misura come i gol fatti e subiti a partita dipendono dalla quotazione media dei loro 11 migliori (1 P, 4 D, 3 C, 3 A). La stessa riga si applica agli 11 migliori di ogni nazionale.
 - **Rigoristi, punizioni, angoli, modulo, formazione tipo, ct, colori e ranking** sono presi dalla scheda.
-- **Fatte finora:** Italia, Francia, Spagna, Inghilterra, Germania. Le altre 15 arrivano man mano.
+- **Tutte e 20 fatte (30 dic, ore 10:30).** Dalla più forte alla più debole nel motore: Spagna, Francia, Inghilterra, Portogallo, Italia, Germania, Brasile, Olanda, Croazia, Belgio, Argentina, Marocco, Norvegia, Danimarca, Uruguay, Svizzera, Colombia, Senegal, Stati Uniti, Giappone.
+- **I 119 convocati che giocano in club che non abbiamo** (`STIMATI`) hanno una quotazione stimata: il quarto più basso del loro ruolo tra i convocati della stessa nazionale. Non hanno faccia disegnata.
