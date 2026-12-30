@@ -59,7 +59,7 @@
     // chi entra non cambia le regole: nessun tocco (né tasto) arriva alle scelte del gioco; solo «Altre regole» si apre e si chiude
     if (!U.host) ["click", "input", "change", "keydown", "pointerdown", "pointerup", "touchstart", "touchend", "mousedown", "mouseup"].forEach(function (ev) {
       X.box.addEventListener(ev, function (e) {
-        var t = e.target;
+        var t = e.target; if (X.premo) return;   // (la copia che preme da sola)
         if (!X.box.classList.contains("sf-sola") || !t || !t.closest || t.closest(".pp-altre-t, details > summary")) return;
         if (!X.boxA || !X.boxA.contains(t)) return;   // (i pezzi del gioco sotto le regole, es. «I nostri ricordi», si toccano)
         e.stopPropagation(); if (ev === "click" || ev === "keydown") e.preventDefault();
@@ -218,9 +218,9 @@
     X.impFatto = imp;
     var prima = {};
     if (X.boxA) [].forEach.call(X.boxA.querySelectorAll(".pp-riq"), function (r) { prima[chiaveRiq(r)] = firmaRiq(r); });
-    // la stessa forma di prima (lo stesso gioco con le stesse persone): si ricopia sopra, senza rifare niente (niente lampeggio)
-    if (X.boxA && X.boxA.querySelectorAll("*").length === o.n) {
-      metti(X.boxA, o);
+    // gli stessi riquadri di prima: si preme e si ricopia sopra, senza rifare niente (niente lampeggio)
+    if (X.boxA && X.boxA.querySelectorAll(".pp-riq").length === (o.r || []).length) {
+      metti(X.boxA, o, X);
       requestAnimationFrame(function () {
         [].forEach.call(X.boxA.querySelectorAll(".pp-riq"), function (r) { var k = chiaveRiq(r); if (prima[k] != null && prima[k] !== firmaRiq(r)) { r.classList.remove("sf-acceso"); void r.offsetWidth; r.classList.add("sf-acceso"); } });
       });
@@ -231,7 +231,7 @@
     senzaMemoria(function () { try { cuore.faiRegole(X.g, box, {}, { el: el, modo: "online", giocatori: ((U.o && U.o.giocatori) || []).map(function (p) { return p.nome; }) }); } catch (e) { ok = false; } });
     if (!ok) { mostraTesto(X, SV); return; }
     cuore.prepara.regole(box, X.g);
-    metti(box, o);
+    metti(box, o, X);
     var vecchio = X.boxA, alto = X.reg.scrollTop, aperta = vecchio ? !!vecchio.__ppAperta : null;
     X.boxA = box;
     X.box.classList.add("sf-sola");
@@ -277,7 +277,41 @@
     if ("checked" in n && n.tagName === "INPUT") n.checked = !!(b & 8);
     if ("disabled" in n && (n.tagName === "BUTTON" || n.tagName === "INPUT" || n.tagName === "SELECT")) n.disabled = !!(b & 16);
   }
-  function metti(box, o) {
+  // prima si «premono» nella copia le stesse scelte di chi ospita (il gioco ridisegna da solo quello che ne dipende, es. le carte della
+  // stagione), senza toccare la memoria del telefono; poi si ricopia sopra quello che resta diverso
+  function premi(box, o, X) {
+    var clic = 0;
+    senzaMemoria(function () {
+      X.premo = true;
+      try {
+        for (var giro = 0; giro < 40 && clic < 40; giro++) {
+          var R = box.querySelectorAll(".pp-riq"), fatto = false;
+          for (var i = 0; i < R.length && !fatto; i++) {
+            var q = (o.r || [])[i]; if (!q) continue;
+            var S = R[i].querySelectorAll(SCELTE); if (S.length !== (q.c || []).length) continue;
+            for (var j = 0; j < S.length && !fatto; j++) {
+              var n = S[j], s = String(q.c[j]), k = s.indexOf("="), b = parseInt(k >= 0 ? s.slice(0, k) : s, 32) || 0, val = k >= 0 ? s.slice(k + 1) : null;
+              if (n.classList.contains("valore")) {
+                var a = parseFloat(String(n.textContent).replace(",", ".")), t = parseFloat(String(val).replace(",", "."));
+                var st = n.closest(".stepper"), bb = st ? st.querySelectorAll("button") : [];
+                if (!isNaN(a) && !isNaN(t) && a !== t && bb.length >= 2) { var tasto = t < a ? bb[0] : bb[bb.length - 1]; if (!tasto.disabled) { tasto.click(); clic++; fatto = true; } }
+              } else if (n.tagName === "SELECT" || (n.tagName === "INPUT" && n.type !== "checkbox" && n.type !== "radio")) {
+                if (val != null && n.value !== val) { n.value = val; n.dispatchEvent(new Event("input", { bubbles: true })); n.dispatchEvent(new Event("change", { bubbles: true })); clic++; fatto = true; }
+              } else if (n.tagName === "INPUT") {
+                if (n.checked !== !!(b & 8)) { n.click(); clic++; fatto = true; }
+              } else if ((n.classList.contains("modo-chip") || n.classList.contains("cat-chip")) && n.classList.contains("attiva") !== !!(b & 2) && !n.disabled && !(b & 1)) {
+                if (n.classList.contains("cat-chip") || (b & 2)) { n.click(); clic++; fatto = true; }
+              }
+            }
+          }
+          if (!fatto) break;
+        }
+      } catch (e) {}
+      X.premo = false;
+    });
+  }
+  function metti(box, o, X) {
+    if (X) premi(box, o, X);
     var tutti = box.querySelectorAll("*");
     if (tutti.length === o.n && typeof o.f === "string" && o.f.length === o.n) {
       for (var i = 0; i < tutti.length; i++) {
