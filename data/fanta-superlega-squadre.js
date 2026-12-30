@@ -153,9 +153,9 @@ window.SG_FANTA_SUPERLEGA_SQUADRE = {
     },
     calz2: {
       "Man City": "#e9c46a", "Liverpool": "#f4f4f4", "Arsenal": "#0d1b5c", "Chelsea": "#f4f4f4", "Man United": "#1a2fd0", "Tottenham": "#111a4a", "Newcastle": "#cbc3e3", "Aston Villa": "#6b1730",
-      "Brighton": "#1348c8", "Leeds": "#ffd500",
+      "Brighton": "#f4f4f4", "Leeds": "#ffd500",
       "PSG": "#f4f4f4", "Marsiglia": "#262a40", "Monaco": "#c2efe5", "Lione": "#cc1438", "Paris FC": "#a9cdeb", "Rennes": "#f4f4f4",
-      "Real Madrid": "#162e32", "Barcellona": "#8adbd5", "Atlético Madrid": "#d9d9d9", "Athletic Bilbao": "#5cc8f2", "Villarreal": "#cfcfcf",
+      "Real Madrid": "#162e32", "Barcellona": "#8adbd5", "Atlético Madrid": "#f4f4f4", "Athletic Bilbao": "#5cc8f2", "Villarreal": "#cfcfcf",
       "Betis": "#2f9b57", "Siviglia": "#e20001", "Real Sociedad": "#b61d2f",
       "Bayern": "#f4f4f4", "Borussia Dortmund": "#151515", "Bayer Leverkusen": "#587185", "Lipsia": "#dd0741", "Eintracht Francoforte": "#f4f4f4",
       "Friburgo": "#f4f4f4", "Augusta": "#016c76"
@@ -494,11 +494,11 @@ window.SG_FANTA_SUPERLEGA_SQUADRE = {
       m1: { b: "#1c63b7", trama: { t: "fili", c: "#3079cf" }, rag: 1, man: "#f7f7f5", col: { t: "v", c: "#0e1f4d" }, pol: [["#0e1f4d", 1.2]] },
       n1: "blu con le maniche bianche che partono dal collo, collo a V blu notte",
       c2: ["#b7b5e8", "#6d66ac", "#6d66ac"], calz2: "#b7b5e8", quale2: "terza",
-      m2: { b: "#b7b5e8", palo: [["#6d66ac", 41, 59], ["#6d66ac", 35.5, 38], ["#6d66ac", 62, 64.5]], man: "#b7b5e8", col: { t: "tondo", c: "#b7b5e8", f: "#dcd2bd" }, pol: [["#dcd2bd", 1]] },
+      m2: { b: "#b7b5e8", palo: [["#6d66ac", 41, 59], ["#6d66ac", 35.5, 38], ["#6d66ac", 62, 64.5]], man: "#b7b5e8", col: { t: "tondo", c: "#b7b5e8", f: "#ece6d6" }, pol: [["#ece6d6", 1]] },
       n2: "lilla con la banda viola al centro e due righe ai lati",
-      c3: ["#dcd2bd", "#0e1f4d", "#dcd2bd"],
-      m3: { b: "#dcd2bd", trama: { t: "diag", c: "#cbbfa5", c2: "#ebe4d3" }, col: { t: "tondo", c: "#0e1f4d" } },
-      n3: "color sabbia a pennellate tono su tono, collo blu notte" },
+      c3: ["#ece6d6", "#0e1f4d", "#ece6d6"],
+      m3: { b: "#ece6d6", trama: { t: "diag", c: "#ddd5c1", c2: "#f6f2e8" }, col: { t: "tondo", c: "#0e1f4d" } },
+      n3: "color avorio a pennellate tono su tono, collo blu notte" },
     "Werder Brema": { lega: "Germania", sigla: "WER", nomi: ["Werder", "Werder Brema"],
       c1: ["#009a59", "#f4f4f4"], righe: 1, pant: "#f4f4f4", calz: "#009a59", num: "#0b5a36",
       m1: { b: "#f8f8f6", palo: [["#009a59", 30, 42], ["#009a59", 58, 70]], man: "#009a59", col: { t: "tondo", c: "#009a59" }, pol: [["#f8f8f6", 1]] },
@@ -615,8 +615,8 @@ window.SG_FANTA_SUPERLEGA_SQUADRE = {
       c1: ["#e30613", "#f4f4f4"], pant: "#e30613", calz: "#e30613",
       m1: { b: "#e30613", trama: { t: "fili", c: "#c4040f" }, col: { t: "tondo", c: "#f7f7f5" } },
       n1: "rossa a righine tono su tono, collo bianco",
-      c2: ["#0c1150", "#e9c46a", "#0c1150"], calz2: "#0c1150", quale2: "terza", num2: "#e9c46a",
-      m2: { b: "#0c1150", pip: "#e9c46a", col: { t: "polo", c: "#0c1150", f: "#e9c46a" }, pol: [["#e9c46a", 0.8]] },
+      c2: ["#0c1150", "#f2d21f", "#0c1150"], calz2: "#0c1150", quale2: "terza", num2: "#f2d21f",
+      m2: { b: "#0c1150", pip: "#f2d21f", col: { t: "polo", c: "#0c1150", f: "#f2d21f" }, pol: [["#f2d21f", 0.8]] },
       n2: "blu notte coi filetti oro",
       c3: ["#f4f4f4", "#00003a", "#00003a"],
       m3: { b: "#f8f8f6", col: { t: "tondo", c: "#f8f8f6", f: "#00003a" } },
@@ -766,7 +766,7 @@ window.SG_FANTA_SUPERLEGA_SQUADRE = {
       m1: { b: "#f7f7f5", meta: ["#e30613", "#f7f7f5"], man: ["#f7f7f5", "#e30613"], pip: "#161616", col: { t: "tondo", c: "#161616" } },
       n1: "metà rossa e metà bianca con le maniche scambiate (bianca dalla parte rossa, rossa dalla parte bianca), collo e strisce sulle spalle neri",
       c2: ["#8fc4e8", "#e30613", "#8fc4e8"], calz2: "#8fc4e8", quale2: "seconda", num2: "#17171b",
-      m2: { b: "#8fc4e8", col: { t: "polo", c: "#8fc4e8", f: "#e30613" }, pol: [["#e30613", 0.8]] },
+      m2: { b: "#8fc4e8", col: { t: "polo", c: "#161616", f: "#e30613" }, pol: [["#161616", 1.6], ["#e30613", 0.8]] },
       n2: "azzurro cielo, colletto a polo, dettagli rossi",
       c3: ["#1f2240", "#f28c28", "#1f2240"], num3: "#f28c28",
       m3: { b: "#1f2240", trama: { t: "rombi", c: "#2a2e55" }, col: { t: "tondo", c: "#1f2240", f: "#f28c28" }, pol: [["#f28c28", 0.8]] },
@@ -909,7 +909,9 @@ window.SG_FANTA_SUPERLEGA_SQUADRE = {
     "Eintracht Francoforte": { c: ["#b9c3cc", "#2b5fb8", "#8fc3e8"], calz: "#9aa0a6", num: "#111111", n: "grigio-azzurro chiaro coi riccioli blu sui fianchi, collo e polsini blu, strisce nere sulle spalle, numero nero",
       m: { b: "#b9c3cc", spalla: "#111111", palo: [["#2b5fb8", 22.8, 26.4], ["#2b5fb8", 73.6, 77.2]], col: { t: "tondo", c: "#2b5fb8" }, pol: [["#2b5fb8", 2]] } }
   };
-  T.calz3 = {}; D.note3 = {};
+  T.calz3 = { "Chelsea": "#f0d104", "Everton": "#f4f4f4", "Hull City": "#f4f4f4", "Valencia": "#f29bc1", "Betis": "#1f4fd8", "Racing Santander": "#161616", "Amburgo": "#f4f4f4", "Schalke 04": "#f4f4f4", "Rennes": "#f4c2cf" };
+  T.numero3["Barcellona"] = "#c9a646";   // la seconda vera (nera e viola) ha numero e nome oro   // i calzettoni delle maglie scritte in maglie3, dove non sono del colore dei pantaloncini (controllo del 30 dic)
+  D.note3 = {};
   // le seconde maglie delle prime 31 dette a parole (le stesse dei commenti nelle tabelle in alto), per chi le vuole leggere dal file delle maglie di trasferta
   D.note2 = {
     "Man City": "nera e oro (le api di Manchester)",

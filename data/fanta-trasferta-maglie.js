@@ -48,7 +48,7 @@ window.SG_FANTA_TRASFERTA = {
     "Roma": {
       seconda: { c: ["#f3efe4", "#8e1f2f", "#f3efe4"], calz: "#f3efe4", num: "#8e1f2f", n: "panna con la banda rossa orlata di giallo sul petto, collo e polsini rossi e gialli",
         m: { b: "#f3efe4", oriz: [["#f0b323", 28, 0, 3.6, 1], ["#a31f2d", 31.6, 0, 8, 1], ["#f0b323", 39.6, 0, 1.6, 1]], col: { t: "tondo", c: "#a31f2d", f: "#f0b323" }, pol: [["#a31f2d", 1.6], ["#f0b323", 1.2]] } },
-      terza: { c: ["#2e2e30", "#f0b323", "#111111"], calz: "#111111", num: "#f2b600", n: "grigio scurissimo con la trama a foglie, strisce nere sulle spalle, bordi neri, gialli e rossi",
+      terza: { c: ["#2e2e30", "#f0b323", "#111111"], calz: "#4a4a4e", num: "#f2b600", n: "grigio scurissimo con la trama a foglie, strisce nere sulle spalle, bordi neri, gialli e rossi",
         m: { b: "#2e2e30", trama: { t: "rombi", c: "#3b3b3e" }, spalla: "#111111", col: { t: "tondo", c: "#111111", f: "#f0b323" }, pol: [["#111111", 1.4], ["#f0b323", 1], ["#b0222e", 1]] } } },
     "Milan": {
       seconda: { c: ["#f6f3ea", "#8e1b26", "#f6f3ea"], calz: "#f6f3ea", num: "#8e1b26", n: "bianco sporco con la trama ad ala tono su tono, collo e polsini rosso scuro, dettagli oro",
@@ -61,7 +61,7 @@ window.SG_FANTA_TRASFERTA = {
       terza: { c: ["#0d0d0f", "#f4f4f4", "#0d0d0f"], calz: "#0d0d0f", num: "#f4f4f4", n: "nera con le onde grigio scuro sul davanti (l'acqua del lago), strisce bianche sulle spalle",
         m: { b: "#0d0d0f", oriz: ["#2e2f33", 20, 13, 6, 6], spalla: "#f4f4f4", col: { t: "tondo", c: "#0d0d0f" } } } },
     "Lazio": {
-      seconda: { c: ["#fbfbf8", "#14214a", "#fbfbf8"], calz: "#fbfbf8", num: "#14214a", n: "bianca a righine in diagonale celesti e blu, collo a V e polsini blu e celesti",
+      seconda: { c: ["#fbfbf8", "#14214a", "#14214a"], calz: "#14214a", num: "#14214a", n: "bianca a righine in diagonale celesti e blu, collo a V e polsini blu e celesti, pantaloncini e calzettoni blu scuro",
         m: { b: "#fbfbf8", trama: { t: "diag", c: "#87c6e8", c2: "#14214a" }, col: { t: "v", c: "#14214a", f: "#87c6e8" }, pol: [["#14214a", 1.4], ["#87c6e8", 1.2]] } },
       terza: { c: ["#101a3a", "#c8a24a", "#101a3a"], calz: "#101a3a", num: "#c8a24a", n: "blu notte con la trama a mosaico tono su tono, colletto a polo e dettagli oro",
         m: { b: "#101a3a", trama: { t: "rombi", c: "#1b2a55" }, col: { t: "polo", c: "#101a3a", f: "#c8a24a" }, pol: [["#c8a24a", 1.2]] } } },
@@ -123,8 +123,13 @@ window.SG_FANTA_TRASFERTA = {
     "Frosinone": {
       seconda: { c: ["#f2efe6", "#101c3d", "#f2efe6"], calz: "#f2efe6", num: "#101c3d", n: "bianco panna col colletto a polo e i polsini blu scuro e gialli",
         m: { b: "#f2efe6", trama: { t: "fili", c: "#e6e2d5" }, col: { t: "polo", c: "#101c3d", f: "#ffd400" }, pol: [["#101c3d", 1.4], ["#ffd400", 1]] } },
-      terza: { c: ["#101c3d", "#f7d117", "#101c3d"], calz: "#101c3d", num: "#f7d117", n: "blu scuro col collo a V e i polsini gialli",
+      terza: { c: ["#101c3d", "#f7d117", "#111111"], calz: "#111111", num: "#f7d117", n: "blu scuro col collo a V e i polsini gialli, pantaloncini e calzettoni neri",
         m: { b: "#101c3d", col: { t: "v", c: "#f7d117", f: "#0b46a6" }, pol: [["#f7d117", 1.4]] } } }
+  },
+  // ---- le divise vere che nel file dei club non ci sono: il Betis lì ha come maglia di trasferta una bianca nostra (quale2 "bianca"), che qui diventa la sua riserva chiara ----
+  VERE: {
+    "Betis": { seconda: { c: ["#0a8a4a", "#c9a646", "#0a8a4a"], calz: "#0a8a4a", num: "#c9a646", n: "verde in due toni col disegno a fiori, scritte e bordi oro (somiglia alla prima, che è a righe verdi e bianche)",
+      m: { b: "#0a8a4a", trama: { t: "rombi", c: "#0b6b3a" }, col: { t: "tondo", c: "#0a8a4a", f: "#c9a646" }, pol: [["#c9a646", 1]] } } }
   },
   // ---- le maglie di riserva scritte a mano (dove quella fatta da sola non va bene): nome -> { chiara: {...} | 0, scura: {...} | 0 } ----
   RISERVE: {
@@ -144,9 +149,11 @@ window.SG_FANTA_TRASFERTA = {
     if (scura && luce(a) < 0.3) a = luce(b) < 0.3 ? "#e9e6dc" : b;      // il colore della squadra è scuro: sui dettagli va l'altro
     if (!scura && luce(a) > 0.8) a = b;
     if (dist(b, fondo) < 90) b = a;
-    return { c: [fondo, a, scura ? fondo : a], calz: fondo, num: a, vera: 0,
+    var num = a;                                                          // il numero deve leggersi: un giallo sul bianco no, allora l'altro colore (o il nero)
+    if (!scura && luce(a) > 0.6) num = luce(b) < 0.6 ? b : NERO;
+    return { c: [fondo, a, scura ? fondo : a], calz: fondo, num: num, vera: 0,
       m: { b: fondo, man: a, col: { t: "v", c: a, f: b }, pol: b === a ? [[fondo, 1.2]] : [[b, 1.8]] },
-      n: (scura ? (fondo === NERO ? "nera" : "blu notte") : "bianca") + " con le maniche, il collo a V e il numero del colore della squadra" };
+      n: (scura ? (fondo === NERO ? "nera" : "blu notte") : "bianca") + " con le maniche, il collo a V e il numero del colore della squadra" + (num !== a ? " (il numero dell'altro colore, perché si legga)" : "") };
   }
   function metti(nome, gruppo, prima, seconda, terza, righe) {
     var s = { gruppo: gruppo, prima: prima, righe: righe ? 1 : 0, seconda: seconda || null, terza: terza || null, chiara: null, scura: null, ordine: [] }, R = D.RISERVE[nome] || {};
@@ -170,6 +177,7 @@ window.SG_FANTA_TRASFERTA = {
     G.ordine.concat(G.riserve || []).forEach(function (q) {
       var v2 = T.quale2[q] === "terza", due = { c: T.colori2[q], calz: T.calz2[q], num: T.numero2[q] || null, m: T.maglie2[q], n: (G.ALTRE && G.ALTRE[q] && G.ALTRE[q].n2) || (G.note2 && G.note2[q]) || "" },
         tre = T.maglie3[q] ? { c: T.colori3[q], calz: (T.calz3 && T.calz3[q]) || T.colori3[q][2] || T.colori3[q][0], num: T.numero3[q] || null, m: T.maglie3[q], n: (G.ALTRE && G.ALTRE[q] && G.ALTRE[q].n3) || (G.note3 && G.note3[q]) || "" } : null;
+      if (T.quale2[q] === "bianca") { D.RISERVE[q] = D.RISERVE[q] || {}; D.RISERVE[q].chiara = due; metti(q, gruppo, T.colori[q], (D.VERE[q] || {}).seconda, tre, T.righe[q]); return; }
       metti(q, gruppo, T.colori[q], v2 ? tre : due, v2 ? due : tre, T.righe[q]);   // dove il gioco usa la terza come maglia di trasferta, qui tornano al loro posto vero
     });
   }

@@ -62,7 +62,7 @@ window.SG_FANTA_NAZIONALI_SQUADRE = {
       c1: ["#a73737", "#1f6b63"], pant: "#a73737", calz: "#2d7f7b",
       m1: { b: "#a73737", trama: { t: "diag", c: "#8a2628" }, col: { t: "v", c: "#1f6b63" }, pol: [["#1f6b63", 1.6]] },
       n1: "rosso mattone con le onde tono su tono, collo a V e polsini verde petrolio, calzettoni verdi",
-      c2: ["#f4f4f4", "#3fb8a5", "#1f6b63"], calz2: "#f4f4f4", quale2: "seconda", num2: "#7a1f2b",
+      c2: ["#f4f4f4", "#3fb8a5", "#f4f4f4"], calz2: "#f4f4f4", quale2: "seconda", num2: "#7a1f2b",
       m2: { b: "#f8f8f6", chevron: [["#8fd9c9", 24, -11], ["#bfeadf", 5, 5]], col: { t: "v", c: "#1f6b63" }, palo: [["#1f6b63", 24, 26], ["#1f6b63", 74, 76]] },
       n2: "bianca con la grande onda verde acqua che scende a punta sul petto, collo a V e fianchi verde petrolio; dietro bianca",
       c3: ["#0b0b0b", "#c9a24b", "#0b0b0b"], num3: "#c9a24b",
@@ -100,7 +100,7 @@ window.SG_FANTA_NAZIONALI_SQUADRE = {
       c1: ["#f6dc1a", "#1c4fa0"], pant: "#1c3f8a", calz: "#d0102a", num: "#1c3f8a",
       m1: { b: "#f6dc1a", pip: "#d0102a", col: { t: "v", c: "#1c4fa0" }, pol: [["#1c4fa0", 0.9]] },
       n1: "gialla, collo a V e polsini blu, strisce rosse sulle spalle, pantaloncini blu, calzettoni rossi",
-      c2: ["#1a7ea8", "#d7f04a", "#1b2a5a"], calz2: "#1b2a5a", quale2: "seconda", num2: "#d7f04a",
+      c2: ["#1a7ea8", "#d7f04a", "#1b2a5a"], calz2: "#d7f04a", quale2: "seconda", num2: "#d7f04a",
       m2: { b: "#1a7ea8", trama: { t: "diag", c: "#0f3f66" }, pip: "#d7f04a", col: { t: "v", c: "#1b2a5a", f: "#d7f04a" }, pol: [["#1b2a5a", 1], ["#d7f04a", 0.6]] },
       n2: "blu petrolio a onde più scure, bordi e strisce sulle spalle giallo fluo" },
     "Germania": { lega: "Nazionali", sigla: "GER", nomi: ["Germania", "Germania"],
@@ -180,7 +180,7 @@ window.SG_FANTA_NAZIONALI_SQUADRE = {
       c2: ["#f4f4f4", "#d0102a", "#f4f4f4"], calz2: "#f4f4f4", quale2: "seconda", num2: "#d0102a",
       m2: { b: "#f8f8f6", trama: { t: "fili", c: "#d0102a" }, col: { t: "v", c: "#d0102a" }, pol: [["#d0102a", 1.6]] },
       n2: "bianca a righine rosse sottili, collo a V e polsini rossi",
-      c3: ["#7a0f1a", "#111111", "#111111"], num3: "#ffffff",
+      c3: ["#7a0f1a", "#111111", "#111111"], num3: "#ffffff", calz3: "#d0102a",
       m3: { b: "#8a101d", sfuma: "#111111", man: "#111111", pip: "#d0102a", col: { t: "tondo", c: "#111111" } },
       n3: "la speciale dell'autunno 2026 (usata contro la Norvegia a novembre): sfuma dal rosso scuro al nero, maniche nere coi profili rossi" },
     // ---- di RISERVA (30 dic 2026, dal Cervello: «più il Messico di riserva»): ha tutto come le altre ma NON entra nell'ordine delle 20 (sta in D.riserve) ----
@@ -201,6 +201,6 @@ window.SG_FANTA_NAZIONALI_SQUADRE = {
     D.LEGHE[n] = a.lega; D.SIGLE[n] = a.sigla; D.NOMI[n] = a.nomi;
     T.colori[n] = a.c1; if (a.righe) T.righe[n] = 1; T.pant[n] = a.pant; T.calz[n] = a.calz; T.maglie[n] = a.m1; if (a.num) T.numero[n] = a.num;
     T.colori2[n] = a.c2; T.calz2[n] = a.calz2; T.quale2[n] = a.quale2; T.maglie2[n] = a.m2; if (a.num2) T.numero2[n] = a.num2;
-    if (a.m3) { T.maglie3[n] = a.m3; T.colori3[n] = a.c3; if (a.num3) T.numero3[n] = a.num3; }
+    if (a.m3) { T.maglie3[n] = a.m3; T.colori3[n] = a.c3; if (a.num3) T.numero3[n] = a.num3; if (a.calz3) { T.calz3 = T.calz3 || {}; T.calz3[n] = a.calz3; } }
   });
 })(window.SG_FANTA_NAZIONALI_SQUADRE);
