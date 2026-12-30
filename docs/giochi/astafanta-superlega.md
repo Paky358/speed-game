@@ -175,3 +175,25 @@ Il proprietario (dal Cervello, 29 dic notte): «la Superlega avrà TUTTE le squa
   - solo i portieri del Parma rendono 5 crediti meno, perché la squadra subisce più di 2 gol a partita.
 - **Il controllo dei campionati (30 dic).** Nella prova finale sulla base (6.000 giornate) nessun campionato è avvantaggiato: lo scarto medio è fra −0,03 e +0,03 per ogni lega.
 - **Stemmi e facce delle squadre nuove.** Ci sono 34 stemmi nuovi in `carte/asta-stemmi/`, presi da Wikipedia: sono marchi, vale quanto scritto sopra. I fogli delle facce delle 22 squadre nuove di Inghilterra e Francia sono in `D:\SG-superlega\fogli\`.
+
+## Tutte e 105 (30 dic 2026, ore 8)
+- Nel file ci sono tutte le squadre dei 5 campionati 2026-27 più il Resto d'Europa: 20 Italia, 20 Inghilterra, 18 Francia, 20 Spagna, 18 Germania e 9 del Resto d'Europa. Nessun calciatore costa 0.
+- **Livelli:** 26 di livello 1, 29 di livello 2, 50 di livello 3. Sono calcolati su 8.000 giornate con tutte le squadre. Al confine (±0,30) una squadra può cambiare livello da un giro all'altro.
+- **Base:** 45 squadre, le 41 di prima più Benfica, Porto, PSV e Fenerbahçe, il Resto d'Europa di livello 1.
+- **Prova finale sulla base (6.000 giornate):** lo scarto per lega va da −0,03 a +0,03, quindi nessun campionato è avvantaggiato.
+- **Squadre da proporre al proprietario per la base.** Sono fuori dalla base ma sono più forti della più debole della base del loro paese:
+
+| Paese | La più debole della base | Più forti di lei, fuori dalla base |
+|---|---|---|
+| Francia | Lione (−0,08) | Nizza (+0,31, livello 1), Lens, Brest, Lilla |
+| Germania | Eintracht (−0,25) | Stoccarda, Elversberg, Mainz |
+| Inghilterra | Man United (−0,56) | Brentford, Hull, Bournemouth, Nottingham, Everton, Sunderland |
+| Spagna | Real Sociedad (−0,70) | Alavés, Espanyol, Osasuna, Rayo, Elche, Racing, Levante, Deportivo, Celta |
+| Italia | — | nessuna più forte della Juventus (−0,37) |
+
+- **Il giro per le squadre che arrivano.** `bash D:/SG-superlega/strumenti/giro-nuove.sh`, lanciato dalla cartella del progetto. Fa tutto da solo:
+  - il file del gioco;
+  - il correttivo in un passo solo, per chi non ce l'ha;
+  - i livelli, su 8.000 giornate;
+  - gli stemmi;
+  - il controllo dei campionati.
