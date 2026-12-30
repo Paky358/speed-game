@@ -12,6 +12,9 @@
 // nu7: chi usava già l'app prima (ha memoria «sg-…») non è nuovo; la pagina per Google di un gioco conta il nuovo e la pagina letta.
 // nu8: la pagina a parte dei numeri (js/numeri-pagina.js) coi dati finti: adesso, oggi, periodi, traguardi (foto con foto.js).
 // nu12: 🟢 adesso, i biglietti di un telefono vero e quello che ne vede IL PAPPONE. nu13: revelhouse.it/#numeri.
+// nu14: (28 dic 2026) «Fin dove arrivano nelle partite» nella pagina: manche della Ruota, giri e giochi a premi del Prezzo, carte della Linea.
+// nu18: (29 dic 2026) le frasi sotto i numeri dicono quello che si conta davvero, a 360x640 e 412x915.
+// nu15, nu16, nu17: i punti contati in partite vere del Prezzo (Bot, Bot a soli oggetti, online in 3 con chi ricarica): prima si carica prezzo/base.js.
 // nu9: (27 dic 2026) l'imbuto vero: da TikTok, ospite, una partita finita, salva il profilo dal Profilo, torna il giorno dopo.
 // nu10: «Trova la partita»: ha il suo modo (t), non più «stesso telefono»; comincia, finisce e i minuti che viaggiano col primo invio.
 // nu11: chi era arrivato prima dei conti nuovi non entra nell'imbuto; le provenienze; la pagina con pochi giorni e senza dati nuovi.
@@ -258,7 +261,9 @@
         if (d === 0) { var hOra = +new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Rome", hour: "2-digit", hour12: false }).format(new Date()) % 24; for (h = 0; h < 24; h++) { var ch = ("0" + h).slice(-2); if (h > hOra) delete m["h_" + ch]; else m["mh_" + ch] = R(m["h_" + ch] * 9); } }
       }
       D.g = { astafanta_o_s: 60, astafanta_o_c: 52, astafanta_o_f: 47, astafanta_o_n: 9, astafanta_t_s: 64, astafanta_t_c: 58, astafanta_t_f: 39, astafanta_t_n: 21, astafanta_b_c: 12, astafanta_b_f: 8, astafanta_b_n: 9, quiz_o_s: 36, quiz_o_c: 31, quiz_o_f: 28, quiz_o_n: 6, quiz_b_c: 12, quiz_b_f: 9, quiz_b_n: 10,
-        ruota_o_s: 30, ruota_o_c: 27, ruota_o_f: 15, ruota_o_n: 5, ruota_b_c: 9, ruota_b_f: 3, ruota_b_n: 3, ruota_o_m1: 25, ruota_o_m2: 22, ruota_o_m3: 18, ruota_o_m4: 16, ruota_b_m1: 7, ruota_b_m2: 5, timeline_o_s: 23, timeline_o_c: 20, timeline_o_f: 16, timeline_o_n: 4, timeline_l_c: 7, timeline_l_f: 5, timeline_l_n: 6, impostore_l_c: 9, impostore_l_f: 8, impostore_l_n: 11, tris_o_s: 2 };
+        ruota_o_s: 30, ruota_o_c: 27, ruota_o_f: 15, ruota_o_n: 5, ruota_b_c: 9, ruota_b_f: 3, ruota_b_n: 3, ruota_o_m1: 25, ruota_o_m2: 22, ruota_o_m3: 18, ruota_o_m4: 16, ruota_b_m1: 7, ruota_b_m2: 5, timeline_o_s: 23, timeline_o_c: 20, timeline_o_f: 16, timeline_o_n: 4, timeline_l_c: 7, timeline_l_f: 5, timeline_l_n: 6, impostore_l_c: 9, impostore_l_f: 8, impostore_l_n: 11, tris_o_s: 2,
+        prezzo_o_s: 14, prezzo_o_c: 12, prezzo_o_f: 6, prezzo_o_n: 2, prezzo_b_c: 8, prezzo_b_f: 3, prezzo_b_n: 3, prezzo_o_m1: 11, prezzo_o_m2: 9, prezzo_b_m1: 5, prezzo_b_m2: 4, prezzo_o_ruota: 8, prezzo_b_ruota: 4, prezzo_o_vetrina: 7, prezzo_b_vetrina: 3,
+        prezzo_o_pimirino: 8, prezzo_o_pfmirino: 7, prezzo_b_pimirino: 4, prezzo_b_pfmirino: 1, prezzo_o_piplinko: 9, prezzo_o_pfplinko: 9, prezzo_b_og1: 6, prezzo_b_og10: 2, prezzo_b_og2: 5, timeline_o_m1: 19, timeline_o_m2: 18, timeline_o_m5: 16, timeline_l_m1: 7, timeline_l_m10: 1 };
       Object.keys(D.g).forEach(function (x) { D.g[x] = R(D.g[x] * nn / 110); });
       l.push({ id: piu(oggi, -d) + "_0", dati: D });
     }
@@ -347,6 +352,61 @@
     azzera();
     return "23 dentro, 13 giocano, 7 in Trova la partita; oggi e 7 giorni giusti; 360, 412 e 1366";
   } });
+
+  COPIONE.aggiungi("nu14", { nome: "Fin dove arrivano nelle partite: Ruota, Prezzo (giri e giochi a premi), Linea del Tempo", fai: async function () {
+    azzera(); var P = await apriPagina("Padrone14"), oggi = P.SGNumeri.giorno(), F = W.__NU.finti = datiFinti(oggi, 12, 12), g = F[1].dati.g, c = P.SGCuore.cifre;
+    P.SGCuore.schermataNumeri(function () {}); await aspettaPagina(P); q(P, '.np-per button[data-p="ieri"]').click(); await W.dorme(200);
+    var d = apri1(P, "findove"), t = d.textContent; await W.dorme(200);
+    function riga(nome) { var r = [].filter.call(d.querySelectorAll("tr"), function (x) { return x.firstChild.textContent === nome; }); if (!r.length) no("manca la riga «" + nome + "» («" + t.slice(0, 500) + "»)"); return r[0].textContent.slice(nome.length); }
+    function vale(nome, n) { if (riga(nome).indexOf(c(n)) !== 0) no("«" + nome + "» dice " + riga(nome) + " invece di " + n); }
+    vale("Finiscono la manche 1", g.ruota_o_m1 + g.ruota_b_m1); vale("Finiscono la manche 4", g.ruota_o_m4); vale("Finiscono il giro 2", g.prezzo_o_m2 + g.prezzo_b_m2); vale("Arrivano alla Vetrina finale", g.prezzo_o_vetrina + g.prezzo_b_vetrina);
+    vale("Oggetto 10", g.prezzo_b_og10); vale("Giocano la carta 1", g.timeline_o_m1 + g.timeline_l_m1); vale("Giocano la carta 10 o più in là", g.timeline_l_m10);
+    var mi = g.prezzo_o_pimirino + g.prezzo_b_pimirino, vi = mi - g.prezzo_o_pfmirino - g.prezzo_b_pfmirino; if (riga("Il Mirino") !== c(mi) + c(vi)) no("Il Mirino: " + riga("Il Mirino") + " invece di " + mi + " e " + vi);
+    if (t.indexOf("Il Mirino") > t.indexOf("La Cascata")) no("il gioco dove si fermano di più non è il primo"); if (t.indexOf("Oggetto 2") > t.indexOf("Oggetto 10")) no("gli oggetti non sono in fila");
+    if (/La Spesa|manche 5|NaN|undefined/.test(t)) no("righe che non dovevano esserci: " + t.slice(0, 600));
+    // i numeri di sempre non cambiano: chi comincia non somma i punti nuovi
+    var com = 0; Object.keys(g).forEach(function (x) { if (/_c$/.test(x)) com += g[x]; }); if (numeroDi(P, "Cominciano una partita") !== c(com)) no("cominciano: " + numeroDi(P, "Cominciano una partita") + " invece di " + com);
+    W.misuraTel("Padrone14", 360, 740, 0); await W.dorme(500); largo(P, "360"); await intera(P, "Padrone14", 412, "telefono-fin-dove"); W.misuraTel("Padrone14", 1366, 768, 0); await W.dorme(500); largo(P, "1366"); await intera(P, "Padrone14", 1366, "computer-fin-dove");
+    if (errori(P).length) no("errori: " + errori(P).join(" | ")); azzera(); return "righe giuste, in ordine, a 360 e 1366";
+  } });
+  // nu18 (29 dic 2026): le frasi sotto i numeri dicono quello che si conta, a cavallo del primo giorno dell'imbuto; 360x640 e 412x915
+  COPIONE.aggiungi("nu18", { nome: "Le frasi della pagina Numeri: chi ha letto solo una pagina, prima e dopo il primo giorno dell'imbuto", fai: async function () {
+    azzera(); var P = await apriPagina("Padrone18"), oggi = P.SGNumeri.giorno(), F = W.__NU.finti = datiFinti(oggi, 40, 4), c = P.SGCuore.cifre;
+    P.__numeriProva.dal = F[3].id.split("_")[0];   // (l'imbuto parte 3 giorni fa: «7 giorni» sta a cavallo)
+    var aperti = function (d) { return Object.keys(d.m).reduce(function (t, x) { return t + (/^i_.._a$/.test(x) ? d.m[x] : 0); }, 0); }, dopo = 0, prima = 0;
+    for (var i = 1; i <= 7; i++) if (i <= 3) dopo += F[i].dati.n - aperti(F[i].dati); else prima += F[i].dati.n - F[i].dati.ia;
+    P.SGCuore.schermataNumeri(function () {}); await aspettaPagina(P);
+    var o = F[0].dati, t = boxDi(P, "Da dove arrivano").textContent, so = o.n - aperti(o);
+    if (t.indexOf("In più " + c(so) + " hanno letto solo una di quelle pagine, senza aprire l'app: non sono contati nelle barre.") < 0 || /Attenzione/.test(t)) no("oggi: " + t.slice(-500));
+    q(P, '.np-per button[data-p="7"]').click(); await W.dorme(200); t = boxDi(P, "Da dove arrivano").textContent;
+    if (t.indexOf("In più " + c(dopo) + " hanno") < 0 || t.indexOf("(qui sono " + c(prima) + ")") < 0) no("7 giorni, attesi " + dopo + " e " + prima + ": " + t.slice(-600));
+    // le barre: quello che dice la frase (prima ci sono dentro, dopo no)
+    var att = 0; for (i = 1; i <= 7; i++) att += i <= 3 ? F[i].dati.m.i_gg_a : F[i].dati.f.gp_mini_asta;
+    var gg = [].filter.call(boxDi(P, "Da dove arrivano").querySelectorAll(".nu-b"), function (x) { return /^Google e simili/.test(x.textContent); })[0]; if (gg.querySelector("b").textContent !== c(att)) no("Google e simili " + gg.querySelector("b").textContent + " invece di " + att);
+    pieghe(P).forEach(function (d) { d.open = true; }); await W.dorme(500);
+    var x = q(P, ".np").textContent; ["prima della giornata", "per ogni modo", "Tra i nuovi, ", "tra i nuovi c'è anche chi ha letto solo", "Aste arrivate alla fine", "Le nostre pagine fatte per Google", "Telefono o tablet", "presenze"].forEach(function (y) { if (x.indexOf(y) < 0) no("manca «" + y + "»"); });
+    if (/trovata su Google|Usciti a metà|NaN|undefined/.test(x)) no("c'è ancora una frase vecchia o un conto rotto");
+    var mis = [[360, 640], [412, 915]];
+    for (i = 0; i < 2; i++) {
+      W.misuraTel("Padrone18", mis[i][0], mis[i][1], 0); await W.dorme(600); largo(P, mis[i].join("x")); giganti(P);
+      [].forEach.call(P.document.querySelectorAll(".np p, .np small, .np td, .np th, .np .nu-ria, .np .nu-tit"), function (e) { var r = e.getBoundingClientRect(); if (r.width && (r.right > P.innerWidth - 6 || r.left < 6 || e.scrollWidth > e.clientWidth + 1 && P.getComputedStyle(e).display !== "inline")) no(mis[i].join("x") + ": frase tagliata «" + e.textContent.slice(0, 70) + "»"); });
+      await W.scatta("Padrone18", "frasi-" + mis[i][0] + "-in-alto"); await intera(P, "Padrone18", mis[i][0], "frasi-" + mis[i][0] + "-intera");
+    }
+    if (errori(P).length) no("errori: " + errori(P).join(" | ")); azzera(); return "oggi " + so + " solo lette; 7 giorni " + dopo + " fuori e " + prima + " dentro; frasi intere a 360x640 e 412x915";
+  } });
+  // i punti di una partita vera: si gioca con le prove del Prezzo (prezzo/base.js), poi si guarda cosa ha contato ogni telefono
+  function puntiPrezzo(tel, m) { var t = tutti(tel), o = {}; Object.keys(t).forEach(function (x) { var r = new RegExp("^g\\.prezzo_" + m + "_(.+)$").exec(x); if (r) o[r[1]] = t[x]; }); return o; }
+  async function giocata(prova, nomi, m) { azzera(); if (!COPIONE.scenari[prova]) no("manca prezzo/base.js"); await COPIONE.scenari[prova].fai(); var o = {}; for (var i = 0; i < nomi.length; i++) { await svuota(W.finestra(nomi[i])); o[nomi[i]] = puntiPrezzo(nomi[i], m); } return o; }
+  function tvGiusta(chi, o) {
+    attesi(chi, o, { c: 1, f: 1, m1: 1, m2: 1, m3: 0, ruota: 1, vetrina: 1 });
+    var pi = Object.keys(o).filter(function (x) { return /^pi/.test(x); }), pf = Object.keys(o).filter(function (x) { return /^pf/.test(x); });
+    if (pi.length !== 2 || pf.length !== 2 || pi.some(function (x) { return !o["pf" + x.slice(2)] || o[x] !== 1; })) no(chi + ": i giochi a premi " + JSON.stringify(o));
+  }
+  COPIONE.aggiungi("nu15", { nome: "Prezzo col Bot (come in TV, veloce): 2 giri, 2 giochi a premi, Ruota e Vetrina, una volta sola", fai: async function () { var o = await giocata("pz2", ["Paky"], "b"); tvGiusta("Paky", o.Paky); return JSON.stringify(o); } });
+  COPIONE.aggiungi("nu16", { nome: "Prezzo col Bot a soli oggetti: contati gli oggetti, niente giri né premi", fai: async function () {
+    var o = (await giocata("pz3", ["Paky"], "b")).Paky; attesi("Paky", o, { c: 1, f: 1, og1: 1, og3: 1, og6: 1, og7: 0, m1: 0, ruota: 0 }); return JSON.stringify(o);
+  } });
+  COPIONE.aggiungi("nu17", { nome: "Prezzo online in 3, uno ricarica: ognuno conta i suoi punti una volta sola", fai: async function () { var o = await giocata("pz5", ["Paky", "Luca", "Sara"], "o"); ["Paky", "Luca", "Sara"].forEach(function (n) { tvGiusta(n, o[n]); }); return JSON.stringify(o); } });
 
   COPIONE.aggiungi("nu12", { nome: "🟢 Adesso: i biglietti di un telefono (app → cerca → gioca → via), IL PAPPONE mai, spento niente", fai: async function () {
     azzera(); W.__NU.adessoSu = true;

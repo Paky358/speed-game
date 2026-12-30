@@ -187,7 +187,7 @@
     else if (v.fase === "attesa") tocca(wTiene(X), /Finisci qui la partita/);
   }
   COPIONE.aggiungi(585, { nome: "Riserva · Linea del tempo: l'host si spegne, Giulia porta avanti la partita fino alla classifica; poi l'host torna da giocatore", fai: function () {
-    return provaRiserva({ gid: "timeline", tessera: "La linea del tempo", imp: { carte: 2 }, torna: true,
+    return provaRiserva({ gid: "timeline", tessera: "La Linea del Tempo", imp: { carte: 2 }, torna: true,
       prima: function (v) { return v.fase === "turno" && v.n >= 2; }, passoPrima: passoTl, passo: passoTl,
       dentroPaky: function (v) { return (v.giocatori || []).some(function (g) { return g.id === "host" && !g.via; }); } });
   } });
@@ -513,7 +513,7 @@
       w[amici[i]] = await W.apriTel(amici[i], { hash: "sala=" + S, x: 185 * (i + 1), salaSempre: true, spiaR: true, prima: A.contaPartite(amici[i]) });
       if (!await W.aspetta(function () { return ((vm(S).membri) || []).length === q; }, 10000)) no(amici[i] + " non entra nella Sala");
     }
-    var C = await A.lanciaDallaSala("Paky", S, "La linea del tempo");
+    var C = await A.lanciaDallaSala("Paky", S, "La Linea del Tempo");
     if (!await W.aspetta(function () { return A.contaDentro(vm(C)) === 3; }, 10000)) no("nella Linea del tempo della Sala non sono in 3");
     var X = { gid: "timeline", C: C, ids: { Paky: "host", Giulia: A.mioId("Giulia"), Luca: A.mioId("Luca") }, vivi: nomi.slice(), fatti: {} };
     var pTl = function (v) { return passoTl(v, X); };

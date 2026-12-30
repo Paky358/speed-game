@@ -101,18 +101,18 @@
   }
 
   // ---- contare ----
-  function conta(campo, g) {
+  function conta(campo, g, zitto) {   // (zitto = non fa partire un invio suo: viaggia col primo che parte)
     if (spento()) return;
     g = g || giorno();
     var q = M.q[g] = M.q[g] || {};
     q[campo] = (q[campo] || 0) + 1;
-    salva(); programma();
+    salva(); if (!zitto) programma();
   }
   function oggiSegni() { var g = giorno(); if (!M.d || M.d.g !== g) M.d = { g: g, k: {} }; return M.d.k; }
-  function unaVoltaOggi(campo) {
+  function unaVoltaOggi(campo, zitto) {
     if (spento()) return;
     var k = oggiSegni(); if (k[campo]) return;
-    k[campo] = 1; conta(campo);
+    k[campo] = 1; conta(campo, null, zitto);
   }
   // =========================================================
   //  IL CRUSCOTTO (27 dic 2026): chi arriva → comincia → finisce → salva il profilo, sul giorno d'ARRIVO e per provenienza
@@ -409,10 +409,14 @@
 
   // 🎡 (26 dic 2026) i giochi a manche: persone arrivate alla fine della manche 1, 2, 3, 4, 5 (5 = dalla quinta in poi), una al giorno a
   // testa come «cominciano». Sta tra i giochi («g.<gioco>_<o|l|b>_m1»), quindi la regola di Firebase lo accetta già
-  function manche(gid, n) {
+  // (28 dic 2026) massimo = l'ultimo numero contato (di partenza 5). Con numeriPunto un punto col suo nome («ruota», «pimirino»…): solo
+  // lettere e numeri. Non fanno partire invii loro: viaggiano col primo che parte (di solito quando l'app va in secondo piano)
+  function manche(gid, n, massimo) { if (n >= 1) punto(gid, "m" + Math.min(massimo || 5, Math.floor(n))); }
+  function punto(gid, p) {
     try {
-      if (spento() || !ctx || ctx.g !== chiave(gid) || !(n >= 1)) return;
-      unaVoltaOggi("g." + ctx.g + "_" + ctx.m + "_m" + Math.min(5, Math.floor(n)));
+      p = String(p || "").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 20);
+      if (p.length < 2 || spento() || !ctx || ctx.g !== chiave(gid)) return;   // (una lettera sola è di s, c, f, n)
+      unaVoltaOggi("g." + ctx.g + "_" + ctx.m + "_" + p, true);
     } catch (e) {}
   }
 
@@ -511,6 +515,9 @@
   cuore.numeriFase = NUMERI ? fase : function () {};
   cuore.numeriFine = NUMERI ? finita : function () {};
   cuore.numeriManche = NUMERI ? manche : function () {};
+  cuore.numeriPunto = NUMERI ? punto : function () {};
+  // 📣 (28 dic 2026) i tocchi sui segni dei nostri social nella prima schermata: m.so_ig / so_tk / so_yt, ogni tocco un «+1»
+  cuore.numeriSocial = NUMERI ? function (k) { if (/^(ig|tk|yt)$/.test(k)) conta("m.so_" + k, null, true); } : function () {};
   // 🔎 (19 dic 2026, chat «Trova la partita») i conti di «Trova la partita» della Mini Asta: tp_cerca, tp_utenti (una volta al giorno),
   // tp_via_1…tp_via_4 (partite partite con N persone vere), tp_fine, tp_altra («Un'altra partita»), tp_esce, tp_unione, tp_posto_bot,
   // tp_senza_rete, tp_annulla. Solo «+1», come gli altri (nel foglio del giorno sotto «tp»: la pagina li mostra nel riquadro «🔎 Trova la partita»)

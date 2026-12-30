@@ -2295,6 +2295,7 @@
     if (ok) { g.punti += PUNTI * molt + bonus; }   // (14 dic 2026, il proprietario: chi sbaglia la sua carta prende 0, non −100)
     if (ok || ladri.length) { stato.linea.push(carta); ordina(stato.linea); stato._nuovo = carta.titolo; }   // (rubata: entra anche lei)
     g.restano -= 1;
+    try { window.SGCuore.numeriManche("timeline", stato.carte - Math.max.apply(null, stato.giocatori.map(function (x) { return x.restano; })), 10); } catch (e) {}   // 📊 (la carta che hanno giocato tutti)
     await rivelazione(S, { gi: gi, voti: voti, dopo: stato.giocatori.map(function (x) { return x.punti; }),
       es: { giusto: ok, anno: carta.anno, titolo: carta.titolo, fatto: carta.fatto, cat: carta._cat, nome: g.nome, scaduto: gap == null, finito: g.restano === 0,
         delta: (ok ? PUNTI : 0) * molt, doppio: doppio, errore: errore, prima: vic.prima || null, dopo: vic.dopo || null,
@@ -2387,6 +2388,7 @@
     }
     // tutti insieme: la carta si gira
     var r = chiudiL(stato, carta, mosse);
+    try { window.SGCuore.numeriManche("timeline", stato.giro, 10); } catch (e) {}   // 📊 (a quale carta si arriva)
     var mio = stato._io >= 0 ? r.risultati.filter(function (x) { return x.id === stato.giocatori[stato._io].id; })[0] : null;
     if (mio) tPiazza(stato._T, mio.giusto, carta._cat);
     var V = { giocatori: stato.giocatori, lin: stato.lin, vinci: stato.vinci, spar: stato.spar,
@@ -3185,8 +3187,19 @@
       onComincia: comincia, onNuova: function () { if (st.fase === "fine") nuova(); },
       onFinisci: function () { if (st.fase === "attesa") finisci(); },   // chi manca non torna più: si chiude qui
       onEsci: function (soloRete) {
-        clearTo(); t.ricorda(null); rete.chiudi(); if (soloRete !== true) t.esci();
+        clearTo();
+        if (soloRete !== true && passa()) return t.esci();
+        t.ricorda(null); rete.chiudi(); if (soloRete !== true) t.esci();
       } };
+    // (29 dic 2026) esco io che tengo la partita, ma a metà gli altri continuano: la copia di adesso al primo vice e il tavolo passa
+    // a lui (t.passaTavolo: il core). false = niente da passare (saletta, classifica finale, nessun altro): si chiude come prima
+    function passa() {
+      if (!st.iniziata || st.fase === "lobby" || st.fase === "fine" || !t.passaTavolo) return false;
+      salva();
+      var C = rete.codice; if (!t.passaTavolo()) return false;
+      if (SGNet.ricordaId && C) SGNet.ricordaId(C, IO);   // (se rientra è la stessa persona: il suo posto e i suoi punti)
+      return true;
+    }
     // la Rivincita dei tasti di fine comuni: tutti di nuovo nella saletta, stessi amici (il core fa il 3-2-1)
     t.onRivincita = cb.onNuova;
     function disegna() {
@@ -3200,6 +3213,8 @@
 
   function ospiteEntra(t, codice) {
     if (!(window.SGNet && SGNet.disponibile())) return schermataNoNet(t);
+    // chi tiene la partita sparisce: 6 secondi (se ricarica fa in tempo a tornare), 15 se ha chiuso l'app o risponde a un messaggio
+    if (t.subentro) t.subentro({ ms: 6000, pausa: 15000, testo: "⏳ Un attimo: la partita continua…" });
     REG = null;
     var el = t.el, S = { myId: null, vm: null, rete: null, nome: "", msg: null, T: null, tFatto: false, tVia: null };
     function invia(m) { if (S.rete) { if (S.vm) { m.n = S.vm.n; if (m.t === "scelta") m.c = S.vm.cambi || 0; } S.rete.invia(m); } }
@@ -3384,8 +3399,17 @@
   function guardaL(vm, id) { return !giocanoVm(vm).some(function (g) { return g.id === id; }); }
   // la linea di un giocatore dalla foto, con la spiegazione di ogni carta (ritrovata sul telefono)
   function linDi(vm, id) { return ((vm.lin || {})[id] || []).map(function (e) { return { anno: e.anno, titolo: e.titolo, cat: e.cat, fatto: fattoDi(e) }; }); }
+  // 📊 (28 dic 2026) i conti anonimi: a quale carta arriva chi gioca (a turno la SUA carta; tutti insieme e «Ognuno la sua linea» quella del giro)
+  function contaCarta(vm, mioId) {
+    try {
+      var io = trovaG(vm, mioId); if (!io) return;
+      var n = vm.fase === "esito" ? (vm.turnoId === mioId ? vm.carte - io.restano : 0) : vm.fase === "tEsito" || vm.fase === "lEsito" ? vm.giro : 0;
+      if (n >= 1) window.SGCuore.numeriManche("timeline", n, 10);
+    } catch (e) {}
+  }
   function disegnaVM(t, vm, cb) {
     if (vm.fase === "lobby") { ultimaFase = "lobby"; REG = null; return disegnaLobby(t, vm, cb); }
+    contaCarta(vm, cb.myId);
     var ids = vm.giocatori.map(function (g) { return g.id; }).join("|");
     // regia nuova: la prima volta, in un'altra stanza o in una partita nuova (la regia vecchia non serve più)
     if (!REG || REG.codice !== vm.codice || REG.partita !== vm.partita || (!REG.S.vivo() && !REG.fineFatta)) {

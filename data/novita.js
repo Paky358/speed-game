@@ -10,6 +10,44 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 850,
+    data: "29 dicembre 2026",
+    titolo: "📜 La Linea del Tempo: se chi ospita esce, si continua",
+    descrizione: [
+      "🚪 Online, se chi ospita esce o chiude l’app, la partita non finisce più: la porta avanti un amico, con gli stessi punti e le stesse carte.",
+      "👋 Chi è uscito può rientrare e ritrova il suo posto."
+    ]
+  },
+  {
+    v: 849,
+    data: "29 dicembre 2026",
+    titolo: "📣 Seguici su Instagram, TikTok e YouTube",
+    descrizione: [
+      "📣 Nella prima schermata, in alto a destra, ci sono i segni di Instagram, TikTok e YouTube: un tocco e sei sulla nostra pagina.",
+      "🪙 Le tue Speed Coins ora le trovi nel Profilo e nei giochi che le usano."
+    ]
+  },
+  {
+    v: 848,
+    data: "29 dicembre 2026",
+    titolo: "📋 Pagelle a ruota in «Trova la partita»",
+    descrizione: [
+      "⚡ Mini Asta del Fanta: in «Trova la partita» i voti escono uno dopo l'altro, una squadra dopo l'altra, senza aspettare nessuno.",
+      "👆 «Avanti» ora ce l'hanno tutti: quando lo tocca metà del tavolo si passa subito alla squadra dopo."
+    ]
+  },
+  {
+    v: 847,
+    data: "28 dicembre 2026",
+    titolo: "🥅 Porte più vere nella Mini Asta",
+    descrizione: [
+      "⚽ Nella giornata della Mini Asta del Fanta le porte hanno la rete vera: profonda, coi fianchi e i sostegni dietro.",
+      "🕸️ Al gol la rete si gonfia dove entra il pallone, lo tiene un attimo e poi torna a posto.",
+      "💥 Pali e traversa con luce e ombra, e quando li prendi tremano.",
+      "⌚ Con la goal-line il pallone resta sulla riga fino al verdetto: la rete si muove solo se è gol."
+    ]
+  },
+  {
     v: 846,
     data: "28 dicembre 2026",
     titolo: "🔎 Trova la partita anche insieme a un amico",

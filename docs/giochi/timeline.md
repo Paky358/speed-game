@@ -126,3 +126,15 @@ Un amico del proprietario, alla prima partita: «sembrava non gli contassero ben
 - **Il risultato dice PERCHÉ si perdono 50** (28 dic 2026, novità v842; scritte scelte tramite il Cervello): «Giulia voleva rubarla, ma Paky aveva ragione»; se sbagliano tutti e due «…ma anche il suo posto era sbagliato». Sotto i tasti del furto, solo la prima volta come prima: «Paky ha sbagliato? Posto giusto +100 · se no −50». La casella dell'anno col numero spento resta com'è.
 - **DECISO dal proprietario (28 dic 2026, novità v842): due carte dello stesso anno, chi ruba nell'altro posto giusto prende 0**, non più −50 (0 anche sull'ultima carta doppia): «a questo punto gli darei 0 perché diciamo che non ha cambiato l'anno, non facciamogli perdere punti e diamogli 0». SOLO se chi gioca ha messo giusto e anche il posto di chi ruba è giusto (`pari`); chi gioca prende i suoi punti come sempre, tutto il resto è identico. Scritta: «Anche il posto di Giulia andava bene · 0 punti». Per i trofei dei voti quel furto non conta: né azzeccato né sbagliato, la serie resta com'era. NON si blocca quel posto a chi ruba: svelerebbe l'anno prima del risultato.
 - Prove: `preferiti/linea-punti.js` (lpa, lpa2, lpb, lpc, lpd, lpe, lpl = i conti; lpg1-lpg5 = la rete; lpf = le foto).
+
+## 🚪 Se chi ospita se ne va, la partita continua (29 dic 2026)
+Regola del progetto: «MAI una partita persa perché uno esce»; il proprietario, tramite il Cervello: «Vai». Prima, se chi teneva la partita toccava ‹ ed «Esci», gli altri leggevano «🚪 L'host ha chiuso la partita»; se chiudeva l'app restavano fermi un minuto.
+- **Esce apposta** (‹ ed «Esci»): un amico prende la partita in circa 1 secondo e mezzo e si gioca di nuovo dopo circa 6 (in mezzo c'è «🔁 Partita ripresa!»). `passa()` nel lato di chi ospita: la copia di adesso, poi `t.passaTavolo()` del core.
+- **Rete persa o telefono spento**: 6 secondi (così chi ricarica la pagina fa in tempo a tornare a tenerla lui), si gioca dopo circa 11.
+- **App chiusa, o in secondo piano e poi sparita**: 15 secondi invece di 60 (`t.subentro`), si gioca dopo circa 20.
+- **Il turno a metà si rigioca con la stessa carta**; se il risultato era già uscito si passa al turno dopo. Punti e carte restano. Chi manca viene saltato.
+- **Chi rientra** dal link o con «Rientra ▶» della Sala è la stessa persona: stesso posto, stessi punti (`SGNet.ricordaId`). Gioca, non ospita più.
+- **Si chiude come prima** in saletta, sulla classifica finale e quando non resta nessun altro.
+- **Le date** delle carte non uscite arrivano ai telefoni di riserva solo nella copia del core, come già prima: non compaiono mai sullo schermo.
+- **Limite della Sala**: se chi tiene la Sala esce e non rientra, il risultato di quella partita non entra nella classifica della serata e il suo riquadro «Si gioca…» resta finché non sceglie un altro gioco. È la parte comune, vale per tutti i giochi: qui non si tocca.
+- Prove: `preferiti/linea-esce.js` dopo `passo5/riserva.js` (`le-…`), sempre a ×1.
