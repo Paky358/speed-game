@@ -226,8 +226,9 @@
   A.biancaSrc = function (colore) {   // la maglia bianca da trasferta, col colletto e i polsini del colore della squadra
     var id = "b" + colore; return CACHE_SRC[id] || (CACHE_SRC[id] = "data:image/svg+xml," + encodeURIComponent(disegna({ b: "#f4f4f4", col: { t: "tondo", c: colore }, pol: [[colore, 2.4]] }, "asb" + String(colore).replace(/\W/g, ""))));
   };
-  A.kitSrc = function (base, colore) {   // 👕 (30 dic 2026) una maglia da trasferta coi suoi colori: il fondo e il colletto e i polsini
-    var id = "k" + base + colore; return CACHE_SRC[id] || (CACHE_SRC[id] = "data:image/svg+xml," + encodeURIComponent(disegna({ b: base, col: { t: "tondo", c: colore }, pol: [[colore, 2.4]] }, "ask" + String(base + colore).replace(/\W/g, ""))));
+  function fasciaDi(f) { return f ? [[f[0], 36, 0, 7, 1], [f[1], 43, 0, 4, 1]] : undefined; }   // (la fascia del club sul petto: due bande dritte)
+  A.kitSrc = function (base, colore, fascia) {   // 👕 (30 dic 2026) una maglia da trasferta coi suoi colori: il fondo, il colletto, i polsini e la fascia del club
+    var id = "k" + base + colore + (fascia || ""); return CACHE_SRC[id] || (CACHE_SRC[id] = "data:image/svg+xml," + encodeURIComponent(disegna({ b: base, col: { t: "tondo", c: colore }, pol: [[colore, 2.4]], oriz: fasciaDi(fascia) }, "ask" + String(id).replace(/\W/g, ""))));
   };
   A.magliaSrc = function (squadra) {   // pronta per <img src> o background-image: url("...")
     var id = chiave(squadra);
@@ -245,10 +246,11 @@
   var MIS_NUM = 30;
   var CACHE_DIETRO = {};
   function xml(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/'/g, "&apos;"); }
-  A.magliaRetro = function (squadra, numero, nome) {
-    var k = chiave(squadra), id = k < 0 ? "x" : k, d = k < 0 ? GRIGIA : DATI[A.SQUADRE[k]];
-    if (!CACHE_DIETRO[id]) CACHE_DIETRO[id] = disegna(d, "asr" + id, true).replace(/<\/svg>$/, "");
-    var base = d.meta ? d.meta[0] : d.b, num = NUMERO[A.SQUADRE[k]] || (luce(base) > 150 ? "#17171b" : "#ffffff");
+  A.magliaRetro = function (squadra, numero, nome) {   // (squadra può essere anche { b: fondo, c: colletto }: la maglia da trasferta fatta apposta, 30 dic 2026)
+    var fatta = squadra && typeof squadra === "object", k = fatta ? -1 : chiave(squadra), id = fatta ? "k" + squadra.b + squadra.c + (squadra.f || "") : k < 0 ? "x" : k;
+    var d = fatta ? { b: squadra.b, col: { t: "tondo", c: squadra.c }, pol: [[squadra.c, 2.4]], oriz: fasciaDi(squadra.f) } : k < 0 ? GRIGIA : DATI[A.SQUADRE[k]];
+    if (!CACHE_DIETRO[id]) CACHE_DIETRO[id] = disegna(d, "asr" + String(id).replace(/\W/g, ""), true).replace(/<\/svg>$/, "");
+    var base = d.meta ? d.meta[0] : d.b, num = (!fatta && NUMERO[A.SQUADRE[k]]) || (luce(base) > 150 ? "#17171b" : "#ffffff");
     var bordo = luce(num) > 150 ? "#141414" : "#ffffff", s = CACHE_DIETRO[id], F = " font-family='Arial Black,Arial,Helvetica,sans-serif' font-weight='900' text-anchor='middle'";
     var N = String(nome || "").toUpperCase(), lungo = N.length > 9 ? " textLength='" + Math.min(44, 4.6 * N.length) + "' lengthAdjust='spacingAndGlyphs'" : "";
     var conN = numero != null && numero !== "";
@@ -268,7 +270,7 @@
   };
   A.magliaRetroSrc = function (squadra, numero, nome) {
 
-    var c = squadra + "|" + numero + "|" + nome;
+    var c = (squadra && typeof squadra === "object" ? "k" + squadra.b + squadra.c + (squadra.f || "") : squadra) + "|" + numero + "|" + nome;
     return CACHE_SRC["r|" + c] || (CACHE_SRC["r|" + c] = "data:image/svg+xml," + encodeURIComponent(A.magliaRetro(squadra, numero, nome)));
   };
 })();
