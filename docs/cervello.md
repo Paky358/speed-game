@@ -291,6 +291,7 @@ Grandezza: 🟢 piccola · 🟡 media · 🔴 grande.
 ## 5. 🗒️ Diario delle chat
 
 Una riga per ogni lavoro finito, salvato o pubblicato. **La più recente in cima.** Formato: `data ora · chat · salvato / PUBBLICATO · cosa (novità vN) · salvataggio`.
+- 30 dic 2026 14:30 · chat di riserva (dal Cervello) · salvato · **🌍 Nazionali: ritocco dei convocati di club che non abbiamo** (6 aiutanti): piede per tutti, 36 facce corrette su foto attuali, numeri giusti · ramo superlega
 - 30 dic 2026 14:05 · chat di riserva (dal Cervello) · salvato · pronti per il sì del proprietario: i dati dei 14 buchi del listone di Serie A (giocano tutti lì) e i numeri di Paquetá e Rony verificati (giusti); pagina per il proprietario aggiornata · ramo superlega
 - 30 dic 2026 13:55 · chat di riserva (dal Cervello) · salvato · **🌍 Nazionali: pronti di riserva** (NON nel gioco, file in D:\SG-superlega\riserva): il Messico al posto della Danimarca e 51 grandi assenti per infortunio (Van Dijk, Rodri, Saka, Musiala, Luis Díaz…), da accendere col sì del proprietario · ramo superlega
 - 30 dic 2026 13:45 · chat di riserva (dal Cervello) · salvato · **🌍 Nazionali: i 101 convocati di club che non abbiamo** con faccia e prezzo col metro vero (peso dei loro campionati stimato) · ramo superlega
