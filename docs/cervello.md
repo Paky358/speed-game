@@ -291,6 +291,7 @@ Grandezza: 🟢 piccola · 🟡 media · 🔴 grande.
 ## 5. 🗒️ Diario delle chat
 
 Una riga per ogni lavoro finito, salvato o pubblicato. **La più recente in cima.** Formato: `data ora · chat · salvato / PUBBLICATO · cosa (novità vN) · salvataggio`.
+- 30 dic 2026 ~12:03 · 🌍 Grandi d'Europa (dal Cervello) · PUBBLICATO · Mini Asta Europa e Nazionali (in prova, solo IL PAPPONE): unita la pulizia dei dati (scritte sulle maglie verificate, Kubo, Tangvik e Møller Wolfe nelle Nazionali); niente novità · superlega-gioco
 - 30 dic 2026 ~11:19 · 🌍 Grandi d'Europa (dal Cervello) · PUBBLICATO · Mini Asta: il modo «Nazionali» IN PROVA solo per IL PAPPONE (le 20 nazionali fisse, una giornata come in campionato; dati scaricati solo scegliendolo; niente novità; album e trofei fuori); Europa con 111 club · superlega-gioco
 - 30 dic 2026 ~11:30 · 🌍 Grandi d'Europa (dal Cervello) · PUBBLICATO · la Mini Asta «Grandi d'Europa» IN PROVA solo per IL PAPPONE (107 squadre, la ✕ e l'elenco, pesca dal livello più alto); per tutti gli altri niente cambia, niente novità · ramo superlega-gioco
 - 30 dic 2026 ~04:30 · 🌍 Grandi d'Europa (dal Cervello) · salvato · la scelta a mano resta dopo una ricarica intera; uniti di nuovo stemmi (105 squadre) e dati (41 squadre, ancora senza livello: si aspetta il file grande) · ramo superlega-gioco
