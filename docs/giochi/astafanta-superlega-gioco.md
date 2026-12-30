@@ -105,3 +105,12 @@ Questo file è della chat che costruisce il modo nel gioco. I dati (le 30 squadr
 - La pesca di base: livello 1 della `BASE` più Inter, Napoli, Milan, Juventus (oggi 26 su 107), almeno 2 per campionato grande; i gruppi nuovi del file (es. «Resto del mondo») entrano da soli nell'elenco (`slPaesi`), senza minimo.
 - Con «Europa» gli anni vanno su tre righe: un filo di spazio tra le righe (solo con 13 gettoni), così ogni gettone prende il dito per 46 px.
 - Prove: sl0-sl14 verdi a ×1 con 107 squadre (sl13: solo IL PAPPONE vede il tasto, ospite e profilo qualsiasi no e non scaricano niente; sl14: partita intera online ospitata da lui, senza l'interruttore delle prove). Batteria della Mini Asta: rosse solo pa0, pa1, pa3, nr0, nr1, nr2, dv1, so1, so3, so4 (rosse uguali anche sulla versione online: prove vecchie, L'Asta dei temi nascosta e «Trova la partita» cambiata) e gs1 (rossa anche online: il mezzo secondo che il proprietario non ha ancora deciso).
+
+## 30 dic 2026: il modo «Nazionali» (in prova, solo IL PAPPONE)
+- Il proprietario: «le nazionali sono chiaramente a parte e mettiamo 20 nazionali che si sfidano nella stessa giornata come fossero squadre di campionato».
+- Nella riga «Stagione», accanto a «Europa», la voce «Nazionali» (`NZ` in js/games/asta.js, id `nazionali-2026`, pezzo `asta-nazionali` = data/fanta-nazionali-2026.js + data/fanta-nazionali-squadre.js). La vede solo chi vede Europa (`slVede`); i dati si scaricano solo toccandola.
+- Lo stesso motore di Europa (`eSL` vale per tutti e due, `eNZ` solo per le nazionali): le 20 sono SEMPRE tutte, niente pesca, niente ✕, niente elenco da cambiare; mai mescolate coi club. Nella giornata niente regola «paesi diversi» (è solo per i club).
+- I convocati che giocano in club che non abbiamo (`STIMATI`, 119) hanno il prezzo stimato e una faccia fatta a caso dal gioco (come chi non ha la faccia nelle stagioni passate): mai un buco.
+- Il «Gol in…» delle nazionali: «in Brasile», «negli Stati Uniti». Il modulo scritto come «4-3-3» nel file si legge come quelli del gioco.
+- Album, pacchetti e trofei fuori, come per Europa.
+- Prove: sl15 (stesso telefono in 3), sl16 (Bot), sl17 (online in 2-3-4 con chi guarda e chi ricarica, IL PAPPONE ospita), sl13 (solo IL PAPPONE vede «Europa» e «Nazionali», gli altri non scaricano niente).

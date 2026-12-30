@@ -7,7 +7,7 @@
   "use strict";   // (solo i posti accesi per tutti; --opz '{"stemmiTutti":1}' anche le proposte, '{"stemmiLenti":1}' stemmi che arrivano 5 secondi dopo)
   var W = window, A = COPIONE.aiuti, no = A.no;
   if (!W.__apriTelSenza) { W.__apriTelSenza = W.apriTel; W.apriTel = function (n, o) { o = Object.assign({}, o || {}); var pr = o.prima; o.prima = function (w) { w.localStorage.setItem("sg-stemmi-veri", W.__STEMMI_SPENTI ? "0" : W.__STEMMI_TUTTI ? "tutti" : "1"); if (W.__STEMMI_LENTI && !W.__STEMMI_SPENTI) lenti(w); if (pr) pr(w); }; return W.__apriTelSenza(n, o); }; }
-  function siglaDi(w, nome, t) { try { var X = w.SG_FANTA_SUPERLEGA_SQUADRE, S = (w.SG_FANTA_STAGIONI || {})["superlega-2026"], k = [X && X.SIGLE, S && S.SIGLE]; return k.some(function (o) { return o && Object.keys(o).some(function (q) { return o[q] === t && (q === nome || nome.indexOf(q) === 0); }); }) || (t === "SCF" && nome === "Friburgo"); } catch (e) { return false; } }   // (🌍 Grandi d'Europa: coi nomi lunghi la carta mostra la sigla, «LEV» per il Bayer Leverkusen)
+  function siglaDi(w, nome, t) { try { var X = w.SG_FANTA_SUPERLEGA_SQUADRE, S = (w.SG_FANTA_STAGIONI || {})["superlega-2026"], Y = w.SG_FANTA_NAZIONALI_SQUADRE, Z = (w.SG_FANTA_STAGIONI || {})["nazionali-2026"], k = [X && X.SIGLE, S && S.SIGLE, Y && Y.SIGLE, Z && Z.SIGLE]; return k.some(function (o) { return o && Object.keys(o).some(function (q) { return o[q] === t && (q === nome || nome.indexOf(q) === 0); }); }) || (t === "SCF" && nome === "Friburgo"); } catch (e) { return false; } }   // (🌍 Grandi d'Europa: coi nomi lunghi la carta mostra la sigla, «LEV» per il Bayer Leverkusen)
   if (!W.__guardaTab) {
     W.__guardaTab = 1; W.__tab = { visti: 0, no: [], da: {} };
     setInterval(function () {
