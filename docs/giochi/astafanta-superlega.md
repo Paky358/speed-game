@@ -168,3 +168,10 @@ Il proprietario (dal Cervello, 29 dic notte): «la Superlega avrà TUTTE le squa
 - **Squadre nuove fuori dalla base.** La correzione di squadra del motore si calcola per loro da un giro con tutte (`SOLO_NUOVE`) e non cambia quella delle 41 di base. I loro prezzi stanno sulla stessa scala, con lo stesso punto in classifica dei calciatori della base.
 - **Le prove con le 78 squadre.** Nessun calciatore costa 0. Le squadre deboli costano poco: per esempio il Parma ha in media 6,7, il Fulham 5,1, l'Inter 17.
 - Le 10 italiane in più (Torino, Monza, Cagliari, Genoa, Sassuolo, Lecce, Fiorentina, Udinese, Venezia, Parma) vengono dal listone di oggi così com'è. Torino, Parma e Fiorentina hanno pochi calciatori in alcuni reparti.
+- **Il correttivo delle squadre nuove: un passo solo (30 dic mattina).** Ripetuto più volte, il correttivo di squadra si gonfiava da solo per le squadre nuove. Succedeva così: se i calciatori rendono più del prezzo, il prezzo sale; la squadra diventa più forte nel motore e rende ancora di più. Udinese, Monza e Torino erano arrivate al tetto e risultavano più forti del Napoli. Ora per le squadre fuori dalla base il correttivo si calcola una volta sola da zero, con un giro di 4.000 giornate con tutte le squadre. Il livello si calcola dopo, con un altro giro da 4.000.
+- **La prova con le squadre deboli messe a mano (30 dic).** Le Havre e Parma, sempre in campo insieme alla base per 6.000 giornate:
+  - i loro calciatori costano da 4 a 21 crediti, nessuno a zero;
+  - rendono 1-2 crediti meno del loro prezzo;
+  - solo i portieri del Parma rendono 5 crediti meno, perché la squadra subisce più di 2 gol a partita.
+- **Il controllo dei campionati (30 dic).** Nella prova finale sulla base (6.000 giornate) nessun campionato è avvantaggiato: lo scarto medio è fra −0,03 e +0,03 per ogni lega.
+- **Stemmi e facce delle squadre nuove.** Ci sono 34 stemmi nuovi in `carte/asta-stemmi/`, presi da Wikipedia: sono marchi, vale quanto scritto sopra. I fogli delle facce delle 22 squadre nuove di Inghilterra e Francia sono in `D:\SG-superlega\fogli\`.
