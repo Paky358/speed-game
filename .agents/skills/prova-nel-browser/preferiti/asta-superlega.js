@@ -397,7 +397,7 @@
     if (celle(w).join() !== TOP.join()) no("di partenza non le 20 scelte da noi");
     if (fk) { inquadra(w); await W.dorme(1500); inquadra(w); await W.dorme(300); await scatto(fk + "20"); }
     await apriListe(w); if (liste(w).length) no("ci sono già liste"); if (fk) await scatto(fk + "vuota");
-    var mie = mie20(S), NOME = "Serate <b>col</b> 🍕"; await creaLista(w, NOME, mie, fk);
+    var mie = mie20(S), NOME = (opz && opz.nome) || "Serate <b>col</b> 🍕"; await creaLista(w, NOME, mie, fk);
     if (q(w, ".eu-li-box")) no("salvata la lista il foglio resta aperto"); if (celle(w).slice().sort().join() !== mie.slice().sort().join()) no("le squadre in campo non sono quelle della lista nuova");
     if (dice(w).indexOf(NOME.slice(0, 20).trim()) < 0) no("sopra le squadre non c'è il nome della lista: «" + dice(w) + "»"); if (q(w, ".eu-dice b, .eu-li b b")) no("il nome della lista è entrato come codice");
     if (fk) { inquadra(w); await W.dorme(1200); inquadra(w); await W.dorme(300); await scatto(fk + "usata"); }
@@ -466,6 +466,25 @@
       x.push("all'asta giocano le squadre della lista su tutti e due");
       // Giulia esce e guarda le SUE regole: niente resta della saletta di prima
       var er = W.erroriTel(); if (er.length) no("errori: " + er.slice(0, 3).join(" | ")); return x.join("; ");
+    } finally { W.__superlega = true; chiudi(); }
+  } });
+  // sl22 La saletta di tutti gli altri (niente «Europa»): chi ospita sceglie un anno, poi «Oggi», e chi entra lo vede; ospita prima uno qualsiasi, poi IL
+  //      PAPPONE (lui ha due voci in più di chi entra). Si comincia, e uscendo e aprendo una stanza sua Giulia ha le sue regole coi suoi tasti
+  COPIONE.aggiungi("sl22", { nome: "Mini Asta normale online in 2: chi entra vede l'anno scelto da chi ospita", fai: async function () {
+    var x = []; W.__superlega = false;
+    try {
+      for (var i = 0; i < 2; i++) {
+        chiudi(); var P = await W.apriTel("Paky", Object.assign({ x: 0, pa: true }, i ? { profilo: { nome: "IL PAPPONE", uid: "finto-pappone" } } : {})); await P.SG.scaricaGioco("asta");
+        var C = await W.apriStanza(P, "Mini Asta Fantacalcio"), G = await W.apriTel("Giulia", { hash: "gioco=astafanta&stanza=" + C, x: 420 });
+        if (!await W.aspetta(function () { return ((W.vmDi(C) || {}).giocatori || []).length === 2 && q(G, ".sf-sola .as-anni"); }, 20000)) no("Giulia non vede le regole");
+        var acceso = function (w) { return qa(w, ".as-anni .modo-chip.attiva").map(function (b) { return b.getAttribute("aria-label"); }).join("+"); };
+        var prende = async function (nome) { qa(P, ".as-anni .modo-chip").filter(function (b) { return b.getAttribute("aria-label") === nome; })[0].click(); if (!await W.aspetta(function () { return acceso(P) === nome && acceso(G) === nome; }, 8000)) no((i ? "IL PAPPONE" : "Paky") + " sceglie «" + nome + "», Giulia vede «" + acceso(G) + "»"); if (!vis(q(G, ".as-annata")) || q(G, ".eu-cella")) no("Giulia non vede la fascia dell'anno"); };
+        await prende("Stagione 2018-19"); await prende("Oggi"); await prende("Stagione 2021-22"); if (qa(G, ".as-anni .modo-chip").length !== 12) no("Giulia vede " + qa(G, ".as-anni .modo-chip").length + " voci");
+        W.clicca(P, /Comincia/); if (!await W.aspetta(function () { return [P, G].every(function (w) { var b = q(w, ".st-stadio .as-stagione"); return b && /2021-22/.test(b.textContent); }); }, 40000)) no("all'asta non è la 2021-22 per tutti");
+        x.push((i ? "IL PAPPONE" : "uno qualsiasi") + " ospita: l'anno scelto arriva a Giulia, si gioca quello");
+        var er = W.erroriTel(); if (er.length) no("errori: " + er.slice(0, 3).join(" | "));
+      }
+      return x.join("; ");
     } finally { W.__superlega = true; chiudi(); }
   } });
   // sl9 Le foto per i fogli (la griglia): le regole con le ✕, l'elenco aperto, la ricerca, dopo il cambio, il foglio, all'asta
