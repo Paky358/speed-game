@@ -1014,7 +1014,8 @@
     // il voto segreto, col telefono che passa; sulla TV non si legge mai chi è stato votato
     A.vai("voto"); await W.dorme(500); tv("il voto");
     for (var i = 0; i < 10; i++) { await R.tocca(/^Sono .*voto/); sc("il voto"); var b = [].filter.call(G.document.querySelectorAll(".tabellone-t-nome"), function (x) { return /Marco/.test(x.textContent); })[0]; if (!b) no("non si vota dal telecomando («" + T(G).slice(0, 160) + "»)"); b.click(); var q = i + 1; if (!await W.aspetta(function () { return Object.keys(S.cas.d.voti || {}).length === q; }, 6000)) no("il voto " + q + " non arriva"); await W.dorme(150); }
-    await R.tocca(/Svela i voti/); if (!await W.aspetta(function () { return S.cas.d.svf; }, 40000)) no("i voti non finiscono di uscire"); if (S.players[3].shot !== 3) ko.push("il più votato non beve"); tv("i voti svelati"); await R.tocca(/^Avanti/);
+    var pv = S.players.map(function (p) { return p.shot; });   // (il dado di prima può aver già fatto bere qualcuno: si conta solo quello che aggiunge il voto)
+    await R.tocca(/Svela i voti/); if (!await W.aspetta(function () { return S.cas.d.svf; }, 40000)) no("i voti non finiscono di uscire"); var dv = S.players.map(function (p, i) { return p.shot - pv[i]; }).join(""); if (dv !== "0001000000") ko.push("il voto ha segnato " + dv); console.log("tb28 voto: Marco da " + pv[3] + " a " + S.players[3].shot); tv("i voti svelati"); await R.tocca(/^Avanti/);
     // il nomignolo scritto dal telefono
     A.vai("nomignolo"); await W.dorme(300); await R.tocca(/Gira la ruota/); await R.tocca(/scrivi il nomignolo/, 15000); G.document.querySelector(".tabellone-t-foglio .tabellone-campo").value = "Il Vichingo"; await R.tocca(/Fatto/);
     if (!await W.aspetta(function () { return S.cas.d.nomignolo === "Il Vichingo"; }, 5000)) ko.push("il nomignolo dal telefono non arriva"); tv("il nomignolo"); await R.tocca(/^Avanti/);
@@ -1040,7 +1041,7 @@
     // riserva: «Comandi qui» rimette i tasti sul computer
     P.document.querySelector(".tabellone-tvp-b").click(); await W.dorme(200); if (!P.document.querySelector(".tabellone-tira").offsetParent) ko.push("«Comandi qui» non rimette i tasti");
     errori(); if (ko.length) no(ko.join(" · "));
-    return "TV senza tasti, conto, voto che passa di mano, nomignolo, frase nascosta, telefono spento e ricaricato, secondo telefono, computer ricaricato";
+    return "voto: Marco da " + pv[3] + " a " + (pv[3] + 1) + ", TV senza tasti, conto, voto che passa di mano, nomignolo, frase nascosta, telefono spento e ricaricato, secondo telefono, computer ricaricato";
   } });
 
   // tb29 / tb30: la serata intera SOLO dal telefono (nessun tasto toccato sul computer), in 8 e in 10, fino alla classifica
