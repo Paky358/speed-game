@@ -749,11 +749,13 @@
           if (RIS) { if (RIS.RS.arrivi.indexOf(id) < 0) RIS.RS.arrivi.push(id); controllaVici(RIS.RS); }   // (i vice: in ordine d'arrivo)
           cuore.svRiassunto(SV);   // (chi entra riceve subito chi è pronto e chi si ricollega)
           if (nuovo && SV.onDentro) SV.onDentro();
+          if (nuovo && cuore.voci) cuore.voci.entrato(SV, id, m.vo);   // 🔊 la sua voce d'ingresso, su tutti i telefoni
           // "Giocato di recente": l'uid di chi ha il profilo online (i join si ripetono: __chi solo se cambia qualcosa)
           if (!sala) { var uJ = typeof m.uid === "string" && m.uid ? m.uid.slice(0, 64) : null; if (nuovo || SV.uid[id] !== uJ) { SV.uid[id] = uJ; inviaChi(SV); } }
         }
         else if (SV.fuori[id]) return;   // chi è stato fatto uscire non conta più
         else if (m && (m.t === "__pronto" || m.t === "__faccina" || m.t === "__cisto")) cuore.svDaOspite(SV, id, m);
+        else if (m && typeof m.t === "string" && m.t.slice(0, 4) === "__vo") { if (cuore.voci) cuore.voci.daOspite(SV, id, m); }   // 🔊 «Ripeti voce», la voce registrata
         else if (m && m.t === "__colore") { if (SV.dentro[id] && SV.nomi[id]) gtCambia(SV, SV.nomi[id], String(m.k || "")); }   // 🎨 un pallino toccato in saletta
         if (delCore(m)) return;
         return onMsg ? onMsg.apply(this, arguments) : undefined;
@@ -771,6 +773,7 @@
       h.chiudi = function () { viaSV(); return chiudiSV.apply(h, arguments); };
       h.lascia = function () { viaSV(); return lasciaSV.apply(h, arguments); };
       if (!sala) cuore.reteXp = h;
+      if (cuore.voci) cuore.voci.apre(SV);   // 🔊 (la voce di chi apre la saletta)
       // la partita riprende da dove era (il gioco ha aperto con { ripresa: true }, vedi t.ripresa): gli amici non tornano
       // in saletta (net.js lo dice a tutti con r: 1 / _r: 1)
       // (il vice che prende il posto dell'host legge già «👑 … la porti avanti tu»)
@@ -788,6 +791,7 @@
         SV.suFase.push(function (f) { try { cuore.numeriFase(giocoId, h.codice, f); } catch (e) {} });   // 📊 i numeri: la partita parte davvero
         var inviaF = h.invia;
         h.invia = function (msg) {
+          if (msg && msg.vm && msg.vm.trova) SV.trova = 1;   // 🔎 (con chi non si conosce niente voci d'ingresso)
           if (SV.gtCambi && msg && typeof msg === "object" && !delCore(msg)) for (var gq in SV.gtCambi) { gtCorreggi(msg, SV.gtCambi); break; }   // 🎨 (i gettoni copiati dai giochi)
           var f = faseDaFoto(msg);
           if (f && f !== SV.fase) {
@@ -856,6 +860,7 @@
           if (m.t === "__sl") cuore.svArrivato(SV, m);
           else if (m.t === "__fa") { if (R.h && m.id !== R.h.mioId && cuore.FACCINE_SL.indexOf(m.f) >= 0) cuore.mostraFaccina(SV, m.id, String(m.n || "").slice(0, 16), m.f); }
           else if (m.t === "__via") { if (!guarda) cuore.contoVia(SV, m); }
+          else if (m.t.slice(0, 4) === "__vo") { if (cuore.voci) cuore.voci.daHost(SV, m, guarda); }   // 🔊 una voce d'ingresso
           else if (m.t === "__fuori") { if (R.h && m.to === R.h.mioId && !guarda) cuore.fuoriDallaStanza(R, m.perche); }
           else if (m.t === "__torneino" && !sala) cuore.vaiAlTorneino(R, m);   // l'host ha fatto della stanza un torneino: si passa nella sua Sala
           else if (m.t === "__fase" && (m.f === "lobby" || m.f === "gioco" || m.f === "fine")) { SV.fase = m.f; if (!sala && !guarda && P) try { cuore.numeriFase(P.g.id, C, m.f); } catch (e) {} }   // (Passo 6) a che punto è la partita
@@ -935,6 +940,7 @@
       var invia = h.invia;
       h.invia = function (msg) {
         if (msg && msg.t === "join") {
+          if (!guarda && cuore.voci) msg.vo = cuore.voci.mia() || undefined;   // 🔊 la mia voce d'ingresso (solo il nome)
           if (!sala && msg.nome) ricordaNomeStanza(C, msg.nome);   // ricaricando si rientra con lo stesso nome
           if (profiloAttivo() && !profiloAttivo().ospite) msg.pr = 1;   // chi ha il profilo tiene il suo nome (👤 l'ospite no: allo stesso tavolo due «Panda Pigro» diventano «Panda Pigro 2»)
           if (!sala && P && P.g && cuore.allenatori) try { var alG = cuore.allenatori.perJoin(P.g.id); if (alG != null) msg.al = alG; } catch (e) {}   // 🏆 il mio gradino nella classifica degli allenatori (il gioco lo mette sotto il nome in saletta)

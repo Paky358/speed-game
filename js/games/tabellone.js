@@ -44,7 +44,7 @@
   // 🔀 gli interruttori delle regole decise col proprietario (13 dic 2026)
   var BRINDISI = true;            // chi arriva su una casella già occupata: 1 shottino lui e 1 ognuno di quelli che ci sono (non alla partenza)
   var ZOLLA_ESCE_SOLTANTO = false; // zolla: col 5 o 6 si avanza di quel numero (false) oppure si esce soltanto e si tira al turno dopo (true)
-  var RUOTA_SHOT = 3;             // la ruota degli shottini va da 1 a 3
+  var RUOTA_SHOT = [2, 3, 4];     // la ruota degli shottini (31 dic 2026, il proprietario: «l'1 rimuovilo […] mettiamo solamente 2, 3 e 4»)
   var SFIDA_DOPO_SPOSTAMENTI = true; // (13 dic 2026, giro 3) dopo Somma, Sottrazione, lo scambio e la 68/70 si fa la sfida della casella dove si arriva
   var CATENA_MAX = 6;             // ...ma al massimo 6 spostamenti di fila nello stesso turno, poi ci si ferma lì
 
@@ -140,6 +140,7 @@
 
   // shottini: ogni cambio è una riga del registro (così «annulla l'ultimo» lo toglie, compagno di bevute compreso)
   var ANTI = null;  // 💥 Anti-Totynema: chi beve doppio nella sfida aperta { id: chi l'ha usata } (lo accende fai)
+  var TAG = null;   // la penitenza di cui si sta segnando una dimenticanza («baka»…; con * il raddoppio)
   var X2 = false;   // ⏱️ Zona Cesarini: mentre si segna una sfida che vale doppio (lo accende fai)
   function beviRiga(righe) {
     var fatte = [];
@@ -148,17 +149,62 @@
     righe.forEach(function (r) {
       var p = pById(r[0]); if (!p) return;
       var n = r[1] * volte(p.id); if (p.shot + n < 0) n = -p.shot; if (!n) return;
-      p.shot += n; fatte.push([p.id, n]);
+      p.shot += n; fatte.push(TAG ? [p.id, n, 0, TAG] : [p.id, n]);
       if (n > 0 && !r[2]) {   // 🍻 il compagno di bevute beve insieme
         var c = penDi(p, "compagno"), q = c && pById(c.con);
-        if (q && !righe.some(function (x) { return x[0] === q.id; })) { var nq = r[1] * volte(q.id); q.shot += nq; fatte.push([q.id, nq, 1]); }
+        if (q && !righe.some(function (x) { return x[0] === q.id; })) { var nq = r[1] * volte(q.id); q.shot += nq; fatte.push(TAG ? [q.id, nq, 1, TAG] : [q.id, nq, 1]); }
       }
     });
-    if (fatte.length) { S.log.push(fatte); if (S.log.length > 300) S.log.shift(); S.ultimo = { k: ++S.k, r: fatte }; }
+    if (fatte.length) { S.log.push(fatte); if (S.log.length > 4000) { S.log.shift(); if (S.cas && S.cas.log0) S.cas.log0--; } S.ultimo = { k: ++S.k, r: fatte }; }
   }
   function beve(id, n) { beviRiga([[id, n]]); }
   // 💥 una dimenticanza appena segnata (vale finché non si segna altro): ci si può usare l'Anti-Totynema
-  function dimentica(id, n) { beve(id, n); S.dim = S.ultimo ? { k: S.ultimo.k, id: id, n: n } : null; }
+  function dimentica(id, n, tag) { TAG = tag; beve(id, n); TAG = null; S.dim = S.ultimo ? { k: S.ultimo.k, id: id, n: n, tag: tag } : null; }
+
+  // ✅ GIÀ SEGNATI o ✋ DA SEGNARE A MANO (31 dic 2026, il proprietario: «fammelo scrivere da qualche parte "già segnati", capito? Così io so se il
+  // gioco già li ha segnati o no»). Si legge sempre dal registro vero degli shottini: così la scritta non può sbagliare, nemmeno dopo «Annulla»
+  function segnatiDa(da) { var o = {}; S.log.slice(da == null ? S.log.length : da).forEach(function (r) { r.forEach(function (x) { if (!x[3]) o[x[0]] = (o[x[0]] || 0) + x[1]; }); }); return o; }
+  function elencoSegnati(o, x2) {
+    var P = S.players.filter(function (p) { return o[p.id] > 0; }), nota2 = function (p) { return x2 && x2[p.id] ? " (doppio)" : ""; };
+    if (!P.length) return "";
+    if (P.length > 2 && P.length === S.players.length && P.every(function (p) { return o[p.id] === o[P[0].id] && !nota2(p); })) return "tutti +" + o[P[0].id];
+    if (P.length < 5) return P.map(function (p) { return p.nome + " +" + o[p.id] + nota2(p); }).join(", ");
+    var g = {}; P.forEach(function (p) { var k = "+" + o[p.id] + nota2(p); (g[k] || (g[k] = [])).push(p.nome); });
+    return Object.keys(g).map(function (k) { return g[k].join(", ") + " " + k; }).join(" · ");
+  }
+  var NIENTE_QUI = ["vuota", "arrivo", "muovi", "compagno", "nomignolo", "tentacolo", "tieni", "titolare", "zolla"], LI_FA_IL_GIOCO = ["ruota", "leftright", "voto", "democrazia", "roulette", "toty", "antitoty", "casa", "retegui", "cartabassa"], COM_ANDATA = ["quiz", "serenata", "daltony", "tell", "paianty", "contrario", "memery", "goat", "flessioni", "beerbong"];
+  function statoConto(c, chiusa) {   // [tipo, scritta]: "si" = segnati, "mano" = da segnare a mano, "poi" = li segnerà il gioco
+    var s = sfidaCas(c).s, d = c.d, T = s.tipo, L = elencoSegnati(segnatiDa(c.log0), c.x2); if (d.ritiro) return null;
+    if (L) return ["si", "✅ Già segnati: " + L];
+    if (NIENTE_QUI.indexOf(T) >= 0) return ["si", "✅ Niente da segnare qui"];
+    if (T === "penitenza") return ["si", "✅ Niente da segnare adesso: " + (SBAGLIA[s.pen] ? "se sbaglia" : "quando succede") + " toccate il segno " + PEN[s.pen].icona];
+    var mano = chiusa ? "✋ Niente segnato: se qualcuno ha bevuto, segnatelo a mano in «Shottini»" : null;
+    if (LI_FA_IL_GIOCO.indexOf(T) >= 0 && !d.mz) {
+      var fatto = T === "voto" || T === "democrazia" ? d.svf : T === "roulette" ? (d.r6 && d.r6.fine) || (d.rr && !d.rr.attesa && d.rr.dati && d.rr.dati.length) : T === "cartabassa" ? d.cb && d.cb.fine : T === "ruota" || T === "leftright" ? d.esito : T === "casa" || T === "retegui" ? d.pre : d.preso;
+      if (!fatto) return ["poi", mano || "⏳ Non ancora segnati: li segna il gioco"];
+      if (((T === "voto" || T === "democrazia") && !noto(c, s)) || d.esito === "ok") return ["si", "✅ Già segnati: non beve nessuno"];
+      return ["mano", mano || "✋ Annullati: ora sono da segnare a mano in «Shottini»"];
+    }
+    if ((d.esito && !/^🍻|^🙅/.test(d.esito)) || (T === "daltony" && d.dal && d.i >= d.dal.length)) return ["si", "✅ Già segnati: non beve nessuno"];
+    return ["mano", mano || "✋ Da segnare a mano: toccate " + (COM_ANDATA.indexOf(T) >= 0 || s.preset ? "com'è andata" : "chi beve")];
+  }
+  function nomePen(k) { var M = mazzo().sfide, q = Object.keys(M).filter(function (x) { return M[x].pen === k; })[0]; return q ? CORTI[q] || M[q].titolo : PEN[k] ? PEN[k].nome : k; }
+  function statiConto() {   // le righe da mostrare adesso: la casella (aperta, o quella appena chiusa) e le dimenticanze di questo turno
+    var R = [], c = S.cas, z = S.segn;
+    if (S.fase === "casella" && c) { var a = statoConto(c); if (a) R.push(a); }
+    else if (S.fase === "tira" && z) { var L = elencoSegnati(segnatiDa(z.da), z.x2); R.push(L ? ["si", "✅ Già segnati: " + L] : z.v); }
+    if (S.fase !== "tira" && S.fase !== "casella") return R;
+    var o = {}; S.log.slice(S.logT == null ? S.log.length : S.logT).forEach(function (r) { r.forEach(function (x) { if (!x[3]) return; var k = x[3].replace("*", ""), q = o[x[0] + k] || (o[x[0] + k] = { id: x[0], k: k, n: 0 }); q.n += x[1]; if (/\*/.test(x[3])) q.x2 = 1; }); });
+    var D = Object.keys(o).map(function (k) { return o[k]; }).filter(function (q) { return q.n > 0 && pById(q.id); }).slice(-3);
+    if (D.length) R.push(["si", "✅ Già segnati: " + D.map(function (q) { return nome(q.id) + " +" + q.n + " per " + nomePen(q.k) + (q.x2 ? " (doppio)" : ""); }).join(", ")]);
+    return R;
+  }
+  function righeStato(R, cls) { return el("div", { class: cls }, R.map(function (x) { return el("div", { class: "tabellone-stato " + x[0], text: x[1] }); })); }
+  function aggiornaStato() {   // (si ridisegna solo se la scritta cambia)
+    var R = statiConto(), k = JSON.stringify(R), dove = S.fase === "casella" ? UI.stato : UI.segn;
+    if (S.fase === "casella" && UI.segn) { UI.segn.textContent = ""; UI.segn._k = ""; }
+    if (!dove || dove._k === k) return; dove._k = k; svuota(dove); R.forEach(function (x) { dove.appendChild(el("div", { class: "tabellone-stato " + x[0], text: x[1] })); });
+  }
   function dimVale() { return S.dim && S.ultimo && S.dim.k === S.ultimo.k && pById(S.dim.id) ? S.dim : null; }
   function antiSi(c) { return !!(c && S.fase === "casella" && !c.d.ritiro && ["vuota", "arrivo", "antitoty", "muovi", "penitenza", "compagno", "nomignolo", "tieni"].indexOf(sfidaCas(c).s.tipo) < 0); }
   function antiSu(c, id) { return S.players.filter(function (q) { return q.id !== id && !(c.x2 || {})[q.id]; }); }   // (non su se stessi; sullo stesso giocatore una per sfida)
@@ -186,7 +232,7 @@
   // le sfide che lasciano un segno (si spostano se la sfida passa a un altro col toty-jolly)
   function segno(sf, id, togli) {
     var s = sf.s;
-    if (s.tipo === "penitenza") { if (togli) togliPen(id, s.pen); else { var ex = s.inizio ? { inizio: true } : {}; if (s.usi) ex.usi = s.usi; { var gia = s.pen === "baka" && penDi(pById(id) || cur(), "baka"); mettiPen(id, s.pen, (s.turni || 0) + (gia ? Math.max(0, gia.fino - pById(id).nt) : 0), ex); } } }   // (🗯️ chi ce l'ha già: i turni si sommano)
+    if (s.tipo === "penitenza") { if (togli) togliPen(id, s.pen); else { var ex = s.inizio ? { inizio: true } : {}; if (s.usi) ex.usi = s.usi; { var gia = (s.pen === "baka" || s.pen === "rima") && penDi(pById(id) || cur(), s.pen); mettiPen(id, s.pen, (s.turni || 0) + (gia ? Math.max(0, gia.fino - pById(id).nt) : 0), ex); } } }   // (🗯️ 🎤 chi ce l'ha già: i turni si sommano)
     if (s.tipo === "nomignolo") { if (togli) togliPen(id, s.pen); else mettiPen(id, s.pen, s.turni || 0, s.turni ? { inizio: true } : {}); }   // (il tentacolo no: il segno solo a ruota ferma)
     if (s.tipo === "tieni") { var pt = pById(id); if (pt) pt[s.cosa] = Math.max(0, (pt[s.cosa] || 0) + (togli ? -1 : 1)); }   // (un potere che si tiene finché non lo si usa)
     if (s.tipo === "zolla") { if (togli) togliPen(id, "zolla"); else mettiPen(id, "zolla", 0); }
@@ -224,6 +270,15 @@
     var li = BRINDISI && p.pos > 0 && p.pos < passi() ? S.players.filter(function (q) { return q.id !== p.id && q.pos > 0 && cella(q) === cella(p); }) : [];
     if (li.length) { beviRiga([[p.id, 1]].concat(li.map(function (q) { return [q.id, 1, 1]; }))); S.cas.d.brindisi = li.map(function (q) { return q.id; }); }
     S.cas.log0 = S.log.length;   // (da qui in poi: gli shottini di questa sfida)
+    segnaSubito();
+  }
+  function segnaSubito() {   // 🏠 ⚽ dove si sa già chi beve si segna appena si apre (31 dic 2026: prima lo faceva «Avanti», e non si capiva se l'aveva fatto)
+    var c = S.cas, s = sfidaCas(c).s, n = s.tipo === "casa" || s.tipo === "retegui" ? noto(c, s) : null; if (!n) return;
+    c.d.pre = 1; beviRiga(chiDi(n.chi).map(function (id) { return [id, n.n]; }));
+  }
+  function rimetti(da) {   // toglie gli shottini segnati da lì in poi (non le dimenticanze), senza raddoppi
+    var o = segnatiDa(da), x = X2, y = ANTI; X2 = false; ANTI = null;
+    beviRiga(Object.keys(o).filter(function (id) { return o[id]; }).map(function (id) { return [id, -o[id], 1]; })); X2 = x; ANTI = y;
   }
   function esceZolla(p, v) {
     togliPen(p.id, "zolla"); p.zollaFatta = true;
@@ -369,6 +424,7 @@
     switch (a.t) {
       case "tira":
         if (S.fase !== "tira") return;
+        S.segn = null; S.logT = S.log.length;
         var v = tiraDado(penDi(p, "zolla") ? null : p);
         if (penDi(p, "zolla")) {   // 🕳️ la zolla: ogni tiro uno shottino, i tiri in più nello stesso turno costano 1, 2, 3…
           S.zollaTiri = 1; beve(p.id, 1);
@@ -399,9 +455,11 @@
       case "annulla":
         var r = S.log.pop(); if (!r) return;
         r.forEach(function (x) { var q = pById(x[0]); if (q) q.shot = Math.max(0, q.shot - x[1]); });
+        var er = r[0] && SBAGLIA[r[0][3]] && pById(r[0][0]), xe = er && penDi(er, r[0][3]); if (xe && xe.fino != null) xe.fino--;   // (annullato un errore di penitenza: si toglie anche il turno in più)
         if (c && c.d.conta) { var rj = JSON.stringify(r); Object.keys(c.d.conta).forEach(function (id) { var L = c.d.conta[id]; if (L.length && JSON.stringify(L[L.length - 1]) === rj) { L.pop(); c.rev++; } }); }   // (annullato un tocco della casella: il nome si spegne)
         if (c && c.d.rr && c.d.rr.dati.length && JSON.stringify(c.d.rr.dati[c.d.rr.dati.length - 1]) === JSON.stringify(r)) { c.d.rr.dati.pop(); c.rev++; }   // (🔫 torna tra quelli da dare)
         if (c && c.d.mz && c.d.mz.fine && S.log.length === c.d.mz.log - 1) { c.d.mz.fine = false; c.rev++; }   // (🃏 il mazzo vero: si riscelgono i nomi)
+        if (c && c.d.esito && c.d.esL === S.log.length && sf.s.tipo !== "ruota" && sf.s.tipo !== "leftright") { c.d.esito = null; c.d.esL = null; c.rev++; }   // (annullato l'esito: si risceglie)
         if (c && c.d.maniF && S.log.length === c.d.maniLog - 1) { c.d.maniF = 0; c.rev++; }   // (✊ si ritoccano i nomi)
         S.ultimo = { k: ++S.k, r: r.map(function (x) { return [x[0], -x[1]]; }) };
         break;
@@ -409,11 +467,14 @@
         if (S.fase === "casella" && c && sf.s.tipo === "antitoty" && !c.d.preso && pById(c.chi)) { c.d.preso = true; pById(c.chi).anti = (pById(c.chi).anti || 0) + 1; beve(c.chi, sf.s.shot || 1); }   // (💥 se nessuno tocca il tasto, la prende lo stesso)
         if (S.fase !== "casella" || (c && c.d.cb && !c.d.cb.fine) || (c && c.d.rr && (c.d.rr.attesa || daDare(c))) || daConfermare(c) || staUscendo(c)) return;   // (🔫 il tamburo gira, o ci sono shottini da dare; 🃏 nomi scelti e non confermati)
         var nt = c && !c.d.pre && !c.d.ritiro ? noto(c, sf.s) : null; if (nt) beviRiga(chiDi(nt.chi).map(function (id) { return [id, nt.n]; }));
+        if (c && sf.s.tipo === "toty" && !c.d.preso && !c.d.ritiro) { var tq = pById(c.chi); c.d.preso = true; tq.jolly = (tq.jolly || 0) + 1; beve(c.chi, sf.s.shot || 1); }   // (🃏 come l'Anti-Totynema: nessuno se lo scorda)
+        S.segn = c && !c.d.ritiro ? { da: c.log0, x2: c.x2 || null, v: statoConto(c, true) } : null;
         fineTurno();
         break;
       case "jolly":   // 🃏 il toty-jolly: la sfida la fa un altro
         if (!c || c.chi !== c.da || !(p.jolly > 0) || !pById(a.id) || a.id === p.id || c.d.te || c.d.rr || c.d.nr || c.d.cb || c.d.mz || c.d.modoM || c.d.r6) return;
-        p.jolly--; segno(sf, c.chi, true); c.chi = a.id; segno(sf, c.chi); c.rev++;
+        p.jolly--; segno(sf, c.chi, true); var subito = sf.s.tipo === "casa" || sf.s.tipo === "retegui"; if (subito) rimetti(c.log0);
+        c.chi = a.id; segno(sf, c.chi); if (subito) segnaSubito(); c.rev++;   // (⚽ passata: gli shottini passano a chi la fa)
         break;
       case "set":   // una scelta senza niente a caso (argomento, avversari, «svela»…)
         if (!c) return;
@@ -421,7 +482,11 @@
         break;
       case "esito":   // l'esito di una sfida: gli shottini (una volta sola) e la scritta
         if (!c || c.d.esito) return;
-        c.d.esito = a.testo || "ok"; if (a.n) beve(a.id || c.chi, a.n); c.rev++;
+        c.d.esito = a.testo || "ok"; c.d.esL = S.log.length; if (a.n) beviRiga((a.chi ? chiDi(a.chi) : [a.id || c.chi]).map(function (id) { return [id, a.n]; })); c.rev++;
+        break;
+      case "esitoNo":   // ↩ toccato il tasto sbagliato: gli shottini tornano come prima e si risceglie
+        if (!c || !c.d.esito || c.d.esL == null || sf.s.tipo === "ruota" || sf.s.tipo === "leftright") return;
+        rimetti(c.d.esL); c.d.esito = null; c.d.esL = null; c.rev++;
         break;
       case "presArg":   // l'argomento: una volta scelto non si riprende nella stessa partita (finiti tutti, si ricomincia)
         if (!c || c.d.arg) return;
@@ -468,8 +533,8 @@
         var gr0 = giroRuota(altri.length); c.d.giro = { v: gr0.v, piano: gr0.piano, k: ++S.k, voci: altri.map(function (q) { return q.id; }) };
         c.d.frase = mescola(lista("serenata"))[0] || "Stasera offro io"; c.rev++;
         break;
-      case "ruotaShot":   // la Ruota della fortuna: prima gli shottini (1-5), poi i nomi
-        if (!c) return; var gr1 = giroRuota(RUOTA_SHOT); c.d.gs = { v: gr1.v, piano: gr1.piano, k: ++S.k }; c.rev++; break;
+      case "ruotaShot":   // la Ruota della fortuna: prima gli shottini, poi i nomi
+        if (!c) return; var gr1 = giroRuota(RUOTA_SHOT.length); c.d.gs = { v: gr1.v, piano: gr1.piano, k: ++S.k }; c.rev++; break;
       case "ruotaNomi":
         if (!c) return; var gr2 = giroRuota(S.players.length); c.d.gn = { v: gr2.v, piano: gr2.piano, k: ++S.k, voci: S.players.map(function (q) { return q.id; }) }; c.rev++; break;
       case "stonks":
@@ -513,11 +578,11 @@
         break;
       case "anti":   // a.id la usa su a.chi (la sfida aperta), o sulla dimenticanza appena segnata (a.dim)
         var ap = pById(a.id), su = pById(a.chi), dm = dimVale(); if (!ap || !(ap.anti > 0)) return;
-        if (a.dim) { if (!dm || dm.id === ap.id) return; su = pById(dm.id); beviRiga([[dm.id, dm.n, 1]]); S.dim = null; }
+        if (a.dim) { if (!dm || dm.id === ap.id) return; su = pById(dm.id); TAG = (dm.tag || "baka") + "*"; beviRiga([[dm.id, dm.n, 1]]); TAG = null; S.dim = null; }
         else {
           if (!antiSi(c) || !su || antiSu(c, ap.id).indexOf(su) < 0) return;
           (c.x2 || (c.x2 = {}))[su.id] = ap.id; var giaS = 0;
-          S.log.slice(c.log0 == null ? S.log.length : c.log0).forEach(function (r) { r.forEach(function (x) { if (x[0] === su.id) giaS += x[1]; }); });
+          S.log.slice(c.log0 == null ? S.log.length : c.log0).forEach(function (r) { r.forEach(function (x) { if (x[0] === su.id && !x[3]) giaS += x[1]; }); });
           if (giaS > 0) beviRiga([[su.id, giaS, 1]]); c.rev++;
         }
         ap.anti--; S.grido = { k: ++S.k, a: ap.nome, b: su.nome };
@@ -552,10 +617,10 @@
         break;
       case "sbagliaNome":   // chi non l'ha chiamato col nomignolo beve 1
         if (!pById(a.id) || !penDi(pById(a.id), "nomignolo") || !pById(a.chi) || a.chi === a.id) return;
-        dimentica(a.chi, 1); break;
+        dimentica(a.chi, 1, "nomignolo"); break;
       case "lascia":   // 🐙 chi si è staccato beve 1 (la penitenza va avanti)
         var xt = pById(a.id) && penDi(pById(a.id), "tentacolo"); if (!xt || (a.chi !== a.id && a.chi !== xt.con)) return;
-        dimentica(a.chi, 1); break;
+        dimentica(a.chi, 1, "tentacolo"); break;
       // 🃏 Carta più bassa (28 dic 2026): una carta napoletana a testa, si girano una alla volta; gli shottini solo quando sono girate tutte
       // (31 dic 2026, il proprietario: «voglio che venga chiesto se la carta bassa la sorteggia il computer o se hai un mazzo di carte
       // napoletane e selezioni tu chi bere»): col mazzo vero si toccano i nomi (anche più di uno, a pari) e si conferma: d.mz = { sel, fine, log }
@@ -598,7 +663,7 @@
       case "roulettaFermo": if (!c || !c.d.rr || c.d.rr.attesa || c.d.rr.fine || !c.d.rr.clic) return; c.d.rr.fine = "salvo"; c.rev++; break;
       case "roulettaDai":
         if (!c || !c.d.rr || !daDare(c) || !pById(a.id)) return;
-        var lr = S.log.length; beve(a.id, 1); if (S.log.length > lr || S.log.length >= 300) c.d.rr.dati.push(S.log[S.log.length - 1]);
+        var lr = S.log.length; beve(a.id, 1); if (S.log.length > lr || S.log.length >= 4000) c.d.rr.dati.push(S.log[S.log.length - 1]);
         c.rev++;
         break;
       // ✊ Bim-Bum-Bamba (31 dic 2026, il proprietario: «sorteggio io i 3 nomi oppure li scegli tu, e poi sempre da telefono che si sceglie chi deve
@@ -657,27 +722,27 @@
         break;
       case "penErr":   // ha sbagliato con la penitenza addosso (terza persona, lingua): beve e (terza persona) un round in più
         var pp = pById(a.id), xp = pp && penDi(pp, a.k); if (!xp) return;
-        dimentica(pp.id, a.k === "baka" || a.k === "rima" ? 1 : a.n || 2); if (xp.fino != null && a.k !== "rima") xp.fino++;   // (ogni errore allunga di un turno, dal 31 dic anche Baka; Rima no)
+        dimentica(pp.id, a.k === "baka" || a.k === "rima" ? 1 : a.n || 2, a.k); if (xp.fino != null) xp.fino++;   // (ogni errore allunga di un turno, dal 31 dic anche Baka e Rima)
         break;
       case "mano":   // ✋🏼 La Mano de Dios (28 dic 2026): tre volte, l'ultimo che se ne accorge beve 1
         var mp = pById(a.id), xm = mp && penDi(mp, "mano"); if (!xm || !pById(a.chi)) return;
-        dimentica(a.chi, 1); xm.usi = (xm.usi || 1) - 1; if (xm.usi <= 0) togliPen(a.id, "mano");
+        dimentica(a.chi, 1, "mano"); xm.usi = (xm.usi || 1) - 1; if (xm.usi <= 0) togliPen(a.id, "mano");
         break;
       case "cesarini":   // ⏱️ Zona Cesarini (28 dic 2026): una volta sola, sulla sfida di un altro, che vale doppio (anche gli shottini già segnati lì)
         var cp = pById(a.id); if (!c || S.fase !== "casella" || c.doppio || !cp || !(cp.cesarini > 0) || cp.id === c.chi) return;
         cp.cesarini--; c.doppio = cp.id; var gia = {};
-        S.log.slice(c.log0 == null ? S.log.length : c.log0).forEach(function (r) { r.forEach(function (x) { gia[x[0]] = (gia[x[0]] || 0) + x[1]; }); });
+        S.log.slice(c.log0 == null ? S.log.length : c.log0).forEach(function (r) { r.forEach(function (x) { if (!x[3]) gia[x[0]] = (gia[x[0]] || 0) + x[1]; }); });
         beviRiga(Object.keys(gia).filter(function (k) { return gia[k] > 0; }).map(function (k) { return [k, gia[k], 1]; }));
         c.rev++;
         break;
       case "penTogli": togliPen(a.id, a.k); break;
       case "fantasma":   // 👻 chi ha parlato beve 1; se l'ha fatto parlare lui, torna visibile
         var fp = pById(a.id); if (!fp || !penDi(fp, "fantasma") || !pById(a.chi)) return;
-        dimentica(a.chi, 1); if (a.torna) togliPen(a.id, "fantasma");
+        dimentica(a.chi, 1, "fantasma"); if (a.torna) togliPen(a.id, "fantasma");
         break;
       case "zoom": S.noZoom = zoomSu() ? 1 : 0; ZOOM_LENTO = false; break;   // (🔍 lo zoom si spegne e si riaccende quando si vuole)
       case "sposta": var ps = pById(a.id); if (ps) metti(ps, Math.max(0, Math.min(passi(), ps.pos + a.d))); break;
-      case "ruota": var gr3 = giroRuota(a.tipo === "shot" ? RUOTA_SHOT : S.players.length); S.ruota = a.tipo === "shot" ? { tipo: "shot", v: gr3.v, piano: gr3.piano, k: ++S.k } : { tipo: "nomi", v: gr3.v, piano: gr3.piano, k: ++S.k, voci: S.players.map(function (q) { return q.id; }) }; break;
+      case "ruota": var gr3 = giroRuota(a.tipo === "shot" ? RUOTA_SHOT.length : S.players.length); S.ruota = a.tipo === "shot" ? { tipo: "shot", v: gr3.v, piano: gr3.piano, k: ++S.k } : { tipo: "nomi", v: gr3.v, piano: gr3.piano, k: ++S.k, voci: S.players.map(function (q) { return q.id; }) }; break;
       case "ruotaChiudi": S.ruota = null; break;
       case "finisci":   // 🏁 «Chiudiamo qui» (28 dic 2026, per la mezzanotte): vince chi è più avanti; a parità chi ci è arrivato prima
         if (S.fase === "fine") return;
@@ -827,7 +892,7 @@
       if (s.tipo === "nomignolo" && c.d.fermo && !c.d.nomignolo) cas.nomig = c.d.nr.voci[c.d.nr.v];
     }
     var vm = { t: "vm", p: S.pid, f: S.fase, turno: S.turno, arr: S.arrivato || null, tel: S.tel || {}, cas: cas, com: S.com ? S.com.from || "via" : null, ruota: S.ruota ? 1 : 0, ann: S.log.length ? 1 : 0, passi: passi(), zm: zoomSu() ? 1 : 0,
-      players: S.players.map(function (p) { return { id: p.id, nome: p.nome, gt: p.gt, pos: p.pos, shot: p.shot, pen: p.pen.map(function (x) { return { k: x.k, con: x.con, usi: x.usi, nome: x.nome, r: giriPen(p, x) }; }), jo: p.jolly || 0, an: p.anti || 0 }; }), dim: dimVale() ? { id: S.dim.id, n: S.dim.n } : 0, mu: S.muto ? 1 : 0 };
+      players: S.players.map(function (p) { return { id: p.id, nome: p.nome, gt: p.gt, pos: p.pos, shot: p.shot, pen: p.pen.map(function (x) { return { k: x.k, con: x.con, usi: x.usi, nome: x.nome, r: giriPen(p, x) }; }), jo: p.jolly || 0, an: p.anti || 0 }; }), dim: dimVale() ? { id: S.dim.id, n: S.dim.n } : 0, mu: S.muto ? 1 : 0, st: statiConto() };
     var tx = JSON.stringify(vm);
     if (forza || tx !== RETE.vmTx) { RETE.vmTx = tx; RETE.h.invia(vm); }
     // i segreti: a uno solo (anche «niente» quando finisce, così il telefono lo toglie)
@@ -853,12 +918,14 @@
     else if (S.fase === "casella" && UI.carta.classList.contains("su")) zone.push(UI.carta);
     var scelta = UI && (UI.carta.querySelector(".tabellone-arg") || (S.cas && sfidaCas(S.cas).s.tipo === "mani" && !S.cas.d.avv));   // (mentre si sceglie l'argomento, il tema o chi si sfida: niente «Chi beve?», come sul telefono)
     var antiW = UI && UI.carta.querySelector(".tabellone-anti-w");   // (💥 mentre si sceglie chi beve il doppio: solo i nomi e «Non adesso»)
+    var argW = UI && UI.carta.querySelector(".tabellone-arg");
     zone.forEach(function (z) {
       [].forEach.call(z.querySelectorAll("button, [role=button]"), function (b) {
         if (antiW && z === UI.carta && !antiW.contains(b)) return;
         if (b.disabled || b.closest("[data-tel=no], .tabellone-segreto, .tabellone-regola-v") || b.classList.contains("tabellone-regola-b")) return;
         if ((rime || conf) && !b.offsetParent) return;
         if (scelta && b.closest(".tabellone-preset, .tabellone-tessere")) return;
+        if (argW && b.classList.contains("tabellone-pill")) return;   // (Totynema e Anti-Totynema tornano appena scelto l'argomento: con tutti gli argomenti sul telefono non ci stanno)
         var g = "tasto", tx = (b.textContent || "").replace(/\s+/g, " ").trim(), al = b.getAttribute("aria-label") || "";
         if (b.classList.contains("tabellone-tes")) { g = "nome"; var tn = b.querySelector(".tabellone-tnome"), tc = b.querySelector(".tabellone-tn"); tx = (tn ? tn.textContent : tx) + " +1" + (tc ? " · 🥃" + tc.textContent : ""); }
         else if (b.classList.contains("tabellone-meno") || b.classList.contains("tabellone-nb-meno")) { g = "meno"; tx = "−"; }
@@ -1190,7 +1257,7 @@
       TV.conferma("Uscire dalla partita?", "La partita resta salvata su questo computer: riaprendo Il Tabellone la riprendi.", "Esci", function () { if (RETE) { try { RETE.h.invia({ t: "vm", p: S.pid, chiuso: 1 }); RETE.h.chiudi(); } catch (e) {} RETE = null; } TV.esci(); });
     } });
     UI.turno = el("div", { class: "tabellone-turno" });
-    UI.lista = el("div", { class: "tabellone-lista" });
+    UI.lista = el("div", { class: "tabellone-lista" }); UI.segn = el("div", { class: "tabellone-stati lato" });
     UI.tira = el("button", { class: "btn btn-primario tabellone-tira", onclick: function () { fai({ t: "tira" }); } });
     UI.annulla = el("button", { class: "tabellone-att", onclick: function () { fai({ t: "annulla" }); } }, [el("span", { text: "↶" }), el("small", { text: "Annulla l'ultimo" })]);
     UI.telTasto = el("span", { text: "📱" });
@@ -1205,7 +1272,7 @@
       } }, [el("span", { text: "🏁" }), el("small", { text: "Chiudiamo qui" })])
     ]);
     UI.tvPiede = el("div", { class: "tabellone-tvp" });
-    UI.lato = el("div", { class: "tabellone-lato" }, [el("div", { class: "tabellone-testa" }, [esci, UI.turno, UI.zoomB = el("button", { class: "tabellone-esci tabellone-zoomb", "aria-label": "Zoom sulla pedina", text: "🔍", onclick: function () { fai({ t: "zoom" }); } }), UI.suoniB = el("button", { class: "tabellone-esci tabellone-suonib", "aria-label": "Suoni", text: "🔊", onclick: function () { fai({ t: "suoni" }); } })]), UI.lista, UI.davanti = el("div", { class: "tabellone-davanti" }), att, UI.tira, UI.tvPiede]);
+    UI.lato = el("div", { class: "tabellone-lato" }, [el("div", { class: "tabellone-testa" }, [esci, UI.turno, UI.zoomB = el("button", { class: "tabellone-esci tabellone-zoomb", "aria-label": "Zoom sulla pedina", text: "🔍", onclick: function () { fai({ t: "zoom" }); } }), UI.suoniB = el("button", { class: "tabellone-esci tabellone-suonib", "aria-label": "Suoni", text: "🔊", onclick: function () { fai({ t: "suoni" }); } })]), UI.lista, UI.segn, UI.davanti = el("div", { class: "tabellone-davanti" }), att, UI.tira, UI.tvPiede]);
     UI.velo = el("div", { class: "tabellone-velo" });   // ruote e classifica, sopra tutto
     UI.menu = el("div", { class: "tabellone-menu" });
     s._contenuto.appendChild(el("div", { class: "tabellone-scena" }, [UI.tav, UI.lato, UI.velo, UI.menu]));
@@ -1295,7 +1362,7 @@
     piazzaPedine(false);
     carta();
     ruotaVelo();
-    fineVelo(); gridoVelo(); testo(UI.suoniB, S.muto ? "🔇" : "🔊");
+    fineVelo(); gridoVelo(); aggiornaStato(); testo(UI.suoniB, S.muto ? "🔇" : "🔊");
     if (RETE) { telefoniRiquadro(); mandaVm(); } else if (UI.telBox) UI.telBox.classList.remove("su");
     testo(UI.telTasto, "📱");
   }
@@ -1410,7 +1477,7 @@
       if (x.k === "lingua") voce("🌍 Ha parlato italiano: beve 2 e un giro in più", function () { fai({ t: "penErr", id: id, k: "lingua", n: 2 }); });
       if (x.k === "trex") voce("🦖 Ha staccato i gomiti: beve 2 e un turno in più", function () { fai({ t: "penErr", id: id, k: "trex", n: 2 }); });
       if (x.k === "baka") voce("🗯️ Non ha detto «baka»: beve 1 e un turno in più", function () { fai({ t: "penErr", id: id, k: "baka" }); });
-      if (x.k === "rima") voce("🎤 Non ha fatto la rima: beve 1", function () { fai({ t: "penErr", id: id, k: "rima" }); });
+      if (x.k === "rima") voce("🎤 Non ha fatto la rima: beve 1 e un turno in più", function () { fai({ t: "penErr", id: id, k: "rima" }); });
       if (x.k === "nomignolo" || x.k === "tentacolo") voce(PEN[x.k].icona + (x.k === "nomignolo" ? " Chi non l'ha chiamato così?" : " Chi si è staccato?"), function () { segnoClic(id, x.k, vicino); });
       if (x.k === "mano") voce("✋🏼 Mano alzata: chi è l'ultimo?", function () { segnoClic(id, "mano", vicino); });
       if (x.k === "fantasma") return voce("👻 Fantasma: chi ha parlato?", function () { segnoClic(id, "fantasma", vicino); });
@@ -1641,6 +1708,8 @@
     });
     if (c.x2) Object.keys(c.x2).forEach(function (id) { corpo.insertBefore(el("p", { class: "tabellone-c-nota tabellone-brindisi", text: "💥 " + nome(c.x2[id]) + " ha usato l'Anti-Totynema: " + nome(id) + " in questa sfida beve il DOPPIO (lo segna il gioco)." }), w); });
     box.appendChild(striscia(s, preset));
+    var rb = corpo.querySelector(".tabellone-regola-b");   // 📱 sul telefono la scritta degli shottini sta accanto a «Leggi la regola»: niente riga in più, niente scorrimento
+    if (telefono() && rb && UI.stato) { var ri = el("div", { class: "tabellone-regola-r" }); corpo.insertBefore(ri, rb); ri.appendChild(rb); ri.appendChild(UI.stato); }
   }
   // il disegno della casella, ritagliato dal tabellone del proprietario (la sua grafica, grande accanto al titolo)
   var RIT_W = .106, RIT_H = .12;   // quanto è grande una casella, in parti dell'immagine
@@ -1665,7 +1734,7 @@
   function riga(figli) { return el("div", { class: "tabellone-riga-t" }, figli); }
   function nota(tx) { return el("p", { class: "tabellone-c-nota", text: tx }); }
   function grande(tx, cls) { return el("div", { class: "tabellone-grande" + (cls ? " " + cls : ""), text: tx }); }
-  function notaNoto() { return nota("🍻 Se non li segnate voi, gli shottini li segna il gioco andando avanti."); }
+  function cambiaEsito(d) { return d.esL == null ? null : tasto("↩ Tasto sbagliato: cambia", function () { fai({ t: "esitoNo" }); }); }
   function esitoFatto(c) { return c.d.esito ? nota(c.d.esito) : null; }
   // tieni premuto per vedere (le cose segrete del passo 1: uno alla volta, gli altri non guardano)
   function segreto(etichetta, valore) {
@@ -1692,16 +1761,14 @@
     var d = c.d;
     function add(x) { if (x) w.appendChild(x); }
     function esito(okTx, koTx, n) {
-      if (d.esito) return add(esitoFatto(c));
+      if (d.esito) { add(esitoFatto(c)); return add(cambiaEsito(d)); }
       add(riga([tasto(okTx, function () { fai({ t: "esito", testo: "✅ " + okTx.replace(/^✅\s*/, "") }); }, "ok"),
         tasto(koTx, function () { fai({ t: "esito", n: n, testo: "🍻 " + chi.nome + " beve " + n }); }, "ko")]));
     }
     switch (s.tipo) {
       case "casa":
-        preset.push({ t: "🏠 Bevono tutti", chi: "tutti", n: s.tutti || 1, forte: true }); add(notaNoto());
         break;
       case "retegui":
-        preset.push({ t: "⚽ " + chi.nome + " beve " + s.shot, chi: "io", n: s.shot, forte: true }); add(notaNoto());
         break;
       case "antitoty":
         if (!d.preso) add(tasto("💥 Prendi l'Anti-Totynema e bevi " + (s.shot || 1), function () { fai({ t: "antitoty" }); }, "forte"));
@@ -1721,7 +1788,7 @@
         if (s.pen === "mano") { add(nota("Fino al prossimo turno di " + chi.nome + ", tre volte: quando vuole alza la mano in silenzio. Poi " + dove("la ✋🏼") + " e scegliete l'ultimo che se n'è accorto: beve 1.")); break; }
         add(nota(s.pen === "fantasma" ? "Il segno 👻 resta sotto il nome di " + chi.nome + " fino al suo prossimo turno. Chi parla al fantasma beve 1; se il fantasma fa parlare qualcuno, beve l'altro e il fantasma torna visibile: " + dove("il 👻") + "." :
           "Il segno " + pn.icona + " resta sotto il nome di " + chi.nome + (s.inizio ? " fino al suo prossimo turno" : " fino alla fine del suo prossimo turno") + ", poi sparisce da solo." +
-          (SBAGLIA[s.pen] ? " Se sbaglia, " + dove("il " + pn.icona) + ": beve " + SBAGLIA[s.pen] + (s.pen === "rima" ? "." : " e dura un turno in più.") : "")));
+          (SBAGLIA[s.pen] ? " Se sbaglia, " + dove("il " + pn.icona) + ": beve " + SBAGLIA[s.pen] + " e dura un turno in più." : "")));
         break;
       case "nomignolo":
       case "tentacolo":
@@ -1798,7 +1865,7 @@
       case "daltony":
         if (!d.dal) { add(tasto("🌈 Via con le " + (s.quante || 6) + " parole", function () { fai({ t: "daltony" }); }, "forte")); break; }
         var nd = d.dal.length;
-        if (d.i >= nd) { add(grande(d.sba ? "🍻 " + chi.nome + (d.sba === 1 ? " ha sbagliato una volta" : " ha sbagliato " + d.sba + " volte") : "✅ Tutte giuste!")); if (d.sba) add(nota("Già segnato.")); break; }
+        if (d.i >= nd) { add(grande(d.sba ? "🍻 " + chi.nome + (d.sba === 1 ? " ha sbagliato una volta" : " ha sbagliato " + d.sba + " volte") : "✅ Tutte giuste!")); break; }
         var dp = d.dal[d.i], dk = d.i, inch = DALTONY[dp[1]][0].toLowerCase();
         add(nota("Parola " + (d.i + 1) + " di " + nd));
         var dt = el("div", { class: "tabellone-daltony", text: DALTONY[dp[0]][0] }); dt.style.color = DALTONY[dp[1]][1]; add(dt);
@@ -1851,12 +1918,12 @@
           else dopo.appendChild(segreto("🤫 " + chiParla.nome + ": tieni premuto per leggere la frase da dire", d.frase));
           w.appendChild(dopo);
           if (!d.esito) { var r2 = el("div"); w.appendChild(r2); var tmp = w; w = r2; esito("✅ Ha capito", "❌ Non ha capito: beve " + s.shot, s.shot); w = tmp; }
-          else w.appendChild(esitoFatto(c));
+          else { w.appendChild(esitoFatto(c)); if (cambiaEsito(d)) w.appendChild(cambiaEsito(d)); }
         }, d.giro.piano));
         break;
       case "ruota":
         if (!d.gs) { add(nota("1. Samira / Gerry gira la ruota degli shottini.")); add(tasto("🥃 Gira la ruota degli shottini", function () { fai({ t: "ruotaShot" }); }, "forte")); break; }
-        var nShot = d.gs.v + 1;
+        var nShot = RUOTA_SHOT[d.gs.v];
         if (!d.gn) {
           add(ruotaNodo(VOCI_SHOT(), d.gs.v, d.gs.k, function () {
             if (w.querySelector(".tabellone-dopo-ruota")) return;
@@ -1869,7 +1936,6 @@
         add(ruotaNodo(d.gn.voci.map(nome), d.gn.v, d.gn.k, function () {
           if (w.querySelector(".tabellone-dopo-ruota")) return;
           var dr = el("div", { class: "tabellone-dopo-ruota" }, [grande("🍻 " + chiBeve.nome + " beve " + nShot)]);
-          if (d.esito) dr.appendChild(esitoFatto(c));
           w.appendChild(dr);
           if (!d.esito) fai({ t: "esito", id: chiBeve.id, n: nShot, testo: "Già segnato" + (c.doppio ? ", raddoppiato" : "") + "." });   // (30 dic 2026: lo segna il gioco, nessuno se lo scorda; «Annulla l'ultimo» lo toglie)
         }, d.gn.piano));
@@ -1971,7 +2037,7 @@
           if (!chiLato.length) dl.appendChild(nota("😅 Di qua non c'è nessuno: salvi tutti."));
           else if (d.esito) dl.appendChild(esitoFatto(c));
           w.appendChild(dl);
-          if (chiLato.length && !d.esito) fai({ t: "latoBeve" });   // (lo segna il gioco, come la ruota dei nomi)
+          if (!d.esito) fai({ t: "latoBeve" });   // (lo segna il gioco, come la ruota dei nomi)
         }, d.gl.piano));
         break;
       case "rima":   // 🎤 (14 dic 2026, il proprietario: il gioco delle rime dal telefono; chi si rifiuta beve 3, chi lo fa male 1)
@@ -2009,7 +2075,7 @@
       S.players.filter(function (p) { return bv.chi !== "altri" || p.id !== chi.id; }).forEach(function (p) {
         var n = (cnt[p.id] || []).length;
         var kids = [disco(p.gt, 30), el("span", { text: p.nome })];
-        if (n) kids.push(el("b", { class: "tabellone-nb-n", text: "🥃" + (n > 1 ? "×" + n : "") }));
+        if (n) kids.push(el("b", { class: "tabellone-nb-n" }, [el("span", { class: "tabellone-solo-dato", text: "🥃" }), bicchierino(), n > 1 ? el("span", { text: "×" + n }) : null]));
         if (n && bv.piu) kids.push(el("span", { class: "tabellone-nb-meno", role: "button", "aria-label": "Togli uno shottino a " + p.nome, text: "−", onclick: function (e) { e.stopPropagation(); fai({ t: "conta", id: p.id, n: -1 }); } }));
         gb.appendChild(el("button", { class: "tabellone-nb" + (n ? " scelto" : ""), onclick: function () { fai({ t: "conta", id: p.id, n: n && !bv.piu ? -1 : 1 }); } }, kids));
       });
@@ -2021,7 +2087,10 @@
       if (d.esito && /^🙅/.test(d.esito)) add(esitoFatto(c));
       else if (!d.esito && !(d.mani > 0) && !perseDi(c).length && !d.maniF && !(d.modoM === "caso" && !d.sorteF) && !(d.conta && Object.keys(d.conta).some(function (q) { return d.conta[q].length; }))) add(riga([tasto("🙅 Si rifiuta: beve " + s.rifiuta, function () { fai({ t: "esito", n: s.rifiuta, testo: "🙅 " + chi.nome + " si rifiuta: beve " + s.rifiuta }); }, "ko")]));
     }
-    if (s.preset) s.preset.forEach(function (x) { preset.push({ t: x.t, chi: x.chi, n: x.n, forte: true }); });
+    if (s.preset) {   // (👋 O'paccr: due esiti, si tocca quello giusto e gli shottini sono segnati)
+      if (d.esito) { add(esitoFatto(c)); add(cambiaEsito(d)); }
+      else add(riga(s.preset.map(function (x) { return tasto(x.t, function () { fai({ t: "esito", chi: x.chi, n: x.n, testo: "🍻 " + x.t }); }, "forte"); })));
+    }
   }
 
   // 🎬 una cosa alla volta, a tempo fisso (nomi sorteggiati, voti): prima di uscire ogni posto è vuoto, anche nella pagina. Sopravvive ai ridisegni
@@ -2062,7 +2131,7 @@
     if (d.maniF) {
       var pe = perseDi(c);
       w.appendChild(el("div", { class: "tabellone-grande tabellone-mazzo-fatto", text: "🍻 " + (pe.length > 1 ? "Bevono " : "Beve ") + pe.map(function (id) { return nome(id) + " ×" + d.perse[id]; }).join(", ") }));
-      w.appendChild(nota("Già segnato" + (c.doppio ? ", raddoppiato" : "") + ". Sbagliato? «Annulla l'ultimo» e si ritoccano i nomi."));
+      w.appendChild(nota("Sbagliato? «Annulla l'ultimo» e si ritoccano i nomi."));
       return;
     }
     w.appendChild(grande("✊ " + chi.nome + " contro " + conPiu(d.avv)));
@@ -2129,25 +2198,24 @@
     }
     var nd = noto(c, s), beve_ = "🍻 " + (nd && !nd.pari && nd.chi.length < 2 ? "Beve " : "Bevono ");
     function esce(tx) { add(el("div", { class: "tabellone-grande tabellone-mazzo-fatto", text: tx })); }
-    var gia = "Già segnato: " + (nd ? nd.n : 1) + (nd && !nd.pari && nd.chi.length < 2 ? " shottino" : " a testa") + (c.doppio ? ", raddoppiato" : "") + ".";
     if (!ord.length) { esce("Nessuno ha votato: non beve nessuno"); return; }
     if (demo) {
       var chi1 = ord.filter(function (id) { return d.voti[id] === 1; }), chi2 = ord.filter(function (id) { return d.voti[id] === 2; });
-      esce(!nd ? "🤝 Tutti d'accordo: non beve nessuno" : nd.pari ? "⚖️ Pareggio: bevono tutti" : beve_ + conPiu(nd.chi)); if (nd) add(nota(gia));
+      esce(!nd ? "🤝 Tutti d'accordo: non beve nessuno" : nd.pari ? "⚖️ Pareggio: bevono tutti" : beve_ + conPiu(nd.chi));
       add(el("div", { class: "tabellone-lati" }, [[1, chi1, chi2], [2, chi2, chi1]].map(function (x) {
         return el("div", { class: "tabellone-latob" + (x[1].length && x[1].length < x[2].length ? " beve" : "") }, [grande(d.tema[x[0]] + ": " + x[1].length), nota(!x[1].length ? "Nessuno" : x[1].length === x[2].length ? "Pari" : x[1].length < x[2].length ? "Minoranza: beve" : "Maggioranza"),
           el("div", { class: "tabellone-voti" }, x[1].map(function (id) { return el("div", { class: "tabellone-voto" }, [disco(pById(id).gt, 30), el("b", { text: nome(id) })]); }))]);
       })));
     } else {
       var conti = {}; ord.forEach(function (id) { conti[d.voti[id]] = (conti[d.voti[id]] || 0) + 1; });
-      esce(beve_ + conPiu(nd.chi)); add(nota(gia));
+      esce(beve_ + conPiu(nd.chi));
       add(el("div", { class: "tabellone-voti" }, Object.keys(conti).filter(pById).sort(function (x, y) { return conti[y] - conti[x]; }).map(function (id) { return el("div", { class: "tabellone-voto" }, [disco(pById(id).gt, 30), el("b", { text: nome(id) }), el("span", { text: conti[id] + (conti[id] === 1 ? " voto" : " voti") })]); })));
     }
   }
 
   // «Chi beve?»: i tasti pronti dalla regola, tutti i nomi (+1 col tocco, −1 piccolo), annulla e avanti
   function striscia(s, preset) {
-    var c = S.cas, io = pById(c.chi), solo = s.tipo === "antitoty" || s.tipo === "penitenza" || s.tipo === "compagno" || s.tipo === "tieni" || s.tipo === "rima" || s.tipo === "leftright" || s.tipo === "tell" || s.tipo === "roulette" || s.tipo === "nomignolo" || s.tipo === "tentacolo" || s.tipo === "cartabassa" || s.tipo === "daltony" || s.tipo === "voto" || s.tipo === "democrazia" || !!s.sorteggio || !!s.bevono;   // (coi nomi già sulla casella: niente doppioni)   // (le penitenze che durano: niente «Chi beve?», si legge e avanti)
+    var c = S.cas, io = pById(c.chi), solo = ["casa", "retegui", "toty", "ruota", "quiz", "serenata", "mani", "muovi", "vuota", "arrivo", "antitoty"].indexOf(s.tipo) >= 0 || !!s.preset || s.tipo === "penitenza" || s.tipo === "compagno" || s.tipo === "tieni" || s.tipo === "rima" || s.tipo === "leftright" || s.tipo === "tell" || s.tipo === "roulette" || s.tipo === "nomignolo" || s.tipo === "tentacolo" || s.tipo === "cartabassa" || s.tipo === "daltony" || s.tipo === "voto" || s.tipo === "democrazia" || !!s.sorteggio || !!s.bevono;   // (coi nomi già sulla casella: niente doppioni)   // (le penitenze che durano: niente «Chi beve?», si legge e avanti)
     var tutti = [{ t: "🍻 " + io.nome + " +1", chi: "io", n: 1 }, { t: "🍻 Bevono tutti +1", chi: "tutti", n: 1 }];
     var vis = {}, lst = [];
     preset.concat(tutti).forEach(function (x) { var k = JSON.stringify([x.chi, x.n]); if (!vis[k]) { vis[k] = 1; lst.push(x); } });
@@ -2170,8 +2238,9 @@
     var cf = daConfermare(c); if (cf) av = el("button", { class: "btn btn-primario tabellone-avanti", text: cf.tx, onclick: function () { fai({ t: cf.t }); } });   // (qui si conferma, poi torna «Avanti»)
     if (staUscendo(c)) fermoRR = true;
     if (fermoRR) av.disabled = true;
-    if (solo) { UI.tessere = {}; return el("div", { class: "tabellone-striscia" }, [el("div", { class: "tabellone-piede" }, [UI.annulla2, el("span", { class: "tabellone-suggerimento", text: s.tipo === "rima" ? "Toccate «Fatto male» o «Si rifiuta», poi il nome" : s.tipo === "tell" ? "A ogni pallina lo shottino si segna da solo" : s.tipo === "roulette" || s.tipo === "cartabassa" || s.tipo === "daltony" || s.tipo === "voto" || s.tipo === "democrazia" ? "Gli shottini li segna il gioco" : s.sorteggio ? "Alla fine si conferma chi beve" : s.tipo === "leftright" ? "Un tocco sul nome: cambia lato" : s.bevono ? "Un tocco sul nome: lo shottino è segnato" : s.tipo === "tieni" ? "Si usa una volta sola, sulla sfida di un altro" : s.pen === "mano" ? "Si clicca la ✋🏼 sotto il nome ogni volta che la usa" : "Il segno resta sotto il nome: si clicca quando sbaglia" }), av])]); }
-    return el("div", { class: "tabellone-striscia" }, [pr, gr, el("div", { class: "tabellone-piede" }, [UI.annulla2, el("span", { class: "tabellone-suggerimento", text: "Tocca un nome: +1 shottino" }), av])]);
+    UI.stato = el("div", { class: "tabellone-stati" });   // ✅ ✋ già segnati, o da segnare a mano
+    if (solo) { UI.tessere = {}; return el("div", { class: "tabellone-striscia" }, [UI.stato, el("div", { class: "tabellone-piede" }, [UI.annulla2, el("span", { class: "tabellone-suggerimento", text: s.tipo === "rima" ? "Toccate «Fatto male» o «Si rifiuta», poi il nome" : s.preset || ["casa", "retegui", "toty", "antitoty", "ruota", "quiz", "serenata", "muovi", "vuota", "arrivo", "tell", "roulette", "cartabassa", "daltony", "voto", "democrazia"].indexOf(s.tipo) >= 0 || s.tipo === "mani" && !s.sorteggio ? "" : s.sorteggio ? "Alla fine si conferma chi beve" : s.tipo === "leftright" ? "Un tocco sul nome: cambia lato" : s.bevono ? "Un tocco sul nome: lo shottino è segnato" : s.tipo === "tieni" ? "Si usa una volta sola, sulla sfida di un altro" : s.pen === "mano" ? "Si clicca la ✋🏼 sotto il nome ogni volta che la usa" : "Il segno resta sotto il nome: si clicca quando sbaglia" }), av])]); }
+    return el("div", { class: "tabellone-striscia" }, [UI.stato, pr, gr, el("div", { class: "tabellone-piede" }, [UI.annulla2, el("span", { class: "tabellone-suggerimento", text: "Tocca un nome: +1 shottino" }), av])]);
   }
 
   // 🃏 CARTA PIÙ BASSA: una carta napoletana a testa (quelle della Scopa), si girano una alla volta a tempo fisso; l'esito solo alla fine
@@ -2189,7 +2258,7 @@
       var mz = c.d.mz, sel = mz.sel.filter(pById);
       if (mz.fine) {
         w.appendChild(el("div", { class: "tabellone-grande tabellone-mazzo-fatto", text: "🍻 " + (sel.length > 1 ? "Bevono " : "Beve ") + sel.map(nome).join(" e ") }));
-        w.appendChild(nota("Già segnato: " + (s.shot || 1) + " a testa" + (c.doppio ? ", raddoppiato" : "") + ". Sbagliato? «Annulla l'ultimo» e si riscelgono i nomi."));
+        w.appendChild(nota("Sbagliato? «Annulla l'ultimo» e si riscelgono i nomi."));
         return;
       }
       w.appendChild(grande("Una carta a testa dal vostro mazzo. Chi ha la più bassa?"));
@@ -2302,7 +2371,7 @@
     lato.appendChild(el("div", { class: "tabellone-grande" + (n && !gira ? " tabellone-colpito" : ""), text: gira ? "…" : n ? "💥 Beve " + nome(r.dati[n - 1]) + "!" : "Sei colpi: chi verrà colpito?" }));
     lato.appendChild(nota(gira ? "Colpo " + k + " di " + tot : r.fine ? (n >= tot ? "Finiti i sei colpi." : "✋🏼 " + chi.nome + " si ferma dopo " + n + " colpi.") : "Colpo " + (n + 1) + " di " + tot + (n < RR_OBBLIGO ? " · i primi tre si sparano per forza" : " · il rischio sale: ti fermi o spari?")));
     if (n) lato.appendChild(el("div", { class: "tabellone-voti" }, r.dati.map(function (id, i) { var p = pById(id); return el("div", { class: "tabellone-voto" + (id === chi.id ? " suo" : "") }, [el("span", { text: String(i + 1) }), p ? disco(p.gt, 26) : null, el("b", { text: nome(id) })]); })));
-    if (r.fine) { lato.appendChild(nota("🍻 Uno shottino a colpo" + (c.doppio ? ", raddoppiato" : "") + ": già segnati.")); return; }
+    if (r.fine) return;
     var g1 = tasto("🔫 " + (n < RR_OBBLIGO ? "Spara il colpo " + (gira ? k : n + 1) : "Sparo ancora"), function () { fai({ t: "colpo6" }); }, "forte"), g2 = n >= RR_OBBLIGO ? tasto("✋🏼 Stop", function () { fai({ t: "colpo6Stop" }); }, "ok") : null;
     g1.disabled = !!gira; if (g2) g2.disabled = !!gira;
     lato.appendChild(riga(g2 ? [g1, g2] : [g1]));
@@ -2326,7 +2395,7 @@
   // ripetuto (due uguali mai vicini); i nomi DENTRO gli spicchi, accorciati con «…»; pallini d'oro su cui batte la lancetta.
   // Dove si ferma lo decide l'azione (stato salvato: «piano»), e si ferma appena entrata o quasi uscita dallo spicchio: fino
   // all'ultimo non si capisce. Si anima solo il transform del disco.
-  function VOCI_SHOT() { var v = []; for (var i = 1; i <= RUOTA_SHOT; i++) v.push(String(i)); return v; }
+  function VOCI_SHOT() { return RUOTA_SHOT.map(String); }
   var COL_RUOTA = ["#e0225a", "#7c5cff", "#1c9fd6", "#e0a90a", "#22a37a", "#ff7a2f", "#d6409f", "#3c8ce7", "#8e6cff", "#5fa83b"];   // (come la Mini Asta)
   var PALLINI_SPICCHIO = 2, RUOTA_MS = 6000;
   function ripRuota(N) { return N <= 2 ? 8 : N === 3 ? 5 : N === 4 ? 4 : N <= 6 ? 3 : 2; }
@@ -2429,7 +2498,7 @@
     var voci = r.tipo === "shot" ? VOCI_SHOT() : r.voci.map(nome);
     var esito = el("div", { class: "tabellone-grande tabellone-velo-es" });
     var box = el("div", { class: "tabellone-velo-box" }, [el("h2", { text: r.tipo === "shot" ? "🥃 La ruota degli shottini" : "🎡 La ruota dei nomi" }),
-      ruotaNodo(voci, r.v, "v" + r.k, function () { testo(esito, r.tipo === "shot" ? "🥃 " + (r.v + 1) + (r.v ? " shottini" : " shottino") : "👉 " + voci[r.v]); }, r.piano, true),
+      ruotaNodo(voci, r.v, "v" + r.k, function () { testo(esito, r.tipo === "shot" ? "🥃 " + RUOTA_SHOT[r.v] + " shottini" : "👉 " + voci[r.v]); }, r.piano, true),
       esito, el("div", { class: "tabellone-riga-t" }, [tasto("🔄 Gira ancora", function () { fai({ t: "ruota", tipo: r.tipo }); }), chiudiEt(tasto("✕ Chiudi", function () { fai({ t: "ruotaChiudi" }); }, "forte"))])]);
     v.appendChild(box);
   }
@@ -2555,7 +2624,7 @@
 
     function render() {
       var me = io(), vm = T.vm, cm = comando();
-      var chiave = JSON.stringify([T.stato, me, cm, cm && T.tab, T.passa, T.solo, T.perso, vm && [vm.p, vm.f, vm.zm, vm.turno, vm.cas, vm.tel, vm.chiuso, vm.com, vm.ruota, vm.ann, vm.players.map(function (p) { return p.nome + p.gt.e + (cm && T.tab === "conta" ? JSON.stringify([p.pen, p.jo, p.an, vm.dim]) : ""); }), vm.mu],
+      var chiave = JSON.stringify([T.stato, me, cm, cm && T.tab, T.passa, T.solo, T.perso, vm && [vm.p, vm.f, vm.zm, vm.turno, vm.st, vm.cas, vm.tel, vm.chiuso, vm.com, vm.ruota, vm.ann, vm.players.map(function (p) { return p.nome + p.gt.e + (cm && T.tab === "conta" ? JSON.stringify([p.pen, p.jo, p.an, vm.dim]) : ""); }), vm.mu],
         T.priv && T.priv.s, cm && T.tab === "gioco" && T.com && [T.com.k, T.com.l, T.com.sg, T.com.gira, T.com.es]]);
       if (cm && T.tab === "conta") conti();   // (i numeri cambiano sul posto: due tocchi in fila valgono due)
       if (chiave === T.chiave) return; T.chiave = chiave;
@@ -2629,7 +2698,7 @@
         return el("button", { class: T.tab === x[0] ? "su" : "", onclick: function () { T.tab = x[0]; render(); } }, [x[0] === "conta" ? bicchierino() : el("span", { text: x[1] }), el("b", { text: x[2] })]);
       })));
       if (T.stato === "via") corpo.appendChild(el("div", { class: "tabellone-t-avv", text: "⏳ La TV non si sente: resta qui, si ricollega da sola." }));
-      if (T.tab === "conta") { T.conti = {}; contaLista(corpo); conti(); }
+      if (T.tab === "conta") { T.conti = {}; if ((vm.st || []).length) corpo.appendChild(righeStato(vm.st, "tabellone-stati tel")); contaLista(corpo); conti(); }
       else if (T.tab === "altro") altro(corpo);
       else gioco(corpo, vm);
     }
@@ -2639,6 +2708,7 @@
       if (vm.f === "cammina") return msg("🚶", chiTocca.nome + " si muove…", "Guardate la TV.", corpo);
       if (vm.f === "tira" && !vm.ruota && !domanda) {
         corpo.appendChild(el("button", { class: "tabellone-t-dado", onclick: function () { invia({ t: "tira", per: chiTocca.id }); vibra(30); this.disabled = true; } }, [el("span", { text: "🎲" }), chiTocca.gt ? disco(chiTocca.gt, 56) : null, el("b", { text: "Tira il dado per " + (chiTocca.nome || "…") })]));
+        if ((vm.st || []).length) corpo.appendChild(righeStato(vm.st, "tabellone-stati tel"));
         return;
       }
       corpo.appendChild(el("div", { class: "tabellone-t-cas" }, [el("span", { text: vm.f === "fine" ? "🏁" : vm.ruota ? "🎡" : c ? c.ico || "🎲" : "🎡" }), el("b", { text: vm.f === "fine" ? "Partita finita" : vm.ruota ? "La ruota" : c ? c.tit : "" }), chiC && !vm.ruota ? el("small", { text: chiC.nome }) : null]));
@@ -2668,12 +2738,13 @@
       }
       if (tc && tc.gira) return msg("🎡", "La ruota gira…", "Guardate la TV.", corpo);
       if (tc && tc.es && !sg && !(c && c.nomig) && vm.f !== "fine") corpo.appendChild(el("div", { class: "tabellone-t-es", text: tc.es }));
+      if ((vm.st || []).length && vm.f === "casella" && !vm.ruota && !domanda) corpo.appendChild(righeStato(vm.st, "tabellone-stati tel" + (L.some(function (x) { return x.g === "corto"; }) ? " piccola" : "")));
       if (!L.length) return msg("📺", "Guardate la TV", "", corpo);
       var tasti = el("div", { class: "tabellone-t-tasti" }), piede = el("div", { class: "tabellone-t-riga piede" }), griglia = null, ultimo = null;
       L.forEach(function (x, i) {
         if (x.g === "meno") { if (ultimo) ultimo.appendChild(el("span", { class: "tabellone-t-meno", role: "button", "aria-label": "Togli uno shottino", text: "−", onclick: function (e) { e.stopPropagation(); toccaTv(x, i); } })); return; }
         var b = tastoTv(x, i);
-        if (x.g === "nome" || x.g === "corto") { if (!griglia || griglia._g !== x.g) { griglia = el("div", { class: "tabellone-t-griglia" + (x.g === "corto" ? " corti" + (L.length < 25 ? " due" : "") : "") }); griglia._g = x.g; tasti.appendChild(griglia); } griglia.appendChild(b); ultimo = b; return; }
+        if (x.g === "nome" || x.g === "corto") { if (!griglia || griglia._g !== x.g) { griglia = el("div", { class: "tabellone-t-griglia" + (x.g === "corto" ? " corti" + (L.length < 25 ? " due" : " tanti") : "") }); griglia._g = x.g; tasti.appendChild(griglia); } griglia.appendChild(b); ultimo = b; return; }
         griglia = null; ultimo = null;
         if (x.g === "avanti" || x.g === "piccolo") piede.appendChild(b); else tasti.appendChild(b);
       });
@@ -2683,7 +2754,7 @@
     function toccaTv(x, i) { invia({ t: "clic", k: T.com.k, kk: T.com.kk, i: i, id: x.id }); vibra(15); }
     function tastoTv(x, i) {   // (nei nomi il conto resta sempre intero: si accorcia solo il nome)
       var m = x.g === "nome" && /^(.*?)( \+1| beve \d+)?(?: · )?(🥃.*)?$/.exec(x.tx), b = el("button", { class: "tabellone-t-b " + x.g + (x.s ? " scelto" : ""), onclick: function () { toccaTv(x, i); } });
-      if (m) { b.appendChild(el("span", { class: "tabellone-t-nm", text: m[1] })); b.appendChild(el("span", { class: "tabellone-t-nc", text: (m[2] || "") + (m[3] ? " " : "") + (m[3] || "") })); }
+      if (m) { b.appendChild(el("span", { class: "tabellone-t-nm", text: m[1] })); b.appendChild(el("span", { class: "tabellone-t-nc" }, [m[2] ? el("span", { text: m[2] }) : null, m[3] ? bicchierino() : null, m[3] ? el("span", { text: m[3].replace("🥃", "") }) : null])); }
       else b.textContent = x.tx;
       return b;
     }
@@ -2724,7 +2795,7 @@
       var k = x.k, altri = T.vm.players.filter(function (q) { return q.id !== p.id; }), F = [];
       function manda(a) { return function () { az(a); chiudiFoglio(); }; }
       function chi(tit, gente, fn) { foglio(tit, [nomi(gente, function (q) { az(fn(q)); chiudiFoglio(); })]); }
-      if (SBAGLIA[k]) F.push(grande_("Ha sbagliato: beve " + SBAGLIA[k] + (k === "rima" ? "" : " e dura un turno in più"), manda({ t: "penErr", id: p.id, k: k }), "forte"));
+      if (SBAGLIA[k]) F.push(grande_("Ha sbagliato: beve " + SBAGLIA[k] + " e dura un turno in più", manda({ t: "penErr", id: p.id, k: k }), "forte"));
       if (k === "fantasma") {
         F.push(grande_("🗣️ Qualcuno gli ha parlato", function () { chi("Chi gli ha parlato? (beve 1)", altri, function (q) { return { t: "fantasma", id: p.id, chi: q.id }; }); }, "forte"));
         F.push(grande_("👀 Ha fatto parlare qualcuno: torna visibile", function () { chi("Chi ha fatto parlare? (beve 1)", altri, function (q) { return { t: "fantasma", id: p.id, chi: q.id, torna: 1 }; }); }, "forte"));
@@ -2823,7 +2894,7 @@
       // 📺 la TV mentre comanda il telefono: niente tasti (restano nella pagina, il telefono li tocca da lontano)
       ".tabellone-tvp{display:none}.solo-tv .tabellone-tvp{display:flex;align-items:center;gap:12px;padding:8px;border-radius:16px;background:var(--o-carta);border:1px solid var(--o-filo)}.tabellone-tvp .tabellone-qr{width:clamp(92px,8.4vw,190px);border-radius:8px;flex:none}.tabellone-tvp-t{display:flex;flex-direction:column;gap:3px;min-width:0;line-height:1.15}.tabellone-tvp-t span{font-size:.85em;opacity:.75}.tabellone-tvp.giu{border-color:var(--o-ambra)}.tabellone-tvp.giu b{color:var(--o-ambra)}",
       ".tabellone-tvp-b{visibility:hidden;align-self:flex-start;padding:4px 10px;border-radius:999px;border:1px solid var(--o-filo-oro);background:transparent;color:#fff;font:inherit;font-size:.75em;font-weight:800;cursor:pointer}.topo .tabellone-tvp-b{visibility:visible}",
-      ".solo-tv .tabellone-attrezzi,.solo-tv .tabellone-tira,.solo-tv .tabellone-esci,.solo-tv .tabellone-striscia,.solo-tv .tabellone-tasto,.solo-tv .tabellone-c-testa button.tabellone-pill,.solo-tv .tabellone-c-nota.piccola{display:none}.solo-tv.topo .tabellone-esci{display:block}",
+      ".solo-tv .tabellone-attrezzi,.solo-tv .tabellone-tira,.solo-tv .tabellone-esci,.solo-tv .tabellone-striscia>:not(.tabellone-stati),.solo-tv .tabellone-tasto,.solo-tv .tabellone-c-testa button.tabellone-pill,.solo-tv .tabellone-c-nota.piccola{display:none}.solo-tv.topo .tabellone-esci{display:block}",
       ".solo-tv .tabellone-carta .tabellone-nb:not(.scelto){display:none}.solo-tv .tabellone-latob .tabellone-nb:not(.scelto),.solo-tv .tabellone-arg .tabellone-nb:not(.scelto){display:flex}.solo-tv .tabellone-nb-meno{display:none}.solo-tv .tabellone-carta button,.solo-tv .tabellone-riga{cursor:default;pointer-events:none}.solo-tv .tabellone-c-testo{font-size:clamp(20px,2.05vw,42px)}.solo-tv .tabellone-c-testo.con-ruota{font-size:clamp(15px,1.25vw,26px)}",
       ".schermata.tabellone-piena{padding:0!important;min-height:0;height:var(--alt,100dvh);overflow:hidden}",
       ".schermata.tabellone-piena>.testa,.schermata.tabellone-piena>.piede{display:none}",
@@ -2892,6 +2963,7 @@
       ".tabellone-arrivo{cursor:default;font-size:.8em}",
       // chi ha tanti segni: vanno su una riga loro, sotto il nome, larga quanto la scheda
       ".tabellone-scena .tabellone-lista .tabellone-riga.molti{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;column-gap:10px;row-gap:3px;flex:none;max-height:none;padding-top:4px;padding-bottom:5px}.tabellone-riga.molti .tabellone-nomi{display:contents}.tabellone-riga.molti .tabellone-disco{grid-area:1/1}.tabellone-riga.molti .tabellone-nome{grid-area:1/2;align-self:center}.tabellone-riga.molti .tabellone-pos{grid-area:1/3;align-self:center}.tabellone-riga.molti .tabellone-shot{grid-area:1/4}.tabellone-scena .tabellone-riga.molti .tabellone-segni{grid-area:2/1/3/5;flex-wrap:wrap;overflow:visible;gap:4px 6px}",
+      ".tabellone-solo-dato{display:none}.tabellone-nb-n .tabellone-bicch,.tabellone-t-nc .tabellone-bicch{margin-left:6px;vertical-align:middle}.tabellone-stati{display:flex;flex-direction:column;gap:6px}.tabellone-stati:empty{display:none}.tabellone-stato{padding:.45em .8em;border-radius:12px;font-weight:800;line-height:1.2;background:rgba(255,255,255,.07);border:1px solid var(--o-filo);font-size:clamp(17px,1.5vw,30px)}.tabellone-stato.si{background:rgba(46,204,130,.16);border-color:rgba(46,204,130,.55)}.tabellone-stato.mano{background:rgba(255,180,60,.16);border-color:rgba(255,180,60,.6)}.tabellone-stati.lato{flex:none}.tabellone-stati.lato .tabellone-stato{font-size:clamp(13px,1.05vw,21px);padding:.4em .7em}.tabellone-stati.tel{flex:none;gap:4px}.tabellone-stati.tel .tabellone-stato{font-size:13.5px;padding:6px 10px;border-radius:10px}.tabellone-stati.tel.piccola .tabellone-stato{font-size:12px;padding:2px 8px}",
       ".tabellone-suonib{margin-left:6px}.solo-tv .tabellone-suonib{display:none}",
       ".tabellone-grido{position:absolute;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;background:rgba(6,8,18,.72);pointer-events:none;animation:tabelloneGrido 3.6s ease-in-out both}.tabellone-grido>div{display:flex;flex-direction:column;align-items:center;gap:1.2vh;text-align:center;padding:4vh 4vw;max-width:88%}.tabellone-grido i{font-style:normal;font-size:clamp(60px,15vh,170px);line-height:1}.tabellone-grido span{font-weight:800;font-size:clamp(20px,4vh,46px)}.tabellone-grido b{font-weight:900;font-size:clamp(28px,7.5vh,84px);line-height:1.05;color:var(--n-lampone)}@keyframes tabelloneGrido{0%{opacity:0;transform:scale(.92)}8%{opacity:1;transform:none}88%{opacity:1}100%{opacity:0}}",
       ".tabellone-pos{font-size:.8em;opacity:.65;font-weight:700}.tabellone-shot{font-weight:900;font-size:1.15em;min-width:3em;display:inline-flex;align-items:center;justify-content:flex-end;gap:.3em;font-variant-numeric:tabular-nums}.tabellone-shot b{min-width:1.15em;text-align:right}.tabellone-bicch{display:inline-block;flex:none;width:.95em;height:1.14em;vertical-align:-.2em}.tabellone-bicch svg{display:block;width:100%;height:100%}",
@@ -2980,7 +3052,7 @@
       ".tabellone-t-conti{overflow-y:auto}.tabellone-t-conto.molti{flex:none;max-height:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;grid-auto-rows:auto;padding-top:4px;padding-bottom:7px;row-gap:5px}.tabellone-t-conto.molti .tabellone-t-segni{order:9;grid-column:1/-1;flex-wrap:wrap;overflow:visible;gap:6px}.tabellone-t-conto.molti .tabellone-t-segni button{min-width:44px;height:36px;padding:0 9px;max-width:100%;font-weight:800;white-space:nowrap}.tabellone-t-segni{display:flex;gap:3px;overflow:hidden}.tabellone-t-segni button{height:32px;padding:0 5px;border-radius:9px;border:1px solid var(--o-filo-oro);background:var(--o-carta-2);color:#fff;font:inherit;font-size:.9em}.tabellone-t-tot{min-width:1.7em;text-align:center;font-size:1.25em;font-variant-numeric:tabular-nums}.tabellone-t-pm{flex:none;width:44px;height:min(100%,42px);min-height:34px;border-radius:11px;border:1px solid var(--o-filo-oro);background:var(--o-carta-2);color:#fff;font:inherit;font-size:1.3em;font-weight:900;line-height:1;cursor:pointer}.tabellone-t-pm.piu{border:2px solid var(--n-lampone)}" +
       ".tabellone-t-foglio{position:fixed;inset:0;z-index:40;display:none;align-items:flex-end;background:rgba(5,6,14,.7)}.tabellone-t-foglio.su{display:flex}.tabellone-t-fg{width:100%;max-width:600px;margin:0 auto;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:22px 22px 0 0;background:var(--o-carta-piena);border:1px solid var(--o-filo-oro)}.tabellone-t-fgt{display:flex;align-items:center;gap:10px}.tabellone-t-fgt b{flex:1;font-size:1.1em}.tabellone-t-fg .tabellone-campo{flex:none;font-size:17px}" +
       ".tabellone-t-tieni{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:92px;padding:10px;border-radius:18px;border:2px dashed var(--o-filo-oro);background:var(--o-carta);color:#fff;font:inherit;touch-action:none;user-select:none;-webkit-user-select:none}.tabellone-t-tieni span{font-weight:800}.tabellone-t-sg{display:none;font-size:1.6em}.tabellone-t-tieni.vedo .tabellone-t-sg{display:block}.tabellone-t-tieni.vedo span,.tabellone-t-tieni.vedo small{display:none}" +
-      ".tabellone-t-cod{opacity:.6;font-weight:700;text-align:center}@media (max-height:700px){.tabellone-t-corpo,.tabellone-t-tasti{gap:5px}.tabellone-t-corpo .tabellone-t-b{padding-top:6px;padding-bottom:6px;font-size:.88em}.tabellone-t-corpo .tabellone-t-griglia{gap:4px}.tabellone-t-corpo .tabellone-t-griglia .tabellone-t-b{padding-top:5px;padding-bottom:5px;font-size:.84em}.tabellone-t-cas{font-size:1em}.tabellone-t-tieni{min-height:64px;padding:6px}.tabellone-t-corpo .tabellone-t-riga.piede .tabellone-t-b{padding-top:11px;padding-bottom:11px}}.tabellone-t-nomi.piccoli{gap:6px}.tabellone-t-nomi.piccoli .tabellone-t-nome{min-height:0;padding:7px;flex-direction:row;font-size:1em;justify-content:flex-start}.tabellone-t-nomi.piccoli .tabellone-t-nome .tabellone-disco{width:30px;height:30px}",
+      ".tabellone-t-cod{opacity:.6;font-weight:700;text-align:center}@media (max-height:700px){.tabellone-t-corpo,.tabellone-t-tasti{gap:5px}.tabellone-t-corpo .tabellone-t-b{padding-top:6px;padding-bottom:6px;font-size:.88em}.tabellone-t-corpo .tabellone-t-griglia{gap:4px}.tabellone-t-corpo .tabellone-t-griglia .tabellone-t-b{padding-top:5px;padding-bottom:5px;font-size:.84em}.tabellone-t-cas{font-size:1em}.tabellone-t-tieni{min-height:64px;padding:6px}.tabellone-t-corpo .tabellone-t-griglia.tanti{gap:3px}.tabellone-t-corpo .tabellone-t-griglia.tanti .tabellone-t-b{padding-top:4px;padding-bottom:4px}.tabellone-t-corpo .tabellone-t-riga.piede .tabellone-t-b{padding-top:11px;padding-bottom:11px}}.tabellone-t-nomi.piccoli{gap:6px}.tabellone-t-nomi.piccoli .tabellone-t-nome{min-height:0;padding:7px;flex-direction:row;font-size:1em;justify-content:flex-start}.tabellone-t-nomi.piccoli .tabellone-t-nome .tabellone-disco{width:30px;height:30px}",
       // 📱 sul telefono (14 dic 2026, il proprietario: «adesso devo scorrere con lo schermo e non si vede per intera»): la casella aperta
       // prende tutto lo schermo, testata in una riga, la regola in 4 righe (📖 per leggerla tutta), i nomi su 4 colonne; con la ruota
       // la regola sparisce e la ruota si fa grande quanto lo spazio (ruotaNodo, adatta). Niente scorrimento per giocare. La carta è piena (dietro non si vede la lista).
@@ -3001,6 +3073,7 @@
       ".tabellone-tel-card{flex-direction:column;width:94%;max-height:96%;overflow:auto;box-sizing:border-box;padding:12px;gap:10px;border-radius:18px}.tabellone-qr{width:min(46vw,27vh)}.tabellone-tel-qrcol{gap:6px}.tabellone-tel-qrcol .tabellone-tel-ind,.tabellone-tel .tabellone-c-nota,.tabellone-tel-dx>.tabellone-c-nota{display:none}" +
       ".tabellone-tel-qrcol .tabellone-tel-cod b{font-size:26px}.tabellone-tel-dx{gap:8px;width:100%}.tabellone-tel-card h2{font-size:18px}.tabellone-tel-passi{font-size:15px}.tabellone-tel-lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.tabellone-tel-p{padding:4px 6px;font-size:.85em}" +
       ".tabellone-menu{min-width:0}" +
+      ".tabellone-regola-r{display:flex;align-items:center;gap:8px}.tabellone-regola-r .tabellone-regola-b{flex:none;margin:0;width:auto}.tabellone-regola-r .tabellone-stati{flex:1;min-width:0}.tabellone-stati{gap:3px}.tabellone-stato{font-size:12.5px;padding:3px 8px;line-height:1.15;border-radius:9px}" +
       ".tabellone-piede{gap:8px}.tabellone-suggerimento{display:none}.tabellone-annulla{padding:8px 10px;font-size:.9em}.tabellone-avanti{min-width:0;flex:1;font-size:1.05em!important}}",
       ".tabellone-regola-b{display:none;align-self:flex-start;padding:4px 12px;border-radius:999px;border:1px solid var(--o-filo-oro);background:transparent;color:#fff;font:inherit;font-size:.85em;font-weight:800;cursor:pointer}" +
       ".tabellone-regola-v{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:inherit;background:rgba(10,12,24,.98);overflow:auto}.tabellone-regola-v p{margin:0;font-size:16px;line-height:1.4;font-weight:700}"
@@ -3021,7 +3094,7 @@
       "Le <b>penitenze che durano</b> (fantasma, nomignolo, compagno di bevute…) le ricorda l'app accanto al nome.",
       "<b>Baka</b>: dici «baka» a ogni frase per un giro; se te lo scordi bevi <b>1</b> e ti dura <b>un turno in più</b>.",
       "<b>Anti-Totynema</b>: ce l'hai finché non la usi; durante una sfida scegli un altro, e quello che beve <b>raddoppia</b>. Una volta sola.",
-      "<b>Rima Sosa</b>: parli <b>in rima</b> finché non tocca di nuovo a te; ogni volta che non fai la rima bevi <b>1</b>.",
+      "<b>Rima Sosa</b>: parli <b>in rima</b> finché non tocca di nuovo a te; ogni volta che non fai la rima bevi <b>1</b> e ti dura <b>un turno in più</b>.",
       "Il gioco vi divide a caso: metà parte <b>da sopra</b> (▼) e metà <b>da sotto</b> (▲), sulla stessa strada. Vince chi arriva per primo <b>dall'altra parte</b>. Alla fine la classifica di <b>chi ha bevuto di più</b>.",
       "Si gioca solo da maggiorenni e con la testa: <b>bevete responsabilmente</b>."
     ],

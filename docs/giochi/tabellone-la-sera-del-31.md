@@ -22,9 +22,22 @@
 - **Shottini**: il conto di tutti, + e −. Qui ci sono anche i segni (🏷️ 👻 ✋🏼…) da toccare quando qualcuno sbaglia.
 - **Altro**: le due ruote quando volete, chi arriva, chi se ne va, «Chiudiamo qui».
 
+## Chi segna gli shottini
+Su ogni casella, sulla TV e sul telefono, c'è sempre una scritta:
+- **✅ Già segnati: Tizio +2** → li ha messi il gioco, non fare niente.
+- **✋ Da segnare a mano** → tocca chi beve (o com'è andata) proprio lì, nella casella.
+- **⏳ Non ancora segnati: li segna il gioco** → aspetta la ruota, le carte o i voti.
+- **✅ Niente da segnare** → lì non si beve adesso.
+
+**Li segna da solo**: Casa, Re te gui, Carta bassa (con le carte del computer), Ruota Fortunata, Left or right, Democrazia, Voto segreto, Roulette russa, Totynema, Anti-Totynema.
+**Tocchi com'è andata o chi beve, e li segna**: President, Serenata, Daltony, Guglielmo Tell, O'paccr, Bim-Bum-Bamba, Mezzo stack (7 e mezzo), La Talpa, Mi Guardi, Non ho le prove, Fantastici 4, Carta bassa col vostro mazzo.
+**Niente sulla casella, si tocca il segno quando uno sbaglia**: Baka, Rima Sosa, Mimmedesimo, Balzamo, Flautaro, Mano de Dios, Nomignolo.
+**Niente da segnare**: Compagno di bevute (da lì in poi beve insieme all'altro, da solo) e Not stonks (si torna indietro).
+
 ## Le sfide che sono cambiate
+- **Ruota Fortunata**: escono solo 2, 3 o 4 shottini.
 - **Anti-Totynema** (💥): chi ci va sopra beve 1 e la tiene. Quando vuole, durante una sfida, tocca «💥 Anti-Totynema di…» sul telefono e sceglie un altro: quello che beve lui raddoppia. Una volta sola.
-- **Baka**: ogni volta che uno se lo scorda, tocca il suo segno in Shottini: beve 1 e gli dura un turno in più. Il numero accanto al segno sono i turni che mancano.
+- **Baka e Rima Sosa**: ogni volta che uno se lo scorda o non fa la rima, tocca il suo segno in Shottini: beve 1 e gli dura un turno in più. Il numero accanto al segno sono i turni che mancano.
 - **Carta bassa**: le carte le pesca il computer, oppure le pescate voi dal mazzo vero e toccate chi beve.
 - **Bim-Bum-Bamba**: i tre nomi li sorteggia il gioco o li scegliete voi. A ogni mano si tocca chi ha perso, alla fine si conferma.
 - **Guglielmo Tell**: tre palline contro il bicchiere sulla testa dell'amico. Cade: beve lui. Resta su: beve chi tira.

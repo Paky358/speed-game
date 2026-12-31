@@ -1609,6 +1609,7 @@
       if (f.tu && U.faccine && !U.faccine.hidden) {
         var r = f.nodo.getBoundingClientRect();
         ventaglio(U.faccine, { x: r.left + r.width / 2, y: r.top + r.height * 0.13 });
+        if (cuore.voci) cuore.voci.menuMio(U, f.nodo, { sotto: true });   // 🔊 «Ripeti voce», sotto il mio gettone
         return;
       }
       animaAv(f.nodo, f.tu ? "saluta" : "salta");
