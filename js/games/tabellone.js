@@ -232,7 +232,7 @@
   // le sfide che lasciano un segno (si spostano se la sfida passa a un altro col toty-jolly)
   function segno(sf, id, togli) {
     var s = sf.s;
-    if (s.tipo === "penitenza") { if (togli) togliPen(id, s.pen); else { var ex = s.inizio ? { inizio: true } : {}; if (s.usi) ex.usi = s.usi; { var gia = s.pen === "baka" && penDi(pById(id) || cur(), "baka"); mettiPen(id, s.pen, (s.turni || 0) + (gia ? Math.max(0, gia.fino - pById(id).nt) : 0), ex); } } }   // (🗯️ chi ce l'ha già: i turni si sommano)
+    if (s.tipo === "penitenza") { if (togli) togliPen(id, s.pen); else { var ex = s.inizio ? { inizio: true } : {}; if (s.usi) ex.usi = s.usi; { var gia = (s.pen === "baka" || s.pen === "rima") && penDi(pById(id) || cur(), s.pen); mettiPen(id, s.pen, (s.turni || 0) + (gia ? Math.max(0, gia.fino - pById(id).nt) : 0), ex); } } }   // (🗯️ 🎤 chi ce l'ha già: i turni si sommano)
     if (s.tipo === "nomignolo") { if (togli) togliPen(id, s.pen); else mettiPen(id, s.pen, s.turni || 0, s.turni ? { inizio: true } : {}); }   // (il tentacolo no: il segno solo a ruota ferma)
     if (s.tipo === "tieni") { var pt = pById(id); if (pt) pt[s.cosa] = Math.max(0, (pt[s.cosa] || 0) + (togli ? -1 : 1)); }   // (un potere che si tiene finché non lo si usa)
     if (s.tipo === "zolla") { if (togli) togliPen(id, "zolla"); else mettiPen(id, "zolla", 0); }
@@ -455,6 +455,7 @@
       case "annulla":
         var r = S.log.pop(); if (!r) return;
         r.forEach(function (x) { var q = pById(x[0]); if (q) q.shot = Math.max(0, q.shot - x[1]); });
+        var er = r[0] && SBAGLIA[r[0][3]] && pById(r[0][0]), xe = er && penDi(er, r[0][3]); if (xe && xe.fino != null) xe.fino--;   // (annullato un errore di penitenza: si toglie anche il turno in più)
         if (c && c.d.conta) { var rj = JSON.stringify(r); Object.keys(c.d.conta).forEach(function (id) { var L = c.d.conta[id]; if (L.length && JSON.stringify(L[L.length - 1]) === rj) { L.pop(); c.rev++; } }); }   // (annullato un tocco della casella: il nome si spegne)
         if (c && c.d.rr && c.d.rr.dati.length && JSON.stringify(c.d.rr.dati[c.d.rr.dati.length - 1]) === JSON.stringify(r)) { c.d.rr.dati.pop(); c.rev++; }   // (🔫 torna tra quelli da dare)
         if (c && c.d.mz && c.d.mz.fine && S.log.length === c.d.mz.log - 1) { c.d.mz.fine = false; c.rev++; }   // (🃏 il mazzo vero: si riscelgono i nomi)
@@ -721,7 +722,7 @@
         break;
       case "penErr":   // ha sbagliato con la penitenza addosso (terza persona, lingua): beve e (terza persona) un round in più
         var pp = pById(a.id), xp = pp && penDi(pp, a.k); if (!xp) return;
-        dimentica(pp.id, a.k === "baka" || a.k === "rima" ? 1 : a.n || 2, a.k); if (xp.fino != null && a.k !== "rima") xp.fino++;   // (ogni errore allunga di un turno, dal 31 dic anche Baka; Rima no)
+        dimentica(pp.id, a.k === "baka" || a.k === "rima" ? 1 : a.n || 2, a.k); if (xp.fino != null) xp.fino++;   // (ogni errore allunga di un turno, dal 31 dic anche Baka e Rima)
         break;
       case "mano":   // ✋🏼 La Mano de Dios (28 dic 2026): tre volte, l'ultimo che se ne accorge beve 1
         var mp = pById(a.id), xm = mp && penDi(mp, "mano"); if (!xm || !pById(a.chi)) return;
@@ -1476,7 +1477,7 @@
       if (x.k === "lingua") voce("🌍 Ha parlato italiano: beve 2 e un giro in più", function () { fai({ t: "penErr", id: id, k: "lingua", n: 2 }); });
       if (x.k === "trex") voce("🦖 Ha staccato i gomiti: beve 2 e un turno in più", function () { fai({ t: "penErr", id: id, k: "trex", n: 2 }); });
       if (x.k === "baka") voce("🗯️ Non ha detto «baka»: beve 1 e un turno in più", function () { fai({ t: "penErr", id: id, k: "baka" }); });
-      if (x.k === "rima") voce("🎤 Non ha fatto la rima: beve 1", function () { fai({ t: "penErr", id: id, k: "rima" }); });
+      if (x.k === "rima") voce("🎤 Non ha fatto la rima: beve 1 e un turno in più", function () { fai({ t: "penErr", id: id, k: "rima" }); });
       if (x.k === "nomignolo" || x.k === "tentacolo") voce(PEN[x.k].icona + (x.k === "nomignolo" ? " Chi non l'ha chiamato così?" : " Chi si è staccato?"), function () { segnoClic(id, x.k, vicino); });
       if (x.k === "mano") voce("✋🏼 Mano alzata: chi è l'ultimo?", function () { segnoClic(id, "mano", vicino); });
       if (x.k === "fantasma") return voce("👻 Fantasma: chi ha parlato?", function () { segnoClic(id, "fantasma", vicino); });
@@ -1787,7 +1788,7 @@
         if (s.pen === "mano") { add(nota("Fino al prossimo turno di " + chi.nome + ", tre volte: quando vuole alza la mano in silenzio. Poi " + dove("la ✋🏼") + " e scegliete l'ultimo che se n'è accorto: beve 1.")); break; }
         add(nota(s.pen === "fantasma" ? "Il segno 👻 resta sotto il nome di " + chi.nome + " fino al suo prossimo turno. Chi parla al fantasma beve 1; se il fantasma fa parlare qualcuno, beve l'altro e il fantasma torna visibile: " + dove("il 👻") + "." :
           "Il segno " + pn.icona + " resta sotto il nome di " + chi.nome + (s.inizio ? " fino al suo prossimo turno" : " fino alla fine del suo prossimo turno") + ", poi sparisce da solo." +
-          (SBAGLIA[s.pen] ? " Se sbaglia, " + dove("il " + pn.icona) + ": beve " + SBAGLIA[s.pen] + (s.pen === "rima" ? "." : " e dura un turno in più.") : "")));
+          (SBAGLIA[s.pen] ? " Se sbaglia, " + dove("il " + pn.icona) + ": beve " + SBAGLIA[s.pen] + " e dura un turno in più." : "")));
         break;
       case "nomignolo":
       case "tentacolo":
@@ -2794,7 +2795,7 @@
       var k = x.k, altri = T.vm.players.filter(function (q) { return q.id !== p.id; }), F = [];
       function manda(a) { return function () { az(a); chiudiFoglio(); }; }
       function chi(tit, gente, fn) { foglio(tit, [nomi(gente, function (q) { az(fn(q)); chiudiFoglio(); })]); }
-      if (SBAGLIA[k]) F.push(grande_("Ha sbagliato: beve " + SBAGLIA[k] + (k === "rima" ? "" : " e dura un turno in più"), manda({ t: "penErr", id: p.id, k: k }), "forte"));
+      if (SBAGLIA[k]) F.push(grande_("Ha sbagliato: beve " + SBAGLIA[k] + " e dura un turno in più", manda({ t: "penErr", id: p.id, k: k }), "forte"));
       if (k === "fantasma") {
         F.push(grande_("🗣️ Qualcuno gli ha parlato", function () { chi("Chi gli ha parlato? (beve 1)", altri, function (q) { return { t: "fantasma", id: p.id, chi: q.id }; }); }, "forte"));
         F.push(grande_("👀 Ha fatto parlare qualcuno: torna visibile", function () { chi("Chi ha fatto parlare? (beve 1)", altri, function (q) { return { t: "fantasma", id: p.id, chi: q.id, torna: 1 }; }); }, "forte"));
@@ -3093,7 +3094,7 @@
       "Le <b>penitenze che durano</b> (fantasma, nomignolo, compagno di bevute…) le ricorda l'app accanto al nome.",
       "<b>Baka</b>: dici «baka» a ogni frase per un giro; se te lo scordi bevi <b>1</b> e ti dura <b>un turno in più</b>.",
       "<b>Anti-Totynema</b>: ce l'hai finché non la usi; durante una sfida scegli un altro, e quello che beve <b>raddoppia</b>. Una volta sola.",
-      "<b>Rima Sosa</b>: parli <b>in rima</b> finché non tocca di nuovo a te; ogni volta che non fai la rima bevi <b>1</b>.",
+      "<b>Rima Sosa</b>: parli <b>in rima</b> finché non tocca di nuovo a te; ogni volta che non fai la rima bevi <b>1</b> e ti dura <b>un turno in più</b>.",
       "Il gioco vi divide a caso: metà parte <b>da sopra</b> (▼) e metà <b>da sotto</b> (▲), sulla stessa strada. Vince chi arriva per primo <b>dall'altra parte</b>. Alla fine la classifica di <b>chi ha bevuto di più</b>.",
       "Si gioca solo da maggiorenni e con la testa: <b>bevete responsabilmente</b>."
     ],

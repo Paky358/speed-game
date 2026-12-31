@@ -727,9 +727,9 @@
     if (/gioco delle rime/.test(tx)) no("Rima Sosa: c'è ancora il gioco delle rime");
     S = X.S(P); var rs = S.players[0], rp = function () { return S.players[0].pen.filter(function (x) { return x.k === "rima"; })[0]; }, r0 = rs.shot, rf = rp() && rp().fino;
     if (!rp()) no("Rima Sosa: manca il segno 🎤");
-    A.fai({ t: "penErr", id: rs.id, k: "rima" }); if (S.players[0].shot - r0 !== 1 || rp().fino !== rf) no("Rima Sosa: un errore vale 1 e non allunga");
+    A.fai({ t: "penErr", id: rs.id, k: "rima" }); if (S.players[0].shot - r0 !== 1 || rp().fino !== rf + 1) no("Rima Sosa: un errore vale 1 e allunga di un turno");
     P.document.querySelector(".tabellone-avanti").click(); await W.dorme(300);
-    for (var rq = 1; rq < 5; rq++) { if (!rp()) no("Rima Sosa: il segno sparisce prima del giro"); A.vai("retegui"); await W.dorme(150); A.fai({ t: "avanti" }); await W.dorme(150); }
+    for (var rq = 1; rq < 10; rq++) { if (!rp()) no("Rima Sosa: il segno sparisce prima del giro"); A.vai("retegui"); await W.dorme(150); A.fai({ t: "avanti" }); await W.dorme(150); }
     if (S.turno !== 0 || rp()) no("Rima Sosa: il segno non sparisce quando tocca di nuovo a lui (turno " + S.turno + ")");
     // la ruota: dove si ferma la lancetta
     function sotto(cv) {
@@ -767,7 +767,7 @@
     var c = X.S(P).cas, cvs = P.document.querySelectorAll(".tabellone-carta canvas.rg-disco");
     if (sotto(cvs[cvs.length - 1]).voce !== X.S(P).players.filter(function (p) { return p.id === c.d.gn.voci[c.d.gn.v]; })[0].nome.slice(0, 1) && sotto(cvs[cvs.length - 1]).voce !== X.S(P).players.filter(function (p) { return p.id === c.d.gn.voci[c.d.gn.v]; })[0].nome) no("sulla casella la lancetta non è su chi beve");
     errori();
-    return "Rima Sosa: un errore vale 1, il segno sparisce quando tocca di nuovo a lui · " + giri + " giri: lancetta sempre sull'esito, " + bordo + " fermate vicino al bordo dello spicchio · ruota della casella ok";
+    return "Rima Sosa: un errore vale 1 e un turno in più, poi il segno sparisce quando tocca a lui · " + giri + " giri: lancetta sempre sull'esito, " + bordo + " fermate vicino al bordo dello spicchio · ruota della casella ok";
   } });
 
   // tb16 (14 dic 2026, il proprietario dal telefono): sul telefono piccolo nessuna casella fa scorrere (la ruota intera, coi tasti e
@@ -1359,7 +1359,9 @@
     function giro() { var g = 0; do { if (S.fase === "tira") { S.fase = "casella"; S.cas = null; } A.fai({ t: "avanti" }); } while (S.turno !== 3 && ++g < 20); }
     giro(); if (!x3() || segno() !== "🗯️1") ko.push("dopo un giro Baka: " + segno()); giro(); if (x3()) ko.push("Baka non finisce dopo il turno in più");
     turno(3); p[3].pos = 0; A.vai("baka"); var f1 = x3().fino; A.fai({ t: "avanti" }); A.fai({ t: "penErr", id: p[3].id, k: "baka", n: 1 }); giro(); A.vai("baka"); A.fai({ t: "disegna" }); if (x3().fino - p[3].nt !== 2) ko.push("Baka ripresa: i turni non si sommano (" + (x3().fino - p[3].nt) + ")"); A.fai({ t: "avanti" });
-    p[3].pen = []; turno(3); A.vai("rima"); A.fai({ t: "avanti" }); A.fai({ t: "penErr", id: p[3].id, k: "rima", n: 1 }); if (p[3].pen[0].fino - p[3].nt !== 0) ko.push("Rima si allunga");
+    p[3].pen = []; turno(3); A.vai("rima"); A.fai({ t: "avanti" }); A.fai({ t: "penErr", id: p[3].id, k: "rima", n: 1 }); if (p[3].pen[0].fino - p[3].nt !== 1) ko.push("Rima non si allunga");
+    var rs0 = p[3].shot; A.fai({ t: "penErr", id: p[3].id, k: "rima" }); A.fai({ t: "annulla" }); if (p[3].shot !== rs0 || p[3].pen[0].fino - p[3].nt !== 1) ko.push("annullato l'errore di Rima resta il turno in più");
+    turno(3); p[3].pos = 0; var rf0 = p[3].pen[0].fino - p[3].nt; A.vai("rima"); if (p[3].pen.length !== 1 || p[3].pen[0].fino - p[3].nt !== rf0 + 1) ko.push("Rima ripresa: i turni non si sommano (" + (p[3].pen[0].fino - p[3].nt) + ")"); if (!/un turno in più/.test(P.document.querySelector(".tabellone-carta").textContent)) ko.push("Rima: la casella non dice «un turno in più»"); A.fai({ t: "avanti" });
     // il dado: chi si chiama così, nei due versi, su tutte e due; gli altri come sempre
     function tiri(nome, via, pos) { var c = {}; p[0].nome = nome; p[0].via = via; for (var q = 0; q < 60; q++) { turno(0); p[0].pos = pos; p[0].pen = []; A.fai({ t: "tira" }); c[S.dado.v] = 1; } return Object.keys(c); }
     var B = []; P.SG_TABELLONE_MAZZI.amici.strada.forEach(function (k, j) { if (k === "baka") B.push(j + 1); });

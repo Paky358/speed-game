@@ -116,7 +116,7 @@ window.SG_TABELLONE_MAZZI.amici = {
     // (14 dic 2026, il Cervello per il proprietario: il tasto «🎤 Apri il gioco delle rime» apre «Rime a ritmo» da qui; senza rete la base si fa battendo le mani)
     // 30 dic 2026, il proprietario: «Rima-sto e Rima Sosa sono la stessa cosa»; «serve solo la regola del parlare in rima, non serve il gioco»
     rima: { titolo: "Rima Sosa", icona: "🎤", tipo: "penitenza", pen: "rima", turni: 1, inizio: true, errore: 1,
-      testo: "Sei un trapper: ogni volta che parli devi parlare in rima, per un intero turno, finché non tocca di nuovo a te. Ogni volta che parli senza fare la rima bevi 1 shottino." },
+      testo: "Sei un trapper: ogni volta che parli devi parlare in rima, per un intero turno, finché non tocca di nuovo a te. Ogni volta che parli senza fare la rima bevi 1 shottino e ti dura un turno in più." },
     // To promett e Claudio Equilibrio sono la stessa casella (30 dic 2026). La sfida il proprietario non l'ha ancora scelta: fino ad allora le 5 flessioni di prima
     promett: { titolo: "To promett", icona: "💪", tipo: "flessioni", quante: 5,
       testo: "Uomo!! Fai subito 5 flessioni, se non arrivi a 5 bevi per quante flessioni ti mancano per arrivare a 5. V'facc fa nu grand' fisic, vo promett." },

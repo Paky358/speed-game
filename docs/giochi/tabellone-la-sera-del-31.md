@@ -37,7 +37,7 @@ Su ogni casella, sulla TV e sul telefono, c'è sempre una scritta:
 ## Le sfide che sono cambiate
 - **Ruota Fortunata**: escono solo 2, 3 o 4 shottini.
 - **Anti-Totynema** (💥): chi ci va sopra beve 1 e la tiene. Quando vuole, durante una sfida, tocca «💥 Anti-Totynema di…» sul telefono e sceglie un altro: quello che beve lui raddoppia. Una volta sola.
-- **Baka**: ogni volta che uno se lo scorda, tocca il suo segno in Shottini: beve 1 e gli dura un turno in più. Il numero accanto al segno sono i turni che mancano.
+- **Baka e Rima Sosa**: ogni volta che uno se lo scorda o non fa la rima, tocca il suo segno in Shottini: beve 1 e gli dura un turno in più. Il numero accanto al segno sono i turni che mancano.
 - **Carta bassa**: le carte le pesca il computer, oppure le pescate voi dal mazzo vero e toccate chi beve.
 - **Bim-Bum-Bamba**: i tre nomi li sorteggia il gioco o li scegliete voi. A ogni mano si tocca chi ha perso, alla fine si conferma.
 - **Guglielmo Tell**: tre palline contro il bicchiere sulla testa dell'amico. Cade: beve lui. Resta su: beve chi tira.
