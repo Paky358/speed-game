@@ -296,7 +296,7 @@
     giocatoriMin: 3,
     giocatoriMax: 10,
     difficolta: 2,
-    modi: [{ modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: "Vi passate il telefono e guardate la parola in segreto", amici: true }],
+    modi: [{ modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: "Vi passate il telefono, uno alla volta", amici: true }],
     postiOnline: MAX_ON,
     // chi arriva a partita cominciata guarda (col segreto, tenendo premuto) ed entra dalla PROSSIMA MANO con 0 punti
     // (22 nov 2026: prima il gioco non lo diceva e nella Sala «👀 Guarda» mandava ancora il join)

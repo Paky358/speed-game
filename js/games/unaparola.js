@@ -1459,7 +1459,7 @@
     id: ID, nome: "Una Parola Sola", icona: "☝️", tema: "oro",   // 🤍 tutto il gioco è chiaro (Bianco e oro)
     descrizione: "Uno indovina, gli altri scrivono di nascosto un indizio di una parola sola. Ma gli indizi uguali si cancellano!",
     giocatoriMin: MIN, giocatoriMax: MAX, difficolta: 1,
-    modi: [{ modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: "Vi passate il telefono: chi indovina non guarda", amici: true, min: MIN }],
+    modi: [{ modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: "Chi indovina non guarda il telefono", amici: true, min: MIN }],
     postiOnline: MAX,
     ritardatari: RITARDATARI,
     riprende: true,

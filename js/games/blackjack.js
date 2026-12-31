@@ -3361,7 +3361,7 @@
     riserva: true,   // online: se l'host sparisce del tutto (telefono spento), un amico porta avanti la partita
     // le regole in una riga, per la saletta ("📜 Si gioca così"): col torneo "🏆 Torneo: tutti con 1.000 fiches finte · …"
     riassunto: function (imp) { return testoRegole(regoleDa(imp || {}), true); },
-    modi: [{ modo: "locale", icona: "📱", nome: "Su questo telefono", sotto: "Da soli contro il banco, o insieme passandovi il telefono", amici: true }],
+    modi: [{ modo: "locale", icona: "📱", nome: "Su questo telefono", sotto: "Da soli o insieme contro il banco", amici: true }],
     regole: [
       "Obiettivo: avvicinarti a <b>21</b> più del banco, senza superarlo. Le figure valgono 10, l'Asso 1 o 11.",
       "Ogni mano <b>punti le monete</b>; poi ricevi due carte. Il banco ne mostra una sola. Chi ha meno della puntata minima punta tutto quello che ha.",

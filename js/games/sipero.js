@@ -1050,7 +1050,7 @@
     icona: "🤨",
     descrizione: "Costruite la vita perfetta a colpi di Bonus… e rovinate quella degli altri coi Malus. Il giudice sceglie chi vince.",
     giocatoriMin: MIN,
-    modi: [{ modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: "Vi passate il telefono: le carte restano segrete", amici: true }],
+    modi: [{ modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: "Vi passate il telefono, uno alla volta", amici: true }],
     giocatoriMax: MAX,
     postiOnline: MAX,   // posti online (10)
     ritardatari: "turno",   // chi arriva a partita cominciata guarda il round in corso ed entra dal round dopo (squadre a sorte)

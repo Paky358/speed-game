@@ -1541,7 +1541,7 @@
 
   SG.registra({
     id: "horto",
-    modi: [{ modo: "bot", icona: "🤖", nome: "Contro i Bot", sotto: "Corri da solo contro i cavalli dei Bot" }],
+    modi: [{ modo: "bot", icona: "🤖", nome: "Contro i Bot", sotto: "Tu contro i cavalli dei Bot" }],
     nome: "Al Galoppo!",
     icona: "🐎",
     descrizione: "Corsa di cavalli: frusta a ritmo per accelerare, ma occhio all'energia! Contro i bot o online, ognuno dal suo telefono.",

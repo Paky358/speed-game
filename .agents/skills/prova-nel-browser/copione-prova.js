@@ -1571,7 +1571,7 @@
       var mg = modiVisti(P), iO = -1;
       mg.forEach(function (t, k) { if (/Online con gli amici/.test(t)) iO = k; });
       if (iO < 0) no("in «Come giocate?» non c'è «Online con gli amici» (" + mg.join(" / ") + ")");
-      if (!/Si apre la Sala: un codice per tutta la serata/.test(mg[iO])) no("sotto «Online con gli amici»: «" + mg[iO] + "»");
+      if (!/Ognuno dal suo telefono, col link/.test(mg[iO])) no("sotto «Online con gli amici»: «" + mg[iO] + "»");
       if (!P.document.querySelector(".pg-link .pg-codice")) no("niente «🔑 Ho un codice» accanto a «Come si gioca» (" + mg.join(" / ") + ")");   // (🎬 4 dic 2026: la pagina del gioco, una scritta e non un riquadro)
       if (mg.some(function (t) { return /apro io la stanza/.test(t); })) no("c'è ancora «Online: apro io la stanza»");
       var spia = spiaTesto(P, /Apri la stanza|Comincia per tutti|impostazioni/);

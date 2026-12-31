@@ -1928,7 +1928,7 @@
     riprende: true,   // se l'host ricarica la pagina, la partita riprende (stessi gol; un tiro a metà si rifà)
     ritardatari: "partita",   // chi arriva a partita cominciata la guarda ed entra alla prossima
     modi: [{ modo: "bot", icona: "🤖", nome: "Contro il Bot", sotto: "Giochi da solo" },
-      { modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: "In due, o a squadre fino a 4, anche coi Bot", amici: true }],
+      { modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: "In due o a squadre, anche coi Bot", amici: true }],
     regole: [
       "Ogni squadra ha <b>5 calciatori</b> (6 a squadre). A turno se ne tira <b>uno</b>: toccalo, tira indietro il dito come una <b>fionda</b> e lascia. Più tiri indietro, più forte parte.",
       "I calciatori colpiscono la palla e gli altri calciatori e <b>rimbalzano sui bordi</b>. Fai entrare la palla nella porta avversaria! L'<b>attaccante</b> ha la faccia di chi tira.",

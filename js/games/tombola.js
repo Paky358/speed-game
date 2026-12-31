@@ -1379,7 +1379,7 @@
     id: ID, nome: "Tombola", icona: "🧺", tema: "oro",
     descrizione: "La tombola di Natale: ognuno con le sue cartelle sul telefono, oppure il cartellone che estrae per le cartelle di carta. Con la smorfia!",
     giocatoriMin: 1, giocatoriMax: MAX, difficolta: 1,
-    modi: [{ modo: "cartellone", icona: "📺", nome: "Il cartellone", sotto: "Questo telefono (o la TV) estrae i numeri: giocate con le cartelle di carta", diretto: true, min: 1 }],
+    modi: [{ modo: "cartellone", icona: "📺", nome: "Il cartellone", sotto: "Estrae i numeri per le vostre cartelle", diretto: true, min: 1 }],
     postiOnline: MAX,
     ritardatari: RITARDATARI,
     riprende: true,

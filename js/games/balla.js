@@ -283,7 +283,7 @@
     riserva: true,   // online: se l'host sparisce del tutto (telefono spento), un amico porta avanti la partita
     ritardatari: "turno",   // online: chi arriva a partita cominciata gioca dal round dopo (con 0 punti)
     difficolta: 2,
-    modi: [{ modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: "Vi passate il telefono per scrivere e votare", amici: true }],
+    modi: [{ modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: "Vi passate il telefono e scrivete", amici: true }],
     regole: [
       "Esce una <b>notizia vera</b> ma incredibile, con un pezzo mancante.",
       "Ognuno, in segreto, scrive una <b>balla</b> per completarla: deve sembrare vera, per ingannare gli altri (sullo stesso telefono a turno, passandovi il telefono).",

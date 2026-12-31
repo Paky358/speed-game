@@ -3872,7 +3872,7 @@
     descrizione: "Votate la categoria e rispondete tutti insieme: giusta prendi punti, sbagliata li perdi. E intanto mandate i poteri agli amici!",
     giocatoriMin: MIN, giocatoriMax: MAX, difficolta: 2,
     // 🧪 «Prova da solo» la vede solo il proprietario (account IL PAPPONE): lui contro 3 Bot, le regole vere, 15 domande
-    modi: [ { modo: "prova", icona: "🧪", nome: "Prova da solo", sotto: "Solo per te: tu contro 3 Bot, 15 domande", soloPer: "IL PAPPONE", diretto: true } ],
+    modi: [ { modo: "prova", icona: "🧪", nome: "Prova da solo", sotto: "Tu contro 3 Bot, 15 domande", soloPer: "IL PAPPONE", diretto: true } ],
     soloOnline: true,
     postiOnline: 10,
     ritardatari: RITARDATARI,
