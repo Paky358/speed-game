@@ -10,6 +10,18 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 862,
+    data: "31 dicembre 2026",
+    titolo: "🔊 La tua voce quando entri in saletta",
+    descrizione: [
+      "📣 Quando entri in saletta con gli amici, la tua voce si sente su tutti i telefoni: «Entra in campooo!», «Ma hai mangiato?!», «Nooo! Ancora tu?!»…",
+      "🛍️ Scegli la tua nel Profilo, in «Voci d'ingresso»: sono 15, tre gratis e le altre con le Speed Coins. Prima di prenderle le puoi ascoltare.",
+      "🎙️ Puoi anche registrare la tua, al massimo 3 secondi: provi gratis quante volte vuoi e paghi 5.000 Speed Coins solo quando la confermi.",
+      "👆 In saletta tocca il tuo gettone: «Ripeti voce» la fa risentire a tutti.",
+      "🔇 Non le vuoi sentire? Si spengono sul tuo telefono, in cima a «Voci d'ingresso»."
+    ]
+  },
+  {
     v: 861,
     data: "31 dicembre 2026",
     titolo: "🎉 Mini Asta: l'esultanza da vicino",

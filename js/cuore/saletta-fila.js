@@ -115,7 +115,7 @@
         if (togliBot(X, p)) b.appendChild(segno("via", "sf-via"));   // 🤖 (chi ospita) un tocco sul Bot lo toglie
         try { var alS = p.grado != null && cuore.allenatori ? cuore.allenatori.sottoNome(p.grado) : null; if (alS) { alS.classList.add("sf-grado"); b.appendChild(alS); } } catch (e) {}   // 🏆 il gradino degli allenatori
         b.classList.toggle("tu", !!p.tu);
-        b.setAttribute("aria-label", p.tu ? "Tu: tocca per cambiare colore" : (p.nome || "") + (p.host ? ", ospita" : "") + (togliBot(X, p) ? ", Bot: tocca per toglierlo" : ""));
+        b.setAttribute("aria-label", p.tu ? "Tu: tocca per cambiare colore o ripetere la tua voce" : (p.nome || "") + (p.host ? ", ospita" : "") + (togliBot(X, p) ? ", Bot: tocca per toglierlo" : ""));
       }
       b.classList.toggle("pronto", f.nodo.classList.contains("pronto") && !p.host);
       b.classList.toggle("forse", f.nodo.classList.contains("forse"));
@@ -194,7 +194,11 @@
     var t = null;
     b.addEventListener("click", function () {
       var f = b._f; if (!f) return;
-      if (f.p && f.p.tu) { X.U.s.classList.toggle("sf-colori-su"); return; }
+      if (f.p && f.p.tu) {   // i colori sotto la fila; sopra «Ripeti voce» e «Cambia voce» (js/cuore/voci.js)
+        var su = X.U.s.classList.toggle("sf-colori-su"), V = cuore.voci;
+        if (V) { V.chiudiMenu(); if (su) V.menuMio(X.U, b); }
+        return;
+      }
       if (togliBot(X, f.p)) { X.U.o.bot.via(f.p.id); return; }
       if (X.api.puoFuori(f)) apriMenu(X, b);
     });

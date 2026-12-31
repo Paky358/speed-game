@@ -102,7 +102,7 @@
   function evento(nome, dettagli) { try { window.dispatchEvent(new CustomEvent(nome, { detail: dettagli })); } catch (e) {} }
   function avvisaHost(stanza, via) { evento("sg-host", { stanza: stanza, via: !!via }); }
   // le cose che valgono solo adesso (una faccina, il 3-2-1): con la rete giù si perdono, non aspettano in coda
-  function effimero(msg) { return !!(msg && (msg.t === "__faccina" || msg.t === "__fa" || msg.t === "__via")); }
+  function effimero(msg) { return !!(msg && (msg.t === "__faccina" || msg.t === "__fa" || msg.t === "__via" || /^__vo/.test(msg.t))); }   // (🔊 __vo…: le voci d'ingresso, js/cuore/voci.js: mai in ritardo)
 
   function codiceACaso(n) {
     var s = "";
