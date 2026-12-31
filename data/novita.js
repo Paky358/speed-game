@@ -10,6 +10,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 864,
+    data: "31 dicembre 2026",
+    titolo: "🔥 Mini Asta: il record vale anche se giochi senza profilo",
+    descrizione: [
+      "👤 Fai il tuo record online senza profilo? Resta sul tuo telefono, e sul podio te lo diciamo.",
+      "🏅 Quando salvi il profilo, subito o nei giorni dopo, il record entra in classifica coi tuoi 5 calciatori.",
+      "📅 Quello della settimana vale fino a domenica a mezzanotte; quello di sempre non scade."
+    ]
+  },
+  {
     v: 863,
     data: "31 dicembre 2026",
     titolo: "⚽ Mini Asta: i calciatori in campo prendono vita",

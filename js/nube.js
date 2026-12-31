@@ -68,7 +68,38 @@
     if (+o.coins > MONETE_START) q.coins = Math.round(+o.coins);
     if (o.giocato && typeof o.giocato === "object") q.giocato = o.giocato;
     try { var al = o.allenatori && window.SGAllenatori && SGAllenatori.perProfilo(o.allenatori); if (al) q.allenatori = al; } catch (e) {}   // 🏆 i punti da allenatore del mese
+    // 🏅 i record fatti da ospite (la copia nel profilo, in testo; la scheda pubblica la scrive entraAlbo)
+    if (o.albo) Object.keys(o.albo).forEach(function (g) { ["S", "W"].forEach(function (z) { var v = o.albo[g][z]; if (v && v.testo) setNested(q, "stat." + g + "." + v.nome, v.testo); }); });
     return q;
+  }
+  // 🏅 (31 dic 2026, il proprietario: «ha fatto il profilo dopo e non è apparso in classifica») I RECORD FATTI DA OSPITE. Sul podio il gioco li lascia nell'ospite
+  // (alboOspite: albo.<gioco> = { S: di sempre, W: della settimana }, ognuno { nome: il campo della copia nel profilo, testo: il record, p, q, w, fine: quando
+  // finisce la sua settimana, campi: quelli della scheda pubblica }). Salvando il profilo entrano in classifica: si segnano in K_ALBO e restano lì finché
+  // Firebase non li ha presi (senza rete ci riprova la prossima apertura). Quello della settimana entra solo se la sua settimana non è finita; mai sopra un
+  // record più alto fatto nel frattempo. Entrando in un profilo che c'era già NON passano, come i punti da allenatore: può essere di un'altra persona
+  var K_ALBO = "sg-albo-entra";
+  function alboInAttesa() { try { var x = JSON.parse(localStorage.getItem(K_ALBO) || "null"); return x && x.uid && x.a ? x : null; } catch (e) { return null; } }
+  function entraAlbo(albo) {
+    var S = window.SGNube, P = S.profilo(), u = S.utente && S.utente(), io = (u && u.uid) || (P && P.uid); if (!P || !io) return Promise.resolve(null);
+    if (albo && Object.keys(albo).length) try { localStorage.setItem(K_ALBO, JSON.stringify({ uid: io, a: albo })); } catch (e) {}
+    var x = alboInAttesa() || (albo ? { uid: io, a: albo } : null); if (!x || x.uid !== io) return Promise.resolve(null);
+    return Promise.resolve(S.oraServer()).then(function (ora) {
+      if (ora == null) ora = Date.now(); var campi = {}, n = 0;
+      Object.keys(x.a).forEach(function (g) {
+        var st = S.statGioco(g) || {}, copie = [];
+        ["S", "W"].forEach(function (z) {
+          var v = x.a[g] && x.a[g][z], c = null; if (!v || !v.testo || !v.campi || (z === "W" && !(ora < v.fine))) return;
+          try { c = JSON.parse(st[v.nome] || "null"); } catch (e) {}
+          if (c && z === "W" && c.w !== v.w) c = null;
+          if (c && st[v.nome] !== v.testo && (c.p > v.p || (c.p === v.p && c.q <= v.q))) return;   // (nel frattempo ne ha fatto uno migliore)
+          if (st[v.nome] !== v.testo) copie.push([v.nome, v.testo]);
+          Object.keys(v.campi).forEach(function (k) { campi[k] = v.campi[k]; }); n++;
+        });
+        if (copie.length) S.salvaProgressi(null, g, [], [], copie);
+      });
+      function fatto() { try { localStorage.removeItem(K_ALBO); } catch (e) {} return n; }
+      return n ? S.scriviScheda(campi).then(fatto) : fatto();
+    }).catch(function () { return null; });
   }
   function getNested(o, path) { var p = path.split("."); for (var i = 0; i < p.length; i++) { if (o == null) return undefined; o = o[p[i]]; } return o; }
   function setNested(o, path, v) { var p = path.split("."); for (var i = 0; i < p.length - 1; i++) { if (o[p[i]] == null) o[p[i]] = {}; o = o[p[i]]; } o[p[p.length - 1]] = v; }
@@ -172,6 +203,7 @@
       if (profilo) togliOspite();   // 👤 (con un profilo vero l'ospite non serve più)
       unisciMonete();
       pronto = true; notifica();
+      if (profilo && alboInAttesa()) entraAlbo();   // 🏅 (un record fatto da ospite che non era ancora arrivato in classifica)
     }).catch(function () { pronto = true; notifica(); });
   }
   // una volta per profilo: le fiches del Black Jack si sommano alle Speed Coins
@@ -226,7 +258,7 @@
         var ref = db.collection("profili").doc(cred.user.uid), pO = conOspite(p, osp);
         // 👤 con quello che l'ospite ha guadagnato; se Firebase lo rifiutasse, il profilo nasce lo stesso (come prima)
         return ref.set(pO).then(function () { return pO; }, function (e) { if (pO === p) throw e; return ref.set(p).then(function () { return p; }); })
-          .then(function (fatto) { if (osp) togliOspite(); profilo = conGettone(fatto); notifica(); if (osp && fatto.allenatori) try { SGAllenatori.entra(); } catch (e) {} return fatto; });   // (🏆 entra: coi suoi punti nella classifica di tutti)
+          .then(function (fatto) { if (osp) togliOspite(); profilo = conGettone(fatto); notifica(); if (osp && fatto.allenatori) try { SGAllenatori.entra(); } catch (e) {} if (osp && osp.albo) entraAlbo(osp.albo); return fatto; });   // (🏆 entra: coi suoi punti nella classifica di tutti)
       });
     },
     // 👤 l'ospite (vedi sopra): ospite() = { id, nome, … } o null; diventaOspite(nome) lo crea (o gli cambia il nome); lasciaOspite() lo cancella
@@ -237,6 +269,12 @@
       salvaOspite(o); return o;
     },
     lasciaOspite: togliOspite,
+    alboOspite: function (gioco, dati) {   // 🏅 un record dell'ospite: { S, W } (solo quelli nuovi; gli altri restano)
+      var o = ospite(); if (!o || !dati) return false;
+      o.albo = o.albo || {}; var a = o.albo[gioco] = o.albo[gioco] || {}; ["S", "W"].forEach(function (z) { if (dati[z]) a[z] = dati[z]; });
+      salvaOspite(o); return true;
+    },
+    entraAlbo: entraAlbo,
     haSessione: function () { return !!riserva(); },   // (questo telefono è mai entrato con un profilo e non è uscito? Subito, senza aspettare Firebase)
     accedi: function (nome, pwd) {
       if (!auth) return Promise.reject(new Error("offline"));

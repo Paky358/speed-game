@@ -360,6 +360,21 @@
     if (nW) { campi.aRw = Object.assign({ ts: { __ora: 1 } }, r); campi.aW = r.w * 1e6 + chiaveAlbo(r, "meno"); campi.aWc = r.w * 1e6 + chiaveAlbo(r, "piu"); set.push(["recW", JSON.stringify(r)]); }
     return { campi: campi, set: set, r: r, nS: nS, nW: nW, primo: !S && !Wk };
   }
+  // 👤 (31 dic 2026, il proprietario: «il mio amico senza profilo… ha fatto 47 di punteggio, ma nella classifica non c'è») l'ospite: il record resta sul suo
+  // telefono con tutti i suoi dati (SGNube.alboOspite) e va in classifica quando salva il profilo (js/nube.js, «I RECORD FATTI DA OSPITE»)
+  function fineSettimana(t) { var w = settimanaDi(t), h = Math.ceil(t / 36e5) * 36e5; for (var i = 0; i < 200 && settimanaDi(h) === w; i++) h += 36e5; return h; }
+  function alboOspite(righe, meId, extra) {
+    var N = window.SGNube, o = N && N.alboOspite && N.ospite && N.ospite(); if (!o || (extra && extra.veri != null ? +extra.veri : righe.length) < 2) return;
+    var me = righe.filter(function (r) { return r.id === meId; })[0]; if (!me) return;
+    var z = (o.albo || {}).astafanta || {}, a = alboPodio(me, righe, { recS: z.S && z.S.testo, recW: z.W && z.W.testo }); if (!a || (!a.nS && !a.nW)) return;
+    var r = a.r, d = {};
+    function pezzo(nome, campi) { var c = {}; campi.forEach(function (k) { c[k] = a.campi[k]; }); return { nome: nome, testo: JSON.stringify(r), p: r.p, q: r.q, w: r.w, fine: fineSettimana(r.t), campi: c }; }
+    if (a.nS) d.S = pezzo("recS", ["aRs", "aS", "aSc"]); if (a.nW) d.W = pezzo("recW", ["aRw", "aW", "aWc"]);
+    if (!N.alboOspite("astafanta", d)) return;
+    var C = window.SGCuore; if (!C || !C.codaTrofei) return;
+    C.codaTrofei.push({ tipo: "xp", cls: "tl-oro", icona: "🔥", su: "Mini Asta · Albo d'oro", nome: "Nuovo record! " + numFanta(r.p) + " punti", sotto: "Salva il profilo per entrare in classifica" });
+    if (C.prossimoAvviso) C.prossimoAvviso();
+  }
   function scriviAlbo(a) {
     if (!a || !(window.SGNube && SGNube.scriviScheda)) return;
     var P = SGNube.scriviScheda(a.campi);
@@ -590,6 +605,7 @@
     try {
       if (!righe || righe.length < 2 || !sessione || t.guarda || (t.linkParams && t.linkParams.prova) || (t.impostazioni && t.impostazioni.prova)) return;
       if (eSL(STAG_ATT)) return;   // 🌍 (le Grandi d'Europa: per ora niente trofei, album, pacchetti, pupilli e albo d'oro: lo decide il proprietario)
+      if (online && window.SGNube && SGNube.profilo && !SGNube.profilo()) { alboOspite(righe, meId, extra); return; }   // 👤 (l'ospite: solo il record, sul telefono)
       if (!(window.SGNube && SGNube.disponibile && SGNube.disponibile() && SGNube.profilo && SGNube.profilo() && SGNube.salvaProgressi)) return;
       var prof = SGNube.profilo(), nomeP = String(prof.nome || "").trim().toLowerCase(); if (!nomeP) return;
       var me = righe.filter(function (r) { return online ? r.id === meId : String(r.nome || "").trim().toLowerCase() === nomeP; })[0];
@@ -21670,7 +21686,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   }
   function escA(s) { return String(s).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); }
   giocoFanta.album = apriAlbum;   // (lo usa la pagina dei Trofei: SGCuore.apriAlbum)
-  if (ALBO) { giocoFanta.albo = albo; giocoFanta.vediRecord = vediRecord; giocoFanta.provaAlbo = { settimanaDi: settimanaDi, recordValido: recordValido, chiave: chiaveAlbo, verso: function (v) { if (v) ALBO_SPAREGGIO = v; return ALBO_SPAREGGIO; } }; }   // 🏅 (la pagina in Classifica; per le prove)
+  if (ALBO) { giocoFanta.albo = albo; giocoFanta.vediRecord = vediRecord; giocoFanta.provaAlbo = { settimanaDi: settimanaDi, fineSettimana: fineSettimana, recordValido: recordValido, chiave: chiaveAlbo, verso: function (v) { if (v) ALBO_SPAREGGIO = v; return ALBO_SPAREGGIO; } }; }   // 🏅 (la pagina in Classifica; per le prove)
   giocoFanta.libro = function () { return LIB; };   // (per le prove: lo stato del libro)
   giocoFanta.provaAlbum = { piuUno: pkProssimo, suoni: LIB_SUONI, prendi: libPrendi, cat: CAT, segnaViste: function (stag, ids) { var tutte = {}; try { tutte = JSON.parse(localStorage.getItem(libChiaveViste()) || "{}") || {}; } catch (e) {} var v = tutte[chiaveStag(stag)]; if (!v) return false; ids.forEach(function (id) { v.f[id] = 1; v.m[id] = 0; }); localStorage.setItem(libChiaveViste(), JSON.stringify(tutte)); return true; }, pacchettoDiOggi: pacchettoDiOggi, dataOggi: dataOggi, PK_GIORNO: PK_GIORNO, lista: albLista, speciali: ALB_SPECIALI, img: ALB_IMG, figura: function (c, w) { return figurinaCanvas(c, null, w, false); }, posaDi: function (c) { var kit = kitBusto(c), pose = kit.por ? POSE_PORTIERE : POSE_BUSTO; return pose[hashNome(chiaveCalc(c) + "|posa") % pose.length]; }, figuraStag: function (stag, c, w) { return conStag(stag, function () { return figurinaCanvas(c, null, w, false); }); },
     formato: function (n) { LIB_PAG = n; ALB_POSTI = n * 2; LIB_COL = n === 15 ? 3 : 4; }, copertina: function (n) { LIB_COP = n; }, aspetto: function (stag, nome, sq) { return conStag(stag, function () { var k = chiaveCalc({ nome: nome, squadra: sq }); return { k: k, a: aspettoVero(k), persona: personaDi(k) }; }); }, apri: function (stag) { ALB.opz = ALB.opz || {}; albStile(); libro(stag || null, 0, true); }, colori: ALB_COLORI, busti: COP_BUSTI,

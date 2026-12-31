@@ -32,7 +32,7 @@
     return o;
   }
   async function svuota(w) { await W.dorme(300); try { w.SGNumeri.manda(); } catch (e) {} await W.dorme(700); }
-  function attesi(cosa, t, ecc) { Object.keys(ecc).forEach(function (c) { if ((t[c] || 0) !== ecc[c]) no(cosa + ": «" + c + "» è " + (t[c] || 0) + " invece di " + ecc[c] + " (" + JSON.stringify(t) + ")"); }); }
+  function attesi(cosa, t, ecc) { if (!W.__NU) no("manca numeri/prove.js in --carica: senza, i Numeri non si contano (non è un difetto dell'app)"); Object.keys(ecc).forEach(function (c) { if ((t[c] || 0) !== ecc[c]) no(cosa + ": «" + c + "» è " + (t[c] || 0) + " invece di " + ecc[c] + " (" + JSON.stringify(t) + ")"); }); }
   function errori(w) {
     w.__erroriOs = w.__erroriOs || [];
     if (!w.__spiaOs) { w.__spiaOs = 1; w.addEventListener("error", function (e) { w.__erroriOs.push(String(e.message)); }); w.addEventListener("unhandledrejection", function (e) { w.__erroriOs.push("promessa: " + String(e.reason && e.reason.message || e.reason)); }); }

@@ -10,9 +10,11 @@
 //     si ridisegna solo la lista (niente lampeggio).
 // ab4 La settimana: lunedì a mezzanotte ora di Roma (anche col cambio dell'ora), uguale per tutti; un telefono con l'orologio avanti di
 //     8 giorni scrive comunque nella settimana vera; la settimana dopo la classifica «Settimana» riparte vuota.
+// ab5 (31 dic 2026) Online in 2 con un OSPITE senza profilo: sul podio il suo record resta sul suo telefono (sg-ospite) con l'avviso «salva il profilo», niente su
+//     Firebase; salvato il profilo entra nella scheda pubblica, valido, di sempre e della settimana. I giorni dopo: classifica/prova-albo-ospite.js (Node).
 (function () {
   "use strict";
-  var W = window, A = COPIONE.aiuti, no = A.no;
+  var W = window, A = COPIONE.aiuti, no = A.no; if (!W.scatta) W.scatta = async function () {};
   function q(w, s) { return w.document.querySelector(s); }
   function qa(w, s) { return [].slice.call(w.document.querySelectorAll(s)); }
   function fanta(w) { return w.SGCuore.giochi.filter(function (y) { return y.id === "astafanta"; })[0]; }
@@ -32,7 +34,7 @@
     var tf1 = await prendi("tf1"), sets = {}, avvisi = {}, x = [];
     BR.pubblici = {}; var log0 = BR.log.length;
     var via = spia(function (nome, a, w) { [].slice.call(a[4] || []).forEach(function (kv) { if (/^rec[SW]$/.test(kv[0])) (sets[nome] = sets[nome] || []).push({ k: kv[0], v: JSON.parse(kv[1]), podio: !!(w && w.document && w.document.querySelector(".st-gradini")) }); }); });
-    var guarda = setInterval(function () { ["Paky", "Giulia", "Luca"].forEach(function (n) { var w = W.finestra(n); if (!w) return; qa(w, ".avviso-trofeo").forEach(function (b) { if (/Nuovo record/.test(b.textContent)) avvisi[n] = b.textContent.replace(/\s+/g, " ").trim(); }); }); }, 150);
+    var guarda = setInterval(function () { ["Paky", "Giulia", "Luca"].forEach(function (n) { var w = W.finestra(n); if (!w) return; var av = q(w, ".al-esito .al-es-chiudi"); if (av) av.click(); qa(w, ".avviso-trofeo").forEach(function (b) { if (/Nuovo record/.test(b.textContent)) avvisi[n] = b.textContent.replace(/\s+/g, " ").trim(); }); }); }, 150);
     try {
       var r = await tf1.fai(); await W.dorme(16000);
       var P = W.finestra("Paky"), pa = fanta(P).provaAlbo, vinte = 0;
@@ -50,7 +52,7 @@
       });
       if (vinte < 1) no("nessuno ha la vittoria nella scheda");
       if (BR.pubblici["finto-Bea"]) no("Bea guarda e ha scritto nell'albo");
-      var scritte = BR.log.slice(log0).filter(function (s) { return /^SCHEDA di /.test(s); });
+      var scritte = BR.log.slice(log0).filter(function (s) { return /^SCHEDA di .*\baRs\b/.test(s); });   // (non la scheda dei punti da allenatore)
       if (scritte.length !== 3) no("schede scritte " + scritte.length + " (volute 3, una a testa): " + scritte.join(" / "));
       ["Paky", "Luca"].forEach(function (n) { if (!avvisi[n]) no(n + ": niente «🔥 Nuovo record!» dopo il podio"); });   // (Giulia in tf1 ricarica sul podio)
       x.push("avviso di Paky «" + (avvisi.Paky || "").slice(0, 80) + "»");
@@ -108,7 +110,7 @@
 
   COPIONE.aggiungi("ab3", { nome: "Albo d'oro: la pagina nelle 4 combinazioni, l'ordine con lo spareggio, i finti fuori, la mia riga, la formazione, niente lampeggio", fai: async function () {
     BR.pubblici = {};
-    var P = await W.apriTel("Paky", { x: 0, profilo: { amici: ["finto-Giulia", "finto-Luca"] }, prima: function (w) { w.__SG_INDIETRO_PROVA = true; } }), x = [];   // (il tasto indietro vero: la voce nella cronologia la crea solo questo telefono)
+    var P = await W.apriTel("Paky", { x: 0, profilo: { amici: ["finto-Giulia", "finto-Luca"] }, prima: function (w) { w.__SG_INDIETRO_PROVA = true; w.__pgClassifica = false; } }), x = [];   // (il tasto indietro vero: la voce nella cronologia la crea solo questo telefono)
     await apriAlbo(P);   // (arriva il gioco: il listone c'è)
     var pa = fanta(P).provaAlbo, ora = Date.now(), w = pa.settimanaDi(ora), prima = ora - 8 * 864e5, wp = pa.settimanaDi(prima);
     var F = { alto: [9, 9, 10, 12, 12], basso: [8, 9, 10, 11, 14] };   // (52 e 52: stessi punti)
@@ -194,7 +196,7 @@
 
   COPIONE.aggiungi("ab4", { nome: "Albo d'oro: la settimana dal lunedì a mezzanotte ora di Roma, l'orologio del telefono non conta, la settimana dopo riparte vuota", fai: async function () {
     BR.pubblici = {}; BR.oraServerOff = 0;
-    var P = await W.apriTel("Paky", { x: 0, orologio: 8 * 864e5 }), x = [];   // (l'orologio del telefono 8 giorni avanti)
+    var P = await W.apriTel("Paky", { x: 0, orologio: 8 * 864e5, prima: function (w) { w.__pgClassifica = false; } }), x = [];   // (l'orologio del telefono 8 giorni avanti)
     await apriAlbo(P);
     var pa = fanta(P).provaAlbo, S = pa.settimanaDi;
     function roma(s) { return Date.parse(s); }
@@ -221,5 +223,35 @@
     BR.oraServerOff = 0;
     x.push("questa settimana Anna; la settimana dopo «Settimana» vuota e «Di sempre» Anna");
     return x.join(" · ");
+  } });
+
+  COPIONE.aggiungi("ab5", { nome: "Albo d'oro: il record fatto da ospite entra in classifica quando salva il profilo", fai: async function () {
+    BR.pubblici = {}; var P = await W.apriTel("Paky", { x: 0, pa: true, prima: function (w) { w.__imp = { formato: "fanta" }; } }), C = await W.apriStanza(P, "Mini Asta Fantacalcio");
+    var G = await W.apriTel("Osp", { hash: "gioco=astafanta&stanza=" + C, x: 185, profilo: false }), avviso = "";
+    if (!await W.aspetta(function () { return q(G, ".bp-come"); }, 8000)) no("niente «Come ti chiami?»"); W.clicca(G, /Gioca/, ".bp-gioca");
+    var vm = function () { return W.vmDi(C) || {}; }, vis = function (e) { return e && e.getClientRects().length > 0; };
+    if (!await W.aspetta(function () { return (vm().giocatori || []).length === 2; }, 20000)) no("l'ospite non entra"); W.clicca(P, /Comincia/);
+    var tel = [P, G], fino = Date.now() + 330000;
+    var g = setInterval(function () { qa(G, ".avviso-trofeo").forEach(function (b) { if (/Nuovo record/.test(b.textContent)) avviso = b.textContent.replace(/\s+/g, " ").trim(); }); }, 150);
+    try {
+      while (Date.now() < fino && !tel.every(function (w) { return q(w, ".st-gradini"); })) {
+        var v = vm(), a = v.asta; if (v.fase === "asta" && a) { var w = a.leaderId ? tel[1] : tel[0]; [a.leaderId ? /^Passo$/ : /Lo prendo a/].forEach(function (re) { tel.forEach(function (x) { var b = qa(x, ".st-piede .btn").filter(function (e) { return re.test(e.textContent) && vis(e) && !e.disabled; })[0]; if (b && (a.leaderId || x === tel[(a.nCarta || 0) % 2] || Math.random() < 0.3)) b.click(); }); }); }
+        else tel.forEach(function (x) { if (q(x, ".st-rivela") && !x.__salt) { x.__salt = 1; W.clicca(x, /Salta/); } var av = qa(x, ".st-pag.on .st-pag-av").filter(function (e) { return /Avanti/.test(e.textContent); })[0]; if (av && !av.__t) { av.__t = 1; av.click(); } });
+        await W.dorme(300);
+      }
+      if (!tel.every(function (w) { return q(w, ".st-gradini"); })) no("il podio non arriva: fase " + vm().fase);
+      // (l'avviso aspetta lo svelamento dei punti da allenatore: parte con «Avanti», come per chi ha il profilo)
+      await W.aspetta(function () { var b = q(G, ".al-esito button"); if (b) b.click(); return avviso; }, 60000);
+      if (!avviso) { await W.scatta("Osp", "ab5-senza-avviso"); no("niente avviso: in coda " + JSON.stringify((G.SGCuore.codaTrofei || []).map(function (x) { return x.nome; })) + ", esito " + !!q(G, ".al-esito")); }
+      var o = JSON.parse(G.localStorage.getItem("sg-ospite") || "null"), z = o && o.albo && o.albo.astafanta; if (!z || !z.S || !z.W) no("il record dell'ospite non è sul telefono: " + JSON.stringify(o).slice(0, 200));
+      var pa = fanta(G).provaAlbo, r = JSON.parse(z.S.testo), ora = Date.now(), wk = pa.settimanaDi(ora);
+      if (pa.settimanaDi(z.W.fine) !== wk + 1 || pa.settimanaDi(z.W.fine - 1) !== wk) no("la fine della settimana è sbagliata"); if (Object.keys(BR.pubblici).join() !== "finto-Paky") no("schede scritte prima del salvataggio: " + Object.keys(BR.pubblici).join());
+      if (!/Salva il profilo per entrare in classifica/.test(avviso)) no("l'avviso sul podio: «" + avviso + "»"); await W.scatta("Osp", "ab5-podio");
+      await G.SGNube.crea("Amico Salvato", "segreto9", "🙂"); await W.dorme(1500);
+      var d = BR.pubblici["finto-amico-salvato"]; if (!d) no("salvato il profilo, il record non è in classifica");
+      var rs = pa.recordValido(d.aRs, null), rw = pa.recordValido(d.aRw, wk); if (!rs || !rw) no("il record non passa i controlli: " + JSON.stringify(d).slice(0, 300)); if (rs.p !== r.p || d.aS !== pa.chiave(d.aRs) || d.aW !== wk * 1e6 + pa.chiave(d.aRw)) no("punti o numeri d'ordine sbagliati");
+      if (G.localStorage.getItem("sg-ospite") || G.localStorage.getItem("sg-albo-entra")) no("resta qualcosa in attesa"); var l = await P.SGNube.classificaCampo("aS", 30, {}); if (!l.some(function (x) { return x.nome === "Amico Salvato"; })) no("nella classifica letta da Paky non c'è");
+      return "ospite " + r.p + " punti (rosa " + r.q + ", in " + r.n + ") · «" + avviso + "» · salvato il profilo è in classifica, di sempre e della settimana";
+    } finally { clearInterval(g); }
   } });
 })();
