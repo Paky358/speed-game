@@ -79,6 +79,7 @@
     if (U.extra) C.insertBefore(U.extra, X.reg);   // (le scelte del gioco in saletta, es. le squadre: sotto la fila, prima delle regole)
     // in fondo, per chi entra: la scritta d'attesa
     if (!U.host) { X.attesa = el("p", { class: "sf-attesa", "aria-live": "polite" }); s._piede.insertBefore(X.attesa, s._piede.firstChild); }
+    ["touchmove", "wheel"].forEach(function (e) { X.reg.addEventListener(e, function () { X.scorso = Date.now(); X.toccate = true; }, { passive: true }); });
     U.fila = { gente: function () { gente(X); regoleHost(X); if (U.host && X.fatto) X.api.rimanda(); }, regole: function (cambiate) { regoleAmici(X, cambiate); } };
     regoleHost(X);
   }
@@ -261,7 +262,7 @@
     if (X.boxA && X.boxA.querySelectorAll(".pp-riq").length === (o.r || []).length) {
       metti(X.boxA, o, X);
       requestAnimationFrame(function () {
-        [].forEach.call(X.boxA.querySelectorAll(".pp-riq"), function (r) { var k = chiaveRiq(r); if (prima[k] != null && prima[k] !== firmaRiq(r)) { r.classList.remove("sf-acceso"); void r.offsetWidth; r.classList.add("sf-acceso"); } });
+        mostraCambi(X, X.boxA, prima);
       });
       return;
     }
@@ -284,8 +285,26 @@
     X.api.extra().forEach(function (n) { if (n.parentNode !== X.box) X.box.appendChild(n); });
     X.regTit.hidden = false;
     if (vecchio) requestAnimationFrame(function () {
-      [].forEach.call(box.querySelectorAll(".pp-riq"), function (r) { var k = chiaveRiq(r); if (prima[k] != null && prima[k] !== firmaRiq(r)) r.classList.add("sf-acceso"); });
+      mostraCambi(X, box, prima);
     });
+  }
+  // il riquadro cambiato si illumina; se era dentro «Altre regole» chiusa si apre (una volta: se l'amico la richiude resta chiusa), e se era fuori
+  // dalla vista ci si arriva scorrendo (non mentre l'amico sta scorrendo lui)
+  function mostraCambi(X, box, prima) {
+    var l = [].filter.call(box.querySelectorAll(".pp-riq"), function (r) { var k = chiaveRiq(r); return prima[k] != null && prima[k] !== firmaRiq(r); });
+    l.forEach(function (r) { r.classList.remove("sf-acceso"); void r.offsetWidth; r.classList.add("sf-acceso"); });
+    var q = l.filter(function (r) { return !r.classList.contains("pp-altre") && !r.hidden; })[0]; if (!q) return;
+    var A = q.closest(".pp-altre");
+    if (A && !A.classList.contains("aperta")) {
+      if (X.apertaIo) return;
+      X.apertaIo = true; box.__ppTocco = true; box.__ppAperta = true; A.classList.add("aperta");
+      var t = A.querySelector(".pp-altre-t"); if (t) t.setAttribute("aria-expanded", "true");
+    }
+    if (Date.now() - (X.scorso || 0) < 4000) return;
+    var R = X.reg.getBoundingClientRect(), b = q.getBoundingClientRect();
+    if (b.top >= R.top - 2 && b.bottom <= R.bottom + 2) return;
+    var y = Math.max(0, X.reg.scrollTop + (b.top - R.top) - 12);
+    try { X.reg.scrollTo({ top: y, behavior: "smooth" }); } catch (e) { X.reg.scrollTop = y; }
   }
   // ---- la «foto» delle regole di chi ospita: per ogni pezzo nell'ordine, se è nascosto, acceso (scelto), premuto, spuntato; le scritte
   //  corte (i numeri, gli anni, «· 1 cambiata»); i valori di tendine e caselle. Chi entra la ricopia sopra le sue: SOLO testo e classi, mai html.

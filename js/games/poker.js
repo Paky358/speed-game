@@ -1272,7 +1272,7 @@
   function lobby(t, vm, cb) {
     stile();   // (gli stili dei pezzi della saletta: la riga «Bot al tavolo» − + e il box delle fiches si dispongono giusti fin dalla prima volta)
     var el = t.el, extra = [], umani = vm.players.filter(function (p) { return !p.bot; }).length;
-    if (vm.torneo) extra.push(el("p", { class: "modulo-nota" + (vm.torneo ? "" : " sl-doppione"), text: vm.torneo
+    if (vm.torneo) extra.push(el("p", { class: "modulo-nota sl-doppione", text: vm.torneo
       ? "🏆 Torneo della serata · " + NOME_VAR[vm.variante] + ": tutti partono con " + fmtN(vm.torneo.fiches) + " fiches finte, i bui salgono ogni " + vm.torneo.ogni + " mani e chi resta senza fiches esce." +
         (vm.torneo.bomba ? " 💣 Una mano ogni " + vm.torneo.bomba + " è una Mano bomba." : "") + " Le Speed Coins non si toccano."
       : NOME_VAR[vm.variante] + " · da 2 a " + MAX[vm.variante] + " giocatori. Ognuno si siede con le sue Speed Coins, che al tavolo diventano fiches (al massimo " + fmtN(BUYIN) + ")." }));
@@ -1288,7 +1288,7 @@
       if (senza.length) extra.push(el("p", { class: "modulo-nota pk-ambra", text: "Senza fiches: " + senza.join(", ") + ". Non giocano finché non si siedono con delle monete." }));
     }
     var io = null; vm.players.forEach(function (p) { if (p.id === cb.myId) io = p; });
-    if (io && !vm.torneo) extra.push(fichesBox(t, cb, io, true));   // (nel torneo le fiches sono uguali per tutti: lo dice già la riga sopra)
+    if (io && !vm.torneo) extra.push(fichesBox(t, cb, io, true));   // (nel torneo le fiches sono uguali per tutti: lo dicono già le regole)
     else if (!io && (vm.guardano || []).indexOf(cb.myId) >= 0) extra.push(boxPieno(t, cb, vm));
     t.lobby({ host: cb.sonoHost, codice: vm.codice, pronta: vm.pronta, min: MIN, puoiDaSolo: vm.players.length >= MIN,
       spettatore: cb.guarda ? "👀 Guardi soltanto" : false,   // (chi guarda col link: non si siede)

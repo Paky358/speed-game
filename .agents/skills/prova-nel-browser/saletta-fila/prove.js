@@ -103,3 +103,28 @@
     if (male) no(righe.join("\n")); return (male ? "GUAI " + male : "tutto uguale") + "\n" + righe.join("\n");
   } });
 })();
+// sf3 Mini Asta a 360x640: Paky cambia una regola dentro «Altre regole» → da Giulia si apre e la regola è in vista; Giulia la richiude →
+//     Paky cambia ancora e resta chiusa.
+(function () { "use strict"; var W = window; function no(p) { throw new Error(p); }
+  COPIONE.aggiungi("sf3", { nome: "Saletta: una regola cambiata dentro «Altre regole» si vede dall'amico, anche se da lui era chiusa", fai: async function () {
+    var P = await W.apriTel("Paky", { x: 0, senzaVecchiaSala: true }), C = await W.apriStanza(P, "Mini Asta del Fanta");
+    var G = await W.apriTel("Giulia", { hash: "gioco=astafanta&stanza=" + C, x: 430, senzaVecchiaSala: true });
+    W.misuraTel("Paky", 360, 640, 0); W.misuraTel("Giulia", 360, 640, 430);
+    if (!await W.aspetta(function () { return G.document.querySelector(".sf-reg .pp-altre") && P.document.querySelector(".sf-reg .pp-altre"); }, 12000)) no("niente «Altre regole»");
+    await W.dorme(1200);
+    var alt = function (w) { return w.document.querySelector(".sf-reg .pp-altre"); }, su = function (w) { return alt(w).classList.contains("aperta"); };
+    var spente = function () { return [].filter.call(alt(P).querySelectorAll(".modo-chip:not(.attiva)"), function (b) { return b.getClientRects().length; }); };
+    if (su(G)) no("da Giulia è già aperta");
+    alt(P).querySelector(".pp-altre-t").click(); await W.dorme(500); if (su(G)) no("aprirla da Paky la apre anche da Giulia");
+    var b = spente()[0]; if (!b) no("niente da cambiare"); var tx = b.textContent; b.click();
+    if (!await W.aspetta(function () { return su(G); }, 4000)) no("da Giulia «Altre regole» resta chiusa");
+    await W.dorme(900);
+    var acc = [].filter.call(alt(G).querySelectorAll(".modo-chip.attiva"), function (x) { return x.textContent === tx; })[0]; if (!acc) no("da Giulia «" + tx + "» non è scelta");
+    var R = G.document.querySelector(".sf-reg").getBoundingClientRect(), r = acc.getBoundingClientRect();
+    await W.scatta("Giulia", "sf3-amica");
+    if (r.top < R.top - 2 || r.bottom > R.bottom + 2) no("la regola cambiata è fuori dalla vista (" + Math.round(r.top) + "-" + Math.round(r.bottom) + " in " + Math.round(R.top) + "-" + Math.round(R.bottom) + ")");
+    alt(G).querySelector(".pp-altre-t").click(); if (su(G)) no("Giulia non riesce a chiuderla");
+    var b2 = spente()[0]; b2.click(); await W.dorme(1200); if (su(G)) no("si riapre anche se Giulia l'ha chiusa");
+    return "«" + tx + "» in vista da Giulia; richiusa, resta chiusa";
+  } });
+})();

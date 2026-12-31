@@ -129,7 +129,8 @@
     if (botVm()[0].nome !== B[0].nome) no("il bot è " + botVm()[0].nome + " invece di " + B[0].nome);
     if (!await W.aspetta(function () { return A.avatarDi(G, B[0].nome); }, 5000)) no("Giulia non vede " + B[0].nome + " in saletta");
     await W.dorme(400);
-    if (A.avatarDi(G, B[0].nome).innerHTML.replace(/om[0-9a-z]+_/g, "") !== A.avatarDi(P, B[0].nome).innerHTML.replace(/om[0-9a-z]+_/g, "")) no(B[0].nome + " ha un avatar diverso sui due telefoni");
+    var pulito = function (w) { return A.avatarDi(w, B[0].nome).innerHTML.replace(/ id="[^"]*"/g, "").replace(/url\([^)]*#[^)]*\)/g, "url()").replace(/href="#[^"]*"/g, ""); }, pG = pulito(G), pP = pulito(P);   // (i codici interni dei disegni cambiano da telefono a telefono)
+    if (pG !== pP) { for (var k = 0; pG[k] === pP[k]; k++); no(B[0].nome + " ha un avatar diverso sui due telefoni: «" + pG.substr(Math.max(0, k - 40), 100) + "» / «" + pP.substr(Math.max(0, k - 40), 100) + "»"); }
     if (spia.n) no("Giulia inventa l'avatar di " + spia.chi.join(", "));
     // la bravura cambia in saletta: il bot diventa quello del nuovo livello
     var altro = liv === "difficile" ? "facile" : "difficile", B2 = attesi(P, 1, altro, ["Paky", "Giulia"]);

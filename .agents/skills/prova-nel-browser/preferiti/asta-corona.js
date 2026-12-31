@@ -97,7 +97,7 @@
     await W.dorme(2500);
     var tel = [{ n: "Paky", w: P }, { n: "Giulia", w: G }];
     if (tel.some(function (y) { return segnati(y.w).length || riga(y.w) || q(y.w, ".alb-corona"); }) || vm(C).corona) no("senza record: " + stato(tel));
-    var ex = q(P, ".sl-extra"); if (ex && ex.getClientRects().length && ex.offsetHeight > 0) no("senza record c'è uno spazio vuoto sotto la saletta (" + ex.offsetHeight + " px)");
+    var ex = q(P, ".sl-extra"); if (ex && ex.getClientRects().length && ex.offsetHeight > 0 && !(ex.innerText || "").trim()) no("senza record c'è uno spazio vuoto sotto la saletta (" + ex.offsetHeight + " px)");
     x.push("nessun record: niente segno, niente riga, nessuno spazio");
     // la saletta di un altro gioco: il Tris online, Paky con un record (il segno è solo della Mini Asta)
     REC.Paky = rec(P, "A", [8, 8, 8, 8, 8]);
