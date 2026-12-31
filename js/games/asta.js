@@ -8877,7 +8877,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       var q = va(a, ts, t0, [b[0] + (gx * lu + nx * 0.75) / 68, b[1] + (gy * lu + ny * 0.75) / 52], 7.4), ok = metri(q, b) < 1.7 && q[1] < 0.925, hs = Math.min(0.62, Math.max(0.3, z0 - 1.55));
       a.pose.push([t0 - 0.085, {}], [t0 - 0.05, { piega: 0.5 }]); if (ok) a.pose.push([t0 + 0.005, { salto: hs, braccia: 0.3 }], [t0 + 0.05, { salto: hs * 0.4, braccia: 0.2 }], [t0 + 0.085, { piega: 0.3 }], [t0 + 0.14, {}]); else a.pose.push([t0 + 0.05, {}]);
       a.chiude = true; sc.chiude = { a: a, modo: ok ? "testa" : "corre", ok: ok };
-      return { ok: ok, testa: true, lu: lu, D: D, z: z0 + 0.1, s: s, x: b[0] + gx * lu / 68, y: b[1] + gy * lu / 52, t: t0 + Math.max(0.012, d * lu / D),
+      return { ok: ok && v !== "incrocio", testa: true, lu: lu, D: D, z: z0 + 0.1, s: s, x: b[0] + gx * lu / 68, y: b[1] + gy * lu / 52, t: t0 + Math.max(0.012, d * lu / D),
         vai: function (preso) { if (preso) a.pts.push([t0 + 0.02, b[0] + (gx * lu + nx * 0.3) / 68, b[1] + (gy * lu + ny * 0.3) / 52]); a.pts.push([t0 + 0.12, q[0] + gx * 0.5 / 68, Math.min(0.935, q[1] + gy * 0.5 / 52)]); } };
     }
     function rincorre(t0, ts, b, gx, gy) {   // 🏃 davanti al tiro non c'è nessuno: il difensore più vicino lo rincorre e ci prova in scivolata, o gli arriva spalla a spalla. Uguale in ogni esito
