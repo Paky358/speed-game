@@ -3388,6 +3388,15 @@
   // riflettori della sera. Su un telefono solo: localStorage "sg-campo-luci" = "1" o "0". Per le prove: window.__LUCI = true / false
   var LUCI = "proprietario", LUCE = false;
   function luciPer(t) { if (window.__LUCI != null) return !!window.__LUCI; var c = null; try { c = localStorage.getItem("sg-campo-luci"); } catch (e) {} if (c === "0" || c === "1") return c === "1"; return LUCI === "tutti" || (LUCI === "proprietario" && proprietario(t)); }
+  // ✨ I DETTAGLI (31 dic 2026, passo 4 di 4): maglie con le pieghe e i numeri più nitidi, scarpini fatti bene, capelli lunghi che si muovono correndo, le facce che cambiano
+  // (lo sforzo di chi tira o si tuffa; DOPO l'esito chi è contento e chi no). Su un telefono solo: localStorage "sg-campo-det" = "1" o "0". Per le prove: window.__DETTAGLI = true / false
+  var DETTAGLI = "proprietario", DETT = false;
+  function dettagliPer(t) { if (window.__DETTAGLI != null) return !!window.__DETTAGLI; var c = null; try { c = localStorage.getItem("sg-campo-det"); } catch (e) {} if (c === "0" || c === "1") return c === "1"; return DETTAGLI === "tutti" || (DETTAGLI === "proprietario" && proprietario(t)); }
+  // L'umore delle due squadre al tempo p, SOLO quando l'esito si è già visto (il pallone in rete, o il tiro finito: sc.dunque): prima è null in ogni esito
+  function umoreDi(sc, p) {
+    if (sc.rete != null) return p > sc.rete + 0.03 ? { A: "f", D: "s" } : null;
+    return /^(occ|rig)$/.test(sc.tipo) && sc.dunque != null && p > sc.dunque + 0.05 ? { A: "s", D: sc.paf != null ? "f" : "" } : null;
+  }
   function luciOn() { return LUCE && !!calcNuovi(); }
   function calcNuovi() { return CAMPO_NUOVO && GRAF2.on && window.SGCalciatoriC || null; }
   // ⏱️ IL PIANO DOPO L'ASTA: tutto quello che si vede (le rose che si scoprono, la giornata, le pagelle) ha un'ora precisa, scritta
@@ -7088,7 +7097,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     GK_PARTITA = (opz.serieA && opz.serieA.gk) || {}; GK_NO = {}; (function (G) { Object.keys(GK_PARTITA).forEach(function (sq) { (G[sq] || []).forEach(function (k) { if (k !== GK_PARTITA[sq]) GK_NO[k] = 1; }); }); })(gemelliP());   // 🧤 (i portieri gemelli: quello della partita)
     if (opz.serieA) { caricaStadio(); caricaSpalti(); caricaAlto(); caricaRec(); caricaLato(); caricaPodioSf(podioLargo(window.innerWidth, window.innerHeight) ? "pc" : "tel"); }   // 🔊 🏟️ (i suoni veri e gli spalti di Gemini: solo adesso, quando arriva la giornata)
     VOCE_ORA = voceGolPer(t);   // 🎙 (la telecronaca di prova)
-    MOVE = movimentoPer(t); INQ = inquadraturaPer(t); LUCE = luciPer(t); CAMPO_NUOVO = campoNuovoPer(t);   // ⚽ (i calciatori nuovi: solo chi li ha accesi)
+    MOVE = movimentoPer(t); INQ = inquadraturaPer(t); LUCE = luciPer(t); DETT = dettagliPer(t); CAMPO_NUOVO = campoNuovoPer(t);   // ⚽ (i calciatori nuovi: solo chi li ha accesi)
     var el = t.el, R = { el: el, chiave: opz.chiave, opz: opz, righe: righe, timer: [], iv: null, finito: false, conta: [], gufi: {}, prosp: prospettivaPer(t) }, sfondo = el("div", { class: "sa-sfondo" });
     gufoDallaFoto(R, opz.gufi);
     mettiStadio(sfondo); R.sfondo = sfondo;
@@ -10920,7 +10929,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     disegnaScheda();
   }
   function cifreA(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }   // (1.000)
-  window.SGAstaAspetto = { movimento: function (v) { if (v != null) MOVE = !!v; return MOVE; }, movimentoPer: movimentoPer, inquadratura: function (v) { if (v != null) INQ = !!v; return INQ; }, inquadraturaPer: inquadraturaPer, luci: function (v) { if (v != null) LUCE = !!v; return LUCE; }, luciPer: luciPer, campoNuovo: function (v) { if (v != null) CAMPO_NUOVO = !!v; return CAMPO_NUOVO; }, campoPer: campoNuovoPer, apri: function (k) { apriPersonalizza(k); }, facce: apriFacce, vero: aspettoVero, colori: coloriAspetto, prop: function () { return ASP_PROP; },
+  window.SGAstaAspetto = { movimento: function (v) { if (v != null) MOVE = !!v; return MOVE; }, movimentoPer: movimentoPer, inquadratura: function (v) { if (v != null) INQ = !!v; return INQ; }, inquadraturaPer: inquadraturaPer, luci: function (v) { if (v != null) LUCE = !!v; return LUCE; }, luciPer: luciPer, dettagli: function (v) { if (v != null) DETT = !!v; return DETT; }, dettagliPer: dettagliPer, umoreDi: umoreDi, campoNuovo: function (v) { if (v != null) CAMPO_NUOVO = !!v; return CAMPO_NUOVO; }, campoPer: campoNuovoPer, apri: function (k) { apriPersonalizza(k); }, facce: apriFacce, vero: aspettoVero, colori: coloriAspetto, prop: function () { return ASP_PROP; },
 
     mappe: function () { return ASP_MAPPE; }, unisci: unisciAspetto, carica: caricaAspettoProp, mio: mioAsp,   // (🎨 per le prove delle facce di Paky e Sery)
     stagione: function (id) { if (id !== undefined) usaStagione(id); return STAG_ATT; }, persona: personaDi,   // (📅🧑 per le prove delle facce condivise)
@@ -11515,7 +11524,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   function testaBitmap(cx, x, cy, r, ca, lo, fronte, ricco, scala, campo, nuova) {   // disegna la testa nuova (raggio r nei punti di cx; scala = pixel veri per punto)
     var R = r * scala; if (!(R > 1)) return false;
     var q = campo ? Math.exp(Math.ceil(Math.log(R) / 0.22) * 0.22) : Math.exp(Math.round(Math.log(R) / 0.07) * 0.07);
-    var kb = ca.pelle + "|" + ca.capelli + "|" + ca.taglio + "|" + ca.barba + "|" + ca.colBarba + "|" + (ca.forma || "") + "|" + (ca.espr || "") + "|" + (ca.occhiali ? 1 : 0) + "|" + lo + "|" + (fronte ? 1 : 0) + (ricco ? 1 : 0) + (nuova ? "|C" : ""), k = kb + "|" + q.toFixed(2) + (nuova && nuova.urla ? "|u" : "");
+    var kb = ca.pelle + "|" + ca.capelli + "|" + ca.taglio + "|" + ca.barba + "|" + ca.colBarba + "|" + (ca.forma || "") + "|" + (ca.espr || "") + "|" + (ca.occhiali ? 1 : 0) + "|" + lo + "|" + (fronte ? 1 : 0) + (ricco ? 1 : 0) + (nuova ? "|C" + (nuova.det ? "d" : "") : ""), k = kb + "|" + q.toFixed(2) + (nuova && nuova.det ? "|d" : nuova && nuova.urla ? "|u" : "");
     var T = TESTE_CACHE[k];
     if (T) { delete TESTE_CACHE[k]; TESTE_CACHE[k] = T; }   // (usata adesso: va in fondo, sarà tra le ultime a essere buttate)
     else {
@@ -11525,11 +11534,16 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       else if (campo && TESTE_FATTE.n >= 2 && !TESTE_LIBERE && !(TESTE_FINO && performance.now() < TESTE_FINO)) { TESTE_MANCANO = true; return false; }   // (un calciatore appena entrato in scena: per qualche fotogramma la testa semplice, disegnata subito)
       else {
         if (TESTE_N >= 500) { var via = Object.keys(TESTE_CACHE).slice(0, 100); via.forEach(function (kk) { delete TESTE_CACHE[kk]; }); TESTE_N -= via.length; }
-        T = TESTE_CACHE[k] = nuova ? window.SGCalciatoriC.testa(q, ca, nuova.urla) : testaStrati(q, ca, lo, fronte, ricco); T.k = k; T.q = q; TESTE_N++; TESTE_FATTE.n++; TESTE_ULT[kb] = T;
+        T = TESTE_CACHE[k] = nuova ? window.SGCalciatoriC.testa(q, ca, nuova.det ? false : nuova.urla, nuova.det ? "-" : "") : testaStrati(q, ca, lo, fronte, ricco); T.k = k; T.q = q; TESTE_N++; TESTE_FATTE.n++; TESTE_ULT[kb] = T;
       }
     }
-    var f = r / T.q; cx.drawImage(T.c, x - T.ox * f, cy - T.oy * f, T.S * f, T.S * f);
-    return true;
+    var f = r / T.q, faccia = nuova && nuova.det ? function () { var V = window.SGCalciatoriC.viso(T.q, ca, nuova.urla, nuova.esp || ""); cx.drawImage(V.c, x - V.ox * r, cy - V.oy * r, V.w * r, V.h * r); return true; } : null;
+    if (T.dietro && nuova) {   // ✨ (i capelli lunghi: dietro, girati attorno alla nuca; prima i contorni, poi i colori, così non resta la riga in mezzo)
+      var X0 = x - T.ox * f, Y0 = cy - T.oy * f, L0 = T.S * f, v = nuova.vento || 0, chioma = function (im) { cx.save(); cx.translate(x - r * 0.45, cy - r * 0.55); cx.rotate(v); cx.translate(-x + r * 0.45, -cy + r * 0.55); cx.drawImage(im, X0, Y0, L0, L0); cx.restore(); };
+      chioma(T.dietro[0]); cx.drawImage(T.c, X0, Y0, L0, L0); chioma(T.dietro[1]); cx.drawImage(T.dietro[2], X0, Y0, L0, L0); return faccia ? faccia() : true;
+    }
+    cx.drawImage(T.c, x - T.ox * f, cy - T.oy * f, T.S * f, T.S * f);
+    return faccia ? faccia() : true;
   }
   function occhiali(u, X, Y, R, ca, fronte) {   // 👓 la montatura scura sopra la testa finita (di profilo: la lente davanti all'occhio e la stanghetta fino all'orecchio)
     var fo = ca.forma, sx = fo === "ovale" ? 0.9 : fo === "squadrato" ? 1.05 : 1, sy = fo === "ovale" ? 1.05 : fo === "squadrato" ? 0.97 : 1, ey = Y - R * 0.1 * sy;
@@ -11551,7 +11565,14 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   function testaC(ctx, N, u, o, ca) {   // ⚽ (CAMPO_C) la testa di tre quarti: centro e raggio da js/asta-calciatori.js; chi esulta urla
     var tf = o.guanti ? (o.allunga || 0) : 0, y = N.y(tf) * u, r = N.r(tf) * u, m = ctx.getTransform(), s = Math.sqrt(m.a * m.a + m.b * m.b);
     var urla = (o.braccia || 0) > 0.62 && !(o.giu > 0.3) && !o.guanti && !o.gl && !o.carta;
-    if (!(s > 0 && testaBitmap(ctx, 0, y, r, ca, 1, false, false, s, true, { urla: urla }))) testaVera(ctx, y, r, ca, 1, false);   // (per qualche fotogramma, finché la sua non è pronta: quella semplice, della stessa misura)
+    var nv = { urla: urla }, M = o.mov, gira = 0;
+    if (o.det) {
+      nv.det = 1; nv.esp = urla ? "" : o.umore || (o.sforzo && !o.gl && !o.carta ? "z" : "");
+      if (M) { var on = Math.sin(M.f * 4 * Math.PI), su = 1 - Math.min(1, (o.giu || 0) * 1.5); nv.vento = su * (M.w * (0.3 * (1 - 0.5 * M.vr) + 0.17 * on) + Math.sin(M.t) * 0.025) + Math.min(1, o.salto || 0) * 0.3; gira = su * M.w * 0.035 * on; }
+    }
+    if (gira) { ctx.save(); ctx.translate(0, y + r); ctx.rotate(gira); ctx.translate(0, -y - r); }
+    if (!(s > 0 && testaBitmap(ctx, 0, y, r, ca, 1, false, false, s, true, nv))) testaVera(ctx, y, r, ca, 1, false);   // (per qualche fotogramma, finché la sua non è pronta: quella semplice, della stessa misura)
+    if (gira) ctx.restore();
   }
   function bustoBello(cx, r, hy, kit, num, pelle, giu) {   // il busto della figurina nuova: collo con l'ombra del mento, maglia morbida, il colletto fatto bene
     var top = hy + r * 0.92, bot = giu, coll = kit.coll || kit.b, PI = Math.PI;
@@ -12353,7 +12374,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var TW = 2048, TH = Math.round(TW * (68 / 0.88) / (105 / 0.94)), th = document.createElement("canvas"); th.width = TW; th.height = TH;
     pratoVivo(th.getContext("2d"), TW, TH, function (X) { return (X + 0.2) / 1.4 * TW; }, function (Y) { return (Y + 0.2) / 1.4 * TH; }, false);
     if (!vert) return (GIORNO_T[k] = th);
-    var tv = document.createElement("canvas"); tv.width = TH; tv.height = TW; var v = tv.getContext("2d"); v.setTransform(0, 1, -1, 0, TH, 0); v.drawImage(th, 0, 0); return (GIORNO_T[k] = tv);
+    var tv = document.createElement("canvas"); tv.width = TH; tv.height = TW; var v = tv.getContext("2d"); v.setTransform(0, 1, -1, 0, TH, 0); v.drawImage(th, 0, 0); th.width = th.height = 0; return (GIORNO_T[k] = tv);   // (la tela d'appoggio si svuota subito: 12 MB in meno sul telefono)
   }
   function notteTela(vert) {
     var im = pratoNotteIm(), G = notteG(), vivo = !im && luciOn(), k = (vert ? "v" : "h") + (im ? "i" : vivo ? "l" : "s") + G.am; if (NOTTE_T[k]) return NOTTE_T[k];
@@ -13779,6 +13800,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
           chi: a.chi && a.chi.nome ? a.chi : null, numA: gkA ? gkA.num : a.chi && a.chi.vero ? a.chi.num : a.fig ? a.fig.num : null, ai: i, id: (sc.folla || []).length + i });
       });
       if (SEPARA && A.separa !== false) { var sep = separa(sc, p, u); figure.forEach(function (f) { var o = sep[f.id]; if (o) f.x += o * u * ((f.o.asp && f.o.asp.alt) || 1); }); }   // 👀 (28 nov 2026) mai uno nascosto dietro un altro: un passetto di lato (vedi separa)
+      if (DETT && calcNuovi()) { var um = umoreDi(sc, p), tuf = !/^(gol|occ|rig)$/.test(sc.tipo) || p >= (sc.paf != null ? sc.paf : sc.rete != null ? sc.rete : sc.dunque || 1); figure.forEach(function (f) { var sq = f.ai != null ? sc.attori[f.ai].sq : (sc.folla[f.id] || {}).sq; f.o.det = 1; f.o.umore = um && /^p?[AD]$/.test(sq || "") ? um[sq.slice(-1)] : ""; f.o.sforzo = Math.abs(f.o.calcio || 0) > 0.35 || tuf && ((f.o.allunga || 0) > 0.4 || (f.o.giu || 0) > 0.6); }); }   // ✨ (chi si tuffa stringe i denti solo quando il pallone è arrivato: prima lo sforzo del portiere svelava la parata)
       figure.sort(function (a, b) { return a.y - b.y; });
       if (A.figureCb) {   // (solo per le prove: dove sono gli omini sullo schermo e quanto sono grandi, nell'ordine in cui si disegnano)
         var scr = function (x, y) { return A.pv ? campoSchermo(x, y) : [w / 2 + (x - cam.cx) * cam.z, h / 2 + (y - cam.cy) * cam.z, 1]; }, sB = scr(gp[0], gp[1]);
