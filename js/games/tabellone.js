@@ -1649,7 +1649,7 @@
     UI.carta.classList.toggle("su", !!aperta && !aspetta);
     if (!aperta) { UI.chiaveCarta = null; pulisciTimer(); return; }
     var c = S.cas, chiave = c.kk + "|" + c.rev + "|" + c.chi + "|" + (RETE ? Object.keys(S.tel || {}).sort().join(",") : "") + soloTv();   // (chi ha il telefono cambia la carta: parola, frase, voti)
-    if (chiave !== UI.chiaveCarta) { UI.chiaveCarta = chiave; costruisciCarta(); }
+    if (chiave !== UI.chiaveCarta) { UI.chiaveCarta = chiave; costruisciCarta(); aggiornaStato(); }   // (la scritta «già segnati / a mano» si rimette sempre: scegliendo chi sfidare a 7 e mezzo spariva)
     // i conti dei giocatori nella striscia «Chi beve?» (solo il testo)
     S.players.forEach(function (p) { var t = UI.tessere[p.id]; if (t) testo(t.n, fmtN(p.shot)); });
     if (UI.annulla2) UI.annulla2.disabled = !S.log.length;
