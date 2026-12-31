@@ -10,6 +10,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 861,
+    data: "31 dicembre 2026",
+    titolo: "🎉 Mini Asta: l'esultanza da vicino",
+    descrizione: [
+      "🎥 Dopo il gol la telecamera si avvicina a chi ha segnato: esulta lì, e chi gli ha dato il pallone corre ad abbracciarlo. Poi si riparte subito.",
+      "🤝 Dopo un fallo un compagno va da chi è caduto, gli dà la mano e lo tira su.",
+      "🎯 Dal fallo al dischetto il campo cambia piano, senza più lo scatto."
+    ]
+  },
+  {
     v: 860,
     data: "31 dicembre 2026",
     titolo: "👕 Mini Asta: in trasferta con le maglie vere",
