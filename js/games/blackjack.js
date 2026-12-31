@@ -2800,7 +2800,7 @@
     // la ripresa (l'host ha ricaricato la pagina a metà partita): quello che si è ricordato in bcast()
     var RIP = t.ripresa && t.ripresa.stato && t.ripresa.stato.bj;
     var imp = t.impostazioni || {}, RG = regoleDa(imp);
-    var nota = t.el("p", { class: "modulo-nota", style: "text-align:center" });
+    var nota = t.el("p", { class: "modulo-nota sl-doppione", style: "text-align:center" });
     // "⚙️ Regole" nella saletta: l'host cambia le regole prima di cominciare
     t.onRegole = function (im) { imp = im || {}; if (!M) { RG = regoleDa(imp); lobbyOut(); } };
     // la Rivincita a fine serie: una serie nuova allo stesso tavolo, ognuno con le monete che ha
@@ -3174,7 +3174,7 @@
     if (!(window.SGNet && SGNet.disponibile())) return localeBJ(t);
     var el = t.el, prof = (window.SGNube && SGNube.disponibile()) ? SGNube.profilo() : null;
     var S = { rete: null, nome: "", mioId: null, mioSeat: -1, tav: null, avatari: [], fiches: null, prova: false, vm: null, salvato: null, finito: false, ultimoJoin: 0 };
-    var nota = el("p", { class: "modulo-nota", style: "text-align:center" });
+    var nota = el("p", { class: "modulo-nota sl-doppione", style: "text-align:center" });
     // anche chi entra da invito gira la ruota in saletta: l'host si segna le monete nuove
     var boxBonus = prof ? riquadroBonus(el, function (nuovo, piu) { mandaBonus(nuovo, piu); }, true) : null;
     function mandaBonus(nuovo, piu) {

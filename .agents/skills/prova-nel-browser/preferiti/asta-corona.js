@@ -29,7 +29,8 @@
   }
   // chi ha il segno su questo telefono (le figure della saletta), la riga sotto
   function segnati(w) { return qa(w, ".sl-av").filter(function (n) { var s = n.querySelector(".sl-segno.on"); return s && n._f; }).map(function (n) { return n._f.p.nome; }); }
-  function riga(w) { var r = q(w, ".alb-corona"); return r && r.isConnected && r.getClientRects().length ? r.textContent : ""; }
+  // (31 dic 2026: coi gettoni piccoli il record sta sulla riga di «Chi gioca», .sf-rec, con la frase intera in aria-label)
+  function riga(w) { var f = q(w, ".sf-rec"); if (f && !f.hidden && f.getClientRects().length) return "🏅 " + f.getAttribute("aria-label"); var r = q(w, ".alb-corona"); return r && r.isConnected && r.getClientRects().length ? r.textContent : ""; }
   async function tutti(tel, nomeSegno, testo) {
     return W.aspetta(function () {
       return tel.every(function (x) {
@@ -96,7 +97,7 @@
     await W.dorme(2500);
     var tel = [{ n: "Paky", w: P }, { n: "Giulia", w: G }];
     if (tel.some(function (y) { return segnati(y.w).length || riga(y.w) || q(y.w, ".alb-corona"); }) || vm(C).corona) no("senza record: " + stato(tel));
-    var ex = q(P, ".sl-extra"); if (ex && ex.getClientRects().length && ex.offsetHeight > 0) no("senza record c'è uno spazio vuoto sotto la saletta (" + ex.offsetHeight + " px)");
+    var ex = q(P, ".sl-extra"); if (ex && ex.getClientRects().length && ex.offsetHeight > 0 && !(ex.innerText || "").trim()) no("senza record c'è uno spazio vuoto sotto la saletta (" + ex.offsetHeight + " px)");
     x.push("nessun record: niente segno, niente riga, nessuno spazio");
     // la saletta di un altro gioco: il Tris online, Paky con un record (il segno è solo della Mini Asta)
     REC.Paky = rec(P, "A", [8, 8, 8, 8, 8]);

@@ -1254,7 +1254,7 @@
   var MIN_ON = 2, MAX_ON = 4;
   function lobbyPM(t, vm, cb) {   // la saletta: livello, il tuo aiutante, le vittorie delle partite di prima
     stile();
-    var el = t.el, extra = [el("p", { class: "modulo-nota", text: "Livello: " + (vm.lvSc == null || vm.lvSc === "caso" ? "🎲 a caso" : nomeLivello(vm.lvSc)) + " · un tiro a testa, vince chi fa più punti." })];
+    var el = t.el, extra = [el("p", { class: "modulo-nota sl-doppione", text: "Livello: " + (vm.lvSc == null || vm.lvSc === "caso" ? "🎲 a caso" : nomeLivello(vm.lvSc)) + " · un tiro a testa, vince chi fa più punti." })];
     var me = vm.players.filter(function (p) { return p.id === cb.myId; })[0];
     if (me) {
       var riga = el("div", { class: "pm-aiutanti centro" }, [el("span", { class: "pm-aiu-et", text: "Il tuo aiutante:" })]);

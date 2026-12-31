@@ -1189,7 +1189,7 @@
   function disegnaLobbyP(t, vm, cb) {
     var el = t.el, extra = [];
     if (vm.regole) {
-      if (!cb._regEl) cb._regEl = el("p", { class: "modulo-nota", style: "text-align:center" });
+      if (!cb._regEl) cb._regEl = el("p", { class: "modulo-nota sl-doppione", style: "text-align:center" });
       cb._regEl.textContent = vm.regole;
       extra.push(cb._regEl);
     }

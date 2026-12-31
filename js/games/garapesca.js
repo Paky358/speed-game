@@ -442,7 +442,7 @@
     t.lobby({ host: cb.sonoHost, codice: vm.codice, pronta: vm.pronta, min: MIN, spettatore: t.guarda ? "👀 Guardi soltanto" : false,   // (chi guarda col link)
       vuoti: Math.max(0, MIN - vm.players.length),   // solo i posti che mancano per cominciare
       giocatori: vm.players.map(function (p, i) { return { id: p.id, nome: p.nome, omino: p.omino || null, host: i === 0, tu: p.id === cb.myId }; }),
-      extra: [t.el("p", { class: "modulo-nota", text: "🎣 Gara di " + minuti(vm.durata) + " nel laghetto: 🎯 " + OBIETTIVI[ob(vm.obiettivo)].frase + (ob(vm.obiettivo) !== "kg" ? " (a parità, chi ha più chili)" : "") + ". Canna e lombrichi uguali per tutti." + (n ? " (Stanza piena: " + n + (n === 1 ? " aspetta" : " aspettano") + " un posto.)" : "") })],
+      extra: [t.el("p", { class: "modulo-nota" + (n ? "" : " sl-doppione"), text: "🎣 Gara di " + minuti(vm.durata) + " nel laghetto: 🎯 " + OBIETTIVI[ob(vm.obiettivo)].frase + (ob(vm.obiettivo) !== "kg" ? " (a parità, chi ha più chili)" : "") + ". Canna e lombrichi uguali per tutti." + (n ? " (Stanza piena: " + n + (n === 1 ? " aspetta" : " aspettano") + " un posto.)" : "") })],
       attesa: "Aspetta che l'host cominci!", onComincia: cb.onComincia, onEsci: cb.onEsci });
   }
   // chi non è (ancora) nella gara: un cartello, rifatto solo se cambia. Le parole sono quelle della saletta del core

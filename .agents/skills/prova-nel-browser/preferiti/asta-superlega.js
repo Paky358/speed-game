@@ -126,7 +126,7 @@
 
   // ===================================================================== sl13
   // sl13 In prova (SL_PROVA): senza l'interruttore delle prove, il tasto «Europa» lo vede SOLO IL PAPPONE; un profilo qualsiasi e un ospite no
-  COPIONE.aggiungi("sl13", { nome: "Grandi d'Europa in prova: il tasto lo vede solo IL PAPPONE", fai: async function () {
+  COPIONE.aggiungi("sl13", { nome: "«Europa» la vedono tutti, le «Nazionali» solo IL PAPPONE", fai: async function () {
     var x = [];
     W.__superlega = false;
     try {
@@ -138,7 +138,7 @@
         try { await tessera(w); } catch (e) { no(K[0] + ": " + (e.message || e)); } if (!W.clicca(w, /Su questo telefono/, ".modo-grande")) no(K[0] + ": manca il modo");
         if (!await W.aspetta(function () { return q(w, ".pp-regole .as-annata"); }, 15000)) no(K[0] + ": niente fascia dell'anno");
         var eu = qa(w, ".as-anni .modo-chip").filter(function (b) { return /Europa/.test(b.textContent); })[0];
-        if (!!eu !== K[2]) no(K[0] + (K[2] ? ": non vede «Europa»" : ": vede «Europa»"));
+        if (!eu) no(K[0] + ": non vede «Europa»");
         var nz = qa(w, ".as-anni .modo-chip").filter(function (b) { return /Nazionali/.test(b.textContent); })[0];
         if (!!nz !== K[2]) no(K[0] + (K[2] ? ": non vede «Nazionali»" : ": vede «Nazionali»"));
         if (w.SG_FANTA_STAGIONI && (w.SG_FANTA_STAGIONI[SL] || w.SG_FANTA_STAGIONI["nazionali-2026"])) no(K[0] + ": i dati del modo sono già scaricati prima di sceglierlo");
@@ -146,7 +146,7 @@
         if (eu) { eu.click(); if (!await W.aspetta(function () { return qa(w, ".eu-cella").length === 20; }, 20000)) no(K[0] + ": toccando «Europa» non arrivano le 20"); }
         if (eu && w.SG_FANTA_STAGIONI["nazionali-2026"]) no(K[0] + ": toccando «Europa» arrivano anche le nazionali");
         if (nz) { nz.click(); if (!await W.aspetta(function () { return qa(w, ".eu-cella").length === 20 && w.SG_FANTA_STAGIONI["nazionali-2026"]; }, 20000)) no(K[0] + ": toccando «Nazionali» non arrivano le 20"); if (q(w, ".eu-x, .eu-ripesca")) no(K[0] + ": nelle Nazionali c'è da pescare o da togliere"); }
-        x.push(K[0] + (K[2] ? " vede «Europa» e «Nazionali» (i dati arrivano solo toccandoli)" : " no"));
+        x.push(K[0] + (K[2] ? " vede «Europa» e «Nazionali»" : " vede «Europa» e non le «Nazionali»") + " (i dati arrivano solo toccandoli)");
         var er = W.erroriTel(); if (er.length) no("errori: " + er.slice(0, 3).join(" | "));
       }
       return x.join("; ");
@@ -154,7 +154,7 @@
   } });
 
   // ===================================================================== sl1
-  COPIONE.aggiungi("sl1", { nome: "Grandi d'Europa con l'interruttore spento: non c'è niente", fai: async function () {
+  COPIONE.aggiungi("sl1", { nome: "Un profilo qualsiasi: c'è «Europa», non le «Nazionali», e niente si scarica prima di toccarla", fai: async function () {
     chiudi(); W.__superlega = false;
     try {
       var w = await W.apriTel("Anna", { x: 0, pa: true, soloVisibili: true }); misura("Anna", 412, 915); await w.SG.scaricaGioco("asta");
@@ -162,12 +162,12 @@
       if (Object.keys(w.SG_FANTA_SQUADRE.squadre).indexOf("Torino") < 0) no("spento, le squadre non sono quelle di oggi");
       await tessera(w); if (!W.clicca(w, /Su questo telefono/, ".modo-grande")) no("manca il modo");
       if (!await W.aspetta(function () { return q(w, ".pp-regole .as-annata"); }, 15000)) no("niente fascia dell'anno");
-      var chip = qa(w, ".as-anni .modo-chip"); if (chip.length !== 12) no("le stagioni sono " + chip.length + " (attese 12)");
-      if (q(w, ".eu-regole") || /Europa/.test(w.document.body.textContent)) no("si vede la scelta nuova");
+      var chip = qa(w, ".as-anni .modo-chip"); if (chip.length !== 13) no("le voci sono " + chip.length + " (attese 13: 12 anni ed Europa)");
+      if (vis(q(w, ".eu-regole")) || /Nazionali/.test(w.document.body.textContent)) no("si vedono già le squadre, o le Nazionali");
       if (w.SG_FANTA_STAGIONI && w.SG_FANTA_STAGIONI[SL]) no("i dati del modo nuovo sono stati scaricati");
       if ([].some.call(w.document.querySelectorAll("script"), function (z) { return /superlega/.test(z.src || ""); })) no("è stato caricato un file del modo nuovo");
       var er = W.erroriTel(); if (er.length) no("errori: " + er.slice(0, 3).join(" | "));
-      return "spento (un profilo qualsiasi): 12 stagioni come prima, niente scelta nuova, niente dati in più, nessun aiuto per le prove";
+      return "un profilo qualsiasi: 12 stagioni ed «Europa», niente «Nazionali», niente dati in più, nessun aiuto per le prove";
     } finally { W.__superlega = true; chiudi(); }
   } });
 
@@ -452,7 +452,7 @@
       var C = await W.apriStanza(P, "Mini Asta Fantacalcio"), G = await W.apriTel("Giulia", { hash: "gioco=astafanta&stanza=" + C, x: 420 });
       [["Paky", 0], ["Giulia", 420]].forEach(function (z) { var f = document.getElementById("tel-" + z[0]); f.style.cssText = "position:absolute;top:0;left:" + z[1] + "px;border:0;width:412px;height:915px"; f.contentWindow.dispatchEvent(new Event("resize")); });
       if (!await W.aspetta(function () { return ((W.vmDi(C) || {}).giocatori || []).length === 2 && q(G, ".sf-sola .as-anni"); }, 20000)) no("Giulia non entra o non vede le regole");
-      if (!tutti && qa(G, ".as-anni .modo-chip").some(function (b) { return /Europa/.test(b.textContent); })) no("Giulia vede già «Europa»");
+      if (!tutti && qa(G, ".as-anni .modo-chip").some(function (b) { return /Nazionali/.test(b.textContent); })) no("Giulia vede le «Nazionali»");
       function uguali() { var a = celle(P), b = celle(G); return a.length === 20 && a.join() === b.join(); }
       async function insieme(che) { if (!await W.aspetta(uguali, 8000)) no(che + ": Paky ha " + celle(P).join(", ") + " · Giulia vede " + (celle(G).join(", ") || "niente")); if (qa(G, ".eu-regole .eu-x, .eu-regole .eu-ripesca").length) no(che + ": Giulia ha i tasti per cambiare"); if (vis(q(G, ".as-annata"))) no(che + ": Giulia vede ancora la fascia dell'anno"); }
       await europa(P); await insieme("Europa"); if (celle(G).join() !== TOP.join()) no("non le nostre 20"); x.push("toccando «Europa» Giulia vede subito le nostre 20, senza tasti");
@@ -479,12 +479,65 @@
         if (!await W.aspetta(function () { return ((W.vmDi(C) || {}).giocatori || []).length === 2 && q(G, ".sf-sola .as-anni"); }, 20000)) no("Giulia non vede le regole");
         var acceso = function (w) { return qa(w, ".as-anni .modo-chip.attiva").map(function (b) { return b.getAttribute("aria-label"); }).join("+"); };
         var prende = async function (nome) { qa(P, ".as-anni .modo-chip").filter(function (b) { return b.getAttribute("aria-label") === nome; })[0].click(); if (!await W.aspetta(function () { return acceso(P) === nome && acceso(G) === nome; }, 8000)) no((i ? "IL PAPPONE" : "Paky") + " sceglie «" + nome + "», Giulia vede «" + acceso(G) + "»"); if (!vis(q(G, ".as-annata")) || q(G, ".eu-cella")) no("Giulia non vede la fascia dell'anno"); };
-        await prende("Stagione 2018-19"); await prende("Oggi"); await prende("Stagione 2021-22"); if (qa(G, ".as-anni .modo-chip").length !== 12) no("Giulia vede " + qa(G, ".as-anni .modo-chip").length + " voci");
+        await prende("Stagione 2018-19"); await prende("Oggi"); await prende("Stagione 2021-22"); if (qa(G, ".as-anni .modo-chip").length !== 13 || /Nazionali/.test(G.document.body.textContent)) no("Giulia vede " + qa(G, ".as-anni .modo-chip").length + " voci");
         W.clicca(P, /Comincia/); if (!await W.aspetta(function () { return [P, G].every(function (w) { var b = q(w, ".st-stadio .as-stagione"); return b && /2021-22/.test(b.textContent); }); }, 40000)) no("all'asta non è la 2021-22 per tutti");
         x.push((i ? "IL PAPPONE" : "uno qualsiasi") + " ospita: l'anno scelto arriva a Giulia, si gioca quello");
         var er = W.erroriTel(); if (er.length) no("errori: " + er.slice(0, 3).join(" | "));
       }
       return x.join("; ");
+    } finally { W.__superlega = true; chiudi(); }
+  } });
+  // sl23 «Europa» come la gioca uno qualunque (31 dic 2026, aperta a tutti): due telefoni SENZA profilo, 412x915, coi tasti veri, dalle 20 nostre al podio;
+  //      gli stessi calciatori e gli stessi punti su tutti e due, i conti che tornano, nessun errore. Con le foto (sf-liste.js o window.__conFoto). 5 minuti a ×1.
+  COPIONE.aggiungi("sl23", { nome: "Grandi d'Europa come uno qualunque: online in 2 da ospiti senza profilo, dalle 20 nostre al podio", fai: async function (opz) {
+    var x = [], CF = !!W.__conFoto; W.__superlega = false;
+    async function fotoDi(t, n) { if (CF) await scattoDi(t, "p23-" + n); }
+    async function ospite(nome, o) { var w = await W.apriTel(nome, Object.assign({ profilo: false }, o)), g = await W.aspetta(function () { return q(w, ".bp-gioca") || q(w, ".tessera") || q(w, ".sf-sola"); }, 25000); if (g && g.classList.contains("bp-gioca")) { g.click(); await W.dorme(900); } var io = await W.aspetta(function () { return w.SGCuore.profiloAttivo(); }, 8000); if (!io || !io.ospite) no(nome + " non è da ospite"); return w; }
+    try {
+      chiudi(); var P = await ospite("Paky", { x: 0, pa: true }); await P.SG.scaricaGioco("asta"); await W.aspetta(function () { return vis(q(P, '.tessera[data-gioco="astafanta"]')); }, 25000);
+      var C = await W.apriStanza(P, "Mini Asta Fantacalcio"), G = await ospite("Giulia", { hash: "gioco=astafanta&stanza=" + C, x: 420 }), T = [["Paky", P, 0], ["Giulia", G, 420]];
+      T.forEach(function (z) { var f = document.getElementById("tel-" + z[0]); f.style.cssText = "position:absolute;top:0;left:" + z[2] + "px;border:0;width:412px;height:915px"; f.contentWindow.dispatchEvent(new Event("resize")); });
+      if (!await W.aspetta(function () { return ((W.vmDi(C) || {}).giocatori || []).length === 2 && q(G, ".sf-sola .as-anni"); }, 30000)) no("Giulia non entra o non vede le regole");
+      if (T.some(function (z) { return /Nazionali/.test(z[1].document.body.textContent); })) no("si vedono le Nazionali"); await fotoDi("Paky", "0-prima");
+      await europa(P); if (!await W.aspetta(function () { return celle(G).join() === TOP.join(); }, 15000)) no("Giulia non vede le nostre 20"); if (celle(P).join() !== TOP.join()) no("non sono le nostre 20"); await W.dorme(1500); await fotoDi("Paky", "1-ospita"); await fotoDi("Giulia", "1-entra");
+      W.clicca(P, /Comincia/); if (!await W.aspetta(function () { return (W.vmDi(C) || {}).fase && W.vmDi(C).fase !== "lobby"; }, 20000)) no("non comincia");
+      var fine = Date.now() + 420000, viste = {}, n = 0, fc = 0;
+      while ((W.vmDi(C) || {}).fase !== "fine") {
+        if (Date.now() > fine) no("l'asta non finisce: " + W.vmDi(C).fase); var v = W.vmDi(C), a = v.asta; await W.dorme(250);
+        if (/scambi|mercato/.test(v.fase)) { if (!viste.sc) { viste.sc = 1; await W.dorme(700); await fotoDi("Giulia", "3-scambi"); } if (!W.clicca(P, /Iniziamo/)) W.clicca(P, /Inizia la giornata|Si gioca/); T.forEach(function (z) { W.clicca(z[1], /^✓? ?(Pronto|Sono pronto|Va bene così)/); }); continue; }
+        if (v.fase !== "asta" || !a) continue; if (a.carta && !viste[a.nCarta]) { viste[a.nCarta] = a.carta; n++; if (TOP.indexOf(a.carta.squadra) < 0) no(a.carta.nome + " non è delle 20"); if (n === 2 || n === 5 || n === 8) { await W.dorme(1600); await fotoDi(n === 5 ? "Paky" : "Giulia", "2-asta" + n); } }
+        var ord = a.nCarta % 2 ? T : T.slice().reverse(), leader = !!a.leaderId;
+        ord.some(function (z) { var b = bott(z[1], ".st-piede .btn", leader ? /^Passo$/ : /Lo prendo a/); if (b && !b.disabled) { b.click(); return !leader; } return false; });
+      }
+      var vF = W.vmDi(C); x.push(n + " calciatori all'asta, tutti delle nostre 20");
+      var t0 = Date.now(), ult = 0, gradini = function (w) { return qa(w, ".st-gradini").length; };
+      while (!(gradini(P) && gradini(G))) {
+        if (Date.now() - t0 > 900000) no("il podio non arriva"); await W.dorme(300);
+        if (fc < 16 && Date.now() - ult > 9000) { ult = Date.now(); fc++; await fotoDi(fc % 2 ? "Giulia" : "Paky", "4-gio" + (fc < 10 ? "0" : "") + fc); }
+        T.forEach(function (z) { var w = z[1], p = bott(w, ".st-pag.on .st-pag-av", /Avanti/); if (p && !p.__t) { p.__t = 1; W.setTimeout(function () { p.click(); }, 4000); if (!viste["pg" + z[0]] ) { viste["pg" + z[0]] = 1; fotoDi(z[0], "5-pagelle"); } } });
+        if (fc >= 14) [P, G].forEach(function (w) { var b = q(w, ".st-bar-vel"); if (b && !b.classList.contains("on")) b.click(); });
+      }
+      await W.dorme(6000); await fotoDi("Paky", "6-podio"); await fotoDi("Giulia", "6-podio-g");
+      var cl = vF.classifica || (W.vmDi(C) || {}).classifica || []; W.__cl23 = cl; if (cl.length !== 2) no("in classifica sono " + cl.length);
+      T.forEach(function (z) { if (Object.keys(z[1].SG_FANTA_SQUADRE.squadre).sort().join() !== TOP.slice().sort().join()) no("su " + z[0] + " le squadre non sono le 20"); });
+      x.push("il podio arriva su tutti e due: " + cl.map(function (r) { return JSON.stringify(r).slice(0, opz && opz.lungo ? 3000 : 90); }).join(" / "));
+      var er = W.erroriTel(); if (er.length) no("errori: " + er.slice(0, 3).join(" | ")); return x.join("; ");
+    } finally { W.__superlega = true; chiudi(); }
+  } });
+  // sl24 Le Nazionali le ospita solo IL PAPPONE: chi entra vede la voce solo mentre si gioca lì, e non può averla da sé (31 dic 2026)
+  COPIONE.aggiungi("sl24", { nome: "«Nazionali»: chi entra da IL PAPPONE le vede solo mentre lui ospita lì", fai: async function () {
+    W.__superlega = false;
+    try {
+      chiudi(); var P = await W.apriTel("Pap", { x: 0, pa: true, profilo: { nome: "IL PAPPONE", uid: "finto-pappone" } }); await P.SG.scaricaGioco("asta"); await W.aspetta(function () { return vis(q(P, '.tessera[data-gioco="astafanta"]')); }, 25000);
+      var C = await W.apriStanza(P, "Mini Asta Fantacalcio"), G = await W.apriTel("Giulia", { hash: "gioco=astafanta&stanza=" + C, x: 420 });
+      if (!await W.aspetta(function () { return ((W.vmDi(C) || {}).giocatori || []).length === 2 && q(G, ".sf-sola .as-anni"); }, 20000)) no("Giulia non vede le regole");
+      var voci = function (w) { return qa(w, ".as-anni .as-parole .modo-chip").map(function (b) { return b.textContent.trim() + (b.classList.contains("attiva") ? "*" : ""); }).join(); };
+      var vai = async function (t, attesa, n) { qa(P, ".as-anni .as-parole .modo-chip").filter(function (b) { return b.textContent.trim() === t; })[0].click(); if (!await W.aspetta(function () { return voci(G) === attesa && celle(G).length === n; }, 20000)) no("IL PAPPONE sceglie " + t + ": Giulia vede «" + voci(G) + "» e " + celle(G).length + " squadre"); };
+      if (voci(P) !== "Oggi*,Europa,Nazionali" || voci(G) !== "Oggi*,Europa") no("all'inizio: " + voci(P) + " / " + voci(G));
+      await vai("Nazionali", "Oggi,Europa,Nazionali*", 20); if (celle(G).indexOf("Italia") < 0) no("non sono le nazionali"); await vai("Europa", "Oggi,Europa*", 20); if (celle(G).join() !== TOP.join()) no("non le nostre 20"); await vai("Nazionali", "Oggi,Europa,Nazionali*", 20);
+      qa(P, ".as-anni .as-parole .modo-chip")[0].click(); if (!await W.aspetta(function () { return voci(G) === "Oggi*,Europa" && vis(q(G, ".as-annata")); }, 8000)) no("tornati a Oggi, Giulia vede «" + voci(G) + "»");
+      await vai("Nazionali", "Oggi,Europa,Nazionali*", 20); W.clicca(P, /Comincia/); if (!await W.aspetta(function () { return [P, G].every(function (w) { return q(w, ".st-stadio") && w.SG_FANTA_SQUADRE && Object.keys(w.SG_FANTA_SQUADRE.squadre).indexOf("Italia") >= 0; }); }, 40000)) no("all'asta non giocano le nazionali");
+      var er = W.erroriTel(); if (er.length) no("errori: " + er.slice(0, 3).join(" | ")); return "Giulia vede la voce solo mentre lui ospita lì, e la partita è quella delle nazionali";
     } finally { W.__superlega = true; chiudi(); }
   } });
   // sl9 Le foto per i fogli (la griglia): le regole con le ✕, l'elenco aperto, la ricerca, dopo il cambio, il foglio, all'asta

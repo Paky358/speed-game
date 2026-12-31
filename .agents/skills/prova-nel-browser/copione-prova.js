@@ -5413,7 +5413,7 @@
     if (!await W.aspetta(function () { return membroSala(SP, "Giulia") && G.document.querySelector(".saletta-schermo") && codiceTestata(G) === SP; }, 10000)) no("Giulia non arriva nella Sala di Paky («" + T(G).slice(0, 80) + "»)");
     var vista = spia.stop();
     if (!vista) no("Giulia non ha letto «Lasci la partita di Tris?»");
-    if (!await W.aspetta(function () { return /Giulia è uscit/.test(W.testo(L)); }, 30000)) no("Luca non legge che Giulia è uscita («" + T(L).slice(0, 100) + "»)");
+    if (!await W.aspetta(function () { return /Giulia (è uscit|ha lasciat)/.test(W.testo(L)); }, 30000)) no("Luca non legge che Giulia è uscita («" + T(L).slice(0, 100) + "»)");
     if (membroSala(SL, "Giulia") && !await W.aspetta(function () { return !membroSala(SL, "Giulia"); }, 30000)) no("Giulia resta nella Sala di Luca");
     var e = W.erroriTel(); if (e.length) no("errori: " + e.slice(0, 3).join(" / "));
     return "Giulia nel Tris con Luca; Paky la chiama («🎮 sta giocando»); «" + vista + "» → Vai → Sala " + SP + "; Luca legge «Giulia è uscita»";

@@ -890,7 +890,7 @@
     var guardano = vm.guarda || [], guardo = guardano.some(function (p) { return p.id === cb.myId; });
     var extra = [];
     if (guardano.length) extra.push(t.el("p", { class: "modulo-nota", text: "👀 Guardano: " + guardano.map(function (p) { return p.id === cb.myId ? "tu" : p.nome; }).join(", ") }));
-    extra.push(t.el("p", { class: "modulo-nota", text: "😂 Si gioca da 2 a 10: più siete, più si ride." }));
+    extra.push(t.el("p", { class: "modulo-nota sl-doppione", text: "😂 Si gioca da 2 a 10: più siete, più si ride." }));
     t.lobby({ host: cb.sonoHost, codice: vm.codice, pronta: vm.pronta, min: MIN,
       vuoti: Math.max(0, MIN - vm.players.length),
       giocatori: vm.players.map(function (p, i) { return { id: p.id, nome: p.nome, omino: p.omino || null, host: vm.tiene ? p.id === vm.tiene : i === 0, tu: p.id === cb.myId }; }),

@@ -121,7 +121,7 @@
     var G = await W.apriTel("Giulia", { hash: "gioco=ruota&stanza=" + C, x: 185, prima: A.botFinti });
     if (!await W.aspetta(function () { return (A.vm(C).giocatori || []).length === 2 && A.dentro(G); }, 8000)) no("Giulia non entra");
     var liv = A.vm(C).difficolta || "medio", B = attesi(P, 1, liv, ["Paky", "Giulia"]), spia = spiaCasuale(G, nomi(B).concat(["Rosa", "Peppe", "Gina", "Bot"]));
-    var piu = function () { return [].find.call(P.document.querySelectorAll(".ru-bot-riga button"), function (b) { return b.textContent === "+"; }); };
+    var piu = function () { return P.document.querySelector(".sf-piu"); };   // (31 dic 2026: il «+» della fila)
     if (!piu()) no("l'host non ha il «+» dei bot");
     piu().click();
     var botVm = function () { return (A.vm(C).giocatori || []).filter(function (p) { return p.bot; }); };
@@ -129,7 +129,8 @@
     if (botVm()[0].nome !== B[0].nome) no("il bot è " + botVm()[0].nome + " invece di " + B[0].nome);
     if (!await W.aspetta(function () { return A.avatarDi(G, B[0].nome); }, 5000)) no("Giulia non vede " + B[0].nome + " in saletta");
     await W.dorme(400);
-    if (A.avatarDi(G, B[0].nome).innerHTML.replace(/om[0-9a-z]+_/g, "") !== A.avatarDi(P, B[0].nome).innerHTML.replace(/om[0-9a-z]+_/g, "")) no(B[0].nome + " ha un avatar diverso sui due telefoni");
+    var pulito = function (w) { return A.avatarDi(w, B[0].nome).innerHTML.replace(/ id="[^"]*"/g, "").replace(/url\([^)]*#[^)]*\)/g, "url()").replace(/href="#[^"]*"/g, ""); }, pG = pulito(G), pP = pulito(P);   // (i codici interni dei disegni cambiano da telefono a telefono)
+    if (pG !== pP) { for (var k = 0; pG[k] === pP[k]; k++); no(B[0].nome + " ha un avatar diverso sui due telefoni: «" + pG.substr(Math.max(0, k - 40), 100) + "» / «" + pP.substr(Math.max(0, k - 40), 100) + "»"); }
     if (spia.n) no("Giulia inventa l'avatar di " + spia.chi.join(", "));
     // la bravura cambia in saletta: il bot diventa quello del nuovo livello
     var altro = liv === "difficile" ? "facile" : "difficile", B2 = attesi(P, 1, altro, ["Paky", "Giulia"]);

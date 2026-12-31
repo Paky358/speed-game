@@ -5078,6 +5078,8 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .saletta-schermo .sl-invito .sl-cambia[hidden]{ display:none; }
 .saletta-schermo.con-cambia .sl-invito .sl-link{ min-width:0; flex:1 1 auto; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .pp.saletta-schermo.con-cambia .sl-link{ width:auto; }
+/* (31 dic 2026: «Invita gli …» usciva tagliata) accanto a «Cambia gioco», sul telefono, il tasto dice solo «Invita»: intero su ogni telefono */
+@media (max-width:480px){ .saletta-schermo.con-cambia .sl-invito .sl-lg{ display:none; } }
 @media (max-width:380px){ .saletta-schermo .sl-invito .sl-cambia{ padding-left:11px; padding-right:11px; font-size:.9rem; }
   .saletta-schermo.con-cambia .sl-invito .sl-link{ padding-left:10px; padding-right:10px; font-size:.9rem; } }
 /* 📅 (27 dic 2026) la stagione della Mini Asta: gli anni come numeri su due righe, sotto la fascia con tre campioni di quell'anno (asta.js, ANNATE).

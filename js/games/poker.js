@@ -970,10 +970,10 @@
         if (M.stato === "attesa" && H.fase === "gioco") prossimaMano(); else bd();
       },
       onBonus: function (nuovo, piu) { var b = piu || 0; fuori += b; salvato += b; bd(); },   // monete della ruota del giorno: già aggiunte al profilo
-      onBot: function (piu) {
+      onBot: function (piu, quale) {
         if (H.fase !== "lobby") return;
         if (piu && seduti().length < MAX[M.variante]) aggiungiBot();
-        else if (!piu) { var ult = seduti().filter(function (p) { return p.bot; }).pop(); if (ult) { M.giocatori.splice(M.giocatori.indexOf(ult), 1); if (M.dealer >= M.giocatori.length) M.dealer = -1; delete H.omini[ult.id]; } }   // (in saletta: via del tutto, così il "+" lo rimette)
+        else if (!piu) { var ult = seduti().filter(function (p) { return p.bot && (quale == null || p.id === quale); }).pop(); if (ult) { M.giocatori.splice(M.giocatori.indexOf(ult), 1); if (M.dealer >= M.giocatori.length) M.dealer = -1; delete H.omini[ult.id]; } }   // (in saletta: via del tutto, così il "+" lo rimette)
         bd();
       },
       onComincia: function () {
@@ -1272,14 +1272,14 @@
   function lobby(t, vm, cb) {
     stile();   // (gli stili dei pezzi della saletta: la riga «Bot al tavolo» − + e il box delle fiches si dispongono giusti fin dalla prima volta)
     var el = t.el, extra = [], umani = vm.players.filter(function (p) { return !p.bot; }).length;
-    if (vm.torneo) extra.push(el("p", { class: "modulo-nota", text: vm.torneo
+    if (vm.torneo) extra.push(el("p", { class: "modulo-nota sl-doppione", text: vm.torneo
       ? "🏆 Torneo della serata · " + NOME_VAR[vm.variante] + ": tutti partono con " + fmtN(vm.torneo.fiches) + " fiches finte, i bui salgono ogni " + vm.torneo.ogni + " mani e chi resta senza fiches esce." +
         (vm.torneo.bomba ? " 💣 Una mano ogni " + vm.torneo.bomba + " è una Mano bomba." : "") + " Le Speed Coins non si toccano."
       : NOME_VAR[vm.variante] + " · da 2 a " + MAX[vm.variante] + " giocatori. Ognuno si siede con le sue Speed Coins, che al tavolo diventano fiches (al massimo " + fmtN(BUYIN) + ")." }));
     if (vm.players.length > MAX[vm.variante]) extra.push(el("p", { class: "modulo-nota pk-ambra", text: "Siete troppi per questa variante: togli qualche Bot." }));
     if (cb.sonoHost) {
       var nb = vm.players.length - umani;
-      extra.push(el("div", { class: "pk-bot-riga" }, [
+      extra.push(el("div", { class: "pk-bot-riga sl-doppione" }, [
         el("span", { text: "🤖 Bot al tavolo: " + nb }),
         el("button", { class: "btn btn-fantasma btn-piccolo", text: "−", disabled: nb ? null : "disabled", onclick: function () { cb.onBot(false); } }),
         el("button", { class: "btn btn-fantasma btn-piccolo", text: "+", disabled: vm.players.length < MAX[vm.variante] ? null : "disabled", onclick: function () { cb.onBot(true); } }) ]));
@@ -1288,7 +1288,7 @@
       if (senza.length) extra.push(el("p", { class: "modulo-nota pk-ambra", text: "Senza fiches: " + senza.join(", ") + ". Non giocano finché non si siedono con delle monete." }));
     }
     var io = null; vm.players.forEach(function (p) { if (p.id === cb.myId) io = p; });
-    if (io && !vm.torneo) extra.push(fichesBox(t, cb, io, true));   // (nel torneo le fiches sono uguali per tutti: lo dice già la riga sopra)
+    if (io && !vm.torneo) extra.push(fichesBox(t, cb, io, true));   // (nel torneo le fiches sono uguali per tutti: lo dicono già le regole)
     else if (!io && (vm.guardano || []).indexOf(cb.myId) >= 0) extra.push(boxPieno(t, cb, vm));
     t.lobby({ host: cb.sonoHost, codice: vm.codice, pronta: vm.pronta, min: MIN, puoiDaSolo: vm.players.length >= MIN,
       spettatore: cb.guarda ? "👀 Guardi soltanto" : false,   // (chi guarda col link: non si siede)
@@ -1297,6 +1297,7 @@
       giocatori: vm.players.map(function (p) {
         return { id: p.id, nome: p.nome, omino: (cb.omini() || {})[p.id] || (p.bot && window.SGOmino ? SGOmino.casuale(p.nome) : null), host: p.id === (vm.hostId || "host"), tu: p.id === cb.myId, bot: p.bot };
       }),
+      bot: cb.sonoHost ? { piu: function () { cb.onBot(true); }, via: function (id) { cb.onBot(false, id); }, pieno: vm.players.length >= MAX[vm.variante] } : null,   // (il «+» della fila dei gettoni)
       extra: extra, attesa: "Aspetta che l'host cominci: si gioca a " + NOME_VAR[vm.variante] + "! 🃏", onComincia: cb.onComincia, onEsci: cb.onEsci });
   }
   // chi è entrato a tavolo pieno: guarda, e si siede appena si libera un posto

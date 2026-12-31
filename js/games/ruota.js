@@ -1942,10 +1942,10 @@
       omini: function () { return H.omini; },
       onAzione: function (a, x) { azione(IO, a, x); },
       onComincia: comincia,
-      onBot: function (piu) {
+      onBot: function (piu, quale) {
         if (H.fase !== "lobby") return;
         if (piu && posti.length + mancano() < MAX) { aggiungiBot(); if (rete) rete.inviaVeloce({ t: "omini", omini: H.omini }); }   // (prima l'avatar, poi la foto)
-        else if (!piu) { for (var i = posti.length - 1; i > 0; i--) if (posti[i].bot) { delete H.omini[posti[i].id]; posti.splice(i, 1); break; } }
+        else if (!piu) { for (var i = posti.length - 1; i > 0; i--) if (posti[i].bot && (quale == null || posti[i].id === quale)) { delete H.omini[posti[i].id]; posti.splice(i, 1); break; } }
         bd();
       },
       onNuova: function () {
@@ -2223,11 +2223,11 @@
   }
   function lobby(t, vm, cb) {
     var el = t.el, sp = nomiRound(vm.regole);
-    var extra = [el("p", { class: "modulo-nota", text: "Da 2 a 4 alla ruota · " + "dopo ogni manche scegliete se continuare" + (sp ? " · round speciali " + sp : "") + (vm.regole && vm.regole.frasi === "nostre" ? " · ✍️ anche le vostre frasi" : "") + "." })];
+    var extra = [el("p", { class: "modulo-nota sl-doppione", text: "Da 2 a 4 alla ruota · " + "dopo ogni manche scegliete se continuare" + (sp ? " · round speciali " + sp : "") + (vm.regole && vm.regole.frasi === "nostre" ? " · ✍️ anche le vostre frasi" : "") + "." })];
     var dentro = vm.giocatori.some(function (p) { return p.id === cb.myId; });
     if (cb.sonoHost) {
       var nb = vm.giocatori.filter(function (p) { return p.bot; }).length;
-      extra.push(el("div", { class: "ru-bot-riga" }, [
+      extra.push(el("div", { class: "ru-bot-riga sl-doppione" }, [
         el("span", { text: "🤖 Bot alla ruota: " + nb }),
         el("button", { class: "btn btn-fantasma btn-piccolo", text: "−", disabled: nb ? null : "disabled", onclick: function () { cb.onBot(false); } }),
         el("button", { class: "btn btn-fantasma btn-piccolo", text: "+", disabled: vm.giocatori.length < MAX && vm.piuBot !== false ? null : "disabled", onclick: function () { cb.onBot(true); } }) ]));
@@ -2237,6 +2237,7 @@
     if (vm.guarda && vm.guarda.length) extra.push(el("p", { class: "modulo-nota", text: "👀 Guardano: " + vm.guarda.map(function (g) { return g.id === cb.myId ? "tu" : g.nome; }).join(", ") }));
     var s = t.lobby({ host: cb.sonoHost, codice: vm.codice, pronta: vm.pronta, min: 2, puoiDaSolo: vm.giocatori.length >= 2, vuoti: Math.max(0, 2 - vm.giocatori.length),
       giocatori: vm.giocatori.map(function (p, i) { return { id: p.id, nome: p.nome, omino: (cb.omini() || {})[p.id] || (p.bot && window.SGOmino ? SGOmino.casuale(p.nome) : null), host: i === 0, tu: p.id === cb.myId, bot: p.bot }; }),
+      bot: cb.sonoHost ? { piu: function () { cb.onBot(true); }, via: function (id) { cb.onBot(false, id); }, pieno: !(vm.giocatori.length < MAX && vm.piuBot !== false) } : null,   // (il «+» della fila dei gettoni)
       extra: extra, attesa: cb.guarda ? "Guardi la partita: si gira la ruota tra poco! 🎡" : cb.sonoHost || dentro ? "Aspetta che l'host cominci: si gira la ruota! 🎡" :
         guardo ? "Questa partita la guardi: si gira la ruota tra poco! 👀" : piena ? "Quando comincia, guarderai la partita. 👀" : "Un attimo: ti metto alla ruota…",
       // "Sei dentro!" e "Sto entrando…" li scrive il core; la ruota piena (4 posti) la sa solo il gioco
