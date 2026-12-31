@@ -241,6 +241,7 @@
     if (d.avv) { d.avv = d.avv.filter(function (x) { return x !== id; }); if (!d.avv.length) { d.avv = null; d.sel = []; } }
     if (d.conta) delete d.conta[id];
     if (d.cb) delete d.cb.c[id];
+    if (d.mz) d.mz.sel = d.mz.sel.filter(function (x) { return x !== id; });
     if (d.nr && d.nr.voci.indexOf(id) >= 0 && (!d.fermo || d.nr.voci[d.nr.v] === id)) { d.nr = null; d.fermo = false; }   // (🏷️ 🐙 la ruota si rigira senza di lui)
     if (d.lati) delete d.lati[id];
     if (d.te && d.te.voci.indexOf(id) >= 0) d.te = null;   // (🍎 la ruota sceglie di nuovo; i tiri fatti restano)
@@ -261,9 +262,23 @@
     if (S.cas) S.cas.rev++;
     return true;
   }
+  function mazzoScelti(c) { return c && c.d.mz && !c.d.mz.fine ? c.d.mz.sel.length : 0; }
   function carteBasse(c) {   // chi ha la carta più bassa (a pari valore tutti)
     var C = c.d.cb.c, ids = Object.keys(C).filter(pById), m = Math.min.apply(null, ids.map(function (id) { return +C[id].slice(1); }));
     return ids.filter(function (id) { return +C[id].slice(1) === m; });
+  }
+  // 🥃 le sfide di cui il gioco sa già chi beve (31 dic 2026): se nessuno tocca il tasto, gli shottini li segna «Avanti»
+  function noto(c, s) {
+    if (s.tipo === "casa") return { chi: "tutti", n: s.tutti || 1 };
+    if (s.tipo === "retegui") return { chi: "io", n: s.shot };
+    if ((s.tipo !== "voto" && s.tipo !== "democrazia") || !c.d.svelato || !c.d.voti) return null;
+    var V = c.d.voti, per = {}; Object.keys(V).forEach(function (k) { if (V[k] != null) (per[V[k]] || (per[V[k]] = [])).push(k); });
+    if (s.tipo === "democrazia") {
+      var a = per[1] || [], b = per[2] || []; if (a.length === b.length) return a.length ? { chi: "tutti", n: 1, pari: true } : null;
+      var m = a.length < b.length ? a : b; return m.length ? { chi: m, n: 1 } : null;
+    }
+    var ids = Object.keys(per).sort(function (x, y) { return per[y].length - per[x].length; });
+    return ids.length ? { chi: ids.filter(function (id) { return per[id].length === per[ids[0]].length; }), n: 1 } : null;
   }
   function tiraDado() { var v = 1 + caso(6); S.dado = { v: v, k: ++S.k }; return v; }
 
@@ -326,7 +341,7 @@
         var poi = S.cam.poi, chiCam = pById(S.cam.id) || p; S.cam = null;
         dopoCammino(chiCam, poi);
         break;
-      case "beve": beve(a.id, a.n); break;
+      case "beve": beve(a.id, a.n); if (c && !a.grezzo) c.d.pre = 1; break;
       case "conta":   // 🍻 un tocco sul nome nella casella: +1 (col compagno di bevute), o −: toglie proprio quella riga
         if (!c || !pById(a.id)) return;
         var cnt = c.d.conta || (c.d.conta = {}), mie = cnt[a.id] || (cnt[a.id] = []);
@@ -334,20 +349,22 @@
         else { var rr = mie.pop(); if (!rr) return; beviRiga(rr.map(function (x) { return [x[0], -x[1], 1]; })); }
         c.rev++;
         break;
-      case "preset": beviRiga(chiDi(a.chi).map(function (id) { return [id, a.n]; })); break;
+      case "preset": beviRiga(chiDi(a.chi).map(function (id) { return [id, a.n]; })); if (c) c.d.pre = 1; break;
       case "annulla":
         var r = S.log.pop(); if (!r) return;
         r.forEach(function (x) { var q = pById(x[0]); if (q) q.shot = Math.max(0, q.shot - x[1]); });
         if (c && c.d.conta) { var rj = JSON.stringify(r); Object.keys(c.d.conta).forEach(function (id) { var L = c.d.conta[id]; if (L.length && JSON.stringify(L[L.length - 1]) === rj) { L.pop(); c.rev++; } }); }   // (annullato un tocco della casella: il nome si spegne)
         if (c && c.d.rr && c.d.rr.dati.length && JSON.stringify(c.d.rr.dati[c.d.rr.dati.length - 1]) === JSON.stringify(r)) { c.d.rr.dati.pop(); c.rev++; }   // (🔫 torna tra quelli da dare)
+        if (c && c.d.mz && c.d.mz.fine && S.log.length === c.d.mz.log - 1) { c.d.mz.fine = false; c.rev++; }   // (🃏 il mazzo vero: si riscelgono i nomi)
         S.ultimo = { k: ++S.k, r: r.map(function (x) { return [x[0], -x[1]]; }) };
         break;
       case "avanti":
-        if (S.fase !== "casella" || (c && c.d.cb && !c.d.cb.fine) || (c && c.d.rr && (c.d.rr.attesa || daDare(c)))) return;   // (🔫 il tamburo gira, o ci sono shottini da dare)
+        if (S.fase !== "casella" || (c && c.d.cb && !c.d.cb.fine) || (c && c.d.rr && (c.d.rr.attesa || daDare(c))) || mazzoScelti(c)) return;   // (🔫 il tamburo gira, o ci sono shottini da dare; 🃏 nomi scelti e non confermati)
+        var nt = c && !c.d.pre && !c.d.ritiro ? noto(c, sf.s) : null; if (nt) beviRiga(chiDi(nt.chi).map(function (id) { return [id, nt.n]; }));
         fineTurno();
         break;
       case "jolly":   // 🃏 il toty-jolly: la sfida la fa un altro
-        if (!c || c.chi !== c.da || !(p.jolly > 0) || !pById(a.id) || a.id === p.id || c.d.te || c.d.rr || c.d.nr || c.d.cb) return;
+        if (!c || c.chi !== c.da || !(p.jolly > 0) || !pById(a.id) || a.id === p.id || c.d.te || c.d.rr || c.d.nr || c.d.cb || c.d.mz) return;
         p.jolly--; segno(sf, c.chi, true); c.chi = a.id; segno(sf, c.chi); c.rev++;
         break;
       case "set":   // una scelta senza niente a caso (argomento, avversari, «svela»…)
@@ -474,8 +491,22 @@
         var xt = pById(a.id) && penDi(pById(a.id), "tentacolo"); if (!xt || (a.chi !== a.id && a.chi !== xt.con)) return;
         beve(a.chi, 1); break;
       // 🃏 Carta più bassa (28 dic 2026): una carta napoletana a testa, si girano una alla volta; gli shottini solo quando sono girate tutte
+      // (31 dic 2026, il proprietario: «voglio che venga chiesto se la carta bassa la sorteggia il computer o se hai un mazzo di carte
+      // napoletane e selezioni tu chi bere»): col mazzo vero si toccano i nomi (anche più di uno, a pari) e si conferma: d.mz = { sel, fine, log }
+      case "carteMazzo":
+        if (!c || sf.s.tipo !== "cartabassa" || c.d.cb || (c.d.mz && c.d.mz.fine)) return;
+        c.d.mz = a.no ? null : { sel: [], fine: false }; if (!a.no) S.carteModo = "mazzo"; c.rev++;
+        break;
+      case "mazzoNome":
+        if (!c || !c.d.mz || c.d.mz.fine || !pById(a.id)) return;
+        var qm = c.d.mz.sel.indexOf(a.id); if (qm >= 0) c.d.mz.sel.splice(qm, 1); else c.d.mz.sel.push(a.id); c.rev++;
+        break;
+      case "mazzoFatto":
+        if (!mazzoScelti(c)) return;
+        beviRiga(c.d.mz.sel.map(function (id) { return [id, sf.s.shot || 1]; })); c.d.mz.fine = true; c.d.mz.log = S.log.length; c.rev++;
+        break;
       case "carteDai":
-        if (!c || c.d.cb) return;
+        if (!c || c.d.cb || c.d.mz) return; S.carteModo = "pc";
         var mz = []; ["B", "C", "D", "S"].forEach(function (sm) { for (var j = 1; j <= 10; j++) mz.push(sm + j); }); mz = mescola(mz);
         c.d.cb = { k: ++S.k, c: {} }; S.players.forEach(function (q, j) { c.d.cb.c[q.id] = mz[j]; }); c.rev++;
         break;
@@ -730,7 +761,7 @@
   function esitoTv() {
     if (!UI || giraRuota() || RIME_IN) return null;
     var z = UI.velo.classList.contains("su") ? UI.velo : S.fase === "casella" ? UI.carta : null; if (!z || S.fase === "fine") return null;
-    var n = z.querySelector(".tabellone-velo-box > .tabellone-grande, .tabellone-dopo-ruota .tabellone-grande, .tabellone-tamb-l .tabellone-grande, .tabellone-napoli + .tabellone-grande");
+    var n = z.querySelector(".tabellone-velo-box > .tabellone-grande, .tabellone-dopo-ruota .tabellone-grande, .tabellone-tamb-l .tabellone-grande, .tabellone-napoli + .tabellone-grande, .tabellone-mazzo-fatto");
     return n && n.textContent && n.textContent !== "…" ? n.textContent : null;
   }
   function mandaTasti(forza) {
@@ -969,6 +1000,10 @@
     if (G && G.svg) d.innerHTML = G.svg(g, { quadrato: true, px: px }); else d.textContent = g.e || "🙂";
     return d;
   }
+  // 🥃 il bicchierino degli shottini, disegnato (31 dic 2026: quello di Windows 11 sembra una cornice con una foto e nessuno lo leggeva)
+  function bicchierino() {
+    return el("i", { class: "tabellone-bicch", html: '<svg viewBox="0 0 20 24" aria-hidden="true"><path d="M4 9.5h12l-1.3 10.2a1.6 1.6 0 0 1-1.6 1.4H6.9a1.6 1.6 0 0 1-1.6-1.4z" fill="#ffb02e"/><path d="M4 9.5h12l-.3 2.3H4.300z" fill="#ffe08a"/><path d="M2 2.500h16l-2.200 17.600a2.200 2.200 0 0 1-2.200 1.900H6.400a2.200 2.200 0 0 1-2.200-1.900z" fill="rgba(255,255,255,.14)" stroke="#fff" stroke-width="1.900" stroke-linejoin="round"/></svg>' });
+  }
   function nome(id) { var p = pById(id) || (S.usciti || []).filter(function (x) { return x.id === id; })[0]; return p ? p.nome : "?"; }   // (chi se n'è andato: nelle scritte resta il nome)
   function sul(n) { return S.players.filter(function (p) { return p.pos === n; }); }
 
@@ -1110,14 +1145,14 @@
       var r = UI.righe[p.id];
       if (!r) {
         r = UI.righe[p.id] = { box: el("button", { class: "tabellone-riga", onclick: function () { menuGiocatore(p.id, r.box); } }), nome: el("span", { class: "tabellone-nome" }),
-          segni: el("span", { class: "tabellone-segni" }), shot: el("span", { class: "tabellone-shot" }), cas: el("span", { class: "tabellone-pos" }), kS: null };
+          segni: el("span", { class: "tabellone-segni" }), shot: el("span", { class: "tabellone-shot", title: "Shottini bevuti" }), shotN: el("b"), cas: el("span", { class: "tabellone-pos" }), kS: null };
         r.disco = disco(p.gt, 34); r.box.appendChild(r.disco);
         r.box.appendChild(el("span", { class: "tabellone-nomi" }, [r.nome, r.segni]));
-        r.box.appendChild(r.cas); r.box.appendChild(r.shot);
+        r.shot.appendChild(bicchierino()); r.shot.appendChild(r.shotN); r.box.appendChild(r.cas); r.box.appendChild(r.shot);
         UI.lista.appendChild(r.box);
       }
       testo(r.nome, p.nome + (legato(p.id) ? " 📱" : ""));
-      testo(r.shot, "🥃 " + fmtN(p.shot));
+      testo(r.shotN, fmtN(p.shot));
       var vp = S.fase === "cammina" && S.cam && S.cam.id === p.id ? (UI.cammina && UI.cammina.id === p.id ? UI.cammina.ora : S.cam.da) : p.pos;   // (mentre cammina: dove è adesso, non dove arriva)
       testo(r.cas, vp >= passi() ? "🏁" : polpo() ? (giri() > 1 && vp > LB + LC && vp <= LB + LC * 2 ? "2° giro · " : "") + vp + "/" + passi() : vp === 0 ? "VIA" : "n° " + vp);
       // i segni: si cliccano (T-Rex, terza persona, lingua: ha sbagliato; fantasma: chi ha parlato)
@@ -1358,7 +1393,7 @@
     ]);
     box.appendChild(testa);
     var corpo = el("div", { class: "tabellone-c-corpo" });
-    var conRuota = (c.d.gs || c.d.giro || c.d.gl || (c.d.te && !c.d.tiri) || c.d.rr || c.d.nr || c.d.cb) && !c.d.ritiro;   // (c'è una ruota: la regola è già letta, si fa più piccola e la ruota ci sta tutta)
+    var conRuota = (c.d.gs || c.d.giro || c.d.gl || (c.d.te && !c.d.tiri) || c.d.rr || c.d.nr || c.d.cb || c.d.mz) && !c.d.ritiro;   // (c'è una ruota: la regola è già letta, si fa più piccola e la ruota ci sta tutta)
     if (!c.d.ritiro) corpo.appendChild(el("p", { class: "tabellone-c-testo" + (s.testo.length > 330 ? " lungo" : "") + (conRuota ? " con-ruota" : ""), text: s.testo }));
     // 📱 sul telefono la regola sta in 4 righe (con la ruota sparisce): 📖 la apre tutta sopra la carta, un tocco la chiude
     box.classList.toggle("con-ruota", s.tipo === "ruota" || s.tipo === "serenata" || !!c.d.gl || s.tipo === "tell" || s.tipo === "roulette" || !!c.d.nr);
@@ -1376,7 +1411,7 @@
     var preset = [];
     widget(w, c, s, chi, preset);
     // il toty-jolly: chi ce l'ha può passare la sfida a un altro
-    if (c.chi === c.da && da.jolly > 0 && !c.d.te && !c.d.rr && !c.d.nr && !c.d.cb && !c.d.ritiro && !c.d.esito) {
+    if (c.chi === c.da && da.jolly > 0 && !c.d.te && !c.d.rr && !c.d.nr && !c.d.cb && !c.d.mz && !c.d.ritiro && !c.d.esito) {
       var jb = el("button", { class: "tabellone-pill", text: "🃏 Usa il toty-jolly: la fa un altro", onclick: function () {
         svuota(w); w.appendChild(el("p", { class: "tabellone-c-nota", text: "Chi fa la sfida al posto di " + da.nome + "?" }));
         w.appendChild(nomiBottoni(S.players.filter(function (p) { return p.id !== da.id; }), function (p) { fai({ t: "jolly", id: p.id }); }));
@@ -1411,6 +1446,7 @@
   function riga(figli) { return el("div", { class: "tabellone-riga-t" }, figli); }
   function nota(tx) { return el("p", { class: "tabellone-c-nota", text: tx }); }
   function grande(tx, cls) { return el("div", { class: "tabellone-grande" + (cls ? " " + cls : ""), text: tx }); }
+  function notaNoto() { return nota("🍻 Se non li segnate voi, gli shottini li segna il gioco andando avanti."); }
   function esitoFatto(c) { return c.d.esito ? nota(c.d.esito) : null; }
   // tieni premuto per vedere (le cose segrete del passo 1: uno alla volta, gli altri non guardano)
   function segreto(etichetta, valore) {
@@ -1443,10 +1479,10 @@
     }
     switch (s.tipo) {
       case "casa":
-        preset.push({ t: "🏠 Bevono tutti", chi: "tutti", n: s.tutti || 1, forte: true });
+        preset.push({ t: "🏠 Bevono tutti", chi: "tutti", n: s.tutti || 1, forte: true }); add(notaNoto());
         break;
       case "retegui":
-        preset.push({ t: "⚽ " + chi.nome + " beve " + s.shot, chi: "io", n: s.shot, forte: true });
+        preset.push({ t: "⚽ " + chi.nome + " beve " + s.shot, chi: "io", n: s.shot, forte: true }); add(notaNoto());
         break;
       case "toty":
         if (!d.preso) add(tasto("🃏 Prendi il toty-jolly e bevi " + (s.shot || 1), function () { fai({ t: "toty" }); }, "forte"));
@@ -1810,14 +1846,15 @@
       var a = conti[1] || 0, b = conti[2] || 0, chiA = [], chiB = [];
       Object.keys(d.voti).forEach(function (k) { if (d.voti[k] === 1) chiA.push(k); if (d.voti[k] === 2) chiB.push(k); });
       add(riga([grande(d.tema[1] + ": " + a, a < b ? "poco" : ""), grande(d.tema[2] + ": " + b, b < a ? "poco" : "")]));
-      if (a === b) preset.push({ t: "⚖️ Pareggio: bevono tutti", chi: "tutti", n: 1, forte: true });
-      else { var minor = a < b ? chiA : chiB; add(nota("Minoranza: " + (minor.map(nome).join(", ") || "nessuno"))); if (minor.length) preset.push({ t: "🍻 Beve la minoranza", chi: minor, n: 1, forte: true }); }
+      var nd = noto(c, s);
+      if (a !== b) add(nota("Minoranza: " + ((a < b ? chiA : chiB).map(nome).join(", ") || "nessuno")));
+      if (nd) { preset.push({ t: nd.pari ? "⚖️ Pareggio: bevono tutti" : "🍻 Beve la minoranza", chi: nd.chi, n: 1, forte: true }); add(notaNoto()); }
     } else {
       var ord = Object.keys(conti).sort(function (x, y) { return conti[y] - conti[x]; });
       var gl = el("div", { class: "tabellone-voti" });
       ord.forEach(function (id) { gl.appendChild(el("div", { class: "tabellone-voto" }, [disco(pById(id).gt, 30), el("b", { text: nome(id) }), el("span", { text: conti[id] + (conti[id] === 1 ? " voto" : " voti") })])); });
       add(gl);
-      if (ord.length) { var max = conti[ord[0]], top = ord.filter(function (id) { return conti[id] === max; }); preset.push({ t: "🍻 Beve " + top.map(nome).join(" e "), chi: top, n: 1, forte: true }); }
+      var nv = noto(c, s); if (nv) { preset.push({ t: "🍻 " + (nv.chi.length > 1 ? "Bevono " : "Beve ") + nv.chi.map(nome).join(" e "), chi: nv.chi, n: 1, forte: true }); add(notaNoto()); }
     }
   }
 
@@ -1834,7 +1871,7 @@
     S.players.forEach(function (p) {
       var n = el("span", { class: "tabellone-tn", text: fmtN(p.shot) });
       var meno = el("span", { class: "tabellone-meno", role: "button", "aria-label": "Togli uno shottino a " + p.nome, text: "−", onclick: function (e) { e.stopPropagation(); fai({ t: "beve", id: p.id, n: -1 }); } });
-      var b = el("button", { class: "tabellone-tes" + (p.id === c.chi ? " io" : ""), onclick: function () { fai({ t: "beve", id: p.id, n: 1 }); } }, [disco(p.gt, 30), el("span", { class: "tabellone-tnome", text: p.nome }), el("span", { class: "tabellone-tpiu" }, [el("small", { text: "🥃" }), n]), meno]);
+      var b = el("button", { class: "tabellone-tes" + (p.id === c.chi ? " io" : ""), onclick: function () { fai({ t: "beve", id: p.id, n: 1 }); } }, [disco(p.gt, 30), el("span", { class: "tabellone-tnome", text: p.nome }), el("span", { class: "tabellone-tpiu" }, [bicchierino(), n]), meno]);
       UI.tessere[p.id] = { b: b, n: n };
       gr.appendChild(b);
     });
@@ -1843,6 +1880,7 @@
     var fine = pById(c.da).pos >= passi(), fermoRR = (c.d.rr && (c.d.rr.attesa || daDare(c))) || (c.d.cb && !c.d.cb.fine);
     var av = c.d.poi ? el("button", { class: "btn btn-primario tabellone-avanti", text: "▶ La sfida della casella " + io.pos, onclick: function () { fai({ t: "vaiSfida" }); } })
       : el("button", { class: "btn btn-primario tabellone-avanti", text: c.d.ritiro ? "Passa il turno ▶" : fine ? "🏁 Fine partita ▶" : "Avanti ▶", onclick: function () { fai({ t: "avanti" }); } });
+    if (mazzoScelti(c)) av = el("button", { class: "btn btn-primario tabellone-avanti", text: "✅ " + (mazzoScelti(c) > 1 ? "Bevono" : "Beve") + " " + (mazzoScelti(c) > 2 ? "in " + mazzoScelti(c) : c.d.mz.sel.map(nome).join(" e ")), onclick: function () { fai({ t: "mazzoFatto" }); } });   // (🃏 mazzo vero: qui si conferma, poi torna «Avanti»)
     if (fermoRR) av.disabled = true;
     if (solo) { UI.tessere = {}; return el("div", { class: "tabellone-striscia" }, [el("div", { class: "tabellone-piede" }, [UI.annulla2, el("span", { class: "tabellone-suggerimento", text: s.tipo === "rima" ? "Toccate «Fatto male» o «Si rifiuta», poi il nome" : s.tipo === "tell" ? "Dentro o fuori: lo shottino è già segnato" : s.tipo === "roulette" || s.tipo === "cartabassa" || s.tipo === "daltony" ? "Gli shottini li segna il gioco" : s.tipo === "leftright" ? "Un tocco sul nome: cambia lato" : s.bevono ? "Un tocco sul nome: lo shottino è segnato" : s.tipo === "tieni" ? "Si usa una volta sola, sulla sfida di un altro" : s.pen === "mano" ? "Si clicca la ✋🏼 sotto il nome ogni volta che la usa" : "Il segno resta sotto il nome: si clicca quando sbaglia" }), av])]); }
     return el("div", { class: "tabellone-striscia" }, [pr, gr, el("div", { class: "tabellone-piede" }, [UI.annulla2, el("span", { class: "tabellone-suggerimento", text: "Tocca un nome: +1 shottino" }), av])]);
@@ -1852,7 +1890,26 @@
   var CARTA_MS = 550, CARTA_ULTIMA = 1300;
   function carteGiro(w, c, s) {
     var cb = c.d.cb;
-    if (!cb) { w.appendChild(tasto("🃏 Dai una carta a testa", function () { fai({ t: "carteDai" }); }, "forte")); return; }
+    if (!cb && !c.d.mz) {   // (si chiede ogni volta: è lo stesso tocco che dà le carte; acceso quello dell'ultima volta)
+      w.appendChild(grande("🃏 Chi pesca le carte?"));
+      if (soloTv()) w.appendChild(nota("Il computer, o avete un mazzo di carte napoletane? Si sceglie dal telecomando."));
+      w.appendChild(riga([tasto("🖥️ Le pesca il computer", function () { fai({ t: "carteDai" }); }, S.carteModo === "mazzo" ? "" : "forte"),
+        tasto("🃏 Abbiamo un mazzo di carte napoletane", function () { fai({ t: "carteMazzo" }); }, S.carteModo === "mazzo" ? "forte" : "")]));
+      return;
+    }
+    if (!cb) {
+      var mz = c.d.mz, sel = mz.sel.filter(pById);
+      if (mz.fine) {
+        w.appendChild(el("div", { class: "tabellone-grande tabellone-mazzo-fatto", text: "🍻 " + (sel.length > 1 ? "Bevono " : "Beve ") + sel.map(nome).join(" e ") }));
+        w.appendChild(nota("Già segnato: " + (s.shot || 1) + " a testa" + (c.doppio ? ", raddoppiato" : "") + ". Sbagliato? «Annulla l'ultimo» e si riscelgono i nomi."));
+        return;
+      }
+      w.appendChild(grande("Una carta a testa dal vostro mazzo. Chi ha la più bassa?"));
+      w.appendChild(nota(soloTv() ? "Si sceglie dal telecomando: a pari se ne toccano di più, poi si conferma." : "Toccate chi beve: a pari se ne toccano di più. Tocco sbagliato? Di nuovo sul nome. Poi confermate."));
+      w.appendChild(nomiBottoni(S.players, function (p) { fai({ t: "mazzoNome", id: p.id }); }, function (p) { return sel.indexOf(p.id) >= 0; }));
+      if (!sel.length) w.appendChild(tasto("↩ Le pesca il computer", function () { fai({ t: "carteMazzo", no: 1 }); }));
+      return;
+    }
     var gente = S.players.filter(function (p) { return cb.c[p.id]; }), bassi = cb.fine ? carteBasse(c) : [], g = el("div", { class: "tabellone-napoli", style: "--n:" + (gente.length > 6 ? Math.ceil(gente.length / 2) : gente.length) });
     if (!UI.cb || UI.cb.k !== cb.k) UI.cb = { k: cb.k, t: Date.now() + 700, parte: false };
     function quando(i) { return UI.cb.t + i * CARTA_MS + (i === gente.length - 1 ? CARTA_ULTIMA - CARTA_MS : 0); }
@@ -2047,7 +2104,7 @@
     var ol = el("ol", { class: "tabellone-classifica" + (ord.length > 8 ? " fitta" : "") });
     ord.forEach(function (p) {
       var pos = 1 + ord.filter(function (q) { return q.shot > p.shot; }).length;
-      ol.appendChild(el("li", { class: pos === 1 ? "primo" : "" }, [el("span", { class: "tabellone-med", text: ["🥇", "🥈", "🥉"][pos - 1] || pos + "°" }), disco(p.gt, 34), el("b", { text: p.nome }), el("span", { class: "tabellone-shot", text: "🥃 " + fmtN(p.shot) })]));
+      ol.appendChild(el("li", { class: pos === 1 ? "primo" : "" }, [el("span", { class: "tabellone-med", text: ["🥇", "🥈", "🥉"][pos - 1] || pos + "°" }), disco(p.gt, 34), el("b", { text: p.nome }), el("span", { class: "tabellone-shot" }, [bicchierino(), el("b", { text: fmtN(p.shot) })])]));
     });
     var arr = pById(S.arrivato);
     v.appendChild(el("div", { class: "tabellone-velo-box largo" }, [
@@ -2228,7 +2285,7 @@
       var vm = T.vm, corpo = el("div", { class: "tabellone-t-corpo" });
       box.appendChild(corpo);
       box.appendChild(el("div", { class: "tabellone-t-tab" }, [["gioco", "🎲", "Gioco"], ["conta", "🥃", "Shottini"], ["altro", "⚙️", "Altro"]].map(function (x) {
-        return el("button", { class: T.tab === x[0] ? "su" : "", onclick: function () { T.tab = x[0]; render(); } }, [el("span", { text: x[1] }), el("b", { text: x[2] })]);
+        return el("button", { class: T.tab === x[0] ? "su" : "", onclick: function () { T.tab = x[0]; render(); } }, [x[0] === "conta" ? bicchierino() : el("span", { text: x[1] }), el("b", { text: x[2] })]);
       })));
       if (T.stato === "via") corpo.appendChild(el("div", { class: "tabellone-t-avv", text: "⏳ La TV non si sente: resta qui, si ricollega da sola." }));
       if (T.tab === "conta") { T.conti = {}; contaLista(corpo); conti(); }
@@ -2475,7 +2532,7 @@
       ".tabellone-segni{font-size:.95em;line-height:1.2;min-height:0;display:flex;gap:4px;flex-wrap:wrap}",
       ".tabellone-segno.si{cursor:pointer;padding:0 4px;border-radius:8px;background:rgba(255,255,255,.1);outline:1px solid var(--o-filo)}.tabellone-segno.si:hover{background:rgba(255,255,255,.22)}",
       ".tabellone-arrivo{cursor:default;font-size:.8em}",
-      ".tabellone-pos{font-size:.8em;opacity:.65;font-weight:700}.tabellone-shot{font-weight:900;font-size:1.15em;min-width:3.2em;text-align:right}",
+      ".tabellone-pos{font-size:.8em;opacity:.65;font-weight:700}.tabellone-shot{font-weight:900;font-size:1.15em;min-width:3em;display:inline-flex;align-items:center;justify-content:flex-end;gap:.3em;font-variant-numeric:tabular-nums}.tabellone-shot b{min-width:1.15em;text-align:right}.tabellone-bicch{display:inline-block;flex:none;width:.95em;height:1.14em;vertical-align:-.2em}.tabellone-bicch svg{display:block;width:100%;height:100%}",
       ".tabellone-piu{position:absolute;right:8px;top:-6px;font-weight:900;font-size:1.6em;color:var(--o-ambra);text-shadow:0 2px 8px rgba(0,0,0,.8);animation:tabellonePiu 1.6s ease-out forwards;pointer-events:none}.tabellone-piu.meno{color:var(--n-sfida)}",
       "@keyframes tabellonePiu{0%{opacity:0;transform:translateY(8px) scale(.7)}20%{opacity:1;transform:translateY(0) scale(1.2)}100%{opacity:0;transform:translateY(-44px) scale(1)}}",
       ".tabellone-attrezzi{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}",

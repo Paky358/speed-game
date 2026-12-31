@@ -960,7 +960,7 @@
     function pen(i, k) { return S.players[i].pen.filter(function (x) { return x.k === k; })[0]; }
     async function giro() { while (S.fase !== "tira") { A.fai({ t: "avanti" }); await W.dorme(120); } }
     // carta più bassa: niente shottini prima che siano girate tutte; a pari bevono tutte e due
-    A.vai("cartabassa"); await W.dorme(200); X.tasto(P, /Dai una carta/).click(); await W.dorme(100);
+    A.vai("cartabassa"); await W.dorme(200); X.tasto(P, /Le pesca il computer/).click(); await W.dorme(100);
     var c = S.cas.d.cb.c, ids = Object.keys(c); if (ids.length !== 5 || Object.keys(ids.reduce(function (a, i) { a[c[i]] = 1; return a; }, {})).length !== 5) ko.push("carte sbagliate " + JSON.stringify(c));
     c.g0 = "B7"; c.g1 = "C2"; c.g2 = "D9"; c.g3 = "S2"; c.g4 = "S10"; var s0 = shot().join();
     await W.dorme(900); if (shot().join() !== s0) ko.push("gli shottini si segnano prima della fine"); A.fai({ t: "avanti" }); if (S.fase !== "casella") ko.push("«Avanti» funziona mentre si girano le carte");
@@ -1053,7 +1053,7 @@
         var c = S.cas; if (!c) continue; if (c.kk !== kk) { kk = c.kk; n = 0; cas[c.k] = (cas[c.k] || 0) + 1; await W.dorme(250); }
         var f = R.fuori(c.k); if (f) scorre[c.k] = f; var tt = X.tastiTv(P); if (tt.length) tv[c.k] = tt[0];
         var co = P.document.querySelector(".tabellone-c-corpo"); if (co && !co.querySelector(".tabellone-rg") && co.scrollHeight - co.clientHeight > 3) taglia[c.k] = co.scrollHeight - co.clientHeight;
-        var l = R.tasti().filter(function (b) { return !/Avanti|Annulla|rime|Salta|Un'altra parola|▶ La sfida|Fine partita|scrivi il nomignolo/.test(b.textContent); }), av = R.trova(/Avanti|▶ La sfida|Fine partita/);
+        var l = R.tasti().filter(function (b) { return !/Avanti|Annulla|rime|Salta|Un'altra parola|▶ La sfida|Fine partita|scrivi il nomignolo|✅ Bev/.test(b.textContent); }), av = R.trova(/Avanti|▶ La sfida|Fine partita|✅ Bev/);
         if (l.length && (n < (c.k === "voto" || c.k === "democrazia" ? 3 * z[1] : 7) || !av)) { n++; l[Math.floor(Math.random() * Math.min(l.length, 6))].click(); fermo = 0; await W.dorme(120); }
         else if (av) { av.click(); fermo = 0; await W.dorme(120); }
       }
@@ -1096,14 +1096,59 @@
     return lati.length + " giri, ruote da " + Math.min.apply(null, lati) + " a " + Math.max.apply(null, lati) + " punti su 768, niente spoiler, lancetta giusta";
   } });
 
+  // la lista a destra dice proprio gli shottini del conto, col bicchierino disegnato
+  X.contiGiusti = function (P, ko) {
+    var S = X.S(P); [].forEach.call(P.document.querySelectorAll(".tabellone-riga"), function (r, i) { var p = S.players[i], b = r.querySelector(".tabellone-shot b"); if (!p || !b) return; if (b.textContent.replace(/\./g, "") !== String(p.shot) && ko.length < 9) ko.push("lista: " + p.nome + " " + b.textContent + " invece di " + p.shot); if (!r.querySelector(".tabellone-shot svg")) ko.push("manca il bicchierino"); });
+  };
+  // tb33 (31 dic 2026): Carta bassa col computer o col mazzo vero (dal telefono), e gli shottini che il gioco sa già li segna «Avanti»
+  COPIONE.aggiungi("tb33", { nome: NOME + ": Carta bassa nei due modi e il conto degli shottini", fai: async function () {
+    var Z = await X.collega(10, [360, 640]), P = Z.P, G = Z.G, R = Z.R, S = X.S(P), A = P.__tabellone, ko = [], pr;
+    function conti() { return S.players.map(function (p) { return p.shot; }); }
+    function vedi(dove, atteso) { X.contiGiusti(P, ko); var ora = conti(), d = ora.map(function (x, i) { return x - pr[i]; }).join(); if (d !== atteso) ko.push(dove + ": segnati " + d + " invece di " + atteso); var f = R.fuori(dove); if (f) ko.push(f); X.tastiTv(P).forEach(function (t) { ko.push(dove + ", tasto sulla TV: " + t); }); }
+    function sola(re, dove) { var l = P.document.querySelector(".tabellone-lista"); if (l.scrollHeight - l.clientHeight > 2) ko.push(dove + ": la lista scorre di " + (l.scrollHeight - l.clientHeight) + " a " + P.innerWidth + "x" + P.innerHeight); if (!re.test(T(G))) ko.push(dove + ": sul telefono manca " + re.source + " («" + T(G).slice(0, 160) + "»)"); }
+    // 1. il computer
+    A.vai("cartabassa"); pr = conti(); await W.dorme(400); sola(/Le pesca il computer.*Abbiamo un mazzo/, "scelta"); await R.tocca(/Le pesca il computer/);
+    if (!await W.aspetta(function () { return S.cas.d.cb && S.cas.d.cb.fine; }, 15000)) no("le carte del computer non finiscono");
+    var C = S.cas.d.cb.c, m = Math.min.apply(null, S.players.map(function (p) { return +C[p.id].slice(1); })); await W.dorme(400);
+    vedi("computer", S.players.map(function (p) { return +C[p.id].slice(1) === m ? 1 : 0; }).join()); await R.tocca(/^Avanti/);
+    // 2. il mazzo vero, a pari: due nomi, uno sbagliato e corretto, conferma, annulla e riscelta
+    A.vai("cartabassa"); pr = conti(); await W.dorme(400); await R.tocca(/Abbiamo un mazzo/); sola(/Paky.*Giulia.*Avanti/, "nomi"); vedi("nomi", "0,0,0,0,0,0,0,0,0,0");
+    var N = S.players.map(function (p) { return new RegExp("^" + p.nome); }); await R.tocca(N[2]); await R.tocca(N[4]); await R.tocca(N[7]); await R.tocca(N[4]);
+    if (R.trova(/^Avanti/)) ko.push("si può andare avanti coi nomi scelti e non confermati"); A.fai({ t: "avanti" }); if (S.fase !== "casella") ko.push("«Avanti» perde i nomi scelti"); vedi("prima della conferma", "0,0,0,0,0,0,0,0,0,0");
+    // in mezzo: il telefono ricaricato e il computer ricaricato, coi nomi scelti
+    G = await W.ricarica("Giulia"); R = X.remoto(G); if (!await W.aspetta(function () { return R.trova(/✅ Bevono/); }, 40000)) no("telefono ricaricato: non torna la conferma");
+    clearInterval(W.__autoConferma); W.__autoConferma = null; W.__siFermo = true; P = await W.ricarica("Paky"); (await W.aspetta(function () { return tessera(P); }, 9000)).click(); await X.gente(P, ["Paky", "Giulia"]);
+    var rp = await W.aspetta(function () { return [].find.call(P.document.querySelectorAll(".conferma-sfondo button"), function (x) { return /Riprendi/.test(x.textContent) && !x.disabled; }); }, 6000); if (!rp) no("non chiede di riprendere"); rp.click(); await W.dorme(300); if (COPIONE.aiuti && COPIONE.aiuti.riprendiSiDaSolo) COPIONE.aiuti.riprendiSiDaSolo();
+    P.SG.computer = function () { return true; }; A = P.__tabellone; S = X.S(P); var fp = document.getElementById("tel-Paky"); fp.style.width = "1366px"; fp.style.height = "768px"; fp.style.transform = "scale(.5)"; if (!await W.aspetta(function () { return S.com && S.com.from && R.trova(/✅ Bevono/); }, 40000)) no("computer ricaricato: non torna la conferma");
+    if (S.cas.d.mz.sel.join() !== [S.players[2].id, S.players[7].id].join()) ko.push("dopo le ricariche i nomi scelti sono " + S.cas.d.mz.sel); await W.dorme(500); vedi("dopo le ricariche", "0,0,0,0,0,0,0,0,0,0");
+    await R.tocca(/✅ Bevono/); await W.dorme(300); vedi("mazzo a pari", "0,0,1,0,0,0,0,1,0,0"); sola(/Bevono .* e .*Avanti/, "mazzo fatto");
+    await R.tocca(/Annulla/); await W.dorme(300); vedi("annullato", "0,0,0,0,0,0,0,0,0,0"); await R.tocca(N[7]); await R.tocca(/✅ Beve /); await W.dorme(300); vedi("riscelto", "0,0,1,0,0,0,0,0,0,0"); await R.tocca(/^Avanti/); await W.dorme(300); vedi("dopo Avanti", "0,0,1,0,0,0,0,0,0,0");
+    // 3. nessuno sceglie: non si blocca
+    A.vai("cartabassa"); pr = conti(); await W.dorme(300); await R.tocca(/^Avanti/); if (S.fase !== "tira") ko.push("senza scegliere non si va avanti"); vedi("non scelta", "0,0,0,0,0,0,0,0,0,0"); A.vai("cartabassa"); pr = conti(); await W.dorme(300); await R.tocca(/Abbiamo un mazzo/); await R.tocca(/Le pesca il computer/); await R.tocca(/Abbiamo un mazzo/); await R.tocca(/^Avanti/); if (S.fase !== "tira") ko.push("col mazzo, senza nomi, non si va avanti"); vedi("saltata", "0,0,0,0,0,0,0,0,0,0");
+    // 4. doppia (Zona Cesarini) e compagno di bevute
+    A.vai("cartabassa"); pr = conti(); await W.dorme(200); S.players[9].cesarini = 1; A.fai({ t: "cesarini", id: S.players[9].id }); S.players[0].pen.push({ k: "compagno", fino: 999, con: S.players[1].id, col: 0 }); await W.dorme(300); await R.tocca(/Abbiamo un mazzo/); await R.tocca(N[0]); await R.tocca(/✅ Beve /); await W.dorme(300); vedi("doppia col compagno", "2,2,0,0,0,0,0,0,0,0"); await R.tocca(/^Avanti/); S.players[0].pen = [];
+    // 5. quello che il gioco sa già: lo segna «Avanti», una volta sola; toccato a mano non si raddoppia; annullato non torna
+    A.vai("casa"); pr = conti(); await W.dorme(300); await R.tocca(/^Avanti/); await W.dorme(300); vedi("casa", "1,1,1,1,1,1,1,1,1,1");
+    A.vai("casa"); pr = conti(); await W.dorme(300); await R.tocca(/^🏠 Bevono tutti/); await R.tocca(/^Avanti/); await W.dorme(300); vedi("casa toccata", "1,1,1,1,1,1,1,1,1,1");
+    A.vai("casa"); pr = conti(); await W.dorme(300); await R.tocca(/^🏠 Bevono tutti/); await R.tocca(/Annulla/); await R.tocca(/^Avanti/); await W.dorme(300); vedi("casa annullata", "0,0,0,0,0,0,0,0,0,0");
+    var tu = S.turno; A.vai("retegui"); pr = conti(); await W.dorme(300); await R.tocca(/^Avanti/); await W.dorme(300); vedi("retegui", S.players.map(function (p, i) { return i === tu ? 4 : 0; }).join());
+    A.vai("voto"); pr = conti(); await W.dorme(200); S.players.forEach(function (p, i) { A.fai({ t: "vota", da: p.id, per: S.players[i % 2 ? 3 : 5].id }); }); await R.tocca(/Svela/); await W.dorme(300); vedi("voto prima", "0,0,0,0,0,0,0,0,0,0"); await R.tocca(/^Avanti/); await W.dorme(300); vedi("voto a pari", "0,0,0,1,0,1,0,0,0,0");
+    A.vai("democrazia"); pr = conti(); await W.dorme(200); A.fai({ t: "tema", i: 0 }); S.players.forEach(function (p, i) { A.fai({ t: "vota", da: p.id, per: i < 3 ? 1 : 2 }); }); await R.tocca(/Svela/); await R.tocca(/^Avanti/); await W.dorme(300); vedi("democrazia", "1,1,1,0,0,0,0,0,0,0");
+    errori(); if (ko.length) no(ko.filter(function (x, i) { return ko.indexOf(x) === i; }).slice(0, 10).join(" · "));
+    return "computer e mazzo vero dal telefono, pari, correzione, annulla, due ricariche, doppia, sfide note: conti giusti";
+  } });
+
   // tb32 (30 dic 2026): partita intera in 9 sulla TV grande, coi guai della serata in mezzo: telefono ricaricato, spento a lungo, cambiato, computer ricaricato
   COPIONE.aggiungi("tb32", { nome: NOME + ": partita intera in 9 coi guai della serata", fai: async function () {
     var Z = await X.collega(9, [412, 915], [1920, 1080]), P = Z.P, G = Z.G, R = Z.R, chiT = "Giulia", tiri = 0, fermo = 0, n = 0, kk = 0, fatti = {}, ko = [], cas = {};
     function foto() { var s = X.S(P); return JSON.stringify([s.turno, s.giri, s.fase, s.cas && [s.cas.k, s.cas.d], s.players.map(function (p) { return [p.id, p.nome, p.pos, p.shot, p.via, p.pen, p.jolly]; })]); }
     async function guaio(nome, fn) { if (fatti[nome]) return; fatti[nome] = 1; await W.dorme(700); var a = foto(); await fn(); await W.dorme(600); var b = foto(); if (a !== b) ko.push(nome + ": la partita è cambiata " + a.slice(0, 200) + " → " + b.slice(0, 200)); fermo = 0; }
     function pronto() { return W.aspetta(function () { return R.tasti().length > 0 && R.q(".tabellone-t-tab"); }, 40000); }
+    var modi = {};
     while (X.S(P).fase !== "fine") {
       var S = X.S(P); await W.dorme(110); if (++fermo > 160) no("fermo in fase " + S.fase + (S.cas ? " su " + S.cas.k : "") + " («" + T(G).slice(0, 200) + "»)");
+      X.contiGiusti(P, ko); if (S.cas && S.cas.k === "cartabassa") { if (S.cas.d.cb) modi.computer = 1; if (S.cas.d.mz && S.cas.d.mz.fine) modi.mazzo = 1; }
+      if (S.fase === "tira" && (tiri === 3 || tiri === 5) && !fatti["carta" + tiri]) { fatti["carta" + tiri] = 1; P.__tabellone.vai("cartabassa"); await W.dorme(300); await R.tocca(tiri === 3 ? /Le pesca il computer/ : /Abbiamo un mazzo/); kk = S.cas.kk; n = 0; fermo = 0; continue; }
       if (S.fase === "cammina") continue;
       if (S.fase === "tira" && tiri >= 8) await guaio("telefono ricaricato", async function () { G = await W.ricarica(chiT); R = X.remoto(G); if (!await pronto()) no("ricaricato, il telefono non rientra"); });
       if (S.fase === "casella" && tiri >= 16 && !(S.cas.d.rr || S.cas.d.cb)) await guaio("telefono spento a lungo", async function () { W.spegni(chiT); if (!await W.aspetta(function () { return !X.S(P).com.from; }, 40000)) ko.push("la TV non si accorge del telefono spento"); W.riaccendi(chiT); if (!await pronto()) no("riacceso, il telefono non rientra"); });
@@ -1115,10 +1160,10 @@
       S = X.S(P); if (S.fase === "tira") { var d = R.q(".tabellone-t-dado"); if (d && !d.disabled) { d.click(); tiri++; fermo = 0; } continue; }
       var c = S.cas; if (!c) continue; if (c.kk !== kk) { kk = c.kk; n = 0; cas[c.k] = 1; await W.dorme(250); }
       var f = R.fuori(c.k); if (f && ko.indexOf(f) < 0) ko.push(f); X.tastiTv(P).forEach(function (t) { ko.push("tasto sulla TV: " + t); });
-      var l = R.tasti().filter(function (b) { return !/Avanti|Annulla|rime|Salta|Un'altra parola|▶ La sfida|Fine partita|scrivi il nomignolo/.test(b.textContent); }), av = R.trova(/Avanti|▶ La sfida|Fine partita/);
+      var l = R.tasti().filter(function (b) { return !/Avanti|Annulla|rime|Salta|Un'altra parola|▶ La sfida|Fine partita|scrivi il nomignolo|✅ Bev/.test(b.textContent); }), av = R.trova(/Avanti|▶ La sfida|Fine partita|✅ Bev/);
       if (l.length && (n < (c.k === "voto" || c.k === "democrazia" ? 27 : 7) || !av)) { n++; l[Math.floor(Math.random() * Math.min(l.length, 6))].click(); fermo = 0; await W.dorme(120); } else if (av) { av.click(); fermo = 0; await W.dorme(120); }
     }
-    if (!await W.aspetta(function () { return R.trova(/Chiudi la partita/); }, 6000)) no("alla fine manca «Chiudi la partita» sul telefono"); errori(); if (Object.keys(fatti).length !== 4) ko.push("guai provati: " + Object.keys(fatti).join(", ")); if (ko.length) no(ko.slice(0, 6).join(" · "));
+    if (!await W.aspetta(function () { return R.trova(/Chiudi la partita/); }, 6000)) no("alla fine manca «Chiudi la partita» sul telefono"); errori(); if (!modi.computer || !modi.mazzo) ko.push("Carta bassa provata solo così: " + Object.keys(modi)); if (Object.keys(fatti).length !== 6) ko.push("guai provati: " + Object.keys(fatti).join(", ")); if (ko.length) no(ko.slice(0, 6).join(" · "));
     return tiri + " tiri, " + Object.keys(cas).length + " sfide; in mezzo: " + Object.keys(fatti).join(", ");
   } });
 
