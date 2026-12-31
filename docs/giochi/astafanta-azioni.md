@@ -72,3 +72,21 @@ Le regole e i conti della giornata: docs/giochi/astafanta-giornata.md.
 - La maglia girata della banda del gol segue la maglia della partita (seconda, terza o quella fatta apposta).
 - **Mai maglie anonime** (30 dic 2026, il proprietario sul foglio della Serie A: «Sì, ma non devi farle tutte bianche le maglie. Ad esempio, se il Milan gioca fuori casa, fagli il bianco ma con i dettagli rossi, deve capire che il colore principale, vediamo di lasciarlo»): una seconda o terza maglia che non ha il colore principale del club prende colletto e calzoncini del club e la FASCIA sul petto coi due colori del club (Milan bianca con rosso e nero, Atalanta bianca con nero e azzurro, Sassuolo bianca con verde, Lecce bianca con giallo e rosso); le maglie fatte apposta (bianca, scura, a colori) hanno sempre la fascia, il colletto e i calzoncini del club e si usano solo se nessuna maglia vera basta. Vale per tutte le squadre, in ogni modo, e per la maglietta accanto al risultato e quella girata dopo il gol.
 - **Accesa per la Serie A di tutti** (30 dic 2026, il suo sì col Cervello; `KIT_SERIEA = true`, novità v852). Fogli: D:/SG-superlega-gioco-prove/fogli/maglie-serie-a-30-vicine.png e maglie-europa-nazionali-30-vicine.png.
+
+## 🎬 Le azioni rinnovate (31 dic 2026)
+- Il proprietario: «vorrei rinnovare completamente le azioni di mini asta, aggiungerne di nuove, più particolari e più realistiche, magari con i difensori che cercano di marcare i tiri o cose del genere e poi sarebbe bellissimo se ai gol facciamo fare la voce con ElevenLabs per ogni calciatore in modo che sembri più una telecronaca vera, però è solo un'idea»; poi: «prima solo le azioni e facciamo la prova su 5 calciatori».
+- **Regola di tutto il giro:** cambia solo COME si vede. Punti, voti ed eventi identici in 750 giornate rifatte con lo stesso caso, prima e dopo (2, 4 e 8 giocatori).
+- **Difetti corretti (per tutti):**
+  - **mai due volte la stessa azione uguale** (`variaLista`): se in quella giornata la stessa azione si è già vista nella stessa versione e dallo stesso lato, ne prende un'altra. Guarda solo quello che si è già visto, mai come finisce; il colpo di tacco e lo scavetto non si toccano (contano per un trofeo). Azioni ripetute uguali a giornata, in 4: da 1,53 a 0,36;
+  - gli altri in campo si muovono davvero: chi difende marca l'uomo vicino e il più vicino pressa, chi attacca accompagna (`FOLLA_VIVA`, `vieFolla`: solo dal passato, quindi niente spoiler);
+  - il pallone respinto non resta più da solo (`vivo`): qualcuno ci va sopra, lo spazza o lo tiene;
+  - il portiere si rialza (`rialzaPor`), blocca il pallone al petto e in uscita lo stringe a sé (`stringe`);
+  - il pallone non passa più attraverso i calciatori (tap-in col flipper, miracolo, assedio);
+  - il salvataggio sulla linea: la telecamera va su chi l'ha salvata, non sul pallone che si allontana;
+  - nella gomitata al VAR si guarda l'arbitro che va al monitor; nel rigore al VAR il pallone ricade e rotola.
+- **In attesa del suo sì** (`AZIONI_NUOVE = "proprietario"`: le vede solo IL PAPPONE, sullo stesso telefono; per le prove `window.__AZIONI_NUOVE`). Chi calcola la giornata lo scrive nella giornata (`P.nuove`), così online tutti vedrebbero la stessa cosa:
+  - **i difensori che chiudono sul tiro** (`chiudeTiro`): in scivolata, a corpo morto, di petto, saltando di testa, rincorrendo. Fino al tiro fanno la stessa cosa in ogni esito; una parte dei tiri «fuori» e «alti» diventa murata o deviata in angolo;
+  - **dieci azioni**: il raddoppio, la girata, il velo, la palla rubata a centrocampo, la punizione toccata, il recupero disperato, spalla a spalla, la finta, murato e ci riprova, fuori area di pugno. Prendono un pezzo delle scene più ripetute (quote in `VARIETA`), decise dalla scena e mai dall'esito.
+- **La telecronaca, solo prova** (`VOCE_GOL = "proprietario"`): un urlo (sei, dal seme) e il nome di chi segna, per Thuram, Malen, Krstovic, Pulisic e Hojlund. Parte solo a gol convalidato e già scritto. File in `suoni/telecronaca/`, scaricati solo se quel calciatore segna in quella giornata.
+- **Aperte, le sceglie lui:** esultanza più corta e vicina; dopo un fallo un compagno rialza chi è caduto e uno rimette giù il pallone; dissolvenza veloce sotto «RIGORE!».
+- Prove: attrezzi in D:/SG-azioni-nuove (anti-spoiler su tutte le scene, punti prima/dopo, ripetizioni, foto).

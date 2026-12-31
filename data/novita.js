@@ -10,6 +10,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 855,
+    data: "31 dicembre 2026",
+    titolo: "🎬 Mini Asta: la giornata sembra più vera",
+    descrizione: [
+      "🔀 Le azioni non si ripetono quasi più uguali: la stessa giocata, la seconda volta, arriva da un altro lato o in un'altra versione.",
+      "🏃 In campo si muovono tutti: i difensori marcano l'uomo, i compagni accompagnano l'azione e sulla respinta qualcuno va sul pallone.",
+      "🧤 Il portiere stringe il pallone e si rialza. E se un difensore salva sulla linea, la telecamera va su di lui."
+    ]
+  },
+  {
     v: 854,
     data: "31 dicembre 2026",
     titolo: "⚽ Mini Asta: in campo i calciatori hanno una faccia",

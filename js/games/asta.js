@@ -2469,6 +2469,29 @@
       s.start(t, 0, d + 0.02); return true;
     } catch (e) { return false; }
   }
+  // 🎙 LA TELECRONACA DI PROVA (31 dic 2026, il proprietario: «sarebbe bellissimo se ai gol facciamo fare la voce per ogni calciatore in modo che sembri più una
+  // telecronaca vera, però è solo un'idea»; poi «facciamo la prova su 5 calciatori»). Un urlo (sei diversi, dal seme) e il nome di chi ha segnato. Parte SOLO a gol
+  // convalidato e già scritto, mai prima del tiro. VOCE_GOL: "nessuno" · "proprietario" = la sente solo IL PAPPONE · "tutti". Per le prove: window.__VOCE_GOL
+  var VOCE_GOL = "proprietario", VOCE_ORA = false, VOCE_DI = { "Thuram (Inter)": "thuram", "Malen (Roma)": "malen", "Krstovic (Atalanta)": "krstovic", "Pulisic (Milan)": "pulisic", "Hojlund (Napoli)": "hojlund" }, VOCE_URLI = 6;
+  function voceGolPer(t) { if (window.__VOCE_GOL != null) return !!window.__VOCE_GOL; return VOCE_GOL === "tutti" || (VOCE_GOL === "proprietario" && proprietario(t)); }
+  function voceUrlo(seme) { return "urlo" + (1 + Math.abs(seme >> 3) % VOCE_URLI); }
+  function caricaVoci(lista) {   // (si scaricano solo i nomi e gli urli dei gol di questa giornata)
+    if (!VOCE_ORA || !window.fetch) return; var c = ctx(); if (!c) return;
+    lista.forEach(function (x) {
+      if (!x || !x.focus || !x.e || !/^(gol|rig)$/.test(x.e.t) || !VOCE_DI[x.e.chi]) return;
+      [VOCE_DI[x.e.chi], voceUrlo(semeDi(x))].forEach(function (k) {
+        if (VERI["tc-" + k] !== undefined) return; VERI["tc-" + k] = null;
+        fetch("suoni/telecronaca/" + k + ".mp3").then(function (r) { if (!r.ok) throw new Error("manca"); return r.arrayBuffer(); })
+          .then(function (d) { return new Promise(function (ok, no) { c.decodeAudioData(d, ok, no); }); })
+          .then(function (b) { VERI["tc-" + k] = b; }).catch(function () { delete VERI["tc-" + k]; });
+      });
+    });
+  }
+  function voceGol(x) {
+    var n = VOCE_ORA && x.e && VOCE_DI[x.e.chi], u = n && voceUrlo(semeDi(x)); if (!n || !VERI["tc-" + n] || !VERI["tc-" + u]) return false;
+    window.__voceGol = (window.__voceGol || []).concat([[x.e.chi, u, Date.now()]]).slice(-20);
+    vero("tc-" + u, 0.95); return vero("tc-" + n, 1, { dopo: Math.max(0.3, VERI["tc-" + u].duration - 0.12) });
+  }
   // 🏟️ la Zona Cesarini si sente (30 ott 2026, tappa 3): il brusio della folla che cresce col minuto (un nodo solo, acceso dal 75' al fischio),
   // zitto prima dei rigori e delle punizioni e al fischio sospeso; il battito del cuore che accelera
   var FOLLA = null;
@@ -6859,6 +6882,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     fermaRivela(RIVELA);
     GK_PARTITA = (opz.serieA && opz.serieA.gk) || {}; GK_NO = {}; (function (G) { Object.keys(GK_PARTITA).forEach(function (sq) { (G[sq] || []).forEach(function (k) { if (k !== GK_PARTITA[sq]) GK_NO[k] = 1; }); }); })(gemelliP());   // 🧤 (i portieri gemelli: quello della partita)
     if (opz.serieA) { caricaStadio(); caricaSpalti(); caricaAlto(); caricaRec(); caricaLato(); caricaPodioSf(podioLargo(window.innerWidth, window.innerHeight) ? "pc" : "tel"); }   // 🔊 🏟️ (i suoni veri e gli spalti di Gemini: solo adesso, quando arriva la giornata)
+    VOCE_ORA = voceGolPer(t);   // 🎙 (la telecronaca di prova)
     CAMPO_NUOVO = campoNuovoPer(t);   // ⚽ (i calciatori nuovi: solo chi li ha accesi)
     var el = t.el, R = { el: el, chiave: opz.chiave, opz: opz, righe: righe, timer: [], iv: null, finito: false, conta: [], gufi: {}, prosp: prospettivaPer(t) }, sfondo = el("div", { class: "sa-sfondo" });
     gufoDallaFoto(R, opz.gufi);
@@ -7242,6 +7266,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     R.golDi = {}; R.belli = []; R.zona = false; R.fischiato = false; R.capi = []; R.capoId = null; R.rec = A.rec || 4; R.risOrd = {};
     R.gioVel = veloce ? sceltaVeloce(lista) : taglioGiornata(lista);
     variaLista(lista);   // 🎬 (mai due volte la stessa azione uguale)
+    caricaVoci(lista);   // 🎙 (dopo variaLista: l'urlo dipende dal seme)
     segnaStacchi(lista, righe.length);   // 📺 (i gol decisivi: lo stacco sulla panchina)
     var i = 0;
     // i gol delle partite dove nessuno di voi ha giocatori non fermano niente: i loro risultati si aggiornano in alto mentre si guarda
@@ -8052,6 +8077,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     if (t === "gol" || (t === "rig" && (esito === "gol" || esito === "cucchiaio"))) {
       tit = vostro && nGol >= 4 ? "🃏 POKER!" : vostro && nGol === 3 ? "🎩 TRIPLETTA!" : vostro && nGol === 2 ? "⚽ DOPPIETTA!" : "⚽ GOL " + conArt(sqA, true).toUpperCase() + "!";
       sotto = x.sc && x.sc.fraseGol ? x.sc.fraseGol : x.sc && x.sc.paloDentro ? "Palo e dentro!" : x.sc && x.sc.deviato ? "Deviazione decisiva di un difensore!" : fraseGolDi(kind, seme, e.chi);   // (solo se si è visto davvero)
+      if (!muto && !inRitardo(R)) voceGol(x);   // 🎙
       if (vostro && e.chi) R.belli.push({ x: x, b: (BELLEZZA[kind] || 1) + (x.sc && x.sc.paloDentro ? 1 : 0) + (nGol > 1 ? 1 : 0) });
     }
     else if (t === "rig") { tit = esito === "parata" ? "🧤 RIGORE PARATO!" : { palo: "😱 RIGORE SUL PALO!", traversa: "😱 RIGORE SULLA TRAVERSA!", alto: "❌ RIGORE ALTO!" }[esito] || "❌ RIGORE SBAGLIATO!"; sotto = x.P.c + " " + e.r[0] + "-" + e.r[1] + " " + x.P.f; }
