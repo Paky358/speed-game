@@ -10,6 +10,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 859,
+    data: "31 dicembre 2026",
+    titolo: "🧱 Mini Asta: i difensori si buttano sul tiro",
+    descrizione: [
+      "🛡️ Chi difende non sta più a guardare: scivolata, corpo sul pallone, salto di testa. Un tiro che sembrava fatto può finire murato o deviato in angolo.",
+      "🎬 Dieci azioni nuove: la finta che mette a sedere, il velo, la girata, la palla rubata a centrocampo, lo spalla a spalla, il recupero disperato…",
+      "🥊 E se il primo tiro è murato, a volte si riprova subito. Fino all'ultimo non si sa come va a finire!"
+    ]
+  },
+  {
     v: 858,
     data: "31 dicembre 2026",
     titolo: "📏 «Come giocate?» più ordinata",
