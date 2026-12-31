@@ -10,6 +10,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 855,
+    data: "31 dicembre 2026",
+    titolo: "🌍 Mini Asta: arriva l’Europa",
+    descrizione: [
+      "🏟️ Inter e Real Madrid, Napoli e Liverpool, Milan e Bayern nella stessa giornata: nelle regole della Mini Asta, accanto a «Oggi», tocca «Europa» e compri Haaland, Mbappé, Yamal, Kane insieme ai campioni di Serie A.",
+      "🔀 Si parte con 20 grandi squadre. Chi ospita ne cambia una con la ✕ (ce ne sono più di 100) o ne pesca altre 20.",
+      "📋 Con «Le mie liste» ti prepari le tue 20 squadre preferite, dai un nome alla lista e la riusi quando vuoi: fino a 5.",
+      "📱 Vale online con gli amici, sullo stesso telefono e coi Bot. Per ora in Europa non si vincono figurine né trofei."
+    ]
+  },
+  {
     v: 854,
     data: "31 dicembre 2026",
     titolo: "⚽ Mini Asta: in campo i calciatori hanno una faccia",
