@@ -227,9 +227,9 @@
   }
 
   // ---------- LE MISURE DELLA TESTA ----------
-  // K = quanto più grande della C del 30 dic (1,1 = +10%). Cresce dal MENTO in su: il mento resta dov'era, così non copre né il collo né il numero
+  // K = quanto più grande della C del 30 dic: 1,056, cioè il 96% dell’1,1 online con la v854 (31 dic, il proprietario: «ridurre la grandezza delle facce del 4%»). Cresce dal MENTO in su: il mento resta dov'era, così non copre né il collo né il numero
   var MENTO = 1.886, ALTI = { "afro": 0.62, "cresta": 0.52, "ricci alti": 0.4, "dreadlocks raccolti": 0.62, "corti col ciuffo": 0.36, "ricci": 0.42, "lunghi ricci": 0.42, "mossi": 0.42, "spettinati": 0.28, "lunghi raccolti": 0.24 };
-  var C = window.SGCalciatoriC = { K: 1.1, testa: testaA, corpo: corpo, tagli: Object.keys(TAGLI),
+  var C = window.SGCalciatoriC = { K: 1.056, testa: testaA, corpo: corpo, tagli: Object.keys(TAGLI),
     r: function (tuffo) { return 0.46 * C.K * (1 - 0.1 * (tuffo || 0)); },   // il raggio
     y: function (tuffo) { return -(MENTO + 0.4738 * C.K - 0.13 * (tuffo || 0)); },   // il centro
     cima: function (taglio) { return MENTO + 0.46 * C.K * (2.2 + (ALTI[taglio] || 0.12)); } };   // il punto più alto dei capelli (lì sopra va il nome)
