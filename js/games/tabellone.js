@@ -873,13 +873,16 @@
   function img() { return polpo() ? null : IMMAGINE; }
   // 🐙 IL POLPO: le misure sono su un foglio 1420x1050. Lo sfondo è il disegno di Gemini quando c'è (POLPO_IMG), se no il polpo semplice
   // disegnato qui sotto; le caselle ci vanno sopra, tonde, coi disegni del proprietario (il foglio caselle2.webp) o la faccina
-  var POLPO_IMG = null, PW = 1420, PH = 1050, RCAS = 48;
+  var POLPO_IMG = "carte/tabellone/polpo1.webp", PW = 1420, PH = 1050, RCAS = 48;
   var TENT = [[1235, 425], [1336, 464], [1344, 365], [1344, 261], [1327, 158], [1254, 82], [1152, 72], [1052, 105], [1023, 205]];   // (quello in alto a destra, dalla punta; gli altri tre sono allo specchio)
   var DISEGNI = "casa compagno president toty ruota somma rima promett mimmedesimo flautaro talpa serenata bimbum miguardi prove sottrazione paccr democrazia mezzostack balzamo retegui voto leftright fantastici bollito mano baka tell roulette nomignolo cartabassa daltony".split(" ");   // (il foglio caselle2.webp: 5 per fila, 7 file; dalla 26ª le immagini di Gemini del 30 dic 2026)
   var CORTI = { president: "President", flautaro: "Flautaro", ruota: "Ruota", paccr: "O'paccr", mezzostack: "7 e mezzo", compagno: "Compagno", toty: "Totynema", somma: "Somma", sottrazione: "Not stonks", mano: "Mano de Dios", balzamo: "Balzamo", rima: "Rima Sosa", bollito: "Arrivo", talpa: "La Talpa", bimbum: "Bim Bum", prove: "Le prove", retegui: "Retegui", voto: "Voto segreto", fantastici: "Fantastici 4", roulette: "Roulette", cartabassa: "Carta bassa", tell: "Tell" };
   var FAM = { casa: "mini", miguardi: "mini", leftright: "mini", democrazia: "mini", voto: "mini", fantastici: "mini", cartabassa: "mini", 
     mimmedesimo: "parole", flautaro: "parole", balzamo: "parole", mano: "parole", nomignolo: "parole", baka: "parole", rima: "parole", compagno: "parole", somma: "sfida", sottrazione: "sfida" };
   function braccio(k) { return TENT.map(function (p) { return [k > 1 ? PW - p[0] : p[0], k === 1 || k === 2 ? PH - p[1] : p[1]]; }); }   // 0 alto destra, 1 basso destra, 2 basso sinistra, 3 alto sinistra
+  // 🧭 la strada si legge a colpo d'occhio: ogni tentacolo ha il SUO colore, lo stesso per il VIA, le frecce del tentacolo, la freccia
+  // grande che dal giro grande porta alle caselle interne e quella che da lì porta al centro (31 dic 2026)
+  var COLB = ["#ffd24a", "#4fd8ff", "#5df08f", "#ff8ac4"];
   function giroP(R, n, da) { var o = []; for (var j = 0; j < n; j++) { var a = (da + 360 / n * j) * Math.PI / 180; o.push([PW / 2 + R * Math.cos(a), PH / 2 + R * Math.sin(a)]); } return o; }
   var POSTI = null;
   function posti() {   // [x, y, raggio] di ogni casella vera
@@ -904,25 +907,44 @@
       for (var g = 0; g < 2; g++) for (var k = 0; k < BRACCI; k++) o += "<path d='" + curva(braccio(k).concat([a1[k * 5]])) + "' fill='none' stroke='" + (g ? "#5d3690" : "#3f2263") + "' stroke-width='" + (g ? 101 : 111) + "' stroke-linecap='round' stroke-linejoin='round'/>";
       o += "<circle cx='710' cy='525' r='411' fill='#3f2263'/><circle cx='710' cy='525' r='405' fill='#633a99'/>";
     }
-    o += "<g fill='none' stroke='#fff' stroke-opacity='.28' stroke-width='4'><circle cx='710' cy='525' r='345'/><circle cx='710' cy='525' r='213'/></g>";
-    [[345, LC], [213, LD]].forEach(function (x) { for (var j = 0; j < x[1]; j++) { var gr = -45 + 360 / x[1] * (j + .5), a = gr * Math.PI / 180; o += "<path fill='#ffd36b' transform='translate(" + (710 + x[0] * Math.cos(a)).toFixed(1) + " " + (525 + x[0] * Math.sin(a)).toFixed(1) + ") rotate(" + (gr + 90) + ")' d='M-6-10L8 0L-6 10Z'/>"; } });
+    var P = posti(), sopra = "";
+    function tra(q, w, lato) {   // la freccina nell'incavo tra due caselle vicine, dalla parte di fuori: non copre né i disegni né i nomi
+      var dx = w[0] - q[0], dy = w[1] - q[1], l = Math.hypot(dx, dy), m = lato || 0;
+      return "translate(" + ((q[0] + w[0]) / 2 + dy / l * m).toFixed(1) + " " + ((q[1] + w[1]) / 2 - dx / l * m).toFixed(1) + ") rotate(" + (Math.atan2(dy, dx) * 180 / Math.PI).toFixed(1) + ")";
+    }
+    function punta(q, w, lato, col, g) { return "<path fill='" + col + "' stroke='#0b0e1c' stroke-width='3' stroke-linejoin='round' paint-order='stroke' transform='" + tra(q, w, lato) + " scale(" + (g || 1) + ")' d='M-9-12L11 0L-9 12L-4 0Z'/>"; }
+    function grande(q, w, col, k) {   // la freccia grande da una casella all'altra (o al centro)
+      var dx = w[0] - q[0], dy = w[1] - q[1], l = Math.hypot(dx, dy), v = l - q[2] - w[2], h = v / 2 + 5;
+      var mx = q[0] + dx / l * (q[2] + v / 2), my = q[1] + dy / l * (q[2] + v / 2);
+      return "<g class='tabellone-porta' data-b='" + k + "' transform='translate(" + mx.toFixed(1) + " " + my.toFixed(1) + ") rotate(" + (Math.atan2(dy, dx) * 180 / Math.PI).toFixed(1) + ")'><path fill='" + col + "' stroke='#0b0e1c' stroke-width='5' stroke-linejoin='round' paint-order='stroke' d='M" + -h + "-13H" + (h - 28) + "V-29L" + h + " 0L" + (h - 28) + " 29V13H" + -h + "Z'/></g>";
+    }
+    for (var b = 0; b < BRACCI; b++) {
+      for (var c = 0; c < LB; c++) sopra += punta(P[cellaA(b, c)], P[cellaA(b, c + 1)], b === 1 || b === 3 ? 31 : -31, COLB[b]);
+      sopra += punta(P[cellaA(b, LB)], P[cellaA(b, LB + 1)], b % 2 ? 27 : -27, COLB[b], 1.15);   // (dal tentacolo al giro grande)
+      var fg = LB + LC * giri();
+      sopra += grande(P[cellaA(b, fg)], P[cellaA(b, fg + 1)], COLB[b], b) + grande(P[cellaA(b, fg + LD)], P[129], COLB[b], b);
+    }
+    for (var g1 = 0; g1 < LC; g1++) sopra += punta(P[101 + g1], P[101 + (g1 + 1) % LC], 31, "#fff");
+    for (var g2 = 0; g2 < LD; g2++) sopra += punta(P[121 + g2], P[121 + (g2 + 1) % LD], 8, "#fff", 1.25);
     var st = el("div", { class: "tabellone-polpo-svg" }); st.innerHTML = "<svg viewBox='0 0 " + PW + " " + PH + "' width='100%' height='100%'>" + o + "</svg>"; box.appendChild(st);
-    var P = posti(), ult = 129, nomi = [];
+    var ult = 129, nomi = [];
     Object.keys(P).forEach(function (n) {
       n = +n; if (n > 200) return;
       var p = P[n], sk = n === ult ? "bollito" : sfidaDi(n).k, f = figura(sk, "tabellone-u"), nm = CORTI[sk] || (sfidaK(sk) || {}).titolo || "";
       nomi.push(el("b", { class: "tabellone-nm" + (nm.length > 10 ? " lungo" : ""), text: nm, "data-n": n, style: "left:" + p[0] / PW * 100 + "%;top:" + (p[1] + p[2]) / PH * 100 + "%" }));   // (il nome sulla casella: si capisce dal divano senza guardare l'elenco)
       f.style.left = p[0] / PW * 100 + "%"; f.style.top = p[1] / PH * 100 + "%"; f.style.setProperty("--r", p[2]); f.setAttribute("data-n", n); box.appendChild(f);
     });
+    var fr = el("div", { class: "tabellone-polpo-svg" }); fr.innerHTML = "<svg viewBox='0 0 " + PW + " " + PH + "' width='100%' height='100%'>" + sopra + "</svg>"; box.appendChild(fr); UI.porte = fr;
     nomi.forEach(function (x) { box.appendChild(x); });   // (sopra a tutte le caselle: nessun nome coperto)
   }
   // la partenza di ognuno (il suo gettone in punta al tentacolo) e i numeri del dado sulle sei caselle davanti a chi tira
   function bandierine() {
     if (!UI.bandiere || !polpo()) return;
-    var c = cur(), tira = S.fase === "tira" ? c.id + c.pos : "", k = tira + "|" + S.players.map(function (p) { return p.id + p.via; }).join(); if (UI.bandiere._k === k) return; UI.bandiere._k = k;
+    var c = cur(), tira = S.fase === "tira" ? c.id + c.pos : "", k = tira + "|" + (c ? c.id : "") + "|" + S.players.map(function (p) { return p.id + p.via; }).join(); if (UI.bandiere._k === k) return; UI.bandiere._k = k;
     svuota(UI.bandiere); var P = posti();
     function su(q, cls, figli, r) { var n = el("div", { class: cls, style: "left:" + q[0] / PW * 100 + "%;top:" + q[1] / PH * 100 + "%" }, figli); n.style.setProperty("--r", r || q[2]); UI.bandiere.appendChild(n); }
-    for (var b = 0; b < BRACCI; b++) { su(P[201 + b], "tabellone-via", [el("b", { text: "VIA" })]); }
+    for (var b = 0; b < BRACCI; b++) { su(P[201 + b], "tabellone-via", [el("b", { text: "VIA" })]); UI.bandiere.lastChild.style.borderColor = COLB[b]; }
+    if (UI.porte) [].forEach.call(UI.porte.querySelectorAll(".tabellone-porta"), function (x) { x.classList.toggle("mia", !!c && +x.getAttribute("data-b") === (c.via || 0) % BRACCI); });   // (le frecce di chi tira si accendono)
     if (tira) for (var v = 1; v <= 6 && c.pos + v <= passi(); v++) {
       // (il numero sta di lato alla strada, verso l'alto: non copre il nome della casella accanto)
       var q0 = P[cella(c, c.pos + v)], qa = P[cella(c, c.pos + v - 1)], qb = P[cella(c, Math.min(passi(), c.pos + v + 1))], lx = qa[1] - qb[1], ly = qb[0] - qa[0], ll = Math.hypot(lx, ly) || 1; if (ly > 0) { lx = -lx; ly = -ly; }
@@ -2376,6 +2398,7 @@
       ".tabellone-t-dado{flex:1;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-radius:28px;border:0;background:var(--n-lampone);color:#fff;font:inherit;font-size:1.6em;font-weight:900;box-shadow:0 20px 50px rgba(224,34,90,.45);cursor:pointer}.tabellone-t-dado span{font-size:3.2em;line-height:1}.tabellone-t-dado:disabled{opacity:.5}",
       ".tabellone-t-segreto{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:20px;background:var(--o-carta-viva);border:2px solid var(--n-lampone);text-align:center}.tabellone-t-segreto b{font-size:2em;line-height:1.15}.tabellone-t-segreto small{font-weight:800;opacity:.85}.tabellone-t-segreto span{font-size:.85em;opacity:.7}",
       // 🐙 il polpo
+      ".tabellone-porta.mia path{stroke:#fff;stroke-width:7;animation:tabellone-porta 1.4s ease-in-out infinite}@keyframes tabellone-porta{0%,100%{transform:translateX(-3px)}50%{transform:translateX(4px)}}",
       ".tabellone-tavola.polpo{background:none}.tabellone-polpo-svg{position:absolute;inset:0}",
       ".tabellone-fig{display:flex;align-items:center;justify-content:center;box-sizing:border-box;border-radius:50%;background:#12162a url(carte/tabellone/caselle2.webp) 0 0/500% 700% no-repeat;border:3px solid var(--c);line-height:1;color:#fff}.tabellone-fig.senza-foto{background-image:none}.tabellone-fig.p{width:clamp(26px,2.3vw,50px);height:clamp(26px,2.3vw,50px);flex:none;font-size:clamp(13px,1.25vw,28px)}.tabellone-fig.g{width:clamp(44px,4.2vw,92px);height:clamp(44px,4.2vw,92px);flex:none}",
       ".tabellone-u.senza-foto{padding-bottom:calc(var(--u)*20)}.tabellone-nm{position:absolute;z-index:1;transform:translate(-50%,-100%);padding:calc(var(--u)*2.5) calc(var(--u)*8);border-radius:calc(var(--u)*12);background:#0b0e1c;color:#fff;font-weight:900;font-size:calc(var(--u)*18.5);line-height:1.08;white-space:nowrap;letter-spacing:-.01em}.tabellone-nm.lungo{font-size:calc(var(--u)*15.5);padding-left:calc(var(--u)*6);padding-right:calc(var(--u)*6)}.tabellone-u{position:absolute;transform:translate(-50%,-50%);width:calc(var(--u)*var(--r)*2);height:calc(var(--u)*var(--r)*2);font-size:calc(var(--u)*var(--r)*1.08)}",
