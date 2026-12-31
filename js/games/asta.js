@@ -3380,6 +3380,10 @@
   // "proprietario" = solo IL PAPPONE · "tutti". Cambia solo COME si vede e ogni telefono decide per sé. Su un telefono solo: localStorage "sg-campo-mov" = "1" o "0". Per le prove: window.__MOVIMENTO = true / false
   var MOVIMENTO = "proprietario", MOVE = false;
   function movimentoPer(t) { if (window.__MOVIMENTO != null) return !!window.__MOVIMENTO; var c = null; try { c = localStorage.getItem("sg-campo-mov"); } catch (e) {} if (c === "0" || c === "1") return c === "1"; return MOVIMENTO === "tutti" || (MOVIMENTO === "proprietario" && proprietario(t)); }
+  // 🎥 L'INQUADRATURA (31 dic 2026, passo 2 di 4): più da vicino al tiro, sul rigore e sulla parata, e poi si riapre, come in TV. Stesse parole degli altri interruttori;
+  // su un telefono solo: localStorage "sg-campo-inq" = "1" o "0". Per le prove: window.__INQUADRATURA = true / false
+  var INQUADRATURA = "proprietario", INQ = false;
+  function inquadraturaPer(t) { if (window.__INQUADRATURA != null) return !!window.__INQUADRATURA; var c = null; try { c = localStorage.getItem("sg-campo-inq"); } catch (e) {} if (c === "0" || c === "1") return c === "1"; return INQUADRATURA === "tutti" || (INQUADRATURA === "proprietario" && proprietario(t)); }
   function calcNuovi() { return CAMPO_NUOVO && GRAF2.on && window.SGCalciatoriC || null; }
   // ⏱️ IL PIANO DOPO L'ASTA: tutto quello che si vede (le rose che si scoprono, la giornata, le pagelle) ha un'ora precisa, scritta
   // sull'orologio di chi tiene la partita: cron = { t0: quando comincia, seg: [[h, g, v]] (da h si corre a velocità v: 1, o 2 col ⏩;
@@ -7079,7 +7083,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     GK_PARTITA = (opz.serieA && opz.serieA.gk) || {}; GK_NO = {}; (function (G) { Object.keys(GK_PARTITA).forEach(function (sq) { (G[sq] || []).forEach(function (k) { if (k !== GK_PARTITA[sq]) GK_NO[k] = 1; }); }); })(gemelliP());   // 🧤 (i portieri gemelli: quello della partita)
     if (opz.serieA) { caricaStadio(); caricaSpalti(); caricaAlto(); caricaRec(); caricaLato(); caricaPodioSf(podioLargo(window.innerWidth, window.innerHeight) ? "pc" : "tel"); }   // 🔊 🏟️ (i suoni veri e gli spalti di Gemini: solo adesso, quando arriva la giornata)
     VOCE_ORA = voceGolPer(t);   // 🎙 (la telecronaca di prova)
-    MOVE = movimentoPer(t); CAMPO_NUOVO = campoNuovoPer(t);   // ⚽ (i calciatori nuovi: solo chi li ha accesi)
+    MOVE = movimentoPer(t); INQ = inquadraturaPer(t); CAMPO_NUOVO = campoNuovoPer(t);   // ⚽ (i calciatori nuovi: solo chi li ha accesi)
     var el = t.el, R = { el: el, chiave: opz.chiave, opz: opz, righe: righe, timer: [], iv: null, finito: false, conta: [], gufi: {}, prosp: prospettivaPer(t) }, sfondo = el("div", { class: "sa-sfondo" });
     gufoDallaFoto(R, opz.gufi);
     mettiStadio(sfondo); R.sfondo = sfondo;
@@ -10911,7 +10915,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     disegnaScheda();
   }
   function cifreA(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }   // (1.000)
-  window.SGAstaAspetto = { movimento: function (v) { if (v != null) MOVE = !!v; return MOVE; }, movimentoPer: movimentoPer, campoNuovo: function (v) { if (v != null) CAMPO_NUOVO = !!v; return CAMPO_NUOVO; }, campoPer: campoNuovoPer, apri: function (k) { apriPersonalizza(k); }, facce: apriFacce, vero: aspettoVero, colori: coloriAspetto, prop: function () { return ASP_PROP; },
+  window.SGAstaAspetto = { movimento: function (v) { if (v != null) MOVE = !!v; return MOVE; }, movimentoPer: movimentoPer, inquadratura: function (v) { if (v != null) INQ = !!v; return INQ; }, inquadraturaPer: inquadraturaPer, campoNuovo: function (v) { if (v != null) CAMPO_NUOVO = !!v; return CAMPO_NUOVO; }, campoPer: campoNuovoPer, apri: function (k) { apriPersonalizza(k); }, facce: apriFacce, vero: aspettoVero, colori: coloriAspetto, prop: function () { return ASP_PROP; },
 
     mappe: function () { return ASP_MAPPE; }, unisci: unisciAspetto, carica: caricaAspettoProp, mio: mioAsp,   // (🎨 per le prove delle facce di Paky e Sery)
     stagione: function (id) { if (id !== undefined) usaStagione(id); return STAG_ATT; }, persona: personaDi,   // (📅🧑 per le prove delle facce condivise)
@@ -13088,11 +13092,30 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       });
     }
     ALTO.dopo = function () { if (!A.sc && !A.raf && A.w && document.body.contains(cv)) disegna(null, 0); };   // (le foto arrivano mentre si guarda il campo intero: subito)
+    // 🎥 L'INQUADRATURA (passo 2): di quanto stringere (1 = come sempre) e quanto guardare anche la porta. ANTI-SPOILER: l'avvicinamento parte e cresce solo da
+    // sc.tVicino, uguale in ogni esito della scena, e si riapre solo quando l'esito si è già visto. Il pallone e la porta restano sempre dentro
+    var INQ_Z = 1.22, INQ_LARGA = 0.93, INQ_V = 0.011, INQ_DENTRO = 0.95;
+    function inquadra(sc, p) {
+      var t = sc.tVicino != null ? sc.tVicino : sc.tiroDa != null ? sc.tiroDa : sc.calcio; if (!INQ || !A.pv || sc.replay || t == null || t <= 0) return null;
+      var fine = Math.max(sc.dunque || 0, sc.rete || 0, t + 0.12) + 0.06, a = sc.tipo === "rig" ? liscio(p / t) : liscio((p - t + 0.05) / 0.12), b = 1 - liscio((p - fine) / 0.16);   // (il rigore: piano piano fin dal fischio)
+      return { k: a * b, dopo: 1 - b };
+    }
+    function pallaMedia(sc, p) { var x = 0, y = 0; for (var k = 0; k < 5; k++) { var q = lungo(sc.palla, Math.max(0, p - k * 0.025), true) || [0, 0.5, 0.5, 0], s = P(sc, q[1], q[2]); x += s[0] / 5; y += s[1] / 5; } return [x, y]; }
+    function inqZoom(sc, p, zB) {   // quanto stringe a p: cambia piano (INQ_V al massimo a ogni passo), calcolato in avanti guardando solo quello che c'è già stato
+      var K = A.w + "|" + A.h + "|" + vrs(sc), T = sc.__inq; if (!T || T.K !== K) T = sc.__inq = { K: K, l: [1] };
+      var x = Math.max(0, Math.min(1, p)) * 240, k0 = Math.floor(x), k1 = Math.min(240, k0 + 1), g = P(sc, 0.5, 0.9);
+      while (T.l.length <= k1) {
+        var j = T.l.length, t = j / 240, i = inquadra(sc, t), z = zB(t), b = pallaMedia(sc, t), m = T.l[j - 1];
+        var entro = Math.min(A.h * INQ_DENTRO / Math.max(1, Math.abs(b[1] - g[1])), A.w * 0.8 / Math.max(1, Math.abs(b[0] - g[0]))) / z;   // (il pallone e la porta restano dentro)
+        var v = 1 + (Math.max(1, Math.min(INQ_Z, entro)) - 1) * i.k; if (sc.rete == null) v *= 1 - (1 - INQ_LARGA) * i.dopo; T.l.push(m + Math.max(-INQ_V, Math.min(INQ_V, v - m)));
+      }
+      return T.l[k0] + (T.l[k1] - T.l[k0]) * (x - k0);
+    }
     function camera(sc, p) {
       if (sc && sc.quarto) return camQuarto(sc);   // ⏱️
       if (sc && sc.stacco) return camStacco(sc);   // 📺
       if (!sc) return A.pv ? { cx: A.w / 2, cy: A.h * 0.644, z: 1.45 } : { cx: A.w / 2, cy: A.h / 2, z: 1 };   // (📐 il campo intero: tutto il campo grande, dalla fascia dello stadio in alto alla porta in basso staccata dal bordo)
-      var z = (A.vert ? 1.6 : 1.35) * (A.pv ? PROSP_ZM * (sc.verso < 0 ? PROSP_SU : 1) * vicino(sc, p) : 1) - (sc && sc.bandiera != null && p > sc.bandiera ? 0.3 * liscio((p - sc.bandiera) / 0.12) : 0) + (sc.zoomFine || 0) * liscio((p - (sc.tz || 0.55)) / Math.max(0.05, 1 - (sc.tz || 0.55)) * 1.6) + (sc.replay ? 0.25 : 0);
+      function zBase(p) { return (A.vert ? 1.6 : 1.35) * (A.pv ? PROSP_ZM * (sc.verso < 0 ? PROSP_SU : 1) * vicino(sc, p) : 1) - (sc && sc.bandiera != null && p > sc.bandiera ? 0.3 * liscio((p - sc.bandiera) / 0.12) : 0) + (sc.zoomFine || 0) * liscio((p - (sc.tz || 0.55)) / Math.max(0.05, 1 - (sc.tz || 0.55)) * 1.6) + (sc.replay ? 0.25 : 0); } var z = zBase(p);
       if (sc.fest && sc.rete != null && p > sc.rete && !sc.replay) z += FESTA_Z * liscio((p - sc.rete - 0.03) / 0.17) * (sc.bandiera != null ? 1 - liscio((p - sc.bandiera) / 0.12) : 1);   // 🎉 (solo dopo il gol: si avvicina a chi esulta)
       if (sc.daZ != null) z += (sc.daZ - z) * (1 - liscio(p / 0.3));   // 👕 (la maglia tolta: parte dall'inquadratura dell'esultanza, senza scatto)
       var bx = 0, by = 0, k, q, s;
@@ -13100,6 +13123,12 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       var g = P(sc, 0.5, 0.88), cx = bx / 5 * 0.72 + g[0] * 0.28, cy = by / 5 * 0.72 + g[1] * 0.28, hw = A.w / (2 * z), hh = A.h / (2 * z);
       var pz = A.pv ? piazzato(sc) : null;   // 🚩 (prima che si batta: l'area con la mischia; poi piano piano sul pallone)
       if (pz && p < pz.t + 0.1) { var wq = 1 - liscio(Math.max(0, p - pz.t) / 0.1); cx += (pz.cx - cx) * wq; cy += (pz.cy - cy) * wq; }
+      var inq = inquadra(sc, p);
+      if (inq) {
+        cx += (bx / 5 * 0.6 + g[0] * 0.4 - cx) * inq.k; cy += (by / 5 * 0.6 + g[1] * 0.4 - cy) * inq.k;
+        z *= inqZoom(sc, p, zBase);
+        hw = A.w / (2 * z); hh = A.h / (2 * z);
+      }
       if (sc.fest && sc.rete != null && p > sc.rete) { var qf = lungo(sc.fest.pts, p), sf = P(sc, qf[1], qf[2]), wf = liscio((p - sc.rete - 0.03) / 0.15) * (FESTA_Z ? 0.94 : 0.82); cx += (sf[0] - cx) * wf; cy += (sf[1] - cy) * wf; }   // (dopo il gol: su chi esulta)
       if (sc.gl && sc.bandiera != null && p > sc.bandiera) { var qg = lungo(sc.gl.pts, p), sg = P(sc, qg[1], qg[2]), wg = liscio((p - sc.bandiera) / 0.12) * (A.pv ? 1 : 0.5); cx += (sg[0] - cx) * wg; cy += (sg[1] - cy) * wg; }   // 🚩 (la bandierina alzata: si vede il guardalinee)
       if (sc.guarda) { var qGu = lungo(sc.guarda.pts, p), sGu = P(sc, qGu[1], qGu[2]); var wGu = 0.8 * (sc.guardaDa != null ? liscio((p - sc.guardaDa) / 0.1) : 1); cx += (sGu[0] - cx) * wGu; cy += (sGu[1] - cy) * wGu; }   // 👕 (22 nov 2026: l'esultanza senza maglia: su chi esulta, non sul pallone in rete)
