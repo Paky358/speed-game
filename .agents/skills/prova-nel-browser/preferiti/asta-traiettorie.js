@@ -10,7 +10,7 @@
   var W = window, A = COPIONE.aiuti, no = A.no;
   var SCENE = ["cross", "angolo", "unodue", "contro", "pallonetto", "fuori", "slalom", "punizione", "tapin", "centrocampo", "mischia", "testa", "incrocio", "miracolo", "assedio", "ultimo",
     "secondopalo", "presa", "tuffo", "vuota", "tre", "filtrante", "rasoterra", "giro", "muro", "corta", "volee",
-    "pressing", "laterale", "papera", "glt", "ribattuta", "fuga", "rimessa", "rimessalunga", "cambio", "fascia", "adue", "tikitaka", "sponda", "centrovuota", "lampo", "fuga+lancio"];
+    "pressing", "laterale", "papera", "glt", "ribattuta", "fuga", "rimessa", "rimessalunga", "cambio", "fascia", "adue", "tikitaka", "sponda", "centrovuota", "lampo", "raddoppio", "girata", "velo", "rubata", "toccata", "recupero", "spalla", "finta", "riprova", "pugno", "fuga+lancio"];
   var ESITI = ["gol", "parata", "palo", "traversa", "fuori", "alto", "linea"];
   var MX = 68, MY = 105;   // (metri: di traverso e lungo il campo)
   async function motore(w, dove) {
@@ -187,7 +187,7 @@ COPIONE.aggiungi("tr5", { nome: "🧱 nei gol il pallone non sfiora nessuno che 
   opz = opz || {};
   var W = window, w = await W.apriTel("Paky", { x: 0 }), src = await (await fetch((opz.src || "/js/games/asta.js") + "?" + Date.now())).text(), F = {}, ag = "function costruisciMazzoFanta(n) {";
   src = src.replace(ag, "FUORI.scena = scena; FUORI.lungo = lungo; " + ag); new w.Function("SG", "FUORI", src)({ registra: function () {}, bot: w.SG && w.SG.bot }, F);
-  var SC = ["cross", "angolo", "unodue", "contro", "pallonetto", "fuori", "slalom", "punizione", "tapin", "centrocampo", "mischia", "testa", "incrocio", "miracolo", "assedio", "ultimo", "secondopalo", "presa", "tuffo", "vuota", "tre", "filtrante", "rasoterra", "giro", "muro", "corta", "volee", "laterale", "papera", "glt", "ribattuta", "fuga", "rimessa", "rimessalunga", "cambio", "fascia", "adue", "tikitaka", "sponda", "centrovuota", "lampo"];
+  var SC = ["cross", "angolo", "unodue", "contro", "pallonetto", "fuori", "slalom", "punizione", "tapin", "centrocampo", "mischia", "testa", "incrocio", "miracolo", "assedio", "ultimo", "secondopalo", "presa", "tuffo", "vuota", "tre", "filtrante", "rasoterra", "giro", "muro", "corta", "volee", "laterale", "papera", "glt", "ribattuta", "fuga", "rimessa", "rimessalunga", "cambio", "fascia", "adue", "tikitaka", "sponda", "centrovuota", "lampo", "raddoppio", "girata", "velo", "rubata", "toccata", "recupero", "spalla", "finta", "riprova", "pugno"];
   var per = {}, es = [], n = 0, minB = 99;
   SC.forEach(function (v) {
     for (var seme = 1; seme <= (opz.semi || 60); seme++) {

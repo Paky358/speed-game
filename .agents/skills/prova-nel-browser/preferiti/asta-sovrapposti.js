@@ -201,7 +201,7 @@
     return quanti + " azioni: " + (ms / quanti).toFixed(1) + " ms per un'azione intera (" + (ms / quanti / 240 * 1000).toFixed(0) + " µs a passo, sul telefono un passo a fotogramma); il passetto più grande da un passo all'altro " + maxP.toFixed(2) + " omini, lo spostamento più grande " + maxSalto.toFixed(2) + " omini";
   } });
   var SCENE = ["cross", "angolo", "unodue", "contro", "pallonetto", "fuori", "slalom", "punizione", "tapin", "centrocampo", "mischia", "testa", "incrocio", "miracolo", "assedio", "ultimo",
-    "secondopalo", "presa", "tuffo", "vuota", "tre", "filtrante", "rasoterra", "giro", "muro", "corta", "volee", "pressing", "laterale", "papera", "glt", "ribattuta", "fuga", "rimessa", "rimessalunga", "cambio", "fascia", "adue", "tikitaka", "sponda", "centrovuota", "lampo"];
+    "secondopalo", "presa", "tuffo", "vuota", "tre", "filtrante", "rasoterra", "giro", "muro", "corta", "volee", "pressing", "laterale", "papera", "glt", "ribattuta", "fuga", "rimessa", "rimessalunga", "cambio", "fascia", "adue", "tikitaka", "sponda", "centrovuota", "lampo", "raddoppio", "girata", "velo", "rubata", "toccata", "recupero", "spalla", "finta", "riprova", "pugno"];
   var ESITI = ["gol", "parata", "palo", "traversa", "fuori", "alto", "linea"];
   function dove(pts, t) { if (t <= pts[0][0]) return pts[0].slice(1, 4); for (var i = 1; i < pts.length; i++) if (t <= pts[i][0]) { var a = pts[i - 1], b = pts[i], k = b[0] > a[0] ? (t - a[0]) / (b[0] - a[0]) : 1; return a.slice(1, 4).map(function (v, j) { return v + (b[j + 1] - v) * k; }); } return pts[pts.length - 1].slice(1, 4); }
   function diversi(a, b) { for (var i = 0; i < a.length; i++) if (Math.abs(a[i] - b[i]) > 1e-6) return true; return false; }
