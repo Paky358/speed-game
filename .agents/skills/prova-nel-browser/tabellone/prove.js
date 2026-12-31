@@ -930,6 +930,11 @@
     [].forEach.call(P.document.querySelectorAll(".tabellone-u"), function (e) { var r = e.getBoundingClientRect(), n = P.document.querySelector(".tabellone-nm[data-n='" + e.getAttribute("data-n") + "']"); C.push([r.left + r.width / 2, r.top + r.height / 2, r.width / 2, n.textContent]); if (r.left < tav.left || r.right > tav.right || r.top < tav.top || r.bottom > tav.bottom) ko.push("fuori: " + n.textContent); var rn = n.getBoundingClientRect(); if (rn.width > r.width * 1.32 || rn.left < tav.left || rn.right > tav.right || rn.bottom > tav.bottom) ko.push("nome troppo lungo: " + n.textContent + " " + [rn.width, r.width, rn.left - tav.left, tav.right - rn.right, tav.width].map(Math.round)); });
     if (C.length !== 61) ko.push("caselle disegnate " + C.length);
     C.forEach(function (a, x) { C.forEach(function (b, y) { if (y > x && Math.hypot(a[0] - b[0], a[1] - b[1]) < a[2] + b[2] - 1) ko.push("si toccano " + a[3] + " e " + b[3]); }); });
+    // (31 dic 2026) il polpo di Gemini, le frecce grandi (due per tentacolo) e accese solo le due di chi tira
+    var im = P.document.querySelector(".tabellone-tavola .tabellone-img"), pt = [].slice.call(P.document.querySelectorAll(".tabellone-porta")), mie = pt.filter(function (x) { return x.classList.contains("mia"); });
+    if (!im || !im.naturalWidth) ko.push("manca l'immagine del polpo"); if (pt.length !== 8) ko.push("frecce grandi " + pt.length);
+    if (mie.length !== 2 || mie.some(function (x) { return +x.getAttribute("data-b") !== S.players[S.turno].via; })) ko.push("frecce accese sbagliate " + mie.length);
+    pt.forEach(function (x) { var r = x.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; if (C.some(function (c) { return Math.hypot(c[0] - cx, c[1] - cy) < c[2]; })) ko.push("una freccia grande sta sopra una casella"); });
     var quanti = [0, 0, 0, 0]; S.players.forEach(function (p) { quanti[p.via]++; }); if (quanti.slice().sort().join() !== "2,2,3,3") ko.push("divisi male " + quanti);
     [1, 2].forEach(function (giri) {
       S.giri = giri; var N = giri === 1 ? 37 : 57, prime = {};

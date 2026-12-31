@@ -224,3 +224,11 @@ Il proprietario: «una persona da telefono entra e tira i dadi da telefono, senz
 - Il proprietario, guardandolo: «non capisco come si arriva alle caselle sotto, cioè al cerchio più piccolo». **Ogni tentacolo ha il suo colore** (`COLB`: giallo, azzurro, verde, rosa), lo stesso per il bordo del VIA, le freccine del tentacolo, la **freccia grande** che dal giro grande porta alle caselle interne e quella che da lì porta al centro. Bianche le freccine del giro grande e di quello interno. Le due frecce grandi di chi tira hanno il bordo bianco e si muovono piano.
 - Le freccine stanno negli incavi tra una casella e l'altra: non coprono né i disegni né i nomi.
 - Foto prima/dopo: `D:/SG-tabellone-prove/fogli/tabellone-polpo-prima-dopo.jpg`; strumenti in `D:/SG-tabellone-prove/capodanno/giro8/` (`foto8.js`, `foglio.js`).
+
+### Le immagini di tutte le caselle (31 dic 2026, notte)
+- Il proprietario: «servono anche le immagini di tutte le caselle fatte con Gemini». Fatte le 25 che mancavano (24 sfide e l'arrivo) nello stesso stile delle 7 del 30 dic: ora tutte e 31 le sfide e l'arrivo hanno la loro. Foto di amici, calciatori e personaggi non ci sono più sul polpo: al loro posto un simbolo della sfida.
+- Il foglio è `carte/tabellone/caselle3.webp` (5 per fila, 7 file, 256 punti l'una, ordine = `DISEGNI`). Soggetti in `D:/SG-tabellone-prove/capodanno/giro8/soggetti.md`, originali in `giro8/immagini/`, montaggio `giro8/monta8.js` (per cambiarne una: si sostituisce l'originale, si rimonta con un NOME DI FILE NUOVO).
+- Le quattro partenze «VIA» non hanno immagine: lì stanno le pedine.
+- Fatte con Gemini dal Chrome del proprietario, «Neon» col ragionamento «Alta», una dopo l'altra nella stessa conversazione, con Tell e Daltony allegate come modello: da 1 a 5 minuti l'una, tutte buone al primo tentativo.
+- La lista «cosa c'è davanti»: «Mimmedesimo» era tagliato, ora ci sta.
+- Controllo di tutte le caselle aperte una per una: `giro8/caselle-tutte.js`.
