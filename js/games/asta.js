@@ -3384,6 +3384,11 @@
   // su un telefono solo: localStorage "sg-campo-inq" = "1" o "0". Per le prove: window.__INQUADRATURA = true / false
   var INQUADRATURA = "proprietario", INQ = false;
   function inquadraturaPer(t) { if (window.__INQUADRATURA != null) return !!window.__INQUADRATURA; var c = null; try { c = localStorage.getItem("sg-campo-inq"); } catch (e) {} if (c === "0" || c === "1") return c === "1"; return INQUADRATURA === "tutti" || (INQUADRATURA === "proprietario" && proprietario(t)); }
+  // 💡 LUCI E OMBRE (31 dic 2026, passo 3 di 4): l'ombra vera di ogni calciatore (la sua forma, che corre con lui) e del pallone, il prato con più profondità, i
+  // riflettori della sera. Su un telefono solo: localStorage "sg-campo-luci" = "1" o "0". Per le prove: window.__LUCI = true / false
+  var LUCI = "proprietario", LUCE = false;
+  function luciPer(t) { if (window.__LUCI != null) return !!window.__LUCI; var c = null; try { c = localStorage.getItem("sg-campo-luci"); } catch (e) {} if (c === "0" || c === "1") return c === "1"; return LUCI === "tutti" || (LUCI === "proprietario" && proprietario(t)); }
+  function luciOn() { return LUCE && !!calcNuovi(); }
   function calcNuovi() { return CAMPO_NUOVO && GRAF2.on && window.SGCalciatoriC || null; }
   // ⏱️ IL PIANO DOPO L'ASTA: tutto quello che si vede (le rose che si scoprono, la giornata, le pagelle) ha un'ora precisa, scritta
   // sull'orologio di chi tiene la partita: cron = { t0: quando comincia, seg: [[h, g, v]] (da h si corre a velocità v: 1, o 2 col ⏩;
@@ -7083,7 +7088,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     GK_PARTITA = (opz.serieA && opz.serieA.gk) || {}; GK_NO = {}; (function (G) { Object.keys(GK_PARTITA).forEach(function (sq) { (G[sq] || []).forEach(function (k) { if (k !== GK_PARTITA[sq]) GK_NO[k] = 1; }); }); })(gemelliP());   // 🧤 (i portieri gemelli: quello della partita)
     if (opz.serieA) { caricaStadio(); caricaSpalti(); caricaAlto(); caricaRec(); caricaLato(); caricaPodioSf(podioLargo(window.innerWidth, window.innerHeight) ? "pc" : "tel"); }   // 🔊 🏟️ (i suoni veri e gli spalti di Gemini: solo adesso, quando arriva la giornata)
     VOCE_ORA = voceGolPer(t);   // 🎙 (la telecronaca di prova)
-    MOVE = movimentoPer(t); INQ = inquadraturaPer(t); CAMPO_NUOVO = campoNuovoPer(t);   // ⚽ (i calciatori nuovi: solo chi li ha accesi)
+    MOVE = movimentoPer(t); INQ = inquadraturaPer(t); LUCE = luciPer(t); CAMPO_NUOVO = campoNuovoPer(t);   // ⚽ (i calciatori nuovi: solo chi li ha accesi)
     var el = t.el, R = { el: el, chiave: opz.chiave, opz: opz, righe: righe, timer: [], iv: null, finito: false, conta: [], gufi: {}, prosp: prospettivaPer(t) }, sfondo = el("div", { class: "sa-sfondo" });
     gufoDallaFoto(R, opz.gufi);
     mettiStadio(sfondo); R.sfondo = sfondo;
@@ -10915,7 +10920,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     disegnaScheda();
   }
   function cifreA(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }   // (1.000)
-  window.SGAstaAspetto = { movimento: function (v) { if (v != null) MOVE = !!v; return MOVE; }, movimentoPer: movimentoPer, inquadratura: function (v) { if (v != null) INQ = !!v; return INQ; }, inquadraturaPer: inquadraturaPer, campoNuovo: function (v) { if (v != null) CAMPO_NUOVO = !!v; return CAMPO_NUOVO; }, campoPer: campoNuovoPer, apri: function (k) { apriPersonalizza(k); }, facce: apriFacce, vero: aspettoVero, colori: coloriAspetto, prop: function () { return ASP_PROP; },
+  window.SGAstaAspetto = { movimento: function (v) { if (v != null) MOVE = !!v; return MOVE; }, movimentoPer: movimentoPer, inquadratura: function (v) { if (v != null) INQ = !!v; return INQ; }, inquadraturaPer: inquadraturaPer, luci: function (v) { if (v != null) LUCE = !!v; return LUCE; }, luciPer: luciPer, campoNuovo: function (v) { if (v != null) CAMPO_NUOVO = !!v; return CAMPO_NUOVO; }, campoPer: campoNuovoPer, apri: function (k) { apriPersonalizza(k); }, facce: apriFacce, vero: aspettoVero, colori: coloriAspetto, prop: function () { return ASP_PROP; },
 
     mappe: function () { return ASP_MAPPE; }, unisci: unisciAspetto, carica: caricaAspettoProp, mio: mioAsp,   // (🎨 per le prove delle facce di Paky e Sery)
     stagione: function (id) { if (id !== undefined) usaStagione(id); return STAG_ATT; }, persona: personaDi,   // (📅🧑 per le prove delle facce condivise)
@@ -12321,11 +12326,41 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     return P.ok ? P.im : null;
   }
   // la tela del prato nei metri del campo: X lungo il campo da -0,2 a 1,2, Y di traverso da -0,2 a 1,2 (le righe: X 0,03-0,97, Y 0,06-0,94)
+  // 💡 (LUCI) il prato con la profondità: le fasce del taglio col pelo che cambia verso, le chiazze dell'erba, le zone consumate davanti alle porte, a metà campo e sul dischetto
+  function pratoVivo(g, TW, TH, mx, my, sera) {
+    var i, j, r = 77, caso = function () { r = (r * 1103515245 + 12345) % 2147483648; return r / 2147483648; }, m = (mx(1) - mx(0)) * 0.94 / 105, mt = (my(1) - my(0)) * 0.88 / 68;
+    g.fillStyle = "#2d7836"; g.fillRect(0, 0, TW, TH);
+    for (i = -4; i < 22; i++) {   // (ogni fascia ha una sfumatura: è il pelo dell'erba piegato)
+      var x0 = mx(0.03 + 0.94 * i / 18), x1 = mx(0.03 + 0.94 * (i + 1) / 18), gr = g.createLinearGradient(x0, 0, x1, 0), ch = i % 2 !== 0;
+      gr.addColorStop(0, ch ? "#42994b" : "#286e32"); gr.addColorStop(0.5, ch ? "#3c9146" : "#2a7134"); gr.addColorStop(1, ch ? "#368a41" : "#2d7637"); g.fillStyle = gr; g.fillRect(x0, 0, x1 - x0 + 1, TH);
+    }
+    for (j = 0; j < 12; j += 2) { g.fillStyle = "rgba(255,255,210,.035)"; g.fillRect(0, my(0.06 + 0.88 * j / 12), TW, my(0.06 + 0.88 * (j + 1) / 12) - my(0.06 + 0.88 * j / 12)); }   // (il taglio incrociato, appena)
+    function chiazza(X, Y, a, b, col) { g.save(); g.translate(X, Y); g.scale(a, b); var q = g.createRadialGradient(0, 0, 0, 0, 0, 1); q.addColorStop(0, col); q.addColorStop(1, col.replace(/[\d.]+\)$/, "0)")); g.fillStyle = q; g.fillRect(-1, -1, 2, 2); g.restore(); }
+    for (i = 0; i < 260; i++) { var rr = (2 + caso() * 5); chiazza(caso() * TW, caso() * TH, rr * m, rr * mt * 0.8, i % 2 ? "rgba(10,50,18,.07)" : "rgba(170,215,95,.05)"); }
+    for (i = 0; i < 26000; i++) { g.fillStyle = i % 2 ? "rgba(8,45,16,.09)" : "rgba(150,220,120,.035)"; g.fillRect(caso() * TW, caso() * TH, 2 + caso() * 3, 1.5); }   // (i ciuffi)
+    [[0.03, 1], [0.97, -1]].forEach(function (q) {   // (la terra che si vede dove si gioca di più)
+      for (var n = 0; n < 16; n++) chiazza(mx(q[0]) + q[1] * m * (0.8 + caso() * 4.5), my(0.5) + (caso() - 0.5) * 9 * mt, m * (0.7 + caso() * 1.3), mt * (0.8 + caso() * 1.6), "rgba(150,128,66,.09)");
+      chiazza(mx(q[0]) + q[1] * 11 * m, my(0.5), 1.1 * m, 1.1 * mt, "rgba(150,128,66,.16)");
+    });
+    for (i = 0; i < 9; i++) chiazza(mx(0.5) + (caso() - 0.5) * 9 * m, my(0.5) + (caso() - 0.5) * 9 * mt, m * (1 + caso()), mt * (1 + caso()), "rgba(150,128,66,.05)");
+    if (!sera) {   // (di giorno il sole viene da una parte: il campo è appena più caldo di là e più fresco di qua)
+      var so = g.createLinearGradient(0, my(1.05), 0, my(-0.05)); so.addColorStop(0, "rgba(255,244,170,.10)"); so.addColorStop(0.5, "rgba(255,244,170,0)"); so.addColorStop(1, "rgba(0,26,34,.15)"); g.fillStyle = so; g.fillRect(0, 0, TW, TH);
+    }
+  }
+  var GIORNO_T = {};
+  function giornoTela(vert) {
+    var k = vert ? "v" : "h"; if (GIORNO_T[k]) return GIORNO_T[k];
+    var TW = 2048, TH = Math.round(TW * (68 / 0.88) / (105 / 0.94)), th = document.createElement("canvas"); th.width = TW; th.height = TH;
+    pratoVivo(th.getContext("2d"), TW, TH, function (X) { return (X + 0.2) / 1.4 * TW; }, function (Y) { return (Y + 0.2) / 1.4 * TH; }, false);
+    if (!vert) return (GIORNO_T[k] = th);
+    var tv = document.createElement("canvas"); tv.width = TH; tv.height = TW; var v = tv.getContext("2d"); v.setTransform(0, 1, -1, 0, TH, 0); v.drawImage(th, 0, 0); return (GIORNO_T[k] = tv);
+  }
   function notteTela(vert) {
-    var im = pratoNotteIm(), G = notteG(), k = (vert ? "v" : "h") + (im ? "i" : "s") + G.am; if (NOTTE_T[k]) return NOTTE_T[k];
+    var im = pratoNotteIm(), G = notteG(), vivo = !im && luciOn(), k = (vert ? "v" : "h") + (im ? "i" : vivo ? "l" : "s") + G.am; if (NOTTE_T[k]) return NOTTE_T[k];
     var TW = 2048, TH = Math.round(TW * (68 / 0.88) / (105 / 0.94)), th = document.createElement("canvas"); th.width = TW; th.height = TH; var g = th.getContext("2d");
     var mx = function (X) { return (X + 0.2) / 1.4 * TW; }, my = function (Y) { return (Y + 0.2) / 1.4 * TH; }, i;
     if (im) g.drawImage(im, 0, 0, TW, TH);
+    else if (vivo) pratoVivo(g, TW, TH, mx, my, true);
     else {   // (senza l'immagine: le strisce del taglio di sempre, con un po' di grana)
       g.fillStyle = "#2f7a37"; g.fillRect(0, 0, TW, TH); g.fillStyle = "#36873f";
       for (i = -3; i < 22; i += 2) { var x0 = mx(0.03 + 0.94 * i / 18), x1 = mx(0.03 + 0.94 * (i + 1) / 18); g.fillRect(x0, 0, x1 - x0, TH); }
@@ -12395,7 +12430,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       if (A.sc) NOTTE_ORA = !!A.sc.notte;   // 🌙
       var q = d * 1.8, vero = ctx; A.fondo = document.createElement("canvas"); A.fondo.width = Math.round(w * q); A.fondo.height = Math.round(h * q);
       ctx = A.fondo.getContext("2d"); ctx.setTransform(q, 0, 0, q, 0, 0); campo(); ctx = vero;   // (il campo si disegna una volta sola)
-      A.fondoK = notteOn() ? "n" + (PRATO_NOTTE.ok ? 1 : 0) + notteG().am : "g";   // 🌙 (com'era quando si è fatta: se cambia, misura() la rifà)
+      A.fondoK = (notteOn() ? "n" + (PRATO_NOTTE.ok ? 1 : 0) + notteG().am : "g") + (luciOn() ? "l" : "");   // 🌙 (com'era quando si è fatta: se cambia, misura() la rifà)
       disegna(A.sc || null, 0);
     };
     // dal campo intero (X lungo il campo, Y di traverso, 0-1) ai pixel; in verticale con un po' di margine sopra e sotto per le porte
@@ -12453,13 +12488,13 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     function poli(l, chiudi) { if (A.pj) { ctx.save(); ctx.setTransform(A.d, 0, 0, A.d, 0, 0); } ctx.beginPath(); l.forEach(function (p, i) { var s = base(p[0], p[1]); if (A.pj) s = campoSchermo(s[0], s[1]); if (i) ctx.lineTo(s[0], s[1]); else ctx.moveTo(s[0], s[1]); }); if (chiudi) ctx.closePath(); if (A.pj) ctx.restore(); }   // (📐 A.pj: i punti passano per la prospettiva)
     function arco(cx, cy, rx, ry, a0, a1) { var l = []; for (var i = 0; i <= 28; i++) { var a = a0 + (a1 - a0) * i / 28; l.push([cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]); } poli(l, false); ctx.stroke(); }
     function pratoNotte() {   // 🌙 la tela del prato (notteTela) sotto le righe
-      var T = notteTela(A.vert), w = A.w, h = A.h, bx0, bxW, by0, byH;
+      var nt = notteOn(), T = nt ? notteTela(A.vert) : giornoTela(A.vert), w = A.w, h = A.h, bx0, bxW, by0, byH;
       if (A.vert) { bx0 = (0.5 - 0.7 * A.kx) * w; bxW = 1.4 * A.kx * w; by0 = (0.04 - 0.2 * 0.92) * h; byH = 1.4 * 0.92 * h; } else { bx0 = -0.2 * w; bxW = 1.4 * w; by0 = -0.2 * h; byH = 1.4 * h; }
-      if (!A.pj) { ctx.fillStyle = "#06090f"; ctx.fillRect(-A.w, -A.h, A.w * 3, A.h * 3); ctx.drawImage(T, bx0, by0, bxW, byH); return; }
+      if (!A.pj) { ctx.fillStyle = nt ? "#06090f" : "#2b7234"; ctx.fillRect(-A.w, -A.h, A.w * 3, A.h * 3); ctx.drawImage(T, bx0, by0, bxW, byH); return; }
       // 📐 in prospettiva: a fasce di schermo alte 6 punti; in ogni fascia il campo è dritto (pr: la riga di schermo resta una riga), basta
       // sapere quale pezzo della tela ci va (la stessa pr() all'indietro)
       var k = PROSP_K, z = CAM.z, sx = T.width / bxW, sy = T.height / byH, B = window.__notteB || 6, y, d = A.d;
-      ctx.save(); ctx.setTransform(d, 0, 0, d, 0, 0); ctx.fillStyle = "#06090f"; ctx.fillRect(0, 0, w, h);
+      ctx.save(); ctx.setTransform(d, 0, 0, d, 0, 0); if (nt) { ctx.fillStyle = "#06090f"; ctx.fillRect(0, 0, w, h); }
       function su(yy) { var q = k + yy * (1 - k) / h; return CAM.cy + (h - (1 / q - 1) * h / (1 - k) - h / 2) / z; }
       for (y = 0; y < h; y += B) {
         var y1 = Math.min(h, y + B), q = k + (y + y1) / 2 * (1 - k) / h, ya = su(y), yb = su(y1), half = w / 2 / (z * q);
@@ -12471,7 +12506,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       ctx.restore();
     }
     function campo() {
-      if (notteOn()) pratoNotte();
+      if (notteOn() || luciOn()) pratoNotte();
       else {
       if (!A.pj) { ctx.fillStyle = "#2f7a37"; ctx.fillRect(-A.w, -A.h, A.w * 3, A.h * 3); }
       ctx.fillStyle = "#36873f"; for (var i = 1; i < 18; i += 2) { poli([[0.03 + 0.94 * i / 18, -0.2], [0.03 + 0.94 * (i + 1) / 18, -0.2], [0.03 + 0.94 * (i + 1) / 18, 1.2], [0.03 + 0.94 * i / 18, 1.2]], true); ctx.fill(); }
@@ -13000,7 +13035,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         ctx.beginPath(); [g0, g1, n1, n0].forEach(function (z, i) { if (i) ctx.lineTo(z[0], z[1]); else ctx.moveTo(z[0], z[1]); }); ctx.closePath(); ctx.fillStyle = "rgba(0,0,0,.14)"; ctx.fill();
         [g0, g1].forEach(function (z) { ctx.beginPath(); ctx.ellipse(z[0], z[1], sp * 1.4, sp * 0.5, 0, 0, Math.PI * 2); ctx.fillStyle = "rgba(0,0,0,.28)"; ctx.fill(); });
         if (NU) {   // 🥅 l'ombra dei pali e della traversa sul prato (la luce dall'alto, un po' di lato: cade verso il campo)
-          var om = function (Y, H) { return tre(Xg - sg * H * 0.0042, Y + H * 0.0095, 0); }, s0 = om(Ya, HB), s1 = om(Yb, HB);
+          var om = function (Y, H) { return luciOn() && !notteOn() ? tre(Xg + H * 0.0038, Y - H * 0.0095, 0) : tre(Xg - sg * H * 0.0042, Y + H * 0.0095, 0); }, s0 = om(Ya, HB), s1 = om(Yb, HB);
           ctx.lineCap = "round"; ctx.strokeStyle = notteOn() ? "rgba(0,0,0,.12)" : "rgba(0,0,0,.2)"; ctx.lineWidth = sp * 0.95;
           ctx.beginPath(); ctx.moveTo(g0[0], g0[1]); ctx.lineTo(s0[0], s0[1]); ctx.lineTo(s1[0], s1[1]); ctx.lineTo(g1[0], g1[1]); ctx.stroke();
         }
@@ -13233,13 +13268,34 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         ctx.save(); ctx.globalAlpha = G.om[0] * (1 - Math.min(1, h * 1.2)); ctx.translate(x, y); ctx.rotate(an); ctx.drawImage(S, -len * 0.06, -lg / 2, len, lg); ctx.restore();
       });
     }
+    // 💡 L'OMBRA VERA: la forma del calciatore stesa sul prato (SGCalciatoriC.sagoma: una forma sola, un riempimento solo). Di giorno una, dalla parte opposta al sole;
+    // di sera una per riflettore, più forte quella del riflettore vicino. LUCE_D: quanto va a destra e verso chi guarda ogni metro di altezza
+    var LUCE_D = [0.72, 0.4], LUCE_F = 0.32, LUCE_FN = 0.42;
+    function fuoriVista(f, u) {   // (chi è ben fuori dallo schermo, col salto e l'ombra: non si disegna, così le ombre non costano)
+      if (!A.pv || A.misuraCb) return false; var q = campoSchermo(f.x, f.y), k = u * CAM.z * q[2] * 7.5; return q[0] < -k || q[0] > A.w + k || q[1] < -k || q[1] > A.h + k;
+    }
+    function ombraVera(f, u) {
+      var o = f.o, x = f.x, y = f.y, h = o.salto || 0, gi = o.giu || 0, rt = o.ruota || 0, mv = o.mov, kk = 1 + h * 0.25, N = calcNuovi();
+      var lift = h * u * 2.4 * A.zl - (o.ginocchia || 0) * u * 0.5 - (o.piega || 0) * u * 0.3 + (mv ? mv.dy * u : 0), anca = 1.15 * u * (1 - 0.68 * gi * (1 - Math.min(1, h * 3)));
+      if (mv) { mv.h = (lift + anca) / u / kk; mv.rt = rt; mv.pr = o.pronto || 0; }
+      function una(lx, ly, al) {
+        ctx.save(); ctx.translate(x, y); ctx.transform(1, 0, -lx, -ly, 0, 0); ctx.translate(0, -lift - anca); ctx.rotate(rt); ctx.scale(f.dir * kk * u, kk * u); ctx.translate(0, 1.15);
+        N.sagoma(ctx, o, f.dir, h); ctx.fillStyle = "rgba(4,16,12," + al.toFixed(3) + ")"; ctx.fill(); ctx.restore();
+      }
+      if (!notteOn()) return una(LUCE_D[0], LUCE_D[1], A.coperto ? LUCE_F * 0.4 : LUCE_F);
+      [[-0.06, -0.1], [1.06, -0.1], [-0.06, 1.1], [1.06, 1.1]].forEach(function (L) {
+        var b = base(L[0], L[1]), dx = x - b[0], dy = y - b[1], ds = Math.sqrt(dx * dx + dy * dy) || 1, q = ds / (A.h * 0.5), al = LUCE_FN * Math.min(1, 1 / (0.35 + q * q)); if (al < 0.06) return;
+        var l = 0.5 + 0.35 * Math.min(1.6, q); una(dx / ds * l, dy / ds * l * 0.8, al);
+      });
+    }
     function omino(x, y, u, dir, kit, o) {
       var gk = o.ginocchia || 0, pg = o.piega || 0, al = o.allunga || 0, h = o.salto || 0, lift = h * u * 2.4 * A.zl - gk * u * 0.5 - pg * u * 0.3, sw = o.sw || 0, sv = o.sv || 0, kk = 1 + h * 0.25, gi = o.giu || 0, rt = o.ruota || 0, vr = o.vr || 0;
       var mv = o.mov && calcNuovi() ? o.mov : null; if (mv) lift += mv.dy * u;
       var anca = 1.15 * u * (1 - 0.68 * gi * (1 - Math.min(1, h * 3))), hh = Math.max(0, h - 0.05);   // (disteso a terra le anche scendono; in aria le gambe si raccolgono)
       var ox = x + Math.sin(rt) * 0.65 * u * gi, rx = u * (0.72 - h * 0.15 + gi), ry = u * (0.22 + 0.08 * gi);   // l'ombra resta a terra (lunga quanto lui, se è disteso)
-      ctx.save(); ctx.globalAlpha = 1 - h * 0.45; ctx.drawImage(ombraMorbida(), ox - rx * 1.45, y - ry * 1.6, rx * 2.9, ry * 3.2); ctx.restore();
-      if (notteOn() && gi < 0.5) ombreNotte(ox, y, u, h);   // 🌙 (le quattro ombre lunghe dei riflettori)
+      var lu = o.ombraV ? 0.8 : 1;   // 💡 (con l'ombra vera quella sotto i piedi è solo l'appoggio: più stretta)
+      ctx.save(); ctx.globalAlpha = 1 - h * 0.45; ctx.drawImage(ombraMorbida(), ox - rx * 1.45 * lu, y - ry * 1.6 * lu, rx * 2.9 * lu, ry * 3.2 * lu); ctx.restore();
+      if (notteOn() && gi < 0.5 && !o.ombraV) ombreNotte(ox, y, u, h);   // 🌙 (le quattro ombre lunghe dei riflettori)
       ctx.save(); ctx.translate(x, y - lift - anca); ctx.rotate(rt); ctx.scale(dir * kk * (mv ? mv.gira : 1), kk); ctx.translate(0, 1.15 * u); if (mv) { mv.h = (lift + anca) / u / kk; mv.rt = rt; mv.pr = o.pronto || 0; }
       ctx.lineCap = "round"; ctx.lineJoin = "round";
       var lo = dir > 0 ? 1 : -1;   // (il lato in ombra, nel disegno: sullo schermo è sempre a destra)
@@ -13676,7 +13732,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         A.pj = true; campo(); stadioFondo("su", sc, p); if (!(sc && vrs(sc) < 0)) porta3D(false, "tutta", sc, p);
       } else {
         if (cam.z < 1.01 || (sc && (sc.stacco || (PANCHINE && PANCHINE_PC)))) { ctx.fillStyle = notteOn() ? "#06090f" : "#2f7a37"; ctx.fillRect(-w, -h, w * 3, h * 3); }   // (📺 nello stacco si vede oltre il campo)
-        if (A.fondo && A.fondoK !== (notteOn() ? "n" + (pratoNotteIm() ? 1 : 0) + notteG().am : "g")) { ctx.restore(); A.misura(); return; }   // 🌙
+        if (A.fondo && A.fondoK !== (notteOn() ? "n" + (pratoNotteIm() ? 1 : 0) + notteG().am : "g") + (luciOn() ? "l" : "")) { ctx.restore(); A.misura(); return; }   // 🌙
         if (A.fondo) ctx.drawImage(A.fondo, 0, 0, w, h);
         if (sc && PANCHINE && PANCHINE_PC) stadioFondo("pc", sc, p);   // 🖥️ le panchine sul lato lontano
       }
@@ -13729,6 +13785,9 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         A.figureCb(figure.map(function (f) { var r = scr(f.x, f.y); return { id: f.id, x: r[0], y: r[1], un: u * ((f.o.asp && f.o.asp.alt) || 1) * cam.z * r[2], o: f.o, dir: f.dir, ai: f.ai, chi: f.chi ? f.chi.nome || "?" : null }; }), { p: p, zl: A.zl, palla: [sB[0], sB[1], pb[3] || 0], un: u * cam.z * sB[2] });
         if (A.soloFigure) { ctx.restore(); A.pj = false; return; }
       }
+      A.coperto = !!sc.meteo && sc.meteo !== "sole";   // (con pioggia, nebbia e neve il sole non c'è: ombre leggere e niente luce calda)
+      if (luciOn() && !A.coperto) ariaLuce(w, h);   // 💡 (sul prato e sulle tribune, sotto i calciatori: loro restano nitidi)
+      if (luciOn()) figure.forEach(function (f) { f.via = fuoriVista(f, u); f.o.ombraV = 1; if (f.via) return; if (A.pj) bb(f.x, f.y); ombraVera(f, u * ((f.o.asp && f.o.asp.alt) || 1)); if (A.pj) ctx.restore(); });   // 💡
       var nomi = [], yG = A.pv ? base(0.5 + GL * 0.496, 0.5)[1] : 0, yN = A.pv ? base(0.5 + NET * 0.496, 0.5)[1] : 0, telaioFatto = false, palloFatto = false;
       var su = A.pv && vrs(sc) < 0, ySu = su ? base(0.5 - GL * 0.496, 0.5)[1] : 0;
       if (su) { if (gp[1] < base(0.5 - NET * 0.496, 0.5)[1] - 0.5) pallone(); porta3D(false, "dietro", sc, p); if (gp[1] < ySu + 0.5) pallone(); porta3D(false, "legni", sc, p); }   // (🧤 dietro la rete: prima il pallone, poi la porta davanti)
@@ -13738,6 +13797,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         if (A.pv && !telaioFatto && f.y >= yG) { if (yPal < yG - 0.5) pallone(); porta3D(true, "telaio", sc, p); telaioFatto = true; }
         // 🎨 (8 nov 2026, il proprietario: «la faccia è talmente piccola che non si capisce, la gente lo capisce dal colore») i vostri hanno la LORO
         // testa (pelle, capelli, barba veri); di chi sono lo dicono l'alone sotto i piedi e l'etichetta del nome, del colore di chi li ha comprati
+        if (f.via) return;
         if (f.chi) { if (f.chi.num != null) f.o.num = f.chi.num; if (A.pj) bb(f.x, f.y); if (notteOn()) lucePalla(f, u); alone(f.x, f.y, u, f.chi.pc || "#ffe066", f.o); if (A.pj) ctx.restore(); }
         else if (f.numA != null) f.o.num = f.numA;
         var uk = u * ((f.o.asp && f.o.asp.alt) || 1);   // 📏 (l'altezza vera: l'omino e il nome sulla sua testa; l'alone a terra resta com'è)
@@ -13766,6 +13826,10 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       }
       if (A.pj) bb(gp[0], gp[1]);
       var zo = pb[3] || 0, ko = 1 / (1 + zo * 0.18);
+      if (luciOn() && zo > 0.15) {   // 💡 (la sua ombra vera: più il pallone è alto, più si allontana e svanisce; quella sotto resta, dice dov'è)
+        var no = notteOn(), dl = no ? [0.24, 0.16] : LUCE_D, zq = Math.min(zpx, u * 9);
+        ctx.beginPath(); ctx.ellipse(gp[0] + (zq + hb) * dl[0], gp[1] + (zq + hb) * dl[1], rs * 0.95, rs * 0.55, 0.5, 0, Math.PI * 2); ctx.fillStyle = "rgba(4,16,12," + ((no ? 0.2 : A.coperto ? 0.14 : 0.3) * ko).toFixed(2) + ")"; ctx.fill();
+      }
       ctx.beginPath(); ctx.ellipse(gp[0], gp[1], rs * 1.1 * (0.55 + 0.45 * ko), rs * 0.46 * (0.55 + 0.45 * ko), 0, 0, Math.PI * 2); ctx.fillStyle = "rgba(0,0,0," + Math.max(0.2, 0.46 * ko).toFixed(2) + ")"; ctx.fill();   // (l'ombra: più piccola e più chiara se il pallone è alto)
       var spr = palloneSpr(sc.meteo === "neve"), gira = (pb[1] * 1.2 + pb[2] * 1.9) * 26;   // (gira con la strada fatta: sempre lo stesso a parità di posto, uguale su tutti i telefoni)
       ctx.save(); ctx.translate(gp[0], gp[1] - zpx - hb); ctx.rotate(gira); ctx.drawImage(spr[0], -rb, -rb, 2 * rb, 2 * rb); ctx.restore();
@@ -13882,6 +13946,14 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     // 🏟️ LO STADIO VIVO (6 nov 2026, foto 6) e 🌦️ IL METEO (foto 9) e 🎬 LA RETE DEL REPLAY (foto 8): tutto su questo canvas, solo DOPO il gol
     // per la festa (tabelloni luminosi ai lati coi colori di chi segna; la curva coi tifosi tolta il 6 nov). Disegni leggeri,
     // il velo del meteo preparato una volta sola
+    function ariaLuce(w, h) {
+      var no = notteOn(), k = (no ? "n" : "g") + w + "x" + h; if (A.ariaK !== k) {
+        A.ariaK = k; var t = A.aria = document.createElement("canvas"), W = t.width = Math.round(w / 2), H = t.height = Math.round(h / 2), g = t.getContext("2d"), q;
+        q = g.createRadialGradient(W * 0.5, H * 0.52, Math.min(W, H) * 0.45, W * 0.5, H * 0.52, Math.sqrt(W * W + H * H) * 0.56); q.addColorStop(0, "rgba(2,10,16,0)"); q.addColorStop(1, no ? "rgba(2,6,16,.3)" : "rgba(2,20,16,.34)"); g.fillStyle = q; g.fillRect(0, 0, W, H);
+        (no ? [[0, 0.72], [1, 0.72]] : [[0, 1.05]]).forEach(function (L) { q = g.createRadialGradient(W * L[0], 0, 0, W * L[0], 0, Math.max(W, H * 0.6) * L[1]); q.addColorStop(0, no ? "rgba(226,238,255,.1)" : "rgba(255,246,196,.16)"); q.addColorStop(0.4, no ? "rgba(226,238,255,.02)" : "rgba(255,246,196,.06)"); q.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = q; g.fillRect(0, 0, W, H); });
+      }
+      ctx.save(); ctx.setTransform(A.d, 0, 0, A.d, 0, 0); ctx.drawImage(A.aria, 0, 0, w, h); ctx.restore();
+    }
     function sopraCampo(sc, p, w, h) {
       var t = Date.now() / 1000, i, x, y, nM;   // (🌦️ 15 dic 2026: gocce e fiocchi in proporzione alla larghezza: sul computer erano radi, disegnati per il telefono)
       if (sc.meteo === "pioggia") {
