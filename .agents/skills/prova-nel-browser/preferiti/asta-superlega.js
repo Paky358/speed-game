@@ -751,7 +751,7 @@
     for (var m = 0; m < modi.length; m++) {
       var id = modi[m][1], sq = id ? Object.keys(ST[id].SQUADRE.squadre) : OGGI, gruppi = [];
       if (sq.length > 20) { for (var g = 0; g < sq.length; g += 10) gruppi.push(sq.slice(g, g + 10)); } else gruppi.push(sq);
-      var fatte = {}, c = { coppie: 0, maglie: 0, arbitro: 0, portieri: 0, cambi: {} };
+      var fatte = {}, c = { coppie: 0, maglie: 0, arbitro: 0, portieri: 0, cambi: {}, finte: [], bn: 0 };
       for (var g1 = 0; g1 < gruppi.length; g1++) for (var g2 = g1; g2 < gruppi.length; g2++) {
         var u = g1 === g2 ? gruppi[g1] : gruppi[g1].concat(gruppi[g2]); G.stag(id, id ? u : null);
         u.forEach(function (h) { u.forEach(function (f) {
@@ -761,6 +761,11 @@
           var sim = function (x, y) { return G.kitSimili(x, y); }, uno = function (c) { return { a: c, righe: false }; };
           var mS = sim(K.h, K.a), aS = sim(uno(K.ar.a), K.h) || sim(uno(K.ar.a), K.a), pS = [K.pc, K.pf].some(function (p) { return sim(uno(p.a), K.h) || sim(uno(p.a), K.a) || G.simili(p.a, K.ar.a); }) || K.pc.a === K.pf.a;
           if (pS && !W.__pdbg) W.__pdbg = JSON.stringify([modi[m][0], h, f, K.h, K.a, K.ar.a, K.pc.a, K.pf.a, [K.h.a, K.a.a, K.ar.a, K.pc.a, K.pf.a].map(G.famiglia)]);
+          var bn = G.bianconera(K.h), finta = !/^[123a]$/.test(K.k);   // 🦓 (31 dic 2026) contro le righe bianche e nere: sempre una maglia vera, anche se non è lontana da tutti e due i colori
+          if (bn) { c.bn++; if (finta) no(modi[m][0] + ": in casa di " + h + " " + f + " ha una maglia inventata (" + K.k + " " + K.a.a + ")"); mS = false; }
+          if (mS && !finta && K.h.righe && [K.h.a, K.h.b].every(function (z) { return G.famiglia(z) !== G.famiglia(K.a.a) && G.dE(z, K.a.a) >= SOGLIA; })) { c.righe = (c.righe || 0) + 1; mS = false; }   // (contro le altre righe basta il colore principale)
+          if (f === "Inter" && mS) { c.inter = (c.inter || []).concat(h + " " + K.k + " " + Math.round(d)); mS = false; }   // (l'Inter mette sempre una maglia vera: la più lontana delle sue)
+          if (f === "Inter" && finta) no(modi[m][0] + ": l'Inter in casa di " + h + " ha una maglia inventata"); if (finta) c.finte.push([h, f, K.k]);
           c.coppie++; if (mS) c.maglie++; if (aS) c.arbitro++; if (pS) c.portieri++; c.cambi[K.k || "?"] = (c.cambi[K.k || "?"] || 0) + 1;
           var r = { modo: modi[m][0], h: h, f: f, d: d, dA: dA, dP: dP, kh: K.h, ka: K.a, ar: K.ar, pc: K.pc, pf: K.pf, mg: K.mg, k: K.k };
           if (mS || (h === "Man City" && f === "Lazio") || (h === "Napoli" && f === "Man City") || (h === "Inter" && f === "Atalanta")) righe.push(r);
@@ -771,6 +776,8 @@
     }
     G.stag(null);
     W.__mcRis = { conta: conta, sotto: righe.length };
+    var MF = function (c, f) { G.stag(null); return G.kit(c, f); };   // le partite del proprietario
+    [["Juventus", "Inter", W.__interJuve || "1"], ["Udinese", "Inter", W.__interJuve || "1"], ["Lazio", "Inter", "a"], ["Juventus", "Lazio", "1"], ["Udinese", "Lazio", "1"], ["Juventus", "Milan", "1"], ["Juventus", "Roma", "1"], ["Juventus", "Napoli", "1"], ["Juventus", "Parma", "2"], ["Udinese", "Juventus", "2"], ["Juventus", "Udinese", "2"]].forEach(function (x) { var K = MF(x[0], x[1]); if (K.k !== x[2]) no(x[0] + "–" + x[1] + ": fuori la maglia " + K.k + ", non " + x[2]); });
     var tot = { coppie: 0, maglie: 0, arbitro: 0, portieri: 0 }; Object.keys(conta).forEach(function (k) { ["coppie", "maglie", "arbitro", "portieri"].forEach(function (x) { tot[x] += conta[k][x]; }); });
     var riass = Object.keys(conta).map(function (k) { var c = conta[k]; return k + ": " + c.maglie + " maglie, " + c.arbitro + " arbitro, " + c.portieri + " portieri su " + c.coppie; }).join("; ");
     // 🖼️ i fogli: City–Lazio e le altre coppie guardate a occhio, poi le 12 peggiori (le più vicine), coi giocatori in campo e la maglia accanto al risultato

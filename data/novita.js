@@ -10,6 +10,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 860,
+    data: "31 dicembre 2026",
+    titolo: "👕 Mini Asta: in trasferta con le maglie vere",
+    descrizione: [
+      "🦓 In casa di Juventus e Udinese le squadre ospiti giocano con una loro maglia vera: l’Inter in nerazzurro, la Lazio in celeste, il Milan in rossonero.",
+      "🟠 Quando all’Inter serve un’altra maglia, per esempio in casa della Lazio, torna l’arancione.",
+      "🌍 Vale anche in Europa e nelle stagioni passate."
+    ]
+  },
+  {
     v: 859,
     data: "31 dicembre 2026",
     titolo: "🧱 Mini Asta: i difensori si buttano sul tiro",
