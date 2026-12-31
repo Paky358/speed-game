@@ -1,12 +1,13 @@
 // 🏃 LA GRAFICA DEI CALCIATORI IN CAMPO, passo per passo (31 dic 2026, il proprietario: «si può spingere ancora di più per la grafica dei nostri calciatori in campo?»).
-// Si carica DOPO asta-pallone.js:  --carica preferiti/asta-pallone.js,preferiti/asta-grafica.js --prova gc1,gc2,gc3,gc4
+// Si carica DOPO asta-pallone.js:  --carica preferiti/asta-pallone.js,preferiti/asta-grafica.js --prova gc1,gc2,gc3,gc4,gc5
 // gc1: gli interruttori: ogni passo parte acceso solo per IL PAPPONE (o per tutti, se il proprietario ha detto sì), si spegne e si accende su un telefono solo.
 // gc2: acceso e spento, in ogni scena di 4 giornate: nessun errore, pallone e calciatori negli stessi posti.
 // gc3: niente spoiler: 51 azioni, 6 esiti: finché la scena di sempre è uguale in due esiti, lo sono anche le gambe, le braccia e tutto il movimento nuovo.
+// gc5: le facce: contento o dispiaciuto si vede solo a esito già visto (mai prima che il pallone prenda strade diverse), e poi si vede davvero.
 // gc4: l'inquadratura: la telecamera è la stessa in ogni esito finché il pallone è lo stesso, non dà strappi, e al tiro il pallone resta sullo schermo.
 (function () {
   "use strict";
-  var W = window, no = COPIONE.aiuti.no, PASSI = [["movimento", "movimentoPer", "sg-campo-mov"], ["inquadratura", "inquadraturaPer", "sg-campo-inq"], ["luci", "luciPer", "sg-campo-luci"]];
+  var W = window, no = COPIONE.aiuti.no, PASSI = [["movimento", "movimentoPer", "sg-campo-mov"], ["inquadratura", "inquadraturaPer", "sg-campo-inq"], ["luci", "luciPer", "sg-campo-luci"], ["dettagli", "dettagliPer", "sg-campo-det"]];
   function campo(w, F) {
     var d = w.document, box = d.createElement("div"); box.style.cssText = "position:fixed;left:0;top:0;width:412px;height:800px;z-index:99999;background:#0b0f1c"; d.body.appendChild(box);
     var az = F.campo(function (tag, a) { var e = d.createElement(tag); if (a && a.class) e.className = a.class; return e; }, box); az.ps = true; az.misura(); az.box = box; return az;
@@ -83,5 +84,32 @@
     S.inquadratura(false); az.box.remove(); if (conf < 120) no("pochi confronti (" + conf + ")"); if (male.length) no(male.length + " spoiler: " + male.slice(0, 6).join(" / "));
     if (zMax > 0.045) no("uno strappo dello zoom: " + (zMax * 100).toFixed(1) + "% in un passo"); if (fuori > tot * 0.01) no("pallone fuori dallo schermo dopo il tiro: " + fuori + " su " + tot); if (piu < V.length * 2) no("si avvicina solo in " + piu + " azioni");
     return conf + " confronti, nessuno spoiler; si avvicina in " + piu + " azioni, zoom al massimo " + (zMax * 100).toFixed(1) + "% a passo, pallone fuori " + fuori + " su " + tot;
+  } });
+  COPIONE.aggiungi("gc5", { nome: "✨ grafica in campo: le facce non svelano l'esito", fai: async function () {
+    var w = await W.apriTel("Paky", { x: 0 }), F = await W.__motoreCampo.motore(w), S = w.SGAstaAspetto, az = campo(w, F), N = 200, conf = 0, male = [], con = 0, senza = []; S.campoNuovo(true); S.movimento(true); S.dettagli(true);
+    var V = "cross,angolo,unodue,contro,pallonetto,rovesciata,secondopalo,presa,tre,vuota,filtrante,rasoterra,tuffo,laterale,fuga,rimessa,fuori,slalom,tapin,giro,muro,corta,volee,pressing,papera,mischia,testa,incrocio,assedio,fascia,tikitaka,lampo,cambio,raddoppio,girata,velo,rubata,finta,riprova,pugno,glt".split(",");
+    function facce(sc, p) { var r = null; az.figureCb = function (l, m) { r = { p: m.palla, f: l.slice().sort(function (a, b) { return a.id - b.id; }).map(function (f) { return f.o.umore || (f.o.sforzo ? "z" : "-"); }).join("") }; }; az.soloFigure = true; az.foto(sc, p); az.soloFigure = false; az.figureCb = null; return r; }
+    V.forEach(function (v, iv) {
+      var L = {}; ["gol", "parata", "palo", "fuori", "alto"].forEach(function (e) {
+        var sc; try { sc = F.scena(e === "gol" ? "gol" : "occ", v, e, null, { tira: "T", passa: "P", para: "p" }, { verso: iv % 2 ? 1 : -1, lato: 1, seme: 7919 * (iv + 1), lento: true }); } catch (x) { return; }
+        var l = []; for (var i = 0; i <= N; i++) l.push(facce(sc, i / N)); L[e] = l; if (/[fs]/.test(l[N].f)) con++; else senza.push(v + "/" + e);
+      });
+      Object.keys(L).forEach(function (e) {
+        if (e === "gol" || !L.gol || L.gol[0].f.length !== L[e][0].f.length) return; conf++;
+        for (var i = 0; i <= N; i++) { var a = L.gol[i], b = L[e][i]; if (Math.abs(a.p[0] - b.p[0]) + Math.abs(a.p[1] - b.p[1]) + Math.abs(a.p[2] - b.p[2]) * 5 > 3) return; if (/[fs]/.test(a.f) || /[fs]/.test(b.f) || a.f !== b.f) { male.push(v + "/" + e + " @" + i + " " + a.f + " " + b.f + " palla " + a.p.map(function (x) { return x.toFixed(1); }) + " / " + b.p.map(function (x) { return x.toFixed(1); })); return; } }
+      });
+    });
+    S.dettagli(false); S.movimento(false); az.box.remove(); if (conf < 120) no("pochi confronti (" + conf + ")"); if (male.length) no(male.length + " spoiler: " + male.slice(0, 5).join(" / ")); if (senza.length > 6) no("facce che non cambiano mai in " + senza.length + ": " + senza.slice(0, 8).join(" "));
+    return conf + " confronti, nessuno spoiler; alla fine si vede chi è contento e chi no in " + con + " azioni" + (senza.length ? " (senza: " + senza.join(" ") + ")" : "");
+  } });
+  COPIONE.aggiungi("gc6", { nome: "🚩 grafica in campo: fuorigioco, VAR, stacchi e feste senza un errore, spento e acceso", fai: async function () {   // (31 dic 2026: il fermo immagine del VAR si rompeva coi passi accesi e la giornata restava ferma)
+    var w = await W.apriTel("Paky", { x: 0 }), F = await W.__motoreCampo.motore(w), S = w.SGAstaAspetto, az = campo(w, F), n = 0, var0 = 0, R = { t: 0, g: function () { return R.t; } }; S.campoNuovo(true); S.erroriCampo = 0;
+    [false, true].forEach(function (on) { ["movimento", "inquadratura", "luci", "dettagli"].forEach(function (k) { S[k](on); });
+      ["filtrante", "pallonetto", "fuga", "cross", "angolo", "slalom", "tapin"].forEach(function (v, iv) { ["gol", "ann", "occ"].forEach(function (t) { [1, -1].forEach(function (verso) { [0, 1, 2].forEach(function (g) {
+        var sc; try { sc = F.scena(t, v, t === "occ" ? "parata" : "gol", null, { tira: "T", passa: "P", para: "p" }, { verso: verso, lato: g % 2 ? 1 : -1, seme: 7919 * (iv + 1) + g * 31, lento: true, bandiera: t !== "occ" && iv < 3, fgOltre: t === "ann" }); } catch (x) { return; } sc.kA = { a: "#e0225a", b: "#ffffff", pant: "#ffffff", calz: "#e0225a" }; sc.kD = { a: "#1c7ed6", b: "#ffffff", pant: "#ffffff", calz: "#1c7ed6" }; sc.pA = sc.pD = { a: "#2b8a3e", b: "#ffffff", pant: "#2b8a3e", calz: "#2b8a3e" }; sc.noti = [];
+        sc.notte = g === 2; n++; [0, 0.3, 0.6, 0.8, 1].forEach(function (p) { az.foto(sc, p); }); if (t !== "occ") { az.fotoVar(sc); if (sc.varT != null) var0++; } az.stacco(sc, R, 900); az.festaDopo(sc, "D", R); az.festaDopo(sc, "A", R, 0.6); az.ferma();
+      }); }); }); }); });
+    ["movimento", "inquadratura", "luci", "dettagli"].forEach(function (k) { S[k](false); }); az.box.remove(); if (var0 < 40) no("pochi fermi immagine del fuorigioco: " + var0); if (S.erroriCampo) no(S.erroriCampo + " disegni andati storti (vedi la console)");
+    return n + " scene e " + var0 + " fermi immagine del fuorigioco, nessun errore";
   } });
 })();

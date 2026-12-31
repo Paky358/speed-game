@@ -3388,6 +3388,17 @@
   // riflettori della sera. Su un telefono solo: localStorage "sg-campo-luci" = "1" o "0". Per le prove: window.__LUCI = true / false
   var LUCI = "proprietario", LUCE = false;
   function luciPer(t) { if (window.__LUCI != null) return !!window.__LUCI; var c = null; try { c = localStorage.getItem("sg-campo-luci"); } catch (e) {} if (c === "0" || c === "1") return c === "1"; return LUCI === "tutti" || (LUCI === "proprietario" && proprietario(t)); }
+  // ✨ I DETTAGLI (31 dic 2026, passo 4 di 4): maglie con le pieghe e i numeri più nitidi, scarpini fatti bene, capelli lunghi che si muovono correndo, le facce che cambiano
+  // (lo sforzo di chi tira o si tuffa; DOPO l'esito chi è contento e chi no). Su un telefono solo: localStorage "sg-campo-det" = "1" o "0". Per le prove: window.__DETTAGLI = true / false
+  var DETTAGLI = "proprietario", DETT = false;
+  function dettagliPer(t) { if (window.__DETTAGLI != null) return !!window.__DETTAGLI; var c = null; try { c = localStorage.getItem("sg-campo-det"); } catch (e) {} if (c === "0" || c === "1") return c === "1"; return DETTAGLI === "tutti" || (DETTAGLI === "proprietario" && proprietario(t)); }
+  // L'umore delle due squadre al tempo p, SOLO quando l'esito si è già visto (il pallone in rete, o il tiro finito: sc.dunque): prima è null in ogni esito
+  function umoreDi(sc, p) {
+    if (sc.rete != null) return p > sc.rete + 0.03 ? { A: "f", D: "s" } : null;
+    return /^(occ|rig)$/.test(sc.tipo) && sc.dunque != null && p > sc.dunque + 0.05 ? { A: "s", D: sc.paf != null ? "f" : "" } : null;
+  }
+  function guastoCampo(e) { var S = window.SGAstaAspetto; if (S) { S.erroriCampo = (S.erroriCampo || 0) + 1; if (S.erroriCampo > 20) return; } try { console.error("campo: " + (e && e.stack || e)); } catch (x) {} }
+  function senzaFermarsi(f) { try { f(); } catch (e) { guastoCampo(e); } }   // 🛟 (le scene di contorno della giornata: se una va storta, la partita va avanti lo stesso)
   function luciOn() { return LUCE && !!calcNuovi(); }
   function calcNuovi() { return CAMPO_NUOVO && GRAF2.on && window.SGCalciatoriC || null; }
   // ⏱️ IL PIANO DOPO L'ASTA: tutto quello che si vede (le rose che si scoprono, la giornata, le pagelle) ha un'ora precisa, scritta
@@ -7088,7 +7099,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     GK_PARTITA = (opz.serieA && opz.serieA.gk) || {}; GK_NO = {}; (function (G) { Object.keys(GK_PARTITA).forEach(function (sq) { (G[sq] || []).forEach(function (k) { if (k !== GK_PARTITA[sq]) GK_NO[k] = 1; }); }); })(gemelliP());   // 🧤 (i portieri gemelli: quello della partita)
     if (opz.serieA) { caricaStadio(); caricaSpalti(); caricaAlto(); caricaRec(); caricaLato(); caricaPodioSf(podioLargo(window.innerWidth, window.innerHeight) ? "pc" : "tel"); }   // 🔊 🏟️ (i suoni veri e gli spalti di Gemini: solo adesso, quando arriva la giornata)
     VOCE_ORA = voceGolPer(t);   // 🎙 (la telecronaca di prova)
-    MOVE = movimentoPer(t); INQ = inquadraturaPer(t); LUCE = luciPer(t); CAMPO_NUOVO = campoNuovoPer(t);   // ⚽ (i calciatori nuovi: solo chi li ha accesi)
+    MOVE = movimentoPer(t); INQ = inquadraturaPer(t); LUCE = luciPer(t); DETT = dettagliPer(t); CAMPO_NUOVO = campoNuovoPer(t);   // ⚽ (i calciatori nuovi: solo chi li ha accesi)
     var el = t.el, R = { el: el, chiave: opz.chiave, opz: opz, righe: righe, timer: [], iv: null, finito: false, conta: [], gufi: {}, prosp: prospettivaPer(t) }, sfondo = el("div", { class: "sa-sfondo" });
     gufoDallaFoto(R, opz.gufi);
     mettiStadio(sfondo); R.sfondo = sfondo;
@@ -8234,13 +8245,13 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         if (window.SG_PROVA_LATO) try { window.SG_PROVA_LATO({ p: x.p, c: P.c, f: P.f, gk: R.gk, m: e.m, t: e.t, A: q.sc.sqN && q.sc.sqN.A, verso: q.sc.verso }); } catch (er) {}   // (solo le prove nel browser)
         R.az.giocaPiano(q.sc, dq, R, q.dunque || function () {}, function () { esegui(i + 1); }); return;
       }
-      if (q.varFg && !inRitardo(R) && R.az.fotoVar) R.az.fotoVar(sc);
-      if (q.fai) q.fai();
+      if (q.varFg && !inRitardo(R) && R.az.fotoVar) senzaFermarsi(function () { R.az.fotoVar(sc); });
+      if (q.fai) senzaFermarsi(q.fai);
       if (q.stacco) {   // 📺 (chi è rimasto indietro e recupera salta lo stacco, come le altre scene)
         var stV = !inRitardo(R) && !!R.az.stacco; if (window.SG_PROVA_STACCO) try { window.SG_PROVA_STACCO({ casa: P.c, m: e.m, ms: q.ms * vv, visto: stV }); } catch (er) {}   // (solo le prove: pg1)
-        if (stV) R.az.stacco(sc, R, q.ms * vv);
+        if (stV) senzaFermarsi(function () { R.az.stacco(sc, R, q.ms * vv); });
       }
-      if (q.avviso) { if (q.fermo) { if (t === "rig" && !inRitardo(R) && R.az.sfuma) R.az.sfuma(); /* 🌫️ (il rigore: dal fallo al dischetto, e ogni volta che il VAR fa rivedere) */ R.az.fermo(q.fermo, q.fermoP); /* 🗣️ (anche la scena ferma a metà: le teste pronte prima che compaia) */ } avvisoCampo(R, pos, q.avviso, q.mg, q.sq); if (!inRitardo(R)) FX.tic(0.3); if ((R.zona || R.brusio) && (t === "rig" || v === "punizione")) { R.zitto = true; if (!inRitardo(R)) follaVolume(0.0001, true); } }   // (🤫 lo stadio zitto prima di ogni rigore e punizione)
+      if (q.avviso) { if (q.fermo) senzaFermarsi(function () { if (t === "rig" && !inRitardo(R) && R.az.sfuma) R.az.sfuma(); /* 🌫️ (il rigore: dal fallo al dischetto, e ogni volta che il VAR fa rivedere) */ R.az.fermo(q.fermo, q.fermoP); /* 🗣️ (anche la scena ferma a metà: le teste pronte prima che compaia) */ }); avvisoCampo(R, pos, q.avviso, q.mg, q.sq); if (!inRitardo(R)) FX.tic(0.3); if ((R.zona || R.brusio) && (t === "rig" || v === "punizione")) { R.zitto = true; if (!inRitardo(R)) follaVolume(0.0001, true); } }   // (🤫 lo stadio zitto prima di ogni rigore e punizione)
       if (gufo && q.gufoApri != null) R.dopo(q.gufoApri * vv, function () { gufoApri(R, gufo); });
       if (gufo && q.gufoEsito) R.dopo(300 * vv, function () { gufoEsito(R, gufo); });
       R.dopo(q.ms * vv, function () { if (!vivoRivela(R)) return; if (q.avviso && !q.resta) viaAvviso(R); esegui(i + 1); });
@@ -10920,7 +10931,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     disegnaScheda();
   }
   function cifreA(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }   // (1.000)
-  window.SGAstaAspetto = { movimento: function (v) { if (v != null) MOVE = !!v; return MOVE; }, movimentoPer: movimentoPer, inquadratura: function (v) { if (v != null) INQ = !!v; return INQ; }, inquadraturaPer: inquadraturaPer, luci: function (v) { if (v != null) LUCE = !!v; return LUCE; }, luciPer: luciPer, campoNuovo: function (v) { if (v != null) CAMPO_NUOVO = !!v; return CAMPO_NUOVO; }, campoPer: campoNuovoPer, apri: function (k) { apriPersonalizza(k); }, facce: apriFacce, vero: aspettoVero, colori: coloriAspetto, prop: function () { return ASP_PROP; },
+  window.SGAstaAspetto = { movimento: function (v) { if (v != null) MOVE = !!v; return MOVE; }, movimentoPer: movimentoPer, inquadratura: function (v) { if (v != null) INQ = !!v; return INQ; }, inquadraturaPer: inquadraturaPer, luci: function (v) { if (v != null) LUCE = !!v; return LUCE; }, luciPer: luciPer, dettagli: function (v) { if (v != null) DETT = !!v; return DETT; }, dettagliPer: dettagliPer, umoreDi: umoreDi, campoNuovo: function (v) { if (v != null) CAMPO_NUOVO = !!v; return CAMPO_NUOVO; }, campoPer: campoNuovoPer, apri: function (k) { apriPersonalizza(k); }, facce: apriFacce, vero: aspettoVero, colori: coloriAspetto, prop: function () { return ASP_PROP; },
 
     mappe: function () { return ASP_MAPPE; }, unisci: unisciAspetto, carica: caricaAspettoProp, mio: mioAsp,   // (🎨 per le prove delle facce di Paky e Sery)
     stagione: function (id) { if (id !== undefined) usaStagione(id); return STAG_ATT; }, persona: personaDi,   // (📅🧑 per le prove delle facce condivise)
@@ -11515,7 +11526,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   function testaBitmap(cx, x, cy, r, ca, lo, fronte, ricco, scala, campo, nuova) {   // disegna la testa nuova (raggio r nei punti di cx; scala = pixel veri per punto)
     var R = r * scala; if (!(R > 1)) return false;
     var q = campo ? Math.exp(Math.ceil(Math.log(R) / 0.22) * 0.22) : Math.exp(Math.round(Math.log(R) / 0.07) * 0.07);
-    var kb = ca.pelle + "|" + ca.capelli + "|" + ca.taglio + "|" + ca.barba + "|" + ca.colBarba + "|" + (ca.forma || "") + "|" + (ca.espr || "") + "|" + (ca.occhiali ? 1 : 0) + "|" + lo + "|" + (fronte ? 1 : 0) + (ricco ? 1 : 0) + (nuova ? "|C" : ""), k = kb + "|" + q.toFixed(2) + (nuova && nuova.urla ? "|u" : "");
+    var kb = ca.pelle + "|" + ca.capelli + "|" + ca.taglio + "|" + ca.barba + "|" + ca.colBarba + "|" + (ca.forma || "") + "|" + (ca.espr || "") + "|" + (ca.occhiali ? 1 : 0) + "|" + lo + "|" + (fronte ? 1 : 0) + (ricco ? 1 : 0) + (nuova ? "|C" + (nuova.det ? "d" : "") : ""), k = kb + "|" + q.toFixed(2) + (nuova && nuova.det ? "|d" : nuova && nuova.urla ? "|u" : "");
     var T = TESTE_CACHE[k];
     if (T) { delete TESTE_CACHE[k]; TESTE_CACHE[k] = T; }   // (usata adesso: va in fondo, sarà tra le ultime a essere buttate)
     else {
@@ -11525,11 +11536,16 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       else if (campo && TESTE_FATTE.n >= 2 && !TESTE_LIBERE && !(TESTE_FINO && performance.now() < TESTE_FINO)) { TESTE_MANCANO = true; return false; }   // (un calciatore appena entrato in scena: per qualche fotogramma la testa semplice, disegnata subito)
       else {
         if (TESTE_N >= 500) { var via = Object.keys(TESTE_CACHE).slice(0, 100); via.forEach(function (kk) { delete TESTE_CACHE[kk]; }); TESTE_N -= via.length; }
-        T = TESTE_CACHE[k] = nuova ? window.SGCalciatoriC.testa(q, ca, nuova.urla) : testaStrati(q, ca, lo, fronte, ricco); T.k = k; T.q = q; TESTE_N++; TESTE_FATTE.n++; TESTE_ULT[kb] = T;
+        T = TESTE_CACHE[k] = nuova ? window.SGCalciatoriC.testa(q, ca, nuova.det ? false : nuova.urla, nuova.det ? "-" : "") : testaStrati(q, ca, lo, fronte, ricco); T.k = k; T.q = q; TESTE_N++; TESTE_FATTE.n++; TESTE_ULT[kb] = T;
       }
     }
-    var f = r / T.q; cx.drawImage(T.c, x - T.ox * f, cy - T.oy * f, T.S * f, T.S * f);
-    return true;
+    var f = r / T.q, faccia = nuova && nuova.det ? function () { var V = window.SGCalciatoriC.viso(T.q, ca, nuova.urla, nuova.esp || ""); cx.drawImage(V.c, x - V.ox * r, cy - V.oy * r, V.w * r, V.h * r); return true; } : null;
+    if (T.dietro && nuova) {   // ✨ (i capelli lunghi: dietro, girati attorno alla nuca; prima i contorni, poi i colori, così non resta la riga in mezzo)
+      var X0 = x - T.ox * f, Y0 = cy - T.oy * f, L0 = T.S * f, v = nuova.vento || 0, chioma = function (im) { cx.save(); cx.translate(x - r * 0.45, cy - r * 0.55); cx.rotate(v); cx.translate(-x + r * 0.45, -cy + r * 0.55); cx.drawImage(im, X0, Y0, L0, L0); cx.restore(); };
+      chioma(T.dietro[0]); cx.drawImage(T.c, X0, Y0, L0, L0); chioma(T.dietro[1]); cx.drawImage(T.dietro[2], X0, Y0, L0, L0); return faccia ? faccia() : true;
+    }
+    cx.drawImage(T.c, x - T.ox * f, cy - T.oy * f, T.S * f, T.S * f);
+    return faccia ? faccia() : true;
   }
   function occhiali(u, X, Y, R, ca, fronte) {   // 👓 la montatura scura sopra la testa finita (di profilo: la lente davanti all'occhio e la stanghetta fino all'orecchio)
     var fo = ca.forma, sx = fo === "ovale" ? 0.9 : fo === "squadrato" ? 1.05 : 1, sy = fo === "ovale" ? 1.05 : fo === "squadrato" ? 0.97 : 1, ey = Y - R * 0.1 * sy;
@@ -11551,7 +11567,14 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   function testaC(ctx, N, u, o, ca) {   // ⚽ (CAMPO_C) la testa di tre quarti: centro e raggio da js/asta-calciatori.js; chi esulta urla
     var tf = o.guanti ? (o.allunga || 0) : 0, y = N.y(tf) * u, r = N.r(tf) * u, m = ctx.getTransform(), s = Math.sqrt(m.a * m.a + m.b * m.b);
     var urla = (o.braccia || 0) > 0.62 && !(o.giu > 0.3) && !o.guanti && !o.gl && !o.carta;
-    if (!(s > 0 && testaBitmap(ctx, 0, y, r, ca, 1, false, false, s, true, { urla: urla }))) testaVera(ctx, y, r, ca, 1, false);   // (per qualche fotogramma, finché la sua non è pronta: quella semplice, della stessa misura)
+    var nv = { urla: urla }, M = o.mov, gira = 0;
+    if (o.det) {
+      nv.det = 1; nv.esp = urla ? "" : o.umore || (o.sforzo && !o.gl && !o.carta ? "z" : "");
+      if (M) { var on = Math.sin(M.f * 4 * Math.PI), su = 1 - Math.min(1, (o.giu || 0) * 1.5); nv.vento = su * (M.w * (0.3 * (1 - 0.5 * M.vr) + 0.17 * on) + Math.sin(M.t) * 0.025) + Math.min(1, o.salto || 0) * 0.3; gira = su * M.w * 0.035 * on; }
+    }
+    if (gira) { ctx.save(); ctx.translate(0, y + r); ctx.rotate(gira); ctx.translate(0, -y - r); }
+    if (!(s > 0 && testaBitmap(ctx, 0, y, r, ca, 1, false, false, s, true, nv))) testaVera(ctx, y, r, ca, 1, false);   // (per qualche fotogramma, finché la sua non è pronta: quella semplice, della stessa misura)
+    if (gira) ctx.restore();
   }
   function bustoBello(cx, r, hy, kit, num, pelle, giu) {   // il busto della figurina nuova: collo con l'ombra del mento, maglia morbida, il colletto fatto bene
     var top = hy + r * 0.92, bot = giu, coll = kit.coll || kit.b, PI = Math.PI;
@@ -12353,7 +12376,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var TW = 2048, TH = Math.round(TW * (68 / 0.88) / (105 / 0.94)), th = document.createElement("canvas"); th.width = TW; th.height = TH;
     pratoVivo(th.getContext("2d"), TW, TH, function (X) { return (X + 0.2) / 1.4 * TW; }, function (Y) { return (Y + 0.2) / 1.4 * TH; }, false);
     if (!vert) return (GIORNO_T[k] = th);
-    var tv = document.createElement("canvas"); tv.width = TH; tv.height = TW; var v = tv.getContext("2d"); v.setTransform(0, 1, -1, 0, TH, 0); v.drawImage(th, 0, 0); return (GIORNO_T[k] = tv);
+    var tv = document.createElement("canvas"); tv.width = TH; tv.height = TW; var v = tv.getContext("2d"); v.setTransform(0, 1, -1, 0, TH, 0); v.drawImage(th, 0, 0); th.width = th.height = 0; return (GIORNO_T[k] = tv);   // (la tela d'appoggio si svuota subito: 12 MB in meno sul telefono)
   }
   function notteTela(vert) {
     var im = pratoNotteIm(), G = notteG(), vivo = !im && luciOn(), k = (vert ? "v" : "h") + (im ? "i" : vivo ? "l" : "s") + G.am; if (NOTTE_T[k]) return NOTTE_T[k];
@@ -13714,7 +13737,12 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       var k0 = Math.floor(x), f = x - k0, a = S.off[k0], b = S.off[Math.min(SEP_N, k0 + 1)];
       return a.map(function (v, i) { return v + ((b[i] || 0) - v) * f; });
     }
+    // 🛟 (31 dic 2026, il proprietario in partita: «ogni volta che c'è il fuorigioco sul mio telefono si blocca») un disegno che va storto non deve MAI fermare la
+    // giornata: si salta quel fotogramma e si va avanti. Le prove lo vedono lo stesso: SGAstaAspetto.erroriCampo (devono essere zero) e la console
     function disegna(sc, p) {
+      try { return disegnaVero(sc, p); } catch (e) { for (var i = 0; i < 24; i++) ctx.restore(); ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over"; guastoCampo(e); }
+    }
+    function disegnaVero(sc, p) {
       var w = A.w, h = A.h, d = A.d; if (!w) return;
       if (sc) NOTTE_ORA = !!sc.notte;   // 🌙 (la sera è della partita: sc.notte)
       var ntA = sc ? (sc.notte ? "1" : "0") : "-"; if (cv.__nt !== ntA) { cv.__nt = ntA; cv.setAttribute("data-notte", ntA); }   // (per le prove)
@@ -13779,6 +13807,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
           chi: a.chi && a.chi.nome ? a.chi : null, numA: gkA ? gkA.num : a.chi && a.chi.vero ? a.chi.num : a.fig ? a.fig.num : null, ai: i, id: (sc.folla || []).length + i });
       });
       if (SEPARA && A.separa !== false) { var sep = separa(sc, p, u); figure.forEach(function (f) { var o = sep[f.id]; if (o) f.x += o * u * ((f.o.asp && f.o.asp.alt) || 1); }); }   // 👀 (28 nov 2026) mai uno nascosto dietro un altro: un passetto di lato (vedi separa)
+      if (DETT && calcNuovi()) { var um = umoreDi(sc, p), tuf = !/^(gol|occ|rig)$/.test(sc.tipo) || p >= (sc.paf != null ? sc.paf : sc.rete != null ? sc.rete : sc.dunque || 1); figure.forEach(function (f) { var sq = f.ai != null ? sc.attori[f.ai].sq : (sc.folla[f.id] || {}).sq; f.o.det = 1; f.o.umore = um && /^p?[AD]$/.test(sq || "") ? um[sq.slice(-1)] : ""; f.o.sforzo = Math.abs(f.o.calcio || 0) > 0.35 || tuf && ((f.o.allunga || 0) > 0.4 || (f.o.giu || 0) > 0.6); }); }   // ✨ (chi si tuffa stringe i denti solo quando il pallone è arrivato: prima lo sforzo del portiere svelava la parata)
       figure.sort(function (a, b) { return a.y - b.y; });
       if (A.figureCb) {   // (solo per le prove: dove sono gli omini sullo schermo e quanto sono grandi, nell'ordine in cui si disegnano)
         var scr = function (x, y) { return A.pv ? campoSchermo(x, y) : [w / 2 + (x - cam.cx) * cam.z, h / 2 + (y - cam.cy) * cam.z, 1]; }, sB = scr(gp[0], gp[1]);
@@ -13913,7 +13942,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       if (sc.segnaVar && A.doveVar) {   // 📺 la scritta del VAR (sopra i nomi, mai tagliata dal bordo)
         var lv = fs * 10.4, vx = Math.max(lv / 2 + 4, Math.min(w - lv / 2 - 4, A.doveVar[0])), vy = Math.min(h - 6, A.doveVar[1] + fs * 1.8);
         // 📺 (21 dic 2026) non copre nessuno: tra i posti lungo la linea (e ai bordi) quello con meno calciatori sotto
-        var omi = figure.map(function (f) { var q = vS([f.x, f.y], f.x, f.y), t = vS(f.alto, f.x, f.y); return { x0: q[0] - 9, x1: q[0] + 9, y0: t[1] - 2, y1: q[1] + 3 }; }).concat(piazzate, [porta]), megl = null;
+        var omi = figure.map(function (f) { var q = vS([f.x, f.y], f.x, f.y), t = vS(f.alto || [f.x, f.y - u * 3], f.x, f.y); return { x0: q[0] - 9, x1: q[0] + 9, y0: t[1] - 2, y1: q[1] + 3 }; }).concat(piazzate, [porta]), megl = null;
         [vy, A.doveVar[1] - fs * 0.6, vy + fs * 1.1, vy + fs * 2.2, vy + fs * 3.3, vy + fs * 4.4, vy + fs * 6].forEach(function (y, iy) { [vx, vx - lv * 0.4, vx + lv * 0.4, vx - lv * 0.75, vx + lv * 0.75, lv / 2 + 4, w - lv / 2 - 4, w * 0.35, w * 0.5, w * 0.65].forEach(function (x, ix) {
           if (x - lv / 2 < 3 || x + lv / 2 > w - 3 || y > h - 6 || y - fs * 1.6 < BARRA_GIU + 2) return; var r = { x0: x - lv / 2, x1: x + lv / 2, y0: y - fs * 1.6, y1: y + fs * 0.2 };
           var c = omi.filter(function (q) { return tocca(r, q); }).length * 100 + iy * 5 + ix; if (!megl || c < megl.c) megl = { c: c, x: x, y: y }; }); });
