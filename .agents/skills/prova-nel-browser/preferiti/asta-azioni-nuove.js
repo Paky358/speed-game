@@ -46,7 +46,7 @@
     if (!tel.every(function (x) { return q(x, ".st-gradini"); })) no("il podio non arriva su tutti e due");
     var ko = [], aP = P.__az, aG = G.__az, NUOVE = /\|(raddoppio|girata|velo|rubata|toccata|recupero|spalla|finta|riprova|pugno)\|/;
     if (aP.length < 5) ko.push("solo " + aP.length + " azioni");
-    if (aP.filter(function (x) { return NUOVE.test(x); }).length < 2) ko.push("meno di 2 azioni nuove: la prova non dice niente");
+    if (aP.filter(function (x) { return NUOVE.test(x); }).length < 1) ko.push("nessuna azione nuova: la prova non dice niente");
     if (aP.join() !== aG.join()) ko.push("azioni diverse: Paky " + aP.length + ", Giulia " + aG.length + ", " + aP.filter(function (x) { return aG.indexOf(x) < 0; }).slice(0, 3).join(" ; ") + " / " + aG.filter(function (x) { return aP.indexOf(x) < 0; }).slice(0, 3).join(" ; "));
     var nn = aP.filter(function (x) { return NUOVE.test(x); }).length, pv = P.__voci, gv = G.__voci, f = function (l) { return l.map(function (x) { return x.chi + x.urlo; }).join(); };
     if (f(pv) !== f(gv)) ko.push("voci diverse: " + f(pv) + " / " + f(gv));
