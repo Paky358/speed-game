@@ -10,7 +10,7 @@
     if (!await W.aspetta(function () { return w.SG_FANTA_CALCIATORI && w.SG_FANTA_SQUADRE && w.SG_FANTA_STATISTICHE && w.SG_FANTA_RUOLI; }, 20000)) no("i dati del fanta non arrivano");
     var src = await (await fetch((dove || "/js/games/asta.js") + "?" + Date.now())).text(), F = {}, ag = "  function costruisciMazzoFanta(n) {";
     if (src.split(ag).length !== 2) no("gancio");
-    src = src.replace(ag, "FUORI.cl = classificaFanta; FUORI.lista = listaMomenti; FUORI.momento = momentoSerieA; FUORI.campo = campoAzioni; FUORI.taglio = taglioGiornata; FUORI.segna = segnaStacchi; FUORI.rec = caricaRec; FUORI.alto = caricaAlto; FUORI.ALTO = ALTO; FUORI.scena = scena;\n" + ag);
+    src = src.replace(ag, "FUORI.cl = classificaFanta; FUORI.lungo = lungo; FUORI.lista = listaMomenti; FUORI.momento = momentoSerieA; FUORI.campo = campoAzioni; FUORI.taglio = taglioGiornata; FUORI.segna = segnaStacchi; FUORI.rec = caricaRec; FUORI.alto = caricaAlto; FUORI.ALTO = ALTO; FUORI.scena = scena;\n" + ag);
     if (pc) { var pcA = "pc = !!(window.SG && SG.computer && SG.computer());"; if (src.split(pcA).length !== 2) no("gancio pc"); src = src.replace(pcA, "pc = true;"); }   // (🖥️ la versione larga)
     new w.Function("SG", "FUORI", src)({ registra: function () {}, bot: w.SG && w.SG.bot }, F);
     return F;

@@ -10,6 +10,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 865,
+    data: "1 gennaio 2027",
+    titolo: "✉️ Mini Asta: buste più svelte e niente attese da soli",
+    descrizione: [
+      "✉️ Le buste si aprono più in fretta, con la stessa suspense sull'ultima.",
+      "👉 In 2 e in 3, se un ruolo manca solo a te, scegli subito tra i calciatori rimasti e paghi 1 credito.",
+      "🎯 Sulle punizioni il pallone fa la sua strada: nessuno lo devia più.",
+      "🤦 Dopo il gol i difensori si fermano e si disperano, invece di correre dietro a chi esulta."
+    ]
+  },
+  {
     v: 864,
     data: "31 dicembre 2026",
     titolo: "🔥 Mini Asta: il record vale anche se giochi senza profilo",

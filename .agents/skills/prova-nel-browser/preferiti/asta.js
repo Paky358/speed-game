@@ -133,6 +133,7 @@
   // stesso telefono: dalla home fino al gioco (nomi e regole della prova)
   async function partitaLocale(imp, nomi, prima) {
     var P = await W.apriTel("Paky", { x: 0, pa: true, prima: function (w) { w.__imp = imp; if (prima) prima(w); } });
+    if (!COPIONE.soloAMano) P.setInterval(function () { var b = P.document.querySelector(".st-solo:not(.fatto) button:not([disabled])"); if (b) b.click(); }, 400);   // 👉 (31 dic 2026) chi resta da solo sceglie: qui prende il primo (la scelta vera la provano so1-so5)
     senzaAnimazioni(P); spiaFoto(P);
     var tess = await W.aspetta(function () { return A.tessera(P, tesseraDi(imp)); }, 6000);
     if (!tess) no("non trovo la tessera dell'Asta");
@@ -361,6 +362,7 @@
     for (var j = 0; j < (guardano || []).length; j++) { var g = await W.apriTel(guardano[j], { hash: "gioco=" + idDiImp(imp) + "&stanza=" + C, x: 185 * (nomi.length + j) }); senzaAnimazioni(g); }
     return { P: P, C: C };
   }
+  COPIONE.astaLocale = partitaLocale;   // (la usa asta-serata.js)
   function idDi(nome) { return nome === "Paky" ? "host" : A.mioId(nome); }
   function nomeDiId(C, id) { var g = (vm(C).giocatori || []).filter(function (x) { return x.id === id; })[0]; return g ? g.nome : null; }
   function manda(nome, m) { if (nome === "Paky") return false; W.reteDi(nome).invia(m); return true; }

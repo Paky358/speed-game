@@ -229,7 +229,7 @@
   // P: i movimenti già calcolati da omino() in asta.js (gli stessi di sempre); testa(): disegna la testa; mano(x, y): solo per le prove, dove sono i guanti
   function corpo(ctx, u, dir, kit, o, P, testa, mano) {
     var sw = P.sw, sv = P.sv, hh = P.hh, gi = P.gi, vr = P.vr, pr = P.pr, al = P.al, pg = P.pg, gk = P.gk, pelle = P.pelle, scarpa = P.scarpa, t = 0.05, x = ctx, calz = kit.calzV || kit.calz;
-    var MANI = [], capo = o.capo || 0, M = P.mov || null;
+    var MANI = [], capo = o.capo || 0, fia = o.fianchi || 0, chino = o.chino || 0, M = P.mov || null;
     x.save(); x.scale(u, u); x.lineJoin = "round"; x.lineCap = "round"; if (o.det) { var mN = x.getTransform(); P.nitido = Math.sqrt(mN.a * mN.a + mN.b * mN.b) > 22; }
     function gamba(a) {
       var om = a > 0 ? 0.8 : 1, kc = a < 0 ? (o.calcio || 0) : 0, lv = Math.max(0, -a * sv), fx = a * 0.15 - a * sw * (1 - 0.55 * vr) + kc * 0.55, fy = -0.1 - lv * (0.25 + 0.15 * vr) - Math.abs(kc) * 0.22 - hh * 0.5;
@@ -273,9 +273,10 @@
       if (o.alza) { hx = a * o.alza[0]; hy = -o.alza[1]; }   // ⏱️ (il quarto uomo: le mani sul bordo di sotto del tabellone)
       var Sp = [a * 0.33, -1.73], giuB = Math.max(0, 1 - kb * 1.4) * (1 - al), E = [Sp[0] + (hx - Sp[0]) * 0.48 + a * (0.07 * giuB + 0.1 * kb * (1 - al) + 0.12 * al), Sp[1] + (hy - Sp[1]) * 0.48 + 0.02], MM = [hx, hy], M2, cm;
       if (capo) { E[0] += (a * 0.8 - E[0]) * capo; E[1] += (-2.04 - E[1]) * capo; }
+      if (fia) { hx += (a * 0.37 - hx) * fia; hy += (-1.13 - hy) * fia; MM = [hx, hy]; E[0] += (a * 0.8 - E[0]) * fia; E[1] += (-1.43 - E[1]) * fia; }   // (le mani sui fianchi: i gomiti larghi)
       if (o.alza) E[0] = a * Math.max(0.62, Math.abs(E[0]));
       if (M) {   // 🏃 (le pose con le braccia restano quelle di sempre; per il resto il braccio del movimento nuovo)
-        var pz = Math.min(1, Math.max(kb * 1.5, o.ali || 0, al, pr, a > 0 ? o.punta || 0 : 0, capo, gi * (1 - 0.6 * Math.max(M.su, M.sciv)), o.carta || o.gl ? 1 : 0)), bm = braccioM(a, M, Sp);
+        var pz = Math.min(1, Math.max(kb * 1.5, o.ali || 0, al, pr, a > 0 ? o.punta || 0 : 0, capo, fia, gi * (1 - 0.6 * Math.max(M.su, M.sciv)), o.carta || o.gl ? 1 : 0)), bm = braccioM(a, M, Sp);
         E = [fra(bm[0][0], E[0], pz), fra(bm[0][1], E[1], pz)]; M2 = [fra(bm[1][0], hx, pz), fra(bm[1][1], hy, pz)]; hx = MM[0] = M2[0]; hy = MM[1] = M2[1];
       }
       MANI.push([MM, a, om]); if (mano && o.guanti) mano(hx * u, hy * u);
@@ -306,7 +307,7 @@
     });
     if (o.carta && (o.braccia || 0) > 0.3) MANI.forEach(function (q) { if (q[1] > 0) return; var X = q[0][0], Y = q[0][1]; x.fillStyle = o.carta; x.fillRect(X - 0.3, Y - 0.93, 0.6, 0.85); x.lineWidth = 0.06; x.strokeStyle = "#1b1b1b"; x.strokeRect(X - 0.3, Y - 0.93, 0.6, 0.85); });   // (il cartellino davanti a tutto, grande come sempre)
     function maglia() { var m0 = x.getTransform(), s = Math.sqrt(m0.a * m0.a + m0.b * m0.b), q = Math.exp(Math.ceil(Math.log(Math.max(4, s)) / 0.22) * 0.22), T = torso(o.nudo ? { a: pelle, b: pelle, coll: pelle } : kit, o.nudo ? null : o.num, pelle, q, dir, o), w = T.c.width / q, h = T.c.height / q; x.drawImage(T.c, -w / 2, -T.y, w, h); }
-    function testaQui() { x.save(); x.scale(1 / u, 1 / u); testa(); x.restore(); }
+    function testaQui() { x.save(); if (chino) { x.translate(0, -1.75); x.rotate(dir * 0.2 * chino); x.translate(dir * 0.03 * chino, 1.75 + 0.09 * chino); } x.scale(1 / u, 1 / u); testa(); x.restore(); }
     x.restore();
   }
 

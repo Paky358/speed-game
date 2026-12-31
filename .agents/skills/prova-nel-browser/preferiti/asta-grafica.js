@@ -112,4 +112,20 @@
     ["movimento", "inquadratura", "luci", "dettagli"].forEach(function (k) { S[k](false); }); az.box.remove(); if (var0 < 40) no("pochi fermi immagine del fuorigioco: " + var0); if (S.erroriCampo) no(S.erroriCampo + " disegni andati storti (vedi la console)");
     return n + " scene e " + var0 + " fermi immagine del fuorigioco, nessun errore";
   } });
+  // gc7 (31 dic 2026 sera, il proprietario: «i difensori seguono l'uomo anche quando finisce l'azione durante l'esultanza… non ha senso»): dopo ogni gol
+  // quanti metri fa DA SOLO ogni difensore verso chi esulta, fino alla fine dell'azione: mai più di 2 (la frenata)
+  COPIONE.aggiungi("gc7", { nome: "🤦 dopo il gol nessun difensore insegue chi esulta", fai: async function () {
+    var w = await W.apriTel("Paky", { x: 0 }), F = await W.__motoreCampo.motore(w), tutte = await W.__motoreCampo.scene(w, F, 8), S = w.SGAstaAspetto, az = campo(w, F), male = [], n = 0, mx = 0; S.campoNuovo(true); S.movimento(true);
+    tutte.forEach(function (o) {
+      var sc = o.sc; if (sc.tipo !== "gol" || !sc.fest || sc.rete == null) return; az.soloFigure = true; az.foto(sc, 1); az.soloFigure = false;
+      var V = sc.__vie, sg = sc.verso, peggio = 0, dove = ""; if (!V) return; n++;
+      var campoM = function (pts, t) { var q = F.lungo(pts, t), X = 0.5 + q[2] * 0.496, Y = 0.08 + q[1] * 0.84; return [(sg < 0 ? 1 - X : X) * 105, Y * 68]; };
+      function giro(pos, chi) { var cum = 0; for (var k = Math.ceil((sc.rete + 0.03) * 240); k < 240; k++) { var p = pos(k), q = pos(k + 1), e = campoM(sc.fest.pts, k / 240); if (!p || !q) return; var d = Math.hypot(e[0] - p[0], e[1] - p[1]) || 1; cum += ((q[0] - p[0]) * (e[0] - p[0]) + (q[1] - p[1]) * (e[1] - p[1])) / d; if (cum > peggio) { peggio = cum; dove = chi + " a " + ((k + 1) / 240 - sc.rete).toFixed(3) + " dalla rete, distanza " + d.toFixed(1); } } }
+      sc.attori.forEach(function (a) { if (a.sq === "D") giro(function (k) { return campoM(a.pts, k / 240); }, "attore"); });
+      sc.folla.forEach(function (x, j) { if (x.sq === "D") giro(function (k) { return V.off[k] && V.off[k][j]; }, "altro " + j); });
+      mx = Math.max(mx, peggio); if (peggio > 2) male.push(sc.v + " " + peggio.toFixed(1) + " m (" + dove + ")");
+    });
+    S.movimento(false); az.box.remove(); if (n < 15) no("pochi gol (" + n + ")"); if (male.length) no(male.length + " gol su " + n + " con un difensore che insegue: " + male.slice(0, 6).join(", "));
+    return n + " gol, nessuno insegue (al massimo " + mx.toFixed(1) + " m, la frenata)";
+  } });
 })();

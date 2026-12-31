@@ -29,12 +29,13 @@
   }
   function posa(pose, t) { var q = {}; pose.forEach(function (p) { if (p[0] <= t) q = p[1]; }); return JSON.stringify(q); }
   function diversi(a, b) { if (!a || !b) return a !== b; for (var i = 0; i < a.length; i++) if (Math.abs(a[i] - b[i]) > 1e-6) return true; return false; }
-  COPIONE.aggiungi("sp1", { nome: "Fanta, la giornata: fino al tiro ogni azione è identica qualunque cosa succeda (niente spoiler)", fai: async function () {
+  COPIONE.aggiungi("sp1", { nome: "Fanta, la giornata: fino al tiro ogni azione è identica qualunque cosa succeda (niente spoiler)", fai: async function (opz) {   // (opz.solo: ["muro"] = solo quelle azioni, per rifare in fretta un pezzo)
     var w = await W.apriTel("Paky", { x: 0 }), M = await motore(w), ko = [], prove = 0, nomiVisti = 0;
     var SCENE = ["cross", "angolo", "unodue", "contro", "pallonetto", "fuori", "slalom", "punizione", "tapin", "centrocampo", "mischia", "testa", "incrocio", "miracolo", "assedio", "ultimo",
       "secondopalo", "presa", "tuffo", "vuota", "tre", "filtrante", "rasoterra", "giro", "muro", "corta", "volee",
       "pressing", "laterale", "papera", "glt", "ribattuta", "fuga", "rimessa", "rimessalunga", "cambio", "fascia", "adue", "tikitaka", "sponda", "centrovuota", "lampo", "raddoppio", "girata", "velo", "rubata", "toccata", "recupero", "spalla", "finta", "riprova", "pugno", "fuga+lancio"];   // (2 dic 2026: la fuga che parte dal lancio lungo del portiere)   // (22 nov 2026, gruppo 2: la punizione dalla fascia in porta, la punizione a due, il tiki-taka, la sponda, la porta vuota da centrocampo, il gol lampo)   // (22 nov 2026: il cambio di gioco; le varianti del gruppo 1 sono dentro le scene di sempre, dal seme: angolo corto, finta, dribbling, cross… o tiro, scavetto, palo-palo…)   // (15 nov 2026: la fuga da centrocampo, le rimesse)   // (14 nov 2026 sera: anche la ribattuta, col gol e parata) (11-12 nov 2026: le azioni nuove; la punizione sotto la barriera è dentro «punizione», un seme su cinque)
     var ESITI = ["gol", "parata", "palo", "traversa", "fuori", "alto", "linea"];
+    if (opz && opz.solo) SCENE = opz.solo;
     SCENE.forEach(function (v) {
       for (var seme = 1; seme <= 300; seme++) {
         var et = { tira: "Tira", passa: "Passa", para: "Para" }, op = { verso: 1, lato: seme % 2 ? 1 : -1, seme: seme * 7919, lento: true, lancio: v.indexOf("+lancio") > 0 }, v1 = v.split("+")[0];
