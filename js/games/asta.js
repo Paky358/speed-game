@@ -7091,7 +7091,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   // la giornata è lunga si accorciano annunci, pause ed esiti, non l'azione); e il rallentatore su OGNI tiro (prima un tiro su tre prima del 75'),
   // sempre lungo uguale: RALL_W dell'azione da 4,2 s (RALL_MS0) a velocità RALL_V, che finisce poco dopo l'arrivo del pallone (lentoFino)
   var VEL_MIN = 0.5;   // ⏱️ (la giornata lunga: annunci, pause ed esiti al massimo a metà, mai l'azione)
-  var RALL_W = 0.16, RALL_V = 0.5, RALL_DOPO = 0.06, RALL_MS0 = 4200, RALL_PIU = RALL_MS0 * (RALL_W + 0.05) * (1 / RALL_V - 1);   // (RALL_PIU: quanti ms in più, circa, per le stime della giornata)
+  var RALL_W = 0.16, RALL_V = 0.5, RALL_DOPO = 0.1, RALL_MS0 = 4200, RALL_PIU = RALL_MS0 * (RALL_W + 0.05) * (1 / RALL_V - 1);   // (RALL_PIU: quanti ms in più, circa, per le stime della giornata)
   // ⏱️ (21 dic 2026, il proprietario: «un calciatore tira, il portiere la para e rimane molto tempo la parata del portiere, che non ha senso vedere… da
   // quando para il portiere, mezzo secondo, 0,75 secondi, e si deve togliere l'azione») DOPO_CORTO: in ogni tiro che NON finisce in gol (parata, fuori,
   // alto, palo, traversa, sulla linea, rigore parato o sbagliato, punizione parata, ribattuta che non entra) dal momento dell'esito l'azione va avanti
@@ -8684,6 +8684,12 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       if (g) { g.usato = true; a.chi = { k: g.k, nome: g.nome, pr: g.pr, faccia: g.faccia, pc: g.pc, num: g.num, asp: g.asp }; }
     });
   }
+  // 🛡️ I DIFENSORI VIVI (31 dic 2026, il proprietario: «azioni più particolari e più realistiche, magari con i difensori che cercano di marcare i
+  // tiri»). A ogni tiro di piede il difensore più vicino chiude davanti a chi calcia e si butta (in scivolata, di petto o a corpo morto): fino al
+  // calcio tutto identico in ogni esito, poi o il pallone gli passa accanto (gol, parata, palo, fuori…) o lo prende in pieno: murato, o deviato in
+  // angolo (solo tiri che erano già «fuori» o «alti»: punti, voti e risultati non cambiano). E quando il pallone resta in campo i più vicini ci vanno
+  // sopra: chi spazza, chi la tiene, l'attaccante che ci arriva prima e viene chiuso. Decide il seme del momento, uguale su tutti i telefoni
+  var DIFENDONO = true, SENZA_MARCA = { punizione: 1, fascia: 1, adue: 1, muro: 1, centrovuota: 1, centrocampo: 1, glt: 1, papera: 1, pallonetto: 1, fuga: 1, ribattuta: 1, mischia: 1, assedio: 1, miracolo: 1, ultimo: 1 };
   function scena(tipo, v, esito, fin, et, op) {
     var sc = { semeC: op.seme || 7, tipo: tipo, v: v, attori: [], palla: [], scritte: [], rete: null, dunque: 0.7, verso: op.verso || 1, zoomFine: 0, tz: 0.55, lento: null }, L = op.lato || 1, rnd = semeRnd(op.seme || 7);
     if (/^rimessa/.test(v || "")) L = (op.verso || 1) > 0 ? 1 : -1;   // 🙌 (la rimessa sul lato del guardalinee della metà dove si gioca: lui la indica)
@@ -8743,8 +8749,111 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     // il rallentatore (e la telecamera un po' più vicina) da poco prima del tiro a poco dopo: parate, pali, salvataggi si capiscono
     // ⏱️ (27 nov 2026) sempre lungo uguale: finisce poco dopo l'arrivo del pallone (t1, come prima, meno RALL_DOPO) e dura RALL_W (in tempo vero sempre
     // lo stesso: tempi() lo misura sulla durata dell'azione). Deciso solo da t1, che è uguale in ogni esito: il rallentatore non dice come finisce
-    function lentoFino(b) { b = Math.min(1, b); sc.lento = [Math.max(0, b - RALL_W), b, RALL_V, 1]; }
+    function lentoFino(b) { b = Math.min(1, Math.round(b * 1e6) / 1e6); sc.lento = [Math.max(0, b - RALL_W), b, RALL_V, 1]; }
     function rallenta(t0, t1) { lentoFino(t1 - RALL_DOPO); sc.zoomFine = Math.max(sc.zoomFine || 0, 0.35); sc.tz = Math.max(0.15, t0 - 0.16); }
+    // 🛡️ (coordinate già girate: x com'è disegnato, metri = x·68 e y·52)
+    var azT = tipo === "gol" || tipo === "occ" || tipo === "ann", semeD = Math.abs(((op.seme || 7) * 48271 + 11) % 2147483647);
+    function doveA(a, t) {   // dov'è a al tempo t (in linea retta tra i suoi punti)
+      var l = a.pts.slice().sort(function (p, q) { return p[0] - q[0]; }); if (!l.length) return [0.5, 0.5]; if (t <= l[0][0]) return [l[0][1], l[0][2]];
+      for (var i = 1; i < l.length; i++) if (t <= l[i][0]) { var p = l[i - 1], q = l[i], k = q[0] > p[0] ? (t - p[0]) / (q[0] - p[0]) : 1; return [p[1] + (q[1] - p[1]) * k, p[2] + (q[2] - p[2]) * k]; }
+      return [l[l.length - 1][1], l[l.length - 1][2]];
+    }
+    function perTerra(a, da, fa) { return a.pose.some(function (q) { return q[0] > da && q[0] < fa && (Math.abs(q[1].cade || 0) > 0.3 || Math.abs(q[1].tuffo || 0) > 0.3); }); }
+    function metri(p, q) { return Math.sqrt(Math.pow((p[0] - q[0]) * 68, 2) + Math.pow((p[1] - q[1]) * 52, 2)); }
+    function chiudeTiro(t0, da, z0, d) {   // il difensore che chiude: chi, da che parte, dove prende il pallone. Guarda solo cose uguali in ogni esito
+      if (!DIFENDONO || !azT || SENZA_MARCA[v]) return null;   // (z0 da 1 in su: di testa)
+      var ts = Math.max(0.05, t0 - 0.2); if (FG_LINEA[v]) ts = Math.max(ts, FG_LINEA[v][0] + 0.02); if (v === "pressing") ts = Math.max(ts, 0.51); if (ts > t0 - 0.06) return null;   // (nel pressing dopo il contatto: fino a lì è uguale ai falli)
+      var b = [X(da[0]), da[1]], gx = (0.5 - b[0]) * 68, gy = (GL - b[1]) * 52, D = Math.sqrt(gx * gx + gy * gy); if (D < (z0 >= 1 ? 3 : 5)) return null; gx /= D; gy /= D;
+      if (z0 >= 1) return saltaCon(t0, ts, b, z0, d, gx, gy, D);
+      var best = null, bd = 13;
+      sc.attori.forEach(function (a) {
+        if (a.sq !== "D" || a === sc.dPalo || perTerra(a, t0 - 0.26, t0 - 0.015)) return;
+        var p = doveA(a, ts), q = doveA(a, t0); if ((p[1] - b[1]) * 52 < 0.5 && (q[1] - b[1]) * 52 < 0.5) return;   // (chi è rimasto dietro rincorre: non può stare davanti al tiro)
+        var m = metri(q, b); if (m < bd) { bd = m; best = a; }
+      });
+      if (!best) return rincorre(t0, ts, b, gx, gy);
+      var p0 = doveA(best, ts), R = Math.min(0.5 * D, 2.3 + (semeD % 5) * 0.25), lat = -gy * (p0[0] - b[0]) * 68 + gx * (p0[1] - b[1]) * 52, s = Math.abs(lat) > 0.4 ? (lat > 0 ? 1 : -1) : (semeD >> 5) % 2 ? 1 : -1, nx = -gy * s, ny = gx * s;   // (n: di lato rispetto alla strada del pallone, dalla parte dove è già)
+      function punto(lungo, lato) { return [b[0] + (gx * lungo + nx * lato) / 68, b[1] + (gy * lungo + ny * lato) / 52]; }
+      var T = punto(R, 1.25), dm = metri(p0, T), mx = 7.4 * 4.2 * (t0 - ts), k = Math.min(1, mx / Math.max(0.01, dm)), arr = [p0[0] + (T[0] - p0[0]) * k, p0[1] + (T[1] - p0[1]) * k];
+      var ex = (arr[0] - b[0]) * 68, ey = (arr[1] - b[1]) * 52, lu = ex * gx + ey * gy, la = ex * nx + ey * ny, ok = lu > 1.2 && lu < 5.5 && la < 1.9;
+      best.pts = best.pts.filter(function (q) { return q[0] < ts; }); best.pts.push([ts, p0[0], p0[1]], [t0, arr[0], arr[1]]);
+      best.pose = best.pose.filter(function (q) { return q[0] < t0 - 0.09; });
+      var modo = ok ? ["scivola", "petto", "corpo", "scivola"][(semeD >> 7) % 4] : "corre", cad = nx > 0 ? 1 : -1;
+      best.pose.push([t0 - 0.08, {}], [t0 - 0.015, { piega: 0.5 }]);
+      if (modo === "scivola") best.pose.push([t0 + 0.02, { cade: cad * 0.85, salto: 0.05 }], [t0 + 0.15, { cade: cad * 0.85 }], [t0 + 0.25, { piega: 0.4 }], [t0 + 0.3, {}]);   // (i piedi verso il pallone)
+      else if (modo === "corpo") best.pose.push([t0 + 0.02, { cade: -cad * 0.7, salto: 0.18, braccia: 0.3 }], [t0 + 0.15, { cade: -cad * 0.8 }], [t0 + 0.25, { piega: 0.4 }], [t0 + 0.3, {}]);   // (si butta col corpo sulla strada del tiro)
+      else if (modo === "petto") best.pose.push([t0 + 0.02, { salto: 0.28, inclina: -0.3, braccia: 0.25 }], [t0 + 0.08, { piega: 0.3 }], [t0 + 0.13, {}]);   // (salta davanti, di petto o di schiena)
+      else best.pose.push([t0 + 0.05, {}]);
+      best.chiude = true; sc.chiude = { a: best, modo: modo, ok: ok };
+      var fermi = { scivola: [1.05, 1.5], corpo: [0.45, 1.5], petto: [0.15, 1.1], corre: [la, la] }[modo];   // (dove arriva di lato: se la prende / se il pallone gli passa accanto)
+      return { ok: ok && !(v === "cambio" || kv === "crosstiro" || kv === "scavetto" || kv === "esterno"), lu: lu, D: D, z: Math.min(0.75, z0 + 0.35), s: s, x: b[0] + gx * lu / 68, y: b[1] + gy * lu / 52, t: t0 + Math.max(0.012, d * lu / D),
+        vai: function (preso) { var q = punto(lu, preso ? fermi[0] : Math.max(la * 0.98, fermi[1])); best.pts.push([t0 + 0.035, q[0], q[1]]); best.pts.push([t0 + 0.12, q[0] + gx * 0.4 / 68, q[1] + gy * 0.4 / 52]); } };
+    }
+    function piuVicinoD(t0, b, max) { var best = null, bd = max; sc.attori.forEach(function (a) { if (a.sq !== "D" || a === sc.dPalo || a === por || perTerra(a, t0 - 0.26, t0 - 0.015)) return; var m = metri(doveA(a, t0), b); if (m < bd) { bd = m; best = a; } }); return best; }
+    function va(a, ts, t0, T, vm) {   // ci corre (da ts a t0, mai più veloce di vm); dice dove è arrivato
+      var p0 = doveA(a, ts), k = Math.min(1, vm * 4.2 * (t0 - ts) / Math.max(0.01, metri(p0, T))), q = [p0[0] + (T[0] - p0[0]) * k, p0[1] + (T[1] - p0[1]) * k];
+      a.pts = a.pts.filter(function (z) { return z[0] < ts; }); a.pts.push([ts, p0[0], p0[1]], [t0, q[0], q[1]]); a.pose = a.pose.filter(function (z) { return z[0] < t0 - 0.09; }); return q;
+    }
+    function saltaCon(t0, ts, b, z0, d, gx, gy, D) {   // 🆙 di testa: il marcatore salta con lui, tra lui e la porta. Uguale in ogni esito; a volte la tocca (e va in angolo), a volte no
+      var a = piuVicinoD(t0, b, 9); if (!a) return null; var p0 = doveA(a, ts), lat = -gy * (p0[0] - b[0]) * 68 + gx * (p0[1] - b[1]) * 52, s = lat > 0.2 ? 1 : lat < -0.2 ? -1 : (semeD >> 5) % 2 ? 1 : -1, nx = -gy * s, ny = gx * s, lu = 0.95;
+      var q = va(a, ts, t0, [b[0] + (gx * lu + nx * 0.75) / 68, b[1] + (gy * lu + ny * 0.75) / 52], 7.4), ok = metri(q, b) < 1.7 && q[1] < 0.925, hs = Math.min(0.62, Math.max(0.3, z0 - 1.55));
+      a.pose.push([t0 - 0.085, {}], [t0 - 0.05, { piega: 0.5 }]); if (ok) a.pose.push([t0 + 0.005, { salto: hs, braccia: 0.3 }], [t0 + 0.05, { salto: hs * 0.4, braccia: 0.2 }], [t0 + 0.085, { piega: 0.3 }], [t0 + 0.14, {}]); else a.pose.push([t0 + 0.05, {}]);
+      a.chiude = true; sc.chiude = { a: a, modo: ok ? "testa" : "corre", ok: ok };
+      return { ok: ok, testa: true, lu: lu, D: D, z: z0 + 0.1, s: s, x: b[0] + gx * lu / 68, y: b[1] + gy * lu / 52, t: t0 + Math.max(0.012, d * lu / D),
+        vai: function (preso) { if (preso) a.pts.push([t0 + 0.02, b[0] + (gx * lu + nx * 0.3) / 68, b[1] + (gy * lu + ny * 0.3) / 52]); a.pts.push([t0 + 0.12, q[0] + gx * 0.5 / 68, Math.min(0.935, q[1] + gy * 0.5 / 52)]); } };
+    }
+    function rincorre(t0, ts, b, gx, gy) {   // 🏃 davanti al tiro non c'è nessuno: il difensore più vicino lo rincorre e ci prova in scivolata, o gli arriva spalla a spalla. Uguale in ogni esito
+      ts = Math.max(0.05, Math.min(ts, t0 - 0.24)); if (FG_LINEA[v]) ts = Math.max(ts, FG_LINEA[v][0] + 0.02); var a = piuVicinoD(t0, b, 16); if (!a || ts > t0 - 0.06) return null;
+      var p0 = doveA(a, ts), lat = -gy * (p0[0] - b[0]) * 68 + gx * (p0[1] - b[1]) * 52, s = lat >= 0 ? 1 : -1, nx = -gy * s, ny = gx * s, sci = (semeD >> 7) % 3 < 2, lu = sci ? -0.5 : -0.2, l2 = sci ? 1.5 : 1.0;
+      var q = va(a, ts, t0, [b[0] + (gx * lu + nx * l2) / 68, b[1] + (gy * lu + ny * l2) / 52], 7.8), vic = metri(q, b) < 3.2, dopo = doveA(a, t0);
+      if (vic && sci) { var cad = nx > 0 ? 1 : -1; a.pose.push([t0 - 0.03, {}], [t0 + 0.012, { cade: cad * 0.85, salto: 0.05 }], [t0 + 0.13, { cade: cad * 0.85 }], [t0 + 0.2, { piega: 0.5 }], [t0 + 0.26, {}]); a.pts.push([t0 + 0.1, dopo[0] + gx * 1.7 / 68, Math.min(0.935, dopo[1] + gy * 1.7 / 52)]); }
+      else { a.pose.push([t0 - 0.03, vic ? { braccia: 0.25 } : {}], [t0 + 0.06, {}]); a.pts.push([t0 + 0.12, dopo[0] + gx * 2.6 / 68, Math.min(0.935, dopo[1] + gy * 2.6 / 52)]); }
+      a.chiude = true; sc.chiude = { a: a, modo: vic ? (sci ? "tardi" : "spalla") : "corre", ok: false }; return null;
+    }
+    function vivo(tr, tl, lx, ly, vx, vy, niente) {   // ⚽ il pallone resta in campo (cade in lx, ly al momento tl, andando verso vx, vy): dal momento tr i più vicini ci vanno sopra. Solo DOPO l'esito
+      if (!DIFENDONO || !azT) return;
+      sc.palla = sc.palla.filter(function (p) { return p[0] <= tl + 1e-6; });
+      // (dove cade: verso chi è più vicino, difensore o attaccante; così in un attimo qualcuno c'è. Siamo dopo l'esito: non svela niente)
+      var da0 = null; sc.palla.forEach(function (p) { if (p[0] < tl - 1e-6 && (!da0 || p[0] > da0[0])) da0 = p; });
+      var vic = null, vd = 1e9; sc.attori.forEach(function (a) {
+        if ((a.sq !== "A" && a.sq !== "D") || a === niente || perTerra(a, tr - 0.1, tr + 0.09)) return; var p = doveA(a, tr), m = metri(p, [lx, ly]) - (a.sq === ((semeD >> 9) % 5 === 2 ? "A" : "D") ? 4 : 0);
+        if (p[1] > 0.915 || (da0 && metri(p, [da0[1], da0[2]]) < 3)) return; if (m < vd) { vd = m; vic = p; }
+      });
+      if (vic) { var mv = metri(vic, [lx, ly]), pas = 0.85 * 7.6 * 4.2 * (tl - tr - 0.025), kv0 = Math.min(1, pas / Math.max(0.01, mv)), nx0 = vic[0] + (lx - vic[0]) * kv0, ny0 = vic[1] + (ly - vic[1]) * kv0; if (metri([nx0, ny0], [lx, ly]) < 13) { lx = nx0; ly = ny0; if (da0) { vx = lx - da0[1]; vy = ly - da0[2]; } sc.palla.forEach(function (p) { if (Math.abs(p[0] - tl) < 1e-6) { p[1] = lx; p[2] = ly; } }); } }
+      var vm = Math.sqrt(Math.pow(vx * 68, 2) + Math.pow(vy * 52, 2)) || 1, ux = vx / vm, uy = vy / vm, VC = 7.6 * 4.2, l = [];   // (VC: metri in un'unità di azione)
+      function rot(r) { return [Math.max(-0.02, Math.min(1.02, lx + ux * r)), ly + uy * r]; }   // (rotola, sempre più piano)
+      function tRot(r) { return tl + r / (6.5 * 4.2) + r * r * 0.0016; }
+      sc.attori.forEach(function (a) {
+        if ((a.sq !== "A" && a.sq !== "D") || a === niente) return;
+        var lento = perTerra(a, tr - 0.1, tr + 0.09) ? 0.1 : 0.025, p = doveA(a, tr), best = 9, br = 0;
+        for (var r = 0; r <= 6; r += 0.5) { var t = Math.max(tRot(r), tr + lento + Math.max(0, metri(p, rot(r)) - 0.5) / VC); if (t < best - 1e-9) { best = t; br = r; } }
+        l.push({ a: a, p: p, t: best, r: br, via: tr + lento });
+      });
+      l.sort(function (a, b) { return a.t - b.t; });
+      var fD = l.filter(function (q) { return q.a.sq === "D"; }), fA = l.filter(function (q) { return q.a.sq === "A"; }), D1 = fD[0], A1 = fA[0], k = (semeD >> 9) % 5; if (!l.length) { sc.palla.push([tRot(5), rot(5)[0], rot(5)[1], 0]); return; }
+      var chi = D1 && A1 ? (k === 2 ? (A1.t < D1.t + 0.07 ? A1 : D1) : (D1.t < A1.t + 0.07 ? D1 : A1)) : D1 || A1, M = rot(chi.r), tM = chi.t, dx = M[0] >= 0.5 ? 1 : -1;
+      function corri(q, t, x, y) { var a = q.a, da = doveA(a, q.via), v2 = metri(da, [x, y]) / VC; a.pts = a.pts.filter(function (z) { return z[0] < q.via; }); a.pts.push([q.via, da[0], da[1]]); a.pts.push([Math.max(t, q.via + v2), x, y]); a.pose = a.pose.filter(function (z) { return z[0] <= q.via + 0.03; }); if (perTerra(a, q.via - 0.15, 2)) a.pose.push([q.via + 0.04, {}]); return Math.max(t, q.via + v2); }
+      tM = corri(chi, tM, M[0], M[1] + 0.35 / 52 * (chi.a.sq === "D" ? 1 : -1)); sc.palla.push([tM, M[0], M[1], 0]); sc.vivo = { chi: chi.a, t: tM };
+      if (chi.a.sq === "D") {
+        if (k <= 1) {   // la spazza via, lontano
+          calcia(chi.a, tM); sc.palla.push([tM + 0.1, M[0] + dx * 0.14, M[1] - 0.17, 4.2], [tM + 0.24, M[0] + dx * 0.27, M[1] - 0.36, 0]); sc.vivo.come = "spazza";
+          chi.a.pts.push([tM + 0.1, M[0] + dx * 0.012, M[1] - 0.02]);
+        } else {   // la tiene, e se la porta via verso la fascia
+          sc.palla.push([tM + 0.2, M[0] + dx * 0.075, M[1] - 0.045, 0]); chi.a.pts.push([tM + 0.2, M[0] + dx * 0.068, M[1] - 0.04]); sc.vivo.come = "tiene";
+        }
+      } else {   // ci arriva prima l'attaccante, ma lo chiudono: si gira e la protegge
+        sc.palla.push([tM + 0.18, M[0] + dx * 0.045, M[1] - 0.04, 0]); chi.a.pts.push([tM + 0.18, M[0] + dx * 0.045 - dx * 0.008, M[1] - 0.052]); sc.vivo.come = "chiuso";
+      }
+      var giri = [[1.6, 1.2], [-1.8, 1.5], [2.6, -1.6], [-2.8, -0.6]];
+      l.filter(function (q) { return q !== chi; }).slice(0, 4).forEach(function (q, i) {   // (gli altri vicini ci vanno anche loro)
+        var g = q.a.sq === "D" ? [giri[i][0], Math.abs(giri[i][1]) + 0.6] : [giri[i][0] * 1.2, -Math.abs(giri[i][1]) - 0.8]; if (metri(q.p, M) > 17) return;
+        corri(q, tM + 0.03, M[0] + g[0] / 68, Math.min(0.935, M[1] + g[1] / 52));
+      });
+    }
+    function rialzaPor(t, lato) {   // 🧤 (il portiere rimasto a terra si tira su: in ginocchio, poi in piedi)
+      por.pose = por.pose.filter(function (q) { return q[0] <= t; }); por.pose.push([t + 0.07, { tuffo: lato * 0.5, piega: 0.5 }], [t + 0.14, { piega: 0.5 }], [t + 0.2, {}]);
+    }
+    function difende(t0, da, z0, d) { sc.chPrima = { t0: t0, r: chiudeTiro(t0, da, z0, d) }; }   // (nelle scene dove un esito non passa da tiro(): si chiama prima di dividerli, così chi difende fa lo stesso in tutti)
     // il tiro: dal punto da (alto z0) al momento t0 verso la porta; come finisce lo dicono esito e fin; torna quando arriva
     function tiro(t0, da, z0, q) {
       q = q || {}; var PK = PARATE_K;
@@ -8763,6 +8872,8 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         else if (es === "linea") { posa(dp, tA - 0.03, { piega: 0.4 }); posa(dp, tA, { cade: -lt * 0.5, salto: 0.2 }); posa(dp, tA + 0.12, { cade: -lt * 0.5 }); posa(dp, tA + 0.3, {}); }
         else { posa(dp, tA, { piega: 0.2 }); posa(dp, tA + 0.12, {}); }   // (non tocca a lui: si raddrizza e guarda)
       }
+      var chT = sc.chPrima && sc.chPrima.t0 === t0 ? sc.chPrima.r : chiudeTiro(t0, da, z0, d), muraT = chT && chT.ok && !fin && (es === "fuori" || es === "alto") && (semeD >> 11) % 10 < (chT.testa ? 3 : 6);   // 🛡️ (chi chiude il tiro: uguale in ogni esito; murato: solo i tiri già sbagliati)
+      if (chT) chT.vai(muraT || (es === "gol" && fin === "dev"));
       palla([[t0, da[0], da[1], z0]]); sc.lt = lt;
       function tuffa(dove, quanto, tempo, sal) { var u = por.pts[por.pts.length - 1]; if (u[0] < t0) por.pts.push([t0, u[1], u[2]]);   // (fino al tiro resta dov'è: uguale per tutti gli esiti)
         // (sal: quanto stacca da terra quando arriva sul pallone. 11 nov 2026: sui tiri bassi si tuffava alto e il pallone gli passava sotto le mani)
@@ -8770,10 +8881,11 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         // 🧤 (6 nov 2026, il proprietario: «migliorare le animazioni di quando il portiere salta e para») si carica sulle gambe (uguale per ogni esito),
         // lo slancio, il volo teso con le braccia verso il pallone e le mani vicine, la caduta col rimbalzino, a terra, e se non è gol si rialza
         var tc = Math.max(td, tempo - 0.035);
-        muovi(por, td, 0.5, 0.935); muovi(por, tempo, 0.5 + dove * 0.016 * quanto, 0.935); posa(por, td, { tuffo: 0, piega: 0.7 });   // (i piedi fanno solo il passo di spinta: sono le braccia tese ad arrivare sul pallone, non le gambe) posa(por, tc, { tuffo: dove * quanto * 0.25, piega: 0.5, braccia: 0.5 });
+        muovi(por, td, 0.5, 0.935); muovi(por, tempo, 0.5 + dove * 0.016 * quanto, 0.935); posa(por, td, { tuffo: 0, piega: 0.7 });   // (i piedi fanno solo il passo di spinta: sono le braccia tese ad arrivare sul pallone, non le gambe)
+        posa(por, tc, { tuffo: dove * quanto * 0.25, piega: 0.5, braccia: 0.5 });
         posa(por, tempo, { tuffo: dove * quanto, salto: hs, braccia: 1, allunga: 1 }); posa(por, tempo + 0.07, { tuffo: dove * quanto * 1.05, salto: Math.min(0.05, hs), braccia: 1, allunga: 0.8 });
         posa(por, tempo + 0.1, { tuffo: dove * quanto, salto: 0.1, braccia: 0.9, allunga: 0.5 }); posa(por, tempo + 0.13, { tuffo: dove * quanto, salto: 0, braccia: 0.8, allunga: 0.3 });
-        if (es !== "gol" && es !== "cucchiaio" && !op.rib && !op.ribGol) { posa(por, tempo + 0.24, { tuffo: dove * quanto * 0.5, piega: 0.4 }); posa(por, tempo + 0.32, { piega: 0.5 }); posa(por, tempo + 0.4, {}); }   // (se non è gol si rialza: seduto, in ginocchio, in piedi)
+        if (es !== "gol" && es !== "cucchiaio" && !op.rib && !op.ribGol) { posa(por, tempo + 0.155, { tuffo: dove * quanto * 0.9 }); posa(por, tempo + 0.2, { tuffo: dove * quanto * 0.4, piega: 0.6 }); posa(por, tempo + 0.24, { piega: 0.6 }); posa(por, tempo + 0.29, {}); }   // (se non è gol si rialza: seduto, in ginocchio, in piedi)
       }
       function fermoFinoAlTiro() { var u0 = por.pts[por.pts.length - 1]; if (u0[0] < t0) por.pts.push([t0, u0[1], u0[2]]); }
       function blocca(dove, alta, tempo) {   // 🧤 la parata in presa: il pallone resta tra le mani, poi si rialza col pallone al petto
@@ -8782,17 +8894,36 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         muovi(por, td, 0.5, 0.935); muovi(por, tempo, xf, 0.935); posa(por, td, { piega: 0.7 }); posa(por, t1, { piega: 0.5 });
         if (alta) {   // un saltino a braccia alte: la prende sopra la testa e la porta al petto
           posa(por, tempo, { salto: PK.paS, braccia: 1, allunga: 0.6, tuffo: dove * 0.1 }); posa(por, tempo + 0.08, { salto: 0.03, braccia: 0.75 }); posa(por, tempo + 0.14, { braccia: 0.55, piega: 0.3 }); posa(por, tempo + 0.3, { braccia: 0.55 });
-          palla([[tempo, xf + dove * PK.paX, 0.935, PK.paZ], [tempo + 0.08, xf, 0.936, 1.8], [tempo + 0.14, xf, 0.936, 1.3], [1, xf, 0.936, 1.3]]);
+          palla([[tempo, xf + dove * PK.paX, 0.935, PK.paZ], [tempo + 0.05, xf, 0.936, 1.75], [tempo + 0.1, xf, 0.936, 1.1], [1, xf, 0.936, 1.1]]);
         } else {   // in tuffo basso: steso, ci si mette sopra col corpo; poi si rialza col pallone
           posa(por, tempo, { tuffo: dove * 0.95, salto: 0.03, braccia: 1, allunga: 1 }); posa(por, tempo + 0.1, { tuffo: dove, salto: 0, braccia: 0.9, allunga: 0.6 });
-          posa(por, tempo + 0.24, { tuffo: dove, braccia: 0.9, allunga: 0.6 }); posa(por, tempo + 0.34, { tuffo: dove * 0.45, piega: 0.5, braccia: 0.55 }); posa(por, tempo + 0.44, { braccia: 0.55 });
+          posa(por, tempo + 0.15, { tuffo: dove, braccia: 0.9, allunga: 0.6 }); posa(por, tempo + 0.21, { tuffo: dove * 0.45, piega: 0.5, braccia: 0.55 }); posa(por, tempo + 0.28, { braccia: 0.55 });
           var xm = xf + dove * PK.pbX;   // (dove ha le mani, steso)
-          palla([[tempo, xm, 0.935, PK.pbZ], [tempo + 0.24, xm - dove * 0.004, 0.935, PK.pbZ], [tempo + 0.34, xf + dove * 0.016, 0.935, 0.8], [tempo + 0.44, xf, 0.936, 1.3], [1, xf, 0.936, 1.3]]);
+          palla([[tempo, xm, 0.935, PK.pbZ], [tempo + 0.15, xm - dove * 0.004, 0.935, PK.pbZ], [tempo + 0.21, xf + dove * 0.016, 0.935, 0.75], [tempo + 0.28, xf, 0.936, 1.1], [1, xf, 0.936, 1.1]]);
         }
       }
       if (q.fermo) tuffa = function () {};   // (il portiere resta dov'è: è uscito o è a terra)
       else if (por.pts.length === 1) { muovi(por, Math.max(0.04, t0 - 0.3), 0.5 - pp * 0.02, 0.935); muovi(por, Math.max(0.06, t0 - 0.12), 0.5 + pp * 0.014, 0.935); }   // (prima del tiro un passettino di qua e di là, sulle punte: da che parte lo dice il seme, MAI il lato del tiro o del tuffo)
-      if (op.lento && !q.senzaLento) rallenta(t0, tA + 0.14);   // (uguale per gol e non gol: il rallentatore non dice come finisce)
+      if (op.lento && !q.senzaLento) { rallenta(t0, tA + 0.14); if (chT && chT.ok && v !== "pressing") lentoFino(t0 - 0.03 + RALL_W); }   // (uguale per gol e non gol: il rallentatore non dice come finisce)
+      if (muraT) {   // 🧱 lo mura: il pallone gli sbatte addosso e torna in campo, o schizza via in calcio d'angolo
+        var sM = (semeD >> 4) % 2 ? 1 : -1, xM = chT.x, tm = chT.t, dxM = xM >= 0.5 ? 1 : -1; sc.murata = tm; sc.palla.push([tm, chT.x, chT.y, chT.z]);
+        fermoFinoAlTiro(); muovi(por, td, 0.5, 0.935); posa(por, td, { piega: 0.6 }); posa(por, tm + 0.1, { piega: 0.3 }); posa(por, tm + 0.18, {});
+        if (chT.testa || ((semeD >> 15) % 5 < 2 && chT.D < 27)) {
+          sc.palla.push([tm + 0.09, xM + (0.5 + dxM * 0.17 - xM) * 0.6, chT.y + (0.93 - chT.y) * 0.6, 3.4], [tm + 0.19, 0.5 + dxM * 0.2, 1.0, 0.9], [tm + 0.25, 0.5 + dxM * 0.22, 1.03, 0]);
+          sc.titOcc = "🚩 DEVIATA IN ANGOLO!"; scritta(tm + 0.05, "IN ANGOLO!", "#ffffff");
+        } else {
+          var rx = sM * (0.05 + (semeD % 7) * 0.008), ry = -(0.05 + ((semeD >> 3) % 5) * 0.012);
+          sc.palla.push([tm + 0.05, xM + rx * 0.55, chT.y + ry * 0.55, 0.8 + (semeD % 3) * 0.35], [tm + 0.1, xM + rx, chT.y + ry, 0]);
+          vivo(tm + 0.01, tm + 0.1, xM + rx, chT.y + ry, rx, ry); sc.titOcc = "🧱 MURATO DAL DIFENSORE!"; scritta(tm + 0.05, "MURATO!", "#69db7c");
+        }
+        return (sc.dunque = tm + 0.05);
+      }
+      if (es === "gol" && fin === "dev" && DIFENDONO && azT && !(chT && chT.ok)) fin = null;   // (nessuno ci può arrivare: il gol resta un gol, senza deviazione)
+      if (es === "gol" && fin === "dev" && chT) {   // deviato da chi chiudeva: cambia strada lì, il portiere va dall'altra parte
+        sc.palla.push([chT.t, chT.x, chT.y, chT.z]);
+        palla([[tA + 0.03, 0.5 - lt * 0.053, GL, 0.6], [tA + 0.07, 0.5 - lt * 0.05, NET, 0.3], [1, 0.5 - lt * 0.05, NET, 0]]);
+        tuffa(lt, 1, tA + 0.03); sc.rete = tA + 0.03; scritta(tA + 0.03, "GOL!"); sc.deviato = true; return (sc.dunque = tA + 0.03);
+      }
       if (es === "gol" && fin === "dev") {   // deviato da un difensore: cambia strada a metà, il portiere va dall'altra parte
         var mx = da[0] + (pX - da[0]) * 0.55, my = da[1] + (GL - da[1]) * 0.55;
         att("D", null, [[0, mx + 0.04, my + 0.06], [t0 + d * 0.5, mx, my]], [[t0 + d * 0.45, {}], [t0 + d * 0.55, { cade: 0.35, salto: 0.15 }], [t0 + d * 0.55 + 0.14, {}]]);
@@ -8826,6 +8957,8 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
           var xp = 0.5 + lt * 0.01; fermoFinoAlTiro(); muovi(por, td, 0.5, 0.935); muovi(por, tc, xp, 0.935);
           posa(por, td, { piega: 0.7 }); posa(por, tc - 0.02, { piega: 0.4 }); posa(por, tc, { calcio: 1, allunga: 1, piega: 0.6, tuffo: lt * 0.3, braccia: 0.5 }); posa(por, tc + 0.08, { calcio: 0.5, allunga: 0.6, piega: 0.5, tuffo: lt * 0.32, braccia: 0.4 });   // (la spaccata: gamba tesa sul pallone) posa(por, tc + 0.22, { piega: 0.3 }); posa(por, tc + 0.3, {});
           palla([[tc, 0.5 + lt * 0.03, 0.935, 0.1], [tc + 0.12, 0.5 + lt * 0.11, 0.865, 0.6], [tc + 0.24, 0.5 + lt * 0.16, 0.81, 0], [1, 0.5 + lt * 0.2, 0.77, 0]]);
+          sc.palla = sc.palla.filter(function (p) { return p[0] <= tc + 1e-6; }); palla([[tc + 0.08, 0.5 + lt * 0.085, 0.885, 0.6], [tc + 0.15, 0.5 + lt * 0.135, 0.84, 0]]); posa(por, tc + 0.18, { piega: 0.4 }); posa(por, tc + 0.26, {});
+          vivo(tc, tc + 0.15, X(0.5 + lt * 0.135), 0.84, X(0.5 + lt) - 0.5, -0.45);
           sc.paf = tc; sc.tipoParata = "piede"; sc.titOcc = "🦶 PARATA DI PIEDE!"; scritta(tA, "DI PIEDE!", "#69db7c"); return (sc.dunque = tA);
         }
         if (alta && hP >= 28 && hP < 42) {   // 🥊 (22 nov 2026, n. 23) coi pugni sopra la traversa: un salto e la manda alta, sopra la traversa e la rete, mai dietro la porta
@@ -8843,11 +8976,13 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         palla([[tA, 0.5 + lt * 0.084, GL, 0.9], [tA + 0.13, 0.5 + lt * 0.22, 0.84, 0], [1, 0.5 + lt * 0.3, 0.78, 0]]);
         if (!q.fermo && ((sS >> 4) % 2) === 0) { var tF = tA - PK.sfT; palla([[tF, 0.5 + lt * PK.sfX, 0.932, PK.sfZ]]); tuffa(lt, 1, tF, stacco(PK.sfZ)); sc.paf = tF; sc.tipoParata = "sfiora"; sc.titOcc = "🧤 LA SFIORA… E VA SUL PALO!"; }   // (🧤 22 nov 2026: le dita toccano davvero il pallone, poi il pallone va sul palo)   // 🎬 (22 nov 2026, n. 24) la sfiora con la punta delle dita
         else tuffa(lt, 0.7, tA);
+        vivo(tA, tA + 0.13, X(0.5 + lt * 0.22), 0.84, X(0.5 + lt) - 0.5, -0.5); if (q.fermo) rialzaPor(tA, 1);
         scritta(tA, "PALO!", "#ffffff"); return (sc.dunque = tA);
       }
       if (es === "traversa") {
         palla([[tA, 0.5 + lt * 0.03, GL, 2.44], [tA + 0.07, 0.5 + lt * 0.045, 0.86, 1.2], [tA + 0.15, 0.5 + lt * 0.075, 0.78, 0], [1, 0.5 + lt * 0.12, 0.7, 0]]);
-        tuffa(lt, 0.5, tA); scritta(tA, "TRAVERSA!", "#ffffff"); return (sc.dunque = tA);
+        tuffa(lt, 0.5, tA); vivo(tA, tA + 0.15, X(0.5 + lt * 0.075), 0.78, (X(0.5 + lt) - 0.5) * 0.4, -0.8); if (q.fermo) rialzaPor(tA, 1);
+        scritta(tA, "TRAVERSA!", "#ffffff"); return (sc.dunque = tA);
       }
       if (es === "alto") {
         palla([[tA, 0.5 + lt * 0.023, GL + 0.004, 3.3], [tA + 0.06, 0.5 + lt * 0.032, 1.05, 2.8], [tA + 0.15, 0.5 + lt * 0.045, 1.25, 0], [1, 0.5 + lt * 0.045, 1.25, 0]]);   // (🧤 21 nov 2026: sopra la traversa e la rete e via, in curva: con la porta in alto finisce tra i tifosi, con la porta in basso esce dallo schermo verso di noi; prima ricadeva subito dietro la rete e sembrava dentro la porta)
@@ -9242,6 +9377,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         muovi(por, 0.33, 0.47, 0.935); muovi(por, 0.47, 0.497, 0.9);   // (esce sul cross: in tutti gli esiti)
         posa(por, 0.4, {}); posa(por, 0.44, { piega: 0.4 }); posa(por, 0.47, { salto: 0.35, braccia: 1, allunga: 0.5 });
         if (op.lento) rallenta(0.47, 0.72);
+        difende(0.47, [0.515, 0.858], 2.1, 0.1);
         if (esito === "parata") {   // la blocca in uscita, sul colpo di testa
           palla([[0.52, 0.5, 0.902, 2.5], [0.6, 0.5, 0.904, 1.3], [1, 0.5, 0.904, 1.3]]);
           posa(por, 0.52, { salto: 0.38, braccia: 1, allunga: 0.6 }); posa(por, 0.6, { braccia: 0.55, piega: 0.3 }); posa(por, 0.7, { braccia: 0.55 });
@@ -9270,6 +9406,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         muovi(por, 0.28, 0.54, 0.935); muovi(por, 0.36, 0.59, 0.915); muovi(por, 0.46, 0.6, 0.915); muovi(por, 0.53, 0.575, 0.925);
         posa(por, 0.3, {}); posa(por, 0.33, { piega: 0.5 }); posa(por, 0.37, { tuffo: 1, salto: 0.3, braccia: 1, allunga: 1 }); posa(por, 0.42, { tuffo: 1, braccia: 0.8 }); posa(por, 0.48, { tuffo: 0.5, piega: 0.5 }); posa(por, 0.53, { piega: 0.3 });
         if (op.lento) rallenta(0.47, 0.72);
+        difende(0.48, [0.385, 0.875], 0.4, 0.08);
         if (esito === "parata") {   // torna come un gatto e la toglie in tuffo: il miracolo
           calcia(tira, 0.48); palla([[0.48, 0.385, 0.875, 0.4]]);   // (il tiro parte come negli altri esiti)
           muovi(por, 0.56, 0.548, 0.935); posa(por, 0.555, { tuffo: -1, salto: stacco(PARATE_K.mvZ), braccia: 1, allunga: 1 }); posa(por, 0.62, { tuffo: -1, braccia: 0.8, allunga: 0.4 }); posa(por, 0.75, { tuffo: -0.5, piega: 0.4 }); posa(por, 0.85, {});
@@ -9277,7 +9414,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
           sc.paf = 0.555; sc.tipoParata = "volo"; sc.titOcc = "🧤 TORNA E FA IL MIRACOLO!"; scritta(0.56, "MIRACOLO!", "#69db7c"); tg = sc.dunque = 0.56;
         } else {
           tg = tiro(0.48, [0.385, 0.875], 0.4, { dur: 0.08, fermo: true, senzaLento: true, lato: esito === "linea" ? 0 : -1 });   // (il tiro sul palo libero, lontano dal portiere)
-          if (esito !== "gol" && esito !== "linea") sc.titOcc = "😱 SBAGLIA A PORTA VUOTA!";
+          if (esito !== "gol" && esito !== "linea" && !sc.murata) sc.titOcc = "😱 SBAGLIA A PORTA VUOTA!";
         }
         if (pV && et.passa && (tipo === "gol" || tipo === "ann")) festa(pV, tg + 0.06);
       } else if (v === "tre") {   // tre contro uno: chi porta palla allarga a destra, palla rasoterra sull'altro lato, tiro
@@ -9550,6 +9687,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         else palla([[0, 0.35, 0.575, 0], [0.28, 0.4, 0.63, 0], [0.4, 0.47, 0.925, 0.5], [0.5, 0.56, 0.86, 0]]);
         muovi(por, 0.36, 0.5, 0.935); muovi(por, 0.4, 0.47, 0.935); posa(por, 0.34, {}); posa(por, 0.4, { tuffo: -1, salto: 0.3, braccia: 1 }); posa(por, 0.5, { tuffo: -1, braccia: 1 });
         att("D", null, [[0, 0.62, 0.78], [0.5, 0.6, 0.86]]);
+        difende(0.52, [0.565, 0.855], 0, 0.08);
         if (esito === "gol") { if (op.lento) rallenta(0.52, 0.74); calcia(tira, 0.52); palla([[0.52, 0.565, 0.855, 0], [0.58, 0.53, NET, 0.3], [1, 0.53, NET, 0]]); sc.rete = 0.58; scritta(0.58, "GOL!"); tg = sc.dunque = 0.58; }   // (calcio e arrivo coi tempi del tiro che non entra)
         else tg = tiro(0.52, [0.565, 0.855], 0, { dur: 0.08, fermo: esito !== "parata" });
       } else if (v === "ribattuta") {   // il portiere ha parato il rigore: il pallone torna in area e qualcuno ci arriva prima di tutti; fino al tiro uguale per gol e parata
@@ -12856,7 +12994,65 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       var nx = s[0] + (tx - s[0]) * w, ny = s[1] + (ty - s[1]) * w, arr = w >= 0.98;
       return { s: [nx, ny], dir: sf[0] >= nx ? 1 : -1, corre: arr ? 0 : Math.min(1, w * 6), ph: (p * 90 + r) * Math.PI * 2, braccia: arr ? 0.75 + 0.25 * Math.abs(Math.sin(p * 60 + r)) : 0 };
     }
-    function posFolla(sc, ff, o) { var bx = vrs(sc) < 0 ? 1 - o.x : o.x, X = bx + (ff[0] - bx) * (sc.segui || 0.14), Y = o.y + (ff[1] - o.y) * 0.12; return base(X, Y); }   // (gli altri posti: seguono un po' il pallone)
+    function posFolla(sc, ff, o, j, t) {   // (gli altri posti: seguono un po' il pallone)
+      if (FOLLA_VIVA && j != null) { var q = vieFolla(sc, t, j); return base(q[0], q[1]); }
+      var bx = vrs(sc) < 0 ? 1 - o.x : o.x, X = bx + (ff[0] - bx) * (sc.segui || 0.14), Y = o.y + (ff[1] - o.y) * 0.12; return base(X, Y);
+    }
+    // 🛡️ GLI ALTRI IN CAMPO SI MUOVONO DAVVERO (31 dic 2026, il proprietario: «i difensori che cercano di marcare i tiri o cose del genere»). Prima
+    // guardavano: tutti insieme un passo verso il pallone. Ora chi difende tiene la linea ma va a marcare l'uomo che ha vicino (sta tra lui e la porta),
+    // il più vicino esce in pressione sul pallone quando nessuno lo fa, chi attacca accompagna l'azione; quando il pallone resta lì ci vanno in due.
+    // ANTI-SPOILER come separa(): si calcola in avanti, un passo alla volta, guardando SOLO dov'erano tutti un attimo prima: fino al tiro è identico
+    // in ogni esito. Uguale su tutti i telefoni (metri del campo, niente pixel, niente caso)
+    var FOLLA_VIVA = true, VIE_N = 240, VIE_DT = 4.2 / 240;
+    function drittoA(l, t) {   // dov'è (in linea retta tra i suoi punti: la curva guarderebbe anche il punto dopo, che cambia con l'esito)
+      if (t <= l[0][0]) return l[0]; for (var i = 1; i < l.length; i++) if (t <= l[i][0]) { var a = l[i - 1], b = l[i], k = b[0] > a[0] ? (t - a[0]) / (b[0] - a[0]) : 1; return [t, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k, (a[3] || 0) + ((b[3] || 0) - (a[3] || 0)) * k]; }
+      return l[l.length - 1];
+    }
+    function viePasso(sc, V, k) {
+      var t = k / VIE_N, tv = Math.max(0, t - 0.02), fo = sc.folla, sg = vrs(sc) < 0 ? -1 : 1, i, j;
+      var pb = drittoA(sc.palla, t), ff = pieno(sc, pb[1], pb[2]), pv = drittoA(sc.palla, tv), fv = pieno(sc, pv[1], pv[2]), bx = fv[0] * 105, by = fv[1] * 68, g = pieno(sc, 0.5, 0.948), gx = g[0] * 105, gy = g[1] * 68, segui = sc.segui || 0.14;
+      var casa = fo.map(function (o) { var x = vrs(sc) < 0 ? 1 - o.x : o.x; return [(x + (ff[0] - x) * segui) * 105, (o.y + (ff[1] - o.y) * 0.12) * 68]; });
+      if (!k) { V.v = fo.map(function () { return [0, 0]; }); return casa.map(function (c) { return [c[0], c[1], 0, 0]; }); }
+      var pr = V.off[k - 1], via = t >= V.da, att = [];
+      sc.attori.forEach(function (a) { if (a.sq === "A" || a.sq === "D") { var q = drittoA(a.pts, tv), f = pieno(sc, q[1], q[2]); att.push([f[0] * 105, f[1] * 68, a.sq]); } });
+      function dist(a, x, y) { return Math.sqrt((a[0] - x) * (a[0] - x) + (a[1] - y) * (a[1] - y)); }
+      if (via && !V.uomo) {   // (chi marca chi: deciso una volta sola, quando si comincia a giocare)
+        V.uomo = fo.map(function () { return null; }); var presi = {};
+        var uomini = []; sc.attori.forEach(function (a, n) { if (a.sq === "A") { var q = drittoA(a.pts, tv), f = pieno(sc, q[1], q[2]); uomini.push({ a: a, x: f[0] * 105, y: f[1] * 68, k: "a" + n }); } });
+        fo.forEach(function (o, n) { if (o.sq === "A") uomini.push({ j: n, x: pr[n][0], y: pr[n][1], k: "f" + n }); });
+        uomini.forEach(function (u) { if (att.some(function (d) { return d[2] === "D" && dist(d, u.x, u.y) < 3; })) presi[u.k] = 1; });   // (ha già il suo marcatore)
+        fo.map(function (o, n) { return n; }).filter(function (n) { return fo[n].sq === "D"; }).sort(function (a, b) { return dist(pr[a], gx, gy) - dist(pr[b], gx, gy) || a - b; }).forEach(function (n) {
+          var m = null, md = 10; uomini.forEach(function (u) { if (presi[u.k]) return; var d = dist(pr[n], u.x, u.y); if (d < md) { md = d; m = u; } }); if (m) { presi[m.k] = 1; V.uomo[n] = m; }
+        });
+      }
+      // chi va sul pallone: il difensore più vicino, se nessuno di chi fa l'azione è già lì; e un attaccante se il pallone è di nessuno
+      var dD = 99, dA = 99, nD = -1, nA = -1, bD = 24, bA = 16; att.forEach(function (a) { var d = dist(a, bx, by); if (a[2] === "D") dD = Math.min(dD, d); else dA = Math.min(dA, d); });
+      if (via && (pv[3] || 0) < 3 && pv[2] < 0.94) fo.forEach(function (o, n) {
+        var d = dist(pr[n], bx, by) - (V.pD === n || V.pA === n ? 2.5 : 0);
+        if (o.sq === "D" && dD > 3.5 && d < bD) { bD = d; nD = n; } if (o.sq === "A" && dA > 4 && d < bA) { bA = d; nA = n; }
+      });
+      V.pD = nD; V.pA = nA;
+      return fo.map(function (o, n) {
+        var c = casa[n], p = pr[n], tx = c[0], ty = c[1], vm = 4.2, gk = o.sq === "pA" || o.sq === "pD";
+        if (via && !gk) {
+          if (n === nD) { var dg = Math.sqrt((gx - bx) * (gx - bx) + (gy - by) * (gy - by)) || 1, st = dA < 3 ? 2 : 0.6; tx = bx + (gx - bx) / dg * st; ty = by + (gy - by) / dg * st; vm = 7; }
+          else if (n === nA) { tx = bx - sg * 0.6; ty = by; vm = 6.8; }
+          else if (o.sq === "D" && V.uomo && V.uomo[n]) {
+            var u = V.uomo[n], ux, uy; if (u.a) { var q = drittoA(u.a.pts, tv), f = pieno(sc, q[1], q[2]); ux = f[0] * 105; uy = f[1] * 68; } else { ux = pr[u.j][0]; uy = pr[u.j][1]; }
+            var du = Math.sqrt((gx - ux) * (gx - ux) + (gy - uy) * (gy - uy)) || 1, mx = ux + (gx - ux) / du * 1.7, my = uy + (gy - uy) / du * 1.7; tx += (mx - tx) * 0.8; ty += (my - ty) * 0.8; vm = 6.6;
+          } else if (o.sq === "A") { var av = (c[0] - gx) * -sg; if (av > 22) { tx += sg * Math.min(7, (t - V.da) * 14); vm = 5.2; } }   // (accompagna l'azione)
+          att.forEach(function (a) { var d = dist(a, tx, ty); if (d < 1.4) { tx += (tx - a[0]) / (d || 1) * (1.4 - d); ty += (ty - a[1] + 0.01) / (d || 1) * (1.4 - d); } });   // (mai addosso a chi fa l'azione)
+        }
+        var ex = tx - p[0], ey = ty - p[1], de = Math.sqrt(ex * ex + ey * ey), vq = Math.min(vm, de * 2.4), wx = de > 0.01 ? ex / de * vq : 0, wy = de > 0.01 ? ey / de * vq : 0, vv = V.v[n], ac = 9 * VIE_DT, ax = wx - vv[0], ay = wy - vv[1], aa = Math.sqrt(ax * ax + ay * ay);
+        if (aa > ac) { ax *= ac / aa; ay *= ac / aa; } vv[0] += ax; vv[1] += ay;   // (accelera e frena piano: niente scatti)
+        var sp = Math.sqrt(vv[0] * vv[0] + vv[1] * vv[1]); return [p[0] + vv[0] * VIE_DT, p[1] + vv[1] * VIE_DT, p[2] + sp * VIE_DT, sp];
+      });
+    }
+    function vieFolla(sc, t, j) {   // [x, y (0-1 del campo), metri fatti, velocità] di un altro giocatore al tempo t
+      var V = sc.__vie; if (!V || V.f !== sc.folla) { var pz = sc.parti ? piazzato(sc) : null; V = sc.__vie = { f: sc.folla, off: [], da: Math.max(0, pz ? pz.t : sc.calcio != null ? sc.calcio : 0, sc.varT != null ? sc.varT : 0) + 0.02 }; }
+      var x = Math.max(0, Math.min(1, t)) * VIE_N, k0 = Math.floor(x), k1 = Math.min(VIE_N, k0 + 1), f = x - k0; while (V.off.length <= k1) V.off.push(viePasso(sc, V, V.off.length));
+      var a = V.off[k0][j], b = V.off[k1][j]; return [(a[0] + (b[0] - a[0]) * f) / 105, (a[1] + (b[1] - a[1]) * f) / 68, a[2] + (b[2] - a[2]) * f, a[3] + (b[3] - a[3]) * f];
+    }
     function portiereVeroDi(sc, a) { return !(a.chi && a.chi.nome) && (a.sq === "pA" || a.sq === "pD") && sc.altri ? sc.altri[a.sq.slice(1)].P[0] || null : null; }   // (il portiere senza nome: quello vero della squadra, se nessuno l'ha comprato)
     function aspAttore(sc, a) { var gkA = portiereVeroDi(sc, a); return a.chi && a.chi.nome ? a.chi.asp || null : gkA ? gkA.asp : a.chi && a.chi.vero ? a.chi.asp : a.fig ? a.fig.asp : null; }
     // 👀 MAI UNO NASCOSTO DIETRO UN ALTRO (28 nov 2026, il proprietario provando da solo: «il mio calciatore sembra la passi all'avversario e che
@@ -12874,7 +13070,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     function inSagoma(lx, ly) { for (var i = 0; i < SAG_R.length; i++) { var r = SAG_R[i]; if (lx >= r[0] && lx <= r[2] && ly >= r[1] && ly <= r[3]) return true; } return Math.pow(lx - SAG_T[0], 2) + Math.pow(ly - SAG_T[1], 2) <= SAG_T[2] * SAG_T[2]; }
     function sepFig(sc, t, u, tP, tM) {   // dove sono tutti al tempo t (pixel del campo, come in disegna), la loro posa (salto, a terra, tuffo) e quanto possono spostarsi
       var pb = lungo(sc.palla, t, true) || [t, 0.5, 0.5, 0], ff = pieno(sc, pb[1], pb[2]), out = [];
-      (sc.folla || []).forEach(function (o, j) { var s = posFolla(sc, ff, o), ab = abbraccioDi(sc, t, u, o, j, s); if (ab) s = ab.s; out.push({ x: s[0], y: s[1], al: (o.asp && o.asp.alt) || 1, mob: o.nome ? 0.6 : 1, cap: 1.4, salto: 0, rt: 0, gin: 0, pie: 0 }); });
+      (sc.folla || []).forEach(function (o, j) { var s = posFolla(sc, ff, o, j, t), ab = abbraccioDi(sc, t, u, o, j, s); if (ab) s = ab.s; out.push({ x: s[0], y: s[1], al: (o.asp && o.asp.alt) || 1, mob: o.nome ? 0.6 : 1, cap: 1.4, salto: 0, rt: 0, gin: 0, pie: 0 }); });
       sc.attori.forEach(function (a) {
         var q = lungo(a.pts, t), s = P(sc, q[1], q[2]), asA = aspAttore(sc, a), po = posa(a.pose, t), mob, cap;
         if (a.sq === "arb" || a.sq === "gl") { mob = 1.5; cap = 1.4; }   // (l'arbitro e i guardalinee: si spostano loro)
@@ -12998,7 +13194,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       function abbraccio(o, j, s) { return abbraccioDi(sc, p, u, o, j, s); }
       var fd = folla(sc, p), fv = Math.max(0, folla(sc, Math.min(1, p + 0.015)) - fd);   // (quanta strada fanno gli altri: tutti la stessa, seguono il pallone)
       (sc.folla || []).forEach(function (o, j) {   // gli altri: seguono un po' il pallone, a passi veri (fermi se il pallone è fermo)
-        var s = posFolla(sc, ff, o), cr = Math.min(1, fv / (u * 0.25)), ph = (fd / (u * 2.4) + o.k) * Math.PI * 2, gk = o.sq === "pA" || o.sq === "pD";
+        var s = posFolla(sc, ff, o, j, p), vF = FOLLA_VIVA ? vieFolla(sc, p, j) : null, cr = vF ? Math.min(1, Math.max(0, vF[3] - 0.35) / 2.6) : Math.min(1, fv / (u * 0.25)), ph = ((vF ? vF[2] / 1.75 : fd / (u * 2.4)) + o.k) * Math.PI * 2, gk = o.sq === "pA" || o.sq === "pD";
         if (!o.dir || Math.abs(gp[0] - s[0]) > u * 0.8) o.dir = gp[0] >= s[0] ? 1 : -1;   // (si girano solo quando il pallone è passato davvero dall'altra parte)
         var ab = abbraccio(o, j, s), br = 0;
         if (ab) { s = ab.s; o.dir = ab.dir; cr = ab.corre; ph = ab.ph; br = ab.braccia; }
