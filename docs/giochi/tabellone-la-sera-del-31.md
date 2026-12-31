@@ -17,6 +17,13 @@
 - **Shottini**: il conto di tutti, + e −. Qui ci sono anche i segni (🏷️ 👻 ✋🏼…) da toccare quando qualcuno sbaglia.
 - **Altro**: le due ruote quando volete, chi arriva, chi se ne va, «Chiudiamo qui».
 
+## Le sfide che sono cambiate
+- **Carta bassa**: le carte le pesca il computer, oppure le pescate voi dal mazzo vero e toccate chi beve.
+- **Bim-Bum-Bamba**: i tre nomi li sorteggia il gioco o li scegliete voi. A ogni mano si tocca chi ha perso, alla fine si conferma.
+- **Guglielmo Tell**: tre palline contro il bicchiere sulla testa dell'amico. Cade: beve lui. Resta su: beve chi tira.
+- **Democrazia e Voto segreto**: «Svela i voti» e i voti escono uno alla volta. Gli shottini si segnano da soli.
+- **Roulette russa**: sei colpi, ogni colpo beve qualcuno. Tre si sparano per forza, poi si può dire Stop.
+
 ## Se qualcosa va storto
 - **Il telefono si spegne o si scarica**: riaccendilo e torna da solo. Oppure un altro telefono inquadra il QR piccolo sulla TV e tocca **Prendilo tu**.
 - **Shottino sbagliato**: «Annulla l'ultimo».
@@ -25,4 +32,4 @@
 - **Si fa tardi**: Altro → **Chiudiamo qui**. Vince chi è più avanti.
 
 ## Da avere in casa
-Bicchierini, un bicchiere di plastica e tre tappi (Guglielmo Tell), carte napoletane (7 e mezzo), cuffie con la musica (Serenata), acqua per tutti.
+Bicchierini, un bicchiere di plastica e tre palline leggere, tipo ping pong (Guglielmo Tell), carte napoletane (7 e mezzo e, se volete, Carta bassa), cuffie con la musica (Serenata), acqua per tutti.

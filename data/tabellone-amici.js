@@ -108,7 +108,7 @@ window.SG_TABELLONE_MAZZI.amici = {
       testo: "Ei Ei Ei.. Disegna con la bocca, se gli altri non capiscono cosa hai disegnato, bevi 2 shottini." },
     serenata: { titolo: "Serenata", icona: "🎧", tipo: "serenata", shot: 2,
       testo: "Disperenati perché ora c'è da fare la classica whisper challenge, scopri il pezzo scelto per te, ascoltalo a tutto volume nelle orecchie e cerca di capire cosa ti sta dicendo una persona scelta dalla ruota dei nomi, se non capisci bevi 2 shottini, scopriamo se sei una vera baddies." },
-    bimbum: { titolo: "Bim-Bum-Bamba", icona: "✊", tipo: "mani", avversari: 3, rifiuta: 3, cosa: "carta sasso forbici",
+    bimbum: { titolo: "Bim-Bum-Bamba", icona: "✊", tipo: "mani", avversari: 3, sorteggio: true, rifiuta: 3, cosa: "carta sasso forbici",
       testo: "Sfida 3 partecipanti a carta sasso forbici, bevi ogni volta che perdi, invece per ogni turno che vinci beve l'avversario." },
     miguardi: { titolo: "Mi Guardi", icona: "👀", tipo: "testo", conto: 3, bevono: { chi: "tutti", domanda: "Chi ha incrociato lo sguardo? Tocca i nomi: 1 shottino a testa." },
       testo: "Classico sabato sera a Napoli centro, tutti al tavolo fanno parte di una baby gang e guai ad incrociare gli sguardi. Ora tutti abbassate la testa, scegliete chi guardare e al 3 tutti su. Se due persone incrociano lo sguardo bevono." },
@@ -148,10 +148,13 @@ window.SG_TABELLONE_MAZZI.amici = {
       testo: "Da adesso fino al tuo prossimo turno hai la Mano de Dios: quando vuoi, anche durante la sfida di un altro, alzi la mano in silenzio. Tutti devono alzarla e l'ultimo che se ne accorge beve. Puoi farlo tre volte." },
     cesarini: { titolo: "Zona Cesarini", icona: "⏱️", tipo: "tieni", cosa: "cesarini",
       testo: "Questa te la tieni. Una volta sola, quando vuoi, gridi «Cesarini!» sulla sfida di un altro: quella sfida vale doppio, chi beve beve il doppio." },
-    tell: { titolo: "Guglielmo Tell", icona: "🍎", tipo: "tell", tentativi: 3,
-      testo: "La ruota sceglie un amico, che si mette un bicchiere di plastica in testa. Tu, da due metri, lanci tre tappi: se entra beve lui, se sbagli bevi tu." },
+    tell: { titolo: "Guglielmo Tell", icona: "🥤", tipo: "tell", tentativi: 3,
+      // (31 dic 2026, la regola giusta del proprietario: «tu con delle palline devi cercare di lanciargli la pallina per fargli cadere il bicchiere dalla testa»)
+      testo: "La ruota sceglie un amico, che si mette un bicchiere di plastica in testa. Tu gli lanci tre palline per farglielo cadere: ogni volta che cade beve lui, ogni volta che resta su bevi tu." },
     roulette: { titolo: "Roulette Russa", icona: "🔫", tipo: "roulette",
-      testo: "Sei colpi, uno è carico. Premi il grilletto quante volte vuoi, fino a cinque: ogni clic a vuoto è uno shottino da dare a chi vuoi tu. Fermati quando te la senti, perché se parte il colpo quelli accumulati li bevi tu." },
+      // (31 dic 2026: la regola nuova del proprietario. Quella di prima, spenta con ROULETTE_NUOVA in tabellone.js, sta in testoPrima)
+      testo: "Hai sei colpi e ogni colpo fa bere qualcuno: te, oppure un amico scelto dal gioco. I primi tre li spari per forza. Poi, a ogni colpo, decidi: ti fermi o spari ancora? Più vai avanti, più rischi tu.",
+      testoPrima: "Sei colpi, uno è carico. Premi il grilletto quante volte vuoi, fino a cinque: ogni clic a vuoto è uno shottino da dare a chi vuoi tu. Fermati quando te la senti, perché se parte il colpo quelli accumulati li bevi tu." },
     // (28 dic 2026: le quattro sfide nuove del proprietario, regole con le sue parole. Quanto durano e chi beve se sbaglia: «un giro» e 1 come nelle altre)
     nomignolo: { titolo: "Nomignolo", icona: "🏷️", tipo: "nomignolo", pen: "nomignolo", turni: 0,   // (turni 0 = tutta la partita; 1 = fino al suo prossimo turno)
       testo: "La ruota sceglie chi ti dà il nomignolo, e quella persona lo decide e basta. Per tutta la partita tutti devono chiamarti così: chi non ti chiama in quel modo beve." },
