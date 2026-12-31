@@ -8150,11 +8150,11 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var primaM = R.momPrima, unita = !!(MAGLIA_UNITA && e.come === "maglia" && primaM && primaM.x.P === P && primaM.x.e.chi === e.chi && (primaM.x.e.t === "gol" || primaM.x.e.t === "rig") && primaM.x.e.m === e.m && primaM.sc && primaM.sc.fest && primaM.sc.fest.pts.length);
     if (unita) { var uF = primaM.sc.fest.pts[primaM.sc.fest.pts.length - 1]; op.daFesta = [uF[1], uF[2]]; }
     var sc = prepara(scena(t, v, esito, e.fin || null, et, op));
-    if (unita) { sc.daFesta = true; if (FESTA_Z && R.az.camera) sc.daZ = R.az.camera(primaM.sc, 1).z; }
+    if (unita) { sc.daFesta = true; if (FESTA_Z && R.az && R.az.camera) sc.daZ = R.az.camera(primaM.sc, 1).z; }
     var corto = DOPO_CORTO && !nega && (t === "occ" || t === "rig") && esito !== "gol" && esito !== "cucchiaio";   // ⏱️ (vedi DOPO_CORTO: il tiro che non entra si chiude subito dopo l'esito)
     if (corto) { sc.corto = DOPO_AZ; pausa = DOPO_PAUSA; }
     // 🎉 (DOPO_GOL) l'esultanza: azione viva fino a DOPO_GOL dal gol, poi quello che manca (dopoG) fermo: gol buono, annullato, col VAR e rigore segnato allo stesso istante
-    var festaC = DOPO_GOL && !nega && !corto && sc.fest && sc.rete != null && (t === "gol" || t === "ann" || t === "rig"), dopoG = t === "gol" || t === "rig" ? T[3] : 900;
+    var festaC = DOPO_GOL && R.az && !nega && !corto && sc.fest && sc.rete != null && (t === "gol" || t === "ann" || t === "rig"), dopoG = t === "gol" || t === "rig" ? T[3] : 900;
     if (festaC) {
       var dG = Math.round(T[2]), viva = R.az.durata(sc, dG) - R.az.fino(sc, dG, sc.dunque), maxG = Math.max(DOPO_GOL, R.az.fino(sc, dG, Math.min(1, sc.festT[1] + 0.05)) - R.az.fino(sc, dG, sc.dunque));
       sc.corto = Math.min(viva, maxG); dopoG = Math.max(0, Math.min(900, maxG - viva));
@@ -8985,7 +8985,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       if (!a || t > 0.93) return;
       a.pose = a.pose.filter(function (q) { return q[0] <= t; });
       var np = a.pts.length, nq = a.pose.length, u = a.pts[a.pts.length - 1], dx = u[1] >= 0.5 ? 1 : -1, t1 = Math.min(1, t + 0.24); sc.fest = a;
-      var fy = 0.87, vx = (0.5 + dx * 0.3 - u[1]) * 68, vy = (fy - u[2]) * 52, vm = Math.sqrt(vx * vx + vy * vy), vk = vm > FESTA_M ? FESTA_M / vm : 1;   // 🎉 (verso la bandierina, ma si ferma dopo FESTA_M metri)
+      var fy = 0.87, vx = (0.5 + dx * 0.3 - u[1]) * 68, vy = (fy - u[2]) * 52, vm = Math.sqrt(vx * vx + vy * vy), fm = FESTA_M * Math.min(1, (t1 - t) / 0.24), vk = vm > fm ? fm / vm : 1;   // 🎉 (verso la bandierina, ma si ferma dopo FESTA_M metri)
       fy = u[2] + vy * vk / 52;
       // (6 nov 2026, il proprietario ha scelto le foto 4 e 5: l'aeroplanino, la scivolata in ginocchio e i compagni che corrono ad abbracciarlo.
       // Quale esultanza lo dice il seme del momento, MAI rnd(): così tutto quello che viene prima del gol resta identico qualunque sia l'esito)
