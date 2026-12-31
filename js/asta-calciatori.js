@@ -155,10 +155,57 @@
     if (num != null) { var ch = hex(kit.a) && luce(kit.a) > 150, t2 = String(num); x.font = "900 " + (t2.length > 1 ? 0.47 : 0.52) + "px system-ui,sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.lineJoin = "round"; x.lineWidth = kit.righe ? 0.16 : 0.11; x.strokeStyle = ch ? "rgba(255,255,255,.9)" : "rgba(10,10,16,.85)"; x.strokeText(t2, 0, -1.37); x.fillStyle = ch ? "#14141a" : "#ffffff"; x.fillText(t2, 0, -1.37); }
     return TORSI[k] = { c: c, q: q, y: 2.08 };
   }
+  // 🏃 IL MOVIMENTO (31 dic 2026, il proprietario: «per curiosità si può spingere ancora di più per la grafica dei nostri calciatori in campo?», passo 1; docs/giochi/
+  // astafanta-azioni.md). Solo COME si vede: posti, tempi ed esiti sono quelli della scena. Gambe con un ginocchio vero (due ossa: coscia e stinco) e piedi che
+  // stanno piantati a terra anche quando il corpo si piega; la corsa ha appoggio, spinta e volo; il tiro carica, colpisce e accompagna; chi si tuffa spinge da
+  // terra; chi si rialza passa dalle gambe piegate. M (lo prepara asta.js): w quanto corre, f la fase del passo (0-1), vr quanto corre su e giù per lo schermo,
+  // vy se viene verso di noi (1) o va via (-1), k il calcio (-1 carica, 1 accompagna), kw quanto conta, rt il giro del corpo, su 1 se si sta rialzando, sciv 1 se
+  // scivola coi piedi avanti, h quanto è alta l'anca da terra, t il respiro. Dipende solo dal tempo dell'azione: uguale su ogni telefono e nel replay
+  var OSSO = 0.45, APPOGGIO = 0.36, FALCATA = 0.49;
+  function fra(a, b, k) { return a + (b - a) * k; }
+  function gradino(a, b, v) { v = Math.max(0, Math.min(1, (v - a) / (b - a))); return v * v * (3 - 2 * v); }
+  function ginocchio(H, F) {   // dove sta il ginocchio (sempre piegato in avanti); se il piede è troppo lontano la gamba si tende e il piede si avvicina
+    var dx = F[0] - H[0], dy = F[1] - H[1], d = Math.sqrt(dx * dx + dy * dy) || 0.001, mx = OSSO * 2.04;
+    if (d > mx) { F[0] = H[0] + dx / d * mx; F[1] = H[1] + dy / d * mx; d = mx; }
+    var c = Math.min(1, d / (2 * OSSO)), an = Math.atan2(F[1] - H[1], F[0] - H[0]) - Math.acos(c); return [H[0] + Math.cos(an) * OSSO, H[1] + Math.sin(an) * OSSO];
+  }
+  function passo(f) {   // il giro del piede nella corsa: [avanti-indietro da 1 a -1, quanto è alto da 0 a 1]
+    f -= Math.floor(f); if (f < APPOGGIO) return [1 - 2 * f / APPOGGIO, 0];
+    var q = (f - APPOGGIO) / (1 - APPOGGIO); return [-Math.cos(PI * q), Math.sin(PI * Math.pow(q, 0.78))];
+  }
+  function gambaM(a, M, dir, F0, hh, gk, al) {   // → { K, F } nelle misure del corpo
+    var s = Math.sin(M.rt), c = Math.cos(M.rt), gi = Math.abs(s);
+    function terra(wx, su) { var wy = M.h - 0.1 - su; return [(c * wx + s * wy) * dir, -s * wx + c * wy - 1.15]; }   // (un punto a terra, visto dal corpo girato)
+    var H = [a * 0.155, -0.98], w = M.w, p = passo(M.f + (a > 0 ? 0 : 0.5)), lat = 1 - 0.62 * M.vr, x = p[0] * FALCATA * w;
+    var largo = a * (fra(0.17, 0.05 + 0.1 * M.vr, w) + 0.13 * M.pr), F = terra(dir * (largo + x * lat), p[1] * (0.46 - 0.06 * M.vr) * w - x * 0.16 * M.vr * M.vy);
+    var pianta = fra(c < 0 ? 0 : 1 - gradino(0.32, 0.66, gi), 1 - gradino(0.86, 1, gi), M.su) * (1 - Math.min(1, hh * 7));   // (quanto il piede sta a terra)
+    if (pianta < 1) {   // in aria o a terra: le gambe libere, una più raccolta dell'altra
+      var L = a > 0 ? [0.3, -0.42 - 0.16 * Math.min(1, hh * 3)] : [-0.1 - 0.22 * Math.min(1, hh * 3), -0.1 - 0.3 * Math.min(1, hh * 3) * (1 - gi)];
+      if (M.sciv) L = a < 0 ? [fra(L[0], 0.16, M.sciv), fra(L[1], -0.08, M.sciv)] : [fra(L[0], -0.16, M.sciv), fra(L[1], -0.46, M.sciv)];   // (la scivolata: una gamba tesa verso il pallone, l'altra piegata sotto)
+      if (al) L = a < 0 ? [fra(L[0], -0.2, al), fra(L[1], -0.06, al)] : [fra(L[0], 0.4, al), fra(L[1], -0.5, al)];   // (il volo del portiere: la spinta dietro, il ginocchio avanti)
+      F = [fra(L[0], F[0], pianta), fra(L[1], F[1], pianta)];
+    }
+    if (M.kw) {   // ⚽ il tiro: la gamba va indietro col tallone alto, frusta, accompagna in alto; l'altra resta piantata
+      var k = M.k, T = a > 0 ? terra(dir * 0.13, 0) : k < 0 ? [fra(0.12, -0.6, -k), fra(-0.13, -0.6, -k)] : [fra(0.12, 0.84, k), fra(-0.13, -0.62, k * k)]; F = [fra(F[0], T[0], M.kw), fra(F[1], T[1], M.kw)];
+    }
+    if (gk) F = [fra(F[0], -0.42 + a * 0.05, gk), fra(F[1], -0.56, gk)];
+    var K = ginocchio(H, F), v = M.vr * w; if (v) { K[0] = fra(K[0], (H[0] + F[0]) / 2 + a * 0.05, v * 0.8); K[1] = fra(K[1], Math.min(K[1], (H[1] + F[1]) / 2 - 0.06), v * 0.8); }   // (di fronte il ginocchio viene verso di noi)
+    if (gk) { K[0] = fra(K[0], 0.32 + a * 0.05, gk); K[1] = fra(K[1], -0.55, gk); }
+    return { K: K, F: F };
+  }
+  function braccioM(a, M, S) {   // le braccia di chi corre, sta fermo o calcia: [gomito, mano]
+    var f = 2 * PI * (M.f + (a > 0 ? 0 : 0.5)), th = -Math.cos(f) * 0.75, w = M.w, l = 1 - 0.55 * M.vr, r = Math.sin(M.t) * 0.015;
+    var E = [S[0] + fra(a * 0.07, Math.sin(th) * 0.37 * l + a * 0.13, w), S[1] + fra(0.37 + r, Math.cos(th) * 0.35, w)];
+    var W = [E[0] + fra(0.06 - a * 0.01, Math.sin(th + 1.5) * 0.34 * l - a * 0.09 * M.vr, w), E[1] + fra(0.32 + r, Math.cos(th + 1.5) * 0.34, w)];
+    if (M.kw) {   // (le braccia fanno l'equilibrio: quella opposta avanti mentre si carica, poi si scambiano)
+      var q = a > 0 ? -M.k : M.k, E2 = [S[0] + a * 0.2 + q * 0.2, S[1] + 0.22 - 0.06 * Math.abs(q)], W2 = [E2[0] + a * 0.12 + q * 0.26, E2[1] + 0.12 - 0.2 * q]; E = [fra(E[0], E2[0], M.kw), fra(E[1], E2[1], M.kw)]; W = [fra(W[0], W2[0], M.kw), fra(W[1], W2[1], M.kw)];
+    }
+    return [E, W];
+  }
   // P: i movimenti già calcolati da omino() in asta.js (gli stessi di sempre); testa(): disegna la testa; mano(x, y): solo per le prove, dove sono i guanti
   function corpo(ctx, u, dir, kit, o, P, testa, mano) {
     var sw = P.sw, sv = P.sv, hh = P.hh, gi = P.gi, vr = P.vr, pr = P.pr, al = P.al, pg = P.pg, gk = P.gk, pelle = P.pelle, scarpa = P.scarpa, t = 0.05, x = ctx, calz = kit.calzV || kit.calz;
-    var MANI = [], capo = o.capo || 0;
+    var MANI = [], capo = o.capo || 0, M = P.mov || null;
     x.save(); x.scale(u, u); x.lineJoin = "round"; x.lineCap = "round";
     function gamba(a) {
       var om = a > 0 ? 0.8 : 1, kc = a < 0 ? (o.calcio || 0) : 0, lv = Math.max(0, -a * sv), fx = a * 0.15 - a * sw * (1 - 0.55 * vr) + kc * 0.55, fy = -0.1 - lv * (0.25 + 0.15 * vr) - Math.abs(kc) * 0.22 - hh * 0.5;
@@ -166,6 +213,7 @@
       if (pg) { mx += a * 0.16 * pg; my += 0.12 * pg; fy += 0.3 * pg; fx += a * 0.1 * pg; }
       if (al) { fx += a * 0.24 * al; fy -= 0.06 * al * (a < 0 ? 1 : 0); }
       if (gk) { var kY = -0.55; mx += (0.32 + a * 0.05 - mx) * gk; my += (kY - my) * gk; fx += (-0.42 + a * 0.05 - fx) * gk; fy += (kY - 0.01 - fy) * gk; }
+      if (M) { var gm = gambaM(a, M, dir, null, hh, gk, al); mx = gm.K[0]; my = gm.K[1]; fx = gm.F[0]; fy = gm.F[1]; }
       var H = [a * 0.155, -0.98], K = [mx, my], F = [fx, fy], ca = [H[0] + (K[0] - H[0]) * 0.36, H[1] + (K[1] - H[1]) * 0.36], cs = [K[0] + (F[0] - K[0]) * 0.36, K[1] + (F[1] - K[1]) * 0.36];
       x.fillStyle = BORDO; x.beginPath(); x.ellipse(F[0] + 0.07, F[1] + 0.035, 0.235, 0.135, 0, 0, PI * 2); x.fill();
       orlo(x, H, K, 0.27, 0.2, t); orlo(x, K, F, 0.21, 0.17, t); orlo(x, H, ca, 0.33, 0.31, t);
@@ -192,21 +240,25 @@
       if (o.punta && a > 0) { hx += (a * 1.14 - hx) * o.punta; hy += (-1.42 - hy) * o.punta; }
       if (capo) { hx += (a * 0.42 - hx) * capo; hy += (-2.76 - hy) * capo; }   // (le mani nei capelli)
       if (o.alza) { hx = a * o.alza[0]; hy = -o.alza[1]; }   // ⏱️ (il quarto uomo: le mani sul bordo di sotto del tabellone)
-      var Sp = [a * 0.33, -1.73], giuB = Math.max(0, 1 - kb * 1.4) * (1 - al), E = [Sp[0] + (hx - Sp[0]) * 0.48 + a * (0.07 * giuB + 0.1 * kb * (1 - al) + 0.12 * al), Sp[1] + (hy - Sp[1]) * 0.48 + 0.02], M = [hx, hy], cm;
+      var Sp = [a * 0.33, -1.73], giuB = Math.max(0, 1 - kb * 1.4) * (1 - al), E = [Sp[0] + (hx - Sp[0]) * 0.48 + a * (0.07 * giuB + 0.1 * kb * (1 - al) + 0.12 * al), Sp[1] + (hy - Sp[1]) * 0.48 + 0.02], MM = [hx, hy], M2, cm;
       if (capo) { E[0] += (a * 0.8 - E[0]) * capo; E[1] += (-2.04 - E[1]) * capo; }
       if (o.alza) E[0] = a * Math.max(0.62, Math.abs(E[0]));
-      MANI.push([M, a, om]); if (mano && o.guanti) mano(hx * u, hy * u);
+      if (M) {   // 🏃 (le pose con le braccia restano quelle di sempre; per il resto il braccio del movimento nuovo)
+        var pz = Math.min(1, Math.max(kb * 1.5, o.ali || 0, al, pr, a > 0 ? o.punta || 0 : 0, capo, gi * (1 - 0.6 * Math.max(M.su, M.sciv)), o.carta || o.gl ? 1 : 0)), bm = braccioM(a, M, Sp);
+        E = [fra(bm[0][0], E[0], pz), fra(bm[0][1], E[1], pz)]; M2 = [fra(bm[1][0], hx, pz), fra(bm[1][1], hy, pz)]; hx = MM[0] = M2[0]; hy = MM[1] = M2[1];
+      }
+      MANI.push([MM, a, om]); if (mano && o.guanti) mano(hx * u, hy * u);
       cm = [Sp[0] + (E[0] - Sp[0]) * 0.8, Sp[1] + (E[1] - Sp[1]) * 0.8];
-      orlo(x, E, M, o.maniche ? 0.23 : 0.165, o.maniche ? 0.16 : 0.125, t); orlo(x, Sp, o.guanti ? E : cm, 0.27, 0.25, t); pieno(x, E, M, 0.165, 0.125, sc(pelle, om));
+      orlo(x, E, MM, o.maniche ? 0.23 : 0.165, o.maniche ? 0.16 : 0.125, t); orlo(x, Sp, o.guanti ? E : cm, 0.27, 0.25, t); pieno(x, E, MM, 0.165, 0.125, sc(pelle, om));
       if (o.nudo && a > 0) { x.fillStyle = BORDO; x.beginPath(); x.ellipse(hx, hy - 0.22, 0.39, 0.25, 0.5, 0, PI * 2); x.fill(); x.fillStyle = kit.a; x.beginPath(); x.ellipse(hx, hy - 0.22, 0.34, 0.2, 0.5, 0, PI * 2); x.fill(); }   // 👕 (la maglia che gira in mano)
-      if (o.guanti) pieno(x, E, M, 0.19, 0.17, sc(kit.a, om));
-      else { x.fillStyle = BORDO; x.beginPath(); x.arc(M[0], M[1], 0.135, 0, PI * 2); x.fill(); x.fillStyle = sc(o.maniche || pelle, om); osso(x, E, M, o.maniche ? 0.23 : 0.165, o.maniche ? 0.16 : 0.125); x.fill(); x.fillStyle = sc(pelle, om); x.beginPath(); x.arc(M[0], M[1], 0.09, 0, PI * 2); x.fill(); }
+      if (o.guanti) pieno(x, E, MM, 0.19, 0.17, sc(kit.a, om));
+      else { x.fillStyle = BORDO; x.beginPath(); x.arc(MM[0], MM[1], 0.135, 0, PI * 2); x.fill(); x.fillStyle = sc(o.maniche || pelle, om); osso(x, E, MM, o.maniche ? 0.23 : 0.165, o.maniche ? 0.16 : 0.125); x.fill(); x.fillStyle = sc(pelle, om); x.beginPath(); x.arc(MM[0], MM[1], 0.09, 0, PI * 2); x.fill(); }
       if (o.guanti || o.nudo || o.maniche) pieno(x, Sp, o.guanti ? E : cm, 0.27, 0.25, o.nudo ? sc(pelle, om) : sc(kit.a, om));
       else {   // (la manica corta finisce dritta, sull'orlo: niente maglia che spunta sotto)
         var lg = Math.sqrt((cm[0] - Sp[0]) * (cm[0] - Sp[0]) + (cm[1] - Sp[1]) * (cm[1] - Sp[1])) || 1, vx = (cm[0] - Sp[0]) / lg, vy = (cm[1] - Sp[1]) / lg, c1 = [cm[0] - vx * 0.07, cm[1] - vy * 0.07];
         pieno(x, Sp, c1, 0.27, 0.25, sc(kit.a, om)); x.strokeStyle = sc(kit.a, om); x.lineWidth = 0.25; x.lineCap = "butt"; x.beginPath(); x.moveTo(c1[0], c1[1]); x.lineTo(cm[0] + vx * 0.07, cm[1] + vy * 0.07); x.stroke(); x.lineCap = "round";
       }
-      if (o.guanti) guanto(M, a);   // (sopra la manica, anche a braccio piegato)
+      if (o.guanti) guanto(MM, a);   // (sopra la manica, anche a braccio piegato)
       if (!o.guanti && !o.nudo && !o.maniche) { var ab = Math.atan2(E[1] - Sp[1], E[0] - Sp[0]) + PI / 2; x.strokeStyle = kit.coll || kit.b; x.lineWidth = 0.055; x.lineCap = "butt"; var ox = cm[0] + Math.cos(ab - PI / 2) * 0.07, oy = cm[1] + Math.sin(ab - PI / 2) * 0.07; x.beginPath(); x.moveTo(ox - Math.cos(ab) * 0.12, oy - Math.sin(ab) * 0.12); x.lineTo(ox + Math.cos(ab) * 0.12, oy + Math.sin(ab) * 0.12); x.stroke(); x.lineCap = "round"; }
       if (o.gl && a < 0) {   // 🚩 la bandierina: giù lungo la gamba, o alzata sopra la testa (a scacchi gialli e rossi)
         var kf = o.bandiera || 0, bx = hx + a * 0.1, by = hy + 0.95 * (1 - 2 * kf), cw = a * (0.24 + 0.3 * kf), c0 = kf > 0.5 ? by : by - 0.32;
@@ -214,6 +266,7 @@
         x.fillStyle = "#ffd43b"; x.fillRect(Math.min(bx, bx + cw), c0, Math.abs(cw), 0.32); x.fillStyle = "#e03131"; x.beginPath(); x.moveTo(bx, c0); x.lineTo(bx + cw, c0); x.lineTo(bx, c0 + 0.32); x.closePath(); x.fill();
       }
     }
+    if (M && M.busto) { x.translate(0, -1.05); x.rotate(M.busto); x.translate(0, 1.05); }   // (il busto si piega sull'anca: le gambe restano dove sono)
     braccio(1);
     if (al < 0.4 && ((o.braccia || 0) < 0.3 || o.gl) && capo < 0.4 && !o.alza) { maglia(); braccio(-1); testaQui(); } else { braccio(-1); maglia(); testaQui(); }
     if (al > 0.4 && o.guanti || capo > 0.4) MANI.forEach(function (q) {   // 🧤 (i guanti davanti alla testa: la parata si deve vedere; e le mani nei capelli)

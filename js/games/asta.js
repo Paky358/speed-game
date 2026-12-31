@@ -3376,6 +3376,14 @@
     var v = null; try { v = localStorage.getItem("sg-campo-c"); } catch (e) {}
     return v === "1" || (v !== "0" && (CAMPO_C === "tutti" || (CAMPO_C === "proprietario" && proprietario(t))));
   }
+  // 🏃 IL MOVIMENTO NUOVO DEI CALCIATORI (31 dic 2026, passo 1 di 4 della grafica in campo): corsa, tiro, passaggio, tuffi, cadute e rialzate. MOVIMENTO: "nessuno" ·
+  // "proprietario" = solo IL PAPPONE · "tutti". Cambia solo COME si vede e ogni telefono decide per sé. Su un telefono solo: localStorage "sg-campo-mov" = "1" o "0". Per le prove: window.__MOVIMENTO = true / false
+  var MOVIMENTO = "proprietario", MOVE = false;
+  function movimentoPer(t) { if (window.__MOVIMENTO != null) return !!window.__MOVIMENTO; var c = null; try { c = localStorage.getItem("sg-campo-mov"); } catch (e) {} if (c === "0" || c === "1") return c === "1"; return MOVIMENTO === "tutti" || (MOVIMENTO === "proprietario" && proprietario(t)); }
+  // 🎥 L'INQUADRATURA (31 dic 2026, passo 2 di 4): più da vicino al tiro, sul rigore e sulla parata, e poi si riapre, come in TV. Stesse parole degli altri interruttori;
+  // su un telefono solo: localStorage "sg-campo-inq" = "1" o "0". Per le prove: window.__INQUADRATURA = true / false
+  var INQUADRATURA = "proprietario", INQ = false;
+  function inquadraturaPer(t) { if (window.__INQUADRATURA != null) return !!window.__INQUADRATURA; var c = null; try { c = localStorage.getItem("sg-campo-inq"); } catch (e) {} if (c === "0" || c === "1") return c === "1"; return INQUADRATURA === "tutti" || (INQUADRATURA === "proprietario" && proprietario(t)); }
   function calcNuovi() { return CAMPO_NUOVO && GRAF2.on && window.SGCalciatoriC || null; }
   // ⏱️ IL PIANO DOPO L'ASTA: tutto quello che si vede (le rose che si scoprono, la giornata, le pagelle) ha un'ora precisa, scritta
   // sull'orologio di chi tiene la partita: cron = { t0: quando comincia, seg: [[h, g, v]] (da h si corre a velocità v: 1, o 2 col ⏩;
@@ -7075,7 +7083,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     GK_PARTITA = (opz.serieA && opz.serieA.gk) || {}; GK_NO = {}; (function (G) { Object.keys(GK_PARTITA).forEach(function (sq) { (G[sq] || []).forEach(function (k) { if (k !== GK_PARTITA[sq]) GK_NO[k] = 1; }); }); })(gemelliP());   // 🧤 (i portieri gemelli: quello della partita)
     if (opz.serieA) { caricaStadio(); caricaSpalti(); caricaAlto(); caricaRec(); caricaLato(); caricaPodioSf(podioLargo(window.innerWidth, window.innerHeight) ? "pc" : "tel"); }   // 🔊 🏟️ (i suoni veri e gli spalti di Gemini: solo adesso, quando arriva la giornata)
     VOCE_ORA = voceGolPer(t);   // 🎙 (la telecronaca di prova)
-    CAMPO_NUOVO = campoNuovoPer(t);   // ⚽ (i calciatori nuovi: solo chi li ha accesi)
+    MOVE = movimentoPer(t); INQ = inquadraturaPer(t); CAMPO_NUOVO = campoNuovoPer(t);   // ⚽ (i calciatori nuovi: solo chi li ha accesi)
     var el = t.el, R = { el: el, chiave: opz.chiave, opz: opz, righe: righe, timer: [], iv: null, finito: false, conta: [], gufi: {}, prosp: prospettivaPer(t) }, sfondo = el("div", { class: "sa-sfondo" });
     gufoDallaFoto(R, opz.gufi);
     mettiStadio(sfondo); R.sfondo = sfondo;
@@ -10907,7 +10915,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     disegnaScheda();
   }
   function cifreA(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }   // (1.000)
-  window.SGAstaAspetto = { campoNuovo: function (v) { if (v != null) CAMPO_NUOVO = !!v; return CAMPO_NUOVO; }, campoPer: campoNuovoPer, apri: function (k) { apriPersonalizza(k); }, facce: apriFacce, vero: aspettoVero, colori: coloriAspetto, prop: function () { return ASP_PROP; },
+  window.SGAstaAspetto = { movimento: function (v) { if (v != null) MOVE = !!v; return MOVE; }, movimentoPer: movimentoPer, inquadratura: function (v) { if (v != null) INQ = !!v; return INQ; }, inquadraturaPer: inquadraturaPer, campoNuovo: function (v) { if (v != null) CAMPO_NUOVO = !!v; return CAMPO_NUOVO; }, campoPer: campoNuovoPer, apri: function (k) { apriPersonalizza(k); }, facce: apriFacce, vero: aspettoVero, colori: coloriAspetto, prop: function () { return ASP_PROP; },
 
     mappe: function () { return ASP_MAPPE; }, unisci: unisciAspetto, carica: caricaAspettoProp, mio: mioAsp,   // (🎨 per le prove delle facce di Paky e Sery)
     stagione: function (id) { if (id !== undefined) usaStagione(id); return STAG_ATT; }, persona: personaDi,   // (📅🧑 per le prove delle facce condivise)
@@ -12438,6 +12446,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       var u = b ? liscio((p - a[0]) / Math.max(1e-6, b[0] - a[0])) : 0;
       ["salto", "tuffo", "cade", "capriola", "braccia", "calcio", "inclina", "ali", "ginocchia", "piega", "allunga", "bandiera", "punta", "nudo"].forEach(function (k) { var x = a[1][k] || 0, y = b ? (b[1][k] || 0) : x; o[k] = x + (y - x) * u; });
       o.carta = a[1].carta || null;
+      o.colpo = (a[1].calcio || 0) < 0 && b && (b[1].calcio || 0) > 0 ? 1 : 0;   // (🏃 la gamba sta frustando: dalla carica all'accompagnamento)
       return o;
     }
     // ---- il campo: l'erba a strisce, le linee, le aree, le porte con la rete (disegnato nei pixel del campo intero)
@@ -13083,11 +13092,30 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       });
     }
     ALTO.dopo = function () { if (!A.sc && !A.raf && A.w && document.body.contains(cv)) disegna(null, 0); };   // (le foto arrivano mentre si guarda il campo intero: subito)
+    // 🎥 L'INQUADRATURA (passo 2): di quanto stringere (1 = come sempre) e quanto guardare anche la porta. ANTI-SPOILER: l'avvicinamento parte e cresce solo da
+    // sc.tVicino, uguale in ogni esito della scena, e si riapre solo quando l'esito si è già visto. Il pallone e la porta restano sempre dentro
+    var INQ_Z = 1.22, INQ_LARGA = 0.93, INQ_V = 0.011, INQ_DENTRO = 0.95;
+    function inquadra(sc, p) {
+      var t = sc.tVicino != null ? sc.tVicino : sc.tiroDa != null ? sc.tiroDa : sc.calcio; if (!INQ || !A.pv || sc.replay || t == null || t <= 0) return null;
+      var fine = Math.max(sc.dunque || 0, sc.rete || 0, t + 0.12) + 0.06, a = sc.tipo === "rig" ? liscio(p / t) : liscio((p - t + 0.05) / 0.12), b = 1 - liscio((p - fine) / 0.16);   // (il rigore: piano piano fin dal fischio)
+      return { k: a * b, dopo: 1 - b };
+    }
+    function pallaMedia(sc, p) { var x = 0, y = 0; for (var k = 0; k < 5; k++) { var q = lungo(sc.palla, Math.max(0, p - k * 0.025), true) || [0, 0.5, 0.5, 0], s = P(sc, q[1], q[2]); x += s[0] / 5; y += s[1] / 5; } return [x, y]; }
+    function inqZoom(sc, p, zB) {   // quanto stringe a p: cambia piano (INQ_V al massimo a ogni passo), calcolato in avanti guardando solo quello che c'è già stato
+      var K = A.w + "|" + A.h + "|" + vrs(sc), T = sc.__inq; if (!T || T.K !== K) T = sc.__inq = { K: K, l: [1] };
+      var x = Math.max(0, Math.min(1, p)) * 240, k0 = Math.floor(x), k1 = Math.min(240, k0 + 1), g = P(sc, 0.5, 0.9);
+      while (T.l.length <= k1) {
+        var j = T.l.length, t = j / 240, i = inquadra(sc, t), z = zB(t), b = pallaMedia(sc, t), m = T.l[j - 1];
+        var entro = Math.min(A.h * INQ_DENTRO / Math.max(1, Math.abs(b[1] - g[1])), A.w * 0.8 / Math.max(1, Math.abs(b[0] - g[0]))) / z;   // (il pallone e la porta restano dentro)
+        var v = 1 + (Math.max(1, Math.min(INQ_Z, entro)) - 1) * i.k; if (sc.rete == null) v *= 1 - (1 - INQ_LARGA) * i.dopo; T.l.push(m + Math.max(-INQ_V, Math.min(INQ_V, v - m)));
+      }
+      return T.l[k0] + (T.l[k1] - T.l[k0]) * (x - k0);
+    }
     function camera(sc, p) {
       if (sc && sc.quarto) return camQuarto(sc);   // ⏱️
       if (sc && sc.stacco) return camStacco(sc);   // 📺
       if (!sc) return A.pv ? { cx: A.w / 2, cy: A.h * 0.644, z: 1.45 } : { cx: A.w / 2, cy: A.h / 2, z: 1 };   // (📐 il campo intero: tutto il campo grande, dalla fascia dello stadio in alto alla porta in basso staccata dal bordo)
-      var z = (A.vert ? 1.6 : 1.35) * (A.pv ? PROSP_ZM * (sc.verso < 0 ? PROSP_SU : 1) * vicino(sc, p) : 1) - (sc && sc.bandiera != null && p > sc.bandiera ? 0.3 * liscio((p - sc.bandiera) / 0.12) : 0) + (sc.zoomFine || 0) * liscio((p - (sc.tz || 0.55)) / Math.max(0.05, 1 - (sc.tz || 0.55)) * 1.6) + (sc.replay ? 0.25 : 0);
+      function zBase(p) { return (A.vert ? 1.6 : 1.35) * (A.pv ? PROSP_ZM * (sc.verso < 0 ? PROSP_SU : 1) * vicino(sc, p) : 1) - (sc && sc.bandiera != null && p > sc.bandiera ? 0.3 * liscio((p - sc.bandiera) / 0.12) : 0) + (sc.zoomFine || 0) * liscio((p - (sc.tz || 0.55)) / Math.max(0.05, 1 - (sc.tz || 0.55)) * 1.6) + (sc.replay ? 0.25 : 0); } var z = zBase(p);
       if (sc.fest && sc.rete != null && p > sc.rete && !sc.replay) z += FESTA_Z * liscio((p - sc.rete - 0.03) / 0.17) * (sc.bandiera != null ? 1 - liscio((p - sc.bandiera) / 0.12) : 1);   // 🎉 (solo dopo il gol: si avvicina a chi esulta)
       if (sc.daZ != null) z += (sc.daZ - z) * (1 - liscio(p / 0.3));   // 👕 (la maglia tolta: parte dall'inquadratura dell'esultanza, senza scatto)
       var bx = 0, by = 0, k, q, s;
@@ -13095,6 +13123,12 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       var g = P(sc, 0.5, 0.88), cx = bx / 5 * 0.72 + g[0] * 0.28, cy = by / 5 * 0.72 + g[1] * 0.28, hw = A.w / (2 * z), hh = A.h / (2 * z);
       var pz = A.pv ? piazzato(sc) : null;   // 🚩 (prima che si batta: l'area con la mischia; poi piano piano sul pallone)
       if (pz && p < pz.t + 0.1) { var wq = 1 - liscio(Math.max(0, p - pz.t) / 0.1); cx += (pz.cx - cx) * wq; cy += (pz.cy - cy) * wq; }
+      var inq = inquadra(sc, p);
+      if (inq) {
+        cx += (bx / 5 * 0.6 + g[0] * 0.4 - cx) * inq.k; cy += (by / 5 * 0.6 + g[1] * 0.4 - cy) * inq.k;
+        z *= inqZoom(sc, p, zBase);
+        hw = A.w / (2 * z); hh = A.h / (2 * z);
+      }
       if (sc.fest && sc.rete != null && p > sc.rete) { var qf = lungo(sc.fest.pts, p), sf = P(sc, qf[1], qf[2]), wf = liscio((p - sc.rete - 0.03) / 0.15) * (FESTA_Z ? 0.94 : 0.82); cx += (sf[0] - cx) * wf; cy += (sf[1] - cy) * wf; }   // (dopo il gol: su chi esulta)
       if (sc.gl && sc.bandiera != null && p > sc.bandiera) { var qg = lungo(sc.gl.pts, p), sg = P(sc, qg[1], qg[2]), wg = liscio((p - sc.bandiera) / 0.12) * (A.pv ? 1 : 0.5); cx += (sg[0] - cx) * wg; cy += (sg[1] - cy) * wg; }   // 🚩 (la bandierina alzata: si vede il guardalinee)
       if (sc.guarda) { var qGu = lungo(sc.guarda.pts, p), sGu = P(sc, qGu[1], qGu[2]); var wGu = 0.8 * (sc.guardaDa != null ? liscio((p - sc.guardaDa) / 0.1) : 1); cx += (sGu[0] - cx) * wGu; cy += (sGu[1] - cy) * wGu; }   // 👕 (22 nov 2026: l'esultanza senza maglia: su chi esulta, non sul pallone in rete)
@@ -13139,6 +13173,52 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     // (un'immagine sfumata fatta una volta sola), luce e ombra sul corpo (la luce viene sempre da sinistra, anche quando si girano),
     // capelli diversi (corti, rasati, col ciuffo, ricci, lunghi con la fascetta), più carnagioni, calzettoni e pantaloncini coi colori veri,
     // scarpini colorati, il colletto, il taglio «atletico» (spalle larghe, un filo più grandi: scelto dal proprietario sulle foto). Tutto fisso per calciatore (dal suo posto in campo): uguale su tutti i telefoni
+    // 🏃 IL MOVIMENTO NUOVO: da dove sta e da cosa fa al tempo p, i numeri per le gambe e le braccia (li disegna js/asta-calciatori.js). Niente caso e niente ora del
+    // telefono: conta solo p. ANTI-SPOILER: la carica del calcio è quella della scena, uguale in ogni esito; il tocco del passaggio guarda dove va il pallone solo DOPO il tocco
+    var PASSO_U = 2.7, PASSO_M = 4.4;   // (quanta strada in due passi: in omini, e in metri per gli altri in campo)
+    function tocchi(sc, a) {   // quando questo giocatore tocca il pallone col piede senza che la scena abbia un tiro: [tempo, quanto forte dopo il tocco]
+      if (a._toc && a._tocN === sc.palla.length) return a._toc; var l = []; a._tocN = sc.palla.length;
+      if (a.sq === "A" || a.sq === "D") sc.palla.forEach(function (b, i) {
+        if (b[0] < 0.04 || b[0] > 0.96 || (b[3] || 0) > 0.5) return; var q = drittoA(a.pts, b[0]), dx = (q[1] - b[1]) * 68, dy = (q[2] - b[2]) * 52; if (dx * dx + dy * dy > 3.2) return;
+        if (a.pose.some(function (z) { return (z[1].calcio && Math.abs(z[0] - b[0]) < 0.12) || (Math.abs(z[0] - b[0]) < 0.06 && (z[1].cade || z[1].tuffo || (z[1].salto || 0) > 0.1)); })) return;
+        var n = sc.palla[i + 1], v = n && n[0] > b[0] ? Math.sqrt(Math.pow((n[1] - b[1]) * 68, 2) + Math.pow((n[2] - b[2]) * 52, 2)) / (n[0] - b[0]) / 4.2 : 0; l.push([b[0], v > 9 ? 0.75 : 0.3, sc.tVicino == null || b[0] > sc.tVicino - 0.05]);   // (dal momento decisivo in poi niente carica prima del tocco: in un altro esito quel tocco può non esserci)
+      });
+      return (a._toc = l);
+    }
+    function movimento(sc, a, p, po, dir, ruota, giu, dx, dy, vel, u) {
+      var v = (strada(sc, a, Math.min(1, p + 0.002)) - strada(sc, a, Math.max(0, p - 0.028))) / 0.03 * 0.015, vero = Math.min(1, v / (u * 0.2)) * (1 - Math.min(1, giu * 1.6)), gk = a.sq === "pA" || a.sq === "pD", i;
+      var k = po.calcio, kw = po.colpo ? 1 : Math.min(1, Math.abs(k) * 2); if (po.colpo && k < 0) kw = 1;
+      if (k < 0.95 && !po.colpo) { var kc = 0; for (i = 1; i <= 4; i++) kc = Math.max(kc, posa(a.pose, Math.max(0, p - i * 0.01)).calcio * (1 - i * 0.22)); if (kc > 0) { k = Math.max(k, kc + Math.min(0, k)); kw = Math.min(1, Math.max(kw, kc * 2)); } }   // (dopo il colpo la gamba scende piano, anche dove la scena la rimette giù di colpo)
+      if (!kw) tocchi(sc, a).forEach(function (z) {   // ⚽ il passaggio e il tocco: carica corta, colpo, accompagna
+        var d = p - z[0]; if (d < -0.04 || d > 0.07 || (d < 0 && z[2])) return; if (d < -0.015) { k = -0.5 * liscio((d + 0.04) / 0.025); kw = Math.min(1, -k * 2.4); } else if (d < 0) { k = d / 0.03; kw = 1; } else if (d < 0.012) { k = z[1] * d / 0.012; kw = z[2] ? d / 0.012 : 1; } else { k = z[1] * (1 - liscio((d - 0.012) / 0.058)); kw = Math.min(1, k * 2.4); }
+      });
+      var su = giu > 0.001 ? siRialza(a.pose, p) : 0, sciv = po.cade ? scivola(sc, a, p) * (1 - su) * liscio(Math.abs(po.cade) / 0.4) : 0;
+      var lato = vel > 0.01 ? Math.abs(dx) / vel : 0, f = passi(sc, a, p, u), gira = 1; if (!(po.salto > 0.05 || po.capriola > 0.05 || giu > 0.2)) for (i = 1; i <= 3; i++) if (guarda(sc, a, Math.max(0, p - i * 0.007)) !== dir) { gira = [0.8, 0.9, 0.96][i - 1]; break; }   // (si gira in tre fotogrammi, non di colpo)
+      return corpoMov(vero, f, vel > 0.01 ? Math.abs(dy) / vel : 0, dy >= 0 ? 1 : -1, lato, k, kw, su, sciv, ruota, dir, p * 26 + a.pts[0][1] * 40, gk && giu < 0.05 && po.salto < 0.05 ? 1 : 0, gira, giu);
+    }
+    function passi(sc, a, p, u) {   // quanti giri di gambe fino a p: seguono la strada fatta, ma chi va fortissimo allunga il passo invece di mulinare le gambe
+      strada(sc, a, 0); var K = a._sk + "|" + u, j; if (a._pk !== K) { a._pk = K; a._pf = [0]; for (j = 1; j <= 120; j++) { var x = (a._sd[j] - a._sd[j - 1]) / (u * PASSO_U); a._pf.push(a._pf[j - 1] + x / Math.sqrt(1 + x * x / 0.0121)); } }
+      var f = Math.max(0, Math.min(1, p)) * 120; j = Math.floor(f); return j >= 120 ? a._pf[120] : a._pf[j] + (a._pf[j + 1] - a._pf[j]) * (f - j);
+    }
+    function siRialza(l, p) {   // quanto si sta rialzando (da 0 a 1, piano): solo quando la posa dopo è in piedi, mai a metà di un volo
+      for (var i = 0; i + 1 < l.length; i++) if (p >= l[i][0] && p < l[i + 1][0]) {
+        var x = l[i][1], y = l[i + 1][1], a = Math.abs(x.cade || 0) + Math.abs(x.tuffo || 0), b = Math.abs(y.cade || 0) + Math.abs(y.tuffo || 0); if (a < 0.2 || b > 0.15 || (x.salto || 0) > 0.12) return 0;
+        return liscio((p - l[i][0]) / Math.max(0.05, (l[i + 1][0] - l[i][0]) * 0.45));
+      }
+      return 0;
+    }
+    function scivola(sc, a, p) {   // va a terra coi piedi avanti (1) o di testa (0)? Deciso una volta per caduta, da come correva quando si è buttato
+      var l = a.pose, i = 0, j; while (i + 1 < l.length && l[i + 1][0] <= p) i++; if (!l[i][1].cade && i + 1 < l.length) i++; while (i > 0 && l[i - 1][1].cade) i--;
+      var K = i + "|" + A.w + "|" + vrs(sc); a._sci = a._sci || {}; if (a._sci[K] != null) return a._sci[K];
+      var t = l[i][0], q = drittoA(a.pts, Math.max(0, t - 0.05)), r = drittoA(a.pts, t), b = drittoA(sc.palla, Math.max(0, t - 0.02)), s = P(sc, q[1], q[2]), e = P(sc, r[1], r[2]), g = P(sc, b[1], b[2]);
+      return (a._sci[K] = ((e[0] - s[0]) + (g[0] - e[0]) * 0.15) * (l[i][1].cade || 0) < 0 ? 1 : 0);
+    }
+    function corpoMov(w, f, vr, vy, lato, k, kw, su, sciv, ruota, dir, t, gk, gira, giu) {
+      var bob = w * (0.045 * Math.cos(4 * Math.PI * (f - 0.43)) - 0.035);   // (due rimbalzi per giro: su nel volo, giù nell'appoggio)
+      var dy = bob - 0.05 * kw * (1 - giu) + (gk ? (1 - w) * (0.035 * Math.abs(Math.sin(t * 1.15)) - 0.07) : 0) - su * 0.34 * Math.sin(Math.PI * Math.min(1, giu));
+      var bu = w * 0.15 * lato + w * 0.05 + kw * (k < 0 ? 0.2 * k : -0.16 * k + 0.1) + (gk ? 0.05 : 0); if (giu > 0.05) bu -= Math.max(sciv * 0.5, su * 0.45) * Math.sin(ruota) * dir;
+      return { w: w, f: f, vr: vr * w, vy: vy, k: k, kw: kw, su: su, sciv: sciv, dy: dy, busto: bu, t: t, gira: gira };
+    }
     var OMBRA = null;
     function ombraMorbida() {
       if (OMBRA) return OMBRA;
@@ -13155,11 +13235,12 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     }
     function omino(x, y, u, dir, kit, o) {
       var gk = o.ginocchia || 0, pg = o.piega || 0, al = o.allunga || 0, h = o.salto || 0, lift = h * u * 2.4 * A.zl - gk * u * 0.5 - pg * u * 0.3, sw = o.sw || 0, sv = o.sv || 0, kk = 1 + h * 0.25, gi = o.giu || 0, rt = o.ruota || 0, vr = o.vr || 0;
+      var mv = o.mov && calcNuovi() ? o.mov : null; if (mv) lift += mv.dy * u;
       var anca = 1.15 * u * (1 - 0.68 * gi * (1 - Math.min(1, h * 3))), hh = Math.max(0, h - 0.05);   // (disteso a terra le anche scendono; in aria le gambe si raccolgono)
       var ox = x + Math.sin(rt) * 0.65 * u * gi, rx = u * (0.72 - h * 0.15 + gi), ry = u * (0.22 + 0.08 * gi);   // l'ombra resta a terra (lunga quanto lui, se è disteso)
       ctx.save(); ctx.globalAlpha = 1 - h * 0.45; ctx.drawImage(ombraMorbida(), ox - rx * 1.45, y - ry * 1.6, rx * 2.9, ry * 3.2); ctx.restore();
       if (notteOn() && gi < 0.5) ombreNotte(ox, y, u, h);   // 🌙 (le quattro ombre lunghe dei riflettori)
-      ctx.save(); ctx.translate(x, y - lift - anca); ctx.rotate(rt); ctx.scale(dir * kk, kk); ctx.translate(0, 1.15 * u);
+      ctx.save(); ctx.translate(x, y - lift - anca); ctx.rotate(rt); ctx.scale(dir * kk * (mv ? mv.gira : 1), kk); ctx.translate(0, 1.15 * u); if (mv) { mv.h = (lift + anca) / u / kk; mv.rt = rt; mv.pr = o.pronto || 0; }
       ctx.lineCap = "round"; ctx.lineJoin = "round";
       var lo = dir > 0 ? 1 : -1;   // (il lato in ombra, nel disegno: sullo schermo è sempre a destra)
       sw *= 1 - Math.min(1, hh * 1.3) * 0.7;
@@ -13167,7 +13248,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       var pelle = o.pelle || "#e7b58c", scarpa = o.scarpe || "#141414";
       var NU = !o.testa && calcNuovi();
       if (NU) {   // ⚽ (CAMPO_C) gli stessi movimenti, il disegno nuovo
-        NU.corpo(ctx, u, dir, kit, o, { sw: sw, sv: sv, hh: hh, gi: gi, vr: vr, pr: pr, al: al, pg: pg, gk: gk, pelle: pelle, scarpa: scarpa }, function () { testaC(ctx, NU, u, o, o.asp || testaVecchia(o, pelle)); },
+        NU.corpo(ctx, u, dir, kit, o, { sw: sw, sv: sv, hh: hh, gi: gi, vr: vr, pr: pr, al: al, pg: pg, gk: gk, pelle: pelle, scarpa: scarpa, mov: mv }, function () { testaC(ctx, NU, u, o, o.asp || testaVecchia(o, pelle)); },
           A.misuraCb ? function (hx, hy) { var mT = ctx.getTransform(), k = Math.hypot(mT.a, mT.b) / A.d; hx /= u; hy /= u; A.misuraCb("mano", (mT.a * hx + mT.c * hy + mT.e) / A.d, (mT.b * hx + mT.d * hy + mT.f) / A.d, 0.15 * k, o.chiP, k); } : null);
         ctx.restore(); return;
       }
@@ -13623,7 +13704,11 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         if (!o.dir || Math.abs(gp[0] - s[0]) > u * 0.8) o.dir = gp[0] >= s[0] ? 1 : -1;   // (si girano solo quando il pallone è passato davvero dall'altra parte)
         var ab = abbraccio(o, j, s), br = 0;
         if (ab) { s = ab.s; o.dir = ab.dir; cr = ab.corre; ph = ab.ph; br = ab.braccia; }
-        figure.push({ x: s[0], y: s[1], kit: kitDiSq(sc, o.sq), o: { sw: Math.sin(ph) * 0.45 * cr, sv: Math.cos(ph) * cr, guanti: gk, pronto: gk ? 1 - cr : 0, braccia: br, pelle: o.asp ? o.asp.pelle : aspetto(o.n).pelle, capelli: aspetto(o.n).capelli, stile: aspetto(o.n).stile, scarpe: aspetto(o.n).scarpe, asp: o.asp || null }, dir: o.dir, chi: o.nome ? o : null, numA: o.numA, id: j });
+        var mvF = null; if (MOVE) {
+          var fF = ((vF ? vF[2] / PASSO_M : fd / (u * PASSO_U)) + o.k), vx = 0, vy2 = 0; if (ab) fF = ab.ph / (2 * Math.PI) * 0.42; else if (cr > 0.02) { var s3 = posFolla(sc, ff, o, j, Math.max(0, p - 0.01)); vx = s[0] - s3[0]; vy2 = s[1] - s3[1]; }
+          var vT = Math.sqrt(vx * vx + vy2 * vy2); mvF = corpoMov(cr, fF, vT > 0.01 ? Math.abs(vy2) / vT : 0, vy2 >= 0 ? 1 : -1, vT > 0.01 ? Math.abs(vx) / vT : 0, 0, 0, 0, 0, 0, o.dir, p * 26 + j * 1.7, gk && cr < 0.2 ? 1 : 0, 1, 0);
+        }
+        figure.push({ x: s[0], y: s[1], kit: kitDiSq(sc, o.sq), o: { mov: mvF, sw: Math.sin(ph) * 0.45 * cr, sv: Math.cos(ph) * cr, guanti: gk, pronto: gk ? 1 - cr : 0, braccia: br, pelle: o.asp ? o.asp.pelle : aspetto(o.n).pelle, capelli: aspetto(o.n).capelli, stile: aspetto(o.n).stile, scarpe: aspetto(o.n).scarpe, asp: o.asp || null }, dir: o.dir, chi: o.nome ? o : null, numA: o.numA, id: j });
       });
       sc.attori.forEach(function (a, i) {
         var q = lungo(a.pts, p), q2 = lungo(a.pts, Math.min(1, p + 0.015)), s = P(sc, q[1], q[2]), s2 = P(sc, q2[1], q2[2]), dx = s2[0] - s[0], dy = s2[1] - s[1], vel = Math.sqrt(dx * dx + dy * dy);
@@ -13632,7 +13717,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         var corre = Math.min(1, vel / (u * 0.25)) * (1 - Math.min(1, giu * 1.6)), ph = strada(sc, a, p) / (u * 2.4) * Math.PI * 2, lato = vel > 0.01 ? Math.abs(dx) / vel : 0, n = i + 30;
         var gkA = portiereVeroDi(sc, a), asA = aspAttore(sc, a);   // (il portiere senza nome: quello vero della squadra, se nessuno l'ha comprato)   // (un passo ogni 1,2 omini di strada)
         figure.push({ x: s[0], y: s[1], kit: kitDiSq(sc, a.sq), dir: dir,
-          o: { sw: Math.sin(ph) * 0.45 * corre, sv: Math.cos(ph) * corre, vr: vel > 0.01 ? Math.abs(dy) / vel : 0, salto: po.salto + corre * 0.03 * Math.abs(Math.sin(ph)), ruota: ruota + dir * (corre * 0.1 * lato + po.inclina * 0.28), giu: giu,
+          o: { mov: MOVE ? movimento(sc, a, p, po, dir, ruota + dir * po.inclina * 0.28, giu, dx, dy, vel, u) : null, sw: Math.sin(ph) * 0.45 * corre, sv: Math.cos(ph) * corre, vr: vel > 0.01 ? Math.abs(dy) / vel : 0, salto: po.salto + (MOVE ? 0 : corre * 0.03 * Math.abs(Math.sin(ph))), ruota: ruota + dir * ((MOVE ? 0 : corre * 0.1 * lato) + po.inclina * 0.28), giu: giu,
             calcio: po.calcio, braccia: Math.max(po.braccia, Math.min(0.6, giu)), carta: po.carta, gl: a.sq === "gl", bandiera: po.bandiera, punta: po.punta, nudo: po.nudo > 0.5 ? 1 : 0, ali: po.ali, ginocchia: po.ginocchia, piega: po.piega, allunga: po.allunga, guanti: a.sq === "pA" || a.sq === "pD", chiP: a.sq,
             pronto: (a.sq === "pA" || a.sq === "pD") && giu < 0.05 && po.salto < 0.05 && po.braccia < 0.05 ? 1 - corre : 0, pelle: asA ? asA.pelle : aspetto(n).pelle, capelli: aspetto(n).capelli, stile: aspetto(n).stile, scarpe: aspetto(n).scarpe, asp: asA },
           chi: a.chi && a.chi.nome ? a.chi : null, numA: gkA ? gkA.num : a.chi && a.chi.vero ? a.chi.num : a.fig ? a.fig.num : null, ai: i, id: (sc.folla || []).length + i });
