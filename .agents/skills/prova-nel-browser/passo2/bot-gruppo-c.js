@@ -14,7 +14,7 @@
 (function () {
   "use strict";
   var W = window, A = COPIONE.aiuti, no = A.no, T = A.T;
-  var senzaId = function (s) { return String(s || "").replace(/om[0-9a-z]+_/g, "om_"); };
+  var senzaId = function (s) { return String(s || "").replace(/om[0-9a-z]+_/g, "om_").replace(/ id="[^"]*"/g, "").replace(/url\([^)]*#[^)]*\)/g, "url()").replace(/href="#[^"]*"/g, ""); };
   // conta quante volte il telefono inventa un avatar (SGOmino.casuale) per uno di questi nomi
   function spiaCasuale(w, nomi) {
     var c = { n: 0, chi: [] }, orig = w.SGOmino.casuale;
