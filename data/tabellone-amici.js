@@ -16,12 +16,13 @@ window.SG_TABELLONE_MAZZI.amici = {
   // proprietario, 30 dic). 2 = 56 sfide a testa, circa 3 ore.
   mappa: {
     giri: 1,
+    piu: 0,   // ➕ pezzi da 5 caselle in più, rifacendo un tratto del corpo: 0 = 37 caselle, 1 = 42, 2 = 47, 3 = 52, 4 = 57 (lo sceglie il proprietario)
     sue: {   // le prime 4 di ogni tentacolo: col giro solo sono diverse in ognuno (shottini pari), con due giri sono le stesse in ordine diverso
       1: [
         ["talpa", "president", "mimmedesimo", "leftright"],
         ["mano", "daltony", "toty", "flautaro"],
         ["bimbum", "compagno", "miguardi", "baka"],
-        ["paccr", "somma", "ruota", "balzamo"]
+        ["paccr", "tell", "ruota", "balzamo"]
       ],
       2: [
         ["casa", "leftright", "compagno", "miguardi"],
@@ -36,9 +37,28 @@ window.SG_TABELLONE_MAZZI.amici = {
         ["prove", "retegui", "nomignolo", "cartabassa"],
         ["cartabassa", "prove", "retegui", "nomignolo"]
       ],
-    corpo: ["daltony", "baka", "talpa", "somma", "mimmedesimo", "ruota", "rima", "tell", "toty", "paccr", "sottrazione", "flautaro", "president", "mano", "bimbum", "voto", "rima", "promett", "serenata", "balzamo"],   // (30 dic: via «Attento che ti cito», la seconda Rima al suo posto; la fa giro6/mappa6.js)
+    corpo: ["daltony", "baka", "talpa", "roulette", "mimmedesimo", "ruota", "rima", "tell", "toty", "paccr", "sottrazione", "flautaro", "president", "mano", "bimbum", "voto", "rima", "promett", "serenata", "balzamo"],   // (30 dic: via «Attento che ti cito», la seconda Rima al suo posto; la fa giro6/mappa6.js)
     dentro: ["casa", "democrazia", "leftright", "roulette", "compagno", "fantastici", "miguardi", "mezzostack"]
   },
+  // 🐍 LA STRADA UNICA (31 dic 2026): le 60 caselle da sopra a sotto, ogni sfida DUE volte («ne facciamo 2 di ogni sfida»), senza Somma stonks. Chi parte
+  // da sotto le fa al contrario. Ragionata (attrezzo giro9/ordine.js): la prima è veloce da tutti e due i capi; compagno, nomignolo, baka e rima
+  // nelle prime 10 di ogni capo; le altre penitenze entro le prime 20; le lunghe e di gruppo verso il centro, mai due di fila; le due copie lontane
+  // almeno 16 e non a specchio; «Not stonks» né vicino alla partenza né all'arrivo di nessuno. Bevute pari nei due versi (43 e 43)
+  // 👉 I NOMI DEI DUE CAPI E LO SFONDO (31 dic 2026, uno scherzo per la serata del proprietario): cambiarli QUI, tutti e due, quando il gioco uscirà per tutti.
+  // capi[0] = sopra, capi[1] = sotto. arrivo: il titolo quando uno arriva LÌ; dove: «Marco è arrivato …». sfondo: "" = fondo scuro semplice
+  capi: [
+    { nome: "I BOLLITI", uno: "Bollito", arrivo: "Sei un bollito!", dove: "dai Bolliti" },
+    { nome: "I CUMMATI", uno: "Cummato", arrivo: "Sei un cummato!", dove: "dai Cummati" }
+  ],
+  sfondo: "carte/tabellone/capi1.webp",
+  strada: [
+    "casa", "leftright", "compagno", "toty", "baka", "cartabassa", "nomignolo", "miguardi", "rima", "president",
+    "ruota", "flautaro", "mezzostack", "mimmedesimo", "serenata", "antitoty", "balzamo", "roulette", "mano", "tell",
+    "sottrazione", "prove", "fantastici", "paccr", "democrazia", "bimbum", "daltony", "leftright", "voto", "retegui",
+    "ruota", "president", "serenata", "casa", "roulette", "talpa", "sottrazione", "tell", "cartabassa", "miguardi",
+    "mezzostack", "flautaro", "fantastici", "mimmedesimo", "voto", "retegui", "balzamo", "democrazia", "bimbum", "daltony",
+    "mano", "antitoty", "baka", "paccr", "compagno", "prove", "rima", "talpa", "nomignolo", "toty"
+  ],
   // (il tabellone vecchio, il disegno «drago»: resta solo per le prove e le partite salvate prima)
   caselle: {
     1: "casa", 17: "casa", 33: "casa", 43: "casa", 61: "casa", 66: "casa",
@@ -85,6 +105,9 @@ window.SG_TABELLONE_MAZZI.amici = {
       testo: "Questa è la casella di Kekko, qui dovrai rispondere ad una domanda di cultura generale, puoi scegliere se averla: facile, media o difficile. La differenza sta nel fatto che se sbagli la facile bevi 3 shottini, se sbagli la media 2 se sbagli la difficile 1. Quanto te la rischi? (Kekko sceglie l'argomento della domanda)" },
     toty: { titolo: "Absolute Totynema", icona: "🃏", tipo: "toty", shot: 1,
       testo: "Bevi uno shottino, hitta la move del toty e prendi questo toty-jolly che ti permetterà di delegare una tua futura sfida a chiunque tu voglia." },
+    // 💥 31 dic 2026: al posto di «To promett» sulla strada (scelta del proprietario)
+    antitoty: { titolo: "Anti-Totynema", icona: "💥", tipo: "antitoty", shot: 1,
+      testo: "Bevi uno shottino e prendi l'Anti-Totynema. Quando vuoi, durante una sfida, scegli un altro giocatore: quello che beve lui raddoppia. Se deve berne 4, ne beve 8. Si usa una volta sola, poi sparisce. Se lui passa la sfida col Totynema, si salva." },
     ruota: { titolo: "Ruota Fortunata", icona: "🎡", tipo: "ruota",   // (14 dic 2026: «Ruota della fortuna» è il nome del programma TV: nelle scritte mai, regola fissa)
       testo: "Eccoti nei panni di Gerry Scotti / Samira scegli una persona del sesso opposto che sarà la tua / il tuo Samira / Gerry che girerà la ruota con il numero degli shottini per prima, una volta visto il numero gira tu la ruota dei nomi per scoprire chi dovrà berli. Buona fortuna" },
     somma: { titolo: "Somma stonks", icona: "📈", tipo: "muovi", verso: 1,
@@ -163,7 +186,7 @@ window.SG_TABELLONE_MAZZI.amici = {
     tentacolo: { titolo: "Tentacolo", icona: "🐙", tipo: "tentacolo", pen: "tentacolo", turni: 1, inizio: true,
       testo: "Per l'intero round devi stare a braccetto con una persona: la sceglie la ruota. Chi si stacca beve." },
     baka: { titolo: "Baka", icona: "🗯️", tipo: "penitenza", pen: "baka", turni: 1, inizio: true, errore: 1,
-      testo: "Per un intero giro, ogni volta che dici una frase sei obbligato a dire «baka». Se te lo scordi, bevi." },
+      testo: "Per un intero giro, ogni volta che dici una frase sei obbligato a dire «baka». Se te lo scordi bevi 1 e ti dura un turno in più." },
     daltony: { titolo: "Daltony", icona: "🌈", tipo: "daltony", quante: 6, shot: 1,
       testo: "Escono sei parole, una alla volta: ognuna è il nome di un colore scritto con un ALTRO colore. Devi dire il colore che vedi, non la parola che leggi. A ogni errore bevi." },
     vuota: { titolo: "Casella libera", icona: "😮‍💨", tipo: "vuota",
