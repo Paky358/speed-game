@@ -10,6 +10,18 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 863,
+    data: "31 dicembre 2026",
+    titolo: "⚽ Mini Asta: i calciatori in campo prendono vita",
+    descrizione: [
+      "🏃 Corrono con le ginocchia, caricano il tiro, si tuffano, cadono e si rialzano: tutto più naturale.",
+      "🎥 Al momento del tiro la telecamera si avvicina piano, poi si riapre.",
+      "💡 Ognuno ha la sua ombra che corre con lui, e di sera ne ha una per ogni riflettore.",
+      "😄 Dopo l'esito le facce cambiano: chi segna sorride, chi subisce ci resta male. I capelli lunghi si muovono in corsa.",
+      "🎲 Punti, voti e azioni sono quelli di sempre: cambia solo come si vedono."
+    ]
+  },
+  {
     v: 862,
     data: "31 dicembre 2026",
     titolo: "🔊 La tua voce quando entri in saletta",

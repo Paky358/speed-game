@@ -3378,19 +3378,19 @@
   }
   // 🏃 IL MOVIMENTO NUOVO DEI CALCIATORI (31 dic 2026, passo 1 di 4 della grafica in campo): corsa, tiro, passaggio, tuffi, cadute e rialzate. MOVIMENTO: "nessuno" ·
   // "proprietario" = solo IL PAPPONE · "tutti". Cambia solo COME si vede e ogni telefono decide per sé. Su un telefono solo: localStorage "sg-campo-mov" = "1" o "0". Per le prove: window.__MOVIMENTO = true / false
-  var MOVIMENTO = "proprietario", MOVE = false;
+  var MOVIMENTO = "tutti", MOVE = false;
   function movimentoPer(t) { if (window.__MOVIMENTO != null) return !!window.__MOVIMENTO; var c = null; try { c = localStorage.getItem("sg-campo-mov"); } catch (e) {} if (c === "0" || c === "1") return c === "1"; return MOVIMENTO === "tutti" || (MOVIMENTO === "proprietario" && proprietario(t)); }
   // 🎥 L'INQUADRATURA (31 dic 2026, passo 2 di 4): più da vicino al tiro, sul rigore e sulla parata, e poi si riapre, come in TV. Stesse parole degli altri interruttori;
   // su un telefono solo: localStorage "sg-campo-inq" = "1" o "0". Per le prove: window.__INQUADRATURA = true / false
-  var INQUADRATURA = "proprietario", INQ = false;
+  var INQUADRATURA = "tutti", INQ = false;
   function inquadraturaPer(t) { if (window.__INQUADRATURA != null) return !!window.__INQUADRATURA; var c = null; try { c = localStorage.getItem("sg-campo-inq"); } catch (e) {} if (c === "0" || c === "1") return c === "1"; return INQUADRATURA === "tutti" || (INQUADRATURA === "proprietario" && proprietario(t)); }
   // 💡 LUCI E OMBRE (31 dic 2026, passo 3 di 4): l'ombra vera di ogni calciatore (la sua forma, che corre con lui) e del pallone, il prato con più profondità, i
   // riflettori della sera. Su un telefono solo: localStorage "sg-campo-luci" = "1" o "0". Per le prove: window.__LUCI = true / false
-  var LUCI = "proprietario", LUCE = false;
+  var LUCI = "tutti", LUCE = false;
   function luciPer(t) { if (window.__LUCI != null) return !!window.__LUCI; var c = null; try { c = localStorage.getItem("sg-campo-luci"); } catch (e) {} if (c === "0" || c === "1") return c === "1"; return LUCI === "tutti" || (LUCI === "proprietario" && proprietario(t)); }
   // ✨ I DETTAGLI (31 dic 2026, passo 4 di 4): maglie con le pieghe e i numeri più nitidi, scarpini fatti bene, capelli lunghi che si muovono correndo, le facce che cambiano
   // (lo sforzo di chi tira o si tuffa; DOPO l'esito chi è contento e chi no). Su un telefono solo: localStorage "sg-campo-det" = "1" o "0". Per le prove: window.__DETTAGLI = true / false
-  var DETTAGLI = "proprietario", DETT = false;
+  var DETTAGLI = "tutti", DETT = false;
   function dettagliPer(t) { if (window.__DETTAGLI != null) return !!window.__DETTAGLI; var c = null; try { c = localStorage.getItem("sg-campo-det"); } catch (e) {} if (c === "0" || c === "1") return c === "1"; return DETTAGLI === "tutti" || (DETTAGLI === "proprietario" && proprietario(t)); }
   // L'umore delle due squadre al tempo p, SOLO quando l'esito si è già visto (il pallone in rete, o il tiro finito: sc.dunque): prima è null in ogni esito
   function umoreDi(sc, p) {
