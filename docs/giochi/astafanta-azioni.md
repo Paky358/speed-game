@@ -97,3 +97,15 @@ Le regole e i conti della giornata: docs/giochi/astafanta-giornata.md.
 - **Il pallone murato** va dritto dal tiro a dove cade, senza curve a mezz'aria; il tiro all'incrocio non viene mai murato (la sua curva guarda il tiro).
 - **Aperte, le sceglie lui:** esultanza più corta e vicina; dopo un fallo un compagno rialza chi è caduto e uno rimette giù il pallone; dissolvenza veloce sotto «RIGORE!».
 - Prove: `preferiti/asta-azioni-nuove.js` (na1 online in 2 dall'asta al podio, na2 gli interruttori); attrezzi in D:/SG-azioni-nuove (anti-spoiler su tutte le scene, punti prima/dopo, ripetizioni, foto).
+
+## 🏃 La grafica dei calciatori in campo, in quattro passi (31 dic 2026)
+
+Il proprietario, dopo averla provata: «è tutt'altra cosa adesso. Molto più dinamica, difensori che si muovono, facce della grandezza giusta»; «per curiosità si può spingere ancora di più per la grafica dei nostri calciatori in campo?»; «io bocciai quelle sulle figurine, adesso dico in campo, quindi fai quei miglioramenti che hai detto, mi piacciono». Le FIGURINE dell'album non si toccano. Ordine: **1 il movimento, 2 l'inquadratura, 3 luci e ombre, 4 i dettagli**. Ogni passo ha il suo interruttore ed esce **acceso solo per IL PAPPONE**; per tutti solo col suo sì.
+
+Regole che valgono per tutti e quattro: cambia solo COME si vede (posti, tempi, esiti e punti sono quelli della scena); niente caso e niente ora del telefono, conta solo il tempo dell'azione; fino al tiro tutto è uguale in ogni esito; si misura prima e dopo.
+
+- **1. Il movimento** (`MOVIMENTO` in js/games/asta.js; su un telefono solo `sg-campo-mov` = 1 o 0): `movimento` e `corpoMov` preparano i numeri, `gambaM` e `braccioM` in js/asta-calciatori.js li disegnano. Il ginocchio è vero (coscia e stinco lunghi uguali) e il piede resta piantato a terra; chi corre fortissimo allunga il passo invece di mulinare le gambe; il tiro carica, frusta e accompagna; il passaggio ha il suo tocco; il portiere spinge da terra e vola con un ginocchio avanti; chi cade in scivolata va coi piedi avanti e chi si rialza passa dalle gambe piegate.
+  - Trovato con le prove: il respiro di chi sta fermo dipendeva da quanti punti ha la sua strada, cioè dall'esito: era uno spoiler. Ora dipende da dove parte. Il tocco del passaggio, dal momento decisivo in poi, non ha la carica prima (in un altro esito quel tocco può non esserci).
+  - Fotogrammi (processore rallentato ×4, stesse tre azioni): 44,1 ms prima, 43,6 dopo; i peggiori (p95) 107 e 111. Spento: identico, foto per foto (700).
+- Prove: `preferiti/asta-grafica.js` (gc1 chi la vede, gc2 stessi posti, gc3 niente spoiler su 51 azioni e 6 esiti). Non provato: telefoni veri.
+
