@@ -3893,6 +3893,9 @@
   //  Vale per Grandi d'Europa e Nazionali; per la Serie A (di oggi e degli anni passati, già online per tutti) è pronta ma spenta: KIT_SERIEA
   var KIT_SERIEA = true, KIT_SOGLIA = 45, ARB_ATT = null;
   var SECONDE_IT = { "Inter": [["#ffffff","#000054","#ffffff","#ffffff"],["#707781","#000000","#000000","#000000"]], "Napoli": [["#ffffff","#0297de","#ffffff","#ffffff"],["#ed1c24","#ffffff","#ff0000","#fe0000"]], "Milan": [["#ffffff","#8b0000","#ffffff","#ffffff"],["#3b3a3f","#e70809","#3b3a3f","#3b3a3f"]], "Juventus": [["#ffa8c6","#000000","#000000","#ffa8c6"],["#0d0d0d","#c9a646","#000000","#000000"]], "Roma": [["#ece3da","#8e1f2f","#ece3da","#ece3da"],["#46474b","#e8a020","#000000","#46474b"]], "Lazio": [["#ffffff","#a9c8f0","#242d4e","#ffffff"],["#242d4e","#c9a646","#242d4e","#242d4e"]], "Atalanta": [["#ffffff","#0060f0","#ffffff","#ffffff"],["#e2cab0","#000000","#e2cab0","#e2cab0"]], "Como": [["#ffffff","#000055","#000055","#ffffff"],["#111111","#ffffff","#000000","#000000"]], "Frosinone": [["#fefef3","#1f2a6b","#fefef3","#fefef3"],["#141414","#ffd200","#000000","#000000"]], "Bologna": [["#ffffff","#a51c30","#04043d","#ffffff"],["#edc679","#8e1b2c","#edc679","#edc679"]], "Torino": [["#ffffff","#e30613","#691b25","#ffffff"],["#354052","#2fc0d8","#354052","#191919"]], "Monza": [["#ffffff","#e30613","#ffffff","#ffffff"],["#000000","#ff0000","#000000","#000000"]], "Cagliari": [["#ffffff","#1f2a55","#ffffff","#ffffff"],["#d8c29a","#000000","#d8c29a","#d8c29a"]], "Genoa": [["#f2e8dc","#ae1919","#f2e8dc","#ffffff"],["#1b2440","#7a1a28","#1b2440","#1b2440"]], "Sassuolo": [["#ffffff","#00a944","#ffffff","#ffffff"],["#0044ff","#ffffff","#0044ff","#0044ff"]], "Lecce": [["#ffffff","#ff0000","#ffffff","#ffffff"],["#000055","#ffd200","#000055","#000055"]], "Fiorentina": [["#ffffff","#5b2a86","#ffffff","#ffffff"],["#0000df","#ffffff","#0000df","#0000df"]], "Udinese": [["#00007a","#e8d44d","#000066","#000066"],["#e5e7da","#000000","#e5e7da","#e5e7da"]], "Venezia": [["#ece3da","#2f6b3a","#ece3da","#ece3da"],["#f7394f","#000000","#f7394f","#000000"]], "Parma": [["#ffd200","#0063b0","#ffcf00","#ffcf00"],["#000000","#ff4563","#000000","#000000"]], "Mainz": [["#ffffff","#e30613","#ffffff","#ffffff"],["#555555","#f0ada4","#555555","#555555"]], "Benevento": [["#ffffff"]], "Brescia": [["#ffffff"]], "Carpi": [["#e8000d"]], "Chievo": [["#0033cc"]], "Cremonese": [["#ffffff"]], "Crotone": [["#ffffff"]], "Empoli": [["#ffffff"]], "Palermo": [["#111111"]], "Pescara": [["#ff6219"]], "Pisa": [["#ffffff"]], "SPAL": [["#1a1a20"]], "Salernitana": [["#ffffff"]], "Sampdoria": [["#ffffff"]], "Spezia": [["#000000"]], "Verona": [["#ffdc00"]] };
+  // 🟠 la maglia di riserva VERA di un club, quando la prima, la seconda e la terza di quest'anno non bastano (31 dic 2026, il proprietario:
+  //  «al massimo metti l'arancione che era veramente la terza maglia dell'Inter una volta»; 2000-02 e 2023-24). Per le altre squadre decide lui: niente colori nostri
+  var RISERVA = { "Inter": ["#ff6a13", "#0d0d1a", "#0d0d1a", "#ff6a13"] };
   function kitNuovi() { return !window.__kitVecchi && (eSL(STAG_ATT) || KIT_SERIEA || !!window.__kitSerieA); }
   var LAB = {};
   function labDi(h) {
@@ -3938,6 +3941,7 @@
     var c2 = T.colori2 && T.colori2[sq], c3 = T.colori3 && T.colori3[sq], I = SECONDE_IT[sq];
     if (c2) add("2", [c2[0], c2[1], c2[2], (T.calz2 || {})[sq]]); else if (I) add("2", I[0]);
     if (c3) add("3", c3); else if (I && !c2) add("3", I[1]);
+    if (RISERVA[sq]) add("a", RISERVA[sq]);
     // 👕 (30 dic 2026, il proprietario: «non devi farle tutte bianche le maglie… se il Milan gioca fuori casa, fagli il bianco ma con i dettagli rossi»)
     //  una seconda o terza senza dettagli prende colletto e calzoncini del club; le maglie fatte apposta (bianca, scura, a colori) hanno sempre
     //  la fascia sul petto coi due colori del club, il colletto e i calzoncini del club: si capisce sempre che squadra è
@@ -3958,10 +3962,25 @@
     return l;
   }
   var KIT_SC = {};
-  function kitScelta(P) {   // → { k: "1" | "2" | "3" | "b" | "n", kit, d: la distanza dalla maglia di casa }
+  // 🦓 (31 dic 2026, il proprietario su Juventus–Inter: «non ho capito perché l'Inter c'ha questa maglietta color lampone», poi «correggila») contro le
+  //  righe bianche e nere (Juventus, Udinese, Newcastle…) nessuna maglia è lontana da tutti e due i colori, e il gioco ne inventava una rossa. Lì chi è
+  //  fuori mette la sua prima maglia vera che abbia un colore suo (Inter nerazzurra, Lazio celeste, Milan rossonero): bianca, nera, grigia o a righe col
+  //  bianco no, tocca alla seconda o alla terza. Mai una inventata
+  function senzaColore(c) { return /^(chiara|nera|grigia)$/.test(famiglia(c)); }
+  function bianconera(k) { return !!k.righe && senzaColore(k.a) && senzaColore(k.b) && Math.abs(labDi(k.a)[0] - labDi(k.b)[0]) > 40; }
+  function vera(z) { return /^[123a]$/.test(z.k); }
+  function controBianconera(l) {
+    var v = l.filter(vera), col = v.filter(function (z) { return !senzaColore(z.kit.a) && !(z.kit.righe && famiglia(z.kit.b) === "chiara"); });
+    return col[0] || v.filter(function (z) { return !senzaColore(z.kit.a); })[0] || v.filter(function (z) { return !z.kit.righe; }).sort(function (a, b) { return b.d - a.d; })[0] || null;
+  }
+  function controRighe(h, l) {   // contro le altre righe (Porto, Real Sociedad…), se nessuna maglia è lontana da tutti e due i colori: una vera che almeno di colore principale è un'altra cosa (Milan rossonero a Porto, non verde)
+    return h.righe ? l.filter(function (z) { return vera(z) && !senzaColore(z.kit.a) && coloriKit(h).every(function (c) { return famiglia(c) !== famiglia(z.kit.a) && dE(c, z.kit.a) >= KIT_SOGLIA; }); })[0] || null : null;
+  }
+  function kitScelta(P) {   // → { k: "1" | "2" | "3" | "a" (la riserva vera) | "b" | "n" | "c0"…, kit, d: la distanza dalla maglia di casa }
     var key = P.c + ">" + P.f + "|" + (STAG_ATT || "") + "|" + (SL_K || ""); if (KIT_SC[key]) return KIT_SC[key];
     var h = kitDi(P.c, false), l = kitAlt(P.f).map(function (z) { return { k: z.k, kit: z, d: distKit(h, z) }; });
-    var r = l.filter(function (z) { return !kitSimili(h, z.kit); })[0] || l.filter(function (z) { return z.d >= KIT_SOGLIA; })[0] || l.slice().sort(function (a, b) { return b.d - a.d; })[0];
+    if (RISERVA[P.f]) l = l.filter(vera);   // (chi ha la riserva vera non mette mai una maglia inventata)
+    var r = (bianconera(h) && controBianconera(l)) || l.filter(function (z) { return vera(z) && !kitSimili(h, z.kit); })[0] || controRighe(h, l) || l.filter(function (z) { return !kitSimili(h, z.kit); })[0] || l.filter(function (z) { return z.d >= KIT_SOGLIA; })[0] || l.slice().sort(function (a, b) { return b.d - a.d; })[0];
     return (KIT_SC[key] = r);
   }
   var ARBITRI = ["#1b1b1b", "#f5c518", "#2fb344", "#ff8c1a", "#00b8d9", "#e64980"];
@@ -4173,7 +4192,7 @@
   if (slProva()) window.SGSuperlega = {   // 🧪 (solo con l'interruttore acceso: per le prove sl*)
     pesca: function (s) { return slPesca(s); }, usa: function (v) { slImposta(v); usaStagione(SL.id); return STAG_ATT; }, oggi: function () { usaStagione(null); },
     coppie: function () { return sorteggioCoppie(); }, fuori: function (c, f) { var P = { c: c, f: f }; return { z: slFuori(P), kit: kitFuori(P), mg: magliaPartita(P, f) }; },
-    kit: function (c, f) { var P = { c: c, f: f }, h = kitDi(c, false), a = kitFuori(P), ar = kitArbitro(h, a), pc = kitPortiere(h, a, null, ar), pf = kitPortiere(h, a, pc.a, ar); return { h: h, a: a, k: kitNuovi() ? kitScelta(P).k : null, ar: ar, pc: pc, pf: pf, mg: magliaPartita(P, f) }; },
+    bianconera: bianconera, kit: function (c, f) { var P = { c: c, f: f }, h = kitDi(c, false), a = kitFuori(P), ar = kitArbitro(h, a), pc = kitPortiere(h, a, null, ar), pf = kitPortiere(h, a, pc.a, ar); return { h: h, a: a, k: kitNuovi() ? kitScelta(P).k : null, ar: ar, pc: pc, pf: pf, mg: magliaPartita(P, f) }; },
     simili: function (a, b) { return simili(a, b); }, kitSimili: function (a, b) { return kitSimili(a, b); }, famiglia: function (c) { return famiglia(c); },
     stag: function (id, v) { if (eSL(id)) slImposta(v || slTutte(datiStagione(id))); usaStagione(id); return STAG_ATT; }, dE: function (a, b) { return dE(a, b); }, sigla: function (q) { return slSigla(q); }, mazzo: function (n) { return costruisciMazzoFanta(n || 4); }, rose: function () { return roseSerieA(); }, nome: SL.nome, id: SL.id
   };
