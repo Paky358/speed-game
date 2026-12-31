@@ -6,7 +6,7 @@
 // gc4: l'inquadratura: la telecamera è la stessa in ogni esito finché il pallone è lo stesso, non dà strappi, e al tiro il pallone resta sullo schermo.
 (function () {
   "use strict";
-  var W = window, no = COPIONE.aiuti.no, PASSI = [["movimento", "movimentoPer", "sg-campo-mov"], ["inquadratura", "inquadraturaPer", "sg-campo-inq"]];
+  var W = window, no = COPIONE.aiuti.no, PASSI = [["movimento", "movimentoPer", "sg-campo-mov"], ["inquadratura", "inquadraturaPer", "sg-campo-inq"], ["luci", "luciPer", "sg-campo-luci"]];
   function campo(w, F) {
     var d = w.document, box = d.createElement("div"); box.style.cssText = "position:fixed;left:0;top:0;width:412px;height:800px;z-index:99999;background:#0b0f1c"; d.body.appendChild(box);
     var az = F.campo(function (tag, a) { var e = d.createElement(tag); if (a && a.class) e.className = a.class; return e; }, box); az.ps = true; az.misura(); az.box = box; return az;

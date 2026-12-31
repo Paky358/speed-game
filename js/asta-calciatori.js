@@ -173,7 +173,8 @@
     f -= Math.floor(f); if (f < APPOGGIO) return [1 - 2 * f / APPOGGIO, 0];
     var q = (f - APPOGGIO) / (1 - APPOGGIO); return [-Math.cos(PI * q), Math.sin(PI * Math.pow(q, 0.78))];
   }
-  function gambaM(a, M, dir, F0, hh, gk, al) {   // → { K, F } nelle misure del corpo
+  function gambaM(a, M, dir, F0, hh, gk, al) { var k = a > 0 ? "g1" : "g0"; return M[k] || (M[k] = gambaFai(a, M, dir, F0, hh, gk, al)); }   // (M è nuovo a ogni fotogramma: l'ombra e il corpo usano le stesse gambe, calcolate una volta)
+  function gambaFai(a, M, dir, F0, hh, gk, al) {   // → { K, F } nelle misure del corpo
     var s = Math.sin(M.rt), c = Math.cos(M.rt), gi = Math.abs(s);
     function terra(wx, su) { var wy = M.h - 0.1 - su; return [(c * wx + s * wy) * dir, -s * wx + c * wy - 1.15]; }   // (un punto a terra, visto dal corpo girato)
     var H = [a * 0.155, -0.98], w = M.w, p = passo(M.f + (a > 0 ? 0 : 0.5)), lat = 1 - 0.62 * M.vr, x = p[0] * FALCATA * w;
@@ -282,7 +283,24 @@
   // ---------- LE MISURE DELLA TESTA ----------
   // K = quanto più grande della C del 30 dic: 1,056, cioè il 96% dell’1,1 online con la v854 (31 dic, il proprietario: «ridurre la grandezza delle facce del 4%»). Cresce dal MENTO in su: il mento resta dov'era, così non copre né il collo né il numero
   var MENTO = 1.886, ALTI = { "afro": 0.62, "cresta": 0.52, "ricci alti": 0.4, "dreadlocks raccolti": 0.62, "corti col ciuffo": 0.36, "ricci": 0.42, "lunghi ricci": 0.42, "mossi": 0.42, "spettinati": 0.28, "lunghi raccolti": 0.24 };
-  var C = window.SGCalciatoriC = { K: 1.056, testa: testaA, corpo: corpo, tagli: Object.keys(TAGLI),
+  function sagoma(x, o, dir, h) {
+    var M = o.mov, gk = o.ginocchia || 0, al = o.allunga || 0, kb = o.braccia || 0, capo = o.capo || 0, hh = Math.max(0, h - 0.05), gi = o.giu || 0, a, i;
+    function tubo(p, q, r0, r1) { var dx = q[0] - p[0], dy = q[1] - p[1], l = Math.sqrt(dx * dx + dy * dy) || 1e-6, nx = -dy / l, ny = dx / l; x.moveTo(p[0] + nx * r0, p[1] + ny * r0); x.lineTo(p[0] - nx * r0, p[1] - ny * r0); x.lineTo(q[0] - nx * r1, q[1] - ny * r1); x.lineTo(q[0] + nx * r1, q[1] + ny * r1); x.closePath(); }
+    x.beginPath();
+    for (i = 0; i < 2; i++) { a = i ? -1 : 1; var K, F;
+      if (M) { var g = gambaM(a, M, dir, null, hh, gk, al); K = g.K; F = g.F; } else { F = [a * 0.15 - a * (o.sw || 0), -0.1 - Math.max(0, -a * (o.sv || 0)) * 0.25 - hh * 0.5]; K = [(a * 0.15 + F[0]) / 2, (F[1] - 0.92) / 2]; }
+      tubo([a * 0.155, -1], K, 0.17, 0.12); tubo(K, F, 0.12, 0.09); tubo([F[0] - 0.12, F[1] + 0.04], [F[0] + 0.27, F[1] + 0.05], 0.07, 0.07);
+    }
+    var b = M && M.busto ? M.busto : 0, cb = Math.cos(b), sb = Math.sin(b), G = function (X, Y) { Y += 1.05; return [X * cb - Y * sb, X * sb + Y * cb - 1.05]; };   // (il busto piegato come il corpo)
+    tubo(G(0, -0.95), G(0, -1.78), 0.31, 0.36);
+    for (i = 0; i < 2; i++) { a = i ? -1 : 1; var S = [a * 0.33, -1.7], pz = Math.min(1, Math.max(kb * 1.5, o.ali || 0, al, o.pronto || 0, capo)), E, H = [a * (0.44 + 0.2 * kb), -(1.12 + 1.22 * kb)];
+      if (o.ali) H = [fra(H[0], a * 1.16, o.ali), fra(H[1], -1.8, o.ali)]; if (al) H = [fra(H[0], a * 0.4, al), fra(H[1], -2.88, al)]; if (o.pronto) H = [fra(H[0], a * 0.66, o.pronto), fra(H[1], -1.42, o.pronto)];
+      E = [(S[0] + H[0]) / 2 + a * 0.08, (S[1] + H[1]) / 2]; if (M) { var B = braccioM(a, M, S); E = [fra(B[0][0], E[0], pz), fra(B[0][1], E[1], pz)]; H = [fra(B[1][0], H[0], pz), fra(B[1][1], H[1], pz)]; }
+      S = G(S[0], S[1]); E = G(E[0], E[1]); H = G(H[0], H[1]); tubo(S, E, 0.13, 0.1); tubo(E, H, 0.1, 0.1);
+    }
+    var tf = o.guanti ? al : 0, T = G(0, C.y(tf)), r = C.r(tf) * 0.98; tubo(G(0, -1.7), T, 0.3, 0.34); x.moveTo(T[0] + r, T[1]); x.arc(T[0], T[1], r, 0, PI * 2);
+  }
+  var C = window.SGCalciatoriC = { sagoma: sagoma, K: 1.056, testa: testaA, corpo: corpo, tagli: Object.keys(TAGLI),
     r: function (tuffo) { return 0.46 * C.K * (1 - 0.1 * (tuffo || 0)); },   // il raggio
     y: function (tuffo) { return -(MENTO + 0.4738 * C.K - 0.13 * (tuffo || 0)); },   // il centro
     cima: function (taglio) { return MENTO + 0.46 * C.K * (2.2 + (ALTI[taglio] || 0.12)); } };   // il punto più alto dei capelli (lì sopra va il nome)
