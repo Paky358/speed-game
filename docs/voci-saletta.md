@@ -8,12 +8,14 @@ Progetto del 31 dic 2026 (chat «Voci d'ingresso», dal Cervello). **Stato: TEMP
 3. Toccando il PROPRIO gettone compare sopra «🔊 Ripeti voce»: si risente da tutti.
 4. Lo shop delle voci: alcune gratis, le altre con Speed Coins, mai soldi veri. Si riapre SOLO questo pezzo di shop: avatar, casa e il resto restano congelati.
 5. Si può registrare la propria voce, al massimo 3 secondi.
+6. (31 dic, dopo la prima proposta) «per le voci da mettere nello shop mettiamone una quindicina per iniziare, mischiate tra femminili e maschili, e poi la possibilità di registrarne una sempre pagando speed coins. E per ogni registrazione è un pagamento nuovo».
+   - Letta così dal Cervello, da far confermare a lui: si paga quando si CONFERMA, non a ogni tentativo. Prima si registra, si riascolta e si rifà gratis quante volte si vuole; il prezzo si vede sul tasto; se le Speed Coins non bastano il tasto dice quante ne mancano. La registrata nuova prende il posto di quella di prima. Le voci nostre comprate restano.
 
 Voci tutte nostre: mai voci di persone vere, mai audio di meme altrui, niente marchi. L'unica voce «vera» è quella che il giocatore registra da sé.
 
 ## Proposto, da confermare
 - **Dove**: Profilo (menu sotto) → riga «Voci d'ingresso», sotto il gettone. Due tocchi, il menu non cambia. Scorciatoia: in saletta, tocco sul mio gettone → «Ripeti voce» e «Cambia voce» (lo shop si apre come foglio SOPRA la saletta, non si esce dalla stanza). I colori restano sotto la fila come oggi.
-- **Prezzi** (si parte con 1.000 Speed Coins; stima dalle regole di `js/livelli.js`, coi 1.000 iniziali: 3.700 dopo 1 ora di gioco, 6.200 dopo 2, 10.450 dopo 4, 15.950 dopo 6):
+- **Prezzi** (si parte con 1.000 Speed Coins; stima dalle regole di `js/livelli.js`, senza trofei e vincendo una partita su 4: con partite da 15 minuti se ne guadagnano 1.750 in 3 partite, 3.850 in 6, 7.600 in 12, cioè in media circa 640 a partita):
 
 | Voce | Frase | Prezzo |
 |---|---|---|
@@ -24,12 +26,17 @@ Voci tutte nostre: mai voci di persone vere, mai audio di meme altrui, niente ma
 | Il telecronista | Colpo di scena! | 500 |
 | La stazione | Ci scusiamo per il ritardo. | 1.000 |
 | In pescheria | Pesce frescooo! | 1.000 |
+| La vicina | Abbassate il volumeee! | 1.000 |
 | L'applauso | applauso e fischio | 1.500 |
+| Il professore | Silenzio… oggi interrogo! | 1.500 |
 | La strega | Adesso piangete… (risata) | 2.000 |
+| Il maggiordomo | È arrivata Sua Eccellenza! | 2.000 |
 | Ancora tu | Nooo! Ancora tu?! | 2.500 |
 | Il tenore | Sono quiii! (cantato) | 3.000 |
 | La tromba | tromba regale che si affloscia | 4.000 |
-| **La tua voce** | registrata, fino a 3 secondi | 10.000 (una volta sola: rifarla dopo è gratis) |
+| **La tua voce** | registrata, fino a 3 secondi | 5.000 a ogni registrazione confermata |
+
+  Perché 5.000: sono circa 8 partite da 15 minuti, una bella serata. È la cosa più cara dello shop, ma si può ricomprare; a 10.000 quasi nessuno la rifarebbe.
 
 - **Di partenza** nessuno sceglie niente: vale «Lo stadio», così la funzione si sente da subito. Nello shop c'è anche «Nessuna voce».
 - **Una volta per serata a testa**: la voce parte entrando nella Sala della serata (o nella stanza, se si entra da un link di stanza). NON riparte a ogni cambio di gioco, Rivincita, ricarica o rientro.
@@ -50,7 +57,7 @@ Voci tutte nostre: mai voci di persone vere, mai audio di meme altrui, niente ma
 - **Viaggio**: una volta sola per saletta, poi gli altri la tengono per impronta e «Ripeti voce» manda solo il nome. Le nostre stanze portano già messaggi fino a circa 60 KB; con la rete debole una registrata può arrivare un po' dopo: se non arriva in tempo la coda va avanti.
 - **Dove si salva**: una stringa sola nel profilo su Firebase (`profili/{uid}`, documento da 1 MB al massimo, niente liste) più una copia sul telefono. Le regole di Firebase di oggi bastano (ognuno legge e scrive solo il suo profilo). Il profilo pesa circa 30 KB in più a ogni lettura.
 - **Ospite senza profilo**: solo le 3 gratis. Per comprare o registrare: «Salva il tuo profilo», con le voci ancora ascoltabili.
-- **Microfono**: il permesso si chiede solo al tocco su «Registra». Se è negato o manca (succede spesso nei browser dentro TikTok e Instagram): scritta chiara con cosa fare, nessun acquisto perso (si paga solo quando si usa la voce). Il microfono si spegne subito dopo.
+- **Microfono**: il permesso si chiede solo al tocco su «Registra». Se è negato o manca (succede spesso nei browser dentro TikTok e Instagram): scritta chiara con cosa fare, nessun acquisto perso (si paga solo confermando la voce già registrata). Il microfono si spegne subito dopo.
 - **Privacy, detto chiaro**: la registrata passa dal ponte pubblico che usano le nostre stanze; chi conosce il codice della stanza potrebbe ascoltarla. Prima di pubblicare va aggiunta una riga in `privacy.html` e sotto il tasto «Usa questa voce».
 - Un amico può registrare parolacce o la voce di un altro: non c'è filtro. Per questo niente registrate con gli sconosciuti, e l'interruttore qui sotto.
 
@@ -62,7 +69,7 @@ Voci tutte nostre: mai voci di persone vere, mai audio di meme altrui, niente ma
 ## Da costruire (TEMPO 2)
 Un file nuovo `js/cuore/voci.js` con un interruttore unico `VOCI`; i soli agganci nei file comuni: `js/cuore/rete.js` (entrata e messaggi), `js/cuore/saletta-fila.js` (`toccoGettone`) e la saletta di prima, `js/cuore/profilo.js` (la riga), `js/net.js` (`effimero`), `js/nube.js` (comprate, scelta, registrata), `privacy.html`. Lanterne non si tocca.
 
-**Prove**: due che entrano insieme (stesso ordine su tutti, mai due voci insieme); ripeti e freno; ospite senza profilo; chi arriva tardi e chi rientra; cambio di chi ospita; cambio gioco; microfono negato; oltre 3 secondi; interruttore spento; app vecchia insieme alla nuova. **Dal PC non si possono provare**: il suono a orecchio, i telefoni veri, l'iPhone.
+**Prove**: registrazione (prova gratis, prezzo alla conferma, Speed Coins che non bastano, doppio tocco su «Usa questa voce» = un pagamento solo, pagamento e voce salvati insieme o niente); due che entrano insieme (stesso ordine su tutti, mai due voci insieme); ripeti e freno; ospite senza profilo; chi arriva tardi e chi rientra; cambio di chi ospita; cambio gioco; microfono negato; oltre 3 secondi; interruttore spento; app vecchia insieme alla nuova. **Dal PC non si possono provare**: il suono a orecchio, i telefoni veri, l'iPhone.
 
-## Le 12 voci
-In `D:/SG-voci/pronte/` (originali in `originali/`, lavorazione in `strumenti/fai.js`): mono, da 1,4 a 2,0 secondi, 14-21 KB, forza pareggiata. Fatte con ElevenLabs (31 dic 2026, circa 1.045 crediti); parole ricontrollate con la trascrizione automatica, NON ascoltate da nessuno. Foglio delle schermate: `D:/SG-voci/foglio-voci-saletta.png`.
+## Le 15 voci
+In `D:/SG-voci/pronte/` (originali in `originali/`, lavorazione in `strumenti/fai.js`): mono, da 1,4 a 2,0 secondi, 14-21 KB, forza pareggiata. 6 maschili (stadio, telecronista, pescheria, professore, maggiordomo, tenore), 6 femminili (nonna, capo, stazione, vicina, strega, ancora tu) e 3 a parte (robot, applauso, tromba). Fatte con ElevenLabs (31 dic 2026, circa 1.255 crediti); parole ricontrollate con la trascrizione automatica, NON ascoltate da nessuno. Foglio delle schermate: `D:/SG-voci/foglio-voci-saletta.png`.
