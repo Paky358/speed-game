@@ -1690,7 +1690,7 @@ body.sg-riposo .om-tutto, body.sg-riposo .om-occhi, body.sg-riposo .om-faro, bod
 /* =========================================================
    📊 LE STATISTICHE (core.js, schermataStatistiche): il tasto nel profilo e i riquadri di ogni gioco
    ========================================================= */
-.st-tasto{ display:flex; align-items:center; gap:12px; width:100%; margin-top:14px; padding:12px 14px; border:0; border-radius:16px; background:var(--carta); box-shadow:var(--ombra); color:inherit; font:inherit; text-align:left; cursor:pointer; }
+.st-tasto{ display:flex; align-items:center; gap:12px; width:100%; margin-top:14px; padding:12px 14px; border:0; border-radius:16px; background:var(--carta); box-shadow:var(--ombra); color:inherit; font:inherit; text-align:left; text-decoration:none; cursor:pointer; }
 .st-tasto:active{ transform:scale(.98); }
 .st-tasto-ico{ flex:none; font-size:1.7rem; }
 .st-tasto-testo{ flex:1; display:flex; flex-direction:column; gap:2px; min-width:0; }

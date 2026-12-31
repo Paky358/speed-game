@@ -6463,8 +6463,8 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   function h01(s) { return hashNome(s) / 4294967296; }
   function chiaveEv(P, e, sale) { return P.c + "|" + P.f + "|" + e.m + "|" + (e.chi || "") + "|" + (e.ass || "") + "|" + sale; }   // (MAI il tipo: gol, occasione e gol annullato uguali)
   // 🎬 LE DIECI AZIONI NUOVE E I DIFENSORI CHE CHIUDONO SUL TIRO (31 dic 2026). AZIONI_NUOVE: "nessuno" · "proprietario" = solo IL PAPPONE sullo stesso telefono
-  // · "tutti". Si accende per tutti SOLO col suo sì. Lo decide chi calcola la giornata e resta scritto nella giornata (P.nuove): online tutti vedono la stessa cosa
-  var AZIONI_NUOVE = "proprietario", AZ_NUOVE_ORA = false;
+  // · "tutti". Accese per tutti dal 31 dic 2026 (il proprietario, dopo averle provate: «accendi le azioni nuove per tutti quanti»). Lo decide chi calcola la giornata e resta scritto nella giornata (P.nuove): online tutti vedono la stessa cosa
+  var AZIONI_NUOVE = "tutti", AZ_NUOVE_ORA = AZIONI_NUOVE === "tutti";
   function azioniNuovePer(t, online) {
     if (window.__AZIONI_NUOVE != null) return !!window.__AZIONI_NUOVE;
     return AZIONI_NUOVE === "tutti" || (AZIONI_NUOVE === "proprietario" && !online && proprietario(t));

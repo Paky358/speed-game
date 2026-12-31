@@ -43,6 +43,20 @@
     scriviL(K_PROFILI, lista); scriviL(K_ATTIVO, p.id);
   }
 
+  // 🗂 (31 dic 2026) IL PIANO DEI VIDEO, solo per IL PAPPONE: la sua pagina PRIVATA fuori dall'app (la apre solo il suo account di Claude: per
+  // chiunque altro l'indirizzo non si apre). Se un giorno la pagina cambia casa, si cambia SOLO questa riga. Vuoto = niente voce e niente #piano
+  var PIANO_VIDEO = "https://claude.ai/artifact/HXAUyF3tJFqfWfmVFH3xmA";
+  // revelhouse.it/#piano: aspetta di sapere chi è entrato, poi porta lì solo lui (nella stessa scheda: una scheda nuova senza un tocco il
+  // browser la blocca); per tutti gli altri è la prima schermata di sempre
+  function pianoDaSolo() {
+    var t0 = Date.now(), url = PIANO_VIDEO; if (!url || !/^#piano$/i.test(location.hash)) return;
+    (function guarda() {
+      try { if (eProprietario() && document.querySelector(".home")) return window.__pianoVai ? window.__pianoVai(url) : location.replace(url); } catch (e) {}   // (__pianoVai: le prove)
+      if (Date.now() - t0 < 30000) setTimeout(guarda, 300);
+    })();
+  }
+  pianoDaSolo();
+
   function schermataCaricamento() {
     var s = schermata({ icona: "⚡", titolo: "Revel House", sotto: "Un attimo…" });
     s._contenuto.appendChild(el("p", { class: "modulo-nota", style: "text-align:center", text: "Sto caricando il tuo profilo…" }));
@@ -172,6 +186,12 @@
       if (eProprietario() && cuore.numeriAcceso && cuore.numeriAcceso()) sp._contenuto.appendChild(el("button", { class: "st-tasto st-numeri", onclick: function () { cuore.schermataNumeri(function () { schermataAccessoCloud(dopo); }); } }, [
         el("span", { class: "st-tasto-ico", text: "📊" }),
         el("span", { class: "st-tasto-testo" }, [ el("b", { text: "Numeri" }), el("small", { text: "Chi arriva, chi torna e chi gioca: oggi, 7 e 28 giorni" }) ]),
+        el("span", { class: "st-tasto-va", text: "›" })
+      ]));
+      // 🗂 (31 dic 2026) solo il proprietario: il calendario dei video da pubblicare, in una scheda nuova (PIANO_VIDEO)
+      if (eProprietario() && PIANO_VIDEO) sp._contenuto.appendChild(el("a", { class: "st-tasto st-piano", href: PIANO_VIDEO, target: "_blank", rel: "noopener noreferrer" }, [
+        el("span", { class: "st-tasto-ico" }, [ el("span", { class: "emo", "data-e": "📅", "aria-hidden": "true", text: "📅" }) ]),
+        el("span", { class: "st-tasto-testo" }, [ el("b", { text: "Piano dei video" }), el("small", { text: "I video da pubblicare, giorno per giorno" }) ]),
         el("span", { class: "st-tasto-va", text: "›" })
       ]));
       // 🎨 (16 nov 2026) solo il proprietario: le facce di TUTTI i calciatori della Mini Asta, oggi e tutte le stagioni (l'editor sta nel gioco: si scarica)
