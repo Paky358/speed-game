@@ -227,7 +227,7 @@ Il proprietario: «una persona da telefono entra e tira i dadi da telefono, senz
 
 ### Le immagini di tutte le caselle (31 dic 2026, notte)
 - Il proprietario: «servono anche le immagini di tutte le caselle fatte con Gemini». Fatte le 25 che mancavano (24 sfide e l'arrivo) nello stesso stile delle 7 del 30 dic: ora tutte e 31 le sfide e l'arrivo hanno la loro. Foto di amici, calciatori e personaggi non ci sono più sul polpo: al loro posto un simbolo della sfida.
-- Il foglio è `carte/tabellone/caselle3.webp` (5 per fila, 7 file, 256 punti l'una, ordine = `DISEGNI`). Soggetti in `D:/SG-tabellone-prove/capodanno/giro8/soggetti.md`, originali in `giro8/immagini/`, montaggio `giro8/monta8.js` (per cambiarne una: si sostituisce l'originale, si rimonta con un NOME DI FILE NUOVO).
+- Il foglio è `carte/tabellone/caselle4.webp` (dal 31 dic mattina: Tell rifatta col bicchiere e le palline) (5 per fila, 7 file, 256 punti l'una, ordine = `DISEGNI`). Soggetti in `D:/SG-tabellone-prove/capodanno/giro8/soggetti.md`, originali in `giro8/immagini/`, montaggio `giro8/monta8.js` (per cambiarne una: si sostituisce l'originale, si rimonta con un NOME DI FILE NUOVO).
 - Le quattro partenze «VIA» non hanno immagine: lì stanno le pedine.
 - Fatte con Gemini dal Chrome del proprietario, «Neon» col ragionamento «Alta», una dopo l'altra nella stessa conversazione, con Tell e Daltony allegate come modello: da 1 a 5 minuti l'una, tutte buone al primo tentativo.
 - La lista «cosa c'è davanti»: «Mimmedesimo» era tagliato, ora ci sta.
@@ -240,3 +240,25 @@ Il proprietario, provandolo dal computer («devo dire ottimo lavoro»): «sulla 
 - **Gli shottini a destra** c'erano già, ma il 🥃 di Windows 11 sembra una cornice con una foto: ora il bicchierino è disegnato (`bicchierino()`), anche nella classifica finale. Niente è stato ingrandito.
 - **Chi beve lo segna il gioco dove lo sa** (`noto()`): Casa, Re te gui, Voto segreto, Democrazia. Il tasto resta; se nessuno lo tocca, li segna «Avanti» (una volta sola; se qualcuno ha già toccato un nome lì dentro, il gioco non aggiunge niente). Dove non può saperlo (La Talpa, O'paccr, gare di sguardi, Fantastici 4…) si tocca il nome sul telefono come prima.
 - Prova tb33 (dieci giocatori, i due modi, pari, correzione, annulla, telefono e computer ricaricati coi nomi scelti, doppia, sfide note); tb32 controlla la lista a ogni passo e passa dalla Carta bassa nei due modi. Foto: `giro8/foto9.js`.
+
+### Quattro sfide rifatte dopo la sua prova (31 dic 2026, mattina)
+**✊ Bim-Bum-Bamba.** Il proprietario: «vorrei che l'app ti chieda: sorteggio io i 3 nomi oppure li scegli tu, e poi sempre da telefono che si sceglie chi deve bere». (Un sorteggio non c'era: si toccavano i tre nomi a mano.)
+- «🎲 Sorteggio io i 3 nomi» (mai chi è di turno, tre diversi, escono uno alla volta) o «👉 Li scegliete voi» (fino a 3, un altro tocco toglie, si conferma). In meno di quattro il numero scende da solo.
+- Poi a ogni mano si tocca chi ha perso, col «−» per correggere, e si conferma in basso («✅ Bevono Leo ×1, Giulia ×2»), come nella Carta bassa. «Annulla l'ultimo» fa ritoccare i nomi. Resta «Si rifiuta: beve 3».
+- Campo `sorteggio: true` nel mazzo. **7 e mezzo** è dello stesso tipo ma NON cambiato: aspetta la sua risposta.
+
+**🥤 Guglielmo Tell.** Il proprietario: «La ruota sceglie un amico che si mette il bicchiere in testa e tu con delle palline devi cercare di lanciargli la pallina per fargli cadere il bicchiere dalla testa. La cosa divertente sarà che appunto non prenderà mai il bicchiere e lancerà solamente le palline dietro la nuca della persona.»
+- Tre palline (non più tappi): il bicchiere cade = beve l'amico, resta su = bevi tu, 1 shottino a lancio (numeri nostri, da confermare). Immagine nuova di Gemini: la nuca, il bicchiere rosso in testa e tre palline (prima la mela con la freccia).
+
+**🗳️ Democrazia e 🤫 Voto segreto.** Il proprietario: «fai uscire a turno cosa hanno scritto le persone e ovviamente cerca di non segnarli tu a mano questi shottini».
+- A «Svela i voti» esce un voto alla volta, in ordine a caso deciso dal computer (1,3-1,6 secondi l'uno, l'ultimo un po' di più), grande sulla TV e uguale sul telefono. Fino all'ultimo niente conti, niente colori, niente «Avanti», e i nomi non ancora usciti non sono nemmeno nella pagina. Poi chi beve e i due gruppi, con gli shottini GIÀ segnati.
+- In Democrazia escono nome e risposta; nel Voto segreto solo il nome votato («Un voto per Marco»): chi l'ha scritto resta segreto.
+- Pareggio: bevono tutti (come prima). Tutti uguali: non beve nessuno. Chi salta non conta. Nel Voto segreto, a pari voti bevono tutti i più votati.
+
+**🔫 Roulette Russa.** Il proprietario: «Hai 6 colpi e possono capitarti 6 colpi che colpiscono te, 6 colpi che colpiscono gli altri […] tre colpi li devi sparare per forza. Dal terzo puoi fermarti e dire stop, oppure sparare il quarto, sparare il quinto e sparare il sesto»; «il primo colpo può colpire te al 10%, il secondo al 20%, il terzo al 25%, arrivando al sesto colpo che deve essere un 50 e 50»; «per la scelta di chi beve, vogliamo fare che lo sceglie stesso il gioco? […] Il gioco esce sul computer, chi viene colpito.»
+- Ogni colpo fa bere 1 shottino a chi spara o a un amico a caso (lo stesso può uscire anche due volte di fila). Rischio di chi spara: 10, 20, 25, 30, 40, 50 su cento (il 30 e il 40 li ha messi il Cervello). Le percentuali non si mostrano.
+- «Avanti» compare solo a sfida finita (Stop o sesto colpo). Se nessuno tocca: il primo colpo parte da solo dopo 2 minuti, gli altri dopo 1; dal quarto in poi è Stop.
+- Mentre il tamburo gira la schermata è identica in ogni esito; il nome si segna e si legge solo da fermo.
+- La roulette di prima è nel codice, spenta: `ROULETTE_NUOVA = false` la rimette (testo compreso, `testoPrima` nel mazzo).
+
+Prova tb34 (tutte e quattro, coi casi limite, la roulette lasciata sola e il rischio misurato su 24.000 colpi). Foto: `giro8/foto10.js`. tb27 prova Tell e la roulette vecchia.

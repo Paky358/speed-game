@@ -236,10 +236,10 @@
     await apri(52); await clic(/Pesca la parola/, "paianty"); if (!P.document.querySelector(".tabellone-segreto")) no("paianty: manca «tieni premuto»"); await avanti();
     await apri(42);
     for (var v = 0; v < 3; v++) { await clic(/^Sono /, "voto"); var nb = P.document.querySelectorAll(".tabellone-carta .tabellone-nb"); nb[1].click(); await W.dorme(150); }
-    await clic(/Svela i voti/, "voto"); var bv = [].find.call(P.document.querySelectorAll(".tabellone-p"), function (x) { return /Beve Giulia/.test(x.textContent); }); if (!bv) no("voto: il più votato non è nel tasto pronto"); await avanti();
+    await clic(/Svela i voti/, "voto"); if (!await W.aspetta(function () { return X.S(P).cas.d.svf; }, 9000)) no("voto: non finisce di svelare"); if (!/Beve Giulia/.test(await X.cartaTx(P))) no("voto: non dice chi beve"); await avanti();
     await apri(27); await clic(/A caso/, "democrazia");
     for (var d = 0; d < 3; d++) { await clic(/^Sono /, "democrazia"); var op = [].filter.call(P.document.querySelectorAll(".tabellone-carta .tabellone-riga-t .tabellone-tasto"), function (x) { return !/Svela/.test(x.textContent); }); op[d === 0 ? 1 : 0].click(); await W.dorme(150); }
-    await clic(/Svela i voti/, "democrazia"); if (!/Minoranza/.test((await X.cartaTx(P)))) no("democrazia: manca la minoranza"); await avanti();
+    await clic(/Svela i voti/, "democrazia"); if (!await W.aspetta(function () { return X.S(P).cas.d.svf; }, 9000)) no("democrazia: non finisce di svelare"); if (!/Minoranza/.test((await X.cartaTx(P)))) no("democrazia: manca la minoranza"); await avanti();
     await apri(5); await clic(/ruota degli shottini/, "ruota"); await clic(/ruota dei nomi/, "ruota"); if (!await W.aspetta(function () { return X.S(P).cas.d.esito; }, 9000)) no("la ruota non segna da sola chi beve"); await avanti();
     await apri(6); var p0 = X.S(P).players[X.S(P).turno].pos; await clic(/Tira di nuovo/, "stonks");
     if (!await W.aspetta(function () { return X.S(P).fase === "casella" && X.S(P).cas.n !== 6; }, 8000)) no("stonks: la pedina non arriva");
@@ -492,7 +492,7 @@
     [].find.call(P.document.querySelectorAll(".tabellone-carta .tabellone-nb"), function (x) { return /Marco/.test(x.textContent); }).click(); await W.dorme(200);
     W.clicca(P, /^Salta Marco/, ".tabellone-carta button"); await W.dorme(200);
     W.clicca(P, /Svela i voti/, ".tabellone-carta button"); await W.dorme(200);
-    if (![].some.call(P.document.querySelectorAll(".tabellone-p"), function (x) { return /Beve Marco/.test(x.textContent); })) no("il voto misto non fa bere Marco");
+    if (!await W.aspetta(function () { return X.S(P).cas.d.svf; }, 9000)) no("i voti non finiscono di uscire"); if (!/Beve Marco/.test(await X.cartaTx(P))) no("il voto misto non fa bere Marco");
     await avanti();
     // Giulia su Paianty: la parola solo sul suo telefono
     S = X.S(P); S.turno = 1; A.vai(12); await W.dorme(300);
@@ -1013,7 +1013,7 @@
     // il voto segreto, col telefono che passa; sulla TV non si legge mai chi è stato votato
     A.vai("voto"); await W.dorme(500); tv("il voto");
     for (var i = 0; i < 10; i++) { await R.tocca(/^Sono .*voto/); sc("il voto"); var b = [].filter.call(G.document.querySelectorAll(".tabellone-t-nome"), function (x) { return /Marco/.test(x.textContent); })[0]; if (!b) no("non si vota dal telecomando («" + T(G).slice(0, 160) + "»)"); b.click(); var q = i + 1; if (!await W.aspetta(function () { return Object.keys(S.cas.d.voti || {}).length === q; }, 6000)) no("il voto " + q + " non arriva"); await W.dorme(150); }
-    await R.tocca(/Svela i voti/); await R.tocca(/Beve Marco/); if (S.players[3].shot !== 3) ko.push("il più votato non beve"); tv("i voti svelati"); await R.tocca(/^Avanti/);
+    await R.tocca(/Svela i voti/); if (!await W.aspetta(function () { return S.cas.d.svf; }, 40000)) no("i voti non finiscono di uscire"); if (S.players[3].shot !== 3) ko.push("il più votato non beve"); tv("i voti svelati"); await R.tocca(/^Avanti/);
     // il nomignolo scritto dal telefono
     A.vai("nomignolo"); await W.dorme(300); await R.tocca(/Gira la ruota/); await R.tocca(/scrivi il nomignolo/, 15000); G.document.querySelector(".tabellone-t-foglio .tabellone-campo").value = "Il Vichingo"; await R.tocca(/Fatto/);
     if (!await W.aspetta(function () { return S.cas.d.nomignolo === "Il Vichingo"; }, 5000)) ko.push("il nomignolo dal telefono non arriva"); tv("il nomignolo"); await R.tocca(/^Avanti/);
@@ -1053,7 +1053,7 @@
         var c = S.cas; if (!c) continue; if (c.kk !== kk) { kk = c.kk; n = 0; cas[c.k] = (cas[c.k] || 0) + 1; await W.dorme(250); }
         var f = R.fuori(c.k); if (f) scorre[c.k] = f; var tt = X.tastiTv(P); if (tt.length) tv[c.k] = tt[0];
         var co = P.document.querySelector(".tabellone-c-corpo"); if (co && !co.querySelector(".tabellone-rg") && co.scrollHeight - co.clientHeight > 3) taglia[c.k] = co.scrollHeight - co.clientHeight;
-        var l = R.tasti().filter(function (b) { return !/Avanti|Annulla|rime|Salta|Un'altra parola|▶ La sfida|Fine partita|scrivi il nomignolo|✅ Bev/.test(b.textContent); }), av = R.trova(/Avanti|▶ La sfida|Fine partita|✅ Bev/);
+        var l = R.tasti().filter(function (b) { return !/Avanti|Annulla|rime|Salta|Un'altra parola|▶ La sfida|Fine partita|scrivi il nomignolo|✅/.test(b.textContent); }), av = R.trova(/Avanti|▶ La sfida|Fine partita|✅/);
         if (l.length && (n < (c.k === "voto" || c.k === "democrazia" ? 3 * z[1] : 7) || !av)) { n++; l[Math.floor(Math.random() * Math.min(l.length, 6))].click(); fermo = 0; await W.dorme(120); }
         else if (av) { av.click(); fermo = 0; await W.dorme(120); }
       }
@@ -1132,10 +1132,55 @@
     A.vai("casa"); pr = conti(); await W.dorme(300); await R.tocca(/^🏠 Bevono tutti/); await R.tocca(/^Avanti/); await W.dorme(300); vedi("casa toccata", "1,1,1,1,1,1,1,1,1,1");
     A.vai("casa"); pr = conti(); await W.dorme(300); await R.tocca(/^🏠 Bevono tutti/); await R.tocca(/Annulla/); await R.tocca(/^Avanti/); await W.dorme(300); vedi("casa annullata", "0,0,0,0,0,0,0,0,0,0");
     var tu = S.turno; A.vai("retegui"); pr = conti(); await W.dorme(300); await R.tocca(/^Avanti/); await W.dorme(300); vedi("retegui", S.players.map(function (p, i) { return i === tu ? 4 : 0; }).join());
-    A.vai("voto"); pr = conti(); await W.dorme(200); S.players.forEach(function (p, i) { A.fai({ t: "vota", da: p.id, per: S.players[i % 2 ? 3 : 5].id }); }); await R.tocca(/Svela/); await W.dorme(300); vedi("voto prima", "0,0,0,0,0,0,0,0,0,0"); await R.tocca(/^Avanti/); await W.dorme(300); vedi("voto a pari", "0,0,0,1,0,1,0,0,0,0");
-    A.vai("democrazia"); pr = conti(); await W.dorme(200); A.fai({ t: "tema", i: 0 }); S.players.forEach(function (p, i) { A.fai({ t: "vota", da: p.id, per: i < 3 ? 1 : 2 }); }); await R.tocca(/Svela/); await R.tocca(/^Avanti/); await W.dorme(300); vedi("democrazia", "1,1,1,0,0,0,0,0,0,0");
+    A.vai("voto"); pr = conti(); await W.dorme(200); S.players.forEach(function (p, i) { A.fai({ t: "vota", da: p.id, per: S.players[i % 2 ? 3 : 5].id }); }); await R.tocca(/Svela/); await W.dorme(300); vedi("voto prima", "0,0,0,0,0,0,0,0,0,0"); await R.tocca(/^Avanti/, 40000); await W.dorme(300); vedi("voto a pari", "0,0,0,1,0,1,0,0,0,0");
+    A.vai("democrazia"); pr = conti(); await W.dorme(200); A.fai({ t: "tema", i: 0 }); S.players.forEach(function (p, i) { A.fai({ t: "vota", da: p.id, per: i < 3 ? 1 : 2 }); }); await R.tocca(/Svela/); await R.tocca(/^Avanti/, 40000); await W.dorme(300); vedi("democrazia", "1,1,1,0,0,0,0,0,0,0");
     errori(); if (ko.length) no(ko.filter(function (x, i) { return ko.indexOf(x) === i; }).slice(0, 10).join(" · "));
     return "computer e mazzo vero dal telefono, pari, correzione, annulla, due ricariche, doppia, sfide note: conti giusti";
+  } });
+
+  // tb34 (31 dic 2026): Bim-Bum-Bamba (sorteggio, scelti, correzione, ricarica), i voti svelati uno alla volta (niente prima dell'ultimo, pari, tutti
+  // d'accordo, chi salta, in due), la Roulette a sei colpi (obbligo, Stop, sei, da sola, rischio giusto, niente spoiler)
+  COPIONE.aggiungi("tb34", { nome: NOME + ": Bim-Bum-Bamba, voti svelati e Roulette a sei colpi", fai: async function () {
+    var Z = await X.collega(10, [390, 844], [1366, 768]), P = Z.P, R = Z.R, A = P.__tabellone, S = X.S(P), ko = [], pr;
+    function conti() { return S.players.map(function (p) { return p.shot; }); }
+    function vedi(che, attesi) { X.contiGiusti(P, ko); var ora = conti().map(function (x, i) { return x - pr[i]; }).join(); if (ora !== attesi) ko.push(che + ": " + ora + " invece di " + attesi); }
+    function N(i) { return new RegExp("^" + S.players[i].nome); }
+    function carta() { return P.document.querySelector(".tabellone-carta"); }
+    function apri(k) { S.fase = "tira"; S.turno = 0; A.vai(k); pr = conti(); return W.dorme(300); }
+    var ix = function (id) { return S.players.findIndex(function (p) { return p.id === id; }); }, Zero = "0,0,0,0,0,0,0,0,0,0";
+    // 1. sorteggio: tre nomi diversi, mai chi è di turno; i nomi non sono nella pagina prima di uscire; intanto non si va avanti
+    for (var g = 0; g < 3; g++) {
+      await apri("bimbum"); await R.tocca(/Sorteggio io/); await W.dorme(150); var av = S.cas.d.avv;
+      if (av.length !== 3 || av.indexOf(S.players[0].id) >= 0 || new Set(av).size !== 3) ko.push("sorteggio: " + av); if (!S.cas.d.sorteF && carta().textContent.indexOf(S.players[ix(av[2])].nome) >= 0) ko.push("il terzo nome si legge prima"); if (R.trova(/^Avanti/)) ko.push("avanti durante il sorteggio");
+      if (!await W.aspetta(function () { return S.cas.d.sorteF; }, 9000)) no("il sorteggio non finisce");
+    }
+    await R.tocca(N(ix(av[0]))); await R.tocca(N(ix(av[0]))); await R.tocca(N(ix(av[1]))); await R.tocca(N(0)); await W.dorme(200); vedi("prima della conferma", Zero);
+    [].filter.call(Z.G.document.querySelectorAll(".tabellone-t-meno"), function (b) { return N(ix(av[1])).test(b.parentNode.textContent); })[0].click(); await W.dorme(300);
+    var att = S.players.map(function (p, i) { return i === 0 ? 1 : p.id === av[0] ? 2 : 0; }).join(); await R.tocca(/✅ Bevono/); await W.dorme(200); vedi("bim confermato", att);
+    await R.tocca(/Annulla/); await W.dorme(300); vedi("bim annullato", Zero); if (!R.trova(/✅ Bevono/)) ko.push("dopo Annulla non si ritoccano i nomi"); await R.tocca(/✅ Bevono/); await R.tocca(/^Avanti/); await W.dorme(200); vedi("bim finito", att);
+    // scelti: fino a tre, si toglie, uno in più non entra; rifiuto; senza toccare si va avanti
+    await apri("bimbum"); await R.tocca(/scegliete voi/); for (g = 1; g < 6; g++) await R.tocca(N(g)); await R.tocca(N(1)); await R.tocca(N(5)); await W.dorme(200); if (S.cas.d.sel.map(ix).join() !== "2,3,5") ko.push("scelti: " + S.cas.d.sel.map(ix)); await R.tocca(/✅ Contro/); await W.dorme(200); if (R.trova(N(7))) ko.push("si tocca chi non gioca"); await R.tocca(N(3)); await R.tocca(/✅ Beve/); await R.tocca(/^Avanti/); await W.dorme(200); vedi("bim scelti", "0,0,0,1,0,0,0,0,0,0");
+    await apri("bimbum"); await R.tocca(/Si rifiuta/); await R.tocca(/^Avanti/); await W.dorme(200); vedi("rifiuto", "3,0,0,0,0,0,0,0,0,0"); await apri("bimbum"); await R.tocca(/^Avanti/); if (S.fase !== "tira") ko.push("bim senza scegliere non va avanti");
+    // 2. voti: conti e nomi solo alla fine; mai nella pagina prima
+    async function voti(k, v, attesi, dice) {
+      await apri(k); if (k === "democrazia") { A.fai({ t: "tema", i: 0 }); pr = conti(); } S.players.forEach(function (p, i) { A.fai({ t: "vota", da: p.id, per: v[i] == null ? null : k === "voto" ? S.players[v[i]].id : v[i] }); }); await W.dorme(200); await R.tocca(/Svela|Chiudi il voto/);
+      var max = 0; while (!S.cas.d.svf) { var cl = carta().cloneNode(true); [].forEach.call(cl.querySelectorAll(".tabellone-c-testo, .tabellone-regola-v"), function (x) { x.remove(); }); var tx = cl.textContent, su = carta().querySelectorAll(".tabellone-sv-p.su").length, pieni = [].filter.call(carta().querySelectorAll(".tabellone-sv-p"), function (x) { return x.textContent; }).length; if (/Bev|inoranza|aggioranza|\d voti/.test(tx) && carta().querySelector(".tabellone-sv")) ko.push(k + ": spoiler «" + tx.slice(-120) + "»"); if (pieni !== su) ko.push(k + ": nomi nascosti nella pagina"); if (su > max + 1) ko.push(k + ": due insieme"); max = Math.max(max, su); if (R.trova(/^Avanti/)) ko.push(k + ": avanti durante lo svelamento"); if (conti().join() !== pr.join()) ko.push(k + ": shottini prima della fine"); await W.dorme(60); if (S.cas.d.svf) break; }
+      await W.dorme(300); var n = v.filter(function (x) { return x != null; }).length; if (max !== n) ko.push(k + ": usciti " + max + " su " + n); vedi(k + " " + v, attesi); if (!dice.test(carta().textContent)) ko.push(k + ": non dice " + dice); await R.tocca(/^Avanti/); await W.dorme(200); vedi(k + " dopo Avanti", attesi);
+    }
+    await voti("democrazia", [1, 1, 2, 2, 2, 2, null, 1, 2, 2], "1,1,0,0,0,0,0,1,0,0", /inoranza/); await voti("democrazia", [1, 1, 1, 2, 2, 2, null, null, null, null], "1,1,1,1,1,1,1,1,1,1", /Pareggio/); await voti("democrazia", [1, 1, 1, 1, null, null, null, null, null, null], Zero, /non beve nessuno/);
+    await voti("voto", [3, 3, 5, 5, 3, 1, 5, 2, null, 0], "0,0,0,1,0,1,0,0,0,0", /Bevono/); 
+    // 3. roulette: mentre gira la pagina è identica; tre per forza, poi Stop; al sesto finisce; ogni colpo uno shottino a testa di chi è uscito
+    async function spara(chi) { await R.tocca(/🔫/); if (chi != null) S.cas.d.r6.chi = S.players[chi].id; await W.dorme(200); var f = carta().textContent.replace(/\d+/g, "#"), q = S.cas.d.r6.dati.length; if (R.tasti().some(function (b) { return !/Annulla/.test(b.textContent); })) ko.push("tasti mentre gira"); A.fai({ t: "avanti" }); if (S.fase !== "casella") no("si scappa mentre gira"); if (!await W.aspetta(function () { return S.cas.d.r6.dati.length > q; }, 9000)) no("il tamburo non si ferma"); await W.dorme(150); return f; }
+    await apri("roulette"); if (R.trova(/^Avanti/)) ko.push("si salta la roulette"); var f1 = await spara(0); if (R.trova(/Stop|^Avanti/)) ko.push("ci si ferma prima del terzo"); A.fai({ t: "colpo6Stop" }); if (S.cas.d.r6.fine) ko.push("Stop prima del terzo"); vedi("colpo 1", "1,0,0,0,0,0,0,0,0,0");
+    await apri("roulette"); var f2 = await spara(4); if (f1 !== f2) ko.push("spoiler: " + f1 + " / " + f2); await spara(4); await spara(2); vedi("tre colpi", "0,0,1,0,2,0,0,0,0,0"); if (!R.trova(/Sparo ancora/)) ko.push("manca «Sparo ancora»"); if (R.trova(/^Avanti/)) ko.push("avanti senza decidere"); await R.tocca(/Stop/); await R.tocca(/^Avanti/); await W.dorme(200); vedi("fermo al terzo", "0,0,1,0,2,0,0,0,0,0");
+    await apri("roulette"); for (g = 0; g < 6; g++) await spara(g); if (R.trova(/🔫|Stop/)) ko.push("si spara il settimo"); vedi("sei colpi", "1,1,1,1,1,1,0,0,0,0"); await R.tocca(/^Avanti/); if (S.fase !== "tira") ko.push("dopo sei non si va avanti");
+    // da sola: nessuno tocca niente
+    await apri("roulette"); if (!await W.aspetta(function () { return S.cas && S.cas.d.r6 && S.cas.d.r6.fine; }, 420000)) no("lasciata sola, la roulette non finisce"); if (S.cas.d.r6.dati.length !== 3) ko.push("da sola spara " + S.cas.d.r6.dati.length); await R.tocca(/^Avanti/);
+    // il rischio di chi spara, su 4.000 colpi per posto
+    await apri("roulette"); var ris = [0, 0, 0, 0, 0, 0], di = S.cas; for (g = 0; g < 24000; g++) { di.d.r6 = { dati: new Array(g % 6).fill("x"), attesa: 0 }; A.fai({ t: "colpo6" }); if (di.d.r6.chi === di.chi) ris[g % 6]++; }
+    di.d.r6 = { dati: [], attesa: 0, fine: 1 }; ris = ris.map(function (x) { return Math.round(x / 40); }); [10, 20, 25, 30, 40, 50].forEach(function (x, i) { if (Math.abs(ris[i] - x) > 3) ko.push("rischio del colpo " + (i + 1) + ": " + ris[i]); });
+    errori(); if (ko.length) no(ko.filter(function (x, i) { return ko.indexOf(x) === i; }).slice(0, 10).join(" · "));
+    return "Bim-Bum-Bamba nei due modi, voti uno alla volta, roulette a sei colpi; rischio misurato " + ris.join("-") + "%";
   } });
 
   // tb32 (30 dic 2026): partita intera in 9 sulla TV grande, coi guai della serata in mezzo: telefono ricaricato, spento a lungo, cambiato, computer ricaricato
@@ -1160,7 +1205,7 @@
       S = X.S(P); if (S.fase === "tira") { var d = R.q(".tabellone-t-dado"); if (d && !d.disabled) { d.click(); tiri++; fermo = 0; } continue; }
       var c = S.cas; if (!c) continue; if (c.kk !== kk) { kk = c.kk; n = 0; cas[c.k] = 1; await W.dorme(250); }
       var f = R.fuori(c.k); if (f && ko.indexOf(f) < 0) ko.push(f); X.tastiTv(P).forEach(function (t) { ko.push("tasto sulla TV: " + t); });
-      var l = R.tasti().filter(function (b) { return !/Avanti|Annulla|rime|Salta|Un'altra parola|▶ La sfida|Fine partita|scrivi il nomignolo|✅ Bev/.test(b.textContent); }), av = R.trova(/Avanti|▶ La sfida|Fine partita|✅ Bev/);
+      var l = R.tasti().filter(function (b) { return !/Avanti|Annulla|rime|Salta|Un'altra parola|▶ La sfida|Fine partita|scrivi il nomignolo|✅/.test(b.textContent); }), av = R.trova(/Avanti|▶ La sfida|Fine partita|✅/);
       if (l.length && (n < (c.k === "voto" || c.k === "democrazia" ? 27 : 7) || !av)) { n++; l[Math.floor(Math.random() * Math.min(l.length, 6))].click(); fermo = 0; await W.dorme(120); } else if (av) { av.click(); fermo = 0; await W.dorme(120); }
     }
     if (!await W.aspetta(function () { return R.trova(/Chiudi la partita/); }, 6000)) no("alla fine manca «Chiudi la partita» sul telefono"); errori(); if (!modi.computer || !modi.mazzo) ko.push("Carta bassa provata solo così: " + Object.keys(modi)); if (Object.keys(fatti).length !== 6) ko.push("guai provati: " + Object.keys(fatti).join(", ")); if (ko.length) no(ko.slice(0, 6).join(" · "));
@@ -1308,14 +1353,14 @@
 
   // tb27: Guglielmo Tell (la ruota sceglie il bersaglio, tre tappi) e Roulette Russa (niente spoiler mentre gira, colpo, fermata, shottini da dare)
   COPIONE.aggiungi("tb27", { nome: NOME + ": Guglielmo Tell e Roulette Russa", fai: async function () {
-    var P = await X.apri(4), A = P.__tabellone, S = X.S(P), p = S.players, C = P.SG_TABELLONE_MAZZI.amici.caselle; C[5] = "tell"; C[25] = "roulette";
+    var P = await X.apri(4), A = P.__tabellone, S = X.S(P), p = S.players, C = P.SG_TABELLONE_MAZZI.amici.caselle; C[5] = "tell"; C[25] = "roulette"; A.rouletteNuova(false);   // (qui la roulette di prima, spenta: la nuova è in tb34)
     function sh() { return p.map(function (x) { return x.shot; }).join(); }
     function carta() { return P.document.querySelector(".tabellone-carta"); }
     async function premi(re, ms) { var b = await W.aspetta(function () { var x = X.tasto(P, re); return x && !x.disabled ? x : null; }, ms || 4000); if (!b) no("manca il tasto " + re + " · " + carta().textContent.slice(-200)); b.click(); await W.dorme(60); }
     A.vai(5); await premi(/Gira la ruota/); var te = S.cas.d.te, b = te.voci[te.v]; if (b === p[0].id) no("il bersaglio è chi tira");
-    if (X.tasto(P, /Dentro/)) no("il nome si sa prima che la ruota si fermi");
-    await premi(/^🎯 Dentro/, 9000); await premi(/^❌ Fuori/); await premi(/^❌ Fuori/); await W.dorme(100);
-    var pb = p.filter(function (x) { return x.id === b; })[0]; if (pb.shot !== 1 || p[0].shot !== 2 || X.tasto(P, /Dentro/)) no("tre tappi: " + sh());
+    if (X.tasto(P, /Caduto/)) no("il nome si sa prima che la ruota si fermi");
+    await premi(/^🎯 Caduto/, 9000); await premi(/^❌ Non cade/); await premi(/^❌ Non cade/); await W.dorme(100);
+    var pb = p.filter(function (x) { return x.id === b; })[0]; if (pb.shot !== 1 || p[0].shot !== 2 || X.tasto(P, /Caduto/)) no("tre tappi: " + sh());
     A.fai({ t: "avanti" }); if (S.turno !== 1) no("non passa il turno");
     // Giulia: due clic a vuoto, poi si ferma e li dà
     A.vai(25); await W.dorme(150); p.forEach(function (x) { x.shot = 0; });
