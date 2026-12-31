@@ -717,6 +717,35 @@
       });
     },
 
+    // ---- 🔊 le voci d'ingresso della saletta (js/cuore/voci.js): voci = { scelta, mie: [nomi], reg: "la registrata, un testo solo", regK } ----
+    scegliVoce: function (id) {
+      if (!auth || !utente || !profilo) return Promise.resolve();
+      setNested(profilo, "voci.scelta", id);
+      return db.collection("profili").doc(utente.uid).update({ "voci.scelta": id }).catch(function () {});
+    },
+    // compra una voce ({ id, prezzo }) o conferma la registrata ({ reg, regK, prezzo }): dentro una transazione si guardano le monete vere sul
+    // server; pagamento e voce si salvano insieme o niente. La stessa voce (o la stessa registrazione, regK) non si paga mai due volte.
+    // Errori: «pochi» = le monete non bastano; altro = non salvata (niente rete)
+    pagaVoce: function (o) {
+      if (!auth || !utente || !profilo || !db.runTransaction || !(o.prezzo > 0)) return Promise.reject(new Error("profilo"));
+      var ref = db.collection("profili").doc(utente.uid), FV = firebase.firestore.FieldValue, pagato = 0, vv = null;
+      return db.runTransaction(function (tr) {
+        return tr.get(ref).then(function (d) {
+          var x = d.exists ? d.data() : {}, patch = {}; vv = x.voci || {}; pagato = 0;
+          var mie = Array.isArray(vv.mie) ? vv.mie.slice() : [];
+          if (!(o.reg ? vv.regK === o.regK : mie.indexOf(o.id) >= 0)) {
+            if ((+x.coins || 0) < o.prezzo) throw new Error("pochi");
+            pagato = o.prezzo; patch.coins = FV.increment(-o.prezzo);
+            if (!o.reg) { mie.push(o.id); patch["voci.mie"] = mie; }
+          }
+          if (o.reg) { patch["voci.reg"] = o.reg; patch["voci.regK"] = o.regK; }
+          patch["voci.scelta"] = o.reg ? "reg" : o.id;
+          vv = { mie: mie, reg: o.reg || vv.reg, regK: o.reg ? o.regK : vv.regK, scelta: patch["voci.scelta"] };
+          tr.update(ref, patch);
+        });
+      }).then(function () { profilo.voci = vv; profilo.coins = monete() - pagato; notifica(); return { pagato: pagato }; });
+    },
+
     // legge le statistiche di un gioco, es. statGioco("blackjack")
     statGioco: function (gioco) { return (profilo && profilo.stat && profilo.stat[gioco]) || {}; },
     // salva in un colpo: saldo del Casinò (fiches = monete) + contatori (incrementi) + record (max) + valori da impostare

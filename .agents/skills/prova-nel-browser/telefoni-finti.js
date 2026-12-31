@@ -287,6 +287,14 @@ window.preparaFinestra = function (w, nome, opz) {
     v.salvaLista = (n, lista) => { const u = uidMio(); if (u) nubeDi(u).liste[n] = JSON.parse(JSON.stringify(lista == null ? [] : lista)); return Promise.resolve(); };
     v.monete = () => 5000; v.cambiaMonete = () => Promise.resolve(5000);
     v.contaPartita = () => {}; v.aggiungiXp = () => null; v.pubblica = () => {};
+    // 🔊 (31 dic 2026) le voci d'ingresso: come js/nube.js, sul profilo finto (BR.pagate = [[nome, cosa, prezzo], …]; w.__reteGiu = non riesce)
+    v.scegliVoce = id => { if (mem.fp) { mem.fp.voci = Object.assign({}, mem.fp.voci, { scelta: id }); } return Promise.resolve(); };
+    v.pagaVoce = o => new Promise((si, no) => setTimeout(() => {
+      if (w.__offline || w.__reteGiu || !mem.fp) return no(new Error("offline"));
+      const x = Object.assign({ mie: [] }, mem.fp.voci), gia = o.reg ? x.regK === o.regK : x.mie.indexOf(o.id) >= 0;
+      if (!gia) { if (mem.fp.coins < o.prezzo) return no(new Error("pochi")); mem.fp.coins -= o.prezzo; (BR.pagate = BR.pagate || []).push([nome, o.reg ? "reg " + o.regK : o.id, o.prezzo]); if (!o.reg) x.mie = x.mie.concat(o.id); }
+      if (o.reg) { x.reg = o.reg; x.regK = o.regK; } x.scelta = o.reg ? "reg" : o.id; mem.fp.voci = x; si({ pagato: gia ? 0 : o.prezzo });
+    }, 150));
     // 👤 l'ospite (21 dic 2026): mai con un profilo finto; da ospite XP e statistiche vanno sul telefono come nell'app vera
     v.ospite = () => (mem.fp ? null : (vero.ospite ? vero.ospite() : null));
     v.salvaAllenatori = (...a) => (!mem.fp && v.ospite() && vero.salvaAllenatori ? vero.salvaAllenatori(...a) : Promise.resolve());   // (🏆 27 dic 2026: i punti dell'ospite sul telefono; nel profilo finto li mette già js/cuore/allenatori.js)

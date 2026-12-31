@@ -158,6 +158,7 @@
         el("button", { class: "btn " + (p.omino ? "btn-fantasma" : "btn-primario"), text: p.omino ? "✏️ Modifica il tuo avatar" : "🧍 Crea il tuo avatar",
           onclick: function () { cuore.schermataOmino(function () { schermataAccessoCloud(dopo); }); } })
       ]));
+      if (cuore.voci && cuore.voci.acceso()) sp._contenuto.appendChild(cuore.voci.rigaProfilo(function () { schermataAccessoCloud(dopo); }));   // 🔊 lo shop delle voci d'ingresso
       if (window.SGLivelli && SGNube.progressione) {
         sp._contenuto.appendChild(el("div", { class: "etichetta", text: "⭐ Livello e Speed Coins" }));
         sp._contenuto.appendChild(riquadroLivello(SGNube.progressione()));
@@ -698,6 +699,7 @@
       el("span", { class: "st-tasto-testo" }, [ el("b", { text: "Cambia il nome" }), el("small", { text: "Adesso sei «" + osp.nome + "»" }) ]),
       el("span", { class: "st-tasto-va", text: "›" })
     ]));
+    if (cuore.voci && cuore.voci.acceso()) sp._contenuto.appendChild(cuore.voci.rigaProfilo(torna));   // 🔊 le voci d'ingresso (da ospite le tre gratis)
     if (window.SGLivelli && SGNube.progressione) {
       sp._contenuto.appendChild(el("div", { class: "etichetta", text: "⭐ Livello e Speed Coins" }));
       sp._contenuto.appendChild(riquadroLivello(SGNube.progressione()));

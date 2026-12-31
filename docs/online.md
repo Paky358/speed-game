@@ -102,3 +102,6 @@ Serve a «Trova la partita» in 2 o 3 amici (Mini Asta, vedi docs/giochi/astafan
 - **Dal gioco**: `t.salaPuo()` (tengo una Sala e posso spostarla), `t.salaVaiA(codice, id, ids, s)` (chi tiene la Sala là si chiama `id`, mai «host»), `t.sala()` (`{ host, fuori, s }` o null), `t.salaTorna({ cerca })` (saletta nuova a casa, con le regole di prima; `cerca` lo ritrova il gioco con `t.salaCerca()`), `t.salaFinita()` (per me è finita: torno nella Sala).
 - Se il tavolo si chiude decide il gioco (niente «Partita finita: si torna in Sala»). Chi tiene la Sala esce: gli amici continuano e lui può rientrare; quando un amico torna a partita finita la Sala lo sa (`tpFinita`). Se ricarica la pagina rientra al tavolo.
 - **Chi tiene la Sala ed esce da un tavolo che continua senza di lui** (`t.passaTavolo`) non porta più via gli amici dalla partita.
+
+## 🔊 Le voci d'ingresso (31 dic 2026)
+Entrando in saletta la voce scelta si sente su tutti i telefoni. La coda la tiene chi ospita: un messaggio alla volta (`__vo`), non trattenuto, mai in ritardo dopo un buco di rete; una volta per serata a testa. Un gioco non deve fare niente. Per intero: `docs/voci-saletta.md`.
