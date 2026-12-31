@@ -226,3 +226,10 @@ Il proprietario (dal Cervello, 29 dic notte): «la Superlega avrà TUTTE le squa
 - **Rigoristi, punizioni, angoli, modulo, formazione tipo, ct, colori e ranking** sono presi dalla scheda.
 - **Tutte e 20 fatte (30 dic, ore 10:30).** Dalla più forte alla più debole nel motore: Spagna, Francia, Inghilterra, Portogallo, Italia, Germania, Brasile, Olanda, Croazia, Belgio, Argentina, Marocco, Norvegia, Danimarca, Uruguay, Svizzera, Colombia, Senegal, Stati Uniti, Giappone.
 - **I 119 convocati che giocano in club che non abbiamo** (`STIMATI`) hanno una quotazione stimata: il quarto più basso del loro ruolo tra i convocati della stessa nazionale. Non hanno faccia disegnata.
+
+## 🎲 La pesca delle 20 e i calciatori forti (30 dic 2026)
+- Il proprietario sul Flamengo: «teniamolo a scelta». Tutto il gruppo «Resto del mondo» si mette solo a mano (✕ e elenco): non si pesca mai da solo, nemmeno con «Pesca altre 20».
+- Il proprietario: «la gente vuole i bei nomi oltre le belle squadre, quindi mi raccomando anche in questo caso drop rate dei forti e famosi un poco poco più alto».
+- Le 20: si pesca da tutta la base (44 squadre senza il Resto del mondo), con un peso leggero: 1, +0,5 se è di livello 1, +0,7 se è tra le famose (`SL_FAMOSE`: Inter, Milan, Juventus, Napoli, Roma, Real Madrid, Barcellona, Atlético, Bayern, Dortmund, Man City, Man United, Liverpool, Arsenal, Chelsea, Tottenham, PSG, Marsiglia, Benfica, Porto). Le 4 fisse e il minimo di 2 per i 5 paesi grandi restano. Prima si pescava solo tra le squadre di livello 1 (Liverpool, Man United, Dortmund non uscivano mai). Decide il seme di chi tiene la partita: le stesse 20 su ogni telefono.
+- I calciatori all'asta di Europa e Nazionali: lo stesso peso che la Mini Asta usa già negli anni passati della Serie A (`PESCA_PASSATA`: fascia A 43%, al massimo un calciatore di fascia C per ruolo).
+- Prova sl19: 1.000 pesche, le famose e le forti più spesso, tutte le squadre della base escono, il Resto del mondo mai.
