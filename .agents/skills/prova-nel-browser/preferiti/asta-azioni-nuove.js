@@ -15,16 +15,16 @@
   function manda(n, m) { var r = W.reteDi(n); if (!r) return false; r.invia(m); return true; }
   function spia(w, nuove) {
     w.__AZIONI_NUOVE = nuove; w.__VOCE_GOL = true; w.__VOCE_DI = new w.Proxy({}, { get: function (o, k) { return typeof k === "string" && / \(/.test(k) ? "thuram" : undefined; } });
-    w.__az = []; w.__voci = []; var v = null;
-    w.SG_PROVA_ANN = function (o) { w.__az.push([o.m, o.c + "-" + o.f, o.et, o.v, o.esito].join("|")); };
+    w.__az = []; w.__annT = []; w.__voci = []; var v = null;
+    w.SG_PROVA_ANN = function (o) { w.__annT.push(Date.now()); w.__az.push([o.m, o.c + "-" + o.f, o.et, o.v, o.esito].join("|")); };
     Object.defineProperty(w, "__voceGol", { configurable: true, get: function () { return v; }, set: function (n) {
-      v = n; var u = n[n.length - 1], voce = { chi: u[0], urlo: u[1], subito: scritta(w) }; w.__voci.push(voce); w.setTimeout(function () { voce.dopo = scritta(w); }, 250);
+      v = n; var u = n[n.length - 1], voce = { chi: u[0], urlo: u[1], ora: u[2], dura: u[3], tempo: u[4], subito: scritta(w) }; w.__voci.push(voce); w.setTimeout(function () { voce.dopo = scritta(w); }, 250);
     } });
   }
   function scritta(w) { return qa(w, ".st-msg.on, .st-tv.on").map(function (e) { return e.textContent.trim(); }).join(" | "); }
   COPIONE.aggiungi("na1", { nome: "🎬 Mini Asta online in 2, dall'asta al podio: azioni nuove uguali sui due telefoni, la voce solo a gol già scritto", fai: async function () {
     var P = await W.apriTel("Paky", { x: 0, pa: true, prima: function (w) { w.__imp = { formato: "fanta" }; } }), C = await W.apriStanza(P, "Mini Asta Fantacalcio");
-    var G = await W.apriTel("Giulia", { hash: "gioco=astafanta&stanza=" + C, x: 185 }); G = W.finestra("Giulia"); spia(P, true); spia(G, false);
+    var G = await W.apriTel("Giulia", { hash: "gioco=astafanta&stanza=" + C, x: 185 }); G = W.finestra("Giulia"); spia(P, 2); spia(G, false);
     if (!await W.aspetta(function () { return (vm(C).giocatori || []).length === 2; }, 20000)) no("Giulia non entra");
     W.clicca(P, /Comincia/);
     if (!await W.aspetta(function () { return vm(C).fase && vm(C).fase !== "lobby"; }, 8000)) no("la partita non comincia");
@@ -46,12 +46,15 @@
     if (!tel.every(function (x) { return q(x, ".st-gradini"); })) no("il podio non arriva su tutti e due");
     var ko = [], aP = P.__az, aG = G.__az, NUOVE = /\|(raddoppio|girata|velo|rubata|toccata|recupero|spalla|finta|riprova|pugno)\|/;
     if (aP.length < 5) ko.push("solo " + aP.length + " azioni");
+    if (aP.filter(function (x) { return NUOVE.test(x); }).length < 2) ko.push("meno di 2 azioni nuove: la prova non dice niente");
     if (aP.join() !== aG.join()) ko.push("azioni diverse: Paky " + aP.length + ", Giulia " + aG.length + ", " + aP.filter(function (x) { return aG.indexOf(x) < 0; }).slice(0, 3).join(" ; ") + " / " + aG.filter(function (x) { return aP.indexOf(x) < 0; }).slice(0, 3).join(" ; "));
     var nn = aP.filter(function (x) { return NUOVE.test(x); }).length, pv = P.__voci, gv = G.__voci, f = function (l) { return l.map(function (x) { return x.chi + x.urlo; }).join(); };
     if (f(pv) !== f(gv)) ko.push("voci diverse: " + f(pv) + " / " + f(gv));
     pv.concat(gv).forEach(function (x) { if (!/GOL|DOPPIETTA|TRIPLETTA|POKER|CONVALIDATO/i.test(x.subito + " " + (x.dopo || ""))) ko.push("la voce di " + x.chi + " senza la scritta del gol: «" + x.subito + "» poi «" + x.dopo + "»"); });
+    // ⏱️ la voce finisce prima della scritta dell'azione dopo, e mai due insieme
+    tel.forEach(function (w, i) { w.__voci.forEach(function (x, j) { var dopo = w.__annT.filter(function (t) { return t > x.ora; })[0], pr = w.__voci[j + 1]; if (x.dura > x.tempo) ko.push("voce più lunga del tempo: " + x.dura + " su " + x.tempo); if (dopo && x.ora + x.dura > dopo) ko.push((i ? "Giulia" : "Paky") + ": la voce di " + x.chi + " finisce " + (x.ora + x.dura - dopo) + " ms dopo l'annuncio"); if (pr && x.ora + x.dura > pr.ora) ko.push("due voci insieme"); }); });
     var err = W.erroriTel(); if (err.length) ko.push("errori: " + err.slice(0, 3).join(" | "));
-    var r = aP.length + " azioni uguali sui due telefoni, " + nn + " nuove (" + aP.filter(function (x) { return NUOVE.test(x); }).map(function (x) { return x.split("|").slice(3).join(" "); }).join(", ") + "), voci " + pv.length + " e " + gv.length + (pv[0] ? " (la prima con «" + (pv[0].subito || pv[0].dopo) + "»)" : "") + ", podio su tutti e due";
+    var r = aP.length + " azioni uguali sui due telefoni, " + nn + " nuove (" + aP.filter(function (x) { return NUOVE.test(x); }).map(function (x) { return x.split("|").slice(3).join(" "); }).join(", ") + "), voci " + pv.length + " e " + gv.length + (pv[0] ? " (la prima con «" + (pv[0].subito || pv[0].dopo) + "»)" : "") + ", durata/tempo " + pv.map(function (x) { return x.dura + "/" + x.tempo; }).join(" ") + ", podio su tutti e due";
     if (ko.length) no(ko.join(" / ") + " — " + r);
     return r;
   } });
@@ -59,13 +62,14 @@
     var w = await W.apriTel("Paky", { x: 0 }), src = await (await fetch("/js/games/asta.js?" + Date.now())).text(), F = {}, ag = "  function costruisciMazzoFanta(n) {", ko = [], tot = 0;
     if (src.split(ag).length !== 2) no("gancio");
     delete w.__AZIONI_NUOVE; delete w.__VOCE_GOL;
-    new w.Function("SG", "FUORI", src.replace(ag, "FUORI.az = azioniNuovePer; FUORI.vo = voceGolPer; FUORI.di = VOCE_DI; FUORI.n = VOCE_URLI;\n" + ag))({ registra: function () {}, bot: w.SG && w.SG.bot }, F);
+    new w.Function("SG", "FUORI", src.replace(ag, "FUORI.az = azioniNuovePer; FUORI.vo = voceGolPer; FUORI.di = VOCE_DI; FUORI.u = VOCE_U; FUORI.sc = voceScelta;\n" + ag))({ registra: function () {}, bot: w.SG && w.SG.bot }, F);
     var chi = function (n) { return { nomeProfilo: function () { return n; } }; };
     [["Paky", false], ["", false], ["IL PAPPONE", true]].forEach(function (c) { if (!!F.vo(chi(c[0])) !== c[1]) ko.push("la voce per «" + c[0] + "»: " + F.vo(chi(c[0]))); if (!!F.az(chi(c[0]), false) !== c[1]) ko.push("le azioni nuove per «" + c[0] + "»: " + F.az(chi(c[0]), false)); });
     if (F.vo(null) || F.az(null, true)) ko.push("accese senza profilo");
-    var f = Object.keys(F.di).map(function (k) { return F.di[k]; }); for (var i = 1; i <= F.n; i++) f.push("urlo" + i);
-    for (i = 0; i < f.length; i++) { var r = await fetch("/suoni/telecronaca/" + f[i] + ".mp3"); if (!r.ok) { ko.push("manca " + f[i]); continue; } var n = (await r.arrayBuffer()).byteLength; tot += n; if (n > 40000) ko.push(f[i] + " pesa " + n); }
+    var f = Object.keys(F.di).map(function (k) { return F.di[k]; }); F.u.forEach(function (u) { if (f.indexOf(u[0]) < 0) f.push(u[0]); });
+    var min = 9e9, conta = {}; Object.keys(F.di).forEach(function (chi) { for (var ms = 600; ms <= 5000; ms += 50) for (var m = 1; m <= 30; m++) { var pz = F.sc({ voceMs: ms, e: { chi: chi, m: m, t: "gol", v: "cross" }, m: m, P: { c: "Inter", f: "Roma" }, chi: [] }), d = 0; if (!pz) continue; pz.forEach(function (q) { d += q[2] - q[1]; }); if (d * 1000 > ms - 150) ko.push("voce di " + d + " s in " + ms + " ms"); min = Math.min(min, ms); if (ms === 3000) conta[pz[0].join()] = 1; } });
+    for (var i = 0; i < f.length; i++) { var r = await fetch("/suoni/telecronaca/" + f[i] + ".mp3"); if (!r.ok) { ko.push("manca " + f[i]); continue; } var n = (await r.arrayBuffer()).byteLength; tot += n; if (n > 40000) ko.push(f[i] + " pesa " + n); }
     if (ko.length) no(ko.join(" / "));
-    return "solo IL PAPPONE; " + f.length + " file, " + Math.round(tot / 1024) + " KB in tutto";
+    return "solo IL PAPPONE; " + f.length + " file, " + Math.round(tot / 1024) + " KB in tutto; la voce parte da " + min + " ms di tempo in su, a 3 s " + Object.keys(conta).length + " urli diversi";
   } });
 })();

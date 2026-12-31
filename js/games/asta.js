@@ -2470,16 +2470,27 @@
     } catch (e) { return false; }
   }
   // 🎙 LA TELECRONACA DI PROVA (31 dic 2026, il proprietario: «sarebbe bellissimo se ai gol facciamo fare la voce per ogni calciatore in modo che sembri più una
-  // telecronaca vera, però è solo un'idea»; poi «facciamo la prova su 5 calciatori»). Un urlo (sei diversi, dal seme) e il nome di chi ha segnato. Parte SOLO a gol
+  // telecronaca vera, però è solo un'idea»; poi «facciamo la prova su 5 calciatori»). Un urlo (dal seme) e il nome di chi ha segnato. Parte SOLO a gol
   // convalidato e già scritto, mai prima del tiro. VOCE_GOL: "nessuno" · "proprietario" = la sente solo IL PAPPONE · "tutti". Per le prove: window.__VOCE_GOL, window.__VOCE_DI
-  var VOCE_GOL = "proprietario", VOCE_ORA = false, VOCE_DI = { "Thuram (Inter)": "thuram", "Malen (Roma)": "malen", "Krstovic (Atalanta)": "krstovic", "Pulisic (Milan)": "pulisic", "Hojlund (Napoli)": "hojlund" }, VOCE_URLI = 6;
+  var VOCE_GOL = "proprietario", VOCE_ORA = false, VOCE_DI = { "Thuram (Inter)": "thuram", "Malen (Roma)": "malen", "Krstovic (Atalanta)": "krstovic", "Pulisic (Milan)": "pulisic", "Hojlund (Napoli)": "hojlund" };
   function voceGolPer(t) { if (window.__VOCE_DI) VOCE_DI = window.__VOCE_DI; if (window.__VOCE_GOL != null) return !!window.__VOCE_GOL; return VOCE_GOL === "tutti" || (VOCE_GOL === "proprietario" && proprietario(t)); }
-  function voceUrlo(seme) { return "urlo" + (1 + Math.abs(seme >> 3) % VOCE_URLI); }
-  function caricaVoci(lista) {   // (si scaricano solo i nomi e gli urli dei gol di questa giornata)
+  // ⏱️ (31 dic 2026, il proprietario: «se la telecronaca dura di più rispetto all'azione è brutto») la voce finisce SEMPRE prima della scritta dell'azione
+  // dopo: ogni clip ha una parte corta («Thuram!») e una lunga («Thuram! Marcus Thuram!»), e per ogni gol si sceglie, col seme, tra gli abbinamenti che
+  // stanno in x.voceMs (il tempo che il gioco lascia dopo il gol). Il gioco non aspetta mai la voce. [clip, da, a] in secondi
+  var VOCE_ARIA = 200, VOCE_U = [["urlo1", 0.1, 1.75], ["urlo1", 0.1, 1.2], ["urlo2", 0, 2.35], ["urlo2", 0, 1.15], ["urlo3", 0, 2.8], ["urlo3", 0, 0.95], ["urlo4", 0, 2.42], ["urlo4", 0, 1.13], ["urlo5", 0, 2.28], ["urlo5", 0, 1.2], ["urlo5", 1.3, 2.28], ["urlo6", 0, 2.95], ["urlo6", 1.38, 2.95]],
+    VOCE_N = { thuram: [0.74, 2.2], malen: [0.92, 2.45], krstovic: [1.06, 2.78], pulisic: [0.86, 2.58], hojlund: [0.88, 2.56] }, VOCE_VIVA = null;
+  function voceScelta(x) {   // i pezzi da dire in questo gol, uguali su tutti i telefoni (null: nessuno ci sta)
+    var n = VOCE_DI[x.e.chi], tempo = ((x.voceMs || 0) - VOCE_ARIA) / 1000, l = [], top = 0; if (!n || !VOCE_N[n]) return null;
+    VOCE_U.forEach(function (u) { VOCE_N[n].forEach(function (d) { var s = u[2] - u[1] + d; if (s <= tempo) { l.push({ s: s, pz: [u, [n, 0, d]] }); top = Math.max(top, s); } }); });
+    if (!l.length) return VOCE_N[n][0] <= tempo ? [[n, 0, VOCE_N[n][0]]] : null;   // (pochissimo tempo, come dopo il VAR: solo il nome)
+    l = l.filter(function (q) { return q.s >= top * 0.72; }); return l[Math.abs(semeDi(x) >> 3) % l.length].pz;
+  }
+  function caricaVoci(lista) {   // (si scaricano solo i pezzi dei gol di questa giornata: i nomi all'inizio, l'urlo quando parte la sua azione)
     if (!VOCE_ORA || !window.fetch) return; var c = ctx(); if (!c) return;
     lista.forEach(function (x) {
       if (!x || !x.focus || !x.e || !/^(gol|rig)$/.test(x.e.t) || !VOCE_DI[x.e.chi]) return;
-      [VOCE_DI[x.e.chi], voceUrlo(semeDi(x))].forEach(function (k) {
+      if (x.lampo) x.voceMs = x.ms || LAMPO_MS;
+      [VOCE_DI[x.e.chi]].concat(x.voceMs ? (voceScelta(x) || []).map(function (q) { return q[0]; }) : []).forEach(function (k) {
         if (VERI["tc-" + k] !== undefined) return; VERI["tc-" + k] = null;
         fetch("suoni/telecronaca/" + k + ".mp3").then(function (r) { if (!r.ok) throw new Error("manca"); return r.arrayBuffer(); })
           .then(function (d) { return new Promise(function (ok, no) { c.decodeAudioData(d, ok, no); }); })
@@ -2487,10 +2498,25 @@
       });
     });
   }
-  function voceGol(x) {
-    var n = VOCE_ORA && x.e && VOCE_DI[x.e.chi], u = n && voceUrlo(semeDi(x)); if (!n || !VERI["tc-" + n] || !VERI["tc-" + u]) return false;
-    window.__voceGol = (window.__voceGol || []).concat([[x.e.chi, u, Date.now()]]).slice(-20);
-    vero("tc-" + u, 0.95); return vero("tc-" + n, 1, { dopo: Math.max(0.3, VERI["tc-" + u].duration - 0.12) });
+  function voceZitta() {   // (mai due voci insieme: quella di prima sfuma in un attimo)
+    var v = VOCE_VIVA; VOCE_VIVA = null; if (!v) return;
+    try { var t = v.c.currentTime; v.g.gain.cancelScheduledValues(t); v.g.gain.setTargetAtTime(0.0001, t, 0.04); v.s.forEach(function (s) { s.stop(t + 0.25); }); } catch (e) {}
+  }
+  function voceGol(x, tardi) {   // (tardi: di quanti ms questo telefono è indietro: la voce si chiude comunque all'ora giusta)
+    var pz = VOCE_ORA && x.e && voceScelta(x), c; voceZitta();
+    if (!pz || document.hidden || pz.some(function (q) { return !VERI["tc-" + q[0]]; }) || !(c = ctx())) return false;
+    try {
+      var t0 = c.currentTime + 0.01, t = t0, fine = t0 + (x.voceMs - VOCE_ARIA / 2 - Math.max(0, tardi || 0)) / 1000, g = c.createGain(), ss = [];
+      g.gain.setValueAtTime(1, t0); g.connect(c.destination);
+      pz.forEach(function (q) {
+        var b = VERI["tc-" + q[0]], d = Math.min(q[2] - q[1], b.duration - q[1], fine - t), s, k; if (d < 0.25) return;
+        s = c.createBufferSource(); k = c.createGain(); s.buffer = b; k.gain.setValueAtTime(q[1] ? 0.0001 : 1, t); if (q[1]) k.gain.linearRampToValueAtTime(1, t + 0.03);
+        k.gain.setValueAtTime(1, t + d - 0.12); k.gain.linearRampToValueAtTime(0.0001, t + d); s.connect(k); k.connect(g); s.start(t, q[1], d + 0.02); ss.push(s); t += d;
+      });
+      if (!ss.length) return false;
+      var viva = VOCE_VIVA = { c: c, g: g, s: ss }; ss[ss.length - 1].onended = function () { try { g.disconnect(); } catch (e) {} if (VOCE_VIVA === viva) VOCE_VIVA = null; };
+      window.__voceGol = (window.__voceGol || []).concat([[x.e.chi, pz.map(function (q) { return q.join("/"); }).join(" + "), Date.now(), Math.round((t - t0) * 1000), Math.round(x.voceMs)]]).slice(-20); return true;
+    } catch (e) { return false; }
   }
   // 🏟️ la Zona Cesarini si sente (30 ott 2026, tappa 3): il brusio della folla che cresce col minuto (un nodo solo, acceso dal 75' al fischio),
   // zitto prima dei rigori e delle punizioni e al fischio sospeso; il battito del cuore che accelera
@@ -6301,7 +6327,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         if (az && e.v === "cross" && e.ass && e.chi && ruoloK(e.ass) === "A" && cmDi(e.chi) < ALT_MEDIA && h01(chiaveEv(P, e, "sponda")) < VARIETA.sponda) e.v = "sponda";
         // 🎬 LE DIECI AZIONI NUOVE (31 dic 2026): un pezzo delle scene più ripetute. Sempre dalla scena, MAI dall'esito (gol, occasione e gol annullato uguali)
         if (P.nuove && az && !fgE && e.chi && ruoloK(e.chi) !== "P") {
-          var nz = h01(chiaveEv(P, e, "nuove")), nv = null, fra = function (l) { for (var i = 0, s = 0; i < l.length; i++) { s += VARIETA[l[i]]; if (nz < s) return l[i]; } return null; }, piede = !centraleK(e.chi);
+          var nz = h01(chiaveEv(P, e, "nuove")) * (window.__AZIONI_NUOVE === 2 ? 0.3 : 1), nv = null, fra = function (l) { for (var i = 0, s = 0; i < l.length; i++) { s += VARIETA[l[i]]; if (nz < s) return l[i]; } return null; }, piede = !centraleK(e.chi);   // (2: solo nelle prove, escono molto più spesso)
           if (e.ass && ruoloK(e.ass) !== "P") {
             if (!e.varOk && e.t !== "ann" && CON_PASSA[e.v] && !/^(angolo|laterale|cambio|rimessa|rimessalunga|adue)$/.test(e.v) && tiroN(splitCalc(e.ass), "punizioni") > 0 && h01(chiaveEv(P, e, "toccata")) < VARIETA.toccata) nv = "toccata";
             else if (e.v === "unodue" && piede) nv = fra(["raddoppio", "girata"]); else if (e.v === "rasoterra" && piede) nv = fra(["velo"]); else if (e.v === "contro") nv = fra(["rubata"]);
@@ -8029,6 +8055,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     }
     // ⏱️ quanto dura tutto il momento: se chi recupera è già oltre la sua fine, contano solo punti e risultati (niente scene né suoni)
     var lungo = pausa; passi.forEach(function (q) { lungo += q.sc ? R.az.durata(q.sc, Math.round(q.dur)) : q.ms * vv; });
+    if (/^(gol|rig)$/.test(t)) { x.voceMs = (varOk ? 0 : R.az.durata(sc, Math.round(T[2])) - R.az.fino(sc, Math.round(T[2]), sc.dunque)) + T[3] * vv + pausa; x.voceFine = R.pt + lungo; caricaVoci([x]); }   // 🎙 (quanto tempo c'è dal gol visto alla fine del momento)
     R.provaM = "momento " + n;
     if (R.g() > R.pt + lungo + 250) { dunqueSerieA(R, x, t, esito, sqA, pos, seme, true); segnaInCampo(R, []); return R.dopo(lungo, poi); }
     provaPiano(R, "m" + n);
@@ -8077,7 +8104,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     if (t === "gol" || (t === "rig" && (esito === "gol" || esito === "cucchiaio"))) {
       tit = vostro && nGol >= 4 ? "🃏 POKER!" : vostro && nGol === 3 ? "🎩 TRIPLETTA!" : vostro && nGol === 2 ? "⚽ DOPPIETTA!" : "⚽ GOL " + conArt(sqA, true).toUpperCase() + "!";
       sotto = x.sc && x.sc.fraseGol ? x.sc.fraseGol : x.sc && x.sc.paloDentro ? "Palo e dentro!" : x.sc && x.sc.deviato ? "Deviazione decisiva di un difensore!" : fraseGolDi(kind, seme, e.chi);   // (solo se si è visto davvero)
-      if (!muto && !inRitardo(R)) voceGol(x);   // 🎙
+      if (!muto && !inRitardo(R)) voceGol(x, x.voceFine ? R.g() - (x.voceFine - x.voceMs) : 0);   // 🎙
       if (vostro && e.chi) R.belli.push({ x: x, b: (BELLEZZA[kind] || 1) + (x.sc && x.sc.paloDentro ? 1 : 0) + (nGol > 1 ? 1 : 0) });
     }
     else if (t === "rig") { tit = esito === "parata" ? "🧤 RIGORE PARATO!" : { palo: "😱 RIGORE SUL PALO!", traversa: "😱 RIGORE SULLA TRAVERSA!", alto: "❌ RIGORE ALTO!" }[esito] || "❌ RIGORE SBAGLIATO!"; sotto = x.P.c + " " + e.r[0] + "-" + e.r[1] + " " + x.P.f; }
