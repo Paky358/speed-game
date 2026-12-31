@@ -2830,8 +2830,10 @@
       onAperto: function (id) { T.mio = id; T.stato = "dentro"; join(); render(); },
       onMsg: function (m) {
         if (!m || !m.t) return;
+        if (m.t === "vm" && !m.players) { T.vm = T.vm || { players: [] }; T.vm.chiuso = 1; return render(); }   // (la TV ha chiuso: il messaggio arriva senza giocatori)
         if (m.t === "vm") {
           if (com0() && m.com && m.com !== "via" && m.com !== T.mio && T.vm && T.vm.com === T.mio) { segna({ com: 0 }); T.perso = true; chiudiFoglio(); }   // (l'ha preso un altro telefono)
+          if (T.stato === "via") T.stato = "dentro";   // (la TV parla: si sente)
           T.vm = m; if (m.p && T.priv && T.priv.p !== m.p) T.priv = null;
           // il mio nome è rimasto libero (il PC mi aveva scollegato: schermo spento a lungo): mi ricollego da solo
           var sv = salvato(); if (((sv && m.tel && !m.tel[sv]) || (com0() && m.com === "via")) && T.mio && Date.now() - (T.ultJoin || 0) > 3000) { T.ultJoin = Date.now(); join(); }
@@ -2842,7 +2844,7 @@
         render();
       },
       onChiuso: function () { T.vm = T.vm || { players: [] }; T.vm.chiuso = 1; render(); },
-      onHostVia: function () { T.stato = "via"; render(); },
+      onHostVia: function (via) { T.stato = via ? "via" : "dentro"; if (!via) join(); render(); },   // (via = false: la TV è tornata; prima l'avviso «La TV non si sente» restava per tutta la partita)
       onHostNuovo: function () { T.stato = "dentro"; join(); render(); },
       onErrore: function () { T.stato = "errore"; render(); }
     });

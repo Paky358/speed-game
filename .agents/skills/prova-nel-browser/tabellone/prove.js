@@ -1334,6 +1334,17 @@
     var manca = Object.keys(M.strada.reduce(function (o, k) { o[k] = 1; return o; }, {})).filter(function (k) { return !viste[k]; }); if (manca.length) ko.push("non provate: " + manca); errori(); if (ko.length) no(ko.length + ": " + ko.slice(0, 16).join(" · "));
     return Object.keys(viste).length + " sfide: sempre una scritta e sempre vera · Democrazia 105 votazioni, Voto segreto, ruota solo 2, 3 e 4 " + JSON.stringify(usciti);
   } });
+  // tb42 (31 dic 2026): la rete della TV salta un attimo, e poi a lungo: l'avviso sul telefono compare, sparisce da solo, e si comanda ancora; finita la partita il telefono lo dice
+  COPIONE.aggiungi("tb42", { nome: NOME + ": la TV perde la rete e torna, il telefono alla fine", fai: async function () {
+    var Z = await X.collega(4), P = Z.P, G = Z.G, R = Z.R, S = X.S(P), ko = [], note = [], via = function () { return /La TV non si sente/.test(T(G)); };
+    for (var g of [1500, 9000, 75000]) {
+      W.inciampa("Paky", g); if (!await W.aspetta(via, 6000)) ko.push(g + ": il telefono non avvisa"); var t0 = Date.now();
+      if (!await W.aspetta(function () { return !via() && R.trova(/Tira il dado|Avanti/); }, g + 25000)) ko.push(g + ": l'avviso resta («" + T(G).slice(0, 120) + "»)"); else note.push(Math.round(g / 1000) + " s senza rete, avviso via dopo " + Math.round((Date.now() - t0) / 1000));
+      await R.scheda(1); var b0 = S.players[1].shot; G.document.querySelectorAll(".tabellone-t-conto")[1].querySelectorAll(".tabellone-t-pm")[1].click(); if (!await W.aspetta(function () { return S.players[1].shot === b0 + 1; }, 6000)) ko.push(g + ": il telefono non comanda più"); await R.scheda(0);
+    }
+    P.__tabellone.fai({ t: "finisci" }); await R.tocca(/Chiudi la partita/); if (!await W.aspetta(function () { return /La TV ha chiuso il collegamento/.test(T(G)); }, 6000)) ko.push("alla fine il telefono resta su «" + T(G).slice(0, 80) + "»");
+    errori(); if (ko.length) no(ko.join(" · ")); return note.join(", ") + "; poi si comanda ancora; alla fine «La TV ha chiuso il collegamento»";
+  } });
   // tb38 (31 dic 2026): l'Anti-Totynema (raddoppio di uno solo, prima e dopo, sulla dimenticanza, sparisce), Baka che si allunga e si somma, i suoni
   // che partono al momento giusto, il dado di sempre
   COPIONE.aggiungi("tb38", { nome: NOME + ": Anti-Totynema, Baka che si allunga, suoni", fai: async function () {
