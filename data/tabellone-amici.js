@@ -40,6 +40,18 @@ window.SG_TABELLONE_MAZZI.amici = {
     corpo: ["daltony", "baka", "talpa", "roulette", "mimmedesimo", "ruota", "rima", "tell", "toty", "paccr", "sottrazione", "flautaro", "president", "mano", "bimbum", "voto", "rima", "promett", "serenata", "balzamo"],   // (30 dic: via «Attento che ti cito», la seconda Rima al suo posto; la fa giro6/mappa6.js)
     dentro: ["casa", "democrazia", "leftright", "roulette", "compagno", "fantastici", "miguardi", "mezzostack"]
   },
+  // 🐍 LA STRADA UNICA (31 dic 2026): le 60 caselle da sopra a sotto, ogni sfida DUE volte («ne facciamo 2 di ogni sfida»), senza Somma stonks. Chi parte
+  // da sotto le fa al contrario. Ragionata (attrezzo giro9/ordine.js): la prima è veloce da tutti e due i capi; compagno, nomignolo, baka e rima
+  // nelle prime 10 di ogni capo; le altre penitenze entro le prime 20; le lunghe e di gruppo verso il centro, mai due di fila; le due copie lontane
+  // almeno 16 e non a specchio; «Not stonks» né vicino alla partenza né all'arrivo di nessuno. Bevute pari nei due versi (43 e 43)
+  strada: [
+    "casa", "leftright", "compagno", "toty", "baka", "cartabassa", "nomignolo", "miguardi", "rima", "president",
+    "ruota", "flautaro", "mezzostack", "mimmedesimo", "serenata", "promett", "balzamo", "roulette", "mano", "tell",
+    "sottrazione", "prove", "fantastici", "paccr", "democrazia", "bimbum", "daltony", "leftright", "voto", "retegui",
+    "ruota", "president", "serenata", "casa", "roulette", "talpa", "sottrazione", "tell", "cartabassa", "miguardi",
+    "mezzostack", "flautaro", "fantastici", "mimmedesimo", "voto", "retegui", "balzamo", "democrazia", "bimbum", "daltony",
+    "mano", "promett", "baka", "paccr", "compagno", "prove", "rima", "talpa", "nomignolo", "toty"
+  ],
   // (il tabellone vecchio, il disegno «drago»: resta solo per le prove e le partite salvate prima)
   caselle: {
     1: "casa", 17: "casa", 33: "casa", 43: "casa", 61: "casa", 66: "casa",

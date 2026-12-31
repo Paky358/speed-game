@@ -140,7 +140,7 @@
   // (le prove vecchie girano sul tabellone «drago», senza il QR all'inizio; opz.nuova = l'anello di Capodanno, col QR)
   X.apri = async function (n, grande, riprendi, opz) {
     var P = await W.apriTel("Paky", { x: 0, profilo: PAPPONE });
-    P.__tabProva = opz && opz.nuova ? { qr: !!opz.qr } : { mappa: "drago", qr: false };
+    P.__tabProva = opz && opz.nuova ? { qr: !!opz.qr, mappa: opz.mappa } : { mappa: "drago", qr: false };
     if (grande !== false) { var fr = document.getElementById("tel-Paky"); fr.style.width = "1920px"; fr.style.height = "1080px"; fr.style.transform = "scale(.5)"; await W.dorme(300); }
     var tess = await W.aspetta(function () { return tessera(P); }, 8000); if (!tess) no("manca la tessera"); tess.click();
     await X.gente(P, ["Paky"].concat(NOMI).slice(0, n));
@@ -924,7 +924,7 @@
   X.tastiTv = function (P) { return [].filter.call(P.document.querySelectorAll(".tabellone-scena button"), function (b) { return b.offsetParent && P.getComputedStyle(b).visibility !== "hidden" && P.getComputedStyle(b).pointerEvents !== "none" && !b.closest(".tabellone-carta:not(.su)"); }).map(function (b) { return b.textContent.trim().slice(0, 24); }); };
 
   COPIONE.aggiungi("tb19", { nome: NOME + ": il polpo a quattro tentacoli, con uno e con due giri del corpo", fai: async function () {
-    var P = await X.apri(10, true, false, { nuova: true }), A = P.__tabellone, S = X.S(P), ko = [], note = [];
+    var P = await X.apri(10, true, false, { nuova: true, mappa: "polpo" }), A = P.__tabellone, S = X.S(P), ko = [], note = [];
     A.fai({ t: "zoom" }); await W.dorme(700); S.piu = 0;   // (si misura il tabellone largo; la strada più lunga è in tb36)
     var tav = P.document.querySelector(".tabellone-tavola").getBoundingClientRect(), C = [];
     [].forEach.call(P.document.querySelectorAll(".tabellone-u"), function (e) { var r = e.getBoundingClientRect(), n = P.document.querySelector(".tabellone-nm[data-n='" + e.getAttribute("data-n") + "']"); C.push([r.left + r.width / 2, r.top + r.height / 2, r.width / 2, n.textContent]); if (r.left < tav.left || r.right > tav.right || r.top < tav.top || r.bottom > tav.bottom) ko.push("fuori: " + n.textContent); var rn = n.getBoundingClientRect(); if (rn.width > r.width * 1.32 || rn.left < tav.left || rn.right > tav.right || rn.bottom > tav.bottom) ko.push("nome troppo lungo: " + n.textContent + " " + [rn.width, r.width, rn.left - tav.left, tav.right - rn.right, tav.width].map(Math.round)); });
@@ -1220,7 +1220,7 @@
   // tb36 (31 dic 2026): la strada più lunga (37, 42, 47, 52, 57 caselle): ogni passo va alla casella accanto, si entra nel centro dalla freccia giusta,
   // niente più Somma stonks, al centro si vince
   COPIONE.aggiungi("tb36", { nome: NOME + ": la strada più lunga, senza Somma stonks", fai: async function () {
-    var P = await X.apri(10, true, false, { nuova: true }), A = P.__tabellone, S = X.S(P), ko = [], note = [];
+    var P = await X.apri(10, true, false, { nuova: true, mappa: "polpo" }), A = P.__tabellone, S = X.S(P), ko = [], note = [];
     function dove(k) { var e = P.document.querySelector(k === 129 ? ".tabellone-u[data-n=\"129\"]" : ".tabellone-u[data-n=\"" + k + "\"]").getBoundingClientRect(); return [e.left + e.width / 2, e.top + e.height / 2, e.width / 2]; }
     if ([].some.call(P.document.querySelectorAll(".tabellone-nm"), function (x) { return x.textContent === "Somma"; })) ko.push("c\u0027è ancora Somma");
     for (var piu = 0; piu < 5; piu++) {
@@ -1236,6 +1236,51 @@
       note.push(N);
     }
     S.fase = "fine"; errori(); if (ko.length) no(ko.slice(0, 12).join(" · ")); return "strade da " + note.join(", ") + " caselle: passi sempre tra caselle vicine, nessuna Somma, si vince al centro";
+  } });
+
+  // tb37 (31 dic 2026): la strada unica: 60 caselle, ogni sfida due volte, metà da sopra e metà da sotto, le stesse caselle al contrario, si vince
+  // al capo opposto, «Not stonks» torna indietro nel proprio verso, chi si incrocia brinda, nomi e caselle che non si coprono
+  COPIONE.aggiungi("tb37", { nome: NOME + ": la strada unica, da sopra e da sotto", fai: async function () {
+    var P = await X.apri(10, true, false, { nuova: true }), A = P.__tabellone, S = X.S(P), ko = [], M = P.SG_TABELLONE_MAZZI.amici, q, i;
+    if (S.mappa !== "strada") no("la partita nuova non è sulla strada: " + S.mappa); if (!S.noZoom) A.fai({ t: "zoom" }); await W.dorme(900);
+    var conta = {}; M.strada.forEach(function (k) { conta[k] = (conta[k] || 0) + 1; if (!M.sfide[k]) ko.push("sfida che non esiste: " + k); });
+    if (M.strada.length !== 60 || Object.keys(conta).length !== 30 || Object.keys(conta).some(function (k) { return conta[k] !== 2; }) || conta.somma) ko.push("conti sbagliati " + JSON.stringify(conta));
+    if (S.players.filter(function (p) { return p.via === 1; }).length !== 5) ko.push("non divisi 5 e 5");
+    var su = S.players.findIndex(function (p) { return !p.via; }), giu = S.players.findIndex(function (p) { return p.via === 1; });
+    // disegno: 60 caselle dentro il tabellone, nessuna si tocca, nessun nome sopra un'altra casella o un altro nome
+    var tav = P.document.querySelector(".tabellone-tavola").getBoundingClientRect(), C = [].map.call(P.document.querySelectorAll(".tabellone-u"), function (e) { var r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, r: r.width / 2, n: +e.getAttribute("data-n") }; });
+    var N = [].map.call(P.document.querySelectorAll(".tabellone-nm"), function (e) { var r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, n: +e.getAttribute("data-n"), tx: e.textContent }; });
+    if (C.length !== 60 || N.length !== 60) ko.push("disegnate " + C.length);
+    C.forEach(function (c) {
+      if (c.x - c.r < tav.left || c.x + c.r > tav.right || c.y - c.r < tav.top || c.y + c.r > tav.bottom) ko.push("fuori la " + c.n);
+      C.forEach(function (e) { if (e.n > c.n && Math.hypot(c.x - e.x, c.y - e.y) < c.r + e.r + 2) ko.push("si toccano " + c.n + " e " + e.n); });
+      N.forEach(function (m) { if (m.n !== c.n && Math.hypot(Math.max(m.l - c.x, 0, c.x - m.r), Math.max(m.t - c.y, 0, c.y - m.b)) < c.r - 3) ko.push(m.tx + " (" + m.n + ") copre la " + c.n); });
+    });
+    N.forEach(function (m) { if (m.b > tav.bottom || m.r > tav.right || m.l < tav.left) ko.push("nome fuori " + m.tx); N.forEach(function (o) { if (o.n > m.n && m.l < o.r && o.l < m.r && m.t < o.b && o.t < m.b) ko.push("nomi sovrapposti " + m.tx + " e " + o.tx); }); });
+    // i due versi: le stesse caselle, al contrario; i sei numeri davanti sulle caselle giuste; VIA e ARRIVO si scambiano col turno
+    function a(chi, pos) { S.turno = chi; S.fase = "tira"; S.cas = null; S.players.forEach(function (x, j) { x.pos = j === chi ? pos : 0; x.pen = []; }); }
+    [su, giu].forEach(function (chi) {
+      for (q = 1; q <= 61; q++) {
+        a(chi, 0); A.vai(q); var att = q === 61 ? "bollito" : M.strada[chi === su ? q - 1 : 60 - q];
+        if (S.cas.k !== att || !!S.cas.fin !== (q === 61)) ko.push("passo " + q + " verso " + (chi === su ? "giù" : "su") + ": " + S.cas.k + " invece di " + att);
+        if (q < 61 && A.cella(S.players[chi]) !== (chi === su ? q : 61 - q)) ko.push("casella sbagliata al passo " + q);
+      }
+      a(chi, 20); A.fai({ t: "beve", id: S.players[chi].id, n: 1 }); var nd = P.document.querySelectorAll(".tabellone-davanti-n"); if (nd.length !== 6) ko.push("numeri davanti " + nd.length);
+      [].forEach.call(nd, function (e, v) { var r = e.getBoundingClientRect(), cc = C.filter(function (c) { return c.n === (chi === su ? 21 + v : 40 - v); })[0]; if (Math.hypot(r.left + r.width / 2 - cc.x, r.top + r.height / 2 - cc.y) > 3) ko.push("il " + (v + 1) + " è sulla casella sbagliata"); });
+      var vie = [].map.call(P.document.querySelectorAll(".tabellone-via b"), function (e) { return e.textContent; }).join(); if (vie !== (chi === su ? "VIA,ARRIVO" : "ARRIVO,VIA")) ko.push("capi: " + vie);
+    });
+    // Not stonks nei due versi: torna indietro verso la SUA partenza
+    for (i = 0; i < 2; i++) {
+      var ch = i ? giu : su, w; a(ch, 0); A.vai("sottrazione"); w = S.players[ch].pos; await W.dorme(150);
+      A.fai({ t: "stonks" }); if (!await W.aspetta(function () { return S.fase === "casella" && S.players[ch].pos !== w; }, 9000)) { ko.push("Not stonks non muove"); continue; }
+      if (S.players[ch].pos !== w - S.dado.v) ko.push("Not stonks: da " + w + " a " + S.players[ch].pos + " col " + S.dado.v);
+    }
+    // si incrociano sulla stessa casella: brindano tutti e due
+    a(su, 0); S.players[giu].pos = 41; var b0 = S.players[su].shot, b1 = S.players[giu].shot; A.vai(20); if (S.players[giu].shot !== b1 + 1 || S.players[su].shot < b0 + 1 || !S.cas.d.brindisi) ko.push("chi si incrocia non brinda");
+    // si vince in cima
+    a(giu, 60); A.vai(61); A.fai({ t: "avanti" }); await W.dorme(400); if (S.fase !== "fine") ko.push("non si vince"); else if (!/arrivato in cima/.test(P.document.querySelector(".tabellone-velo").textContent)) ko.push("la fine non dice «in cima»: " + P.document.querySelector(".tabellone-velo").textContent.slice(0, 80));
+    errori(); if (ko.length) no(ko.length + ": " + ko.slice(0, 14).join(" · "));
+    return "60 caselle, 30 sfide due volte, 5 e 5, le stesse caselle al contrario, numeri davanti giusti nei due versi, Not stonks e incrocio giusti, si vince al capo opposto";
   } });
 
   // tb32 (30 dic 2026): partita intera in 9 sulla TV grande, coi guai della serata in mezzo: telefono ricaricato, spento a lungo, cambiato, computer ricaricato

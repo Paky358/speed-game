@@ -12,6 +12,11 @@
 2. Sulla TV compare un QR grande. Un telefono solo lo inquadra e tocca **Prendi il telecomando**. (Se quel telefono non ha mai aperto Revel House, prima chiede «Come ti chiami?»: basta toccare **Gioca**.)
 3. Da qui in poi mouse e tastiera non servono più: si fa tutto da quel telefono.
 
+## Come si va avanti
+- La strada è una sola, 60 caselle. Il gioco vi divide a caso: metà parte **da sopra** (▼ giallo), metà **da sotto** (▲ celeste).
+- Vince chi arriva per primo **dall'altra parte**. Chi si incrocia sulla stessa casella brinda.
+- In 10 fino in fondo sono circa **4 ore e un quarto**: se non vi va, «Chiudiamo qui» quando volete e vince chi è più avanti.
+
 ## Sul telefono
 - **Gioco**: il dado, le ruote, le scelte, «Avanti».
 - **Shottini**: il conto di tutti, + e −. Qui ci sono anche i segni (🏷️ 👻 ✋🏼…) da toccare quando qualcuno sbaglia.
