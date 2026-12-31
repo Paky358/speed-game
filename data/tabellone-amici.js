@@ -109,7 +109,7 @@ window.SG_TABELLONE_MAZZI.amici = {
     antitoty: { titolo: "Anti-Totynema", icona: "💥", tipo: "antitoty", shot: 1,
       testo: "Bevi uno shottino e prendi l'Anti-Totynema. Quando vuoi, durante una sfida, scegli un altro giocatore: quello che beve lui raddoppia. Se deve berne 4, ne beve 8. Si usa una volta sola, poi sparisce. Se lui passa la sfida col Totynema, si salva." },
     ruota: { titolo: "Ruota Fortunata", icona: "🎡", tipo: "ruota",   // (14 dic 2026: «Ruota della fortuna» è il nome del programma TV: nelle scritte mai, regola fissa)
-      testo: "Eccoti nei panni di Gerry Scotti / Samira scegli una persona del sesso opposto che sarà la tua / il tuo Samira / Gerry che girerà la ruota con il numero degli shottini per prima, una volta visto il numero gira tu la ruota dei nomi per scoprire chi dovrà berli. Buona fortuna" },
+      testo: "Eccoti nei panni di Gerry Scotti / Samira scegli una persona del sesso opposto che sarà la tua / il tuo Samira / Gerry che girerà la ruota con il numero degli shottini (2, 3 o 4) per prima, una volta visto il numero gira tu la ruota dei nomi per scoprire chi dovrà berli. Buona fortuna" },
     somma: { titolo: "Somma stonks", icona: "📈", tipo: "muovi", verso: 1,
       testo: "No, la sfida non è fare un intervento da cartellino rosso e portati a casa crociati e caviglie, bensì prendi e tira di nuovo il dado e scopri di quante caselle vai avanti, buona fortuna." },
     // (14 dic 2026, il proprietario: il gioco delle rime si fa dal telefono (28 dic 2026: «al di fuori dei telefoni personali», ora solo dallo schermo); chi si rifiuta beve 3, chi lo fa male ne beve 1)
