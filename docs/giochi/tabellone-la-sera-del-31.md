@@ -30,7 +30,7 @@ Su ogni casella, sulla TV e sul telefono, c'è sempre una scritta:
 - **✅ Niente da segnare** → lì non si beve adesso.
 
 **Li segna da solo**: Casa, Re te gui, Carta bassa (con le carte del computer), Ruota Fortunata, Left or right, Democrazia, Voto segreto, Roulette russa, Totynema, Anti-Totynema.
-**Tocchi com'è andata o chi beve, e li segna**: President, Serenata, Daltony, Guglielmo Tell, O'paccr, Bim-Bum-Bamba, Mezzo stack, La Talpa, Mi Guardi, Non ho le prove, Fantastici 4, Carta bassa col vostro mazzo.
+**Tocchi com'è andata o chi beve, e li segna**: President, Serenata, Daltony, Guglielmo Tell, O'paccr, Bim-Bum-Bamba, Mezzo stack (7 e mezzo), La Talpa, Mi Guardi, Non ho le prove, Fantastici 4, Carta bassa col vostro mazzo.
 **Niente sulla casella, si tocca il segno quando uno sbaglia**: Baka, Rima Sosa, Mimmedesimo, Balzamo, Flautaro, Mano de Dios, Nomignolo.
 **Niente da segnare**: Compagno di bevute (da lì in poi beve insieme all'altro, da solo) e Not stonks (si torna indietro).
 

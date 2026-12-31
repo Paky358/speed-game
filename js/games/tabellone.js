@@ -178,12 +178,12 @@
     if (L) return ["si", "✅ Già segnati: " + L];
     if (NIENTE_QUI.indexOf(T) >= 0) return ["si", "✅ Niente da segnare qui"];
     if (T === "penitenza") return ["si", "✅ Niente da segnare adesso: " + (SBAGLIA[s.pen] ? "se sbaglia" : "quando succede") + " toccate il segno " + PEN[s.pen].icona];
-    var mano = chiusa ? "✋ Niente segnato: se qualcuno ha bevuto, segnatelo a mano in 🥃 Shottini" : null;
+    var mano = chiusa ? "✋ Niente segnato: se qualcuno ha bevuto, segnatelo a mano in «Shottini»" : null;
     if (LI_FA_IL_GIOCO.indexOf(T) >= 0 && !d.mz) {
       var fatto = T === "voto" || T === "democrazia" ? d.svf : T === "roulette" ? (d.r6 && d.r6.fine) || (d.rr && !d.rr.attesa && d.rr.dati && d.rr.dati.length) : T === "cartabassa" ? d.cb && d.cb.fine : T === "ruota" || T === "leftright" ? d.esito : T === "casa" || T === "retegui" ? d.pre : d.preso;
       if (!fatto) return ["poi", mano || "⏳ Non ancora segnati: li segna il gioco"];
       if (((T === "voto" || T === "democrazia") && !noto(c, s)) || d.esito === "ok") return ["si", "✅ Già segnati: non beve nessuno"];
-      return ["mano", mano || "✋ Annullati: ora sono da segnare a mano in 🥃 Shottini"];
+      return ["mano", mano || "✋ Annullati: ora sono da segnare a mano in «Shottini»"];
     }
     if ((d.esito && !/^🍻|^🙅/.test(d.esito)) || (T === "daltony" && d.dal && d.i >= d.dal.length)) return ["si", "✅ Già segnati: non beve nessuno"];
     return ["mano", mano || "✋ Da segnare a mano: toccate " + (COM_ANDATA.indexOf(T) >= 0 || s.preset ? "com'è andata" : "chi beve")];
@@ -917,12 +917,14 @@
     else if (S.fase === "casella" && UI.carta.classList.contains("su")) zone.push(UI.carta);
     var scelta = UI && (UI.carta.querySelector(".tabellone-arg") || (S.cas && sfidaCas(S.cas).s.tipo === "mani" && !S.cas.d.avv));   // (mentre si sceglie l'argomento, il tema o chi si sfida: niente «Chi beve?», come sul telefono)
     var antiW = UI && UI.carta.querySelector(".tabellone-anti-w");   // (💥 mentre si sceglie chi beve il doppio: solo i nomi e «Non adesso»)
+    var argW = UI && UI.carta.querySelector(".tabellone-arg");
     zone.forEach(function (z) {
       [].forEach.call(z.querySelectorAll("button, [role=button]"), function (b) {
         if (antiW && z === UI.carta && !antiW.contains(b)) return;
         if (b.disabled || b.closest("[data-tel=no], .tabellone-segreto, .tabellone-regola-v") || b.classList.contains("tabellone-regola-b")) return;
         if ((rime || conf) && !b.offsetParent) return;
         if (scelta && b.closest(".tabellone-preset, .tabellone-tessere")) return;
+        if (argW && b.classList.contains("tabellone-pill")) return;   // (Totynema e Anti-Totynema tornano appena scelto l'argomento: con tutti gli argomenti sul telefono non ci stanno)
         var g = "tasto", tx = (b.textContent || "").replace(/\s+/g, " ").trim(), al = b.getAttribute("aria-label") || "";
         if (b.classList.contains("tabellone-tes")) { g = "nome"; var tn = b.querySelector(".tabellone-tnome"), tc = b.querySelector(".tabellone-tn"); tx = (tn ? tn.textContent : tx) + " +1" + (tc ? " · 🥃" + tc.textContent : ""); }
         else if (b.classList.contains("tabellone-meno") || b.classList.contains("tabellone-nb-meno")) { g = "meno"; tx = "−"; }
@@ -2034,7 +2036,7 @@
           if (!chiLato.length) dl.appendChild(nota("😅 Di qua non c'è nessuno: salvi tutti."));
           else if (d.esito) dl.appendChild(esitoFatto(c));
           w.appendChild(dl);
-          if (chiLato.length && !d.esito) fai({ t: "latoBeve" });   // (lo segna il gioco, come la ruota dei nomi)
+          if (!d.esito) fai({ t: "latoBeve" });   // (lo segna il gioco, come la ruota dei nomi)
         }, d.gl.piano));
         break;
       case "rima":   // 🎤 (14 dic 2026, il proprietario: il gioco delle rime dal telefono; chi si rifiuta beve 3, chi lo fa male 1)
@@ -2072,7 +2074,7 @@
       S.players.filter(function (p) { return bv.chi !== "altri" || p.id !== chi.id; }).forEach(function (p) {
         var n = (cnt[p.id] || []).length;
         var kids = [disco(p.gt, 30), el("span", { text: p.nome })];
-        if (n) kids.push(el("b", { class: "tabellone-nb-n", text: "🥃" + (n > 1 ? "×" + n : "") }));
+        if (n) kids.push(el("b", { class: "tabellone-nb-n" }, [el("span", { class: "tabellone-solo-dato", text: "🥃" }), bicchierino(), n > 1 ? el("span", { text: "×" + n }) : null]));
         if (n && bv.piu) kids.push(el("span", { class: "tabellone-nb-meno", role: "button", "aria-label": "Togli uno shottino a " + p.nome, text: "−", onclick: function (e) { e.stopPropagation(); fai({ t: "conta", id: p.id, n: -1 }); } }));
         gb.appendChild(el("button", { class: "tabellone-nb" + (n ? " scelto" : ""), onclick: function () { fai({ t: "conta", id: p.id, n: n && !bv.piu ? -1 : 1 }); } }, kids));
       });
@@ -2735,13 +2737,13 @@
       }
       if (tc && tc.gira) return msg("🎡", "La ruota gira…", "Guardate la TV.", corpo);
       if (tc && tc.es && !sg && !(c && c.nomig) && vm.f !== "fine") corpo.appendChild(el("div", { class: "tabellone-t-es", text: tc.es }));
-      if ((vm.st || []).length && vm.f === "casella" && !vm.ruota && !domanda) corpo.appendChild(righeStato(vm.st, "tabellone-stati tel"));
+      if ((vm.st || []).length && vm.f === "casella" && !vm.ruota && !domanda) corpo.appendChild(righeStato(vm.st, "tabellone-stati tel" + (L.some(function (x) { return x.g === "corto"; }) ? " piccola" : "")));
       if (!L.length) return msg("📺", "Guardate la TV", "", corpo);
       var tasti = el("div", { class: "tabellone-t-tasti" }), piede = el("div", { class: "tabellone-t-riga piede" }), griglia = null, ultimo = null;
       L.forEach(function (x, i) {
         if (x.g === "meno") { if (ultimo) ultimo.appendChild(el("span", { class: "tabellone-t-meno", role: "button", "aria-label": "Togli uno shottino", text: "−", onclick: function (e) { e.stopPropagation(); toccaTv(x, i); } })); return; }
         var b = tastoTv(x, i);
-        if (x.g === "nome" || x.g === "corto") { if (!griglia || griglia._g !== x.g) { griglia = el("div", { class: "tabellone-t-griglia" + (x.g === "corto" ? " corti" + (L.length < 25 ? " due" : "") : "") }); griglia._g = x.g; tasti.appendChild(griglia); } griglia.appendChild(b); ultimo = b; return; }
+        if (x.g === "nome" || x.g === "corto") { if (!griglia || griglia._g !== x.g) { griglia = el("div", { class: "tabellone-t-griglia" + (x.g === "corto" ? " corti" + (L.length < 25 ? " due" : " tanti") : "") }); griglia._g = x.g; tasti.appendChild(griglia); } griglia.appendChild(b); ultimo = b; return; }
         griglia = null; ultimo = null;
         if (x.g === "avanti" || x.g === "piccolo") piede.appendChild(b); else tasti.appendChild(b);
       });
@@ -2751,7 +2753,7 @@
     function toccaTv(x, i) { invia({ t: "clic", k: T.com.k, kk: T.com.kk, i: i, id: x.id }); vibra(15); }
     function tastoTv(x, i) {   // (nei nomi il conto resta sempre intero: si accorcia solo il nome)
       var m = x.g === "nome" && /^(.*?)( \+1| beve \d+)?(?: · )?(🥃.*)?$/.exec(x.tx), b = el("button", { class: "tabellone-t-b " + x.g + (x.s ? " scelto" : ""), onclick: function () { toccaTv(x, i); } });
-      if (m) { b.appendChild(el("span", { class: "tabellone-t-nm", text: m[1] })); b.appendChild(el("span", { class: "tabellone-t-nc", text: (m[2] || "") + (m[3] ? " " : "") + (m[3] || "") })); }
+      if (m) { b.appendChild(el("span", { class: "tabellone-t-nm", text: m[1] })); b.appendChild(el("span", { class: "tabellone-t-nc" }, [m[2] ? el("span", { text: m[2] }) : null, m[3] ? bicchierino() : null, m[3] ? el("span", { text: m[3].replace("🥃", "") }) : null])); }
       else b.textContent = x.tx;
       return b;
     }
@@ -2891,7 +2893,7 @@
       // 📺 la TV mentre comanda il telefono: niente tasti (restano nella pagina, il telefono li tocca da lontano)
       ".tabellone-tvp{display:none}.solo-tv .tabellone-tvp{display:flex;align-items:center;gap:12px;padding:8px;border-radius:16px;background:var(--o-carta);border:1px solid var(--o-filo)}.tabellone-tvp .tabellone-qr{width:clamp(92px,8.4vw,190px);border-radius:8px;flex:none}.tabellone-tvp-t{display:flex;flex-direction:column;gap:3px;min-width:0;line-height:1.15}.tabellone-tvp-t span{font-size:.85em;opacity:.75}.tabellone-tvp.giu{border-color:var(--o-ambra)}.tabellone-tvp.giu b{color:var(--o-ambra)}",
       ".tabellone-tvp-b{visibility:hidden;align-self:flex-start;padding:4px 10px;border-radius:999px;border:1px solid var(--o-filo-oro);background:transparent;color:#fff;font:inherit;font-size:.75em;font-weight:800;cursor:pointer}.topo .tabellone-tvp-b{visibility:visible}",
-      ".solo-tv .tabellone-attrezzi,.solo-tv .tabellone-tira,.solo-tv .tabellone-esci,.solo-tv .tabellone-striscia,.solo-tv .tabellone-tasto,.solo-tv .tabellone-c-testa button.tabellone-pill,.solo-tv .tabellone-c-nota.piccola{display:none}.solo-tv.topo .tabellone-esci{display:block}",
+      ".solo-tv .tabellone-attrezzi,.solo-tv .tabellone-tira,.solo-tv .tabellone-esci,.solo-tv .tabellone-striscia>:not(.tabellone-stati),.solo-tv .tabellone-tasto,.solo-tv .tabellone-c-testa button.tabellone-pill,.solo-tv .tabellone-c-nota.piccola{display:none}.solo-tv.topo .tabellone-esci{display:block}",
       ".solo-tv .tabellone-carta .tabellone-nb:not(.scelto){display:none}.solo-tv .tabellone-latob .tabellone-nb:not(.scelto),.solo-tv .tabellone-arg .tabellone-nb:not(.scelto){display:flex}.solo-tv .tabellone-nb-meno{display:none}.solo-tv .tabellone-carta button,.solo-tv .tabellone-riga{cursor:default;pointer-events:none}.solo-tv .tabellone-c-testo{font-size:clamp(20px,2.05vw,42px)}.solo-tv .tabellone-c-testo.con-ruota{font-size:clamp(15px,1.25vw,26px)}",
       ".schermata.tabellone-piena{padding:0!important;min-height:0;height:var(--alt,100dvh);overflow:hidden}",
       ".schermata.tabellone-piena>.testa,.schermata.tabellone-piena>.piede{display:none}",
@@ -2960,7 +2962,7 @@
       ".tabellone-arrivo{cursor:default;font-size:.8em}",
       // chi ha tanti segni: vanno su una riga loro, sotto il nome, larga quanto la scheda
       ".tabellone-scena .tabellone-lista .tabellone-riga.molti{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;column-gap:10px;row-gap:3px;flex:none;max-height:none;padding-top:4px;padding-bottom:5px}.tabellone-riga.molti .tabellone-nomi{display:contents}.tabellone-riga.molti .tabellone-disco{grid-area:1/1}.tabellone-riga.molti .tabellone-nome{grid-area:1/2;align-self:center}.tabellone-riga.molti .tabellone-pos{grid-area:1/3;align-self:center}.tabellone-riga.molti .tabellone-shot{grid-area:1/4}.tabellone-scena .tabellone-riga.molti .tabellone-segni{grid-area:2/1/3/5;flex-wrap:wrap;overflow:visible;gap:4px 6px}",
-      ".tabellone-stati{display:flex;flex-direction:column;gap:6px}.tabellone-stati:empty{display:none}.tabellone-stato{padding:.45em .8em;border-radius:12px;font-weight:800;line-height:1.2;background:rgba(255,255,255,.07);border:1px solid var(--o-filo);font-size:clamp(17px,1.5vw,30px)}.tabellone-stato.si{background:rgba(46,204,130,.16);border-color:rgba(46,204,130,.55)}.tabellone-stato.mano{background:rgba(255,180,60,.16);border-color:rgba(255,180,60,.6)}.tabellone-stati.lato{flex:none}.tabellone-stati.lato .tabellone-stato{font-size:clamp(13px,1.05vw,21px);padding:.4em .7em}.tabellone-stati.tel{flex:none;gap:4px}.tabellone-stati.tel .tabellone-stato{font-size:14px;padding:6px 10px;border-radius:10px}",
+      ".tabellone-solo-dato{display:none}.tabellone-nb-n .tabellone-bicch,.tabellone-t-nc .tabellone-bicch{margin-left:6px;vertical-align:middle}.tabellone-stati{display:flex;flex-direction:column;gap:6px}.tabellone-stati:empty{display:none}.tabellone-stato{padding:.45em .8em;border-radius:12px;font-weight:800;line-height:1.2;background:rgba(255,255,255,.07);border:1px solid var(--o-filo);font-size:clamp(17px,1.5vw,30px)}.tabellone-stato.si{background:rgba(46,204,130,.16);border-color:rgba(46,204,130,.55)}.tabellone-stato.mano{background:rgba(255,180,60,.16);border-color:rgba(255,180,60,.6)}.tabellone-stati.lato{flex:none}.tabellone-stati.lato .tabellone-stato{font-size:clamp(13px,1.05vw,21px);padding:.4em .7em}.tabellone-stati.tel{flex:none;gap:4px}.tabellone-stati.tel .tabellone-stato{font-size:13.5px;padding:6px 10px;border-radius:10px}.tabellone-stati.tel.piccola .tabellone-stato{font-size:12px;padding:2px 8px}",
       ".tabellone-suonib{margin-left:6px}.solo-tv .tabellone-suonib{display:none}",
       ".tabellone-grido{position:absolute;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;background:rgba(6,8,18,.72);pointer-events:none;animation:tabelloneGrido 3.6s ease-in-out both}.tabellone-grido>div{display:flex;flex-direction:column;align-items:center;gap:1.2vh;text-align:center;padding:4vh 4vw;max-width:88%}.tabellone-grido i{font-style:normal;font-size:clamp(60px,15vh,170px);line-height:1}.tabellone-grido span{font-weight:800;font-size:clamp(20px,4vh,46px)}.tabellone-grido b{font-weight:900;font-size:clamp(28px,7.5vh,84px);line-height:1.05;color:var(--n-lampone)}@keyframes tabelloneGrido{0%{opacity:0;transform:scale(.92)}8%{opacity:1;transform:none}88%{opacity:1}100%{opacity:0}}",
       ".tabellone-pos{font-size:.8em;opacity:.65;font-weight:700}.tabellone-shot{font-weight:900;font-size:1.15em;min-width:3em;display:inline-flex;align-items:center;justify-content:flex-end;gap:.3em;font-variant-numeric:tabular-nums}.tabellone-shot b{min-width:1.15em;text-align:right}.tabellone-bicch{display:inline-block;flex:none;width:.95em;height:1.14em;vertical-align:-.2em}.tabellone-bicch svg{display:block;width:100%;height:100%}",
@@ -3049,7 +3051,7 @@
       ".tabellone-t-conti{overflow-y:auto}.tabellone-t-conto.molti{flex:none;max-height:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;grid-auto-rows:auto;padding-top:4px;padding-bottom:7px;row-gap:5px}.tabellone-t-conto.molti .tabellone-t-segni{order:9;grid-column:1/-1;flex-wrap:wrap;overflow:visible;gap:6px}.tabellone-t-conto.molti .tabellone-t-segni button{min-width:44px;height:36px;padding:0 9px;max-width:100%;font-weight:800;white-space:nowrap}.tabellone-t-segni{display:flex;gap:3px;overflow:hidden}.tabellone-t-segni button{height:32px;padding:0 5px;border-radius:9px;border:1px solid var(--o-filo-oro);background:var(--o-carta-2);color:#fff;font:inherit;font-size:.9em}.tabellone-t-tot{min-width:1.7em;text-align:center;font-size:1.25em;font-variant-numeric:tabular-nums}.tabellone-t-pm{flex:none;width:44px;height:min(100%,42px);min-height:34px;border-radius:11px;border:1px solid var(--o-filo-oro);background:var(--o-carta-2);color:#fff;font:inherit;font-size:1.3em;font-weight:900;line-height:1;cursor:pointer}.tabellone-t-pm.piu{border:2px solid var(--n-lampone)}" +
       ".tabellone-t-foglio{position:fixed;inset:0;z-index:40;display:none;align-items:flex-end;background:rgba(5,6,14,.7)}.tabellone-t-foglio.su{display:flex}.tabellone-t-fg{width:100%;max-width:600px;margin:0 auto;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:22px 22px 0 0;background:var(--o-carta-piena);border:1px solid var(--o-filo-oro)}.tabellone-t-fgt{display:flex;align-items:center;gap:10px}.tabellone-t-fgt b{flex:1;font-size:1.1em}.tabellone-t-fg .tabellone-campo{flex:none;font-size:17px}" +
       ".tabellone-t-tieni{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:92px;padding:10px;border-radius:18px;border:2px dashed var(--o-filo-oro);background:var(--o-carta);color:#fff;font:inherit;touch-action:none;user-select:none;-webkit-user-select:none}.tabellone-t-tieni span{font-weight:800}.tabellone-t-sg{display:none;font-size:1.6em}.tabellone-t-tieni.vedo .tabellone-t-sg{display:block}.tabellone-t-tieni.vedo span,.tabellone-t-tieni.vedo small{display:none}" +
-      ".tabellone-t-cod{opacity:.6;font-weight:700;text-align:center}@media (max-height:700px){.tabellone-t-corpo,.tabellone-t-tasti{gap:5px}.tabellone-t-corpo .tabellone-t-b{padding-top:6px;padding-bottom:6px;font-size:.88em}.tabellone-t-corpo .tabellone-t-griglia{gap:4px}.tabellone-t-corpo .tabellone-t-griglia .tabellone-t-b{padding-top:5px;padding-bottom:5px;font-size:.84em}.tabellone-t-cas{font-size:1em}.tabellone-t-tieni{min-height:64px;padding:6px}.tabellone-t-corpo .tabellone-t-riga.piede .tabellone-t-b{padding-top:11px;padding-bottom:11px}}.tabellone-t-nomi.piccoli{gap:6px}.tabellone-t-nomi.piccoli .tabellone-t-nome{min-height:0;padding:7px;flex-direction:row;font-size:1em;justify-content:flex-start}.tabellone-t-nomi.piccoli .tabellone-t-nome .tabellone-disco{width:30px;height:30px}",
+      ".tabellone-t-cod{opacity:.6;font-weight:700;text-align:center}@media (max-height:700px){.tabellone-t-corpo,.tabellone-t-tasti{gap:5px}.tabellone-t-corpo .tabellone-t-b{padding-top:6px;padding-bottom:6px;font-size:.88em}.tabellone-t-corpo .tabellone-t-griglia{gap:4px}.tabellone-t-corpo .tabellone-t-griglia .tabellone-t-b{padding-top:5px;padding-bottom:5px;font-size:.84em}.tabellone-t-cas{font-size:1em}.tabellone-t-tieni{min-height:64px;padding:6px}.tabellone-t-corpo .tabellone-t-griglia.tanti{gap:3px}.tabellone-t-corpo .tabellone-t-griglia.tanti .tabellone-t-b{padding-top:4px;padding-bottom:4px}.tabellone-t-corpo .tabellone-t-riga.piede .tabellone-t-b{padding-top:11px;padding-bottom:11px}}.tabellone-t-nomi.piccoli{gap:6px}.tabellone-t-nomi.piccoli .tabellone-t-nome{min-height:0;padding:7px;flex-direction:row;font-size:1em;justify-content:flex-start}.tabellone-t-nomi.piccoli .tabellone-t-nome .tabellone-disco{width:30px;height:30px}",
       // 📱 sul telefono (14 dic 2026, il proprietario: «adesso devo scorrere con lo schermo e non si vede per intera»): la casella aperta
       // prende tutto lo schermo, testata in una riga, la regola in 4 righe (📖 per leggerla tutta), i nomi su 4 colonne; con la ruota
       // la regola sparisce e la ruota si fa grande quanto lo spazio (ruotaNodo, adatta). Niente scorrimento per giocare. La carta è piena (dietro non si vede la lista).
