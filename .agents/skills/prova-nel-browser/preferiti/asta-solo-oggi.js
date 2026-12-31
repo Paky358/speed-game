@@ -90,14 +90,14 @@
     // 🌍🌐 (30 dic 2026) chi vede Europa e Nazionali: le voci a parole su una riga loro, larghe quanto la scritta, mai accavallate; gli anni sotto, 6 per riga, senza vuoto in più
     var par = [].slice.call(d.querySelectorAll(".as-anni .as-parole > .modo-chip")), tutte = [].slice.call(d.querySelectorAll(".as-anni .modo-chip"));
     if (par.length) {
-      if (par.map(function (b) { return b.textContent.trim(); }).join() !== "Oggi,Europa,Nazionali") no("la prima riga dice " + par.map(function (b) { return b.textContent.trim(); }).join());
+      if (!/^Oggi,Europa(,Nazionali)?$/.test(par.map(function (b) { return b.textContent.trim(); }).join())) no("la prima riga dice " + par.map(function (b) { return b.textContent.trim(); }).join());
       par.forEach(function (b) { var m = b.querySelector(".mt"); if (m.scrollWidth > b.clientWidth + 1) no(b.textContent + ": la scritta è tagliata"); var r = b.getBoundingClientRect(), x = (r.left + r.right) / 2, n = 0; for (var y = Math.floor(r.top) - 20; y < r.bottom + 20; y++) { var e = d.elementFromPoint(x, y); if (e && b.contains(e)) n++; } if (n < 44) no(b.textContent + " prende il dito solo per " + n + " px"); });
       var R = tutte.map(function (b) { return b.getBoundingClientRect(); });
       for (var i1 = 0; i1 < R.length; i1++) for (var i2 = i1 + 1; i2 < R.length; i2++) if (R[i1].left < R[i2].right - 1 && R[i2].left < R[i1].right - 1 && R[i1].top < R[i2].bottom - 1 && R[i2].top < R[i1].bottom - 1) no(tutte[i1].textContent + " si accavalla con " + tutte[i2].textContent);
       var yP = par[0].getBoundingClientRect().bottom, anni = chip.filter(function (b) { return !b.closest(".as-parole"); }), y1 = anni[0].getBoundingClientRect().top, y2 = anni[6].getBoundingClientRect().top;
       if (anni.slice(0, 6).some(function (b) { return Math.abs(b.getBoundingClientRect().top - y1) > 1; }) || anni.length !== 11) no("gli anni non sono 6 per riga");
       if (y2 - y1 > 37) no("tra le righe degli anni c'è un vuoto di " + Math.round(y2 - y1 - 36) + " px"); if (y1 < yP) no("gli anni stanno sopra le voci");
-      ["Europa", "Nazionali"].forEach(function (t) { var b = par.filter(function (x) { return x.textContent.trim() === t; })[0], m = b.querySelector(".mt"), fs0 = parseFloat(w.getComputedStyle(m).fontSize), fs1 = parseFloat(w.getComputedStyle(anni[0].querySelector(".mt")).fontSize); if (Math.abs(fs0 - fs1) > 0.5) no(t + ": scritta di " + fs0 + " px, gli anni " + fs1); });
+      ["Europa", "Nazionali"].forEach(function (t) { var b = par.filter(function (x) { return x.textContent.trim() === t; })[0]; if (!b) return; var m = b.querySelector(".mt"), fs0 = parseFloat(w.getComputedStyle(m).fontSize), fs1 = parseFloat(w.getComputedStyle(anni[0].querySelector(".mt")).fontSize); if (Math.abs(fs0 - fs1) > 0.5) no(t + ": scritta di " + fs0 + " px, gli anni " + fs1); });
     }
     var h0 = F.offsetHeight, vuota = 0, altro = [], box = F.closest(".pp-regole");
     var oss = new w.MutationObserver(function (l) { l.forEach(function (m) { if (!F.contains(m.target) && m.target.closest && !m.target.closest(".as-anni")) altro.push(m.target.className); }); if (!F.querySelector("img")) vuota++; }); oss.observe(box, { subtree: true, childList: true, attributes: true, characterData: true });

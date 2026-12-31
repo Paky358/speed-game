@@ -2889,6 +2889,7 @@
       "Chi ha già l'offerta più alta <b>può rialzare ancora</b> (tocca di nuovo la sua faccina, o il tasto): è strategia, così chi ha pochi crediti non ci arriva più. Sotto ogni squadra si leggono i crediti e <b>fin dove può arrivare</b>.",
       "Sul maxischermo, accanto al calciatore all'asta: <b>🎯 RIGORISTA</b>, <b>🦶 PUNIZIONI</b> e <b>🚩 ANGOLI</b> col numero (1°, 2° o 3° della squadra), quelli veri della stagione. Nella giornata contano: il rigore e la punizione diretta li segna chi li batte, e l'assist sull'angolo e sulla punizione messa in mezzo è di chi la batte.",
       "<b>📅 Stagione</b> (in cima alle regole): si gioca con la Serie A di oggi o con una degli <b>11 campionati passati</b>, dal 2015-16 al 2025-26, coi calciatori, i numeri e le maglie di quell'anno; negli anni passati escono soprattutto i <b>nomi forti</b>. Vale sullo stesso telefono, coi Bot e con gli amici; in <b>«Trova la partita»</b> scegli tra quest'anno e la <b>stagione del giorno</b>, uguale per tutti, e trovi solo chi ha scelto la stessa.",
+      "<b>🌍 Europa</b> (accanto a «Oggi»): si gioca coi <b>grandi club d'Europa</b> di quest'anno. Toccandola escono 20 squadre già scelte; chi ospita ne cambia una con la ✕, ne pesca altre 20 o usa una delle <b>sue liste</b> (fino a 5, col nome che vuole). Tutto il resto è uguale: stessi crediti, stessa rosa, una giornata di 10 partite. Per ora in Europa niente figurine né trofei.",
       "<b>🏷️ Come si compra</b> (nel ⚙️): 🔨 l'asta normale coi rilanci; <b>✉️ tutta a buste</b>: ognuno scrive in segreto quanto offre (o passa), si aprono le buste una alla volta <b>in ordine a caso</b> (👑 su chi è in testa, 🥁 il rullo sull'ultima) e vince la più alta, che paga quello che ha scritto; <b>✉️ buste solo per i big</b>: a busta solo i più forti, gli altri all'asta normale. A pari offerta più alta <b>spareggio</b> a busta solo tra loro (almeno +1); se sono ancora pari decide la <b>ruota</b> (e se nessuno dei pari può alzare, perché ha già offerto il suo massimo, subito la ruota). Mai «vince chi ha chiuso prima».",
       (ovrAcceso() ? "Alla fine si scopre l'<b>overall</b> di ogni calciatore (quanto vale davvero, da 68 a 93, come nei videogiochi di calcio), dalla rosa più debole alla più forte." : "Alla fine si scoprono le <b>quotazioni vere</b> dei calciatori, dalla rosa che vale meno a quella che vale di più.") + " Poi si gioca <b>⚽ una giornata di Serie A finta</b>, come nel fantacalcio vero: i vostri calciatori non giocano tra di loro, ognuno gioca con la sua squadra contro chi capita (le 20 squadre si sorteggiano; i risultati dipendono soprattutto da quanto sono forti le squadre, cioè dall'overall dei loro titolari, e un po' dai gol veri dell'anno scorso). I gol li segnano soprattutto i più quotati e gli attaccanti; i rigori li tirano i <b>🎯 rigoristi</b> di quest'anno (all'asta c'è la scritta sul maxischermo); i cartellini dipendono da quanti ne ha presi davvero ognuno. Chi comprate gioca sempre. Tutti partono da 6 in pagella (il portiere di solito resta a 6), poi voti e bonus come nel fantacalcio: <b>gol +3</b>, <b>assist +1</b>, <b>giallo −0,5</b>, <b>rosso −1</b>, <b>rigore sbagliato −3</b>, <b>autogol −2</b>; per il portiere <b>gol subito −1</b>, <b>porta inviolata +1</b> (ce l'ha già dal fischio d'inizio e la perde al primo gol subito), <b>rigore parato +3</b>. Sul campo si vedono con calma i momenti dei vostri calciatori (anche i pali e le parate), col nome e la faccina di chi li ha comprati; a fine primo tempo e al fischio finale arrivano le pagelle. Vince chi fa <b>più fantapunti</b> (a pari punti la rosa che vale di più, poi chi ha più crediti avanzati).",
       "La giornata si spegne nel ⚙️: allora vince la rosa che <b>vale di più</b> (a pari valore chi ha <b>più crediti avanzati</b>).",
@@ -3173,14 +3174,18 @@
       var slB = fascia && (slVede() || (slOspite() && eSL(slOspite().stag))) ? el("div", { class: "eu-regole", hidden: true }) : null, slTok = 0, slGr = null;
       if (slOspite()) dove.stagione = slOspite().stag;   // 👥 (la copia delle regole di chi entra: la stagione e le 20 sono quelle della foto di chi ospita)
       if (fascia) SL_RIDISEGNA = function () {   // (le regole riusate dalla rivincita: le 20 del seme nuovo; e chi entra, quando chi ospita cambia le squadre)
-        var o = slOspite(); if (o && eSL(o.stag) && !slB) slMonta();
+        var o = slOspite(); if (o && eSL(o.stag) && !slB) slMonta(); else if (o && slB) voceNZ();
         if (o && (o.stag || null) !== (dove.stagione || null)) return scegliStagione(o.stag || null);
         if (eSL(dove.stagione)) slMostra(dove.stagione);
       };
       function slMonta() {   // (chi entra non ha le voci «Europa» e «Nazionali»: compaiono quando chi ospita gioca lì)
-        slB = el("div", { class: "eu-regole", hidden: true }); [SL.id, NZ.id].forEach(chipStagione);
-        slGr.insertBefore(el("div", { class: "as-parole pp-scelte" }, ["oggi", SL.id, NZ.id].map(function (k) { return bS[k]; })), slGr.firstChild); slGr.classList.add("con-parole");
-        fascia.box.parentNode.insertBefore(slB, fascia.box.nextSibling);
+        slB = el("div", { class: "eu-regole", hidden: true }); chipStagione(SL.id);
+        slGr.insertBefore(el("div", { class: "as-parole pp-scelte" }, ["oggi", SL.id].map(function (k) { return bS[k]; })), slGr.firstChild); slGr.classList.add("con-parole");
+        fascia.box.parentNode.insertBefore(slB, fascia.box.nextSibling); voceNZ();
+      }
+      function voceNZ() {   // 🌐 (chi entra e non vede le Nazionali: la voce c'è solo mentre chi ospita gioca lì)
+        if (nzVede()) return; var si = !!(slOspite() && eNZ(slOspite().stag)), p = slGr && slGr.querySelector(".as-parole"); if (!p) return;
+        if (si && !bS[NZ.id]) { chipStagione(NZ.id); p.appendChild(bS[NZ.id]); } else if (!si && bS[NZ.id]) { p.removeChild(bS[NZ.id]); delete bS[NZ.id]; }
       }
       // 🌍 le squadre cambiate da un foglio (sta fuori dalle regole): si ridisegna e si avvisa la saletta, che lo manda agli amici
       function slUsa(l) { dove.slScelte = l; slMostra(dove.stagione); try { slB.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) {} }
@@ -3217,13 +3222,14 @@
         });
       }
       function scegliStagione(v) { dove.stagione = v; STAG_IMP = v; Object.keys(bS).forEach(function (k) { bS[k].className = "modo-chip" + ((k === "oggi" ? null : k) === v ? " attiva" : ""); }); if (fascia) { fascia.box.style.display = eSL(v) ? "none" : ""; if (!eSL(v)) fascia.mostra(v || "oggi"); } slMostra(v); if (v) caricaStagione(v); }
-      ["oggi"].concat(slB ? [SL.id, NZ.id] : [], ELENCO_STAGIONI.slice().sort().reverse()).forEach(chipStagione);
+      var parole = slB ? ["oggi", SL.id].concat(nzVede() || (slOspite() && eNZ(slOspite().stag)) ? [NZ.id] : []) : [];   // 🌍🌐 (le voci a parole su una riga loro)
+      ["oggi"].concat(parole.slice(1), ELENCO_STAGIONI.slice().sort().reverse()).forEach(chipStagione);
       function chipStagione(s) {   // (Oggi, poi le stagioni dalla più recente; sul tasto si vede «18-19», l'anno intero è nella fascia)
         bS[s] = el("button", { class: "modo-chip", type: "button", "aria-label": s === "oggi" ? "Oggi" : eSL(s) ? slInfo(s).nome : "Stagione " + s, onclick: function () { if (s === SL.id) dove.slScelte = SL_TOP.slice(); scegliStagione(s === "oggi" ? null : s); } }, [ el("div", { class: "mt" }, s === "oggi" ? ["Oggi"] : eSL(s) ? [slInfo(s).corto] : [el("i", { text: s.slice(0, 2) }), s.slice(2)]) ]);   // 🏆 (toccando «Europa» escono SEMPRE le 20 scelte da noi)
       }
       if (fascia) {   // (🔓 dal 27 dic 2026 per tutti: ANNI_A_TUTTI)
         wrapFanta.appendChild(titolino(el, "📅", "Stagione"));
-        var parole = slB ? ["oggi", SL.id, NZ.id] : [], anni = Object.keys(bS).filter(function (k) { return parole.indexOf(k) < 0; }).map(function (k) { return bS[k]; });   // 🌍🌐 (le voci a parole su una riga loro, solo per chi le vede)
+        var anni = Object.keys(bS).filter(function (k) { return parole.indexOf(k) < 0; }).map(function (k) { return bS[k]; });
         wrapFanta.appendChild(slGr = el("div", { class: "modo-griglia as-anni" + (parole.length ? " con-parole" : ""), "data-pp-col": "4" }, (parole.length ? [ el("div", { class: "as-parole pp-scelte" }, parole.map(function (k) { return bS[k]; })) ] : []).concat(anni)));
         wrapFanta.appendChild(fascia.box);
         if (slB) wrapFanta.appendChild(slB);
@@ -4025,7 +4031,7 @@
   //  INTERRUTTORE SUPERLEGA: false = spento per tutti (la scelta non c'è e una partita non può essere di questo modo); window.__superlega: per prove e foto.
   //  → docs/giochi/astafanta-superlega-gioco.md
   // =========================================================
-  var SUPERLEGA = false;
+  var SUPERLEGA = true;   // 🌍 ACCESO PER TUTTI (31 dic 2026, il proprietario: «dopo questi aggiusti apri a tutti la modalità europa, quella delle nazionali ce la studiamo un altro po»). Le Nazionali: NZ_TUTTI
   var SL = { id: "superlega-2026", pezzo: "asta-superlega", nome: "Grandi d'Europa", corto: "Europa" };   // ✏️ IL NOME PER CHI GIOCA: solo qui (provvisorio, lo sceglie il proprietario)
   var SL_FISSE = ["Inter", "Napoli", "Milan", "Juventus"], SL_N = 20, SL_MIN_PAESE = 2, SL_STESSO = 0.25;   // (SL_STESSO: quante giornate su 1 possono avere una partita tra due squadre dello stesso paese)
   var SL_GRANDI = ["Italia", "Inghilterra", "Spagna", "Germania", "Francia"], SL_PAESI = SL_GRANDI.concat(["Resto d'Europa"]),   /* 🌍 (30 dic 2026, il proprietario: il sesto gruppo, Benfica, Porto, Ajax, Celtic…: nella pesca di base senza il minimo, si aggiunge a mano o entra col suo livello) */ SL_BANDIERA = { Italia: "🇮🇹", Inghilterra: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", Spagna: "🇪🇸", Germania: "🇩🇪", Francia: "🇫🇷" };
@@ -4033,15 +4039,18 @@
   //  «Europa» lo vede solo IL PAPPONE (slVede); chi entra nella sua stanza gioca le sue 20 (slAccetta: la stagione della foto vale su ogni telefono).
   //  Per tutti gli altri niente tasto, niente dati scaricati, la Mini Asta di sempre. false = spento per tutti, anche per lui
   var SL_PROVA = true;
+  function slOn() { return SUPERLEGA || slProva(); }
   function slVede() { return slOn() || (SL_PROVA && eIlProprietario()); }
   function slAccetta() { return slOn() || SL_PROVA; }
-  function slOn() { if (SUPERLEGA) return true; try { return !!(window.__superlega || (window.top && window.top.__superlega)); } catch (e) { return !!window.__superlega; } }
+  function slProva() { try { return !!(window.__superlega || (window.top && window.top.__superlega)); } catch (e) { return !!window.__superlega; } }
   // 🌐 IL MODO «NAZIONALI» (30 dic 2026, il proprietario: «le nazionali sono chiaramente a parte e mettiamo 20 nazionali che si sfidano nella stessa
   //  giornata come fossero squadre di campionato»). Lo stesso motore di Grandi d'Europa (eSL), con le 20 nazionali sempre tutte (niente pesca, niente ✕,
   //  niente elenco: eNZ), un file a parte (data/fanta-nazionali-2026.js e le maglie in data/fanta-nazionali-squadre.js), mai mescolato coi club.
   //  In prova come Europa: il tasto lo vede solo IL PAPPONE (slVede)
   var NZ = { id: "nazionali-2026", pezzo: "asta-nazionali", nome: "Nazionali", corto: "Nazionali", icona: "🌐" };
   SL.icona = "🌍";
+  var NZ_TUTTI = false;   // 🌐 (31 dic 2026: Europa è per tutti, le Nazionali le vede ancora solo IL PAPPONE; chi entra nella sua stanza le gioca)
+  function nzVede() { return NZ_TUTTI || slProva() || eIlProprietario(); }
   function eNZ(id) { return id === NZ.id; }
   function eSL(id) { return id === SL.id || id === NZ.id; }
   function slInfo(id) { return eNZ(id) ? NZ : SL; }
@@ -4161,7 +4170,7 @@
     SL_VISTA = { S: S, k: k, v: o };
     return o;
   }
-  if (slOn()) window.SGSuperlega = {   // 🧪 (solo con l'interruttore acceso: per le prove sl*)
+  if (slProva()) window.SGSuperlega = {   // 🧪 (solo con l'interruttore acceso: per le prove sl*)
     pesca: function (s) { return slPesca(s); }, usa: function (v) { slImposta(v); usaStagione(SL.id); return STAG_ATT; }, oggi: function () { usaStagione(null); },
     coppie: function () { return sorteggioCoppie(); }, fuori: function (c, f) { var P = { c: c, f: f }; return { z: slFuori(P), kit: kitFuori(P), mg: magliaPartita(P, f) }; },
     kit: function (c, f) { var P = { c: c, f: f }, h = kitDi(c, false), a = kitFuori(P), ar = kitArbitro(h, a), pc = kitPortiere(h, a, null, ar), pf = kitPortiere(h, a, pc.a, ar); return { h: h, a: a, k: kitNuovi() ? kitScelta(P).k : null, ar: ar, pc: pc, pf: pf, mg: magliaPartita(P, f) }; },
