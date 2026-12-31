@@ -1287,7 +1287,7 @@
   // che partono al momento giusto, il dado di sempre
   COPIONE.aggiungi("tb38", { nome: NOME + ": Anti-Totynema, Baka che si allunga, suoni", fai: async function () {
     var P = await X.apri(6, true, false, { nuova: true }), A = P.__tabellone, S = X.S(P), ko = [], p = S.players, i; if (!S.noZoom) A.fai({ t: "zoom" }); P.__tabSuoni = [];
-    function turno(k) { S.turno = k; S.fase = "tira"; S.cas = null; S.cam = null; } function sh() { return p.map(function (x) { return x.shot; }); }
+    function turno(k) { S.turno = k; S.fase = "tira"; S.cas = null; S.cam = null; p.forEach(function (x) { x.pos = 0; }); } function sh()   /* (tutti al via: chi si incrocia brinda, e i conti qui si sporcherebbero) */ { return p.map(function (x) { return x.shot; }); }
     function tx() { return P.document.querySelector(".tabellone-carta").textContent; } function tasto(re) { return [].find.call(P.document.querySelectorAll(".tabellone-carta button"), function (b) { return re.test(b.textContent) && b.offsetParent; }); }
     function az(re) { var b = tasto(re); if (!b) { ko.push("manca il tasto " + re.source); return; } b.click(); }
     // si prende: beve 1, il segno compare
@@ -1336,7 +1336,7 @@
     function guarda(w, scheda, parti, segni, dove, alt) {
       [].forEach.call(w.document.querySelectorAll(scheda), function (c, i) {
         var rc = c.getBoundingClientRect(), l = [].filter.call(c.querySelectorAll(parti), function (e) { return e.offsetParent && e.textContent; }).map(function (e) { return { r: e.getBoundingClientRect(), e: e }; });
-        l.forEach(function (x, a) { if (x.r.left < rc.left - 1 || x.r.right > rc.right + 1 || x.r.top < rc.top - 1 || x.r.bottom > rc.bottom + 1) ko.push(dove + " " + i + ": esce «" + x.e.textContent + "»"); if (x.e.matches(segni) && x.e.scrollWidth > x.e.clientWidth + 1) ko.push(dove + " " + i + ": tagliato «" + x.e.textContent + "»"); if (alt && x.e.matches(segni) && (x.r.height < 31 || x.r.width < 30)) ko.push(dove + ": segno piccolo " + Math.round(x.r.width) + "x" + Math.round(x.r.height)); l.forEach(function (y, b) { if (b > a && sopra(x.r, y.r)) ko.push(dove + " " + i + ": si sovrappongono «" + x.e.textContent + "» e «" + y.e.textContent + "»"); }); });
+        l.forEach(function (x, a) { if (x.r.left < rc.left - 1 || x.r.right > rc.right + 1 || x.r.top < rc.top - 1 || x.r.bottom > rc.bottom - 1) ko.push(dove + " " + i + ": esce «" + x.e.textContent + "»"); if (x.e.matches(segni) && x.e.scrollWidth > x.e.clientWidth + 1) ko.push(dove + " " + i + ": tagliato «" + x.e.textContent + "»"); if (alt && x.e.matches(segni) && (x.r.height < 31 || x.r.width < 30)) ko.push(dove + ": segno piccolo " + Math.round(x.r.width) + "x" + Math.round(x.r.height)); l.forEach(function (y, b) { if (b > a && sopra(x.r, y.r)) ko.push(dove + " " + i + ": si sovrappongono «" + x.e.textContent + "» e «" + y.e.textContent + "»"); }); });
       });
     }
     for (var m of [[360, 640], [412, 915]]) {
@@ -1345,7 +1345,7 @@
       guarda(G, ".tabellone-t-conto", ".tabellone-t-cn, .tabellone-t-segni button, .tabellone-t-pm, .tabellone-t-tot", ".tabellone-t-segni button", "telefono " + m[0], true);
       // il tocco prende quel segno
       var sg = G.document.querySelectorAll(".tabellone-t-conto")[2].querySelectorAll(".tabellone-t-segni button"); for (var i = 0; i < sg.length; i++) { sg[i].scrollIntoView({ block: "center" }); var q = sg[i].getBoundingClientRect(); if (G.document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2) .closest("button") !== sg[i]) ko.push("il dito non prende " + sg[i].textContent); }
-      sg[0].click(); await W.dorme(200); if (!/Ancora 4 turni/.test(T(G))) ko.push("il foglio di Baka non dice i turni: " + G.document.querySelector(".tabellone-t-foglio").textContent.slice(0, 120)); var b0 = p[2].shot; await R.tocca(/Ha sbagliato: beve 1 e dura/); if (!await W.aspetta(function () { return p[2].shot === b0 + 1; }, 5000)) ko.push("l'errore di Baka dal telefono non arriva"); await W.dorme(300); note.push(m[0] + "x" + m[1]);
+      sg[0].click(); await W.dorme(200); if (!/Ancora 4 turni/.test(G.document.querySelector(".tabellone-t-foglio").textContent)) ko.push("il foglio di Baka non dice i turni: " + G.document.querySelector(".tabellone-t-foglio").textContent.slice(0, 120)); var b0 = p[2].shot; await R.tocca(/Ha sbagliato: beve 1 e dura/); if (!await W.aspetta(function () { return p[2].shot === b0 + 1; }, 5000)) ko.push("l'errore di Baka dal telefono non arriva"); await W.dorme(300); note.push(m[0] + "x" + m[1]);
     }
     for (var tv of [[1366, 768], [1920, 1080]]) { fp.style.width = tv[0] + "px"; fp.style.height = tv[1] + "px"; riempi(); P.__tabellone.fai({ t: "beve", id: p[1].id, n: 1 }); await W.dorme(500); guarda(P, ".tabellone-riga", ".tabellone-nome, .tabellone-segno, .tabellone-pos, .tabellone-shot", ".tabellone-segno", "TV " + tv[0]); var li = P.document.querySelector(".tabellone-lista"); if (li.scrollHeight > li.clientHeight + 2) ko.push("TV " + tv[0] + ": l'elenco non ci sta (+" + (li.scrollHeight - li.clientHeight) + ")"); note.push("TV " + tv[0]); }
     // l'Anti-Totynema dal telecomando a 360x640
