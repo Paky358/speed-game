@@ -138,7 +138,9 @@
     if (!U || !U.host) return;
     if (ricalcola || U.regR == null) U.regR = U.R && haRegole(U.R.box) ? riassuntoRegole(U.R.box, giocoDa(U.gid), U.R.imp) : "";
     var SV = U.rete && U.rete._sv;
-    if (SV && SV.host && U.regR && SV.regR !== U.regR) { SV.regR = U.regR; SV.rvR = (SV.rvR || 0) + 1; svRiassunto(SV); }
+    // 🧩 (saletta-fila) agli amici anche la «foto» delle regole (ri: cosa è scelto, i numeri), per vederle nei riquadri uguali a quelli di chi ospita
+    var riN = ""; if (U.fila && U.R && U.regR && cuore.salFila) { try { var fo = cuore.salFila.foto(U.R.box); riN = fo ? JSON.stringify(fo) : ""; } catch (e) {} }
+    if (SV && SV.host && U.regR && (SV.regR !== U.regR || (riN && SV.impR !== riN))) { SV.regR = U.regR; if (riN) SV.impR = riN; SV.rvR = (SV.rvR || 0) + 1; svRiassunto(SV); }
     rigaRegole(U, false);
   }
   // la riga "📜 Si gioca così: …" (host: nel piede, al posto della nota; chi entra: sopra "Sei dentro").
@@ -154,6 +156,7 @@
     if (U.bRegoleOsp && U.bRegoleOsp.hidden !== !conOsp) U.bRegoleOsp.hidden = !conOsp;   // (chi entra: «📜 Regole» solo se l'host ne ha scelte)
     if (cambiate && tx && U.bRegoleOsp) rianima(U.bRegoleOsp, "salta");   // l'host le ha appena cambiate: il tasto saltella (cosa è cambiato lo dice il riquadro, rigaRegoleBox)
     rigaRegoleBox(U, tx, cambiate);
+    if (U.fila) U.fila.regole(cambiate);
     if (U.rFoglioP && U.rFoglioP.textContent !== tx && tx) U.rFoglioP.textContent = tx;   // (il foglio aperto si aggiorna anche lui)
     if (cambiate && tx) {
       rianima(U.rRiga, "salta");
@@ -436,6 +439,20 @@
     }
     SL.ultimo = U2;
     nuovoGiroSaletta(U2);   // una saletta nuova (es. "Nuova partita"): i "pronto" ripartono da zero
+    // 🧩 (30 dic 2026, il proprietario: «come si gioca da solo è il modo migliore… i gettoni piccoli e le regole sotto») la saletta dei giochi
+    // con l'aspetto di «Prepariamo la partita»: fila di gettoni piccoli e le regole nei riquadri di vetro (js/cuore/saletta-fila.js)
+    if (cuore.salFila && cuore.salFila.si(g)) cuore.salFila.monta(U2, g, {
+      regoleCambiate: function () { var R2 = U2.R, fn = (U2.o && U2.o.onRegole) || (R2 && R2.tavolo && R2.tavolo.onRegole); if (fn && R2) fn(R2.imp); regoleHost(U2, true); },
+      firma: function () { return U2.R ? firmaImp(U2.R.imp) : ""; },
+      rimanda: function () { regoleHost(U2, false); },
+      haRegole: function () { return !!(U2.R && haRegole(U2.R.box)); },
+      opzioni: function () { return opzioniSaletta(); },
+      extra: function () { return nodiRegole(U2); },
+      fuori: function (f) { var SV = U2.rete && U2.rete._sv; if (!SV || !SV.host) return; var id = idDiFigura(SV, f.k, f.p); if (id && id !== "host") svFuori(SV, id, (f.p && f.p.nome) || ""); },
+      puoFuori: function (f) { var p = (f && f.p) || {}; return !!(U2.host && !p.tu && !p.host && !p.bot && U2.rete && U2.rete._sv && U2.rete._sv.host); },
+      colore: function (k) { toccaColoreSl(U2, k); },
+      nomeSpezzabile: nomeSpezzabile
+    });
     aggiornaSaletta(U2, o, true);
     mostra(s);
     disponiSaletta(U2, false);   // (ora la stanza ha le sue misure)
@@ -467,7 +484,8 @@
     }
     return dentro && !spett;
   }
-  function aggiornaSaletta(U, o, nuova) {
+  function aggiornaSaletta(U, o, nuova) { aggiornaSaletta0(U, o, nuova); if (U.fila) U.fila.gente(); }
+  function aggiornaSaletta0(U, o, nuova) {
     U.o = o;
     if (o._rete) U.rete = o._rete;
     if (U.s) U.s.classList.toggle("in-arrivo", !!o.anteprima && U.gid !== "__sala");   // (v680: il posto di «✋ Sono pronto!» c'è già)
@@ -729,6 +747,7 @@
     return Math.max(0, t.offsetHeight - h1);
   }
   function disponiSaletta(U, anima) {
+    if (U && U.fila) return;   // 🧩 (saletta-fila: il palco non si vede)
     var st = U.stanza, W = st.clientWidth, H = st.clientHeight, nodi = U.ordine || [], tot = nodi.length;
     if (!W || !H || !tot) return;   // (la saletta non è ancora sullo schermo: ci pensa l'osservatore della stanza)
     var sopra = Math.max(SL_SOPRA, U.nota && !U.nota.hidden && U.nota.parentNode === st ? U.nota.offsetTop + U.nota.offsetHeight + 6 : 0);   // (la nota «Almeno 4 giocatori…» in cima)
@@ -1038,7 +1057,8 @@
 
   // ---- la saletta si rimette in pari con lo stato: spunte, avatar grigi, "Pronti 2 su 3", la porta, "Sono pronto".
   //      Tocca solo quello che cambia (classi e scritte). Se tutti sono pronti e l'host ha acceso "Parti da solo", si parte ----
-  function applicaViva(U) {
+  function applicaViva(U) { applicaViva0(U); if (U && U.fila) U.fila.gente(); }
+  function applicaViva0(U) {
     if (!U || !U.figure) return;
     var SV = U.rete && U.rete._sv ? U.rete._sv : null;
     var giuIo = !!PILLOLE.n.rete;   // la mia rete è giù ("📶 Mi ricollego…"): il mio avatar è grigio anche da me
@@ -1190,7 +1210,7 @@
     var c = Object.keys(SV.cisto || {}).filter(function (id) { return SV.dentro[id]; });
     // (Passo 6) chi guarda soltanto: quanti (gu) e i primi 8 nomi (gn); la fase della partita (fa). ("g" è già il giro)
     var pub = Object.keys(SV.pubblico || {});
-    return { t: "__sl", p: Object.keys(SV.pronti), f: Object.keys(SV.forse), n: n, porta: SV.porta ? 1 : 0, r: SV.regR || undefined, rv: SV.regR ? SV.rvR : undefined,
+    return { t: "__sl", p: Object.keys(SV.pronti), f: Object.keys(SV.forse), n: n, porta: SV.porta ? 1 : 0, r: SV.regR || undefined, rv: SV.regR ? SV.rvR : undefined, ri: SV.regR && SV.impR ? SV.impR : undefined,
       gk: cuore.gtScelti ? cuore.gtScelti(SV) : undefined,   // 🎨 i colori cambiati in saletta
       c: c.length ? c : undefined, g: SV.giro || 0,
       gu: pub.length || undefined, gn: pub.length ? pub.slice(0, 8).map(function (id) { return SV.pubblico[id].n; }) : undefined, fa: SV.fase || undefined };
@@ -1331,7 +1351,7 @@
     //  (rv più basso: l'host ha ricaricato la pagina e riconta da 1; si prendono le sue)
     var rvPrima = SV.rvR, rPrima = SV.regR, rv = +m.rv || 0;
     if (typeof m.r === "string" && m.r && (rv !== rvPrima || m.r !== rPrima)) {
-      SV.regR = m.r.slice(0, 120); SV.rvR = rv;
+      SV.regR = m.r.slice(0, 120); SV.rvR = rv; SV.impR = typeof m.ri === "string" ? m.ri : null;
       if (U) rigaRegole(U, rvPrima != null && rv !== rvPrima && SV.regR !== rPrima);
     }
     var conAttesi = !!(U && U.o && U.o._attesiDi);

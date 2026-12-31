@@ -1248,8 +1248,10 @@
       var G = await W.apriTel("Giulia", { hash: "gioco=timeline&stanza=" + C, x: 185 });
       var L = await W.apriTel("Luca", { hash: "gioco=timeline&stanza=" + C, x: 370 });
       if (!await W.aspetta(function () { return (vm(C).giocatori || []).length === 3 && dentro(G) && dentro(L); }, 8000)) no("non sono entrati in 3");
-      if (!W.clicca(P, /Regole|⚙️/)) no("l'host non ha il ⚙️");
-      var chk = await W.aspetta(function () { return P.document.querySelector(".sl-velo .sl-interruttore input"); }, 2000);
+      // (30 dic 2026: nella saletta coi gettoni piccoli la scelta sta sotto le regole, senza ⚙️)
+      var fila = P.document.querySelector(".saletta-schermo.sl-fila");
+      if (!fila && !W.clicca(P, /Regole|⚙️/)) no("l'host non ha il ⚙️");
+      var chk = await W.aspetta(function () { return P.document.querySelector(fila ? ".sf-reg .sl-interruttore input" : ".sl-velo .sl-interruttore input"); }, 2000);
       if (!chk) no("nel ⚙️ non c'è «Parti da solo quando tutti sono pronti»");
       chk.click(); W.clicca(P, /Fatto/);
       await W.aspetta(function () { return W.clicca(G, /Sono pronto/); }, 3000);
@@ -2019,6 +2021,34 @@
       if (!/Si gioca così/.test(rigaG.textContent)) no("la riga di Giulia non dice «📜 Si gioca così»");
       if (rigaG.compareDocumentPosition(G.document.querySelector(".sl-attesa")) !== 4) no("la riga di Giulia non sta sopra «Sei dentro»");
       if (P.document.querySelector(".sl-nota").textContent) no("per Paky resta la nota «" + P.document.querySelector(".sl-nota").textContent + "» con la riga delle regole");
+      // 🧩 (31 dic 2026: la saletta coi gettoni piccoli) le regole sono in vista sotto la fila, senza ⚙️ né foglio: + una carta e Giulia la vede,
+      // Marco arriva dopo e la trova già, ⓘ dice come si gioca, niente esce dallo schermo
+      if (P.document.querySelector(".saletta-schermo.sl-fila")) {
+        var carteDi = function (w) { var v = [].filter.call(w.document.querySelectorAll(".sf-reg .pp-riq"), function (r) { return /carte da piazzare/i.test(r.textContent); })[0]; v = v && v.querySelector(".stepper .valore"); return v ? v.textContent.trim() : ""; };
+        if (carteDi(P) !== "5" || !await W.aspetta(function () { return carteDi(G) === "5"; }, 4000)) no("le carte in vista: Paky «" + carteDi(P) + "», Giulia «" + carteDi(G) + "»");
+        var piu = [].filter.call(P.document.querySelectorAll(".sf-reg .pp-riq"), function (r) { return /carte da piazzare/i.test(r.textContent); })[0].querySelectorAll(".stepper button");
+        var tF = Date.now(); piu[piu.length - 1].click();
+        if (!await W.aspetta(function () { return carteDi(G) === "6"; }, 3000)) no("Giulia vede ancora «" + carteDi(G) + "» carte");
+        var msF = Date.now() - tF; if (msF > 1500) no("la regola arriva a Giulia dopo " + msF + " ms");
+        if (!await W.aspetta(function () { return vm(C).carte === 6; }, 3000)) no("le regole nuove non arrivano nella partita (carte " + vm(C).carte + ")");
+        var MF = await W.apriTel("Marco", { hash: "sala=" + S, x: 370, salaSempre: true });
+        if (!await W.aspetta(function () { return dentro(MF) && carteDi(MF) === "6"; }, 9000)) no("Marco, arrivato dopo, legge «" + carteDi(MF) + "» carte");
+        for (var wF of [[G, "Giulia"], [P, "Paky"]]) {
+          wF[0].document.querySelector(".sl-tasti .sl-info").click(); await W.dorme(200);
+          var fF = wF[0].document.querySelector(".sl-foglio"); if (!fF || !/Come si gioca/.test(fF.textContent)) no("il tasto ⓘ di " + wF[1] + " non mostra come si gioca");
+          W.clicca(wF[0], /Ho capito/, ".sl-foglio button"); await W.dorme(150);
+        }
+        // (i telefoni finti aprono da soli «Altre regole», che si porta in vista: si torna in cima come le trova una persona)
+        [P, G].forEach(function (w) { w.document.querySelector(".sf-reg").scrollTop = 0; });
+        for (var mF of [[360, 640], [412, 915]]) {
+          ["Paky", "Giulia"].forEach(function (n) { var fr = document.getElementById("tel-" + n); fr.style.width = mF[0] + "px"; fr.style.height = mF[1] + "px"; W.finestra(n).dispatchEvent(new (W.finestra(n).Event)("resize")); });
+          await W.dorme(500);
+          [[P, "Paky"], [G, "Giulia"]].forEach(function (x) { var d = x[0].document, r = d.querySelector(".sf-reg .pp-riq").getBoundingClientRect(), p = d.querySelector(".saletta-schermo .piede").getBoundingClientRect();
+            if (r.top < 0 || r.top + 40 > p.top) no(x[1] + " a " + mF.join("x") + ": le regole non si vedono senza scorrere (" + Math.round(r.top) + ", tasti a " + Math.round(p.top) + ")");
+            if (p.bottom > mF[1] + 1 || d.documentElement.scrollWidth > mF[0] + 1) no(x[1] + " a " + mF.join("x") + ": qualcosa esce dallo schermo"); });
+        }
+        return "saletta coi gettoni: 5 → 6 carte da Giulia in " + msF + " ms e nella partita, Marco arriva dopo e legge 6, ⓘ ok, regole in vista senza scorrere a 360x640 e 412x915";
+      }
       // Paky tocca la riga: si apre ⚙️, con "📖 Come si gioca" in fondo; + una carta, ✅ Fatto
       P.document.querySelector(".sl-regole-riga").click(); await W.dorme(200);
       var fo = P.document.querySelector(".sl-foglio");

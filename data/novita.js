@@ -10,6 +10,26 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 854,
+    data: "31 dicembre 2026",
+    titolo: "⚽ Mini Asta: in campo i calciatori hanno una faccia",
+    descrizione: [
+      "👀 Durante la giornata si vedono occhi, bocca, capelli e barba: Modrić coi capelli lunghi, Zambo Anguissa con le treccine. Si riconoscono a colpo d'occhio.",
+      "🙌 Chi segna urla di gioia, chi sbaglia si mette le mani nei capelli, il portiere si tuffa coi guanti.",
+      "🟨 Nuovi anche gli arbitri, i guardalinee e gli allenatori in panchina."
+    ]
+  },
+  {
+    v: 853,
+    data: "31 dicembre 2026",
+    titolo: "🧩 Online, mentre aspetti gli amici vedi subito le regole",
+    descrizione: [
+      "👥 Chi gioca è in una fila di gettoni piccoli col nome sotto: 👑 chi ospita, ✓ chi è pronto. Le regole stanno subito sotto, senza finestre da aprire.",
+      "🎛️ Chi ospita le cambia lì e valgono subito. Gli amici le vedono uguali, dal vivo, e il riquadro cambiato si illumina.",
+      "🎨 Tocca il tuo gettone per cambiare colore. Se ospiti, tocca quello di un altro per farlo uscire."
+    ]
+  },
+  {
     v: 852,
     data: "30 dicembre 2026",
     titolo: "👕 Mini Asta: mai più due squadre uguali in campo",

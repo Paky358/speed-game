@@ -3288,6 +3288,16 @@
   // dietro la porta dove va l'azione, la porta vera in piedi. PROSPETTIVA: "nessuno" = spenta per tutti · "proprietario" = solo IL PAPPONE · "tutti"
   var PROSPETTIVA = "tutti";   // (19 nov 2026 sera, il proprietario: «facciamo che è visibile per tutti, così vedo cosa ne pensano i miei amici»)
   function prospettivaPer(t) { if (window.__PROSP_FORZA != null) return !!window.__PROSP_FORZA; return PROSPETTIVA === "tutti" || (PROSPETTIVA === "proprietario" && proprietario(t)); }   // (__PROSP_FORZA: solo per le prove e le foto)   // (la scritta di prova la vede solo lui)
+  // ⚽ I CALCIATORI NUOVI IN CAMPO (31 dic 2026, il proprietario: «Facciamo C, ma con le teste ingrandite solo del 10%»): il disegno sta in js/asta-calciatori.js.
+  // CAMPO_C: "nessuno" = spento per tutti · "proprietario" = solo IL PAPPONE · "tutti". Cambia solo COME si vede, e ogni telefono decide per sé (giornata, punti e
+  // posti sono gli stessi). Acceso per tutti dal 31 dic 2026, dopo il suo «Sì a tutte» sui 17 fogli delle pose. Per le prove: window.__CAMPO_C = true / false, o sg-campo-c = "1" / "0" sul telefono
+  var CAMPO_C = "tutti", CAMPO_NUOVO = false;
+  function campoNuovoPer(t) {
+    if (window.__CAMPO_C != null) return !!window.__CAMPO_C;
+    var v = null; try { v = localStorage.getItem("sg-campo-c"); } catch (e) {}
+    return v === "1" || (v !== "0" && (CAMPO_C === "tutti" || (CAMPO_C === "proprietario" && proprietario(t))));
+  }
+  function calcNuovi() { return CAMPO_NUOVO && GRAF2.on && window.SGCalciatoriC || null; }
   // ⏱️ IL PIANO DOPO L'ASTA: tutto quello che si vede (le rose che si scoprono, la giornata, le pagelle) ha un'ora precisa, scritta
   // sull'orologio di chi tiene la partita: cron = { t0: quando comincia, seg: [[h, g, v]] (da h si corre a velocità v: 1, o 2 col ⏩;
   // g = il «tempo di gioco» in quel momento), salta: (chi tiene la partita ha saltato le rose) }. Ogni telefono fa ogni cosa quando
@@ -6829,6 +6839,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     fermaRivela(RIVELA);
     GK_PARTITA = (opz.serieA && opz.serieA.gk) || {}; GK_NO = {}; (function (G) { Object.keys(GK_PARTITA).forEach(function (sq) { (G[sq] || []).forEach(function (k) { if (k !== GK_PARTITA[sq]) GK_NO[k] = 1; }); }); })(gemelliP());   // 🧤 (i portieri gemelli: quello della partita)
     if (opz.serieA) { caricaStadio(); caricaSpalti(); caricaAlto(); caricaRec(); caricaLato(); caricaPodioSf(podioLargo(window.innerWidth, window.innerHeight) ? "pc" : "tel"); }   // 🔊 🏟️ (i suoni veri e gli spalti di Gemini: solo adesso, quando arriva la giornata)
+    CAMPO_NUOVO = campoNuovoPer(t);   // ⚽ (i calciatori nuovi: solo chi li ha accesi)
     var el = t.el, R = { el: el, chiave: opz.chiave, opz: opz, righe: righe, timer: [], iv: null, finito: false, conta: [], gufi: {}, prosp: prospettivaPer(t) }, sfondo = el("div", { class: "sa-sfondo" });
     gufoDallaFoto(R, opz.gufi);
     mettiStadio(sfondo); R.sfondo = sfondo;
@@ -10346,7 +10357,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     disegnaScheda();
   }
   function cifreA(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }   // (1.000)
-  window.SGAstaAspetto = { apri: function (k) { apriPersonalizza(k); }, facce: apriFacce, vero: aspettoVero, colori: coloriAspetto, prop: function () { return ASP_PROP; },
+  window.SGAstaAspetto = { campoNuovo: function (v) { if (v != null) CAMPO_NUOVO = !!v; return CAMPO_NUOVO; }, campoPer: campoNuovoPer, apri: function (k) { apriPersonalizza(k); }, facce: apriFacce, vero: aspettoVero, colori: coloriAspetto, prop: function () { return ASP_PROP; },
 
     mappe: function () { return ASP_MAPPE; }, unisci: unisciAspetto, carica: caricaAspettoProp, mio: mioAsp,   // (🎨 per le prove delle facce di Paky e Sery)
     stagione: function (id) { if (id !== undefined) usaStagione(id); return STAG_ATT; }, persona: personaDi,   // (📅🧑 per le prove delle facce condivise)
@@ -10938,10 +10949,10 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   var TESTE_TUTTE = true, TESTE_LIBERE = false, TESTE_MANCANO = false, TESTE_FINO = 0;   // (TESTE_FINO: a schermo fermo si fanno teste nuove fino a quest'ora, non solo 2)
   function senzaLimite(f) { if (!TESTE_TUTTE) return f(); TESTE_LIBERE = true; try { return f(); } finally { TESTE_LIBERE = false; } }
   var TESTE_FATTE = { t: 0, n: 0 }, TESTE_ULT = {};
-  function testaBitmap(cx, x, cy, r, ca, lo, fronte, ricco, scala, campo) {   // disegna la testa nuova (raggio r nei punti di cx; scala = pixel veri per punto)
+  function testaBitmap(cx, x, cy, r, ca, lo, fronte, ricco, scala, campo, nuova) {   // disegna la testa nuova (raggio r nei punti di cx; scala = pixel veri per punto)
     var R = r * scala; if (!(R > 1)) return false;
     var q = campo ? Math.exp(Math.ceil(Math.log(R) / 0.22) * 0.22) : Math.exp(Math.round(Math.log(R) / 0.07) * 0.07);
-    var kb = ca.pelle + "|" + ca.capelli + "|" + ca.taglio + "|" + ca.barba + "|" + ca.colBarba + "|" + (ca.forma || "") + "|" + (ca.espr || "") + "|" + (ca.occhiali ? 1 : 0) + "|" + lo + "|" + (fronte ? 1 : 0) + (ricco ? 1 : 0), k = kb + "|" + q.toFixed(2);
+    var kb = ca.pelle + "|" + ca.capelli + "|" + ca.taglio + "|" + ca.barba + "|" + ca.colBarba + "|" + (ca.forma || "") + "|" + (ca.espr || "") + "|" + (ca.occhiali ? 1 : 0) + "|" + lo + "|" + (fronte ? 1 : 0) + (ricco ? 1 : 0) + (nuova ? "|C" : ""), k = kb + "|" + q.toFixed(2) + (nuova && nuova.urla ? "|u" : "");
     var T = TESTE_CACHE[k];
     if (T) { delete TESTE_CACHE[k]; TESTE_CACHE[k] = T; }   // (usata adesso: va in fondo, sarà tra le ultime a essere buttate)
     else {
@@ -10951,7 +10962,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       else if (campo && TESTE_FATTE.n >= 2 && !TESTE_LIBERE && !(TESTE_FINO && performance.now() < TESTE_FINO)) { TESTE_MANCANO = true; return false; }   // (un calciatore appena entrato in scena: per qualche fotogramma la testa semplice, disegnata subito)
       else {
         if (TESTE_N >= 500) { var via = Object.keys(TESTE_CACHE).slice(0, 100); via.forEach(function (kk) { delete TESTE_CACHE[kk]; }); TESTE_N -= via.length; }
-        T = TESTE_CACHE[k] = testaStrati(q, ca, lo, fronte, ricco); T.k = k; T.q = q; TESTE_N++; TESTE_FATTE.n++; TESTE_ULT[kb] = T;
+        T = TESTE_CACHE[k] = nuova ? window.SGCalciatoriC.testa(q, ca, nuova.urla) : testaStrati(q, ca, lo, fronte, ricco); T.k = k; T.q = q; TESTE_N++; TESTE_FATTE.n++; TESTE_ULT[kb] = T;
       }
     }
     var f = r / T.q; cx.drawImage(T.c, x - T.ox * f, cy - T.oy * f, T.S * f, T.S * f);
@@ -10973,6 +10984,11 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     if (!ctx.getTransform) return false;
     var m = ctx.getTransform(), s = Math.sqrt(m.a * m.a + m.b * m.b);
     return s > 0 && testaBitmap(ctx, 0, hy, r, ca, lo, false, false, s, true);
+  }
+  function testaC(ctx, N, u, o, ca) {   // ⚽ (CAMPO_C) la testa di tre quarti: centro e raggio da js/asta-calciatori.js; chi esulta urla
+    var tf = o.guanti ? (o.allunga || 0) : 0, y = N.y(tf) * u, r = N.r(tf) * u, m = ctx.getTransform(), s = Math.sqrt(m.a * m.a + m.b * m.b);
+    var urla = (o.braccia || 0) > 0.62 && !(o.giu > 0.3) && !o.guanti && !o.gl && !o.carta;
+    if (!(s > 0 && testaBitmap(ctx, 0, y, r, ca, 1, false, false, s, true, { urla: urla }))) testaVera(ctx, y, r, ca, 1, false);   // (per qualche fotogramma, finché la sua non è pronta: quella semplice, della stessa misura)
   }
   function bustoBello(cx, r, hy, kit, num, pelle, giu) {   // il busto della figurina nuova: collo con l'ombra del mento, maglia morbida, il colletto fatto bene
     var top = hy + r * 0.92, bot = giu, coll = kit.coll || kit.b, PI = Math.PI;
@@ -12590,6 +12606,12 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       sw *= 1 - Math.min(1, hh * 1.3) * 0.7;
       var pr = o.pronto || 0; if (pr) sw = sw * (1 - pr) - 0.2 * pr;   // (il portiere che aspetta: gambe larghe)
       var pelle = o.pelle || "#e7b58c", scarpa = o.scarpe || "#141414";
+      var NU = !o.testa && calcNuovi();
+      if (NU) {   // ⚽ (CAMPO_C) gli stessi movimenti, il disegno nuovo
+        NU.corpo(ctx, u, dir, kit, o, { sw: sw, sv: sv, hh: hh, gi: gi, vr: vr, pr: pr, al: al, pg: pg, gk: gk, pelle: pelle, scarpa: scarpa }, function () { testaC(ctx, NU, u, o, o.asp || testaVecchia(o, pelle)); },
+          A.misuraCb ? function (hx, hy) { var mT = ctx.getTransform(), k = Math.hypot(mT.a, mT.b) / A.d; hx /= u; hy /= u; A.misuraCb("mano", (mT.a * hx + mT.c * hy + mT.e) / A.d, (mT.b * hx + mT.d * hy + mT.f) / A.d, 0.15 * k, o.chiP, k); } : null);
+        ctx.restore(); return;
+      }
       var calz = kit.calzV || kit.calz;
       [[1, scuro(calz, 0.75)], [-1, calz]].forEach(function (g) {   // le gambe: coscia, calzettone, scarpa (il piede che va avanti si alza; la destra calcia)
         var a = g[0], kc = a < 0 ? (o.calcio || 0) : 0, lv = Math.max(0, -a * sv);
@@ -12702,7 +12724,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     function testaDi(x, y, u, o, faccia) {   // dove sta la testa (pixel del campo) e il punto più alto dell'omino (per il nome)
       var h = o.salto || 0, k = 1 + h * 0.25, t = o.ruota || 0, gi = o.giu || 0, px = x, py = y - h * u * 2.4 * A.zl + (o.ginocchia || 0) * u * 0.5 - 1.15 * u * (1 - 0.68 * gi * (1 - Math.min(1, h * 3))), d = (faccia ? 1.3 + 0.2 * gi : 1.05) * k;
       var rot = function (lx, ly) { return [px + lx * Math.cos(t) - ly * Math.sin(t), py + lx * Math.sin(t) + ly * Math.cos(t)]; };
-      var testa = rot(0, -d * u), alto = [testa[0], testa[1] - u * (faccia ? 0.94 * k : GRAF2.on ? 0.5 : 0.4)];
+      var testa = rot(0, -d * u), N = !faccia && calcNuovi(), alto = [testa[0], testa[1] - u * (faccia ? 0.94 * k : N ? (N.cima((o.asp || {}).taglio) - 2.2) * (1 - gi) + 0.62 * gi : GRAF2.on ? 0.5 : 0.4)];
       [rot(0.2 * u * k, 1.12 * u * k), rot(-0.2 * u * k, 1.12 * u * k)].forEach(function (q) { if (q[1] < alto[1]) alto = q; });
       return { testa: testa, alto: alto, r: u * 0.8 * k * (1 - 0.22 * gi) };   // (disteso, la faccina un po' più piccola e più in là: si vedono maglia e braccia)
     }
