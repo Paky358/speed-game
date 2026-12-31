@@ -8864,7 +8864,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       else best.pose.push([t0 + 0.05, {}]);
       best.chiude = true; sc.chiude = { a: best, modo: modo, ok: ok };
       var fermi = { scivola: [1.05, 1.5], corpo: [0.45, 1.5], petto: [0.15, 1.1], corre: [la, la] }[modo];   // (dove arriva di lato: se la prende / se il pallone gli passa accanto)
-      return { ok: ok && !(v === "cambio" || kv === "crosstiro" || kv === "scavetto" || kv === "esterno"), lu: lu, D: D, z: Math.min(0.75, z0 + 0.35), s: s, x: b[0] + gx * lu / 68, y: b[1] + gy * lu / 52, t: t0 + Math.max(0.012, d * lu / D),
+      return { ok: ok && !(v === "cambio" || v === "incrocio" || kv === "crosstiro" || kv === "scavetto" || kv === "esterno"), lu: lu, D: D, z: Math.min(0.75, z0 + 0.35), s: s, x: b[0] + gx * lu / 68, y: b[1] + gy * lu / 52, t: t0 + Math.max(0.012, d * lu / D),
         vai: function (preso) { var q = punto(lu, preso ? fermi[0] : Math.max(la * 0.98, fermi[1])); best.pts.push([t0 + 0.035, q[0], q[1]]); best.pts.push([t0 + 0.12, q[0] + gx * 0.4 / 68, q[1] + gy * 0.4 / 52]); } };
     }
     function piuVicinoD(t0, b, max) { var best = null, bd = max; sc.attori.forEach(function (a) { if (a.sq !== "D" || a === sc.dPalo || a === por || perTerra(a, t0 - 0.26, t0 - 0.015)) return; var m = metri(doveA(a, t0), b); if (m < bd) { bd = m; best = a; } }); return best; }
