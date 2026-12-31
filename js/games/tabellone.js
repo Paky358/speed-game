@@ -628,6 +628,7 @@
         var fp = pById(a.id); if (!fp || !penDi(fp, "fantasma") || !pById(a.chi)) return;
         beve(a.chi, 1); if (a.torna) togliPen(a.id, "fantasma");
         break;
+      case "zoom": S.noZoom = zoomSu() ? 1 : 0; ZOOM_LENTO = false; break;   // (🔍 lo zoom si spegne e si riaccende quando si vuole)
       case "sposta": var ps = pById(a.id); if (ps) metti(ps, Math.max(0, Math.min(passi(), ps.pos + a.d))); break;
       case "ruota": var gr3 = giroRuota(a.tipo === "shot" ? RUOTA_SHOT : S.players.length); S.ruota = a.tipo === "shot" ? { tipo: "shot", v: gr3.v, piano: gr3.piano, k: ++S.k } : { tipo: "nomi", v: gr3.v, piano: gr3.piano, k: ++S.k, voci: S.players.map(function (q) { return q.id; }) }; break;
       case "ruotaChiudi": S.ruota = null; break;
@@ -744,6 +745,7 @@
       case "penTogli": return PEN[a.k] && fai({ t: "penTogli", id: id, k: a.k });
       case "mano": case "sbagliaNome": case "lascia": return fai({ t: a.t, id: id, chi: a.chi });
       case "fantasma": return fai({ t: "fantasma", id: id, chi: a.chi, torna: !!a.torna });
+      case "zoom": return fai({ t: "zoom" });
       case "sposta": return S.fase === "tira" && fai({ t: "sposta", id: id, d: uno });
       case "togli": return fai({ t: "togli", id: id });
       case "aggiungi": return fai({ t: "aggiungi", nome: String(a.nome || "") });
@@ -776,7 +778,7 @@
       cas = { n: c.n, k: c.kk, tit: s.titolo, ico: s.icona, chi: c.chi, voto: v };
       if (s.tipo === "nomignolo" && c.d.fermo && !c.d.nomignolo) cas.nomig = c.d.nr.voci[c.d.nr.v];
     }
-    var vm = { t: "vm", p: S.pid, f: S.fase, turno: S.turno, arr: S.arrivato || null, tel: S.tel || {}, cas: cas, com: S.com ? S.com.from || "via" : null, ruota: S.ruota ? 1 : 0, ann: S.log.length ? 1 : 0, passi: passi(),
+    var vm = { t: "vm", p: S.pid, f: S.fase, turno: S.turno, arr: S.arrivato || null, tel: S.tel || {}, cas: cas, com: S.com ? S.com.from || "via" : null, ruota: S.ruota ? 1 : 0, ann: S.log.length ? 1 : 0, passi: passi(), zm: zoomSu() ? 1 : 0,
       players: S.players.map(function (p) { return { id: p.id, nome: p.nome, gt: p.gt, pos: p.pos, shot: p.shot, pen: p.pen.map(function (x) { return { k: x.k, con: x.con, usi: x.usi, nome: x.nome }; }) }; }) };
     var tx = JSON.stringify(vm);
     if (forza || tx !== RETE.vmTx) { RETE.vmTx = tx; RETE.h.invia(vm); }
@@ -1080,11 +1082,13 @@
     UI = { s: s, righe: {}, pedine: {}, tessere: {}, chiaveCarta: null, chiaveStriscia: null, giri: {}, timer: {}, int: [], camK: null, dadoK: null, ruotaK: null, fineK: null };
     // ---- il tabellone ----
     UI.tavola = el("div", { class: "tabellone-tavola" + (img() ? " con-immagine" : "") });
-    if (polpo()) mappaPolpo(UI.tavola);
-    else if (IMMAGINE) UI.tavola.appendChild(el("img", { class: "tabellone-img", src: IMMAGINE, alt: "" }));
-    else percorsoProvvisorio(UI.tavola);
-    UI.bandiere = el("div", { class: "tabellone-pedine" }); UI.tavola.appendChild(UI.bandiere);
-    UI.pedLayer = el("div", { class: "tabellone-pedine", style: "z-index:2" }); UI.tavola.appendChild(UI.pedLayer);
+    UI.mappa = el("div", { class: "tabellone-mappa" }); UI.tavola.appendChild(UI.mappa);   // (tutto quello che lo zoom avvicina insieme: mappa, segni e pedine; il dado no)
+    if (polpo()) { UI.tavola.classList.add("polpo"); mappaPolpo(UI.mappa); }
+    else if (IMMAGINE) UI.mappa.appendChild(el("img", { class: "tabellone-img", src: IMMAGINE, alt: "" }));
+    else percorsoProvvisorio(UI.mappa);
+    UI.luce = el("i", { class: "tabellone-luce" }); UI.mappa.appendChild(UI.luce);
+    UI.bandiere = el("div", { class: "tabellone-pedine" }); UI.mappa.appendChild(UI.bandiere);
+    UI.pedLayer = el("div", { class: "tabellone-pedine", style: "z-index:2" }); UI.mappa.appendChild(UI.pedLayer);
     UI.dado = el("div", { class: "tabellone-dado" }); UI.tavola.appendChild(UI.dado);
     UI.carta = el("div", { class: "tabellone-carta" });
     UI.tav = el("div", { class: "tabellone-tav" }, [UI.tavola, UI.carta]);
@@ -1108,7 +1112,7 @@
       } }, [el("span", { text: "🏁" }), el("small", { text: "Chiudiamo qui" })])
     ]);
     UI.tvPiede = el("div", { class: "tabellone-tvp" });
-    UI.lato = el("div", { class: "tabellone-lato" }, [el("div", { class: "tabellone-testa" }, [esci, UI.turno]), UI.lista, UI.davanti = el("div", { class: "tabellone-davanti" }), att, UI.tira, UI.tvPiede]);
+    UI.lato = el("div", { class: "tabellone-lato" }, [el("div", { class: "tabellone-testa" }, [esci, UI.turno, UI.zoomB = el("button", { class: "tabellone-esci tabellone-zoomb", "aria-label": "Zoom sulla pedina", text: "🔍", onclick: function () { fai({ t: "zoom" }); } })]), UI.lista, UI.davanti = el("div", { class: "tabellone-davanti" }), att, UI.tira, UI.tvPiede]);
     UI.velo = el("div", { class: "tabellone-velo" });   // ruote e classifica, sopra tutto
     UI.menu = el("div", { class: "tabellone-menu" });
     s._contenuto.appendChild(el("div", { class: "tabellone-scena" }, [UI.tav, UI.lato, UI.velo, UI.menu]));
@@ -1120,7 +1124,7 @@
       var RP = polpo() ? PW / PH : RAPPORTO, bw = w / h > RP ? h * RP : w, bh = bw / RP;
       UI.tavola.style.width = Math.floor(bw) + "px"; UI.tavola.style.height = Math.floor(bh) + "px";
       UI.tavola.style.setProperty("--u", bw / PW + "px");   // (un punto del foglio 1380x1000)
-      UI.bw = bw; UI.bh = bh; piazzaPedine(true);
+      UI.bw = bw; UI.bh = bh; camera(null); piazzaPedine(true);
     }
     UI.misura = misura;
     var mt = null; UI.scena = s._contenuto.querySelector(".tabellone-scena");
@@ -1193,6 +1197,7 @@
     tvPiede();
     davantiLista();
     righe();
+    cameraTurno();
     dadoECammino();
     piazzaPedine(false);
     carta();
@@ -1369,6 +1374,36 @@
     UI.tvPiede.appendChild(el("div", { class: "tabellone-tvp-t" }, [el("b", { text: su ? "🎮 Si gioca dal telefono" : "📵 Il telecomando non si sente" }), el("span", { text: su ? "Per passarlo: inquadra il QR" : "Riaccendi il telefono o inquadra il QR con un altro" }),
       el("button", { class: "tabellone-tvp-b", text: "🖥️ Comandi qui", onclick: function () { S.quiPc = true; scriviL(K_SALVA, S); disegna(); } })]));
   }
+  // 🔍 LO ZOOM (31 dic 2026, il proprietario: «magari facendo uno zoom sul giocatore a cui tocca […] ma solo se sono cose molto leggere da fare»): si
+  // muove UN livello solo (UI.mappa) con transform. Al turno si avvicina e torna largo, segue la pedina che cammina, sotto la carta della sfida
+  // torna largo. ZOOM = false spegne tutto per sempre; dalla partita: 🔍 in alto o «Altro» sul telefono (S.noZoom). Se il computer non ce la fa
+  // (meno di 20 fotogrammi al secondo in una camminata) si spegne da solo. I tempi del gioco non cambiano
+  var ZOOM = true, ZOOM_Q = 1.6, ZOOM_LENTO = false;
+  function zoomSu() { return !!(ZOOM && S && !S.noZoom && !ZOOM_LENTO && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)); }
+  function camera(p, pos) {
+    if (!UI || !UI.mappa || !UI.bw) return;
+    var t = "";
+    if (p) { var q = xy(p, pos, 0, 1), f = function (c, l) { return Math.max(l - l * ZOOM_Q, Math.min(0, l / 2 - c * ZOOM_Q)).toFixed(1) + "px"; }; t = "translate(" + f(q[0], UI.bw) + "," + f(q[1], UI.bh) + ") scale(" + ZOOM_Q + ")"; }
+    if (UI.mappaT !== t) { UI.mappaT = t; UI.mappa.style.transform = t; }
+  }
+  function cameraTurno() {
+    var su = zoomSu(); UI.tavola.classList.toggle("vivo", su); if (UI.zoomB) UI.zoomB.classList.toggle("spento", !su);
+    var k = su && S.fase === "tira" ? cur().id : null;
+    if (UI.introK !== k || !su) clearTimeout(UI.introT);
+    if (!su) { UI.introK = null; return camera(null); }
+    if (S.fase === "cammina" || UI.introK === k) { if (k == null) UI.introK = null; if (S.fase === "casella" && UI.mappaT) UI.introT = setTimeout(function () { if (UI && S && S.fase !== "cammina") camera(null); }, 260); return; }
+    UI.introK = k; if (k == null) { UI.introT = setTimeout(function () { if (UI && S && S.fase !== "cammina") camera(null); }, 260); return; }   // (la carta è già sopra: il ritorno non si vede)
+    UI.introT = setTimeout(function () { if (!UI || UI.introK !== k || S.fase !== "tira") return; camera(cur(), cur().pos); UI.introT = setTimeout(function () { if (UI && UI.introK === k && S.fase === "tira") camera(null); }, 2400); }, 450);
+  }
+  function luce(p, pos) {   // 💡 la casella d'arrivo si accende
+    if (!zoomSu() || !polpo()) return; var q = posti()[cella(p, pos)], L = UI.luce.style, r = q[2] * 2 + 14;
+    L.left = q[0] / PW * 100 + "%"; L.top = q[1] / PH * 100 + "%"; L.width = L.height = "calc(var(--u)*" + r + ")"; L.margin = "calc(var(--u)*" + -r / 2 + ") 0 0 calc(var(--u)*" + -r / 2 + ")";
+    UI.luce.classList.remove("su"); void UI.luce.offsetWidth; UI.luce.classList.add("su");
+  }
+  function contaFotogrammi() {   // (quanti ne disegna davvero mentre la pedina cammina)
+    var n = 0, t0 = performance.now(), vai = true; requestAnimationFrame(function giro() { n++; if (vai) requestAnimationFrame(giro); });
+    return function () { vai = false; var s = (performance.now() - t0) / 1000; if (s > .7 && n > 3 && !document.hidden && n / s < 20) ZOOM_LENTO = true; };
+  }
   function piazzaPedine(subito) {
     if (!UI.bw) return;
     var lato = Math.max(26, Math.round(Math.min(UI.bw, UI.bh) * (IMMAGINE ? .095 : .065)));
@@ -1381,7 +1416,7 @@
     });
     S.players.forEach(function (p, i) {
       var d = UI.pedine[p.id];
-      if (!d) { d = UI.pedine[p.id] = el("div", { class: "tabellone-pedina" }); d.appendChild(disco(p.gt, 96)); UI.pedLayer.appendChild(d); }
+      if (!d) { d = UI.pedine[p.id] = el("div", { class: "tabellone-pedina" }); d.appendChild(el("i", { class: "tabellone-ombra" })); d.appendChild(disco(p.gt, 96)); UI.pedLayer.appendChild(d); }
       if (d._lato !== lato) { d._lato = lato; d.style.setProperty("--lt", lato + "px"); d.style.width = d.style.height = lato + "px"; d.style.marginLeft = d.style.marginTop = (-lato / 2) + "px"; }
       var pos = UI.cammina && UI.cammina.id === p.id ? UI.cammina.ora : p.pos, g = gruppi[cella(p, pos)], q = xy(p, pos, g.indexOf(p.id), g.length);
       d.classList.toggle("senza-passo", !!subito);
@@ -1414,15 +1449,17 @@
       UI.camK = S.cam.k;
       var c = S.cam, passo = c.a > c.da ? 1 : -1;
       UI.cammina = { id: c.id, ora: c.da };
-      var attesa = Math.max(0, (UI.dadoFino || 0) - Date.now());
+      var attesa = Math.max(0, (UI.dadoFino || 0) - Date.now()), chiC = pById(c.id), conta = null;
+      if (zoomSu()) { camera(chiC, c.da); UI.dado.style.setProperty("--dx", xy(chiC, c.a, 0, 1)[0] > UI.bw / 2 ? -480 : 480); }   // (il dado, fermo, va nell'angolo dalla parte opposta: non copre la pedina)
       setTimeout(function step() {
         if (!UI || !UI.cammina || UI.camK !== c.k) return;
         if (UI.cammina.ora === c.a) {
-          UI.cammina = null;
+          UI.cammina = null; if (conta) conta();
           setTimeout(function () { fai({ t: "arrivato", k: c.k }); }, 250);
           return;
         }
-        UI.cammina.ora += passo; piazzaPedine(false); righe();
+        if (!conta && zoomSu()) conta = contaFotogrammi();
+        UI.cammina.ora += passo; piazzaPedine(false); righe(); if (zoomSu() && chiC) { camera(chiC, UI.cammina.ora); if (UI.cammina.ora === c.a) luce(chiC, c.a); }
         var dp = UI.pedine[c.id]; if (dp) { dp.classList.remove("salta"); void dp.offsetWidth; dp.classList.add("salta"); }   // (un saltello a ogni casella)
         setTimeout(step, 260);
       }, attesa);
@@ -2338,7 +2375,7 @@
       }); 
     } else { scriviL(K_SALVA, S); primoQr(); }
     // (per le prove e le foto: leggere lo stato, mandare un'azione, aprire una casella a scelta)
-    window.__tabellone = { stato: function () { return S; }, fai: fai, rouletteNuova: function (si) { ROULETTE_NUOVA = !!si; },
+    window.__tabellone = { stato: function () { return S; }, fai: fai, rouletteNuova: function (si) { ROULETTE_NUOVA = !!si; }, lento: function (x) { if (x != null) ZOOM_LENTO = !!x; return ZOOM_LENTO; },
       tel: function () { return RETE ? { codice: RETE.codice, tel: S.tel } : null; }, telefoni: telefoniApri, qrSvg: qrSvg,
       // (k = una sfida o un numero di passi: chi è di turno ci si trova sopra; una sfida che sulla sua strada non c'è si apre lo stesso)
       vai: function (n) { if (S.fase !== "tira") return; var p = cur(), k = null; if (typeof n === "string") { k = n; n = 0; for (var q = 1; q < passi() && polpo(); q++) if (sfidaDi(cella(p, q)).k === k) { n = q; k = null; break; } if (k) n = 1; } p.pos = n; S.provaK = k; apri(); delete S.provaK; scriviL(K_SALVA, S); disegna(); } };
@@ -2389,7 +2426,7 @@
 
     function render() {
       var me = io(), vm = T.vm, cm = comando();
-      var chiave = JSON.stringify([T.stato, me, cm, cm && T.tab, T.passa, T.solo, T.perso, vm && [vm.p, vm.f, vm.turno, vm.cas, vm.tel, vm.chiuso, vm.com, vm.ruota, vm.ann, vm.players.map(function (p) { return p.nome + p.gt.e + (cm && T.tab === "conta" ? JSON.stringify(p.pen) : ""); })],
+      var chiave = JSON.stringify([T.stato, me, cm, cm && T.tab, T.passa, T.solo, T.perso, vm && [vm.p, vm.f, vm.zm, vm.turno, vm.cas, vm.tel, vm.chiuso, vm.com, vm.ruota, vm.ann, vm.players.map(function (p) { return p.nome + p.gt.e + (cm && T.tab === "conta" ? JSON.stringify(p.pen) : ""); })],
         T.priv && T.priv.s, cm && T.tab === "gioco" && T.com && [T.com.k, T.com.l, T.com.sg, T.com.gira, T.com.es]]);
       if (cm && T.tab === "conta") conti();   // (i numeri cambiano sul posto: due tocchi in fila valgono due)
       if (chiave === T.chiave) return; T.chiave = chiave;
@@ -2574,6 +2611,7 @@
         ["🚪 Qualcuno se ne va", function () { if (T.vm.players.length <= MIN) return avviso("In 2 non si può togliere nessuno"); foglio("Chi se ne va?", [nomi(T.vm.players, function (p) { chiudiFoglio(); chiedi("Togliere " + p.nome + " dalla partita?", "La sua pedina sparisce e il suo turno salta.", "Togli", function () { az({ t: "togli", id: p.id }); }); })]); }],
         ["♟️ Sposta una pedina", function () { if (T.vm.f !== "tira") return avviso("Prima chiudi la casella aperta"); foglio("Quale pedina?", [nomi(T.vm.players, function (p) { foglio("La pedina di " + p.nome, [el("div", { class: "tabellone-t-riga" }, [grande_("◀ Indietro di 1", function () { az({ t: "sposta", id: p.id, n: -1 }); }), grande_("Avanti di 1 ▶", function () { az({ t: "sposta", id: p.id, n: 1 }); })])]); })]); }],
         ["🏁 Chiudiamo qui", function () { chiedi("Chiudiamo qui?", "La partita finisce adesso e vince chi è più avanti. A pari passi vince chi ci è arrivato prima.", "Chiudi", function () { az({ t: "finisci" }); T.tab = "gioco"; render(); }); }],
+        ["🔍 Zoom sulla pedina: " + (vm.zm ? "acceso" : "spento"), function () { az({ t: "zoom" }); }],
         ["📱 Lascia il telecomando", function () { chiedi("Lasciare il telecomando?", "Sulla TV torna il QR grande: lo prende un altro telefono.", "Lascia", function () { segna({ com: 0 }); invia({ t: "molla" }); }); }]
       ].forEach(function (x) { corpo.appendChild(grande_(x[0], x[1])); });
       corpo.appendChild(el("small", { class: "tabellone-t-cod", text: "Codice " + codice + ". Per passare il telecomando basta inquadrare il QR sulla TV." }));
@@ -2676,6 +2714,11 @@
       ".tabellone-cas.via,.tabellone-cas.arrivo{background:var(--o-carta-viva);border-color:var(--n-lampone)}.tabellone-cas.vuota{opacity:.55}",
       ".tabellone-pedine{position:absolute;inset:0;pointer-events:none}",
       ".tabellone-pedina{position:absolute;left:0;top:0;transition:transform .24s ease-out;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}",
+      ".tabellone-mappa{position:absolute;inset:0;transform-origin:0 0}.vivo .tabellone-mappa{transition:transform .6s cubic-bezier(.3,.6,.3,1)}.tabellone-ombra,.tabellone-luce{display:none}.solo-tv .tabellone-zoomb{display:none}.tabellone-zoomb{margin-left:auto}.tabellone-zoomb.spento{opacity:.45}",
+      ".vivo .tabellone-dado.fermo{transform:translate(-50%,-50%) translate(calc(var(--u)*var(--dx,480)),calc(var(--u)*-340)) scale(.62);transition:transform .3s .12s ease-in-out}",
+      ".vivo .tabellone-pedina{filter:none}.vivo .tabellone-pedina .tabellone-disco{position:relative}.vivo .tabellone-ombra{display:block;position:absolute;left:2%;right:2%;bottom:-16%;height:40%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.8),rgba(0,0,0,0))}",
+      ".vivo .tabellone-pedina.salta .tabellone-disco{animation:tabelloneSalto3 .25s ease-out}@keyframes tabelloneSalto3{0%{transform:scale(1.1)}45%{transform:translateY(-58%) scale(1.26)}82%{transform:scale(1.18,1.02)}100%{transform:scale(1.1)}}.vivo .tabellone-pedina.salta .tabellone-ombra{animation:tabelloneOmbra .25s ease-out}@keyframes tabelloneOmbra{0%,82%{transform:none;opacity:1}45%{transform:scale(.6);opacity:.5}}",
+      ".vivo .tabellone-luce{display:block;position:absolute;box-sizing:border-box;border-radius:50%;opacity:0;border:calc(var(--u)*6) solid #fff;background:radial-gradient(closest-side,rgba(255,255,255,.15),rgba(255,46,136,.65))}.tabellone-luce.su{animation:tabelloneLuce .75s ease-out}@keyframes tabelloneLuce{0%{opacity:0;transform:scale(.75)}35%{opacity:1;transform:scale(1.2)}55%{opacity:1;transform:scale(.98)}70%{opacity:1;transform:scale(1.05)}100%{opacity:0;transform:scale(1)}}",
       ".tabellone-pedina.senza-passo{transition:none}.tabellone-pedina .tabellone-disco,.tabellone-pedina svg{width:100%;height:100%;display:block}",
       ".tabellone-pedina.di-turno::after{content:'';position:absolute;inset:-7px;border-radius:50%;border:5px solid var(--n-lampone);box-shadow:0 0 18px 4px var(--n-lampone);animation:tabelloneGira 1.4s ease-in-out infinite}",
       ".tabellone-pedina.di-turno .tabellone-disco{transform:scale(1.1)}.tabellone-pedina.salta .tabellone-disco{animation:tabelloneSalto .25s ease-out}",

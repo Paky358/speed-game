@@ -1183,6 +1183,40 @@
     return "Bim-Bum-Bamba nei due modi, voti uno alla volta, roulette a sei colpi; rischio misurato " + ris.join("-") + "%";
   } });
 
+  // tb35 (31 dic 2026): lo zoom: l'arrivo sempre dentro lo schermo, largo sotto la sfida, si spegne e si riaccende dal telefono, da spento
+  // è tutto come prima, i tempi della camminata non cambiano, un computer lento lo salta; partite in 3 e in 10
+  COPIONE.aggiungi("tb35", { nome: NOME + ": lo zoom sulla pedina", fai: async function () {
+    var ko = [], righe = [];
+    for (var giro = 0; giro < 2; giro++) {
+      var n = giro ? 10 : 3, Z = await X.collega(n, [360, 640], giro ? [1366, 768] : [1920, 1080]), P = Z.P, R = Z.R, A = P.__tabellone, S = X.S(P), cam = 0, viste = 0, t1 = [], t0 = [];
+      function m() { return P.document.querySelector(".tabellone-mappa"); }
+      function largo() { return !m().style.transform; }
+      A.lento(false);
+      async function cammina(misura) {   // un tiro vero: conta il tempo di ogni passo e guarda dov'è la pedina all'arrivo
+        A.lento(false); var chi = S.players[S.turno], da = chi.pos, t = P.performance.now(); A.fai({ t: "tira" }); if (S.fase !== "cammina") return; var passi = Math.abs(chi.pos - da);
+        if (!await W.aspetta(function () { return S.fase !== "cammina"; }, 20000)) no("la pedina non arriva"); misura.push((P.performance.now() - t - 1150) / Math.max(1, passi)); cam++;
+        var r = P.document.querySelector(".tabellone-pedina.di-turno").getBoundingClientRect(), q = P.document.querySelector(".tabellone-tavola").getBoundingClientRect(); if (r.left < q.left - 2 || r.right > q.right + 2 || r.top < q.top - 2 || r.bottom > q.bottom + 2) ko.push(n + " giocatori: la casella d'arrivo è tagliata (passo " + chi.pos + ")");
+      }
+      function chiudi() { var g = 0; while (S.fase !== "tira" && S.fase !== "fine" && g++ < 40) { if (S.fase === "cammina") return false; if (S.cas) { S.cas.d.r6 = { dati: [], fine: 1 }; S.cas.d.mz = null; } A.fai({ t: S.cas && S.cas.d.ritiro ? "zollaRitira" : S.cas && S.cas.d.poi ? "vaiSfida" : "avanti" }); } return true; }
+      for (var i = 0; i < (giro ? 30 : 200) && S.fase !== "fine"; i++) {
+        if (S.fase === "tira") { if (i && i % 5 === 0) { await W.dorme(1500); if (!largo()) viste++; else ko.push("al turno non si avvicina"); if (i % 10 === 0) { await W.dorme(2600); if (S.fase === "tira" && !largo()) ko.push("al turno non torna largo"); } } await cammina(t1); await W.dorme(500); if (S.fase === "casella" && !largo()) ko.push("sotto la sfida non è largo"); }
+        if (!chiudi()) { await W.aspetta(function () { return S.fase !== "cammina"; }, 20000); chiudi(); }
+        if (S.fase === "casella") { S.cas = null; S.fase = "tira"; S.turno = (S.turno + 1) % S.players.length; A.fai({ t: "beve", id: S.players[0].id, n: 1 }); }
+      }
+      if (!giro && S.fase !== "fine") ko.push("in 3 la partita non finisce"); righe.push(n + " giocatori: " + cam + " camminate");
+      if (giro) {   // si spegne dal telefono: niente zoom, niente ombre, niente luce, stessi tempi
+        await R.scheda(2); await R.tocca(/Zoom sulla pedina: acceso/); if (!await W.aspetta(function () { return R.trova(/Zoom sulla pedina: spento/); }, 5000)) no("dal telefono non si spegne"); await R.scheda(0);
+        if (P.document.querySelector(".vivo") || !largo() || P.getComputedStyle(P.document.querySelector(".tabellone-ombra")).display !== "none") ko.push("spento resta qualcosa"); S.players.forEach(function (p) { p.pos = 3; }); S.turno = 0; S.fase = "tira"; S.cas = null;
+        for (i = 0; i < 8; i++) { await cammina(t0); if (!largo()) ko.push("spento, ma si avvicina"); S.cas = null; S.fase = "tira"; S.players.forEach(function (p) { p.pos = 3; }); }
+        var md = function (v) { v = v.slice().sort(function (a, b) { return a - b; }); return v[v.length >> 1]; }; if (Math.abs(md(t1) - md(t0)) > 90) ko.push("i tempi cambiano: " + md(t1).toFixed() + " contro " + md(t0).toFixed()); righe.push("passo " + md(t1).toFixed() + " ms con lo zoom, " + md(t0).toFixed() + " senza");
+        await R.scheda(2); await R.tocca(/Zoom sulla pedina: spento/); if (!await W.aspetta(function () { return P.document.querySelector(".vivo"); }, 5000)) ko.push("non si riaccende"); A.lento(true); A.fai({ t: "beve", id: S.players[0].id, n: 1 }); if (P.document.querySelector(".vivo")) ko.push("il computer lento non lo salta");
+      }
+      errori();
+    }
+    if (ko.length) no(ko.filter(function (x, i) { return ko.indexOf(x) === i; }).slice(0, 8).join(" · "));
+    return righe.join(" · ");
+  } });
+
   // tb32 (30 dic 2026): partita intera in 9 sulla TV grande, coi guai della serata in mezzo: telefono ricaricato, spento a lungo, cambiato, computer ricaricato
   COPIONE.aggiungi("tb32", { nome: NOME + ": partita intera in 9 coi guai della serata", fai: async function () {
     var Z = await X.collega(9, [412, 915], [1920, 1080]), P = Z.P, G = Z.G, R = Z.R, chiT = "Giulia", tiri = 0, fermo = 0, n = 0, kk = 0, fatti = {}, ko = [], cas = {};

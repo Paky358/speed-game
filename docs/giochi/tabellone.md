@@ -262,3 +262,12 @@ Il proprietario, provandolo dal computer («devo dire ottimo lavoro»): «sulla 
 - La roulette di prima è nel codice, spenta: `ROULETTE_NUOVA = false` la rimette (testo compreso, `testoPrima` nel mazzo).
 
 Prova tb34 (tutte e quattro, coi casi limite, la roulette lasciata sola e il rischio misurato su 24.000 colpi). Foto: `giro8/foto10.js`. tb27 prova Tell e la roulette vecchia.
+
+### 🔍 Lo zoom sulla pedina e un po’ di profondità (31 dic 2026)
+Il proprietario: «il gioco si può migliorare di poco graficamente, magari facendo uno zoom sul giocatore a cui tocca, provarlo a fare tipo un finto 3D come abbiamo su mini asta, ma solo se sono cose molto leggere da fare»; «fai la 1 e la 2 per il tabellone allora» (1 = zoom, 2 = salto, ombra e casella che si accende; il tabellone inclinato NO).
+- Quando tocca a uno il tabellone si avvicina alla sua pedina (×1,6) per un paio di secondi e torna largo; al tiro si avvicina di nuovo, segue la pedina e torna largo sotto la carta della sfida. Il dado, fermo, va nell’angolo dalla parte opposta: non copre la pedina.
+- La pedina salta più alta, ha un’ombra leggera sotto, e la casella d’arrivo si accende con un piccolo rimbalzo. I tempi del gioco non cambiano (misurato: 294 e 300 millesimi a passo).
+- Leggero: si muove UN livello solo (tutta la mappa, `.tabellone-mappa`) con transform; niente sfocature, filtri o 3D. Misurato senza scheda grafica a 1920x1080: 17 millesimi a fotogramma (circa 58 al secondo).
+- **Si spegne**: per sempre con `ZOOM = false`; durante la partita da «Altro» sul telefono («🔍 Zoom sulla pedina») o col 🔍 in alto sul computer (`S.noZoom`). Spento = come prima. Se il computer va sotto i 20 fotogrammi al secondo in una camminata, o chiede meno animazioni, si spegne da solo.
+- Prova tb35 (3 e 10 giocatori); fotogrammi con `giro8/foto12.js`.
+- Stima aggiornata della serata in 10 (`giro8/simula8.js`, minuti per sfida ipotizzati da noi): 80 turni in tutto (8 a testa), 2h04 a metà strada tra 1h45 e 2h23, circa 19 shottini a testa, il più bevuto 27.

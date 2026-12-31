@@ -29,6 +29,7 @@
 - **Shottino sbagliato**: «Annulla l'ultimo».
 - **Il portatile si blocca o si ricarica**: riapri Il Tabellone, tocca Comincia e poi **Riprendi**. Pedine e shottini sono quelli di prima.
 - **Internet va via**: il telefono si ferma. Muovi il mouse sul portatile, tocca **Comandi qui** e si continua da lì.
+- **Lo zoom dà fastidio o il computer va a scatti**: sul telefono Altro → **Zoom sulla pedina** e si spegne.
 - **Si fa tardi**: Altro → **Chiudiamo qui**. Vince chi è più avanti.
 
 ## Da avere in casa
