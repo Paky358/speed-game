@@ -8892,12 +8892,13 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       if (!DIFENDONO || !azT) return;
       sc.palla = sc.palla.filter(function (p) { return p[0] <= tl + 1e-6; });
       // (dove cade: verso chi è più vicino, difensore o attaccante; così in un attimo qualcuno c'è. Siamo dopo l'esito: non svela niente)
-      var da0 = null; sc.palla.forEach(function (p) { if (p[0] < tl - 1e-6 && (!da0 || p[0] > da0[0])) da0 = p; });
+      var da0 = null; sc.palla.forEach(function (p) { if (p[0] <= tr + 1e-6 && p[0] < tl - 1e-6 && (!da0 || p[0] > da0[0])) da0 = p; });   // (l'ultimo che l'ha toccato)
       var vic = null, vd = 1e9; sc.attori.forEach(function (a) {
         if ((a.sq !== "A" && a.sq !== "D") || a === niente || perTerra(a, tr - 0.1, tr + 0.09)) return; var p = doveA(a, tr), m = metri(p, [lx, ly]) - (a.sq === ((semeD >> 9) % 5 === 2 ? "A" : "D") ? 4 : 0);
         if (p[1] > 0.915 || (da0 && metri(p, [da0[1], da0[2]]) < 3)) return; if (m < vd) { vd = m; vic = p; }
       });
-      if (vic) { var mv = metri(vic, [lx, ly]), pas = 0.85 * 7.6 * 4.2 * (tl - tr - 0.025), kv0 = Math.min(1, pas / Math.max(0.01, mv)), nx0 = vic[0] + (lx - vic[0]) * kv0, ny0 = vic[1] + (ly - vic[1]) * kv0; if (metri([nx0, ny0], [lx, ly]) < 13) { lx = nx0; ly = ny0; if (da0) { vx = lx - da0[1]; vy = ly - da0[2]; } sc.palla.forEach(function (p) { if (Math.abs(p[0] - tl) < 1e-6) { p[1] = lx; p[2] = ly; } }); } }
+      if (vic) { var mv = metri(vic, [lx, ly]), pas = 0.85 * 7.6 * 4.2 * (tl - tr - 0.025), kv0 = Math.min(1, pas / Math.max(0.01, mv)), nx0 = vic[0] + (lx - vic[0]) * kv0, ny0 = vic[1] + (ly - vic[1]) * kv0; if (metri([nx0, ny0], [lx, ly]) < 13) { lx = nx0; ly = ny0; if (da0) sc.palla.forEach(function (p) { if (p[0] > da0[0] + 1e-6 && p[0] < tl - 1e-6) { var fV = (p[0] - da0[0]) / (tl - da0[0]); p[1] = da0[1] + (lx - da0[1]) * fV; p[2] = da0[2] + (ly - da0[2]) * fV; } });   // (⚽ cade un po' più in là: anche il punto a mezz'aria si sposta, la strada resta una linea sola)
+         if (da0) { vx = lx - da0[1]; vy = ly - da0[2]; } sc.palla.forEach(function (p) { if (Math.abs(p[0] - tl) < 1e-6) { p[1] = lx; p[2] = ly; } }); } }
       var vm = Math.sqrt(Math.pow(vx * 68, 2) + Math.pow(vy * 52, 2)) || 1, ux = vx / vm, uy = vy / vm, VC = 7.6 * 4.2, l = [];   // (VC: metri in un'unità di azione)
       function rot(r) { return [Math.max(-0.02, Math.min(1.02, lx + ux * r)), ly + uy * r]; }   // (rotola, sempre più piano)
       function tRot(r) { return tl + r / (6.5 * 4.2) + r * r * 0.0016; }
@@ -9616,7 +9617,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         att("D", null, [[0, 0.5, 0.24], [0.08, 0.502, 0.21], [0.2, 0.5, 0.22], [0.46, 0.5, 0.4]], [[0.08, {}], [0.12, { inclina: -0.7, braccia: 0.5 }], [0.18, { braccia: 0.7 }], [0.24, {}]]);   // (derubato: allarga le braccia, poi rincorre)
         var pRu = att("A", et.passa, [[0, 0.44, 0.17], [0.08, 0.487, 0.215], [0.13, 0.492, 0.25], [0.36, 0.5, 0.445], [0.48, 0.505, 0.51]], [[0.06, {}], [0.09, { piega: 0.4, calcio: 0.8 }], [0.14, {}]]); calcia(pRu, 0.36);
         palla([[0, 0.5, 0.228, 0], [0.08, 0.497, 0.226, 0], [0.13, 0.496, 0.27, 0], [0.24, 0.5, 0.37, 0], [0.33, 0.503, 0.45, 0], [0.36, 0.504, 0.457, 0], [0.47, 0.622, 0.612, 0], [0.55, 0.608, 0.69, 0]]);
-        tira = att("A", et.tira, [[0, 0.68, 0.26], [0.1, 0.675, 0.31], [0.36, 0.64, 0.51], [0.47, 0.627, 0.597], [0.55, 0.605, 0.672]]);
+        tira = att("A", et.tira, [[0, 0.68, 0.26], [0.1, 0.675, 0.31], [0.36, 0.64, 0.51], [0.47, 0.627, 0.597], [0.55, 0.605, 0.68]]);
         att("D", null, [[0, 0.46, 0.52], [0.24, 0.485, 0.55], [0.36, 0.51, 0.545], [0.42, 0.535, 0.57], [0.55, 0.56, 0.68]]);   // (esce su chi ha palla, poi torna)
         att("D", null, [[0, 0.61, 0.5], [0.36, 0.612, 0.64], [0.47, 0.6, 0.71], [0.55, 0.585, 0.76]]);   // (indietreggia e gli resta davanti)
         muovi(por, 0.36, 0.51, 0.93); muovi(por, 0.54, 0.515, 0.93);
@@ -9633,7 +9634,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         if (pTo && et.passa && (tipo === "gol" || tipo === "ann")) festa(pTo, tg + 0.06);
       } else if (v === "recupero") {   // 🏃 IL RECUPERO DISPERATO: parte palla al piede con la strada libera, un difensore gli corre dietro a tutta e prova a chiuderlo sul tiro
         tira = att("A", et.tira, [[0, 0.4, 0.49], [0.26, 0.43, 0.63], [0.5, 0.468, 0.755]]);
-        palla([[0, 0.403, 0.505, 0], [0.07, 0.413, 0.56, 0], [0.12, 0.418, 0.57, 0], [0.2, 0.431, 0.638, 0], [0.26, 0.436, 0.648, 0], [0.35, 0.453, 0.712, 0], [0.41, 0.458, 0.725, 0], [0.5, 0.476, 0.767, 0]]);
+        palla([[0, 0.404, 0.504, 0], [0.07, 0.413, 0.547, 0], [0.13, 0.42, 0.576, 0], [0.2, 0.429, 0.617, 0], [0.26, 0.436, 0.646, 0], [0.35, 0.451, 0.695, 0], [0.41, 0.46, 0.723, 0], [0.5, 0.476, 0.767, 0]]);
         att("D", null, [[0, 0.57, 0.475], [0.33, 0.532, 0.69], [0.5, 0.505, 0.8]], [[0.03, {}], [0.08, { inclina: 0.3 }], [0.3, { inclina: 0.3 }], [0.36, {}]]);
         att("D", null, [[0, 0.33, 0.44], [0.5, 0.4, 0.68]]); att("A", null, [[0, 0.67, 0.42], [0.5, 0.62, 0.66]]);
         muovi(por, 0.2, 0.49, 0.93); muovi(por, 0.4, 0.488, 0.925); muovi(por, 0.5, 0.49, 0.928);
