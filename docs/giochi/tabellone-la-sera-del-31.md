@@ -13,7 +13,7 @@
 3. Da qui in poi mouse e tastiera non servono più: si fa tutto da quel telefono.
 
 ## Come si va avanti
-- La strada è una sola, 60 caselle. Il gioco vi divide a caso: metà parte **da sopra** (▼ giallo), metà **da sotto** (▲ celeste).
+- La strada è una sola, 60 caselle. Il gioco vi divide a caso: metà parte da sopra, dai **Bolliti** (▼ giallo), metà da sotto, dai **Cummati** (▲ celeste).
 - Vince chi arriva per primo **dall'altra parte**. Chi si incrocia sulla stessa casella brinda.
 - In 10 fino in fondo sono circa **4 ore e un quarto**: se non vi va, «Chiudiamo qui» quando volete e vince chi è più avanti.
 
@@ -23,6 +23,8 @@
 - **Altro**: le due ruote quando volete, chi arriva, chi se ne va, «Chiudiamo qui».
 
 ## Le sfide che sono cambiate
+- **Anti-Totynema** (💥): chi ci va sopra beve 1 e la tiene. Quando vuole, durante una sfida, tocca «💥 Anti-Totynema di…» sul telefono e sceglie un altro: quello che beve lui raddoppia. Una volta sola.
+- **Baka**: ogni volta che uno se lo scorda, tocca il suo segno in Shottini: beve 1 e gli dura un turno in più. Il numero accanto al segno sono i turni che mancano.
 - **Carta bassa**: le carte le pesca il computer, oppure le pescate voi dal mazzo vero e toccate chi beve.
 - **Bim-Bum-Bamba**: i tre nomi li sorteggia il gioco o li scegliete voi. A ogni mano si tocca chi ha perso, alla fine si conferma.
 - **Guglielmo Tell**: tre palline contro il bicchiere sulla testa dell'amico. Cade: beve lui. Resta su: beve chi tira.
@@ -34,6 +36,7 @@
 - **Shottino sbagliato**: «Annulla l'ultimo».
 - **Il portatile si blocca o si ricarica**: riapri Il Tabellone, tocca Comincia e poi **Riprendi**. Pedine e shottini sono quelli di prima.
 - **Internet va via**: il telefono si ferma. Muovi il mouse sul portatile, tocca **Comandi qui** e si continua da lì.
+- **I suoni danno fastidio**: sul telefono Altro → **Suoni** e si spengono.
 - **Lo zoom dà fastidio o il computer va a scatti**: sul telefono Altro → **Zoom sulla pedina** e si spegne.
 - **Si fa tardi**: Altro → **Chiudiamo qui**. Vince chi è più avanti.
 
