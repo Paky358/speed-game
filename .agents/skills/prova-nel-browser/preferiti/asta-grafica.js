@@ -1,0 +1,61 @@
+// 🏃 LA GRAFICA DEI CALCIATORI IN CAMPO, passo per passo (31 dic 2026, il proprietario: «si può spingere ancora di più per la grafica dei nostri calciatori in campo?»).
+// Si carica DOPO asta-pallone.js:  --carica preferiti/asta-pallone.js,preferiti/asta-grafica.js --prova gc1,gc2,gc3
+// gc1: gli interruttori: ogni passo parte acceso solo per IL PAPPONE (o per tutti, se il proprietario ha detto sì), si spegne e si accende su un telefono solo.
+// gc2: acceso e spento, in ogni scena di 4 giornate: nessun errore, pallone e calciatori negli stessi posti.
+// gc3: niente spoiler: 51 azioni, 6 esiti: finché la scena di sempre è uguale in due esiti, lo sono anche le gambe, le braccia e tutto il movimento nuovo.
+(function () {
+  "use strict";
+  var W = window, no = COPIONE.aiuti.no, PASSI = [["movimento", "movimentoPer", "sg-campo-mov"]];
+  function campo(w, F) {
+    var d = w.document, box = d.createElement("div"); box.style.cssText = "position:fixed;left:0;top:0;width:412px;height:800px;z-index:99999;background:#0b0f1c"; d.body.appendChild(box);
+    var az = F.campo(function (tag, a) { var e = d.createElement(tag); if (a && a.class) e.className = a.class; return e; }, box); az.ps = true; az.misura(); az.box = box; return az;
+  }
+  COPIONE.aggiungi("gc1", { nome: "🏃 grafica in campo: chi la vede", fai: async function () {
+    var w = await W.apriTel("Paky", { x: 0 }); await W.__motoreCampo.motore(w);
+    var S = w.SGAstaAspetto, chi = function (n) { return { nomeProfilo: function () { return n; } }; }, ls = w.localStorage, detto = [];
+    PASSI.forEach(function (z) {
+      ls.removeItem(z[2]); if (S[z[0]]()) no(z[0] + ": acceso ancora prima di cominciare");
+      if (!S[z[1]](chi("IL PAPPONE"))) no(z[0] + ": spento per IL PAPPONE");
+      var tutti = S[z[1]](chi("Paky")); if (tutti !== S[z[1]](null) || tutti !== S[z[1]](chi(""))) no(z[0] + ": acceso solo per qualcuno");
+      ls.setItem(z[2], "1"); if (!S[z[1]](chi("Paky"))) no(z[0] + ": 1 non accende"); ls.setItem(z[2], "0"); if (S[z[1]](chi("IL PAPPONE"))) no(z[0] + ": 0 non spegne"); ls.removeItem(z[2]);
+      detto.push(z[0] + (tutti ? " per tutti" : " solo per IL PAPPONE"));
+    });
+    return detto.join(", ");
+  } });
+  COPIONE.aggiungi("gc2", { nome: "🏃 grafica in campo: stesse scene e stessi posti, nessun errore", fai: async function () {
+    var w = await W.apriTel("Paky", { x: 0 }), F = await W.__motoreCampo.motore(w), tutte = await W.__motoreCampo.scene(w, F, 4), S = w.SGAstaAspetto, az = campo(w, F), err = [], lista; S.campoNuovo(true);
+    if (tutte.length < 30) no("poche scene (" + tutte.length + ")");
+    function giro(si) {
+      S.movimento(si); lista = [];
+      az.figureCb = function (l) { (l || []).forEach(function (f) { lista.push([f.x, f.y, f.un].map(function (n) { return n.toFixed(2); }).join()); }); };
+      az.misuraCb = function (cosa, x, y) { if (cosa === "palla") lista.push("palla " + x.toFixed(1) + "," + y.toFixed(1)); };
+      tutte.forEach(function (o) { for (var p = 0; p <= 1.0001; p += 0.1) { try { az.foto(o.sc, Math.min(1, p)); } catch (e) { if (err.length < 3) err.push(o.sc.tipo + " " + p.toFixed(1) + ": " + e.message); } } });
+      return lista;
+    }
+    var a = giro(false), b = giro(true); az.figureCb = az.misuraCb = null; S.movimento(false); az.box.remove(); if (err.length) no("errori: " + err.join(" / "));
+    var div = a.filter(function (x, i) { return x !== b[i]; }).length; if (a.length < 1000 || a.length !== b.length || div) no("posti diversi: " + div + " su " + a.length + " / " + b.length);
+    return tutte.length + " scene, " + a.length + " posti uguali acceso e spento";
+  } });
+  COPIONE.aggiungi("gc3", { nome: "🏃 grafica in campo: il movimento non svela l'esito", fai: async function () {
+    var w = await W.apriTel("Paky", { x: 0 }), F = await W.__motoreCampo.motore(w), S = w.SGAstaAspetto, az = campo(w, F), N = 100, conf = 0, male = []; S.campoNuovo(true); S.movimento(true); if (!F.scena) no("manca l'aggancio alle scene");
+    var V = "cross,angolo,unodue,contro,pallonetto,rovesciata,secondopalo,presa,tre,vuota,filtrante,rasoterra,tuffo,laterale,fuga,rimessa,rimessalunga,fuori,slalom,punizione,tapin,giro,muro,corta,volee,pressing,papera,glt,mischia,testa,incrocio,miracolo,assedio,ultimo,fascia,adue,tikitaka,sponda,centrovuota,lampo,cambio,raddoppio,girata,velo,rubata,toccata,recupero,spalla,finta,riprova,pugno".split(",");
+    function figure(sc, p) { var r = null; az.figureCb = function (l) { r = l; }; az.soloFigure = true; az.foto(sc, p); az.soloFigure = false; az.figureCb = null; return r; }
+    function prima(f) { var o = f.o; return [f.x / 3, f.y / 3, f.dir * 9, o.salto || 0, o.ruota || 0, o.braccia || 0, o.sw || 0, o.sv || 0, (o.vr || 0) * 0.5, o.calcio || 0, o.giu || 0, o.ginocchia || 0, o.piega || 0]; }
+    V.forEach(function (v, iv) {
+      var fatti = {}, verso = iv % 2 ? 1 : -1;
+      ["gol", "parata", "palo", "traversa", "fuori", "alto"].forEach(function (e) {
+        var sc; try { sc = F.scena("gol", v, e, null, { tira: "T", passa: "P", para: "p" }, { verso: verso, lato: verso, seme: 7919 * (iv + 1), lento: true }); } catch (x) { return; } sc.verso = verso;
+        var l = []; for (var i = 0; i <= N; i++) { var k = {}; figure(sc, i / N).forEach(function (f) { if (f.ai != null) k[f.ai] = [prima(f), f.o.mov]; }); l.push(k); } fatti[e] = l;
+      });
+      Object.keys(fatti).forEach(function (e) {
+        if (e === "gol" || !fatti.gol) return; conf++;
+        for (var i = 0; i <= N; i++) {
+          var a = fatti.gol[i], b = fatti[e][i]; if (Object.keys(a).some(function (k) { return b[k] && a[k][0].some(function (x, j) { return Math.abs(x - b[k][0][j]) > 0.03; }); })) return;
+          for (var k in a) { if (!b[k] || !a[k][1] || !b[k][1]) continue; for (var c in a[k][1]) { var d = Math.abs(a[k][1][c] - b[k][1][c]); if (d > (c === "gira" ? 0.25 : c === "f" ? 0.05 : 0.12)) { male.push(v + "/" + e + " @" + i + " " + c + " " + d.toFixed(2)); return; } } }
+        }
+      });
+    });
+    S.movimento(false); az.box.remove(); if (conf < 200) no("pochi confronti (" + conf + ")"); if (male.length) no(male.length + " spoiler: " + male.slice(0, 6).join(" / "));
+    return conf + " confronti tra esiti, nessuno spoiler";
+  } });
+})();
