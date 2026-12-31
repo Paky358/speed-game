@@ -185,7 +185,7 @@ COPIONE.aggiungi("tr4", { nome: "⚽ il foglio prima/dopo delle scie, in grande"
 // punizione di Modrić «sembra che qualcuno in barriera l'abbia toccata»: quello che si vede deve dire la stessa cosa del tabellino)
 COPIONE.aggiungi("tr5", { nome: "🧱 nei gol il pallone non sfiora nessuno che non c'entra (dopo il calcio di chi tira)", fai: async function (opz) {
   opz = opz || {};
-  var W = window, w = await W.apriTel("Paky", { x: 0 }), src = await (await fetch((opz.src || "/js/games/asta.js") + "?" + Date.now())).text(), F = {}, ag = "function costruisciMazzoFanta(n) {";
+  var W = window, no = COPIONE.aiuti.no, w = await W.apriTel("Paky", { x: 0 }), src = await (await fetch((opz.src || "/js/games/asta.js") + "?" + Date.now())).text(), F = {}, ag = "function costruisciMazzoFanta(n) {";
   src = src.replace(ag, "FUORI.scena = scena; FUORI.lungo = lungo; " + ag); new w.Function("SG", "FUORI", src)({ registra: function () {}, bot: w.SG && w.SG.bot }, F);
   var SC = ["cross", "angolo", "unodue", "contro", "pallonetto", "fuori", "slalom", "punizione", "tapin", "centrocampo", "mischia", "testa", "incrocio", "miracolo", "assedio", "ultimo", "secondopalo", "presa", "tuffo", "vuota", "tre", "filtrante", "rasoterra", "giro", "muro", "corta", "volee", "laterale", "papera", "glt", "ribattuta", "fuga", "rimessa", "rimessalunga", "cambio", "fascia", "adue", "tikitaka", "sponda", "centrovuota", "lampo", "raddoppio", "girata", "velo", "rubata", "toccata", "recupero", "spalla", "finta", "riprova", "pugno"];
   var per = {}, es = [], n = 0, minB = 99;
