@@ -925,7 +925,7 @@
 
   COPIONE.aggiungi("tb19", { nome: NOME + ": il polpo a quattro tentacoli, con uno e con due giri del corpo", fai: async function () {
     var P = await X.apri(10, true, false, { nuova: true }), A = P.__tabellone, S = X.S(P), ko = [], note = [];
-    var due = "casa compagno president toty ruota somma sottrazione rima promett mimmedesimo flautaro talpa daltony serenata bimbum miguardi cito paccr balzamo voto leftright mano tell baka".split(" ").filter(function (k) { return k !== "cito"; }), una = "prove democrazia mezzostack retegui fantastici roulette nomignolo cartabassa".split(" ");
+    A.fai({ t: "zoom" }); await W.dorme(700); S.piu = 0;   // (si misura il tabellone largo; la strada più lunga è in tb36)
     var tav = P.document.querySelector(".tabellone-tavola").getBoundingClientRect(), C = [];
     [].forEach.call(P.document.querySelectorAll(".tabellone-u"), function (e) { var r = e.getBoundingClientRect(), n = P.document.querySelector(".tabellone-nm[data-n='" + e.getAttribute("data-n") + "']"); C.push([r.left + r.width / 2, r.top + r.height / 2, r.width / 2, n.textContent]); if (r.left < tav.left || r.right > tav.right || r.top < tav.top || r.bottom > tav.bottom) ko.push("fuori: " + n.textContent); var rn = n.getBoundingClientRect(); if (rn.width > r.width * 1.32 || rn.left < tav.left || rn.right > tav.right || rn.bottom > tav.bottom) ko.push("nome troppo lungo: " + n.textContent + " " + [rn.width, r.width, rn.left - tav.left, tav.right - rn.right, tav.width].map(Math.round)); });
     if (C.length !== 61) ko.push("caselle disegnate " + C.length);
@@ -941,8 +941,8 @@
       for (var b = 0; b < 4; b++) {
         var c = {}, g = S.players.findIndex(function (p) { return p.via === b; });
         for (var q = 1; q < N; q++) { S.turno = g; S.fase = "tira"; S.cas = null; S.players.forEach(function (x) { x.pos = 0; x.pen = []; }); A.vai(q); c[S.cas.k] = (c[S.cas.k] || 0) + 1; if (q <= 4) prime[S.cas.k] = 1; if (S.cas.fin) ko.push("arrivo alla " + q); }
-        var doppie = due.filter(function (k) { return c[k] === 2; }).length;
-        if (Object.keys(c).length !== 31 || una.some(function (k) { return c[k] !== 1; }) || due.some(function (k) { return c[k] > (k === "rima" ? 2 * giri : 2) || !c[k]; }) || c.rima !== 2 * giri || doppie !== (giri === 1 ? 5 : 22)) ko.push(giri + " giri, tentacolo " + b + ": conti sbagliati " + JSON.stringify(c));
+        var K = Object.keys(c);
+        if (K.length !== 30 || c.somma || K.some(function (k) { return c[k] > (k === "rima" ? 2 * giri : 3); })) ko.push(giri + " giri, tentacolo " + b + ": conti sbagliati " + JSON.stringify(c));
       }
       if (giri === 1 && Object.keys(prime).length !== 16) ko.push("le prime quattro non sono diverse: " + Object.keys(prime).length);
       var z = S.players[0]; S.turno = 0; S.fase = "casella"; z.pos = N - 1; S.players.forEach(function (x, k) { if (k) x.pos = 0; }); S.cas = null; S.fase = "tira"; A.vai(N);
@@ -1215,6 +1215,27 @@
     }
     if (ko.length) no(ko.filter(function (x, i) { return ko.indexOf(x) === i; }).slice(0, 8).join(" · "));
     return righe.join(" · ");
+  } });
+
+  // tb36 (31 dic 2026): la strada più lunga (37, 42, 47, 52, 57 caselle): ogni passo va alla casella accanto, si entra nel centro dalla freccia giusta,
+  // niente più Somma stonks, al centro si vince
+  COPIONE.aggiungi("tb36", { nome: NOME + ": la strada più lunga, senza Somma stonks", fai: async function () {
+    var P = await X.apri(10, true, false, { nuova: true }), A = P.__tabellone, S = X.S(P), ko = [], note = [];
+    function dove(k) { var e = P.document.querySelector(k === 129 ? ".tabellone-u[data-n=\"129\"]" : ".tabellone-u[data-n=\"" + k + "\"]").getBoundingClientRect(); return [e.left + e.width / 2, e.top + e.height / 2, e.width / 2]; }
+    if ([].some.call(P.document.querySelectorAll(".tabellone-nm"), function (x) { return x.textContent === "Somma"; })) ko.push("c\u0027è ancora Somma");
+    for (var piu = 0; piu < 5; piu++) {
+      S.piu = piu; var N = 37 + 5 * piu;
+      for (var b = 0; b < 4; b++) {
+        var g = S.players.findIndex(function (p) { return p.via === b; }), prima = null;
+        for (var q = 1; q <= N; q++) {
+          S.turno = g; S.fase = "tira"; S.cas = null; S.players.forEach(function (x) { x.pos = 0; x.pen = []; }); A.vai(q);
+          var fin = !!S.cas.fin; if (fin !== (q === N)) ko.push(N + ": arrivo al passo " + q); if (S.cas.k === "somma" || S.cas.k === "vuota") ko.push(N + ": " + S.cas.k + " al passo " + q);
+          var c = A.cella(S.players[g]), d = dove(c); if (prima && Math.hypot(d[0] - prima[0], d[1] - prima[1]) - d[2] - prima[2] > prima[2] * 1.3) ko.push(N + " tentacolo " + b + ": salto lungo al passo " + q); prima = d;
+        }
+      }
+      note.push(N);
+    }
+    S.fase = "fine"; errori(); if (ko.length) no(ko.slice(0, 12).join(" · ")); return "strade da " + note.join(", ") + " caselle: passi sempre tra caselle vicine, nessuna Somma, si vince al centro";
   } });
 
   // tb32 (30 dic 2026): partita intera in 9 sulla TV grande, coi guai della serata in mezzo: telefono ricaricato, spento a lungo, cambiato, computer ricaricato

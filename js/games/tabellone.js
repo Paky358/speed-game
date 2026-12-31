@@ -19,12 +19,16 @@
   var MAPPA_NUOVA = true, BRACCI = 4, LB = 8, LC = 20, LD = 8;
   function polpo() { return !S || S.mappa !== "drago"; }
   function giri() { return (S && S.giri) || mazzo().mappa.giri || 1; }   // (scritto nella partita: una partita salvata resta com'è cominciata)
-  function passi() { return polpo() ? LB + LC * giri() + LD + 1 : 71; }   // quante caselle fa ognuno: basta arrivarci o superarla
+  // ➕ «in più»: pezzi da 5 caselle del corpo rifatti dopo il giro (31 dic 2026: «37 caselle sono un po' poche»). 0 = 37 caselle, 1 = 42, 2 = 47, 3 = 52,
+  // 4 = 57. A pezzi da 5 perché ogni 5 caselle c'è una delle quattro porte per il centro: il disegno resta quello
+  function inPiu() { return S ? S.piu || 0 : mazzo().mappa.piu || 0; }   // (anche questo scritto nella partita)
+  function corpoL() { return LC * giri() + 5 * inPiu(); }
+  function passi() { return polpo() ? LB + corpoL() + LD + 1 : 71; }   // quante caselle fa ognuno: basta arrivarci o superarla
   function cellaA(via, pos) {
     if (!polpo()) return pos;
     via = (via || 0) % BRACCI; if (pos <= 0) return 201 + via; if (pos <= LB) return via * LB + pos;
-    pos -= LB; if (pos <= LC * giri()) return 101 + (5 * via + pos - 1) % LC;
-    pos -= LC * giri(); return pos <= LD ? 121 + (2 * via + pos - 1) % LD : 129;
+    pos -= LB; if (pos <= corpoL()) return 101 + (5 * via + pos - 1) % LC;
+    pos -= corpoL(); return pos <= LD ? 121 + (2 * (via + inPiu()) + pos - 1) % LD : 129;   // (si entra dalla porta dove si è finito)
   }
   function cella(p, pos) { return cellaA(p.via, pos == null ? p.pos : pos); }
   var K_SALVA = "sg-tabellone-partita";   // la partita in corso, su questo computer
@@ -119,7 +123,7 @@
   function nuovoStato(nomi) {
     var pv = window.__tabProva || {}, nuova = pv.mappa ? pv.mappa !== "drago" : MAPPA_NUOVA;
     var via = mescola([0, 1, 2, 3]); via = mescola(nomi.map(function (n, i) { return via[i % BRACCI]; }));   // (a sorte, il più pari possibile: in 10 fanno 3, 3, 2 e 2)
-    return { v: 1, mazzo: "amici", k: 0, mappa: nuova ? "polpo" : "drago", giri: window.SG_TABELLONE_MAZZI.amici.mappa.giri || 1,
+    return { v: 1, mazzo: "amici", k: 0, mappa: nuova ? "polpo" : "drago", giri: window.SG_TABELLONE_MAZZI.amici.mappa.giri || 1, piu: window.SG_TABELLONE_MAZZI.amici.mappa.piu || 0,
       pid: Math.random().toString(36).slice(2, 8), tel: {}, tvCodice: null,   // (pid: questa partita, per i telefoni; tel: chi gioca → il suo telefono)
       players: nomi.map(function (n, i) { return { id: "g" + i, nome: n, gt: gettoneDi(n, i), via: nuova ? via[i] : 0, pos: 0, shot: 0, nt: 0, pen: [], jolly: 0 }; }),
       turno: 0, fase: "tira", dado: null, cam: null, cas: null, log: [], ruota: null, zollaTiri: 0, arrivato: null };
@@ -1021,7 +1025,7 @@
     for (var b = 0; b < BRACCI; b++) {
       for (var c = 0; c < LB; c++) sopra += punta(P[cellaA(b, c)], P[cellaA(b, c + 1)], b === 1 || b === 3 ? 31 : -31, COLB[b]);
       sopra += punta(P[cellaA(b, LB)], P[cellaA(b, LB + 1)], b % 2 ? 27 : -27, COLB[b], 1.15);   // (dal tentacolo al giro grande)
-      var fg = LB + LC * giri();
+      var fg = LB + corpoL();
       sopra += grande(P[cellaA(b, fg)], P[cellaA(b, fg + 1)], COLB[b], b) + grande(P[cellaA(b, fg + LD)], P[129], COLB[b], b);
     }
     for (var g1 = 0; g1 < LC; g1++) sopra += punta(P[101 + g1], P[101 + (g1 + 1) % LC], 31, "#fff");
@@ -1226,7 +1230,7 @@
       testo(r.nome, p.nome + (legato(p.id) ? " 📱" : ""));
       testo(r.shotN, fmtN(p.shot));
       var vp = S.fase === "cammina" && S.cam && S.cam.id === p.id ? (UI.cammina && UI.cammina.id === p.id ? UI.cammina.ora : S.cam.da) : p.pos;   // (mentre cammina: dove è adesso, non dove arriva)
-      testo(r.cas, vp >= passi() ? "🏁" : polpo() ? (giri() > 1 && vp > LB + LC && vp <= LB + LC * 2 ? "2° giro · " : "") + vp + "/" + passi() : vp === 0 ? "VIA" : "n° " + vp);
+      testo(r.cas, vp >= passi() ? "🏁" : polpo() ? (corpoL() > LC && vp > LB + LC && vp <= LB + corpoL() ? "2° giro · " : "") + vp + "/" + passi() : vp === 0 ? "VIA" : "n° " + vp);
       // i segni: si cliccano (T-Rex, terza persona, lingua: ha sbagliato; fantasma: chi ha parlato)
       var cps = coppieDi(p.id), kC = cps.map(function (c) { return c.a + ">" + c.b + ":" + c.col; }).join(",");
       var tent = S.players.filter(function (q) { var x = penDi(q, "tentacolo"); return x && x.con === p.id; });   // (🐙 a braccetto: il segno a tutti e due)
@@ -2375,7 +2379,7 @@
       }); 
     } else { scriviL(K_SALVA, S); primoQr(); }
     // (per le prove e le foto: leggere lo stato, mandare un'azione, aprire una casella a scelta)
-    window.__tabellone = { stato: function () { return S; }, fai: fai, rouletteNuova: function (si) { ROULETTE_NUOVA = !!si; }, lento: function (x) { if (x != null) ZOOM_LENTO = !!x; return ZOOM_LENTO; },
+    window.__tabellone = { stato: function () { return S; }, fai: fai, cella: function (p) { return cella(p); }, rouletteNuova: function (si) { ROULETTE_NUOVA = !!si; }, lento: function (x) { if (x != null) ZOOM_LENTO = !!x; return ZOOM_LENTO; },
       tel: function () { return RETE ? { codice: RETE.codice, tel: S.tel } : null; }, telefoni: telefoniApri, qrSvg: qrSvg,
       // (k = una sfida o un numero di passi: chi è di turno ci si trova sopra; una sfida che sulla sua strada non c'è si apre lo stesso)
       vai: function (n) { if (S.fase !== "tira") return; var p = cur(), k = null; if (typeof n === "string") { k = n; n = 0; for (var q = 1; q < passi() && polpo(); q++) if (sfidaDi(cella(p, q)).k === k) { n = q; k = null; break; } if (k) n = 1; } p.pos = n; S.provaK = k; apri(); delete S.provaK; scriviL(K_SALVA, S); disegna(); } };

@@ -16,12 +16,13 @@ window.SG_TABELLONE_MAZZI.amici = {
   // proprietario, 30 dic). 2 = 56 sfide a testa, circa 3 ore.
   mappa: {
     giri: 1,
+    piu: 0,   // ➕ pezzi da 5 caselle in più, rifacendo un tratto del corpo: 0 = 37 caselle, 1 = 42, 2 = 47, 3 = 52, 4 = 57 (lo sceglie il proprietario)
     sue: {   // le prime 4 di ogni tentacolo: col giro solo sono diverse in ognuno (shottini pari), con due giri sono le stesse in ordine diverso
       1: [
         ["talpa", "president", "mimmedesimo", "leftright"],
         ["mano", "daltony", "toty", "flautaro"],
         ["bimbum", "compagno", "miguardi", "baka"],
-        ["paccr", "somma", "ruota", "balzamo"]
+        ["paccr", "tell", "ruota", "balzamo"]
       ],
       2: [
         ["casa", "leftright", "compagno", "miguardi"],
@@ -36,7 +37,7 @@ window.SG_TABELLONE_MAZZI.amici = {
         ["prove", "retegui", "nomignolo", "cartabassa"],
         ["cartabassa", "prove", "retegui", "nomignolo"]
       ],
-    corpo: ["daltony", "baka", "talpa", "somma", "mimmedesimo", "ruota", "rima", "tell", "toty", "paccr", "sottrazione", "flautaro", "president", "mano", "bimbum", "voto", "rima", "promett", "serenata", "balzamo"],   // (30 dic: via «Attento che ti cito», la seconda Rima al suo posto; la fa giro6/mappa6.js)
+    corpo: ["daltony", "baka", "talpa", "roulette", "mimmedesimo", "ruota", "rima", "tell", "toty", "paccr", "sottrazione", "flautaro", "president", "mano", "bimbum", "voto", "rima", "promett", "serenata", "balzamo"],   // (30 dic: via «Attento che ti cito», la seconda Rima al suo posto; la fa giro6/mappa6.js)
     dentro: ["casa", "democrazia", "leftright", "roulette", "compagno", "fantastici", "miguardi", "mezzostack"]
   },
   // (il tabellone vecchio, il disegno «drago»: resta solo per le prove e le partite salvate prima)
