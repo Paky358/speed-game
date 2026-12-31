@@ -292,3 +292,13 @@ Il proprietario: «Voglio sicuramente rimuovere i somma stonks, così non si va 
 - 31 dic 2026: dado di «Domenico» sulle due Baka, solo per stasera («fai fare no il presidente ma domenico»). **Da togliere dopo Capodanno**: `SCHERZO` in js/games/tabellone.js.
 - Durata con le regole nuove (`giro9/sim12.js`): in 10 4h18 (tra 3h52 e 4h43), 44 shottini a testa, il più bevuto 57; in 9 3h54.
 - Prove: tb38 (regole, turni, suoni), tb39 (cinque penitenze).
+
+### ✅ «Già segnati» o ✋ «Da segnare a mano», ruota 2-3-4 (31 dic 2026, sera)
+- Il proprietario: «l'unica cosa che mi dà fastidio è che a volte conto in automatico e a volte no […] può essere confusionario perché io non mi ricordo se poi il gioco lo aggiunge o no»; poi: «Ah, allora fammelo scrivere da qualche parte "già segnati", capito? Così io so se il gioco già li ha segnati o no». Strada semplice: niente riquadro unico con «Conferma».
+- **Ogni casella ha sempre una scritta**, sulla TV e sul telecomando, nello stesso posto: «✅ Già segnati: Tizio +2, Caio +1 (doppio)», «✋ Da segnare a mano: toccate chi beve», «⏳ Non ancora segnati: li segna il gioco» (ruota, carte, voti prima dell'esito: niente spoiler) o «✅ Niente da segnare». Dopo «Avanti» resta fino al tiro dopo. Le dimenticanze hanno la loro riga («Giulia +1 per Baka»). La scritta si calcola dal registro vero degli shottini (`statoConto`): non può dire una cosa diversa dal conto, nemmeno dopo «Annulla».
+- **Casa e Re te gui si segnano appena si apre la casella** (prima lo faceva «Avanti»). Passate col Totynema, gli shottini passano a chi la fa. Il Totynema non preso col tasto si prende con «Avanti».
+- **Democrazia**: beve la minoranza (è la regola scritta sulla casella), a pari tutti, tutti d'accordo nessuno. Voto segreto: il più votato. Provate 105 votazioni: il conto era giusto.
+- O'paccr: i due esiti sono due tasti che segnano; il tasto sbagliato si cambia («↩ Tasto sbagliato: cambia»), anche in President e Serenata.
+- **La ruota degli shottini ha solo 2, 3 e 4**: «l'1 rimuovilo dalle caselle che possono uscire sulla ruota, mettiamo solamente 2, 3 e 4». 15 spicchi, 5 per numero (`RUOTA_SHOT`), anche per la ruota libera di «Altro». Prima erano 1, 2 e 3, nessun altro spicchio.
+- Stima: in 10 circa 45 shottini a testa (prima 44), il più bevuto 58; la durata non cambia.
+- Prova tb41 (30 sfide, votazioni, ruota, dimenticanze).
