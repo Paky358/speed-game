@@ -1737,7 +1737,7 @@
     id: "taboo", nome: "Taboo", icona: "🤐", tema: "oro",   // 🤍 tutto il gioco è chiaro (Bianco e oro)
     descrizione: "Spiega la parola senza dire quelle vietate! Su un telefono solo che passa di mano, o online ognuno col suo. Anche in tre round: spiega, una parola sola, mimo.",
     giocatoriMin: MIN, giocatoriMax: MAX, difficolta: 1,
-    modi: [{ modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: "Chi spiega tiene il telefono, un avversario guarda e preme BUZZ", amici: true, min: MIN }],
+    modi: [{ modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: "Uno spiega, un avversario fa BUZZ", amici: true, min: MIN }],
     postiOnline: MAX,   // posti online (16)
     ritardatari: "partita",   // chi arriva a partita cominciata la guarda ed entra alla prossima
     riprende: true,     // se l'host ricarica a metà partita, la partita riprende (il turno in corso si rifà da capo, con una carta nuova)

@@ -2043,9 +2043,9 @@
   //  se si può giocare online si aggiunge da solo "Online".
   //  amici: true = poi si aggiungono gli amici (solo per chi gioca sullo stesso telefono).
   // =========================================================
-  var MODO_ELIMINAZIONE = { modo: "eliminazione", icona: "⚔️", nome: "Torneo a eliminazione", sotto: "Fino a 10 amici: sfide a due, chi vince va avanti" };
-  var MODO_ONLINE = { modo: "online", icona: "🔗", nome: "Online: apro io la stanza", sotto: "Ognuno dal suo telefono: inviti gli amici col tasto 📤" };
-  var MODO_CODICE = { modo: "codice", icona: "🔑", nome: "Online: ho un codice", sotto: "Ti hanno invitato? Entra nella loro stanza" };
+  var MODO_ELIMINAZIONE = { modo: "eliminazione", icona: "⚔️", nome: "Torneo a eliminazione", sotto: "Sfide a due, chi vince va avanti" };
+  var MODO_ONLINE = { modo: "online", icona: "🔗", nome: "Online: apro io la stanza", sotto: "Ognuno dal suo telefono, col link" };
+  var MODO_CODICE = { modo: "codice", icona: "🔑", nome: "Online: ho un codice", sotto: "Entra nella stanza degli amici" };
   function modiDi(g) {
     var io = profiloAttivo(), mioNome = String((io && io.nome) || "").trim().toUpperCase();
     // soloPer: un modo che vede solo un account (es. "Prova da solo" per il proprietario, IL PAPPONE)
@@ -2080,7 +2080,7 @@
   function modoOnlineSala() {
     var mia = cuore.sala && !cuore.sala.elim && cuore.sala.codice && cuore.sala.codice !== "…";
     return Object.assign({}, MODO_ONLINE, { nome: "Online con gli amici",
-      sotto: mia ? "Si gioca nella tua Sala (" + cuore.sala.codice + ")" : "Si apre la Sala: un codice per tutta la serata" });
+      sotto: mia ? "Si gioca nella tua Sala (" + cuore.sala.codice + ")" : "Ognuno dal suo telefono, col link" });
   }
   // dove mettere "Online: ho un codice": subito sotto "Online" e la Compagnia (cercati per modo: "Online" può essere una copia)
   function conCodice(modi) {
@@ -2105,18 +2105,18 @@
     var pagina = PAGINA_GIOCO, s;
     s = schermata({ icona: g.icona, titolo: g.nome, sotto: "Come giocate?", indietro: pagina ? function () { tornaDallaPagina(s, g); } : tornaHome });
     // (26 nov 2026, il proprietario: «non le voglio giganti, però così le vedo troppo piccole… togliamo l'avatar») i riquadri hanno
-    // la STESSA misura in tutti i giochi (.modo-fissa in css/styles.css), non si allungano: il blocco sta al centro dello spazio e,
+    // la STESSA misura in tutti i giochi (.modo-fissa in css/styles.css; per questo la frase di ogni modo, `sotto`, sta su UNA riga a 360 punti:
+    // meno di 40 lettere), non si allungano: il blocco sta al centro dello spazio e,
     // se non ci sta, scorre solo il centro. Niente avatar sotto.
     s.classList.add("prima-fissa", "modo-fissa");
     var griglia = el("div", { class: "modo-scelta" });
-    var modi = modiDi(g), ultimo = ultimoModo(g), piccoli = [];
+    var modi = modiDi(g), ultimo = ultimoModo(g);
     // 🔎 (19 dic 2026, il proprietario: «Il menu deve essere stra chiaro») un modo «primo» (Trova la partita della Mini Asta) è il tasto
-    // lampone e sta in cima, poi Online e Su questo telefono, grandi; tutti gli altri sotto, piccoli
+    // lampone e sta in cima, poi Online e Su questo telefono; tutti gli altri sotto (dal 31 dic 2026 alti uguali, con la loro frase)
     var mPrimo = modi.filter(function (m) { return m.primo; })[0];
     if (mPrimo) {
       var testa = [mPrimo].concat(modi.filter(function (m) { return m.modo === "online"; }), modi.filter(function (m) { return m.modo === "telefono"; }));
-      piccoli = modi.filter(function (m) { return testa.indexOf(m) < 0; });
-      modi = testa.concat(piccoli);
+      modi = testa.concat(modi.filter(function (m) { return testa.indexOf(m) < 0; }));
     }
     if (giocoOnline(g) && !pagina) conCodice(modi);   // subito sotto "Online": chi è invitato entra col codice (con la pagina del gioco è una scritta: vedi sotto)
     var primo = mPrimo || (pagina ? modoPrimo(modi, ultimo) : null);   // 🎬 il riquadro principale, lampone pieno (la pagina del gioco)
@@ -2125,7 +2125,7 @@
       var tit = el("div", { class: "mg-tit", text: conAmici ? "Con gli amici" : m.nome });
       if (m.modo === ultimo && modi.length > 1 && !mPrimo) tit.appendChild(el("span", { class: "mg-ultimo", text: "l'ultima volta" }));   // si ritrova subito come avete giocato
       var sotto = el("div", { class: "mg-sotto", text: conAmici ? "Ognuno dal suo telefono, col link" : m.sotto || "" });
-      griglia.appendChild(el("button", { class: "modo-grande" + (m.modo === "online" ? " online" : (m.modo === "compagnia" ? " online compagnia" : "")) + (m === primo ? " primo" : "") + (piccoli.indexOf(m) >= 0 ? " mg-piccolo" : ""), onclick: function () { if (m.modo !== "codice") ricordaModo(g, m.modo); sceltoModo(g, m); } }, [
+      griglia.appendChild(el("button", { class: "modo-grande" + (m.modo === "online" ? " online" : (m.modo === "compagnia" ? " online compagnia" : "")) + (m === primo ? " primo" : ""), onclick: function () { if (m.modo !== "codice") ricordaModo(g, m.modo); sceltoModo(g, m); } }, [
         m.primo && cuore.emoFx ? el("div", { class: "mg-ico" }, [ cuore.emoFx(m.icona) ]) : el("div", { class: "mg-ico", text: m.icona }),   // 🎨 (21 dic 2026) la lente di «Trova la partita»: vedi emoFx in js/cuore/trofei.js
         el("div", { class: "mg-testo" }, [ tit, sotto ]),
         el("div", { class: "mg-freccia", text: "›" })

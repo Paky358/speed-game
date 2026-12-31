@@ -1190,7 +1190,7 @@
 
   SG.registra({
     id: "pendolo",
-    modi: [{ modo: "bot", icona: "🎯", nome: "Da solo", sotto: "Contro i Bot: lanci tu o schivi sulla trave" }],
+    modi: [{ modo: "bot", icona: "🎯", nome: "Da solo", sotto: "Contro i Bot: lanci o schivi" }],
     nome: "Palla a Pendolo",
     icona: "🎯",
     descrizione: "Mira e lancia la palla-pendolo per buttare in acqua chi sta sulla trave. Da solo contro i Bot, oppure online: uno lancia, gli altri scappano e saltano.",

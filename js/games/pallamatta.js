@@ -1799,7 +1799,7 @@
     // la riga «📜 Si gioca così» della saletta
     riassunto: function (imp) { var lv = imp && imp.lv; return lv == null || lv === "caso" ? "Livello a sorte" : "Livello: " + nomeLivello(+lv); },
     modi: [{ modo: "solo", icona: "🎯", nome: "Da solo", sotto: "I livelli, uno dopo l'altro", diretto: true, min: 1 },   // diretto: niente impostazioni, si va ai livelli
-      { modo: "amici", icona: "📱", nome: "Sfida su questo telefono", sotto: "Da 2 a 4: un tiro a testa, vi passate il telefono", amici: true, min: 2 }],
+      { modo: "amici", icona: "📱", nome: "Sfida su questo telefono", sotto: "Da 2 a 4: un tiro a testa", amici: true, min: 2 }],
     regole: [
       "<b>Mirare</b>: trascina il dito, da qualsiasi punto dello schermo, e il cannone gira con lui (a destra gira a destra). Piano piano per i ritocchi, veloce per girarlo tanto. I puntini mostrano dove va la pallina. Lasciando il dito non parte niente: dai un <b>tocco veloce</b> per tirare.",
       "La pallina rimbalza sui pioli e li <b>accende</b>; quando esce, i pioli accesi scoppiano. Per far <b>correre</b> la pallina, tieni premuto lo schermo mentre vola.",

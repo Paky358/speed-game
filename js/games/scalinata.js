@@ -238,7 +238,7 @@
     icona: "🪜",
     descrizione: "Tutti sulla scala, fino a 8: scegli in segreto quanti gradini salire. Avanza solo chi sceglie un numero che nessun altro ha scelto. Primo in cima, vince.",
     giocatoriMin: 1,
-    modi: [{ modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: "Da 1 a 8, anche con i Bot: vi passate il telefono", amici: true }],
+    modi: [{ modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: "Vi passate il telefono, anche coi Bot", amici: true }],
     giocatoriMax: MAX_POSTI,
     postiOnline: MAX_POSTI,   // la scala grande: fino a 8 sulla scala (oltre, gli altri guardano)
     difficolta: 2,

@@ -2086,7 +2086,7 @@
     id: ID, nome: "L'Arena", icona: "🏟️", tema: "oro",
     descrizione: "24 sfidanti, un'isola e un solo vincitore: fate le vostre coppie e guardate come va a finire.",
     giocatoriMin: 1, giocatoriMax: 12, difficolta: 1,
-    modi: [{ modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: "Ognuno fa la sua coppia, poi si guarda tutti insieme", amici: true, min: 1 }],
+    modi: [{ modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: "Una coppia a testa, poi si guarda", amici: true, min: 1 }],
     postiOnline: MAX,
     ritardatari: "partita",   // chi arriva a partita cominciata guarda (punta e manda regali) ed entra alla prossima
     riprende: true,           // l'host che ricarica ritrova la partita

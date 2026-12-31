@@ -180,7 +180,7 @@
     descrizione: "Air hockey al neon: sfida il Bot (Facile, Medio o Difficile) o un amico sullo stesso telefono. Colpisci il disco col dito e segna nella porta di fronte.",
     giocatoriMin: 1, giocatoriMax: 2, difficolta: 2, etichettaGiocatori: "🤖 Contro il Bot · 👥 in due",
     modi: [{ modo: "bot", icona: "🤖", nome: "Contro il Bot", sotto: "Facile, Medio o Difficile" },
-      { modo: "due", icona: "👥", nome: "In due su questo telefono", sotto: "Uno da una parte, uno dall'altra: si gioca insieme", amici: true }],
+      { modo: "due", icona: "👥", nome: "In due su questo telefono", sotto: "Uno da una parte, uno dall'altra", amici: true }],
     regole: [
       "Muovi la <b>racchetta</b> col dito nella tua metà campo (non puoi passare la linea di centrocampo) e colpisci il <b>disco</b>.",
       "Segna nella porta di fronte a te. Vince chi arriva per primo ai <b>gol scelti</b> (3, 5 o 7).",

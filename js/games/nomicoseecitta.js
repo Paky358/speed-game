@@ -178,7 +178,7 @@
     riserva: true,   // online: se l'host sparisce del tutto (telefono spento), un amico porta avanti la partita
     ritardatari: "turno",   // online: chi arriva a partita cominciata gioca dal giro dopo (con 0 punti)
     difficolta: 2,   // Media — quanto vale vincerlo nel torneo
-    modi: [{ modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: "Vi passate il telefono: scrive uno alla volta", amici: true }],
+    modi: [{ modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: "Vi passate il telefono e scrivete", amici: true }],
     regole: [
       "Per scrivere ci sono <b>15 secondi per ogni categoria</b> (5 categorie = 75 secondi): nelle regole si sceglie anche 12 o 20.",
       "Ogni giro esce una <b>lettera</b> uguale per tutti (nella stessa partita non esce due volte): ognuno riempie le categorie con parole che iniziano con quella lettera.",

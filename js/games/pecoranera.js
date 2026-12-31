@@ -1219,7 +1219,7 @@
     descrizione: "Tutti rispondono alla stessa domanda: vince chi scrive la cosa più scontata, come il resto del gregge!",
     giocatoriMin: MIN, giocatoriMax: MAX, difficolta: 1,
     provaDaSolo: true,   // il proprietario (IL PAPPONE) la prova anche da solo o in due: sullo stesso telefono (minDi del core) e online (MINIMO)
-    modi: [{ modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: "Vi passate il telefono: ognuno scrive di nascosto", amici: true, min: MIN }],
+    modi: [{ modo: "telefono", icona: "📱", nome: "Su questo telefono", sotto: "Vi passate il telefono, uno alla volta", amici: true, min: MIN }],
     postiOnline: MAX,
     ritardatari: RITARDATARI,
     riprende: true,

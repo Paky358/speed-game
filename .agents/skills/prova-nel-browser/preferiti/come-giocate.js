@@ -10,6 +10,9 @@
 //      frase; i riquadri 72-100 px con le scritte di sempre; uno solo lampone pieno (.primo); «🔑 Ho un codice» è una scritta sulla
 //      riga di «Come si gioca» (mai un riquadro), la riga al centro subito sotto le tessere; il blocco dei riquadri al centro dello
 //      spazio sotto la frase (±12 px) dove non si scorre.
+// (31 dic 2026) cg1 con le misure dal 19 dic (riquadri 52-58 px, subito sotto la descrizione, il vuoto in fondo).
+// cg4: TUTTI i giochi (con senza-lancio.js) su 360x640, 360x780 e 412x915: ogni frase dei modi su UNA riga e intera, riquadri alti uguali, titoli alla
+//      stessa altezza e della stessa misura, e un po' d'aria tra «Come giocate?» e quello che c'è sotto. Un gioco nuovo con una frase lunga si vede qui.
 // cg2: il volo. Dalla tessera: la copertina vola (.pg-volo) e dopo 0,7 s non resta niente; un riquadro si tocca a metà volo; ‹ la
 //      riporta nella tessera; con «riduci movimento» e tornando dalle regole niente volo.
 (function () {
@@ -80,6 +83,30 @@
     return diario.length + " foto";
   } });
 
+  COPIONE.aggiungi("cg4", { nome: "«Come giocate?» in tutti i giochi: frasi su una riga, riquadri e titoli uguali", fai: async function () {
+    var P = await W.apriTel("Paky", { x: 0, salaSempre: true }), d = P.document, C = P.SGCuore, err = [];
+    if (!await W.aspetta(function () { return C && d.querySelector("#app > *"); }, 15000)) no("l'app non arriva");
+    await W.dorme(600);
+    for (var k = 0; k < TEL.length; k++) { W.misuraTel("Paky", TEL[k][0], TEL[k][1], 0); await W.dorme(300);
+      for (var i = 0; i < C.giochi.length; i++) { var g = C.giochi[i], chi = g.id + " " + TEL[k].join("x") + ": ";
+        if (g.id === "lanterne") continue;   // (di Mario)
+        C.schermataModo(g); await W.dorme(90);
+        var s = d.querySelector(".schermata.pg:not(.pg-fantasma)"); if (!s) { err.push(chi + "niente pagina"); continue; }
+        var alti = {}, tit = {}, B = [].slice.call(s.querySelectorAll(".modo-grande"));
+        B.forEach(function (b) {
+          var r = b.getBoundingClientRect(), t = b.querySelector(".mg-tit"), q = b.querySelector(".mg-sotto"), righe = q.getBoundingClientRect().height / parseFloat(P.getComputedStyle(q).lineHeight);
+          if (Math.round(righe) !== 1 || q.scrollWidth > q.clientWidth + 1) err.push(chi + "la frase di «" + t.textContent + "» non sta su una riga: «" + q.textContent + "»");
+          alti[Math.round(r.height)] = 1; tit[Math.round(t.getBoundingClientRect().top - r.top) + "/" + P.getComputedStyle(t).fontSize] = 1;
+        });
+        if (Object.keys(alti).length !== 1) err.push(chi + "riquadri alti " + Object.keys(alti).join(" e "));
+        if (Object.keys(tit).length !== 1) err.push(chi + "titoli diversi " + Object.keys(tit).join(" e "));
+        var et = s.querySelector(".pg-etich"), sotto = et.nextElementSibling.getBoundingClientRect().top - et.getBoundingClientRect().bottom;
+        if (sotto < 4 || sotto > 14) err.push(chi + "sotto «Come giocate?» " + Math.round(sotto) + " px");
+      } }
+    if (err.length) no(err.join(" · "));
+    return C.giochi.length + " giochi su " + TEL.length + " telefoni: tutto uguale";
+  } });
+
   COPIONE.aggiungi("cg1", { nome: "«Come giocate?»: riquadri uguali, niente avatar, al centro", fai: async function () {
     var dati = await giro(async function () {}), err = [], hs = {}, tit = {}, sot = {};
     dati.forEach(function (m) {
@@ -87,7 +114,7 @@
       if (m.avatar) err.push(chi + ": c'è ancora l'avatar");
       m.tess.forEach(function (t) {
         hs[t.h] = 1; tit[t.tit] = 1; if (t.sot) sot[t.sot] = 1;
-        if (t.h < 72 || t.h > 100) err.push(chi + ": riquadro alto " + t.h + " px («" + t.testo.slice(0, 30) + "»)");
+        if (t.h < 50 || t.h > 64) err.push(chi + ": riquadro alto " + t.h + " px («" + t.testo.slice(0, 30) + "»)");
         if (t.tagliato) err.push(chi + ": testo tagliato in «" + t.testo.slice(0, 30) + "»");
       });
       var puoScorrere = m.tel === "360x640" && m.tess.length >= (m.pg ? 4 : 5) || m.pg && m.tel === "360x780" && m.tess.length >= 5;   // (🎬 con la copertina in alto, sempre intera: da 4 modi in su sul telefono basso, da 5 su quello medio)   // (sul telefono basso da 5 modi in su si scorre: meglio che rimpicciolire)
@@ -95,19 +122,19 @@
       var p = m.pg;
       if (!p) err.push(chi + ": non c'è la pagina del gioco (copertina e nome)");
       else {
-        if (Math.abs(p.heroL - p.W) > 1 || p.heroA < 128) err.push(chi + ": copertina " + p.heroL + "x" + p.heroA + " (schermo " + p.W + ")");
+        if (Math.abs(p.heroL - p.W) > 1 || p.heroA < 117) err.push(chi + ": copertina " + p.heroL + "x" + p.heroA + " (schermo " + p.W + ")");
         if (!p.nome || !/⏱/.test(p.pillole) || !/\d/.test(p.pillole) || p.frase < 10) err.push(chi + ": nome/pillole/frase: «" + p.nome + "» «" + p.pillole + "» " + p.frase);
         if (p.primi !== 1) err.push(chi + ": riquadri lampone pieni: " + p.primi);
         if (p.codiceTessera || !p.codice) err.push(chi + ": «Ho un codice» " + (p.codiceTessera ? "è ancora un riquadro" : "non c'è"));
         if (Math.abs(p.lkCentro) > 3) err.push(chi + ": la riga «Ho un codice · Come si gioca» non è al centro (" + p.lkCentro + " px)");
         if (p.lkSotto < 0 || p.lkSotto > 24) err.push(chi + ": la riga di «Come si gioca» non è subito sotto le tessere (" + p.lkSotto + " px)");
-        if (!m.scorre && Math.abs(p.vuotoSopra - p.vuotoSotto) > 12) err.push(chi + ": i riquadri non sono al centro dello spazio (sopra " + p.vuotoSopra + ", sotto " + p.vuotoSotto + ")");
+        if (!m.scorre && p.vuotoSopra > 12) err.push(chi + ": i riquadri non stanno subito sotto la descrizione (sopra " + p.vuotoSopra + ")");
       }
       var k = m.come;
       if (!k) err.push(chi + ": non c'è «📖 Come si gioca»");
       else {
         if (!/Come si gioca/.test(k.testo) || !k.libro) err.push(chi + ": la scritta è «" + k.testo + "» (senza libro?)");
-        if (k.h < 44) err.push(chi + ": «Come si gioca» troppo basso per il dito (" + k.h + " px)");
+        if (k.h < 40) err.push(chi + ": «Come si gioca» troppo basso per il dito (" + k.h + " px)");
         if (!k.vede) err.push(chi + ": «Come si gioca» non si raggiunge scorrendo");
         if (k.inVista === false) err.push(chi + ": «Come si gioca» fuori dallo schermo");
       }

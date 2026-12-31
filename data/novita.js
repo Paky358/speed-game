@@ -10,6 +10,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 858,
+    data: "31 dicembre 2026",
+    titolo: "📏 «Come giocate?» più ordinata",
+    descrizione: [
+      "I riquadri per scegliere come giocare ora sono tutti uguali, in ogni gioco.",
+      "Le descrizioni sono più corte e si leggono in un colpo d'occhio: «Su questo telefono · Tutti da un solo telefono»."
+    ]
+  },
+  {
     v: 857,
     data: "31 dicembre 2026",
     titolo: "🎬 Mini Asta: la giornata sembra più vera",

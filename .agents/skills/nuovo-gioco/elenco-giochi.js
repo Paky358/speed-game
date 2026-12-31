@@ -29,8 +29,10 @@ if (righePezzo !== pezzi.length) errori.push("ci sono " + righePezzo + " righe p
 pezzi.forEach(p => { p.file.forEach(f => { if (giaIn[f]) errori.push(f + " è in due pezzi (" + giaIn[f] + " e " + p.nome + ")"); giaIn[f] = p.nome; if (!fs.existsSync(path.join(ROOT, f))) errori.push("il pezzo " + p.nome + " ha un file che non c'è: " + f); if (principali.includes(f)) errori.push(f + " è sia in index.html sia nel pezzo " + p.nome + " (in index.html va tolto)"); });
   p.dopo.forEach(d => { if (!perNome[d]) errori.push("il pezzo " + p.nome + " vuole prima «" + d + "», che non c'è"); }); });
 // (un file di dati o di un gioco che non è da nessuna parte non si carica mai)
+// (spenti apposta: aspettano il sì del proprietario, docs/giochi/asta.md)
+const SPENTI = ["data/asta-superpoteri-debole.js", "data/asta-tracce.js"];
 for (const dir of ["data", "js/games"]) for (const f of fs.readdirSync(path.join(ROOT, dir))) {
-  const r = dir + "/" + f; if (/\.js$/.test(f) && !pezzoDi[r] && !principali.includes(r)) errori.push("nessuno carica " + r + " (né index.html né un pezzo)");
+  const r = dir + "/" + f; if (/\.js$/.test(f) && !pezzoDi[r] && !principali.includes(r) && !SPENTI.includes(r)) errori.push("nessuno carica " + r + " (né index.html né un pezzo)");
 }
 
 // ---- la scatola finta: un browser che dice sì a tutto ----
@@ -44,7 +46,7 @@ const ctx = { console: { log() {}, warn() {}, error() {}, info() {} }, setTimeou
   Image: fn, Audio: fn, fetch: () => new Promise(() => {}), performance: { now: () => 0 }, innerWidth: 400, innerHeight: 800, devicePixelRatio: 2,
   HTMLElement: function () {}, Element: function () {}, Node: function () {}, CSS: { supports: () => false }, screen: { width: 400, height: 800 }, mqtt: Q, Ably: Q, firebase: Q,
   TextEncoder, TextDecoder, crypto: { getRandomValues: a => a, subtle: Q }, URL, URLSearchParams, Blob: function () {}, FileReader: fn, Path2D: fn, DOMParser: fn, XMLHttpRequest: fn,
-  MutationObserver: fn, ResizeObserver: fn, IntersectionObserver: fn, WebSocket: fn, Event: function () {}, CustomEvent: function () {}, alert() {}, open() {}, scrollTo() {},
+  __figNo: true, MutationObserver: fn, ResizeObserver: fn, IntersectionObserver: fn, WebSocket: fn, Event: function () {}, CustomEvent: function () {}, alert() {}, open() {}, scrollTo() {},
   atob: s => Buffer.from(s, "base64").toString("binary"), btoa: s => Buffer.from(s, "binary").toString("base64") };
 ctx.window = ctx; ctx.self = ctx; ctx.globalThis = ctx; ctx.top = ctx; ctx.parent = ctx;
 vm.createContext(ctx);

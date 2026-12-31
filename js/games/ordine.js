@@ -3702,7 +3702,7 @@
     // core gli scrive «🎉 Sei dentro! Giochi già da adesso» (fino al 22 ott diceva «dal prossimo turno», ma non era vero: c20)
     ritardatari: "subito",
     // "Prova da solo" la vede solo il proprietario (account IL PAPPONE): per vedere com'è il gioco anche senza amici
-    modi: [ { modo: "prova", icona: "🧪", nome: "Prova da solo", sotto: "Solo per te: tu e un Bot contro due Bot", soloPer: "IL PAPPONE" } ], soloOnline: true,
+    modi: [ { modo: "prova", icona: "🧪", nome: "Prova da solo", sotto: "Tu e un Bot contro due Bot", soloPer: "IL PAPPONE" } ], soloOnline: true,
     // se all'host si ricarica la pagina la partita riprende da lui; se sparisce del tutto, un amico la porta avanti (il core)
     riprende: true, riserva: true,
     regole: [

@@ -2321,7 +2321,7 @@
     id: ID, nome: "Stessa Lunghezza d'Onda", icona: "📡",
     descrizione: "Il sensitivo sa dov'è il bersaglio sulla scala, gli altri muovono la lancetta per trovarlo. Indovina cosa pensano i tuoi amici!",
     giocatoriMin: MIN, giocatoriMax: MAX, difficolta: 1,
-    modi: [{ modo: "telefono", icona: "📱", nome: "Sullo stesso telefono", sotto: "Il telefono in mezzo al tavolo, tutti intorno", amici: true, min: 2 }],
+    modi: [{ modo: "telefono", icona: "📱", nome: "Sullo stesso telefono", sotto: "Il telefono in mezzo al tavolo", amici: true, min: 2 }],
     postiOnline: MAX,
     riprende: true,   // online: se l'host ricarica o riapre l'app, la partita riprende da dove era (t.ripresa)
     riserva: true,    // online: se l'host sparisce del tutto, un amico porta avanti la partita (gioco lungo, da 2 a 16, non a due né in tempo reale)
