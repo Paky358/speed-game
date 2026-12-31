@@ -116,3 +116,6 @@ Il proprietario: «sono un po' confusionari quei numeri… posso avere una scher
 - Le emoji degli altri con `cuore.emojiSicura(e)`: valgono solo se sono corte e fatte di soli simboli, se no 🙂. I numeri con `+x` (o il `numS` del gioco) prima di metterli in un pezzo `html`.
 - Gettoni e avatar degli altri: sempre col loro disegno (`SGOmino.svg`, `SGGettone`), che controlla da solo emoji e colori.
 - Con dati normali non cambia niente di quello che si vede. Prova: `.agents/skills/prova-nel-browser/sicurezza/prove.js` (sx1 classifica, giocatore, amicizia, Allenatori, record; sx2 saletta; sx3 la scheda del proprietario per uid).
+
+## 🗂 Il piano dei video (31 dic 2026)
+Il proprietario: «me la puoi mettere stesso dentro revel house? solo per il mio profilo». Un COLLEGAMENTO alla sua pagina privata (il calendario dei video), non la pagina rifatta nell'app: la voce «Piano dei video» nel Profilo sotto «📊 Numeri» (scheda nuova) e **revelhouse.it/#piano** (stessa scheda), solo per IL PAPPONE; agli altri niente. L'indirizzo sta solo in `PIANO_VIDEO` (js/cuore/profilo.js): se la pagina cambia casa si cambia lì. Il codice dell'app è pubblico, quindi chi lo legge può trovare l'indirizzo: la pagina deve restare PRIVATA (non condividerla «con chi ha il link»). Prova nu14 (`numeri/prove.js`).

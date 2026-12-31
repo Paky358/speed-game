@@ -455,6 +455,31 @@
     azzera(); return "si apre, resta dopo la ricarica, ‹ va in home; Giulia vede la home";
   } });
 
+  // 🗂 (31 dic 2026) il piano dei video: la voce nel Profilo e revelhouse.it/#piano, solo per IL PAPPONE (la pagina vera non si apre mai: __pianoVai)
+  COPIONE.aggiungi("nu14", { nome: "«Piano dei video»: la voce e #piano solo a IL PAPPONE; a un altro profilo e all'ospite niente", fai: async function () {
+    azzera(); var andati = {}, chi = [];
+    function apri(nome, o) { o.hash = "piano"; o.x = 0; o.prima = function (w) { w.__pianoVai = function (u) { andati[nome] = u; }; }; return W.apriTel(nome, o); }
+    var P = await apri("Padrone14", { profilo: { nome: "IL PAPPONE", uid: "finto-pappone" } }); errori(P);
+    if (!await W.aspetta(function () { return andati.Padrone14; }, 12000)) no("#piano non porta IL PAPPONE alla sua pagina");
+    P.SGCuore.schermataAccesso(); var v = await W.aspetta(function () { return q(P, ".st-piano"); }, 6000); if (!v) no("nel Profilo di IL PAPPONE manca «Piano dei video»");
+    if (v.previousElementSibling !== q(P, ".st-numeri")) no("la voce non sta subito sotto «Numeri»");
+    if (v.href !== andati.Padrone14 || v.target !== "_blank" || !/noopener/.test(v.rel) || !/Piano dei video/.test(v.textContent)) no("la voce è sbagliata: " + v.outerHTML.slice(0, 200));
+    v.scrollIntoView({ block: "center" }); await W.dorme(400); if (W.scatta) await W.scatta("Padrone14", "piano-profilo");
+    var url = v.href, s1 = P.getComputedStyle(v), s2 = P.getComputedStyle(q(P, ".st-numeri"));
+    ["width", "paddingTop", "fontSize", "color", "textDecorationLine", "backgroundColor"].forEach(function (k) { if (s1[k] !== s2[k]) no("la voce non è uguale a «Numeri»: " + k + " " + s1[k] + " / " + s2[k]); });
+    var altri = [["Giulia14", {}], ["Ospite14", { profilo: false }]];
+    for (var i = 0; i < altri.length; i++) { var n = altri[i][0], G = await apri(n, altri[i][1]); errori(G);
+      if (n === "Ospite14") { if (!await W.aspetta(function () { return q(G, ".bp-gioca"); }, 12000)) no("l'ospite non vede «Come ti chiami?»"); W.clicca(G, /Gioca/, ".bp-gioca"); }
+      if (!await W.aspetta(function () { return q(G, ".home"); }, 12000)) no(n + " non vede la prima schermata"); await W.dorme(2500);
+      if (n === "Ospite14" && !(G.SGCuore.profiloAttivo() || {}).ospite) no("la prova dell'ospite non è da ospite");
+      if (andati[n]) no(n + " viene portato alla pagina del piano");
+      G.SGCuore.schermataAccesso(); await W.dorme(1500); if (!q(G, ".st-tasto, .st-salva-ospite")) no(n + ": il Profilo non si apre");
+      if (q(G, ".st-piano, .st-numeri") || G.document.documentElement.innerHTML.indexOf(url) >= 0 || /Piano dei video/.test(T(G))) no(n + " vede il piano dei video");
+      if (errori(G).length) no("errori: " + errori(G).join(" | ")); chi.push(n); }
+    if (errori(P).length) no("errori: " + errori(P).join(" | "));
+    azzera(); return "IL PAPPONE: voce e #piano; " + chi.join(" e ") + ": niente";
+  } });
+
   COPIONE.aggiungi("nu9", { nome: "L'imbuto: da TikTok, ospite, partita finita, profilo salvato, tornato il giorno dopo", fai: async function () {
     azzera(); spiaTavolo();
     var P = await W.apriTel("Tik9", { x: 0, profilo: false, cerca: "da=tiktok", hash: "gioco=scopa&modo=bot" }); errori(P);

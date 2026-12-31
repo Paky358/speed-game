@@ -10,6 +10,36 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 861,
+    data: "31 dicembre 2026",
+    titolo: "🎉 Mini Asta: l'esultanza da vicino",
+    descrizione: [
+      "🎥 Dopo il gol la telecamera si avvicina a chi ha segnato: esulta lì, e chi gli ha dato il pallone corre ad abbracciarlo. Poi si riparte subito.",
+      "🤝 Dopo un fallo un compagno va da chi è caduto, gli dà la mano e lo tira su.",
+      "🎯 Dal fallo al dischetto il campo cambia piano, senza più lo scatto."
+    ]
+  },
+  {
+    v: 860,
+    data: "31 dicembre 2026",
+    titolo: "👕 Mini Asta: in trasferta con le maglie vere",
+    descrizione: [
+      "🦓 In casa di Juventus e Udinese le squadre ospiti giocano con una loro maglia vera: l’Inter in nerazzurro, la Lazio in celeste, il Milan in rossonero.",
+      "🟠 Quando all’Inter serve un’altra maglia, per esempio in casa della Lazio, torna l’arancione.",
+      "🌍 Vale anche in Europa e nelle stagioni passate."
+    ]
+  },
+  {
+    v: 859,
+    data: "31 dicembre 2026",
+    titolo: "🧱 Mini Asta: i difensori si buttano sul tiro",
+    descrizione: [
+      "🛡️ Chi difende non sta più a guardare: scivolata, corpo sul pallone, salto di testa. Un tiro che sembrava fatto può finire murato o deviato in angolo.",
+      "🎬 Dieci azioni nuove: la finta che mette a sedere, il velo, la girata, la palla rubata a centrocampo, lo spalla a spalla, il recupero disperato…",
+      "🥊 E se il primo tiro è murato, a volte si riprova subito. Fino all'ultimo non si sa come va a finire!"
+    ]
+  },
+  {
     v: 858,
     data: "31 dicembre 2026",
     titolo: "📏 «Come giocate?» più ordinata",
