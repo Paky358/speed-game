@@ -1,21 +1,21 @@
 // ⚽ I CALCIATORI NUOVI IN CAMPO (31 dic 2026, il proprietario: «Facciamo C, ma con le teste ingrandite solo del 10%»). Si carica DOPO asta-pallone.js:
 //   --carica preferiti/asta-pallone.js,preferiti/asta-campo-c.js --prova cc1,cc2
-// cc1: l'interruttore: spento per chi gioca, acceso per IL PAPPONE o con sg-campo-c = "1"; con "0" spento anche per lui.
+// cc1: l'interruttore: acceso per tutti (dal 31 dic 2026, «Sì a tutte»); con sg-campo-c = "0" si spegne su quel telefono.
 // cc2: acceso e spento, in ogni scena di 4 giornate: nessun errore, pallone e calciatori negli stessi posti (cambia solo il disegno).
 (function () {
   "use strict";
   var W = window, no = COPIONE.aiuti.no;
-  COPIONE.aggiungi("cc1", { nome: "⚽ i calciatori nuovi: spenti per chi gioca, accesi solo per IL PAPPONE o per prova", fai: async function () {
+  COPIONE.aggiungi("cc1", { nome: "⚽ i calciatori nuovi: accesi per tutti, si spengono solo a mano", fai: async function () {
     var w = await W.apriTel("Paky", { x: 0 }); await W.__motoreCampo.motore(w);
     var S = w.SGAstaAspetto, chi = function (n) { return { nomeProfilo: function () { return n; } }; }, ls = w.localStorage;
     ls.removeItem("sg-campo-c"); delete w.__CAMPO_C;
     if (S.campoNuovo()) no("acceso ancora prima di cominciare");
-    if (S.campoPer(chi("Paky")) || S.campoPer(chi("")) || S.campoPer(null)) no("acceso per chi gioca");
+    if (!S.campoPer(chi("Paky")) || !S.campoPer(chi("")) || !S.campoPer(null)) no("spento per chi gioca");
     if (!S.campoPer(chi("IL PAPPONE"))) no("spento per IL PAPPONE");
     ls.setItem("sg-campo-c", "1"); if (!S.campoPer(chi("Paky"))) no("sg-campo-c 1 non accende");
     ls.setItem("sg-campo-c", "0"); if (S.campoPer(chi("IL PAPPONE"))) no("sg-campo-c 0 non spegne");
     ls.removeItem("sg-campo-c");
-    return "spento per Paky e per gli ospiti, acceso per IL PAPPONE, si accende e si spegne a mano";
+    return "acceso per Paky, per gli ospiti e per IL PAPPONE, si spegne a mano";
   } });
   COPIONE.aggiungi("cc2", { nome: "⚽ i calciatori nuovi: stesse scene e stessi posti di prima, nessun errore", fai: async function () {
     var w = await W.apriTel("Paky", { x: 0 }), F = await W.__motoreCampo.motore(w), tutte = await W.__motoreCampo.scene(w, F, 4), d = w.document;

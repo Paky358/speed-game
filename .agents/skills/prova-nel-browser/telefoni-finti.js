@@ -528,7 +528,8 @@ window.statoStanza = (cod, n) => { try { return JSON.parse(ufficio(+n || 0).reta
 // nomeOra("Scarabocchio") = "Disegna e Indovina" (i nomi che non sono qui restano come sono).
 window.NOMI_NUOVI = { "Scarabocchio": "Disegna e Indovina", "L'Impostore": "L'Infiltrato", "Pecora Nera": "Tutti d'Accordo", "Parola d'ordine": "Parole in Codice",
   "Drop 4": "Quattro in Fila", "Calcio Biliardo": "Calcio a Dischi", "Da dove viene?": "Indovina il Paese", "Sì... però": "Una Vita Perfetta… Quasi", "Horto Muso": "Al Galoppo!",
-  "La Ruota della Fortuna": "La Ruota Fortunata", "Il Prezzo è Giusto!": "Indovina il Prezzo", "Il Prezzo è Giusto": "Indovina il Prezzo", "Mini Asta Fantacalcio": "Mini Asta del Fanta", "Glow Hockey": "Air Hockey" };
+  "La Ruota della Fortuna": "La Ruota Fortunata", "Il Prezzo è Giusto!": "Indovina il Prezzo", "Il Prezzo è Giusto": "Indovina il Prezzo", "Mini Asta Fantacalcio": "Mini Asta del Fanta", "Glow Hockey": "Air Hockey",
+  "La linea del tempo": "La Linea del Tempo", "Il prezzo è giusto": "Indovina il Prezzo", "Indovina il prezzo": "Indovina il Prezzo", "Una parola sola": "Una Parola Sola" };   // (22 dic 2026: le maiuscole alle parole importanti)
 window.nomeOra = n => (typeof n === "string" && window.NOMI_NUOVI[n]) || n;
 // 📅 (28 dic 2026) dopo «🔎 Trova la partita» si sceglie la stagione: anno = "2018-19" o niente (quest'anno, il primo riquadro)
 window.scegliAnno = async function (w, anno) {

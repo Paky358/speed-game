@@ -3290,8 +3290,8 @@
   function prospettivaPer(t) { if (window.__PROSP_FORZA != null) return !!window.__PROSP_FORZA; return PROSPETTIVA === "tutti" || (PROSPETTIVA === "proprietario" && proprietario(t)); }   // (__PROSP_FORZA: solo per le prove e le foto)   // (la scritta di prova la vede solo lui)
   // ⚽ I CALCIATORI NUOVI IN CAMPO (31 dic 2026, il proprietario: «Facciamo C, ma con le teste ingrandite solo del 10%»): il disegno sta in js/asta-calciatori.js.
   // CAMPO_C: "nessuno" = spento per tutti · "proprietario" = solo IL PAPPONE · "tutti". Cambia solo COME si vede, e ogni telefono decide per sé (giornata, punti e
-  // posti sono gli stessi). Si accende per tutti SOLO col suo sì su ogni posa. Per le prove: window.__CAMPO_C = true / false, o sg-campo-c = "1" / "0" sul telefono
-  var CAMPO_C = "proprietario", CAMPO_NUOVO = false;
+  // posti sono gli stessi). Acceso per tutti dal 31 dic 2026, dopo il suo «Sì a tutte» sui 17 fogli delle pose. Per le prove: window.__CAMPO_C = true / false, o sg-campo-c = "1" / "0" sul telefono
+  var CAMPO_C = "tutti", CAMPO_NUOVO = false;
   function campoNuovoPer(t) {
     if (window.__CAMPO_C != null) return !!window.__CAMPO_C;
     var v = null; try { v = localStorage.getItem("sg-campo-c"); } catch (e) {}
