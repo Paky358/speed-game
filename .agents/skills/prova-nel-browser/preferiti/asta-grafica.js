@@ -1,11 +1,12 @@
 // 🏃 LA GRAFICA DEI CALCIATORI IN CAMPO, passo per passo (31 dic 2026, il proprietario: «si può spingere ancora di più per la grafica dei nostri calciatori in campo?»).
-// Si carica DOPO asta-pallone.js:  --carica preferiti/asta-pallone.js,preferiti/asta-grafica.js --prova gc1,gc2,gc3
+// Si carica DOPO asta-pallone.js:  --carica preferiti/asta-pallone.js,preferiti/asta-grafica.js --prova gc1,gc2,gc3,gc4
 // gc1: gli interruttori: ogni passo parte acceso solo per IL PAPPONE (o per tutti, se il proprietario ha detto sì), si spegne e si accende su un telefono solo.
 // gc2: acceso e spento, in ogni scena di 4 giornate: nessun errore, pallone e calciatori negli stessi posti.
 // gc3: niente spoiler: 51 azioni, 6 esiti: finché la scena di sempre è uguale in due esiti, lo sono anche le gambe, le braccia e tutto il movimento nuovo.
+// gc4: l'inquadratura: la telecamera è la stessa in ogni esito finché il pallone è lo stesso, non dà strappi, e al tiro il pallone resta sullo schermo.
 (function () {
   "use strict";
-  var W = window, no = COPIONE.aiuti.no, PASSI = [["movimento", "movimentoPer", "sg-campo-mov"]];
+  var W = window, no = COPIONE.aiuti.no, PASSI = [["movimento", "movimentoPer", "sg-campo-mov"], ["inquadratura", "inquadraturaPer", "sg-campo-inq"]];
   function campo(w, F) {
     var d = w.document, box = d.createElement("div"); box.style.cssText = "position:fixed;left:0;top:0;width:412px;height:800px;z-index:99999;background:#0b0f1c"; d.body.appendChild(box);
     var az = F.campo(function (tag, a) { var e = d.createElement(tag); if (a && a.class) e.className = a.class; return e; }, box); az.ps = true; az.misura(); az.box = box; return az;
@@ -57,5 +58,30 @@
     });
     S.movimento(false); az.box.remove(); if (conf < 200) no("pochi confronti (" + conf + ")"); if (male.length) no(male.length + " spoiler: " + male.slice(0, 6).join(" / "));
     return conf + " confronti tra esiti, nessuno spoiler";
+  } });
+  COPIONE.aggiungi("gc4", { nome: "🎥 grafica in campo: l'inquadratura non svela l'esito e non dà strappi", fai: async function () {
+    var w = await W.apriTel("Paky", { x: 0 }), F = await W.__motoreCampo.motore(w), S = w.SGAstaAspetto, az = campo(w, F), N = 200, conf = 0, male = [], zMax = 0, fuori = 0, tot = 0, piu = 0; S.campoNuovo(true); S.inquadratura(true);
+    var V = "cross,angolo,unodue,contro,pallonetto,rovesciata,secondopalo,presa,tre,vuota,filtrante,rasoterra,tuffo,laterale,fuga,rimessa,fuori,slalom,tapin,giro,muro,corta,volee,pressing,papera,mischia,testa,incrocio,assedio,fascia,tikitaka,lampo,cambio,raddoppio,girata,velo,rubata,finta,riprova,pugno".split(",");
+    function dritto(l, t) { l = l.slice().sort(function (a, b) { return a[0] - b[0]; }); if (t <= l[0][0]) return l[0]; for (var i = 1; i < l.length; i++) if (t <= l[i][0]) { var a = l[i - 1], b = l[i], k = b[0] > a[0] ? (t - a[0]) / (b[0] - a[0]) : 1; return [t, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k, (a[3] || 0) + ((b[3] || 0) - (a[3] || 0)) * k]; } return l[l.length - 1]; }
+    function guarda(sc, p) { var r = null; az.figureCb = function (l, m) { r = m; }; az.soloFigure = true; az.foto(sc, p); az.soloFigure = false; az.figureCb = null; return [az.cam.cx, az.cam.cy, az.cam.z, r.palla[0], r.palla[1]]; }
+    V.forEach(function (v, iv) {
+      var fatti = {}, verso = iv % 2 ? 1 : -1;
+      ["gol", "parata", "palo", "fuori", "alto"].forEach(function (e) {
+        var sc; try { sc = F.scena("gol", v, e, null, { tira: "T", passa: "P", para: "p" }, { verso: verso, lato: verso, seme: 7919 * (iv + 1), lento: true }); } catch (x) { return; }
+        var l = []; for (var i = 0; i <= N; i++) { l.push(guarda(sc, i / N)); if (i) zMax = Math.max(zMax, Math.abs(l[i][2] / l[i - 1][2] - 1)); } fatti[e] = [sc, l];
+        for (var j = Math.round(sc.tVicino * N); sc.tVicino > 0 && j < (sc.tVicino + 0.12) * N && j <= N; j++) { tot++; if (l[j][3] < 0 || l[j][3] > 412 || l[j][4] < 0 || l[j][4] > 800) fuori++; }
+        if (sc.tVicino > 0) { S.inquadratura(false); var t2 = Math.min(1, sc.tVicino + 0.1), z0 = guarda(sc, t2)[2]; S.inquadratura(true); if (guarda(sc, t2)[2] > z0 * 1.1) piu++; }
+      });
+      Object.keys(fatti).forEach(function (e) {
+        if (e === "gol" || !fatti.gol) return; conf++; var A = fatti.gol, B = fatti[e];
+        for (var i = 0; i <= N; i++) {
+          var a = dritto(A[0].palla, i / N), b = dritto(B[0].palla, i / N); if (Math.abs(a[1] - b[1]) * 68 + Math.abs(a[2] - b[2]) * 52 + Math.abs((a[3] || 0) - (b[3] || 0)) > 0.35) return;
+          var p = A[1][i], q = B[1][i]; if (Math.abs(p[2] / q[2] - 1) > 0.012 || Math.sqrt(Math.pow(p[0] - q[0], 2) + Math.pow(p[1] - q[1], 2)) * p[2] > 5) { male.push(v + "/" + e + " @" + i); return; }
+        }
+      });
+    });
+    S.inquadratura(false); az.box.remove(); if (conf < 120) no("pochi confronti (" + conf + ")"); if (male.length) no(male.length + " spoiler: " + male.slice(0, 6).join(" / "));
+    if (zMax > 0.045) no("uno strappo dello zoom: " + (zMax * 100).toFixed(1) + "% in un passo"); if (fuori > tot * 0.01) no("pallone fuori dallo schermo dopo il tiro: " + fuori + " su " + tot); if (piu < V.length * 2) no("si avvicina solo in " + piu + " azioni");
+    return conf + " confronti, nessuno spoiler; si avvicina in " + piu + " azioni, zoom al massimo " + (zMax * 100).toFixed(1) + "% a passo, pallone fuori " + fuori + " su " + tot;
   } });
 })();
