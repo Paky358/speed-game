@@ -1679,7 +1679,7 @@
     var el = t.el;
     cb._chiaveFine = null;
     [].forEach.call(document.querySelectorAll(".sb-grande"), function (n) { n.parentNode.removeChild(n); });
-    var info = el("div", {}, [
+    var info = el("div", { class: "sl-doppione" }, [
       el("div", { class: "etichetta", text: "Si gioca così" }),
       el("p", { class: "modulo-nota", style: "margin-top:2px", text: "✏️ " + vm.giri + (vm.giri === 1 ? " giro (ognuno disegna una volta)" : " giri (ognuno disegna " + vm.giri + " volte)") +
         " · ⏱ " + vm.secondi + " secondi a disegno · " + (vm.difficili ? "🤔 parole anche difficili" : "🙂 parole facili") +

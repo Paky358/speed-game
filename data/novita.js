@@ -10,6 +10,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 855,
+    data: "31 dicembre 2026",
+    titolo: "🛋️ Online: più spazio alle regole, e il «+» aggiunge un Bot",
+    descrizione: [
+      "Mentre aspettate gli amici, le regole ora stanno più in alto e si leggono quasi tutte senza scorrere.",
+      "Il «+» accanto al tuo gettone aggiunge un Bot (nella Mini Asta, nel Poker e nella Ruota). Per toglierlo, toccalo.",
+      "Il record della Mini Asta è piccolo, accanto a «Chi gioca».",
+      "Chi non ospita vede le regole cambiare subito, in ogni gioco, mentre chi ospita le tocca. Da guardare, non da toccare."
+    ]
+  },
+  {
     v: 854,
     data: "31 dicembre 2026",
     titolo: "⚽ Mini Asta: in campo i calciatori hanno una faccia",

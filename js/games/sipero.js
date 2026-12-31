@@ -2531,10 +2531,11 @@
     if (sig !== V.lobbySig) {   // si rifà solo se è cambiato qualcosa (niente lampeggio)
       V.lobbySig = sig;
       var n = V.lobbyNodo; svuota(n);
+      n.classList.toggle("sl-doppione", r.squadre !== "mano");   // (coi gettoni piccoli le regole sono già qui sotto)
       var solo = r.si === "solo";
       var giri = r.squadre === "ruoli" ? "🔁 " + r.round + " round: prima di ogni round scegliete voi chi fa il giudice e in che squadra stare" : r.squadre === "mano" ? "🔁 Un round, squadre e giudice scelti da chi organizza" :
         "🔁 " + r.giri + (r.giri === 1 ? " giro" : " giri") + ": ognuno fa il giudice " + (r.giri === 1 ? "una volta" : r.giri + " volte") + (solo ? "" : ", squadre a sorte a ogni round");
-      n.appendChild(el("div", { class: "sp-info" }, [
+      n.appendChild(el("div", { class: "sp-info sl-doppione" }, [
         el("div", { text: solo ? "🙋 Ognuno per sé: 2 Bonus sul tuo scenario, poi 1 Malus su quello del vicino" : "📜 " + (r.vuota ? "Personalizzata senza fasi" : riassuntoSeq(r.seq)) }),
         el("div", { text: giri }),
         el("div", { text: "🎤 Arringa " + (r.arringa ? r.arringa + " secondi " + (solo ? "a testa" : "a squadra") : "libera") }),

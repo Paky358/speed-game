@@ -29,7 +29,8 @@
   }
   // chi ha il segno su questo telefono (le figure della saletta), la riga sotto
   function segnati(w) { return qa(w, ".sl-av").filter(function (n) { var s = n.querySelector(".sl-segno.on"); return s && n._f; }).map(function (n) { return n._f.p.nome; }); }
-  function riga(w) { var r = q(w, ".alb-corona"); return r && r.isConnected && r.getClientRects().length ? r.textContent : ""; }
+  // (31 dic 2026: coi gettoni piccoli il record sta sulla riga di «Chi gioca», .sf-rec, con la frase intera in aria-label)
+  function riga(w) { var f = q(w, ".sf-rec"); if (f && !f.hidden && f.getClientRects().length) return "🏅 " + f.getAttribute("aria-label"); var r = q(w, ".alb-corona"); return r && r.isConnected && r.getClientRects().length ? r.textContent : ""; }
   async function tutti(tel, nomeSegno, testo) {
     return W.aspetta(function () {
       return tel.every(function (x) {

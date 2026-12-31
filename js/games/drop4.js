@@ -1116,7 +1116,7 @@
     var righe = [(vm.primoImp === "ospite" ? "Comincia chi entra (pedine azzurre)." : (vm.primoImp === "caso" ? "Chi comincia si decide a caso." : "Comincia " + vm.nomi.G + " (pedine lampone).")) + " Con la rivincita si alterna."];
     if (vm.nomiGuardano && vm.nomiGuardano.length) righe.push("👀 Guardano: " + vm.nomiGuardano.join(", "));
     var testo = righe.join("\n");
-    if (EXTRA.testo !== testo) { EXTRA.testo = testo; EXTRA.nodo = t.el("p", { class: "modulo-nota", style: "text-align:center;white-space:pre-line", text: testo }); }
+    if (EXTRA.testo !== testo) { EXTRA.testo = testo; EXTRA.nodo = t.el("p", { class: "modulo-nota" + (righe.length > 1 ? "" : " sl-doppione"), style: "text-align:center;white-space:pre-line", text: testo }); }
     t.lobby({ host: !!o.host, codice: vm.codice, pronta: vm.pronta, min: 2, vuoti: vm.avversario ? 0 : 1, giocatori: gio, extra: [EXTRA.nodo],
       nota: o.host ? (vm.avversario ? "✅ Avversario collegato! Quando vuoi, comincia." : "Invita il tuo avversario col tasto 📤.") : null,
       attesa: io ? "Aspetta che l'host cominci: tu hai le pedine azzurre." : (guardo || (vm.avversario && !o.host) ? "👀 Giocano " + vm.nomi.G + " e " + vm.nomi.B + ": tu guardi." : "Entro nella partita…"),

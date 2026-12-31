@@ -113,8 +113,8 @@
     var liv = A.vm(C).difficolta || "medio";
     var attesi = P.SG.bot.prendi(2, { livello: liv, escludi: ["Paky", "Giulia"] }).map(function (b) { return b.nome; });
     var spiaG = spiaCasuale(G, attesi), spiaP = spiaCasuale(P, attesi);
-    var piu = function () { return [].find.call(P.document.querySelectorAll(".pk-bot-riga button"), function (b) { return b.textContent === "+"; }); };
-    var meno = function () { return [].find.call(P.document.querySelectorAll(".pk-bot-riga button"), function (b) { return b.textContent === "−"; }); };
+    var piu = function () { return P.document.querySelector(".sf-piu"); };   // (31 dic 2026: il «+» della fila; un tocco sul gettone del Bot lo toglie)
+    var meno = function () { var l = [].filter.call(P.document.querySelectorAll(".sf-fila .sf-g:not(.esce)"), function (b) { return b.querySelector(".sf-via"); }); return l[l.length - 1]; };
     if (!piu()) no("l'host non ha il «+» dei bot");
     piu().click(); await W.dorme(300); piu().click();
     var botVm = function () { return (A.vm(C).players || []).filter(function (p) { return p.bot; }).map(function (p) { return p.nome; }); };
@@ -131,8 +131,7 @@
     piu().click();
     if (!await W.aspetta(function () { return botVm().length === 2; }, 4000)) no("il «+» non rimette il bot");
     if (botVm().join() !== attesi.join()) no("dopo «−» e «+» i bot sono " + botVm().join(", "));
-    var riga = (P.document.querySelector(".pk-bot-riga") || {}).textContent || "";
-    if (!/🤖 Bot al tavolo: 2/.test(riga)) no("la riga dei bot dice «" + riga + "»");
+    var ng = P.document.querySelectorAll(".sf-fila .sf-g:not(.esce) .sf-via").length; if (ng !== 2) no("nella fila i bot sono " + ng);
     return "bot fissi " + attesi.join(", ") + " (livello " + liv + "); Giulia li vede con lo stesso avatar dell'host (nessuno inventato); «−» e «+» rimette " + attesi[1];
   } });
 })();

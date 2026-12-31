@@ -121,7 +121,7 @@
     var G = await W.apriTel("Giulia", { hash: "gioco=ruota&stanza=" + C, x: 185, prima: A.botFinti });
     if (!await W.aspetta(function () { return (A.vm(C).giocatori || []).length === 2 && A.dentro(G); }, 8000)) no("Giulia non entra");
     var liv = A.vm(C).difficolta || "medio", B = attesi(P, 1, liv, ["Paky", "Giulia"]), spia = spiaCasuale(G, nomi(B).concat(["Rosa", "Peppe", "Gina", "Bot"]));
-    var piu = function () { return [].find.call(P.document.querySelectorAll(".ru-bot-riga button"), function (b) { return b.textContent === "+"; }); };
+    var piu = function () { return P.document.querySelector(".sf-piu"); };   // (31 dic 2026: il «+» della fila)
     if (!piu()) no("l'host non ha il «+» dei bot");
     piu().click();
     var botVm = function () { return (A.vm(C).giocatori || []).filter(function (p) { return p.bot; }); };

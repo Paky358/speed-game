@@ -1270,7 +1270,7 @@
     var guardano = vm.guarda || [], guardo = guardano.some(function (p) { return p.id === cb.myId; });
     var extra = [];
     var n = vm.players.length, imp = impNorm(vm.imp);
-    extra.push(t.el("p", { class: "modulo-nota", text: vedi("🫵") + " Uno alla volta sotto torchio, in " + imp.nPosti + " posti buffi. Si fanno punti votando come gli amici. Circa " + stimaMinuti(imp, Math.max(3, n)) + " minuti." }));
+    extra.push(t.el("p", { class: "modulo-nota sl-doppione", text: vedi("🫵") + " Uno alla volta sotto torchio, in " + imp.nPosti + " posti buffi. Si fanno punti votando come gli amici. Circa " + stimaMinuti(imp, Math.max(3, n)) + " minuti." }));
     if (guardano.length) extra.push(t.el("p", { class: "modulo-nota", text: "👀 Guardano: " + guardano.map(function (p) { return p.id === cb.myId ? "tu" : p.nome; }).join(", ") }));
     var fb = (dentro || guardo) ? boxFoto(t, vm, cb) : null;
     if (fb) extra.unshift(fb);

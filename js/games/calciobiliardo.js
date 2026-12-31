@@ -1783,7 +1783,7 @@
         via: function (p) { if (cb.onBot) cb.onBot(p.sq, p.id); } });
     }
     extra.push(LOBBY_SQ.n);
-    extra.push(el("p", { class: "modulo-nota", style: piccola, text: (o.vince === "tempo" ? "Si gioca " + o.minuti + " minuti (se è pari, rigori)" : "Vince chi arriva per primo a " + (o.gol || 3) + " gol") + (o.pass === false ? "" : " · ⚡ passaggio acceso") }));
+    extra.push(el("p", { class: "modulo-nota sl-doppione", style: piccola, text: (o.vince === "tempo" ? "Si gioca " + o.minuti + " minuti (se è pari, rigori)" : "Vince chi arriva per primo a " + (o.gol || 3) + " gol") + (o.pass === false ? "" : " · ⚡ passaggio acceso") }));
     if (me >= 0) {   // la formazione della mia squadra: cinque tasti piccoli su una riga (a squadre la sceglie chiunque della squadra)
       extra.push(el("div", { class: "etichetta", style: "margin:2px 0 3px", text: sq[me].length > 1 ? "La formazione della tua squadra" : "La tua formazione" }));
       var g = el("div", { style: "display:flex;gap:4px;margin:0 0 4px" });

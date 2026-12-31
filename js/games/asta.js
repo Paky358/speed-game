@@ -344,7 +344,7 @@
     if (!cb.sonoHost && cb.onAlbo && ALBO && ALBO_CORONA) { cb._vmL = vm; mandaAlbo(cb); }
     var c = vm.corona; if (!c) return null;
     var tu = c.id === cb.myId, tx = ALBO_SEGNO + " " + (tu ? "Hai tu il record: " : c.nome + " ha il record: ") + numFanta(c.p);
-    if (!cb._coronaR) cb._coronaR = t.el("p", { class: "alb-corona" });
+    if (!cb._coronaR) cb._coronaR = t.el("p", { class: "alb-corona sl-doppione" });
     if (cb._coronaR.textContent !== tx) cb._coronaR.textContent = tx;
     alboStile(); return cb._coronaR;
   }
@@ -15829,7 +15829,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   function salettaBot(t, vm, cb) {
     if (vm.formato !== "fanta" || !cb.sonoHost || !cb.onBot || !botFantaOn()) return null;
     var el = t.el, nb = (vm.giocatori || []).filter(function (g) { return g.bot; }).length, pieni = (vm.giocatori || []).length >= MAX_FANTA;
-    return el("div", { class: "as-sal-bot", style: "display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0" }, [
+    return el("div", { class: "as-sal-bot sl-doppione", style: "display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0" }, [
       el("button", { class: "btn btn-fantasma", type: "button", style: "width:auto;flex:0 0 auto;min-width:130px;margin:0", text: "🤖 + Bot", disabled: pieni ? "disabled" : null, onclick: function () { cb.onBot(1); } }),
       nb ? el("button", { class: "btn btn-fantasma", type: "button", style: "width:auto;flex:0 0 auto;min-width:130px;margin:0", text: "🤖 − Bot", onclick: function () { cb.onBot(-1); } }) : null
     ].filter(Boolean));
@@ -15850,8 +15850,12 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     // (6 nov 2026: niente più il riquadro «Modalità» / «Si gioca così» qui: lo dice già la riga «📜 Si gioca così» della saletta, e lo spazio
     // va agli avatar; il proprietario: «dobbiamo recuperare spazio… si devono vedere bene gli avatar»)
     t.lobby({ host: cb.sonoHost, codice: vm.codice, min: 2, spettatore: t.guarda ? "👀 Guardi soltanto" : false,   // (chi guarda col link)
-      giocatori: vm.giocatori.map(function (p, i) { return { id: p.id, nome: p.nome, omino: p.omino || null, host: i === 0, tu: p.id === cb.myId, segno: vm.corona && vm.corona.id === p.id ? ALBO_SEGNO : null, grado: p.al != null ? p.al : null }; }),   // 🏅 (il segno del record: solo la Mini Asta online)
+      giocatori: vm.giocatori.map(function (p, i) { return { id: p.id, nome: p.nome, omino: p.omino || null, host: i === 0, tu: p.id === cb.myId, bot: !!p.bot, segno: vm.corona && vm.corona.id === p.id ? ALBO_SEGNO : null, grado: p.al != null ? p.al : null }; }),   // 🏅 (il segno del record: solo la Mini Asta online)
       extra: [coronaSaletta(t, vm, cb), salettaTrova(t, vm, cb), salettaBot(t, vm, cb)].filter(Boolean), attesa: "Aspetta che l'host cominci l'asta 💰",
+      puoiDaSolo: vm.giocatori.length >= 2,   // (i Bot contano: da soli con un Bot si comincia)
+      // (31 dic 2026) coi gettoni piccoli: il «+» della fila aggiunge un Bot, il record sta sulla riga di «Chi gioca» (le righe di prima, .sl-doppione, restano solo nel palco)
+      record: vm.formato === "fanta" && vm.corona ? { nome: vm.corona.nome, tu: vm.corona.id === cb.myId, punti: numFanta(vm.corona.p) } : null,
+      bot: vm.formato === "fanta" && cb.sonoHost && cb.onBot && botFantaOn() ? { piu: function () { cb.onBot(1); }, via: function (id) { cb.onBot(-1, id); }, pieno: vm.giocatori.length >= MAX_FANTA } : null,
       onComincia: cb.onComincia, onEsci: cb.onEsci });
   }
 
@@ -18607,11 +18611,11 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       onAltraInsieme: function () { var an = st.stagione; nuovaInLobby(); if (an && an !== stagGiorno()) cb.onCercaAltri(); else cercaAltri(an); },   // «🔎 Un'altra partita» di chi tiene la stanza: gli stessi amici, un altro tavolo
       onTornaCasa: function () { nuovaInLobby(); },
       onAncora: function () { numeriTrova("tp_altra"); cb.onEsci(function () { ancoraTrova(t, st.stagione); }); },   // 🔎 «Un'altra partita»: si esce e si cerca di nuovo
-      onBot: function (piu) {   // 🤖 (in saletta, solo con l'interruttore) aggiungo o tolgo un Bot: a giro 1 difficile, 1 medio, 1 facile
+      onBot: function (piu, quale) {   // 🤖 (in saletta, solo con l'interruttore) aggiungo o tolgo un Bot: a giro 1 difficile, 1 medio, 1 facile
         if (st.iniziata || !botFantaOn()) return;
         var nb = st.giocatori.filter(function (g) { return g.bot; }).length;
         if (piu > 0) { if (st.giocatori.length >= MAX_FANTA) return; var b = prendiBotFanta(1, nomiInPartita(st), null, nb)[0]; if (b) st.giocatori.push(nuovoBotFanta(b, "bot-" + b.id)); }
-        else { for (var i = st.giocatori.length - 1; i >= 0; i--) if (st.giocatori[i].bot) { st.giocatori.splice(i, 1); break; } }
+        else { for (var i = st.giocatori.length - 1; i >= 0; i--) if (st.giocatori[i].bot && (quale == null || st.giocatori[i].id === quale)) { st.giocatori.splice(i, 1); break; } }
         bd();
       },
       onRilancia: function (x) { rilanciaO(IO, x); }, onPassa: function (x) { passaO(IO, x); },

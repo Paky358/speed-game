@@ -701,8 +701,8 @@
     U.invModo = modo;
     svuota(U.link);
     U.link.classList.toggle("con-amici", con);
-    if (!con) { U.link.textContent = "📤 Invita gli amici"; return; }
-    U.link.appendChild(el("span", { class: "sl-link-tx", text: "➕ Invita gli amici" }));
+    U.link.appendChild(el("span", { class: "sl-link-tx" }, [ document.createTextNode(con ? "➕ Invita" : "📤 Invita"), el("span", { class: "sl-lg", text: " gli amici" }) ]));
+    if (!con) return;
     var b = SGAmiciOnline.badge(); if (b) U.link.appendChild(b);
   }
   function apriInvitaAmici(U) {

@@ -151,7 +151,7 @@
       no("alla ruota non sono in 4 con Luca a guardare (" + A.ids(C, "giocatori").join(",") + ")");
     await guardaInSaletta("Luca");
     var P = W.finestra("Paky");
-    var piu = [].find.call(P.document.querySelectorAll(".ru-bot-riga button"), function (b) { return b.textContent === "+"; });
+    var piu = P.document.querySelector(".sf-piu");
     if (piu && !piu.disabled) no("con 4 alla ruota si può ancora aggiungere un bot");
     if (!await W.aspetta(function () { return W.clicca(P, /^\s*(▶\s*)?Comincia/); }, 6000)) no("l'host non ha «Comincia»");
     if (!await W.aspetta(function () { return vm(C).giocoFase === "gioco"; }, 8000)) no("la partita non comincia");
