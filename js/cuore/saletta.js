@@ -341,7 +341,7 @@
     if (o.host || (cuore.salaSempre() && !o.senzaInvito)) {
       U2.cod = el("b", { text: "…" });
       // (col profilo e degli amici, nella Sala: "➕ Invita gli amici 🟢 2" apre il foglio degli amici: vedi tastoInvita)
-      U2.link = el("button", { class: "btn btn-primario sl-link", html: "📤 Invita gli amici", onclick: function () {
+      U2.link = el("button", { class: "btn btn-primario sl-link", html: "<span class='sl-link-tx'>📤 Invita<span class='sl-lg'> gli amici</span></span>", onclick: function () {
         if (!U2.linkUrl) return;
         if (U2.invModo === "amici" && window.SGAmiciOnline) { apriInvitaAmici(U2); return; }
         condividiLink(U2.linkUrl, U2.gObj || g, U2.link);

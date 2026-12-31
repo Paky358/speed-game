@@ -1635,7 +1635,7 @@
     var righe = [
       el("div", {}, [ el("b", { text: "🟢 " + nomeSeat(mioSeat % 2) + " + " + nomeSeat(mioSeat % 2 + 2) }), document.createTextNode(" 🆚 "),
         el("b", { text: "🔴 " + nomeSeat(1 - mioSeat % 2) + " + " + nomeSeat(3 - mioSeat % 2) }) ]),
-      el("div", { style: "opacity:.8;font-size:.85em", text: (tr ? "🎯 A " + tr + " punti" : "🎯 Una mano sola") + " · Bot " + livello + (vm.psst ? " · 🤫 messaggi al compagno" : "") + (umani < 4 ? " · i posti liberi li fanno i Bot" : "") }) ];
+      el("div", { class: "sl-doppione", style: "opacity:.8;font-size:.85em", text: (tr ? "🎯 A " + tr + " punti" : "🎯 Una mano sola") + " · Bot " + livello + (vm.psst ? " · 🤫 messaggi al compagno" : "") + (umani < 4 ? " · i posti liberi li fanno i Bot" : "") }) ];
     if (vm.sonoHost && cb.onCambia && umani > 1)
       righe.push(el("button", { class: "btn btn-fantasma", style: "margin:4px auto 0;min-height:0;padding:5px 14px;font-size:.85rem;width:auto", text: "🔀 Cambia compagno", onclick: cb.onCambia }));
     // nella Sala: chi non è stato scelto guarda (niente posto al tavolo e niente "Sono pronto")

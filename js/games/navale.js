@@ -953,7 +953,7 @@
       if (L.avvId) gio.push({ id: L.avvId, nome: L.nomeAvv, omino: L.ominoAvv || null });
       t.lobby({ host: true, codice: L.codice, pronta: L.pronta, min: 2, vuoti: L.avvId ? 0 : 1, giocatori: gio,
         nota: L.avvId ? "✅ Avversario collegato! Quando vuoi, comincia." : "Invita il tuo avversario col tasto 📤.",
-        extra: [el("p", { class: "modulo-nota", style: "text-align:center", text: testoRegole(regole()) })],
+        extra: [el("p", { class: "modulo-nota sl-doppione", style: "text-align:center", text: testoRegole(regole()) })],
         onComincia: comincia, onEsci: function () { chiudi(); } });
     }
     function chiudi() { if (t.ricorda) t.ricorda(null); if (ui) ui.spegni(); clearTimeout(tTurno); clearTimeout(L.assente); L.assente = null; rete.chiudi(); t.esci(); }
@@ -1124,7 +1124,7 @@
         if (S.spett) { S.spett.spegni(); S.spett = null; }
         t.lobby({ host: false, codice: codice, pronta: true, min: 2, giocatori: [{ id: "host", nome: vm.nomi[0], omino: (vm.omini && vm.omini[0]) || null, host: true },
           { id: ids.avv, nome: vm.nomi[1], omino: (vm.omini && vm.omini[1]) || null }],
-          extra: [el("p", { class: "modulo-nota", style: "text-align:center", text: testoRegole(vm.regole) })],
+          extra: [el("p", { class: "modulo-nota sl-doppione", style: "text-align:center", text: testoRegole(vm.regole) })],
           attesa: "👀 Giocano " + vm.nomi[0] + " e " + vm.nomi[1] + ": tu guardi.", onEsci: esci });
         return;
       }
@@ -1140,7 +1140,7 @@
         if (!ids.avv) { join(); attesa("Entro nella stanza…"); return; }   // non sono (più) dentro: richiedo di entrare
         var gio = [{ id: "host", nome: vm.nomi[0], omino: (vm.omini && vm.omini[0]) || null, host: true }, { id: ids.avv, nome: vm.nomi[1], omino: (vm.omini && vm.omini[1]) || null, tu: true }];
         t.lobby({ host: false, codice: codice, pronta: true, min: 2, giocatori: gio,
-          extra: [el("p", { class: "modulo-nota", style: "text-align:center", text: testoRegole(vm.regole) })],
+          extra: [el("p", { class: "modulo-nota sl-doppione", style: "text-align:center", text: testoRegole(vm.regole) })],
           attesa: "Aspetta che l'host cominci: poi sistemate le navi. 🚢", onEsci: esci });
         return;
       }

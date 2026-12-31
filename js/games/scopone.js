@@ -1270,7 +1270,7 @@
     var sotto = [];
     if (L.psst) sotto.push("🤫 messaggi al compagno");
     if (umani < 4) sotto.push("i posti liberi li fanno i Bot");
-    if (sotto.length) { sotto[0] = sotto[0].charAt(0).toUpperCase() + sotto[0].slice(1); righe.push(el("div", { style: "opacity:.8;font-size:.85em", text: sotto.join(" · ") })); }
+    if (sotto.length) { sotto[0] = sotto[0].charAt(0).toUpperCase() + sotto[0].slice(1); righe.push(el("div", { class: "sl-doppione", style: "opacity:.8;font-size:.85em", text: sotto.join(" · ") })); }
     if (L.sonoHost && umani > 1 && L.coppie !== "caso") {
       righe.push(el("div", { style: "display:flex;gap:6px;justify-content:center;margin-top:4px" }, [
         el("button", { class: "btn btn-fantasma", style: "margin:0;min-height:0;padding:5px 12px;font-size:.85rem;width:auto", text: "🔀 Cambia compagno", onclick: cb.onCambia }),

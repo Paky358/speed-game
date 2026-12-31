@@ -4274,7 +4274,7 @@
     seggi.forEach(function (g, i) { if (g) { umani++; gio.push({ id: g.id, nome: g.nome, omino: g.omino || null, host: i === 0, tu: g.id === vm.myId }); } });
     var guarda = vm.guarda || [], guardo = !gio.some(function (g) { return g.tu; }) && guarda.some(function (g) { return g.id === vm.myId; });
     var tr = vm.traguardo == null ? TARGET : vm.traguardo, liv = { facile: "facile", medio: "medio", difficile: "difficile" }[vm.diff] || "medio";
-    var righe = [el("div", { html: "<b>🃏 Scopa in tre</b>: ognuno per sé" }),
+    var righe = [el("div", { class: "sl-doppione", html: "<b>🃏 Scopa in tre</b>: ognuno per sé" }),
       el("div", { style: "opacity:.8;font-size:.85em", text: (tr ? "🎯 A " + tr + " punti" : "🎯 Una mano sola") + (umani < 3 ? " · i posti liberi li fa il Bot (" + liv + ")" : "") })];
     if (guarda.length) righe.push(el("div", { style: "opacity:.8;font-size:.85em", text: "👀 Guardano: " + guarda.map(function (g) { return g.id === vm.myId ? "tu" : g.nome; }).join(", ") }));
     t.lobby({ host: vm.sonoHost, codice: vm.codice, pronta: vm.pronta, min: 1, puoiDaSolo: true, vuoti: Math.max(0, 3 - umani), giocatori: gio,

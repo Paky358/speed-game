@@ -412,7 +412,7 @@
       C = await W.apriStanza(P, "Mini Asta del Fanta");
       if (amico) { G = await W.apriTel("Amica" + g, { x: 430, hash: "gioco=astafanta&stanza=" + C, profilo: GI }); spia(G, "amica"); }
       if (!await W.aspetta(function () { return ((W.vmDi(C) || {}).giocatori || []).length === (amico ? 2 : 1); }, 15000)) no("stanza " + g + ": non entrano");
-      if (!amico) { (await W.aspetta(function () { return tasto(P, /🤖 \+ Bot/); }, 5000)).click(); await W.dorme(600); }
+      if (!amico) { (await W.aspetta(function () { return P.document.querySelector(".sf-piu"); }, 5000)).click(); await W.dorme(600); }
       (await W.aspetta(function () { return tasto(P, /Comincia/); }, 6000)).click();
       if (!await W.aspetta(function () { return (W.vmDi(C) || {}).fase === "asta"; }, 40000)) no("stanza " + g + ": l'asta non parte (" + (W.vmDi(C) || {}).fase + ")");
       await W.dorme(600); return { P: P, G: G, v: W.vmDi(C) };

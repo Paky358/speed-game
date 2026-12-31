@@ -4,6 +4,9 @@
 // compatta di gettoni piccoli coi nomi (👑 chi ospita, ✓ chi è pronto, grigi quelli che si ricollegano o che devono ancora arrivare),
 // sotto le regole nei riquadri di vetro con «Altre regole»: chi ospita le cambia lì (valgono subito, per tutti), gli amici le vedono
 // uguali ma non si toccano, e cambiano dal vivo (il riquadro cambiato si illumina un attimo). In fondo «Comincia» o la scritta d'attesa.
+// (31 dic 2026, il proprietario: «il più a fianco al nome tu, quello deve aggiungere il bot. Invita gli amici, ce l'abbiamo già sopra»; «il record…
+// che occupa un rigo intero non mi piace») il «+» della fila aggiunge un Bot (o.bot del gioco; senza Bot niente «+»), il record sta sulla riga di
+// «Chi gioca» (o.record), la nota «Aspettiamo gli amici» accanto ai gettoni quando c'è posto.
 // Il palco di prima resta dietro, invisibile (tiene chi c'è, chi è pronto, le prove lo leggono): qui si disegna solo come si vede.
 // Interruttore: FILA (false = la saletta di prima). Si accende per i giochi di «Prepariamo la partita» (cuore.prepara.on), mai la Sala.
 (function () {
@@ -20,6 +23,9 @@
   var SEGNO = {
     cursori: "<svg viewBox='0 0 24 24'><path d='M4 7h9M17 7h3M4 17h3M11 17h9'/><circle cx='15' cy='7' r='2.2'/><circle cx='9' cy='17' r='2.2'/></svg>",
     corona: "<svg viewBox='0 0 24 24'><path d='M4 17.5h16M5 15l-1.5-8 5 4 3.5-6 3.5 6 5-4-1.5 8z'/></svg>",
+    piu: "<svg viewBox='0 0 24 24'><path d='M12 4.5v15M4.5 12h15'/></svg>",
+    via: "<svg viewBox='0 0 24 24'><path d='M6.5 6.5l11 11M17.5 6.5l-11 11'/></svg>",
+    medaglia: "<svg viewBox='0 0 24 24'><path d='M8 3l4 6 4-6'/><circle cx='12' cy='15' r='5.6'/><path d='M11 13.4l1.4-.9v5'/></svg>",
     occhio: "<svg viewBox='0 0 24 24'><path d='M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z'/><circle cx='12' cy='12' r='2.8'/></svg>"
   };
   function segno(k, cl) { var s = el("span", { class: "sf-segno" + (cl ? " " + cl : ""), "aria-hidden": "true" }); s.innerHTML = SEGNO[k]; return s; }
@@ -44,11 +50,13 @@
     var X = { g: g, U: U, api: api, chiavi: {}, att: {} };
     // 👥 la fila
     X.quanti = el("span", { class: "sf-quanti" }); X.destra = el("span", { class: "sf-destra" });
+    X.rec = el("span", { class: "sf-rec", hidden: "hidden" });   // 🏅 il record tra chi c'è (Mini Asta)
     X.fila = el("div", { class: "sf-fila" });
-    X.gente = el("div", { class: "sf-gente" }, [ el("div", { class: "etichetta" }, [ el("span", { text: "Chi gioca" }), X.quanti, X.destra ]), X.fila ]);
+    X.gente = el("div", { class: "sf-gente" }, [ el("div", { class: "etichetta" }, [ el("span", { text: "Chi gioca" }), X.quanti, X.rec, X.destra ]), X.fila ]);
     // chi guarda soltanto (👀 2) accanto al titolino; la nota dell'host («servono almeno 3 giocatori») sotto la fila
-    if (U.guardano) X.gente.firstChild.insertBefore(U.guardano, X.destra);
+    if (U.guardano) X.gente.firstChild.insertBefore(U.guardano, X.rec);
     if (U.nota) X.gente.appendChild(U.nota);
+    window.addEventListener("resize", function gira() { if (!document.body.contains(s)) return window.removeEventListener("resize", gira); posto(X); });
     // 📜 le regole
     X.reg = el("div", { class: "sf-reg" });
     X.chi = el("span", { class: "sf-chi" });
@@ -71,11 +79,12 @@
     if (U.extra) C.insertBefore(U.extra, X.reg);   // (le scelte del gioco in saletta, es. le squadre: sotto la fila, prima delle regole)
     // in fondo, per chi entra: la scritta d'attesa
     if (!U.host) { X.attesa = el("p", { class: "sf-attesa", "aria-live": "polite" }); s._piede.insertBefore(X.attesa, s._piede.firstChild); }
+    ["touchmove", "wheel"].forEach(function (e) { X.reg.addEventListener(e, function () { X.scorso = Date.now(); X.toccate = true; }, { passive: true }); });
     U.fila = { gente: function () { gente(X); regoleHost(X); if (U.host && X.fatto) X.api.rimanda(); }, regole: function (cambiate) { regoleAmici(X, cambiate); } };
     regoleHost(X);
   }
 
-  // ---- 👥 la fila: chi c'è (dal palco invisibile: le stesse figure, gli stessi stati), chi manca ancora, il «+» per invitare ----
+  // ---- 👥 la fila: chi c'è (dal palco invisibile: le stesse figure, gli stessi stati), chi manca ancora, il «+» che aggiunge un Bot ----
   function gente(X) {
     var U = X.U, gio = (U.o && U.o.giocatori) || [], ordine = [], tieni = {}, n = 0, pr = 0, amici = 0;
     var figure = {}; Object.keys(U.figure || {}).forEach(function (k) { var f = U.figure[k]; if (f && f.p && !f.nodo.classList.contains("va")) figure[k] = f; });
@@ -85,7 +94,7 @@
     lista.forEach(function (f) {
       var p = f.p, k = "p:" + f.k; tieni[k] = 1; n++;
       if (!p.host && !p.bot) { amici++; if (f.nodo.classList.contains("pronto")) pr++; }
-      var sig = JSON.stringify(f.cfg || null) + "|" + p.nome + "|" + !!p.tu + "|" + !!p.host + "|" + !!p.bot + "|" + (p.segno || "") + "|" + (p.grado != null ? p.grado : "");
+      var sig = JSON.stringify(f.cfg || null) + "|" + p.nome + "|" + !!p.tu + "|" + !!p.host + "|" + !!p.bot + "|" + (p.segno || "") + "|" + (p.grado != null ? p.grado : "") + "|" + togliBot(X, p);
       var b = X.chiavi[k];
       if (!b) {
         b = X.chiavi[k] = el("button", { class: "sf-g entra", type: "button" });
@@ -99,13 +108,14 @@
         if (p.host) b.appendChild(segno("corona", "sf-cor"));
         if (p.segno) b.appendChild(el("b", { class: "sf-sgn", text: String(p.segno) }));
         b.appendChild(el("b", { class: "sf-ok", "aria-hidden": "true", text: "✓" }));
-        var nm = el("span", { class: "sf-n" });
-        if (p.tu) nm.textContent = "Tu"; else if (X.api.nomeSpezzabile) nm.appendChild(X.api.nomeSpezzabile(p.nome || "…")); else nm.textContent = p.nome || "…";
+        var nm = el("span", { class: "sf-n" }), nomeG = String(p.nome || "…"); if (p.bot) nomeG = nomeG.replace(/^🤖\s*/, "");   // (la Mini Asta lo scrive già nel nome)
+        if (p.tu) nm.textContent = "Tu"; else if (X.api.nomeSpezzabile) nm.appendChild(X.api.nomeSpezzabile(nomeG)); else nm.textContent = nomeG;
         if (p.bot) nm.appendChild(document.createTextNode(" 🤖"));
         b.appendChild(nm);
+        if (togliBot(X, p)) b.appendChild(segno("via", "sf-via"));   // 🤖 (chi ospita) un tocco sul Bot lo toglie
         try { var alS = p.grado != null && cuore.allenatori ? cuore.allenatori.sottoNome(p.grado) : null; if (alS) { alS.classList.add("sf-grado"); b.appendChild(alS); } } catch (e) {}   // 🏆 il gradino degli allenatori
         b.classList.toggle("tu", !!p.tu);
-        b.setAttribute("aria-label", p.tu ? "Tu: tocca per cambiare colore" : (p.nome || "") + (p.host ? ", ospita" : ""));
+        b.setAttribute("aria-label", p.tu ? "Tu: tocca per cambiare colore" : (p.nome || "") + (p.host ? ", ospita" : "") + (togliBot(X, p) ? ", Bot: tocca per toglierlo" : ""));
       }
       b.classList.toggle("pronto", f.nodo.classList.contains("pronto") && !p.host);
       b.classList.toggle("forse", f.nodo.classList.contains("forse"));
@@ -120,12 +130,11 @@
       if (b._sig !== sig) { b._sig = sig; cuore.svuota(b); b.appendChild(disco(cfg, a.nome || a.id, 42)); b.appendChild(el("span", { class: "sf-n", text: (a.forse ? "📶 " : "") + (a.nome || "") + "…" })); }
       ordine.push(b);
     });
-    // il «+»: invita (solo dove c'è «Invita gli amici», mai oltre i posti del gioco)
-    var gO = U.gObj || {}, maxP = gO.postiOnline || gO.giocatoriMax || 99;
-    var conPiu = !!(U.link && !(U.o && U.o.spettatore) && n + (U.attesi || []).length < maxP);
-    if (conPiu) {
+    // il «+»: aggiunge un Bot (solo chi ospita, solo nei giochi coi Bot in saletta, mai oltre i posti: lo dice il gioco con o.bot)
+    var B = U.host && U.o && U.o.bot;
+    if (B && B.piu && !B.pieno) {
       tieni.piu = 1;
-      if (!X.chiavi.piu) X.chiavi.piu = el("button", { class: "sf-piu", type: "button", "aria-label": "Invita gli amici", onclick: function () { if (U.link && !U.link.disabled) U.link.click(); } }, [ el("span", { class: "sf-piu-c", text: "+" }), el("span", { class: "sf-n", text: "Invita" }) ]);
+      if (!X.chiavi.piu) X.chiavi.piu = el("button", { class: "sf-piu", type: "button", "aria-label": "Aggiungi un Bot", onclick: function () { var b2 = U.o && U.o.bot; if (b2 && b2.piu && !b2.pieno) b2.piu(); } }, [ el("span", { class: "sf-piu-c" }, [ segno("piu") ]), el("span", { class: "sf-n", text: "Bot" }) ]);
       ordine.push(X.chiavi.piu);
     }
     // via chi è uscito: sfuma (solo opacità e transform), poi si toglie
@@ -143,6 +152,7 @@
     var dx = (U.attesi || []).length ? (U.conta ? U.conta.textContent : "") : (amici > 0 && U.gid !== "__sala" ? "pronti " + pr + " su " + amici : "");
     if (X.destra.textContent !== dx) X.destra.textContent = dx;
     X.U.s.classList.toggle("sf-due-file", ordine.length > 6);
+    record(X); X.nFila = ordine.length; posto(X);
     // la scritta d'attesa (chi entra): lo stato del titolo finché non sono dentro, poi «Aspettiamo che Paky cominci»
     if (X.attesa) {
       var fuori = U.statoTit && U.statoTit !== "dentro" && U.titolo, t1 = fuori ? U.titolo.textContent : "Sei dentro!";
@@ -150,12 +160,42 @@
       if (X.attesa._t !== t1 + "|" + t2) { X.attesa._t = t1 + "|" + t2; cuore.svuota(X.attesa); X.attesa.appendChild(el("b", { text: t1 })); if (t2) X.attesa.appendChild(document.createTextNode(" " + t2)); }
     }
   }
+  function togliBot(X, p) { var B = X.U.host && X.U.o && X.U.o.bot; return !!(p && p.bot && B && B.via); }
+  // 🏅 il record, piccolo sulla riga di «Chi gioca»: «Record tuo: 42», «Record di Giulia: 41,5» (se non ci sta: solo «Giulia 41,5»)
+  function record(X) {
+    var r = X.U.o && X.U.o.record, si = !!(r && r.punti != null), k = si ? r.nome + "|" + !!r.tu + "|" + r.punti : "";
+    if (X.rec.hidden === si) X.rec.hidden = !si;
+    if (!si || (X.rec._k === k && X.rec._d === X.destra.textContent)) return;
+    X.rec._k = k; X.rec._d = X.destra.textContent;
+    if (!X.rec.firstChild) { X.recT = el("span"); X.rec.appendChild(segno("medaglia")); X.rec.appendChild(X.recT); }
+    X.rec.setAttribute("aria-label", (r.tu ? "Hai tu il record: " : r.nome + " ha il record: ") + r.punti);
+    X.recT.textContent = (r.tu ? "Record tuo: " : "Record di " + r.nome + ": ") + r.punti;
+    if (X.rec.scrollWidth > X.rec.clientWidth || X.recT.scrollWidth > X.recT.clientWidth) X.recT.textContent = (r.tu ? "Tu " : r.nome + " ") + r.punti;
+  }
+  // la nota («Aspettiamo gli amici: per ora ci sei solo tu.») accanto ai gettoni quando nella fila c'è posto, se no sotto
+  function posto(X) {
+    var F = X.fila, n = X.nFila || 0, W = F.clientWidth; if (!W) return;
+    // (uno solo di troppo per una riga: ci si stringe un po' invece di aprire una fila nuova per un gettone solo; mai sotto i 45 px)
+    var col = Math.max(1, Math.floor((W + 2) / 54)), stretta = n === col + 1 && W / n >= 45;
+    F.classList.toggle("stretta", stretta); F.style.gridTemplateColumns = stretta ? "repeat(" + n + ", minmax(0, 1fr))" : "";
+    var N = X.U.nota; if (!N) return;
+    var liberi = col - n;
+    var accanto = !N.hidden && n > 0 && liberi >= 2;
+    if (accanto) {
+      if (N.parentNode !== F || F.lastChild !== N) F.appendChild(N);
+      N.classList.add("accanto"); N.style.gridColumn = (n + 1) + " / -1";
+      if (N.scrollHeight > 56) accanto = false;   // (troppo lunga per stare accanto)
+    }
+    if (!accanto && (N.parentNode === F || !N.parentNode)) X.gente.appendChild(N);
+    if (!accanto) { N.classList.remove("accanto"); N.style.gridColumn = ""; }
+  }
   // il mio gettone: i colori; quello di un altro, per chi ospita (tenendo premuto o toccando): «Fai uscire»
   function toccoGettone(X, b) {
     var t = null;
     b.addEventListener("click", function () {
       var f = b._f; if (!f) return;
       if (f.p && f.p.tu) { X.U.s.classList.toggle("sf-colori-su"); return; }
+      if (togliBot(X, f.p)) { X.U.o.bot.via(f.p.id); return; }
       if (X.api.puoFuori(f)) apriMenu(X, b);
     });
     b.addEventListener("contextmenu", function (e) { e.preventDefault(); });
@@ -211,7 +251,7 @@
   function regoleAmici(X, cambiate) {
     var U = X.U; if (U.host) return;
     var SV = U.rete && U.rete._sv, imp = SV && SV.impR;
-    X.chi.textContent = ""; X.chi.appendChild(document.createTextNode("le sceglie ")); X.chi.appendChild(el("b", { text: nomeHost(U) }));
+    X.chi.textContent = ""; X.chi.appendChild(segno("occhio")); X.chi.appendChild(document.createTextNode("le sceglie ")); X.chi.appendChild(el("b", { text: nomeHost(U) }));
     if (!imp || imp === X.impFatto) { if (!X.boxA && !imp) mostraTesto(X, SV); return; }
     var o; try { o = JSON.parse(imp); } catch (e) { return; }
     if (!o || typeof o !== "object" || !o.n) return;
@@ -222,13 +262,13 @@
     if (X.boxA && X.boxA.querySelectorAll(".pp-riq").length === (o.r || []).length) {
       metti(X.boxA, o, X);
       requestAnimationFrame(function () {
-        [].forEach.call(X.boxA.querySelectorAll(".pp-riq"), function (r) { var k = chiaveRiq(r); if (prima[k] != null && prima[k] !== firmaRiq(r)) { r.classList.remove("sf-acceso"); void r.offsetWidth; r.classList.add("sf-acceso"); } });
+        mostraCambi(X, X.boxA, prima);
       });
       return;
     }
     // le regole del gioco come le disegna lui (le sue di partenza), poi sopra quello che vede chi ospita
-    var box = el("div", {}), ok = true;
-    senzaMemoria(function () { try { cuore.faiRegole(X.g, box, {}, { el: el, modo: "online", giocatori: ((U.o && U.o.giocatori) || []).map(function (p) { return p.nome; }) }); } catch (e) { ok = false; } });
+    var box = el("div", { class: "sf-copia sg-dal-gioco" + (cuore.figure ? cuore.figure.si(X.g) : "") }), ok = true, inSala = !!(U.o && U.o.sala && U.o.sala.codice);
+    senzaMemoria(function () { try { cuore.faiRegole(X.g, box, {}, { el: el, sala: inSala, modo: "online", giocatori: ((U.o && U.o.giocatori) || []).map(function (p) { return p.nome; }) }); } catch (e) { ok = false; } });
     if (!ok) { mostraTesto(X, SV); return; }
     cuore.prepara.regole(box, X.g);
     metti(box, o, X);
@@ -245,17 +285,37 @@
     X.api.extra().forEach(function (n) { if (n.parentNode !== X.box) X.box.appendChild(n); });
     X.regTit.hidden = false;
     if (vecchio) requestAnimationFrame(function () {
-      [].forEach.call(box.querySelectorAll(".pp-riq"), function (r) { var k = chiaveRiq(r); if (prima[k] != null && prima[k] !== firmaRiq(r)) r.classList.add("sf-acceso"); });
+      mostraCambi(X, box, prima);
     });
+  }
+  // il riquadro cambiato si illumina; se era dentro «Altre regole» chiusa si apre (una volta: se l'amico la richiude resta chiusa), e se era fuori
+  // dalla vista ci si arriva scorrendo (non mentre l'amico sta scorrendo lui)
+  function mostraCambi(X, box, prima) {
+    var l = [].filter.call(box.querySelectorAll(".pp-riq"), function (r) { var k = chiaveRiq(r); return prima[k] != null && prima[k] !== firmaRiq(r); });
+    l.forEach(function (r) { r.classList.remove("sf-acceso"); void r.offsetWidth; r.classList.add("sf-acceso"); });
+    var q = l.filter(function (r) { return !r.classList.contains("pp-altre") && !r.hidden; })[0]; if (!q) return;
+    var A = q.closest(".pp-altre");
+    if (A && !A.classList.contains("aperta")) {
+      if (X.apertaIo) return;
+      X.apertaIo = true; box.__ppTocco = true; box.__ppAperta = true; A.classList.add("aperta");
+      var t = A.querySelector(".pp-altre-t"); if (t) t.setAttribute("aria-expanded", "true");
+    }
+    if (Date.now() - (X.scorso || 0) < 4000) return;
+    var R = X.reg.getBoundingClientRect(), b = q.getBoundingClientRect();
+    if (b.top >= R.top - 2 && b.bottom <= R.bottom + 2) return;
+    var y = Math.max(0, X.reg.scrollTop + (b.top - R.top) - 12);
+    try { X.reg.scrollTo({ top: y, behavior: "smooth" }); } catch (e) { X.reg.scrollTop = y; }
   }
   // ---- la «foto» delle regole di chi ospita: per ogni pezzo nell'ordine, se è nascosto, acceso (scelto), premuto, spuntato; le scritte
   //  corte (i numeri, gli anni, «· 1 cambiata»); i valori di tendine e caselle. Chi entra la ricopia sopra le sue: SOLO testo e classi, mai html.
   //  Se le forme non sono uguali (es. il gioco ha ridisegnato un pezzo) si ricopia riquadro per riquadro, solo le scelte e i numeri. ----
-  var SCELTE = ".modo-chip, .cat-chip, [aria-pressed], .stepper .valore, input, select";
+  var SCELTE = ".modo-chip, .cat-chip, [aria-pressed], .valore, input, select";
   function bit(n) {
     return (n.hidden ? 1 : 0) | (n.classList.contains("attiva") ? 2 : 0) | (n.getAttribute("aria-pressed") === "true" ? 4 : 0) |
       (n.checked ? 8 : 0) | (n.disabled ? 16 : 0);
   }
+  // la forma della pagina (che pezzi, in che ordine): si ricopia pezzo per pezzo solo se è la stessa (stesso numero non basta: i disegni delle emoji)
+  function forma(tutti) { var h = 7; for (var i = 0; i < tutti.length; i++) { var n = tutti[i], c = n.tagName.length * 31 + n.tagName.charCodeAt(0) + n.childElementCount * 7 + (n.classList.contains("emo") ? 3 : 0); h = (h * 33 + c) % 1000000007; } return h; }
   function foto(box) {
     if (!box || !box.querySelector(".pp-riq")) return null;
     var tutti = box.querySelectorAll("*"), f = "", t = {}, v = {};
@@ -268,7 +328,7 @@
     var riq = [].map.call(box.querySelectorAll(".pp-riq"), function (r) {
       return { h: r.hidden ? 1 : 0, c: [].map.call(r.querySelectorAll(SCELTE), function (n) { return bit(n).toString(32) + (n.classList.contains("valore") ? "=" + n.textContent : (n.tagName === "INPUT" || n.tagName === "SELECT") && n.type !== "checkbox" ? "=" + n.value : ""); }) };
     });
-    return { n: tutti.length, f: f, t: t, v: v, r: riq };
+    return { n: tutti.length, h: forma(tutti), f: f, t: t, v: v, r: riq };
   }
   function bitMetti(n, b) {
     n.hidden = !!(b & 1);
@@ -280,27 +340,30 @@
   // prima si «premono» nella copia le stesse scelte di chi ospita (il gioco ridisegna da solo quello che ne dipende, es. le carte della
   // stagione), senza toccare la memoria del telefono; poi si ricopia sopra quello che resta diverso
   function premi(box, o, X) {
-    var clic = 0;
+    var clic = 0, provati = {};
+    // (una scelta che toccata non cambia, es. «Una volta» già accesa: si passa oltre, mai all'infinito)
+    function puo(i, j) { var k = i + "." + j; provati[k] = (provati[k] || 0) + 1; return provati[k] <= 2; }
     senzaMemoria(function () {
       X.premo = true;
       try {
-        for (var giro = 0; giro < 40 && clic < 40; giro++) {
+        for (var giro = 0; giro < 60 && clic < 60; giro++) {
           var R = box.querySelectorAll(".pp-riq"), fatto = false;
           for (var i = 0; i < R.length && !fatto; i++) {
             var q = (o.r || [])[i]; if (!q) continue;
             var S = R[i].querySelectorAll(SCELTE); if (S.length !== (q.c || []).length) continue;
-            for (var j = 0; j < S.length && !fatto; j++) {
-              var n = S[j], s = String(q.c[j]), k = s.indexOf("="), b = parseInt(k >= 0 ? s.slice(0, k) : s, 32) || 0, val = k >= 0 ? s.slice(k + 1) : null;
+            // prima quello che va ACCESO (nelle scelte «una sola» spegne da solo l'altro), poi quello che va spento
+            for (var jj = 0; jj < S.length * 2 && !fatto; jj++) {
+              var j = jj % S.length, n = S[j], s = String(q.c[j]), k = s.indexOf("="), b = parseInt(k >= 0 ? s.slice(0, k) : s, 32) || 0, val = k >= 0 ? s.slice(k + 1) : null;
               if (n.classList.contains("valore")) {
                 var a = parseFloat(String(n.textContent).replace(",", ".")), t = parseFloat(String(val).replace(",", "."));
                 var st = n.closest(".stepper"), bb = st ? st.querySelectorAll("button") : [];
-                if (!isNaN(a) && !isNaN(t) && a !== t && bb.length >= 2) { var tasto = t < a ? bb[0] : bb[bb.length - 1]; if (!tasto.disabled) { tasto.click(); clic++; fatto = true; } }
+                if (!isNaN(a) && !isNaN(t) && a !== t && bb.length >= 2) { var tasto = t < a ? bb[0] : bb[bb.length - 1]; if (!tasto.disabled && (puo(i, j) || clic < 30)) { tasto.click(); clic++; fatto = true; } }
               } else if (n.tagName === "SELECT" || (n.tagName === "INPUT" && n.type !== "checkbox" && n.type !== "radio")) {
-                if (val != null && n.value !== val) { n.value = val; n.dispatchEvent(new Event("input", { bubbles: true })); n.dispatchEvent(new Event("change", { bubbles: true })); clic++; fatto = true; }
+                if (val != null && n.value !== val && puo(i, j)) { n.value = val; n.dispatchEvent(new Event("input", { bubbles: true })); n.dispatchEvent(new Event("change", { bubbles: true })); clic++; fatto = true; }
               } else if (n.tagName === "INPUT") {
-                if (n.checked !== !!(b & 8)) { n.click(); clic++; fatto = true; }
+                if (n.checked !== !!(b & 8) && puo(i, j)) { n.click(); clic++; fatto = true; }
               } else if ((n.classList.contains("modo-chip") || n.classList.contains("cat-chip")) && n.classList.contains("attiva") !== !!(b & 2) && !n.disabled && !(b & 1)) {
-                if (n.classList.contains("cat-chip") || (b & 2)) { n.click(); clic++; fatto = true; }
+                if (((b & 2) || (jj >= S.length && n.classList.contains("cat-chip"))) && puo(i, j)) { n.click(); clic++; fatto = true; }
               }
             }
           }
@@ -313,7 +376,7 @@
   function metti(box, o, X) {
     if (X) premi(box, o, X);
     var tutti = box.querySelectorAll("*");
-    if (tutti.length === o.n && typeof o.f === "string" && o.f.length === o.n) {
+    if (tutti.length === o.n && o.h === forma(tutti) && typeof o.f === "string" && o.f.length === o.n) {
       for (var i = 0; i < tutti.length; i++) {
         var n = tutti[i];
         if (n.classList.contains("pp-altre") || n.classList.contains("pp-altre-c")) { n.hidden = !!(parseInt(o.f.charAt(i), 32) & 1); continue; }   // (aperte o chiuse le decide chi guarda)
@@ -361,13 +424,30 @@
       ".schermata.sl-fila .sl-invito .sl-link{ min-height:44px; padding:8px 14px; font-size:.95rem; }",
       // la fila
       ".oro .sf-gente{ position:relative; flex:none; margin:2px 0 4px; }",
-      ".oro .sf-gente > .etichetta{ display:flex; align-items:baseline; gap:6px; margin:0 0 7px; padding:0 2px; font-size:.66rem; letter-spacing:.14em; line-height:1.25; }",
+      ".oro .sf-gente > .etichetta{ display:flex; align-items:center; gap:6px; margin:0 0 7px; padding:0 2px; font-size:.66rem; letter-spacing:.14em; line-height:1.25; }",
       ".oro .sf-gente .sf-quanti{ color:var(--o-testo); }",
       ".oro .sf-gente .sf-destra{ margin-left:auto; letter-spacing:.04em; text-transform:none; font-size:.74rem; font-weight:600; color:var(--o-tenue); }",
       ".oro .sf-gente .sl-guardano{ position:static; margin:0 0 0 6px; letter-spacing:.04em; text-transform:none; font-size:.74rem; }",
+      ".oro .sf-gente .sf-rec{ display:flex; align-items:center; gap:4px; min-width:0; flex:0 1 auto; margin-left:auto; white-space:nowrap; overflow:hidden; letter-spacing:0; text-transform:none; font-size:.76rem; font-weight:700; color:var(--o-oro-testo); }",
+      ".oro .sf-gente .sf-rec[hidden]{ display:none; }",
+      ".oro .sf-gente .sf-rec > span:last-child{ min-width:0; overflow:hidden; text-overflow:ellipsis; }",
+      ".oro .sf-gente .sf-rec .sf-segno{ width:14px; height:14px; }",
+      ".oro .sf-gente .sf-destra:empty{ display:none; }",
+      ".oro .sf-gente .sf-rec:not([hidden]) ~ .sf-destra:not(:empty){ margin-left:8px; }",
+      ".oro .sf-gente .sf-quanti, .oro .sf-gente .sf-destra, .oro .sf-gente > .etichetta > span:first-child{ flex:none; white-space:nowrap; }",
       ".oro .sf-gente .sl-nota{ margin:6px 2px 0; position:static; text-align:left; }",
+      ".oro .sf-fila .sl-nota.accanto{ margin:0 0 0 6px; padding:0; height:44px; display:flex; align-items:center; font-size:.82rem; line-height:1.25; }",
+      // «🔎 Trova la partita» (Mini Asta, in 2 o 3): una riga sola, la spiegazione accanto
+      ".schermata.sl-fila .as-sal-trova{ flex-direction:row !important; align-items:center; gap:10px !important; margin:2px 0 !important; }",
+      ".schermata.sl-fila .as-sal-trova .btn{ width:auto; flex:0 0 auto; min-height:42px; padding:6px 14px; font-size:.95rem; }",
+      ".schermata.sl-fila .as-sal-trova small{ flex:1 1 0; min-width:0; text-align:left !important; line-height:1.25; }",
+      // (le righe del gioco che ripetono le regole scritte qui sotto)
+      ".schermata.sl-fila .sl-doppione, .schermata.sl-fila .sl-extra:not(:has(> :not(.sl-doppione))){ display:none !important; }",
       ".sf-fila{ display:grid; grid-template-columns:repeat(auto-fill, 52px); justify-content:space-between; gap:4px 2px; }",
       ".oro .sf-g, .oro .sf-piu{ position:relative; width:52px; display:flex; flex-direction:column; align-items:center; gap:3px; padding:2px 0 0; background:none; border:0; font:inherit; color:var(--o-testo); cursor:pointer; -webkit-tap-highlight-color:transparent; transition:opacity .25s, transform .25s; }",
+      ".sf-fila.stretta{ gap:4px 0; }",
+      ".oro .sf-fila.stretta .sf-g, .oro .sf-fila.stretta .sf-piu{ width:100%; }",
+      ".oro .sf-fila.stretta .sf-g .sf-n{ max-width:100%; }",
       ".sf-g .pp-disco{ width:42px; height:42px; transition:opacity .25s, filter .25s; }",
       ".oro .sf-g .sf-n, .oro .sf-piu .sf-n{ max-width:54px; font-size:.66rem; font-weight:700; line-height:1.1; letter-spacing:-.03em; text-align:center; overflow-wrap:normal; word-break:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; padding-bottom:3px; margin-bottom:-3px; color:var(--o-testo); }",   // (i 3 px in fondo: la coda di «y», «g» e «p» non si taglia, niente si sposta)
       ".oro .sf-g.tu .sf-n{ color:var(--o-oro-testo); }",
@@ -383,7 +463,9 @@
       ".sf-g.entra, .sf-piu.entra{ animation:sf-entra .35s ease-out both; }",
       "@keyframes sf-entra{ from{ opacity:0; transform:translateY(6px) scale(.85); } }",
       ".sf-g.esce{ opacity:0; transform:scale(.8); }",
-      ".oro .sf-piu-c{ width:42px; height:42px; display:flex; align-items:center; justify-content:center; border-radius:50%; font-size:1.6rem; font-weight:300; line-height:1; color:var(--o-oro-testo); border:1.5px dashed rgba(255,79,134,.7); background:rgba(255,79,134,.08); }",
+      ".oro .sf-g .sf-via{ position:absolute; top:-1px; right:3px; width:17px; height:17px; padding:3px; border-radius:50%; background:var(--o-carta-piena); color:var(--o-testo); box-shadow:0 0 0 1.5px rgba(255,255,255,.28); }",
+      ".sf-g .sf-via svg{ stroke-width:3; }",
+      ".oro .sf-piu-c{ width:40px; height:40px; margin:1px; display:flex; align-items:center; justify-content:center; border-radius:50%; box-sizing:border-box; font-size:1.25rem; line-height:0; color:var(--o-oro-testo); border:1.5px dashed rgba(255,79,134,.7); background:rgba(255,79,134,.08); }",
       ".oro .sf-piu .sf-n{ color:var(--o-tenue); }",
       ".oro .sf-menu{ position:absolute; z-index:5; width:220px; display:flex; gap:6px; padding:6px; border-radius:14px; background:var(--o-carta-piena); border:1px solid rgba(255,255,255,.12); box-shadow:0 12px 30px rgba(0,0,0,.55); }",
       ".oro .sf-menu .sl-menu-fuori{ flex:1; }",
@@ -395,10 +477,15 @@
       ".sf-reg::-webkit-scrollbar{ display:none; }",
       ".oro .sf-reg-tit{ display:flex; align-items:center; gap:6px; margin:4px 0 7px; padding:0 2px; font-size:.66rem; letter-spacing:.14em; line-height:1.25; font-weight:800; text-transform:uppercase; color:var(--o-tenue); }",
       ".oro .sf-reg-tit .sf-chi{ margin-left:auto; letter-spacing:.02em; text-transform:none; font-size:.74rem; font-weight:600; }",
+      ".oro .sf-reg-tit .sf-chi .sf-segno{ width:15px; height:15px; margin-right:5px; vertical-align:-3px; }",
       ".oro .sf-reg-tit .sf-chi b{ color:var(--o-testo); }",
       ".oro .sf-sola .pp-riq{ pointer-events:none; }",
       ".oro .sf-sola .pp-altre-t, .oro .sf-sola details > summary{ pointer-events:auto; }",
-      ".oro .sf-sola .pp-riq .modo-chip:not(.attiva), .oro .sf-sola .pp-riq .cat-chip:not(.attiva){ opacity:.38; }",
+      // (solo da guardare: quello scelto è una targhetta piena e ferma, il resto scritte spente senza bordo; niente tasti né caselle da scrivere)
+      ".oro .sf-copia .pp-riq .modo-chip, .oro .sf-copia .pp-riq .cat-chip{ box-shadow:none !important; cursor:default; }",
+      ".oro .sf-copia .pp-riq .modo-chip:not(.attiva), .oro .sf-copia .pp-riq .cat-chip:not(.attiva){ opacity:.42; background:transparent !important; border-color:transparent !important; }",
+      ".oro .sf-copia .pp-riq .modo-chip.attiva, .oro .sf-copia .pp-riq .cat-chip.attiva{ border-color:transparent !important; background:rgba(255,79,134,.2) !important; }",
+      ".sf-copia .im-tema-f, .sf-copia .im-tema-b .ci, .sf-copia .link-avviso, .sf-copia input[type=range], .sf-copia .tl-vinci-tt, .sf-copia textarea, .sf-copia input[type=text], .sf-copia button:not(.modo-chip):not(.cat-chip):not(.pp-altre-t):not([aria-pressed]):not(.stepper button){ display:none !important; }",
       ".oro .sf-sola .stepper button, .oro .sf-sola .pp-tutte{ visibility:hidden; }",
       ".oro .sf-sola select, .oro .sf-sola input{ pointer-events:none; }",
       ".oro .sf-testo{ font-size:.92rem; line-height:1.35; color:var(--o-testo); }",

@@ -2037,7 +2037,7 @@
     t.lobby({ host: cb.sonoHost, codice: vm.codice, pronta: vm.pronta, min: MIN_ON,
       vuoti: Math.max(0, MIN_ON - vm.players.length),
       giocatori: vm.players.map(function (p, i) { return { id: p.id, nome: p.nome, omino: p.omino || null, host: i === 0, tu: p.id === cb.myId }; }),
-      extra: [t.el("p", { class: "modulo-nota bc-lobby", text: testoLobby(vm) + " Ognuno scrive e vota dal suo telefono, tutti insieme." })],
+      extra: [t.el("p", { class: "modulo-nota bc-lobby sl-doppione", text: testoLobby(vm) + " Ognuno scrive e vota dal suo telefono, tutti insieme." })],
       // nella Sala: chi non è stato scelto guarda soltanto
       spettatore: !cb.sonoHost && (vm.guarda || []).indexOf(cb.myId) >= 0 ? "👀 Questa volta guardi" : null,
       attesa: "Aspetta che l'host cominci!", onComincia: cb.onComincia, onEsci: cb.onEsci });

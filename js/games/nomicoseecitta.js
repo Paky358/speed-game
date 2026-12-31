@@ -1777,7 +1777,10 @@
   function lobbyN(t, vm, cb) {
     var el = t.el, cc = el("div", { class: "nc-cats nc-cats-lobby" });
     (vm.cats || []).forEach(function (c) { cc.appendChild(el("span", { text: c.emoji + " " + c.testo })); });
-    var info = el("div", {}, [ el("div", { class: "etichetta", text: "Categorie" + (vm.difficili ? " · anche U e Z" : "") + (vm.stopAcceso ? " · ✋ STOP" : "") }), cc ]);
+    // (coi gettoni piccoli le categorie sono già nelle regole qui sotto; agli amici si scrivono ancora se ce n'è una inventata da chi ospita)
+    var perso = catPerso().map(function (c) { return c.testo; }), note = tutteCat().map(function (c) { return c.testo; }).filter(function (x) { return perso.indexOf(x) < 0; });
+    var tutteNote = (vm.cats || []).every(function (c) { return note.indexOf(c.testo) >= 0; });
+    var info = el("div", { class: cb.sonoHost || tutteNote ? "sl-doppione" : "" }, [ el("div", { class: "etichetta", text: "Categorie" + (vm.difficili ? " · anche U e Z" : "") + (vm.stopAcceso ? " · ✋ STOP" : "") }), cc ]);
     var extra = [info];
     // ("Sto entrando…" lo scrive già la saletta: qui solo la stanza piena)
     var guardo = !cb.sonoHost && (vm.guarda || []).indexOf(cb.myId) >= 0;   // nella Sala: non sono stato scelto, guardo
