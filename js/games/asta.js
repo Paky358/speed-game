@@ -8988,7 +8988,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         var sM = (semeD >> 4) % 2 ? 1 : -1, xM = chT.x, tm = chT.t, dxM = xM >= 0.5 ? 1 : -1; sc.murata = tm; sc.palla.push([tm, chT.x, chT.y, chT.z]);
         fermoFinoAlTiro(); muovi(por, td, 0.5, 0.935); posa(por, td, { piega: 0.6 }); posa(por, tm + 0.1, { piega: 0.3 }); posa(por, tm + 0.18, {});
         if (chT.testa || ((semeD >> 15) % 5 < 2 && chT.D < 27)) {
-          sc.palla.push([tm + 0.09, xM + (0.5 + dxM * 0.2 - xM) * 0.5, chT.y + (1 - chT.y) * 0.5, 3.4], [tm + 0.19, 0.5 + dxM * 0.2, 1.0, 0.9], [tm + 0.25, 0.5 + dxM * 0.22, 1.03, 0]);
+          sc.palla.push([tm + 0.09, xM + (0.5 + dxM * 0.2 - xM) * 0.5, chT.y + (1 - chT.y) * 0.5, 3.4, 2], [tm + 0.19, 0.5 + dxM * 0.2, 1.0, 0.9], [tm + 0.25, 0.5 + dxM * 0.22, 1.03, 0]);
           sc.titOcc = "🚩 DEVIATA IN ANGOLO!"; scritta(tm + 0.05, "IN ANGOLO!", "#ffffff");
         } else {
           var rx = sM * (0.05 + (semeD % 7) * 0.008), ry = -(0.05 + ((semeD >> 3) % 5) * 0.012);
