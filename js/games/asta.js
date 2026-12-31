@@ -2471,9 +2471,9 @@
   }
   // 🎙 LA TELECRONACA DI PROVA (31 dic 2026, il proprietario: «sarebbe bellissimo se ai gol facciamo fare la voce per ogni calciatore in modo che sembri più una
   // telecronaca vera, però è solo un'idea»; poi «facciamo la prova su 5 calciatori»). Un urlo (sei diversi, dal seme) e il nome di chi ha segnato. Parte SOLO a gol
-  // convalidato e già scritto, mai prima del tiro. VOCE_GOL: "nessuno" · "proprietario" = la sente solo IL PAPPONE · "tutti". Per le prove: window.__VOCE_GOL
+  // convalidato e già scritto, mai prima del tiro. VOCE_GOL: "nessuno" · "proprietario" = la sente solo IL PAPPONE · "tutti". Per le prove: window.__VOCE_GOL, window.__VOCE_DI
   var VOCE_GOL = "proprietario", VOCE_ORA = false, VOCE_DI = { "Thuram (Inter)": "thuram", "Malen (Roma)": "malen", "Krstovic (Atalanta)": "krstovic", "Pulisic (Milan)": "pulisic", "Hojlund (Napoli)": "hojlund" }, VOCE_URLI = 6;
-  function voceGolPer(t) { if (window.__VOCE_GOL != null) return !!window.__VOCE_GOL; return VOCE_GOL === "tutti" || (VOCE_GOL === "proprietario" && proprietario(t)); }
+  function voceGolPer(t) { if (window.__VOCE_DI) VOCE_DI = window.__VOCE_DI; if (window.__VOCE_GOL != null) return !!window.__VOCE_GOL; return VOCE_GOL === "tutti" || (VOCE_GOL === "proprietario" && proprietario(t)); }
   function voceUrlo(seme) { return "urlo" + (1 + Math.abs(seme >> 3) % VOCE_URLI); }
   function caricaVoci(lista) {   // (si scaricano solo i nomi e gli urli dei gol di questa giornata)
     if (!VOCE_ORA || !window.fetch) return; var c = ctx(); if (!c) return;
