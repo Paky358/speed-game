@@ -9206,9 +9206,9 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
           att("A", null, [[0, 0.48, -0.62], [0.08, 0.47, -0.6], [0.56, 0.45, -0.3]], [[0, { salto: 0.35 }], [0.05, {}]]);   // (la respinta di testa, nella nostra area)
           att("D", null, [[0, 0.53, -0.66], [0.56, 0.52, -0.1]]); att("D", null, [[0, 0.4, -0.7], [0.56, 0.42, -0.2]]);   // (quelli che erano saliti per l'angolo: tornano di corsa, troppo tardi)
           calcia(att("A", et.passa, [[0, 0.4, -0.25], [0.1, 0.38, -0.15], [0.14, 0.385, -0.12], [0.56, 0.42, 0.1]]), 0.14);
-          tira = att("A", et.tira, [[0, 0.66, 0.12], [0.14, 0.66, 0.2], [0.42, 0.6, 0.62], [0.56, 0.55, 0.8]]);
+          tira = att("A", et.tira, [[0, 0.66, 0.12], [0.14, 0.66, 0.2], [0.42, 0.6, 0.62], [0.56, 0.55, 0.8], [0.57, 0.549, 0.806]]);
           palla([[0, 0.48, -0.62, 2.0], [0.1, 0.38, -0.15, 0], [0.14, 0.385, -0.12, 0], [0.28, 0.52, 0.25, 9], [0.42, 0.6, 0.625, 0], [0.56, 0.55, 0.805, 0]]);
-          att("D", null, [[0, 0.56, 0.18], [0.56, 0.56, 0.72]]); att("D", null, [[0, 0.44, 0.1], [0.56, 0.5, 0.7]]);
+          att("D", null, [[0, 0.56, 0.18], [0.56, 0.56, 0.72], [0.57, 0.56, 0.728]]); att("D", null, [[0, 0.44, 0.1], [0.56, 0.5, 0.7], [0.57, 0.501, 0.708]]);
           if (sc.dPalo) {   // (il difensore che poi va sul palo: quando parte l'azione è ancora in linea con la difesa, lontano, e arretra di corsa: mai accanto al portiere col pallone lontano. Uguale per ogni esito)
             var sQ2 = sc.dPalo.s || 1; sc.dPalo.pts = []; sc.dPalo.pose = []; sc.dPalo.fisso = true;
             [[0, 0.5 + sQ2 * 0.2, 0.55], [0.26, 0.5 + sQ2 * 0.19, 0.7], [0.55, 0.5 + sQ2 * 0.17, 0.86], [0.62, 0.5 + sQ2 * 0.165, 0.9]].forEach(function (q) { muovi(sc.dPalo, q[0], q[1], q[2]); });
@@ -9217,11 +9217,11 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
           if (esito === "gol") sc.fraseGol = frase(["Dall'angolo degli altri al gol in un attimo!", "Contropiede micidiale dopo l'angolo!", "L'angolo è loro, il gol è suo!"], op.seme || 7);
         } else {
           calcia(att("A", et.passa, [[0, 0.35, 0.08], [0.12, 0.36, 0.12]]), 0.12);
-          tira = att("A", et.tira, [[0, 0.64, 0.16], [0.42, 0.6, 0.62], [0.56, 0.55, 0.8]]);
+          tira = att("A", et.tira, [[0, 0.64, 0.16], [0.42, 0.6, 0.62], [0.56, 0.55, 0.8], [0.57, 0.549, 0.806]]);
           palla([[0, 0.35, 0.09, 0], [0.12, 0.36, 0.125, 0], [0.27, 0.5, 0.4, 8], [0.42, 0.6, 0.625, 0], [0.56, 0.55, 0.805, 0]]);
-          att("D", null, [[0, 0.56, 0.3], [0.56, 0.56, 0.72]]); att("D", null, [[0, 0.44, 0.36], [0.56, 0.5, 0.7]]);
+          att("D", null, [[0, 0.56, 0.3], [0.56, 0.56, 0.72], [0.57, 0.56, 0.727]]); att("D", null, [[0, 0.44, 0.36], [0.56, 0.5, 0.7], [0.57, 0.501, 0.706]]);   // (🙈 l'ultimo punto, uguale in ogni esito: la curva guarda il punto dopo)
         }
-        if (((Math.abs(op.seme || 7) >> 5) % 2) === 0) { att("A", null, [[0, 0.24, kv === "dopoangolo" ? -0.05 : 0.14], [0.56, 0.31, 0.72]]); att("D", null, [[0, 0.32, kv === "dopoangolo" ? -0.2 : 0.24], [0.56, 0.37, 0.66]]); }   // (n. 40: tre contro due, dal seme: un altro che accompagna e un altro che rincorre)
+        if (((Math.abs(op.seme || 7) >> 5) % 2) === 0) { att("A", null, [[0, 0.24, kv === "dopoangolo" ? -0.05 : 0.14], [0.56, 0.31, 0.72], [0.57, 0.311, 0.73]]); att("D", null, [[0, 0.32, kv === "dopoangolo" ? -0.2 : 0.24], [0.56, 0.37, 0.66], [0.57, 0.371, 0.6675]]); }   // (n. 40: tre contro due, dal seme: un altro che accompagna e un altro che rincorre)
         if (rnd() < 0.5 && fin !== "dev") {   // il portiere esce (2 nov 2026: una volta su due, qualunque cosa succeda; prima usciva solo nei gol)
           if (op.lento) rallenta(0.57, 0.8);   // (come il tiro senza uscita)
           uscitaPor();
