@@ -3397,6 +3397,8 @@
     if (sc.rete != null) return p > sc.rete + 0.03 ? { A: "f", D: "s" } : null;
     return /^(occ|rig)$/.test(sc.tipo) && sc.dunque != null && p > sc.dunque + 0.05 ? { A: "s", D: sc.paf != null ? "f" : "" } : null;
   }
+  function guastoCampo(e) { var S = window.SGAstaAspetto; if (S) { S.erroriCampo = (S.erroriCampo || 0) + 1; if (S.erroriCampo > 20) return; } try { console.error("campo: " + (e && e.stack || e)); } catch (x) {} }
+  function senzaFermarsi(f) { try { f(); } catch (e) { guastoCampo(e); } }   // 🛟 (le scene di contorno della giornata: se una va storta, la partita va avanti lo stesso)
   function luciOn() { return LUCE && !!calcNuovi(); }
   function calcNuovi() { return CAMPO_NUOVO && GRAF2.on && window.SGCalciatoriC || null; }
   // ⏱️ IL PIANO DOPO L'ASTA: tutto quello che si vede (le rose che si scoprono, la giornata, le pagelle) ha un'ora precisa, scritta
@@ -8243,13 +8245,13 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         if (window.SG_PROVA_LATO) try { window.SG_PROVA_LATO({ p: x.p, c: P.c, f: P.f, gk: R.gk, m: e.m, t: e.t, A: q.sc.sqN && q.sc.sqN.A, verso: q.sc.verso }); } catch (er) {}   // (solo le prove nel browser)
         R.az.giocaPiano(q.sc, dq, R, q.dunque || function () {}, function () { esegui(i + 1); }); return;
       }
-      if (q.varFg && !inRitardo(R) && R.az.fotoVar) R.az.fotoVar(sc);
-      if (q.fai) q.fai();
+      if (q.varFg && !inRitardo(R) && R.az.fotoVar) senzaFermarsi(function () { R.az.fotoVar(sc); });
+      if (q.fai) senzaFermarsi(q.fai);
       if (q.stacco) {   // 📺 (chi è rimasto indietro e recupera salta lo stacco, come le altre scene)
         var stV = !inRitardo(R) && !!R.az.stacco; if (window.SG_PROVA_STACCO) try { window.SG_PROVA_STACCO({ casa: P.c, m: e.m, ms: q.ms * vv, visto: stV }); } catch (er) {}   // (solo le prove: pg1)
-        if (stV) R.az.stacco(sc, R, q.ms * vv);
+        if (stV) senzaFermarsi(function () { R.az.stacco(sc, R, q.ms * vv); });
       }
-      if (q.avviso) { if (q.fermo) { if (t === "rig" && !inRitardo(R) && R.az.sfuma) R.az.sfuma(); /* 🌫️ (il rigore: dal fallo al dischetto, e ogni volta che il VAR fa rivedere) */ R.az.fermo(q.fermo, q.fermoP); /* 🗣️ (anche la scena ferma a metà: le teste pronte prima che compaia) */ } avvisoCampo(R, pos, q.avviso, q.mg, q.sq); if (!inRitardo(R)) FX.tic(0.3); if ((R.zona || R.brusio) && (t === "rig" || v === "punizione")) { R.zitto = true; if (!inRitardo(R)) follaVolume(0.0001, true); } }   // (🤫 lo stadio zitto prima di ogni rigore e punizione)
+      if (q.avviso) { if (q.fermo) senzaFermarsi(function () { if (t === "rig" && !inRitardo(R) && R.az.sfuma) R.az.sfuma(); /* 🌫️ (il rigore: dal fallo al dischetto, e ogni volta che il VAR fa rivedere) */ R.az.fermo(q.fermo, q.fermoP); /* 🗣️ (anche la scena ferma a metà: le teste pronte prima che compaia) */ }); avvisoCampo(R, pos, q.avviso, q.mg, q.sq); if (!inRitardo(R)) FX.tic(0.3); if ((R.zona || R.brusio) && (t === "rig" || v === "punizione")) { R.zitto = true; if (!inRitardo(R)) follaVolume(0.0001, true); } }   // (🤫 lo stadio zitto prima di ogni rigore e punizione)
       if (gufo && q.gufoApri != null) R.dopo(q.gufoApri * vv, function () { gufoApri(R, gufo); });
       if (gufo && q.gufoEsito) R.dopo(300 * vv, function () { gufoEsito(R, gufo); });
       R.dopo(q.ms * vv, function () { if (!vivoRivela(R)) return; if (q.avviso && !q.resta) viaAvviso(R); esegui(i + 1); });
@@ -13735,7 +13737,12 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       var k0 = Math.floor(x), f = x - k0, a = S.off[k0], b = S.off[Math.min(SEP_N, k0 + 1)];
       return a.map(function (v, i) { return v + ((b[i] || 0) - v) * f; });
     }
+    // 🛟 (31 dic 2026, il proprietario in partita: «ogni volta che c'è il fuorigioco sul mio telefono si blocca») un disegno che va storto non deve MAI fermare la
+    // giornata: si salta quel fotogramma e si va avanti. Le prove lo vedono lo stesso: SGAstaAspetto.erroriCampo (devono essere zero) e la console
     function disegna(sc, p) {
+      try { return disegnaVero(sc, p); } catch (e) { for (var i = 0; i < 24; i++) ctx.restore(); ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over"; guastoCampo(e); }
+    }
+    function disegnaVero(sc, p) {
       var w = A.w, h = A.h, d = A.d; if (!w) return;
       if (sc) NOTTE_ORA = !!sc.notte;   // 🌙 (la sera è della partita: sc.notte)
       var ntA = sc ? (sc.notte ? "1" : "0") : "-"; if (cv.__nt !== ntA) { cv.__nt = ntA; cv.setAttribute("data-notte", ntA); }   // (per le prove)
@@ -13935,7 +13942,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       if (sc.segnaVar && A.doveVar) {   // 📺 la scritta del VAR (sopra i nomi, mai tagliata dal bordo)
         var lv = fs * 10.4, vx = Math.max(lv / 2 + 4, Math.min(w - lv / 2 - 4, A.doveVar[0])), vy = Math.min(h - 6, A.doveVar[1] + fs * 1.8);
         // 📺 (21 dic 2026) non copre nessuno: tra i posti lungo la linea (e ai bordi) quello con meno calciatori sotto
-        var omi = figure.map(function (f) { var q = vS([f.x, f.y], f.x, f.y), t = vS(f.alto, f.x, f.y); return { x0: q[0] - 9, x1: q[0] + 9, y0: t[1] - 2, y1: q[1] + 3 }; }).concat(piazzate, [porta]), megl = null;
+        var omi = figure.map(function (f) { var q = vS([f.x, f.y], f.x, f.y), t = vS(f.alto || [f.x, f.y - u * 3], f.x, f.y); return { x0: q[0] - 9, x1: q[0] + 9, y0: t[1] - 2, y1: q[1] + 3 }; }).concat(piazzate, [porta]), megl = null;
         [vy, A.doveVar[1] - fs * 0.6, vy + fs * 1.1, vy + fs * 2.2, vy + fs * 3.3, vy + fs * 4.4, vy + fs * 6].forEach(function (y, iy) { [vx, vx - lv * 0.4, vx + lv * 0.4, vx - lv * 0.75, vx + lv * 0.75, lv / 2 + 4, w - lv / 2 - 4, w * 0.35, w * 0.5, w * 0.65].forEach(function (x, ix) {
           if (x - lv / 2 < 3 || x + lv / 2 > w - 3 || y > h - 6 || y - fs * 1.6 < BARRA_GIU + 2) return; var r = { x0: x - lv / 2, x1: x + lv / 2, y0: y - fs * 1.6, y1: y + fs * 0.2 };
           var c = omi.filter(function (q) { return tocca(r, q); }).length * 100 + iy * 5 + ix; if (!megl || c < megl.c) megl = { c: c, x: x, y: y }; }); });

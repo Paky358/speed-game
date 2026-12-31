@@ -102,4 +102,14 @@
     S.dettagli(false); S.movimento(false); az.box.remove(); if (conf < 120) no("pochi confronti (" + conf + ")"); if (male.length) no(male.length + " spoiler: " + male.slice(0, 5).join(" / ")); if (senza.length > 6) no("facce che non cambiano mai in " + senza.length + ": " + senza.slice(0, 8).join(" "));
     return conf + " confronti, nessuno spoiler; alla fine si vede chi è contento e chi no in " + con + " azioni" + (senza.length ? " (senza: " + senza.join(" ") + ")" : "");
   } });
+  COPIONE.aggiungi("gc6", { nome: "🚩 grafica in campo: fuorigioco, VAR, stacchi e feste senza un errore, spento e acceso", fai: async function () {   // (31 dic 2026: il fermo immagine del VAR si rompeva coi passi accesi e la giornata restava ferma)
+    var w = await W.apriTel("Paky", { x: 0 }), F = await W.__motoreCampo.motore(w), S = w.SGAstaAspetto, az = campo(w, F), n = 0, var0 = 0, R = { t: 0, g: function () { return R.t; } }; S.campoNuovo(true); S.erroriCampo = 0;
+    [false, true].forEach(function (on) { ["movimento", "inquadratura", "luci", "dettagli"].forEach(function (k) { S[k](on); });
+      ["filtrante", "pallonetto", "fuga", "cross", "angolo", "slalom", "tapin"].forEach(function (v, iv) { ["gol", "ann", "occ"].forEach(function (t) { [1, -1].forEach(function (verso) { [0, 1, 2].forEach(function (g) {
+        var sc; try { sc = F.scena(t, v, t === "occ" ? "parata" : "gol", null, { tira: "T", passa: "P", para: "p" }, { verso: verso, lato: g % 2 ? 1 : -1, seme: 7919 * (iv + 1) + g * 31, lento: true, bandiera: t !== "occ" && iv < 3, fgOltre: t === "ann" }); } catch (x) { return; } sc.kA = { a: "#e0225a", b: "#ffffff", pant: "#ffffff", calz: "#e0225a" }; sc.kD = { a: "#1c7ed6", b: "#ffffff", pant: "#ffffff", calz: "#1c7ed6" }; sc.pA = sc.pD = { a: "#2b8a3e", b: "#ffffff", pant: "#2b8a3e", calz: "#2b8a3e" }; sc.noti = [];
+        sc.notte = g === 2; n++; [0, 0.3, 0.6, 0.8, 1].forEach(function (p) { az.foto(sc, p); }); if (t !== "occ") { az.fotoVar(sc); if (sc.varT != null) var0++; } az.stacco(sc, R, 900); az.festaDopo(sc, "D", R); az.festaDopo(sc, "A", R, 0.6); az.ferma();
+      }); }); }); }); });
+    ["movimento", "inquadratura", "luci", "dettagli"].forEach(function (k) { S[k](false); }); az.box.remove(); if (var0 < 40) no("pochi fermi immagine del fuorigioco: " + var0); if (S.erroriCampo) no(S.erroriCampo + " disegni andati storti (vedi la console)");
+    return n + " scene e " + var0 + " fermi immagine del fuorigioco, nessun errore";
+  } });
 })();
