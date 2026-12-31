@@ -291,6 +291,7 @@ Grandezza: 🟢 piccola · 🟡 media · 🔴 grande.
 ## 5. 🗒️ Diario delle chat
 
 Una riga per ogni lavoro finito, salvato o pubblicato. **La più recente in cima.** Formato: `data ora · chat · salvato / PUBBLICATO · cosa (novità vN) · salvataggio`.
+- 31 dic 2026 22:32 · 🎲 Tabellone: polpo e caselle di Gemini · PUBBLICATO (nascosto, senza novità) · Dopo un singhiozzo della rete l’avviso «La TV non si sente» sparisce da solo (prima restava tutta la partita, anche se si comandava ancora); a partita chiusa il telefono lo dice. Prova generale in 10 sul sito vero: 30 sfide su 30, fino all’arrivo.
 - 31 dic 2026 20:49 · ⚽ Mini Asta: calciatori in campo (dal Cervello) · PUBBLICATO · **la grafica nuova dei calciatori in campo accesa per TUTTI** (novità v863): movimento, inquadratura, luci e ombre, facce dopo l'esito. Punti ed esiti non cambiano · → docs/giochi/astafanta-azioni.md
 - 31 dic 2026 20:58 · 🎲 Tabellone: polpo e caselle di Gemini · PUBBLICATO (nascosto, senza novità) · Prova generale sul sito vero (TV e telefono collegati davvero): sulla TV la scritta «da segnare a mano» resta anche mentre si scelgono gli avversari del Mezzo stack. Una pubblicazione a metà partita non ricarica né interrompe il Tabellone.
 - 31 dic 2026 20:12 · ⚽ Mini Asta: calciatori in campo (dal Cervello, urgente) · PUBBLICATO (senza novità: lo vedeva solo IL PAPPONE) · **la partita non si ferma più sul fuorigioco**: era la grafica nuova in campo (le luci), non chi ospita; e un disegno che va storto non può più fermare la giornata · → docs/giochi/astafanta-azioni.md
