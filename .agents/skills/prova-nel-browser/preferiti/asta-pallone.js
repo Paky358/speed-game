@@ -43,6 +43,7 @@
     } finally { w.Math.random = mr; }
     return tutte;
   }
+  W.__motoreCampo = { motore: motore, scene: scene };   // (per asta-campo-c.js)
   function scegli(tutte) {   // (sempre le stesse: le scene vengono dai semi fissi)
     var cross = null, tiro = null, rig = null;
     tutte.forEach(function (o) {
