@@ -128,5 +128,13 @@ Questo file è della chat che costruisce il modo nel gioco. I dati (le 30 squadr
   - Al massimo 5 liste, nomi fino a 20 lettere e tutti diversi. Il nome entra nella pagina solo come testo.
   - Nel profilo (`liste.europa`), così si ritrovano su ogni telefono; da ospite sul telefono (`sg-fanta-europa-liste`), e quando fa il profilo ci entrano. Ogni lista è UN testo solo, «Inter,Napoli,…|Nome»: nel Firestore vero niente liste dentro le liste (i nomi interi e non le sigle: nel file dei calciatori Monza/Monaco e Werder/Brentford hanno la stessa sigla, le distingue solo il file delle squadre). Una squadra che un giorno uscisse dal gioco si vede scritta nella lista e al suo posto entra la prima della top 20 che manca.
 - **Chi entra** vede nelle regole della saletta «Europa» acceso e le 20 di chi ospita (dalla foto, `SL_OSP`), senza tasti; cambiano subito a ogni scelta. Prima vedeva «Oggi». Il nome della lista resta a chi l'ha fatta.
-- Chi vede «Europa» non cambia: solo IL PAPPONE.
+- Chi vedeva «Europa» quella notte: solo IL PAPPONE (aperta a tutti poche ore dopo, qui sotto).
 - Prove: sl2, sl10 aggiornate; sl12 (le liste col profilo), sl20 (da ospite, poi nel profilo), sl21 (online in 2, com'è adesso; `--opz '{"tutti":1}'` col tasto per tutti).
+
+## 31 dic 2026: «Europa» APERTA A TUTTI (novità v855), le Nazionali no
+- Il proprietario: «dopo questi aggiusti apri a tutti la modalità europa, quella delle nazionali ce la studiamo un altro po».
+- `SUPERLEGA = true` in js/games/asta.js: la voce «Europa» accanto a «Oggi» per tutti, anche da ospite senza profilo. `NZ_TUTTI = false`: le «Nazionali» le vede ancora solo IL PAPPONE (`nzVede`); chi entra nella sua stanza vede la voce solo mentre lui ospita lì (`voceNZ`) e la gioca, come prima. `window.__superlega` accende tutto e due solo per le prove; `SGSuperlega` c'è solo con quello.
+- Per chi non vede le Nazionali la prima riga dice «Oggi» ed «Europa», sotto gli anni 6 per riga. I dati (1,9 MB) arrivano solo toccando «Europa».
+- Una riga in «📖 Come si gioca». Fuori da «Trova la partita» e dalla classifica degli allenatori, come prima.
+- **Restano da decidere** (non bloccano): figurine, pacchetti, trofei e albo d'oro in Europa (oggi niente, scritto nelle regole e nella novità); il nome («Grandi d'Europa», nella riga «Europa»); le quotazioni degli stranieri, che sono una nostra proposta; gli stemmi, marchi delle società; il Flamengo e il «Resto del mondo», che entrano solo a mano.
+- Prove: sl1 e sl13 (chi vede cosa), sl22 (la saletta di tutti), so5 (la riga), **sl23** (nuova: due ospiti senza profilo, 412x915, coi tasti veri, dalle 20 nostre al podio) e **sl24** (nuova: le Nazionali viste da chi entra da IL PAPPONE).
