@@ -28,7 +28,7 @@
   }
   W.__controllaPosti = controllaPosti;   // (anche per il programma che fotografa: lo rifà a ogni misura del telefono)
   COPIONE.aggiungi("sv1", { nome: "Saletta: gettoni sul piedistallo, posti liberi, pronto, in 10", fai: async function () {
-    var w = { Paky: await W.apriTel("Paky", { x: 0, salaSempre: true }) };
+    var w = { Paky: await W.apriTel("Paky", { x: 0, salaSempre: true, prima: function (w) { w.__salettaFila = false; } }) };
     var S = await A.apriSalaNuova("Paky");
     await A.lanciaDallaSala("Paky", S, "Mini Asta Fantacalcio");
     var P = w.Paky;
@@ -44,14 +44,14 @@
     var e1 = controllaPosti(P); if (e1) no("da solo: " + e1);
     await foto("solo");
     // arrivano Giulia e Luca
-    w.Giulia = await W.apriTel("Giulia", { hash: "sala=" + S, x: 190, salaSempre: true });
+    w.Giulia = await W.apriTel("Giulia", { hash: "sala=" + S, x: 190, salaSempre: true, prima: function (w) { w.__salettaFila = false; } });
     var cadde = false;
     if (await W.aspetta(function () { var a = figDi(P, "Giulia"); return a && a.classList.contains("entra"); }, 8000)) {
       var d = figDi(P, "Giulia").querySelector(".gtp-disco");
       cadde = !!d && P.getComputedStyle(d).animationName === "gtpCade";
     }
     if (!cadde) no("il disco di Giulia non entra col rimbalzo");
-    w.Luca = await W.apriTel("Luca", { hash: "sala=" + S, x: 380, salaSempre: true });
+    w.Luca = await W.apriTel("Luca", { hash: "sala=" + S, x: 380, salaSempre: true, prima: function (w) { w.__salettaFila = false; } });
     if (!await W.aspetta(function () { return palchi(P) === 3 && liberi(P) === 1; }, 10000)) no("in 3: " + palchi(P) + " gettoni e " + liberi(P) + " posti liberi (attesi 3 e 1)");
     if (!await W.aspetta(function () { return W.clicca(w.Giulia, /Sono pronto/, ".sl-pronto"); }, 6000)) no("Giulia non trova «Sono pronto»");
     if (!await W.aspetta(function () { var a = figDi(P, "Giulia"); return a && a.classList.contains("pronto"); }, 5000)) no("Giulia non risulta pronta da Paky");
@@ -66,7 +66,7 @@
     await foto("tre");
     // in 10
     var altri = ["Marco", "Bea", "Sara", "Ciro", "Anna", "Gigi", "Tina"];
-    for (var i = 0; i < altri.length; i++) w[altri[i]] = await W.apriTel(altri[i], { hash: "sala=" + S, x: 570 + 60 * i, salaSempre: true });
+    for (var i = 0; i < altri.length; i++) w[altri[i]] = await W.apriTel(altri[i], { hash: "sala=" + S, x: 570 + 60 * i, salaSempre: true, prima: function (w) { w.__salettaFila = false; } });
     if (!await W.aspetta(function () { return palchi(P) === 10 && liberi(P) === 0; }, 20000)) no("in 10: " + palchi(P) + " gettoni e " + liberi(P) + " posti liberi");
     for (var k = 0; k < 3; k++) { var wk = w[altri[k * 2]]; await W.aspetta(function () { return W.clicca(wk, /Sono pronto/, ".sl-pronto"); }, 6000); }
     await W.aspetta(function () { return P.document.querySelectorAll(".saletta-schermo .sl-av.pronto").length >= 4; }, 6000);
@@ -75,8 +75,8 @@
     var e10 = controllaPosti(P); if (e10) no("in 10: " + e10);
     await foto("dieci");
     // in 12 (il massimo della Mini Asta e di altri giochi)
-    w.Ugo = await W.apriTel("Ugo", { hash: "sala=" + S, x: 1000, salaSempre: true });
-    w.Vera = await W.apriTel("Vera", { hash: "sala=" + S, x: 1060, salaSempre: true });
+    w.Ugo = await W.apriTel("Ugo", { hash: "sala=" + S, x: 1000, salaSempre: true, prima: function (w) { w.__salettaFila = false; } });
+    w.Vera = await W.apriTel("Vera", { hash: "sala=" + S, x: 1060, salaSempre: true, prima: function (w) { w.__salettaFila = false; } });
     if (!await W.aspetta(function () { return palchi(P) === 12 && liberi(P) === 0; }, 20000)) no("in 12: " + palchi(P) + " gettoni e " + liberi(P) + " posti liberi");
     await pausa(1500);
     var e12 = controllaPosti(P); if (e12) no("in 12: " + e12);
