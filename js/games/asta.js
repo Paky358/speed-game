@@ -4032,7 +4032,7 @@
     return base.filter(function (q) { return f.indexOf(q) >= 0; }).concat(f.filter(function (q) { return base.indexOf(q) < 0; }));
   }
   // 📋 LE MIE LISTE (31 dic 2026, il proprietario: «possiamo aggiungere un tasto le mie liste, così magari ognuno si può creare la lista con le 20 squadre che
-  //  sceglie lui»): al massimo SL_LISTE_MAX. Ogni lista è UN testo solo, «Inter,Napoli,…|Nome» (nel Firestore vero niente liste dentro le liste; i nomi e non le sigle: Monza e Monaco sono tutti e due MON): nel profilo
+  //  sceglie lui»): al massimo SL_LISTE_MAX. Ogni lista è UN testo solo, «Inter,Napoli,…|Nome» (nel Firestore vero niente liste dentro le liste; i nomi e non le sigle, che potrebbero cambiare): nel profilo
   //  (liste.europa: si ritrova su ogni telefono), sul telefono per chi gioca da ospite; quando salva il profilo ci entrano. Il nome solo come testo
   var SL_LISTE_MAX = 5, SL_NOME_MAX = 20, SL_LISTE_K = "sg-fanta-europa-liste";
   function slColProfilo() { try { var p = window.SGCuore.profiloAttivo(); return !!(p && p.cloud); } catch (e) { return false; } }

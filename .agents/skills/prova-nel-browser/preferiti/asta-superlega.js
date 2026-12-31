@@ -474,8 +474,8 @@
     var x = []; W.__superlega = false;
     try {
       for (var i = 0; i < 2; i++) {
-        chiudi(); var P = await W.apriTel("Paky", Object.assign({ x: 0, pa: true }, i ? { profilo: { nome: "IL PAPPONE", uid: "finto-pappone" } } : {})); await P.SG.scaricaGioco("asta");
-        var C = await W.apriStanza(P, "Mini Asta Fantacalcio"), G = await W.apriTel("Giulia", { hash: "gioco=astafanta&stanza=" + C, x: 420 });
+        chiudi(); var P = await W.apriTel(i ? "Pap" : "Paky", Object.assign({ x: 0, pa: true }, i ? { profilo: { nome: "IL PAPPONE", uid: "finto-pappone" } } : {})); await P.SG.scaricaGioco("asta"); if (!await W.aspetta(function () { return vis(q(P, '.tessera[data-gioco="astafanta"]')); }, 25000)) no("niente tessera della Mini Asta in home: " + P.document.body.innerText.slice(0, 120));
+        var C = await W.apriStanza(P, "Mini Asta Fantacalcio"), G = await W.apriTel(i ? "Gina" : "Giulia", { hash: "gioco=astafanta&stanza=" + C, x: 420 });
         if (!await W.aspetta(function () { return ((W.vmDi(C) || {}).giocatori || []).length === 2 && q(G, ".sf-sola .as-anni"); }, 20000)) no("Giulia non vede le regole");
         var acceso = function (w) { return qa(w, ".as-anni .modo-chip.attiva").map(function (b) { return b.getAttribute("aria-label"); }).join("+"); };
         var prende = async function (nome) { qa(P, ".as-anni .modo-chip").filter(function (b) { return b.getAttribute("aria-label") === nome; })[0].click(); if (!await W.aspetta(function () { return acceso(P) === nome && acceso(G) === nome; }, 8000)) no((i ? "IL PAPPONE" : "Paky") + " sceglie «" + nome + "», Giulia vede «" + acceso(G) + "»"); if (!vis(q(G, ".as-annata")) || q(G, ".eu-cella")) no("Giulia non vede la fascia dell'anno"); };
