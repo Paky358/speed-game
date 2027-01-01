@@ -13215,8 +13215,11 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       var trema = colpo ? Math.sin((p - colpo.t) * 320) * (1 - (p - colpo.t) / DC) * (NU ? 3.4 : 1.8) : 0;
       function tre(X, Y, H, sc2) { var b = base(X, Y), q = campoSchermo(b[0], b[1]); return [q[0] + (sc2 ? trema * q[2] : 0), q[1] - H * ZKU() * UU * CAM.z * q[2], q[2]]; }
       function linea(a, b) { ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
-      function rete(q, nu, nv, gonfia, riemp, scossa) {   // una faccia della rete: q = 4 angoli [X, Y, H] (0-1-2-3), nu × nv quadretti; gonfia(X, Y, H) = quanto esce verso di noi
-        var P = function (a, b) { var X = q[0][0] + (q[1][0] - q[0][0]) * a + (q[3][0] - q[0][0]) * b, Y = q[0][1] + (q[1][1] - q[0][1]) * a + (q[3][1] - q[0][1]) * b, H = q[0][2] + (q[1][2] - q[0][2]) * a + (q[3][2] - q[0][2]) * b; if (scossa) H -= scossa(a, b); if (gonfia) { var gg = gonfia(Y, H); X += sg * gg; if (NU && pinza) { var wg = gg * pinza; Y -= (Y - yB) * wg; H -= (H - hB) * wg; } } return tre(X, Y, H); };
+      function rete(q, nu, nv, gonfia, riemp, segue, scossa) {   // una faccia della rete: q = 4 angoli [X, Y, H] (0-1-2-3), nu × nv quadretti; gonfia(X, Y, H) = quanto esce verso di noi (segue: il tetto e i fianchi vanno dietro al fondo che si gonfia, "a" o "b" = da che parte ci sono attaccati: i bordi restano uniti)
+        // 🥅 (1 gen 2027, il proprietario: «si vede la rete della porta uscire dalla porta»): i 4 angoli sono quelli VERI. Prima il quarto si ricavava dagli altri tre, come in un
+        // rettangolo, ma il fondo è più stretto e più basso dell'apertura: il tetto usciva oltre il palo e i fianchi finivano troppo in alto (prova rp1)
+        function mix(k, a, b) { return (q[0][k] * (1 - a) + q[1][k] * a) * (1 - b) + (q[3][k] * (1 - a) + q[2][k] * a) * b; }
+        var P = function (a, b) { var X = mix(0, a, b), Y = mix(1, a, b), H = mix(2, a, b); if (scossa) H -= scossa(a, b); if (gonfia) { var gg = gonfia(Y, H) * (segue ? (segue === "a" ? a : b) : 1); X += sg * gg; if (NU && pinza) { var wg = gg * pinza; Y -= (Y - yB) * wg; H -= (H - hB) * wg; } } return tre(X, Y, H); };
         var c = [P(0, 0), P(1, 0), P(1, 1), P(0, 1)]; ctx.beginPath(); c.forEach(function (z, i) { if (i) ctx.lineTo(z[0], z[1]); else ctx.moveTo(z[0], z[1]); }); ctx.closePath(); ctx.fillStyle = NU ? (riemp || "rgba(255,255,255,.1)") : "rgba(255,255,255,.07)"; ctx.fill();
         ctx.strokeStyle = NU ? (vicina ? "rgba(255,255,255,.5)" : "rgba(255,255,255,.62)") : "rgba(255,255,255,.42)"; ctx.lineWidth = NU ? Math.max(0.5, 0.7 * c[0][2]) : Math.max(0.6, 0.9 * c[0][2]); var i, j, z;
         if (lampoR) { ctx.strokeStyle = "rgba(255,255,255," + ((vicina ? 0.5 : 0.62) + 0.36 * lampoR).toFixed(2) + ")"; ctx.lineWidth *= 1 + 0.5 * lampoR; }
@@ -13241,7 +13244,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         var tt = p - sc.rete, qb = lungo(sc.palla, sc.rete + 0.03, true) || [0, 0.5, 0.5, 0]; yB = pieno(sc, qb[1], qb[2])[1]; hB = Math.min(HR, qb[3] || 0.6);
         if (NU) {   // 🥅 (dal momento in cui il pallone tocca il fondo: forte e larga, sale in fretta, tiene il pallone, poi torna ondeggiando; le maglie si tirano verso il punto)
           var tN = tFondo(sc), pN = pallaNu(sc, tN != null ? tN : sc.rete + 0.03) || qb, amp = tN != null && p >= tN ? ampRete(p - tN, vicina) : 0; yB = pieno(sc, pN[1], pN[2])[1]; hB = Math.min(HR, pN[3] || 0.6);
-          if (RUM && tN != null && p >= tN) { var xR = p - tN; lampoR = Math.exp(-xR * 9); var aO = (vicina ? 0.16 : 0.24) * Math.exp(-xR * 8); ondaR = aO > 0.004 ? function (a, b) { return aO * Math.sin(Math.PI * Math.min(1, Math.max(0, a))) * Math.sin(xR * 70 - b * 3) * (0.35 + 0.65 * b); } : null; }   // 📣 (trema tutta: anche il tetto e i fianchi)
+          if (RUM && tN != null && p >= tN) { var xR = p - tN; lampoR = Math.exp(-xR * 9); var aO = (vicina ? 0.16 : 0.24) * Math.exp(-xR * 8); ondaR = aO > 0.004 ? function (a, b) { return aO * Math.sin(Math.PI * Math.min(1, Math.max(0, a))) * Math.sin(xR * 70 - b * 3) * Math.sin(Math.PI * Math.min(1, Math.max(0, b))); } : null; }   // 📣 (trema anche il tetto, ma i suoi bordi restano attaccati alla traversa e al fondo)
           pinza = RUM ? 6 : 8; gonfia = function (Y, H) { return amp * Math.exp(-Math.pow((Y - yB) / 0.06, 2) - Math.pow((H - hB) / 1.5, 2)); };
         } else {
           var amp0 = 0.009 * Math.exp(-tt * 7) * (0.65 + 0.35 * Math.cos(tt * 38));
@@ -13274,9 +13277,9 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         }
       }
       function fianchi() {
-        rete([[Xg, Ya, HB], [Xg, Yb, HB], [Xn, Yd, HR], [Xn, Yc, HR]], NU ? 16 : 10, NU ? 4 : 2, null, "rgba(255,255,255,.12)", ondaR);   // il tetto
+        rete([[Xg, Ya, HB], [Xg, Yb, HB], [Xn, Yd, HR], [Xn, Yc, HR]], NU ? 16 : 10, NU ? 4 : 2, NU ? gonfia : null, "rgba(255,255,255,.12)", "b", ondaR);   // il tetto
         var fF = vicina ? "rgba(255,255,255,.1)" : "rgba(232,238,248,.2)";   // 🥅 (i fianchi: due pannelli che vanno all'indietro, un po' più pieni perché si leggano)
-        rete([[Xg, Ya, 0], [Xn, Yc, 0], [Xn, Yc, HR], [Xg, Ya, HB]], NU ? 5 : 2, NU ? 8 : 4, null, fF); rete([[Xg, Yb, 0], [Xn, Yd, 0], [Xn, Yd, HR], [Xg, Yb, HB]], NU ? 5 : 2, NU ? 8 : 4, null, fF);   // i fianchi
+        rete([[Xg, Ya, 0], [Xn, Yc, 0], [Xn, Yc, HR], [Xg, Ya, HB]], NU ? 5 : 2, NU ? 8 : 4, NU ? gonfia : null, fF, "a"); rete([[Xg, Yb, 0], [Xn, Yd, 0], [Xn, Yd, HR], [Xg, Yb, HB]], NU ? 5 : 2, NU ? 8 : 4, NU ? gonfia : null, fF, "a");   // i fianchi
       }
       function fondo() { sostegni(); rete([[Xn, Yc, 0], [Xn, Yd, 0], [Xn, Yd, HR], [Xn, Yc, HR]], NU ? 18 : 12, NU ? 7 : 5, gonfia, vicina ? null : "rgba(20,28,44,.16)"); }
       if (parte === "telaio") { ombra(); telaio(); fianchi(); }
