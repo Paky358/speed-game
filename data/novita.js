@@ -10,6 +10,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 867,
+    data: "1 gennaio 2027",
+    titolo: "⏱️ Mini Asta: la giornata va insieme su tutti i telefoni",
+    descrizione: [
+      "📱 Se un telefono ha l'app aperta da prima di un aggiornamento, le azioni restano comunque insieme a quelle di chi ospita: nessuno vede come va a finire prima degli altri.",
+      "🔄 Chi entra in saletta con l'app vecchia la aggiorna da solo e torna al suo posto, prima che si cominci.",
+      "🕐 Se cambia l'ora del telefono di chi ospita, gli altri si rimettono in pari in pochi secondi."
+    ]
+  },
+  {
     v: 866,
     data: "1 gennaio 2027",
     titolo: "🥅 Mini Asta: la porta sistemata",

@@ -188,4 +188,38 @@
     if (r.s.max > 150) no("telefoni sfasati: " + testo(r));
     return testo(r);
   } });
+
+  // gs4 (1 gen 2027): un telefono con l'app aperta da prima di una pubblicazione (il file del gioco col nome di prima sul sito non c'è più). In saletta
+  // Giulia (ospite) se ne accorge, ricarica da sola e torna al suo posto; Paky, che ospita, non ricarica mai. Poi la partita comincia in due.
+  // gs5: chi ha l'app uguale a quella di chi ospita non ricarica
+  async function salettaVecchia(vecchie) {
+    var P = await W.apriTel("Paky", { x: 0, salaSempre: true, profilo: { nome: "Paky", uid: "finto-paky" }, prima: function (w) { w.__imp = { formato: "fanta", scambi: false }; } }), note = [];
+    var T = await W.aspetta(function () { return q(P, '.tessera[data-gioco="astafanta"]'); }, 20000); if (!T) no("manca la tessera della Mini Asta"); T.click();
+    await W.aspetta(function () { return q(P, ".modo-grande"); }, 20000); await W.dorme(700);
+    if (!await W.aspetta(function () { return W.clicca(P, /amici/i, ".modo-grande"); }, 12000)) no("manca «Con gli amici»");
+    if (!await W.aspetta(function () { var s = P.SGCuore.sala; return s && s.codice && s.codice !== "…" && s.stanza; }, 15000)) no("la saletta non si apre: " + P.document.body.innerText.replace(/\s+/g, " ").slice(0, 200));
+    var S = P.SGCuore.sala.codice, C = P.SGCuore.sala.stanza;
+    await W.apriTel("Giulia", { hash: "sala=" + S, x: 185, salaSempre: true, profilo: { nome: "Giulia", uid: "finto-giulia" } });
+    function inDue() { return W.aspetta(function () { var g = vm(C).giocatori || []; return g.length === 2 && g.some(function (x) { return x.nome === "Giulia"; }) && vm(C).fase === "lobby"; }, 20000); }
+    if (!await inDue()) no("Giulia non entra nella saletta");
+    P.__verGioco = "giochi/asta.nuova.js";   // (la versione di chi ospita, nella foto della saletta)
+    for (var n of ["Paky", "Giulia"]) {
+      var w = W.finestra(n), volte = 0; w.SGCuore.ricaricaSeNuova = function () { volte++; return Promise.resolve(true); };
+      if (!await W.aspetta(function () { var g = w.SGCuore.giocoDa("astafanta"); return g && w.SGCuore.giocoPronto(g); }, 15000)) no("il gioco non arriva su " + n);
+      w.SG_PEZZI_URL = { asta: "giochi/asta.0000000000.js" }; if (!vecchie) w.__verGioco = P.__verGioco;   // (il suo file sul sito non c'è più; gs5: ma è uguale a quello di chi ospita)
+      // (la foto della saletta arriva quando cambia qualcosa: qui la si manda di nuovo)
+      var r = await W.aspetta(function () { if (volte) return true; W.dispatchEvent(new Event("resize")); var R = W.reteDi("Giulia"); if (R) R.invia({ t: "join", nome: "Giulia" }); return false; }, vecchie && n === "Giulia" ? 30000 : 8000, 1000);
+      if (!vecchie || n === "Paky") { if (r) no(n + " ha ricaricato e non doveva"); continue; }
+      if (!r) no(n + " ha l'app vecchia e in saletta non se ne accorge");
+      await W.ricarica(n);
+      if (!await inDue()) no("dopo la ricarica di " + n + " in saletta sono " + (vm(C).giocatori || []).map(function (g) { return g.nome; }).join(", "));
+      note.push(n + " ricarica e torna al suo posto");
+      await W.dorme(1500);
+    }
+    if (!await W.aspetta(function () { return W.clicca(P, /Comincia/); }, 8000)) no("Paky non ha «Comincia»");
+    if (!await W.aspetta(function () { return vm(C).fase && vm(C).fase !== "lobby" && vm(C).giocatori.length === 2; }, 15000)) no("la partita non comincia in due");
+    return note.join("; ") + (note.length ? "; " : "nessuna ricarica; ") + "la partita comincia in due";
+  }
+  COPIONE.aggiungi("gs4", { nome: "Mini Asta, saletta: chi ha l'app vecchia la ricarica da solo e torna al suo posto; chi ospita non ricarica mai", fai: function () { return salettaVecchia(true); } });
+  COPIONE.aggiungi("gs5", { nome: "Mini Asta, saletta: con l'app uguale a quella di chi ospita non ricarica nessuno", fai: function () { return salettaVecchia(false); } });
 })();

@@ -3364,7 +3364,11 @@
   function campioneOra(c, h) {   // c: quando ho chiesto (ora mia), h: l'ora dell'host quando ha risposto
     if (orologioSaltato()) return;   // (le risposte a domande fatte prima del salto non valgono)
     var ora = Date.now(), rtt = ora - c; if (!(rtt >= 0 && rtt < 8000) || typeof h !== "number" || c < OROLOGIO.da) return;
-    OROLOGIO.campioni.push({ rtt: rtt, off: h + rtt / 2 - ora });
+    var nuovo = { rtt: rtt, off: h + rtt / 2 - ora };
+    // (1 gen 2027) ogni misura sbaglia al massimo di mezzo viaggio: se questa e la migliore non possono essere vere insieme, è saltato l'orologio di chi
+    // tiene la partita (il mio lo vede orologioSaltato): le misure di prima si buttano, se no si restava fuori tempo per un minuto
+    if (OROLOGIO.misurato && Math.abs(nuovo.off - OROLOGIO.off) > (rtt + OROLOGIO.rtt) / 2 + 60) OROLOGIO.campioni = [];
+    OROLOGIO.campioni.push(nuovo);
     if (OROLOGIO.campioni.length > 16) OROLOGIO.campioni.shift();
     var b = OROLOGIO.campioni.reduce(function (a, x) { return !a || x.rtt < a.rtt ? x : a; }, null);
     OROLOGIO.off = b.off; OROLOGIO.rtt = b.rtt; OROLOGIO.misurato = true;
@@ -3380,6 +3384,21 @@
   function stimaOra(h) {   // (prima del botta e risposta: l'ora scritta nella foto; una foto vecchia, come quella trattenuta che arriva per prima, è più indietro: si tiene la più avanti)
     if (OROLOGIO.misurato || typeof h !== "number") return;
     var o = h - Date.now(); if (OROLOGIO.stima == null || o > OROLOGIO.stima) { OROLOGIO.stima = o; OROLOGIO.off = o; }
+  }
+  // 🔄 LA STESSA APP SU TUTTI I TELEFONI (1 gen 2027, il proprietario: «lui capitava che le azioni le finisse prima di me, deve essere completamente
+  // sincronizzato»). Quanto dura un'azione lo calcola ogni telefono: con l'app aperta da prima di una pubblicazione (l'esultanza era stata accorciata quel
+  // giorno) ogni gol durava diverso e a fine giornata uno era avanti di 3 secondi e mezzo. Due rimedi:
+  // 1) in saletta un ospite con l'app diversa da quella di chi ospita e più vecchia del sito (il file del gioco col nome di prima non c'è più) la ricarica
+  //    da solo e torna al suo posto. MAI chi ospita: se ricarica lui, tutti tornano alla scelta del gioco;
+  // 2) se durante la partita due telefoni hanno comunque l'app diversa (una pubblicazione a metà partita e uno che ricarica), chi è diverso da chi tiene
+  //    la partita comincia ogni momento quando lo dice lui ({ t: "mom", mo: [[quale, tempo di gioco]] }; tutti quelli di prima anche nella risposta dell'orologio, per chi ricarica)
+  function verGioco() { return String(window.__verGioco || (window.SG_PEZZI_URL || {}).asta || ""); }   // (il nome del file con la sua impronta; "" = le prove dalla cartella: tutti uguali)
+  function verDiversa(vm) { return !!(vm && vm.vg && verGioco() && vm.vg !== verGioco()); }
+  var VER_VISTA = 0, MOM_ASPETTO = 5000;   // (MOM_ASPETTO: se chi tiene la partita non dice niente, dopo 5 s si va avanti da soli)
+  function appFresca(vale) {
+    var C = window.SGCuore, u = (window.SG_PEZZI_URL || {}).asta; if (!u || !C || !C.ricaricaSeNuova || !window.fetch || document.hidden || Date.now() - VER_VISTA < 20000) return;
+    VER_VISTA = Date.now(); u = new URL(u, location.href).href;
+    fetch(u, { method: "HEAD", cache: "no-store" }).then(function (x) { if (x.status === 404 && vale()) C.ricaricaSeNuova({ src: u }); }).catch(function () {});
   }
   function vsDi(im) { return !im || !im.vsScelto ? true : im.vs === true; }   // 🆚 (8 nov 2026: di base acceso; spento solo da chi l'ha spento apposta da allora)
   function proprietario(t) { return !!(t && t.nomeProfilo && String(t.nomeProfilo() || "").trim().toUpperCase() === "IL PAPPONE"); }
@@ -3463,6 +3482,22 @@
       if (R.provaN && (!R.provaT || Date.now() - R.provaT > 90)) { R.provaT = Date.now(); scrittaProva(R); }
     };
     R.dir = setInterval(R.tic, 25);
+  }
+  // 🔄 un momento comincia: chi tiene la partita lo dice (R.mom: quando è cominciato ognuno, per chi ricarica a metà); chi ha l'app diversa dalla sua
+  // comincia quando ha cominciato lui (vedi verDiversa). Gli altri vanno col piano, come sempre
+  function alMomento(R, k, fn) {
+    if (!vivoRivela(R)) return;
+    var M = R.mom = R.mom || {}, div = R.opz.cron && R.opz.verDiv && !R.opz.onMom;
+    if (!div) { M[k] = Math.round(R.pt); R.momU = Math.max(R.momU || 0, M[k]); if (R.opz.onMom) R.opz.onMom([[k, M[k]]]); return fn(); }
+    if (M[k] != null) return R.alleG(M[k], fn);
+    if (R.momNo || R.momU >= R.pt) return fn();   // (lui è già più avanti e questo non ce l'ha, o non risponde: non si aspetta)
+    var tm = setTimeout(function () { if (R.momAtt !== A) return; R.momAtt = null; R.momNo = true; if (vivoRivela(R)) R.alleG(R.g(), fn); }, MOM_ASPETTO), A = R.momAtt = { k: k, via: function (g) { R.momAtt = null; clearTimeout(tm); R.alleG(g, fn); } };
+  }
+  function arrivaMom(l) {   // l: [[momento, tempo di gioco], …] da chi tiene la partita
+    var R = RIVELA; if (!R || !R.coda || !Array.isArray(l)) return;
+    var M = R.mom = R.mom || {};
+    l.slice(0, 200).forEach(function (x) { if (!Array.isArray(x) || typeof x[0] !== "string" || !isFinite(x[1])) return; M[x[0]] = +x[1]; R.momU = Math.max(R.momU || 0, +x[1]); });
+    R.momNo = false; var A = R.momAtt; if (A && M[A.k] != null) A.via(M[A.k]);
   }
   function inRitardo(R, ms) { return R.g() - R.pt > (ms || 900); }   // (sto recuperando: niente suoni né vibrazioni)
   function provaPiano(R, cosa) { try { if (window.SG_PROVA_PIANO) window.SG_PROVA_PIANO(cosa, R.g(), { off: OROLOGIO.off, rtt: OROLOGIO.rtt, mis: OROLOGIO.misurato, di: OROLOGIO.di, host: !!R.opz.onSalta, pt: R.pt }); } catch (e) {} }   // (solo le prove nel browser)
@@ -7539,8 +7574,12 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       if (!vivoRivela(R)) return;
       var muti = [];
       while (i < lista.length && !lista[i].sp && !lista[i].focus) muti.push(lista[i++]);
-      if (i >= lista.length) { tuttiMuti(i); return veloce ? fineVeloce(R, gk) : fischioFinale(R); }
+      if (i >= lista.length) return alMomento(R, (gk || 0) + ":fine", function () { tuttiMuti(i); return veloce ? fineVeloce(R, gk) : fischioFinale(R); });
       var x = lista[i++];
+      alMomento(R, (gk || 0) + ":" + (x.intervallo ? "int" : x.zona ? "zona" : x.recupero ? "rec" : x.fischio ? "fischio" : x.p + "|" + x.ei), function () { momento(x, muti); });
+    }
+    function momento(x, muti) {
+      if (!vivoRivela(R)) return;
       if (x.intervallo) { tuttiMuti(i); return intervallo(R, prossimo); }
       if (x.zona) { tuttiMuti(i); return zonaCesarini(R, prossimo); }
       if (x.recupero) { tuttiMuti(i); return cartelloRecupero(R, prossimo); }
@@ -14518,6 +14557,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     }
     function prossima() {
       if (!vivoRivela(R)) return;
+      if (j === 0 && !R.momF) { R.momF = true; return alMomento(R, (R.gk || 0) + ":pagelle", prossima); }   // (il gol della giornata rivisto può durare diverso)
       if (j === 0 && aRuota(R)) return finaleRuota();
       if (j >= ordine.length) {
         if (campioneFin()) return campione();   // 🏆 (12 dic 2026)
@@ -16232,7 +16272,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     function manda(m) { if (S.rete) S.rete.invia(m); }
     // ⏱️ il botta e risposta con l'orologio dell'host: 5 subito, poi uno ogni 4 secondi (e 3 quando il telefono si risveglia)
     azzeraOrologio(null);
-    function chiediOra(n) { for (var k = 0; k < n; k++) setTimeout(function () { if (!cb._uscito && S.rete) manda({ t: "ora", c: Date.now() }); }, k * 300); }
+    function chiediOra(n) { for (var k = 0; k < n; k++) setTimeout(function () { if (!cb._uscito && S.rete) manda({ t: "ora", c: Date.now(), v: verGioco() || undefined }); }, k * 300); }
     var ivOra = setInterval(function () { if (cb._uscito) return clearInterval(ivOra); if (S.vm && S.vm.formato === "fanta") chiediOra(1); }, 4000);
     OROLOGIO.rimisura = function () { if (!cb._uscito && S.vm && S.vm.formato === "fanta") chiediOra(5); };   // ⏱️ (l'orologio del telefono è saltato: si rimisura subito)
     var ivSalto = setInterval(function () { if (cb._uscito) return clearInterval(ivSalto); orologioSaltato(); }, 500);
@@ -16320,7 +16360,8 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
             if (m.vm) stimaOra(m.vm.ora);
             S.vm = m.vm; disegna();
           }
-          else if (m.t === "ora" && m.a === S.myId) campioneOra(m.c, m.h);   // ⏱️ la risposta dell'host
+          else if (m.t === "ora" && m.a === S.myId) { campioneOra(m.c, m.h); if (m.mo && S.vm && m.s === S.vm.sessione) arrivaMom(m.mo); }   // ⏱️ la risposta dell'host
+          else if (m.t === "mom" && S.vm && m.s === S.vm.sessione) arrivaMom(m.mo);   // 🔄 (chi ha l'app diversa da chi tiene la partita)
           else if (m.t === "avv" && S.vm && S.vm.fase === "fine" && S.vm.sessione === m.s && m.p && typeof m.p === "object") { S.vm.passi = Object.assign({}, S.vm.passi, { tv: m.p.tv, h: m.p.h, s: m.p.s }); if (RIVELA && RIVELA.opz && RIVELA.ruote) { RIVELA.opz.passi = S.vm.passi; nuoviPassi(RIVELA); } }   // 📋 chi ha toccato «Avanti ▶»
           else if (m.t === "gufo") gufoArriva(m);   // 🦉 / 🍀 il conto dei tocchi (con i gufetti degli altri)
           else if (m.t === "tardi" && m.a === S.myId) { cb._tardi = Date.now(); disegna(); }   // il mio rilancio è arrivato quando il prezzo era già salito
@@ -18837,7 +18878,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         else if (m.t === "passa") passaO(id, m);
         else if (m.t === "bustaF") bustaFO(id, m);   // ✉️ la sua busta
         else if (m.t === "scelgoF") scelgoO(id, m);   // 👤 resta solo lui: chi prende
-        else if (m.t === "ora") rete.inviaVeloce({ t: "ora", a: id, c: m.c, h: Date.now() });   // ⏱️ il botta e risposta dell'orologio
+        else if (m.t === "ora") { var dvO = !!(m.v && verGioco() && m.v !== verGioco()), moO = dvO && st.fase === "fine" && RIVELA && RIVELA.mom; if (dvO) cb._dv = Date.now(); rete.inviaVeloce({ t: "ora", a: id, c: m.c, h: Date.now(), s: dvO ? st.sessione : undefined, mo: moO ? Object.keys(moO).map(function (k) { return [k, moO[k]]; }) : undefined }); }   // ⏱️ il botta e risposta dell'orologio
         else if (m.t === "avv") toccaAvanti(id, m.q, +m.n);   // 📋 «Avanti ▶» nelle pagelle a ruota
         else if (m.t === "gufo") gufoO(id, m);   // 🦉 / 🍀 un tocco nella giornata (solo spettacolo)
         else if (m.t === "sc") scambioO(id, m);   // 🔄 una mossa negli scambi a fine asta
@@ -19585,6 +19626,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         if ((st.passi[quale] || 0) < n) st.passi[quale] = n;
         invia(); return h;
       },
+      onMom: function (x) { if (cb._dv && Date.now() - cb._dv < 20000) rete.inviaVeloce({ t: "mom", s: st.sessione, mo: x }); },   // 🔄 (solo se al tavolo c'è un'app diversa dalla mia)
       onVel: function (v) { if (!st.cron) return; aggiungiVel(st.cron, Date.now() + ANTICIPO_PASSO, v); invia(); },   // ⏩ vale per tutti
       onSalta: function () { if (!st.cron) return null; if (!st.cron.salta) { st.cron.salta = Date.now() + ANTICIPO_PASSO; invia(); } return st.cron.salta; },   // ⏭ le rose: si salta tutti insieme
       onEsci: function (poi) {
@@ -19681,7 +19723,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       titoli: st.fase === "fine" ? titoliConGufo(st) : null,   // (🦉 il gufo della serata si aggiunge quando c'è)
       gufi: st.fase === "fine" ? (st.gufi || null) : null,   // 🦉 / 🍀 i tocchi di ognuno nella giornata (per chi ricarica a metà)
       passi: st.fase === "fine" ? (st.passi || {}) : null,   // ⏯️ fin dove è arrivato chi tiene la partita nelle pagelle (gli altri lo aspettano), con l'ora di ogni passo
-      cron: st.fase === "fine" ? (st.cron || null) : null, ora: Date.now(), oraDi: st.oraDi || null,   // ⏱️ il piano dopo l'asta, l'ora di adesso e di chi è l'orologio
+      cron: st.fase === "fine" ? (st.cron || null) : null, ora: Date.now(), oraDi: st.oraDi || null, vg: verGioco() || undefined,   // ⏱️ il piano dopo l'asta, l'ora di adesso e di chi è l'orologio
       nomeCapo: st.fase === "fine" ? (st.nomeCapo || "") : ""
     };
   }
@@ -19707,7 +19749,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
 
 
     segnaPupilli(vm.giocatori);   // ⭐ (i pupilli di tutti, per il finale)
-    if (vm.fase === "lobby") { fermaConta(STADIO); STADIO = null; cb._bustaF = null; return vm.trova ? attesaTrova(t, vm, cb) : lobbyAsta(t, vm, cb); }
+    if (vm.fase === "lobby") { fermaConta(STADIO); STADIO = null; cb._bustaF = null; if (!vm.trova && !cb.sonoHost && verDiversa(vm)) appFresca(function () { return !cb._uscito && cb._vmA && cb._vmA.fase === "lobby" && !cb._vmA.trova; }); return vm.trova ? attesaTrova(t, vm, cb) : lobbyAsta(t, vm, cb); }
     segnaVistiPg(vm, cb.myId);   // 👥
     if (vm.fase === "scambi") return mercatoVM(t, vm, cb);   // 🔄 gli scambi a fine asta
     if (vm.fase === "fine") {
@@ -19715,7 +19757,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       return rivelaFanta(t, vm.classifica || [], { chiave: "ro|" + (vm.codice || "") + "|" + vm.sessione, titoli: vm.titoli || [], mio: io ? io.id : null, serieA: vm.serieA || null,
         capo: !!cb.sonoHost, onPasso: cb.onPasso || null, passi: vm.passi || {}, nomeCapo: vm.nomeCapo || ((vm.giocatori || [])[0] || {}).nome || "",
         onRosa: cb.onRosa || null, onAvanti: io && !io.via && !io.fuori && !t.guarda ? (cb.onAvanti || null) : null,   // 📋 le pagelle a ruota
-        cron: vm.cron || null, onVel: cb.onVel || null, onSalta: cb.onSalta || null, prova: proprietario(t),
+        cron: vm.cron || null, onVel: cb.onVel || null, onSalta: cb.onSalta || null, onMom: cb.onMom || null, verDiv: !cb.sonoHost && verDiversa(vm), prova: proprietario(t),
         onPodio: function (R) {
           if (cb.sonoHost && cb.onPodioHost) cb.onPodioHost();   // 🔁 (chi torna dopo il podio non rientra più: è finita)
           if (vm.trova) dimenticaRientro(vm.codice);   // (la partita è finita: niente più «Rientra»)
