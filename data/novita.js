@@ -10,6 +10,15 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 866,
+    data: "1 gennaio 2027",
+    titolo: "🥅 Mini Asta: la porta sistemata",
+    descrizione: [
+      "🥅 La rete adesso sta tutta dentro la porta: prima un pezzo usciva di lato, oltre il palo.",
+      "⚽ Quando il pallone entra, la rete si gonfia restando attaccata ai pali."
+    ]
+  },
+  {
     v: 865,
     data: "1 gennaio 2027",
     titolo: "✉️ Mini Asta: buste più svelte e niente attese da soli",
