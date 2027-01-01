@@ -125,7 +125,7 @@ Regole che valgono per tutti e quattro: cambia solo COME si vede (posti, tempi, 
 
 ## 📣 Il gol che fa rumore (1 gen 2027, PROVA: interruttore SPENTO, il proprietario deve ancora scegliere)
 
-Il proprietario (31 dic): «adesso lo stacco è netto… se si può portare a un livello ancora superiore, per me dobbiamo farlo, perché nei video lo stacco di qualità si nota». Sì alla prova il 1° gennaio. Interruttore `RUMORE` in js/games/asta.js (`"nessuno"` · `"proprietario"` · `"tutti"`; su un telefono solo `sg-campo-rum` = 1 o 0; nelle prove `SGAstaAspetto.rumore(true)`). Cambia solo COME si vede. È fatto per il telefono (campo in prospettiva); sul computer col campo largo può cambiare al massimo la rete, e non è stato provato.
+Il proprietario (31 dic): «adesso lo stacco è netto… se si può portare a un livello ancora superiore, per me dobbiamo farlo, perché nei video lo stacco di qualità si nota». Sì alla prova il 1° gennaio. Interruttore `GOL_RUMORE` in js/games/asta.js (`"nessuno"` · `"proprietario"` · `"tutti"`; su un telefono solo `sg-campo-rum` = 1 o 0; nelle prove `SGAstaAspetto.rumore(true)`). Cambia solo COME si vede. È fatto per il telefono (campo in prospettiva); sul computer col campo largo può cambiare al massimo la rete, e non è stato provato.
 
 - **La rete** si gonfia più a fondo, trema tutta e il pallone resta dentro: ci sta un attimo appeso, poi scivola giù e si ferma in porta (`ampRete`, `ondaR`).
 - **L'attimo sulla porta** (`RUM_STA`): la telecamera resta un soffio su rete e curva prima di andare da chi esulta. Nessun taglio nuovo («brutto quel cambio di inquadratura così a caso»).
@@ -134,6 +134,6 @@ Il proprietario (31 dic): «adesso lo stacco è netto… se si può portare a un
 - **La panchina** (`panchinaViva`): cinque riserve vere sedute per parte; al gol scattano in piedi e corrono sulla riga, con allenatore e chi si scaldava. Si vede nello stacco raro di sempre: il numero degli stacchi non è cambiato.
 - **Gol al VAR**: la festa continua identica per il gol buono e per quello poi annullato (`restaViva`); alla decisione si spegne ed esulta chi aveva subito.
 - **Quanto pesa**: circa mezzo millesimo di secondo in più a fotogramma dopo il gol (20,8 → 21,3 ms; col processore rallentato ×6 78,5 → 80,3). Misurato sul PC, non su un telefono vero.
-- **Prove**: `preferiti/asta-rumore.js`: rm1 (53 azioni, 5 esiti: prima del tiro la novità non aggiunge un pixel diverso), rm2 (annullato uguale a buono fino alla decisione), rm3 (esulta la parte giusta, curva e panchina). Da spento il disegno è identico alla v865 (374 immagini).
+- **Prove**: `preferiti/asta-rumore.js`: rm4 (i suoni: il nome dell’interruttore non deve coincidere con altre cose del file, le prove mute non lo vedono), rm1 (53 azioni, 5 esiti: prima del tiro la novità non aggiunge un pixel diverso), rm2 (annullato uguale a buono fino alla decisione), rm3 (esulta la parte giusta, curva e panchina). Da spento il disegno è identico alla v865 (374 immagini).
 - **Non ancora**: negli stadi con la pista d’atletica la curva resta quella di oggi (rete, telecamera e panchina sì).
 - **Da scegliere**: se accenderlo; se va bene il settore ospiti accanto alla porta; se la panchina si deve vedere più spesso. Proposta di suono, NON fatta: il boato che parte soffocato con la rete e cresce con l'onda, più piccolo se segnano gli ospiti, e un brusio durante il VAR.

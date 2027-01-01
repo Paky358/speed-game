@@ -2352,7 +2352,7 @@
     });
     return (sc.risc = out);
   }
-  function panchinari(sc) {   // 📣 (RUMORE) altri cinque calciatori veri per squadra, seduti in panchina: mai titolari, in campo, vostri o già a scaldarsi (uguali in ogni esito)
+  function panchinari(sc) {   // 📣 (GOL_RUMORE) altri cinque calciatori veri per squadra, seduti in panchina: mai titolari, in campo, vostri o già a scaldarsi (uguali in ogni esito)
     if (sc.panc) return sc.panc; var RS = riserveScena(sc), via = {}, out = { A: [], D: [] };
     (sc.folla || []).forEach(function (o) { if (o.id) via[o.id] = 1; }); (sc.noti || []).forEach(function (y) { if (y.k) via[y.k] = 1; }); RS.A.concat(RS.D).forEach(function (r) { if (r && r.k) via[r.k] = 1; });
     ["A", "D"].forEach(function (s) {
@@ -3424,8 +3424,8 @@
   function dettagliPer(t) { if (window.__DETTAGLI != null) return !!window.__DETTAGLI; var c = null; try { c = localStorage.getItem("sg-campo-det"); } catch (e) {} if (c === "0" || c === "1") return c === "1"; return DETTAGLI === "tutti" || (DETTAGLI === "proprietario" && proprietario(t)); }
   // 📣 IL GOL CHE FA RUMORE (1 gen 2027, PROVA: il proprietario deve ancora scegliere; docs/giochi/astafanta-azioni.md): la rete che si gonfia e tiene il pallone, la curva di chi
   // ha segnato che esplode, la panchina che salta in piedi. Solo DOPO che il pallone è entrato (sc.rete): prima niente, in nessun esito. Cambia solo COME si vede, e solo col campo
-  // in prospettiva (il telefono). RUMORE: "nessuno" · "proprietario" · "tutti". Su un telefono solo: localStorage "sg-campo-rum" = "1" o "0". Per le prove: window.__RUMORE = true / false
-  var RUMORE = "nessuno", RUM = false, RUM_S = 4.2, RUM_OSPITI = { "-1": [5, 6], "1": [7, 8] };   // (RUM_S: secondi in un'azione intera; RUM_OSPITI: il settore ospiti accanto alla porta, a sinistra o a destra, se no il loro gol non si vedrebbe)
+  // in prospettiva (il telefono). GOL_RUMORE: "nessuno" · "proprietario" · "tutti". Su un telefono solo: localStorage "sg-campo-rum" = "1" o "0". Per le prove: window.__RUMORE = true / false
+  var GOL_RUMORE = "nessuno", RUM = false, RUM_S = 4.2, RUM_OSPITI = { "-1": [5, 6], "1": [7, 8] };   // (RUM_S: secondi in un'azione intera; RUM_OSPITI: il settore ospiti accanto alla porta, a sinistra o a destra, se no il loro gol non si vedrebbe)
   // da che parte sta il settore ospiti in questa azione: dove parte il tiro è dove di solito si va a esultare, e lì devono esserci i tifosi di chi attacca. Si sa dal tiro in poi e
   // dipende solo da chi attacca e da dove calcia, MAI dall'esito (prova rm1)
   function latoTiro(sc) {
@@ -3435,7 +3435,7 @@
     return (sc.latoT = q && q[1] < 0.5 ? -1 : 1);
   }
   function latoOspiti(sc) { return sc ? latoTiro(sc) * (segnaCasa(sc) ? 1 : -1) : -1; }   // (sullo schermo, e lo schermo è girato: il lato 1 del campo è a sinistra)
-  function rumorePer(t) { if (window.__RUMORE != null) return !!window.__RUMORE; var c = null; try { c = localStorage.getItem("sg-campo-rum"); } catch (e) {} if (c === "0" || c === "1") return c === "1"; return RUMORE === "tutti" || (RUMORE === "proprietario" && proprietario(t)); }
+  function rumorePer(t) { if (window.__RUMORE != null) return !!window.__RUMORE; var c = null; try { c = localStorage.getItem("sg-campo-rum"); } catch (e) {} if (c === "0" || c === "1") return c === "1"; return GOL_RUMORE === "tutti" || (GOL_RUMORE === "proprietario" && proprietario(t)); }
   function rumoreDi(sc, p) {   // chi fa festa e da quanti secondi (null: nessuno). Il gol poi annullato è identico a quello buono: la festa cala col tempo, mai per l'esito
     if (!RUM || !sc) return null;
     if (sc.dopoVar) return { sq: sc.dopoVar.sq, t: (sc.dopoVar.ph - 1) * 6, f: 0.75 };
@@ -12690,7 +12690,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       }
       return (A.tifi[key] = c);
     }
-    // 📣 (RUMORE) le coppie di tifosi, fatte una volta sola per squadra: 12 coppie, 3 pose (braccia in alto, braccia in alto che dondolano, ferme); dietro: viste di spalle
+    // 📣 (GOL_RUMORE) le coppie di tifosi, fatte una volta sola per squadra: 12 coppie, 3 pose (braccia in alto, braccia in alto che dondolano, ferme); dietro: viste di spalle
     function tifoCoppie(kit, dietro) {
       kit = kit || { a: "#e0225a", b: "#ffffff" }; var key = "R" + (dietro ? "d" : "") + kit.a + "|" + kit.b; A.tifiR = A.tifiR || {}; if (A.tifiR[key]) return A.tifiR[key]; if (Object.keys(A.tifiR).length > 7) A.tifiR = {};
       var n = 12, w = 112, h = 96, c = document.createElement("canvas"), g, r = semeRnd(hashNome(key) % 100000 + 11), i, j, q; c.width = n * w; c.height = 3 * h; g = c.getContext("2d");
@@ -12908,7 +12908,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         });
         persone(gente);
       }
-      // 📣 (RUMORE) chi è in panchina: cinque riserve sedute per parte. Quando segna la loro squadra scattano in piedi e corrono sulla riga a esultare; gli altri restano seduti.
+      // 📣 (GOL_RUMORE) chi è in panchina: cinque riserve sedute per parte. Quando segna la loro squadra scattano in piedi e corrono sulla riga a esultare; gli altri restano seduti.
       // Nello stacco (📺) si vede proprio lo scatto: il primo decimo di secondo sono ancora seduti
       function panchinaViva(gente, casaA) {
         var RB = rumoreDi(sc, p), PA = panchinari(sc), ST = sc.stacco, t = ST ? (ST.ph - 1) * 6 : RB ? RB.t : 0;
@@ -13029,7 +13029,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         if (bx1 > bx0 && by1 > by0) ctx.drawImage(lc, bx0 * LS, by0 * LS, (bx1 - bx0) * LS, (by1 - by0) * LS, bx0, by0, bx1 - bx0, by1 - by0);
         lx.setTransform(1, 0, 0, 1, 0, 0); lx.clearRect(bx0 * LS - 2, by0 * LS - 2, (bx1 - bx0) * LS + 4, (by1 - by0) * LS + 4);   // (il foglio torna pulito per la prossima volta)
       }
-      // 📣 LA CURVA CHE ESPLODE (RUMORE): i tifosi di chi ha segnato, a coppie, saltano con le braccia in alto (l'onda parte da dietro la porta); gli altri restano fermi, in penombra.
+      // 📣 LA CURVA CHE ESPLODE (GOL_RUMORE): i tifosi di chi ha segnato, a coppie, saltano con le braccia in alto (l'onda parte da dietro la porta); gli altri restano fermi, in penombra.
       // Le coppie sono immagini fatte una volta sola per squadra (tifoCoppie): a ogni fotogramma si incollano e basta
       function filaRumore(BC, riga, xl, xr, top, bot, RU, golCasa, OSP) {
         var T = SPALTI.curva, kx = (xr - xl) / BC.c.width, hR = bot - top, SQ = golCasa ? spT.casa : spT.ospiti, F = tifoCoppie(SQ), n = Math.ceil(SP_N * T.blocchi.length), b, q, buio = Math.min(1, RU.t / 0.5) * 0.42;
@@ -14301,7 +14301,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       A.raf = requestAnimationFrame(passo);
       R.dopo(lungo, function () { finita = true; if (A.sc !== sc) { if (!fatto) { fatto = true; alDunque(); } return poi(); } if (A.raf) cancelAnimationFrame(A.raf); A.raf = 0; if (document.body.contains(cv)) disegna(sc, pFine); /* (📺 se intanto è partito lo stacco, lo si lascia andare) */ if (!fatto) { fatto = true; alDunque(); } if (RUM && A.sc === sc && sc.rete != null && A.pv) restaViva(sc, pFine, R, g0 + lungo); poi(); });
     };
-    function restaViva(sc, pF, R, da) {   // 📣 (RUMORE) l'azione è finita: i calciatori restano sull'ultimo istante, la curva continua (uguale per il gol buono e per quello che il VAR sta guardando)
+    function restaViva(sc, pF, R, da) {   // 📣 (GOL_RUMORE) l'azione è finita: i calciatori restano sull'ultimo istante, la curva continua (uguale per il gol buono e per quello che il VAR sta guardando)
       (function passo() { if (!document.body.contains(cv) || A.sc !== sc) { A.raf = 0; return; } sc.oltre = Math.max(0, R.g() - da) / 1000; disegna(sc, pF); A.raf = sc.oltre < 8 ? requestAnimationFrame(passo) : 0; })();
     }
     A.gioca = function (sc, dur, alDunque, poi) {

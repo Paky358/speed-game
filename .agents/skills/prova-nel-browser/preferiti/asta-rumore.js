@@ -1,8 +1,9 @@
-// 📣 IL GOL CHE FA RUMORE (1 gen 2027, interruttore RUMORE in asta.js): rete, curva e panchina dopo il gol.
+// 📣 IL GOL CHE FA RUMORE (1 gen 2027, interruttore GOL_RUMORE in asta.js): rete, curva e panchina dopo il gol.
 // Uso: await COPIONE.carica("preferiti/asta-rumore.js"); await COPIONE.prova("rm1")
 // rm1 Niente spoiler, pixel per pixel: la stessa azione col gol, la parata, il palo, la traversa e il fuori è la stessa immagine finché il pallone fa la stessa strada.
 // rm2 Il gol buono che passa dal VAR e il gol annullato: la stessa immagine per tutta l'azione E per tutta l'attesa (la festa non dice niente prima della decisione).
 // rm3 Esulta la parte giusta (curva e panchina di chi ha segnato, casa e ospiti), e dopo «annullato» quella di chi difendeva.
+// rm4 I suoni: il fruscio dei fischi e della folla si crea ancora (1 gen 2027: l interruttore aveva lo stesso nome della sua memoria, e le prove mute non se ne accorgevano).
 (function () {
   "use strict";
   var W = window, no = COPIONE.aiuti.no;
@@ -11,7 +12,7 @@
     if (!await W.aspetta(function () { return w.SG_FANTA_CALCIATORI && w.SG_FANTA_SQUADRE && w.SG_FANTA_STATISTICHE && w.SG_FANTA_RUOLI; }, 20000)) no("i dati del fanta non arrivano");
     var src = (await (await fetch("/js/games/asta.js?" + Date.now())).text()).replace(/\r\n/g, "\n"), ag = "  function costruisciMazzoFanta(n) {";
     if (src.split(ag).length !== 2) no("non trovo il mazzo del fanta");
-    src = src.replace(ag, "FUORI.cl = classificaFanta; FUORI.lista = listaMomenti; FUORI.momento = momentoSerieA; FUORI.campo = campoAzioni; FUORI.taglio = taglioGiornata; FUORI.scena = scena; FUORI.carica = caricaSpalti; FUORI.SPALTI = SPALTI; FUORI.rumoreDi = rumoreDi; FUORI.festaCasa = festaCasa; FUORI.lungo = lungo;\n" + ag);
+    src = src.replace(ag, "FUORI.fruscio = rumore; FUORI.cl = classificaFanta; FUORI.lista = listaMomenti; FUORI.momento = momentoSerieA; FUORI.campo = campoAzioni; FUORI.taglio = taglioGiornata; FUORI.scena = scena; FUORI.carica = caricaSpalti; FUORI.SPALTI = SPALTI; FUORI.rumoreDi = rumoreDi; FUORI.festaCasa = festaCasa; FUORI.lungo = lungo;\n" + ag);
     new w.Function("SG", "FUORI", src)({ registra: function () {}, bot: w.SG && w.SG.bot }, F);
     F.carica(); if (!await W.aspetta(function () { return F.SPALTI.stato === 2; }, 15000)) no("gli spalti non arrivano");
     var S = w.SGAstaAspetto; ["movimento", "inquadratura", "luci", "dettagli", "campoNuovo", "rumore"].forEach(function (k) { S[k](true); });
@@ -70,5 +71,9 @@
       var s3 = {}; for (var k in s) s3[k] = s[k]; s3.dopoVar = { sq: "D", ph: 1.05, p: 1 }; var r3 = X.F.rumoreDi(s3, 1); if (!r3 || r3.sq !== "D") ko.push("dopo l'annullato non esulta chi difendeva");
     });
     if (!visti.c || !visti.f) no("mancano gol di casa o degli ospiti: " + JSON.stringify(visti)); if (ko.length) no(ko.length + ": " + ko.slice(0, 8).join(" · ")); return "OK: " + visti.c + " gol di casa, " + visti.f + " degli ospiti";
+  } });
+  COPIONE.aggiungi("rm4", { nome: "Fanta, il gol che fa rumore: il fruscio dei suoni si crea ancora", fai: async function () {
+    var X = await prepara(), b = X.F.fruscio({ sampleRate: 100, createBuffer: function (c, n) { var d = new Float32Array(n); return { length: n, getChannelData: function () { return d; } }; } });
+    if (!b || typeof b !== "object" || b.length !== 200 || !b.getChannelData(0).some(function (v) { return v; })) no("il fruscio non è un suono: " + String(b)); return "OK: il fruscio c è";
   } });
 })();
