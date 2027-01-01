@@ -28,6 +28,7 @@
     for (var m of [[412, 800], [340, 560], [360, 400], [920, 700, true]]) {
       var X = await prepara(m[2]), d = X.d, box = d.createElement("div"); box.style.cssText = "position:fixed;left:0;top:0;width:" + m[0] + "px;height:" + m[1] + "px;z-index:99999"; d.body.appendChild(box);
       var az = X.F.campo(function (t, a) { var e = d.createElement(t); if (a && a.class) e.className = a.class; return e; }, box); az.ps = true; az.misura();
+      if (X.w.SGAstaAspetto && X.w.SGAstaAspetto.rumore) X.w.SGAstaAspetto.rumore(m[0] !== 340);   // 📣 (anche con «il gol che fa rumore» acceso: la rete si gonfia di più e trema)
       var L = (await scene(X.w, X.F)).filter(function (s) { return s.palla && s.attori && !s.stacco && !s.quarto; }), su = 0, giu = 0;
       L = L.filter(function (s) { return s.verso < 0 ? su++ < 14 : giu++ < 14; }); if (su < 5 || giu < 5) no("poche scene " + su + "/" + giu);
       L.forEach(function (sc) { [0.2, 0.5, 0.7, 0.85, 1].concat(sc.rete != null ? [sc.rete + 0.04, sc.rete + 0.08, sc.rete + 0.14] : []).forEach(function (p) {
