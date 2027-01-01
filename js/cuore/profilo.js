@@ -597,10 +597,10 @@
     for (var i = 0; i < 40; i++) { var n = nomeCaso(prima); if (!nomeDiAltri(n.nome)) return n; prima = n.nome; }
     return nomeCaso(prima);
   }
-  function nomeBuono(n, avviso, campo) {
+  function nomeBuono(n, avviso, campo, salva) {   // (salva = un profilo vero: vedi nomeRiservato in core.js)
     if (n.length < 2) { avviso.textContent = "Scrivi il tuo nome (almeno 2 lettere), o tocca 🎲."; campo.focus(); return false; }
     if (!/[a-z0-9]/i.test(n)) { avviso.textContent = "Nel nome serve almeno una lettera o un numero."; campo.focus(); return false; }
-    if (cuore.nomeRiservato && cuore.nomeRiservato(n)) { avviso.textContent = "Questo nome è già di un altro profilo: scegline un altro, o tocca «Ho già un profilo»."; campo.focus(); return false; }
+    if (cuore.nomeRiservato && cuore.nomeRiservato(n, salva)) { avviso.textContent = "Questo nome è già di un altro profilo: scegline un altro, o tocca «Ho già un profilo»."; campo.focus(); return false; }
     return true;
   }
   // l'ospite che c'è su questo telefono ({ id, nome, … } o null)
@@ -759,7 +759,7 @@
     function salva() {
       if (bSalva.disabled) return;
       var n = String(nome.value || "").replace(/\s+/g, " ").trim().slice(0, 16), pw = pwd.value || "";
-      if (!nomeBuono(n, avviso, nome)) return;
+      if (!nomeBuono(n, avviso, nome, true)) return;
       if (pw.length < 6) { avviso.textContent = "La password deve avere almeno 6 caratteri."; pwd.focus(); return; }
       if (!(window.SGNube && SGNube.disponibile())) { avviso.textContent = "Serve internet: controlla il Wi-Fi o i dati e riprova."; return; }
       bSalva.disabled = true; avviso.textContent = "Salvo il tuo profilo…";

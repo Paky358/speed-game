@@ -1196,7 +1196,15 @@
   var AIUTO_FACCE = "Sery💗🎀";
   function chiaveDi(nome) { return window.SGNube && SGNube.chiaveNome ? SGNube.chiaveNome(nome) : String(nome || "").trim().toLowerCase(); }
   function aiutaFacce() { var io = profiloAttivo(); return !!(io && io.nome && !io.ospite) && chiaveDi(io.nome) === chiaveDi(AIUTO_FACCE); }
-  function nomeRiservato(n) { var k = String(n || "").trim().toUpperCase(); return k === PROPRIETARIO || chiaveDi(n) === chiaveDi(AIUTO_FACCE); }   // (👤 l'ospite non può chiamarsi così)
+  // 👀 CHI VEDE TUTTI I GIOCHI (1 gen 2027, il proprietario: «deve avere tutti i privilegi che ha il pappone nella visibilità dei giochi, intendo,
+  // per il resto no»): vede e apre i giochi nascosti (giocoNascosto) e quelli fuori dal lancio (lancioAcceso). SOLO quello: vedeTutto() si usa in quei
+  // due punti e basta, MAI dentro eProprietario() (ordine dei giochi, Prova da solo, Numeri, Bot, facce, interruttori restano spenti).
+  // Riconosciuto come AIUTO_FACCE: la chiave del nome del profilo (quella del login, unica), mai un ospite. → docs/home.md
+  var VEDE_TUTTO = ["Gelatu"];
+  function inVedeTutto(n) { var k = chiaveDi(n); return VEDE_TUTTO.some(function (x) { return chiaveDi(x) === k; }); }
+  function vedeTutto() { var io = profiloAttivo(); return !!(io && io.nome && !io.ospite) && inVedeTutto(io.nome); }
+  // (👤 l'ospite non può chiamarsi così. salva = sta salvando un profilo VERO: un nome di VEDE_TUTTO passa, se è già preso lo rifiuta l'accesso)
+  function nomeRiservato(n, salva) { var k = String(n || "").trim().toUpperCase(); return k === PROPRIETARIO || chiaveDi(n) === chiaveDi(AIUTO_FACCE) || (!salva && inVedeTutto(n)); }
   var schedaAiuto = null;
   function schedaAiutoFacce(opz) {   // (come la scheda del proprietario: una lettura per 5 s; l'ospite: vedi schedaOspite)
     var N = window.SGNube;
@@ -1359,7 +1367,7 @@
   //   L'INTERRUTTORE è questa lista: un gioco qui dentro non ha la tessera in home, non è nella scelta della Sala, del torneo e di
   //   «Scegliamo insieme», né nelle pagine dei trofei. Il codice NON è cancellato: per riaccenderlo basta togliere il suo nome da qui.
   //   Chi apre un link vecchio di una sua stanza, o segue la Sala di qualcuno che lo fa partire, ci entra lo stesso (giocoDa li trova tutti).
-  //   NASCOSTI_AL_PROPRIETARIO = false: IL PAPPONE li vede ancora (per provarli); true = nascosti anche a lui.
+  //   NASCOSTI_AL_PROPRIETARIO = false: IL PAPPONE li vede ancora (per provarli); true = nascosti anche a lui. Li vede anche chi è in VEDE_TUTTO.
   var GIOCHI_NASCOSTI = { garapesca: 1, navale: 1, pendolo: 1, taboo: 1, tombola: 1, tabellone: 1, rime: 1 };   // tombola: nascosta finché il proprietario non la approva (4 dic 2026)   // (Il Quiz e Indovina il Numero, nati nascosti il 4 dic 2026, visibili a tutti dal 6 dic 2026; 🎱 il Biliardo, nato nascosto il 4 dic 2026, visibile a tutti dal 6 dic 2026 sera: il proprietario tramite il Cervello)   // tabellone: nato nascosto (crea-gioco.js, 13 dic 2026)   // rime: nato nascosto (crea-gioco.js, 14 dic 2026)
   var NASCOSTI_AL_PROPRIETARIO = false;
   // 🚀 LA PRIMA SCHERMATA PER IL LANCIO (17 dic 2026, il proprietario per il lancio su TikTok: «tenere sull'app giusto i giochi migliori e
@@ -1375,7 +1383,7 @@
   var LANCIO_TENDENZA = ["astafanta", "quiz", "impostore"];
   var LANCIO_NOVITA = ["memata", "ordine"];
   var LANCIO_ANCHE = [];   // (altri giochi in vista dopo i 10. 17 dic 2026, il proprietario su Lanterne di Mario: «Va in arrivo»; per rimetterla in vista: ["lanterne"])
-  function lancioAcceso() { var o = window.__lancio; return (o === true || (o !== false && LANCIO)) && !eProprietario(); }
+  function lancioAcceso() { var o = window.__lancio; return (o === true || (o !== false && LANCIO)) && !eProprietario() && !vedeTutto(); }
   function lancioFuori(id) { return lancioAcceso() && LANCIO_GIOCHI.indexOf(id) < 0 && LANCIO_ANCHE.indexOf(id) < 0; }
   // i giochi «in arrivo»: quelli visibili che col lancio non sono in vista (mai i nascosti), nell'ordine del proprietario
   function giochiInArrivo() {
@@ -1386,7 +1394,7 @@
       .filter(function (x) { return !giocoNascosto(x.g.id) && lancioFuori(x.g.id); })
       .sort(function (a, b) { return a.k - b.k || a.i - b.i; }).map(function (x) { return x.g; });
   }
-  function giocoNascosto(id) { return !!GIOCHI_NASCOSTI[id] && (NASCOSTI_AL_PROPRIETARIO || !eProprietario()); }
+  function giocoNascosto(id) { return !!GIOCHI_NASCOSTI[id] && (NASCOSTI_AL_PROPRIETARIO || !eProprietario()) && !vedeTutto(); }
   function ordinaGiochi() {
     var ord = ordineVale(), pos = {}, n = ord.length;
     ord.forEach(function (id, i) { pos[id] = i; });
