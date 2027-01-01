@@ -2490,7 +2490,7 @@
   }
   // (al massimo VOCI_MAX suoni veri insieme, e il calcio non più di uno ogni 80 ms: a ⏩ in un'azione piena di tocchi si accavallavano;
   // finito un suono i suoi pezzi si staccano subito, così la memoria non cresce)
-  var VOCI = 0, VOCI_MAX = 8, ULTIMO_VERO = {};
+  var VOCI = 0, VOCI_MAX = 8, ULTIMO_VERO = {}, FESTA_S = [];
   function vero(k, vol, op) {   // suona una registrazione (op: { rate, dopo (s), fin, fout (s), dur (s) }); false se non c'è
     var b = VERI[k]; if (!b || document.hidden) return false; var c = ctx(); if (!c) return false; op = op || {};   // (ctx() risveglia l'audio, come per gli altri suoni)
     var adesso = Date.now(); if (VOCI >= VOCI_MAX || (k === "calcio" && adesso - (ULTIMO_VERO[k] || 0) < 80)) return true;   // (troppi insieme: questo si salta, in silenzio)
@@ -2500,10 +2500,14 @@
       var d = Math.min(op.dur || b.duration, b.duration / (op.rate || 1));
       if (op.fin) { g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + op.fin); } else g.gain.setValueAtTime(vol, t);
       if (op.fout) { g.gain.setValueAtTime(vol, t + Math.max(op.fin || 0, d - op.fout)); g.gain.linearRampToValueAtTime(0.0001, t + d); }
-      s.connect(g); g.connect(c.destination); VOCI++;
+      s.connect(g); g.connect(c.destination); VOCI++; if (RUM && (k === "boato" || k === "coro")) FESTA_S = FESTA_S.slice(-5).concat([{ c: c, g: g, s: s }]);   // 📣 (per spegnerli se il gol è annullato)
       s.onended = function () { VOCI = Math.max(0, VOCI - 1); try { s.disconnect(); g.disconnect(); } catch (e) {} s.onended = null; };
       s.start(t, 0, d + 0.02); return true;
     } catch (e) { return false; }
+  }
+  function zittaFesta(casa) {   // 📣 (GOL_RUMORE, 1 gen 2027) arriva «GOL ANNULLATO!»: il boato e il coro di chi esultava si spengono insieme alla curva, poi la delusione. Mai prima della decisione
+    FESTA_S.forEach(function (x) { try { var t = x.c.currentTime, v = x.g.gain; if (v.cancelAndHoldAtTime) v.cancelAndHoldAtTime(t); else v.cancelScheduledValues(t); v.setTargetAtTime(0.0001, t, 0.13); x.s.stop(t + 1); } catch (e) {} }); FESTA_S = [];
+    vero("ooh", casa ? 0.6 : 0.2, { rate: 0.9, dopo: 0.15 });
   }
   // 🎙 LA TELECRONACA DI PROVA (31 dic 2026, il proprietario: «sarebbe bellissimo se ai gol facciamo fare la voce per ogni calciatore in modo che sembri più una
   // telecronaca vera, però è solo un'idea»; poi «facciamo la prova su 5 calciatori»). Un urlo (dal seme) e il nome di chi ha segnato. Parte SOLO a gol
@@ -2559,6 +2563,7 @@
   var FOLLA = null;
   function follaVolume(v, svelto) {
     if (v > 0.0001 && document.hidden) return;   // (app in secondo piano: si alza solo quando si torna)
+    if (RUM && v >= 0.018) v = Math.max(v, 0.045);   // 📣 (il brusio sotto le azioni si sente davvero: uguale in ogni azione, non dice niente)
     var c = ctx(); if (!c) return;
     try {
       if (!FOLLA && v > 0) {
@@ -8290,7 +8295,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     if (t === "ann" || varOk) {
       passi.push({ ms: dopoG, resta: true });
       passi.push({ avviso: ["📺 IL VAR CONTROLLA…", (e.perche || e.varOk) === "fuorigioco" ? "tracciano le linee del fuorigioco" : "un attimo di attesa"], ms: 2600, varFg: (e.perche || e.varOk) === "fuorigioco" });   // (📺 sul fuorigioco: il fermo immagine)
-      if (t === "ann") passi.push({ avviso: ["❌ GOL ANNULLATO!", { fuorigioco: "per fuorigioco", fallo: "c'era un fallo in attacco", mano: "per un tocco di mano" }[e.perche] || "dal VAR", "niente punti"], ms: T[3], resta: true, gufoEsito: true, fai: function () { if (RUM) sc.spegne = sc.oltre || 0; festaVar("D", 1100); } });
+      if (t === "ann") passi.push({ avviso: ["❌ GOL ANNULLATO!", { fuorigioco: "per fuorigioco", fallo: "c'era un fallo in attacco", mano: "per un tocco di mano" }[e.perche] || "dal VAR", "niente punti"], ms: T[3], resta: true, gufoEsito: true, fai: function () { if (RUM) { sc.spegne = sc.oltre || 0; if (!inRitardo(R)) zittaFesta(festaCasa(sc, { sq: "A" })); } festaVar("D", 1100); } });
       else {   // ✅ convalidato: la scritta, poi la festa e i punti di sempre
         passi.push({ avviso: ["✅ GOL CONVALIDATO!", { fuorigioco: "posizione regolare", fallo: "nessun fallo in attacco", mano: "nessun tocco di mano" }[e.varOk] || "il VAR conferma"], ms: 1100, resta: true });
         passi.push({ fai: function () { x.varFatto = true; dunqueSerieA(R, x, t, esito, sqA, pos, seme); festaVar("A", 0); }, ms: T[3], resta: true, gufoEsito: true });
@@ -14264,11 +14269,11 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       (sc.fischi || []).forEach(function (t) { l.push({ t: t, f: function () { SUONI.fischio(1); } }); });
       sc.scritte.forEach(function (x) {
         var w = x.testo;
-        l.push({ t: x.t, f: /GOL|CUCCHIAIO/.test(w) ? function () { SUONI.rete(); SUONI.boato(RIVELA && RIVELA.zona ? 1.25 : 1, !segnaCasa(sc)); } : /PALO|TRAVERSA/.test(w) ? function () { SUONI.palo(); SUONI.ooh(); } :
+        l.push({ t: RUM && /GOL|CUCCHIAIO/.test(w) && sc.rete != null ? Math.max(x.t, tFondo(sc) || 0) : x.t, f: /GOL|CUCCHIAIO/.test(w) ? function () { SUONI.rete(); SUONI.boato(RIVELA && RIVELA.zona ? 1.25 : 1, !segnaCasa(sc)); } : /PALO|TRAVERSA/.test(w) ? function () { SUONI.palo(); SUONI.ooh(); } :
           /PARAT|PARA ANCHE|LINEA|BLOCCA|PIEDE|ANGOLO|MIRACOLO|DUE TEMPI/.test(w) ? function () { SUONI.calcio(0.5); SUONI.ooh(); } : function () { SUONI.ooh(); } });
       });
       if (sc.tipo === "rig" && sc.rete == null && sc.sqN) l.push({ t: sc.dunque + 0.005, f: function () { SUONI.boato(RIVELA && RIVELA.zona ? 1.1 : 0.85, !festaCasa(sc, { sq: "D" })); } });   // 📣 (11 dic 2026) il rigore parato o sbagliato: esultano i tifosi di chi difende (gli ospiti: il boato piccolo del loro settore)
-      return l.sort(function (a, b) { return a.t - b.t; });
+      return l.sort(function (a, b) { return a.t - b.t; });   // (📣 RUM: il boato e la rete partono quando il pallone tocca il fondo della rete, in ogni gol, anche in quello poi annullato)
     }
     A.vel = 1;   // (⏩ Veloce: 2)
     // gioca un'azione: dur ms (più lunga se c'è il rallentatore); alDunque() quando arriva al momento clou; poi() alla fine
