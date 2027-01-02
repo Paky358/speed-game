@@ -5383,6 +5383,61 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .al-gradi-riga .al-stemma.foto{ width:38px; height:38px; }
 .sl-grado .al-stemma.foto{ width:16px; height:16px; vertical-align:-3px; }
 
+/* =========================================================
+   🏛️ LA BACHECA DEI GRADI (2 gen 2027, js/cuore/bacheca.js): le targhe dei mesi chiusi nel Profilo e nella scheda, e la targhetta del
+   mese scorso dietro al nome. Tre aspetti (ASPETTO): A = la fascia, B = la targhetta di metallo, C = il gagliardetto. I colori sono
+   quelli dei dieci gradini (--al). Fondi semplici: gli emblemi grandi li fa Gemini (testi in D:/SG-bacheca/gemini.md).
+   ========================================================= */
+.al-riga{ width:100%; font:inherit; color:inherit; text-align:left; } button.al-riga{ cursor:pointer; }
+/* la targhetta dietro al nome */
+.bh-con{ position:relative; isolation:isolate; }
+.bh-fascia{ position:absolute; inset:0; z-index:-1; display:flex; align-items:center; justify-content:flex-end; gap:6px; padding-right:10px; border-radius:inherit; overflow:hidden; pointer-events:none; color:var(--o-testo); }
+.bh-f-t{ display:flex; flex-direction:column; align-items:flex-end; line-height:1.15; text-align:right; white-space:nowrap; }
+.bh-f-t small{ font-size:.66rem; font-weight:600; opacity:.85; } .bh-f-t b{ font-size:.84rem; font-weight:800; }
+.bh-fascia .al-stemma.foto.bh-f-s, .bh-fascia .al-stemma.bh-f-s{ width:38px; height:38px; }
+.tp-posto.bh-con .tp-chi{ max-width:54%; flex:0 1 auto; } .tp-posto.bh-con .tp-tu{ position:absolute; left:44px; bottom:4px; padding:1px 7px; font-size:.62rem; }
+/* A · la fascia: il colore del grado entra da destra, lo stemma grande tagliato dal bordo */
+.bh-A.bh-fascia{ background:linear-gradient(90deg, transparent 18%, color-mix(in srgb, var(--al) 30%, transparent) 55%, color-mix(in srgb, var(--al) 62%, transparent) 100%); }
+.bh-A.bh-fascia:not(.piccola){ padding-right:0; } .bh-A.bh-fascia:not(.piccola) .al-stemma.foto.bh-f-s{ width:74px; height:74px; margin:-10px -8px -10px -6px; }
+/* B · la targhetta di metallo, avvitata a destra */
+.bh-B.bh-fascia{ background:linear-gradient(90deg, transparent 30%, color-mix(in srgb, var(--al) 18%, transparent) 100%); padding-right:8px; gap:4px; }
+.bh-B .bh-f-t{ order:2; align-items:center; text-align:center; padding:4px 12px; border-radius:6px; color:#fff; text-shadow:0 1px 2px rgba(0,0,0,.6);
+  background:radial-gradient(circle at 5px 50%, rgba(0,0,0,.45) 1.5px, transparent 2px), radial-gradient(circle at calc(100% - 5px) 50%, rgba(0,0,0,.45) 1.5px, transparent 2px), linear-gradient(165deg, color-mix(in srgb, var(--al) 70%, #fff) 0%, color-mix(in srgb, var(--al) 66%, #000) 30%, color-mix(in srgb, var(--al) 42%, #000) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45), inset 0 0 0 1px rgba(0,0,0,.25), 0 3px 8px rgba(0,0,0,.35); }
+.bh-B.bh-fascia .al-stemma.foto.bh-f-s{ width:34px; height:34px; order:1; }
+/* C · il gagliardetto appeso in alto, con le strisce */
+.bh-C.bh-fascia{ background:repeating-linear-gradient(115deg, color-mix(in srgb, var(--al) 24%, transparent) 0 14px, color-mix(in srgb, var(--al) 10%, transparent) 14px 28px); -webkit-mask-image:none; align-items:center; }
+.bh-C.bh-fascia:not(.piccola) .al-stemma.foto.bh-f-s{ width:44px; height:calc(100% - 4px); align-self:flex-start; background:linear-gradient(180deg, color-mix(in srgb, var(--al) 85%, #fff), color-mix(in srgb, var(--al) 70%, #000)); clip-path:polygon(0 0, 100% 0, 100% 72%, 50% 100%, 0 72%); }
+.bh-C.bh-fascia:not(.piccola) .al-stemma.foto.bh-f-s img{ inset:2px 5px 12px; width:auto; height:auto; max-width:34px; max-height:34px; margin:0 auto; }
+/* al tavolo e in saletta: solo il colore e lo stemma piccolo */
+.bh-fascia.piccola{ padding-right:3px; border-radius:8px; background:linear-gradient(90deg, color-mix(in srgb, var(--al) 16%, transparent), color-mix(in srgb, var(--al) 58%, transparent)); }
+.bh-fascia.piccola .al-stemma.foto.bh-f-s{ width:17px; height:17px; }
+.sf-n.bh-con{ padding:1px 6px; border-radius:8px; } .sf-n .bh-fascia.piccola .al-stemma{ display:none; }
+.st-sq-testa.bh-con .st-sq-nomi > b:first-child{ padding-right:16px; } .st-sq-testa .bh-fascia.piccola{ align-items:flex-start; padding:1px 2px 0 0; }
+/* il podio del mese: il filo d'oro, d'argento, di bronzo */
+.bh-fascia.pod{ box-shadow:inset 0 0 0 1.5px var(--bh-pod); } .pod.p1{ --bh-pod:var(--n-monete); } .pod.p2{ --bh-pod:#cfd6e4; } .pod.p3{ --bh-pod:#d08b52; }
+/* la bacheca */
+.bh-profilo{ margin:0 0 14px; } .bh-parete{ display:flex; flex-direction:column; gap:8px; }
+.bh-griglia{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; }
+.bh-targa{ position:relative; display:flex; flex-direction:column; align-items:center; gap:4px; min-width:0; padding:10px 6px 9px; border-radius:14px; text-align:center; color:var(--o-testo); overflow:hidden; border:1px solid color-mix(in srgb, var(--al) 45%, transparent); background:var(--o-carta); }
+.bh-t{ display:flex; flex-direction:column; gap:1px; min-width:0; max-width:100%; } .bh-mese{ font-size:.7rem; color:var(--o-tenue); } .bh-nome{ font-size:.82rem; line-height:1.15; } .bh-det{ font-size:.7rem; color:var(--o-tenue); }
+.bh-targa .al-stemma.foto.bh-s{ width:52px; height:52px; } .bh-targa.grande{ flex-direction:row; gap:12px; padding:12px 14px; text-align:left; } .bh-targa.grande .al-stemma.foto.bh-s{ width:84px; height:84px; }
+.bh-targa.grande .bh-mese{ font-size:.82rem; } .bh-targa.grande .bh-nome{ font-size:1.25rem; } .bh-targa.grande .bh-det{ font-size:.84rem; }
+.bh-targa.pod{ border-color:var(--bh-pod); box-shadow:inset 0 0 0 1px var(--bh-pod), 0 0 16px -4px var(--bh-pod); } .bh-targa.pod .bh-det{ color:var(--bh-pod); font-weight:800; }
+.bh-targa.corso{ border-style:dashed; background:none !important; } .bh-targa.corso .bh-s{ opacity:.5; }
+.bh-A.bh-targa{ background:radial-gradient(130% 110% at 50% 0%, color-mix(in srgb, var(--al) 34%, transparent), transparent 70%), var(--o-carta); }
+.bh-A.bh-targa.grande{ background:linear-gradient(100deg, color-mix(in srgb, var(--al) 48%, transparent), color-mix(in srgb, var(--al) 10%, transparent) 75%), var(--o-carta); }
+.bh-B.bh-targa:not(.corso){ --o-tenue:rgba(255,255,255,.86); color:#fff; text-shadow:0 1px 2px rgba(0,0,0,.55); border-color:rgba(0,0,0,.35); border-radius:8px;
+  background:radial-gradient(circle at 8px 8px, rgba(0,0,0,.5) 2px, transparent 2.6px), radial-gradient(circle at calc(100% - 8px) 8px, rgba(0,0,0,.5) 2px, transparent 2.6px), radial-gradient(circle at 8px calc(100% - 8px), rgba(0,0,0,.5) 2px, transparent 2.6px), radial-gradient(circle at calc(100% - 8px) calc(100% - 8px), rgba(0,0,0,.5) 2px, transparent 2.6px),
+  linear-gradient(160deg, color-mix(in srgb, var(--al) 62%, #fff) 0%, color-mix(in srgb, var(--al) 72%, #000) 38%, color-mix(in srgb, var(--al) 46%, #000) 100%); box-shadow:inset 0 1px 0 rgba(255,255,255,.4), 0 4px 10px rgba(0,0,0,.3); }
+.bh-B.bh-targa.pod{ box-shadow:inset 0 0 0 2px var(--bh-pod), 0 0 16px -4px var(--bh-pod); } .bh-B.bh-targa.pod .bh-det{ color:#fff; }
+.bh-C.bh-targa:not(.grande){ border:0; border-radius:0; padding-bottom:26px; clip-path:polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%); background:linear-gradient(180deg, color-mix(in srgb, var(--al) 62%, #0b0e24), color-mix(in srgb, var(--al) 30%, #0b0e24)); --o-tenue:rgba(255,255,255,.8); }
+.bh-C.bh-targa.corso:not(.grande){ background:var(--o-carta) !important; } .bh-C.bh-targa.pod:not(.grande){ border-top:4px solid var(--bh-pod); box-shadow:none; }
+.bh-C.bh-targa.grande{ background:repeating-linear-gradient(115deg, color-mix(in srgb, var(--al) 34%, transparent) 0 22px, color-mix(in srgb, var(--al) 16%, transparent) 22px 44px), var(--o-carta); }
+.bh-tutte{ display:block; margin:8px auto 0; padding:8px 14px; border:0; background:none; color:var(--o-testo); font:inherit; font-size:.86rem; font-weight:700; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+.bh-foglio .sl-foglio-corpo{ padding:3px 4px 8px; margin:0 -4px; } .bh-sc-chi{ display:flex; align-items:center; gap:10px; min-width:0; } .bh-sc-chi > span:last-child{ display:flex; flex-direction:column; min-width:0; } .bh-sc-nome{ font-size:1.1rem; overflow-wrap:anywhere; } .bh-sc-chi small{ font-size:.8rem; font-weight:500; color:var(--o-tenue); }
+@media (min-width:900px) and (orientation:landscape) and (pointer:fine){ .bh-profilo .bh-griglia, .bh-foglio .bh-griglia{ grid-template-columns:repeat(4, minmax(0,1fr)); } }
+
 /* 👤 «COME TI CHIAMI?» (21 dic 2026): la prima apertura da ospite. Misure normali (niente tasti o scritte giganti): il «▶ Gioca»
    è un tasto come gli altri (la classe bp-gioca resta per le prove), il nome scritto in grande quanto un campo */
 /* (22 dic 2026) il titolo su una riga e la spiegazione sotto: affiancati, a 375 px «Come ti chiami?» andava a capo tre volte */

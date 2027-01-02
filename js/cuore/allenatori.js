@@ -225,7 +225,7 @@
     var n = +info.n || 0, gi = partiRoma(ora()).day;
     if (+info.m !== m || n < 1 || p > GRADI[Math.max(0, GRADI.length - 1 - GIU_MESE)].soglia + MAX_PUNTI * n || n > MAX_PARTITE_GIORNO * gi + 5) return null;
     var P = profilo(), io = !!(P && (x.uid === (window.SGNube && SGNube.utente && SGNube.utente() || {}).uid || x.nome === P.nome));
-    return { uid: x.uid, nome: x.nome, gettone: x.gettone || null, omino: x.omino || null, emoji: x.emoji, p: p, g: gradoDi(p), n: n, io: io };
+    return { uid: x.uid, nome: x.nome, gettone: x.gettone || null, omino: x.omino || null, emoji: x.emoji, p: p, g: gradoDi(p), n: n, io: io, t: x["alt_" + gioco] };
   }
   function valido(gioco, M) { return function (x) { return !!riga(x, gioco, M); }; }
   function limiti(M) { var b = numMese(M) * 100000; return { min: b, max: b + 99999 }; }
@@ -335,7 +335,7 @@
   }
   function rigaMese(x, p, n) {   // (null = un numero impossibile)
     if (!(p >= 0) || n < 1 || p > GRADI[GRADI.length - 1 - GIU_MESE].soglia + MAX_PUNTI * n || n > MAX_PARTITE_GIORNO * 31) return null;
-    return { uid: x.uid || "", nome: x.nome, gettone: x.gettone || null, emoji: x.emoji, p: p, g: gradoDi(p) };
+    return { uid: x.uid || "", nome: x.nome, gettone: x.gettone || null, emoji: x.emoji, p: p, g: gradoDi(p), t: x.alt_astafanta };
   }
 
   // =========================================================
@@ -378,7 +378,11 @@
   function rigaClassifica(r, pos) {
     var med = pos === 1 ? "🥇" : pos === 2 ? "🥈" : pos === 3 ? "🥉" : pos ? pos + "°" : "–", nome = el("b", { text: r.io ? r.nome + " (tu)" : r.nome }), sg = r.pg && cuore.personaggi.segno();
     if (sg) nome.appendChild(sg);   // (il segno accanto ai personaggi: solo IL PAPPONE)
-    return el("div", { class: "al-riga" + (r.io ? " io" : "") + (pos && pos <= 3 ? " podio p" + pos : "") }, [
+    // 🏛️ toccando la riga si apre la sua bacheca (js/cuore/bacheca.js)
+    var B = cuore.bacheca, apre = B && B.vista() ? function () {
+      B.scheda({ uid: r.io || r.pg ? null : r.uid || "-", nome: r.nome, gettone: r.gettone, omino: r.omino, emoji: r.emoji, g: r.adesso === false ? null : r.g, p: r.p, targhe: r.io ? B.mie("astafanta") : r.pg ? cuore.personaggi.targhe(r.k) : B.leggi(r.t, "astafanta") });
+    } : null;
+    return el(apre ? "button" : "div", Object.assign(apre ? { type: "button", onclick: apre } : {}, { class: "al-riga" + (r.io ? " io" : "") + (pos && pos <= 3 ? " podio p" + pos : "") }), [
       el("span", { class: "al-pos" + (pos >= 100 ? " c3" : pos >= 10 ? " c2" : ""), text: med }),
       faccina(r),
       el("span", { class: "al-nome" }, [ nome, el("small", {}, [ stemma(r.g, "mini"), el("span", { text: GRADI[r.g].nome }) ]) ]),
@@ -426,7 +430,7 @@
           var pieni = l.filter(function (x) { return x.righe && x.righe.length; });
           if (!pieni.length) return metti([ nota("Qui restano per sempre i primi tre di ogni mese, coi loro punti: si comincia alla fine di " + nomeMese(M) + ".", "al-vuota") ]);
           metti(pieni.map(function (x) {
-            return el("div", { class: "al-albo" }, [ el("b", { class: "al-albo-t", text: cap(nomeMese(x.m)) + " " + x.m.slice(0, 4) }) ].concat(x.righe.map(function (r, i) { return rigaClassifica(r, i + 1); })));
+            return el("div", { class: "al-albo" }, [ el("b", { class: "al-albo-t", text: cap(nomeMese(x.m)) + " " + x.m.slice(0, 4) }) ].concat(x.righe.map(function (r, i) { r.adesso = false; return rigaClassifica(r, i + 1); })));
           }));
         });
         return;
@@ -573,7 +577,8 @@
     perProfilo: perProfilo, entra: entra, puntiOspite: puntiOspite,   // 👤 l'ospite
     visibile: visibile, partita: partita, sospesa: sospesa, togliSospesa: togliSospesa, mostraEsito: mostraEsito, mio: mio, etichetta: etichetta, classifica: classifica, albo: albo, decimo: decimo,
     pagina: pagina, sezione: sezione, sezioneOspite: sezioneOspite, apriGioco: apriGioco, rigaModo: rigaModo, perJoin: perJoin, sottoNome: sottoNome, stemma: stemma, giochi: function () { return Object.keys(GIOCHI); },
-    _: { ora: ora, partiRoma: partiRoma, mesePrima: mesePrima, rigaPassata: rigaPassata, rigaCopia: rigaCopia, GIU_MESE: GIU_MESE, MAX_PUNTI: MAX_PUNTI, MAX_PARTITE_GIORNO: MAX_PARTITE_GIORNO, GIOCHI: GIOCHI, GRADI: GRADI, FASCE: FASCE, giornoDi: giornoDi, gradoDi: gradoDi, puntiPer: puntiPer, stato: stato, meseDi: meseDi, numMese: numMese }
+    faccina: faccina,
+    _: { MESI: MESI, ora: ora, partiRoma: partiRoma, mesePrima: mesePrima, rigaPassata: rigaPassata, rigaCopia: rigaCopia, GIU_MESE: GIU_MESE, MAX_PUNTI: MAX_PUNTI, MAX_PARTITE_GIORNO: MAX_PARTITE_GIORNO, GIOCHI: GIOCHI, GRADI: GRADI, FASCE: FASCE, giornoDi: giornoDi, gradoDi: gradoDi, puntiPer: puntiPer, stato: stato, meseDi: meseDi, numMese: numMese }
   };
   window.SGAllenatori = cuore.allenatori;
 })();

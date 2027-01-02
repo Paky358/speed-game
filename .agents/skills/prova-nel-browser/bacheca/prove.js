@@ -101,3 +101,31 @@
     return "ok: " + finte.length + " targhe finte scartate";
   } });
 })();
+
+// ba5 (2 gen 2027): la targhetta in saletta. Viaggia da un telefono all'altro, chi non ce l'ha resta com'era, quella falsa non passa; col
+// tasto spento (VISTA) non viaggia e non si vede niente. La bacheca nel Profilo e la scheda di un altro (i primi tre solo se lo dice l'albo).
+(function () {
+  "use strict";
+  var W = window, A = COPIONE.aiuti, no = A.no;
+  COPIONE.aggiungi("ba5", { nome: "La targhetta dietro al nome e la bacheca", fai: async function () {
+    W.BR.pubblici = {}; W.BR.oraServerOff = Date.UTC(2027, 0, 5, 12) - Date.now();
+    function opz(n, x, t, hash, spento) { return { x: x, hash: hash, senzaVecchiaSala: true, profilo: { nome: n, uid: "finto-" + n, targhe: t ? { astafanta: [t] } : undefined, allenatori: { astafanta: { m: "2027-01", p: 200, n: 2, s: 0, u: [], x: 2 } } }, prima: function (w) { w.__bacheca = !spento; } }; }
+    var P = await W.apriTel("Paky", opz("Paky", 0, "202612|8|1092|58|2")), C = await W.apriStanza(P, "Mini Asta del Fanta"), S = "gioco=astafanta&stanza=" + C;
+    var G = await W.apriTel("Giulia", opz("Giulia", 430, "202612|6|744|41|19", S)), L = await W.apriTel("Luca", opz("Luca", 860, null, S)), B = await W.apriTel("Bea", opz("Bea", 1290, "202612|5|640|41|19", S, true));
+    function nomi(w) { return [].map.call(w.document.querySelectorAll(".sf-fila .sf-n"), function (e) { var f = e.querySelector(".bh-fascia"); return e.textContent.replace(/ \(tu\)/, "") + (f ? "=" + f.title : ""); }).sort().join(", "); }
+    if (!await W.aspetta(function () { return [P, G, L, B].every(function (w) { return w.document.querySelectorAll(".sf-fila .sf-g").length === 4; }); }, 20000)) no("non sono in 4");
+    await W.dorme(800);
+    var ok = nomi(P); if (!/Giulia=Dicembre · Serie C/.test(ok) || !/Paky=Dicembre · Serie A/.test(ok) || /Luca=|Bea=/.test(ok)) no("Paky vede: " + ok);
+    if (nomi(G) !== ok || nomi(L) !== ok) no("non vedono tutti uguale: " + nomi(G) + " / " + nomi(L));
+    if (/=/.test(nomi(B))) no("a tasto spento si vede: " + nomi(B));
+    var K = P.SGCuore.bacheca; ["202611|8|1", "202701|8|1", "202612|10|1", "202612|8|4", "<b>|8|1", 7, null, "202612|8|1|9"].forEach(function (s) { if (K.ok(s)) no("passa una targhetta falsa: " + s); });
+    if (!K.ok("202612|9|1")) no("non passa quella buona");
+    // la scheda di un altro: «1°» scritto da lui, ma l'albo di dicembre non lo dice
+    K.scheda({ uid: "finto-zoe", nome: "<i>Zoe</i>", emoji: "🦊", g: 3, p: 320, targhe: K.leggi(["202612|8|1092|58|1", "202612|9|99999|1|1", "boh"], "astafanta") }); await W.dorme(900);
+    var f = P.document.querySelector(".bh-foglio"); if (!f) no("la scheda non si apre");
+    if (/del mese/.test(f.textContent) || !/Serie A/.test(f.textContent) || f.querySelector("i")) no("la scheda dice: " + f.textContent);
+    f.querySelector(".sl-foglio-x").click(); if (P.document.querySelector(".bh-velo")) no("la scheda non si chiude");
+    var e = [P, G, L, B].map(function (w) { return (w.__err || []).filter(function (x) { return !/ResizeObserver/.test(x); }).join("|"); }).join(""); if (e) no("errori: " + e);
+    return "saletta: " + ok;
+  } });
+})();

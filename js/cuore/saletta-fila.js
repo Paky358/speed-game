@@ -94,7 +94,7 @@
     lista.forEach(function (f) {
       var p = f.p, k = "p:" + f.k; tieni[k] = 1; n++;
       if (!p.host && !p.bot) { amici++; if (f.nodo.classList.contains("pronto")) pr++; }
-      var sig = JSON.stringify(f.cfg || null) + "|" + p.nome + "|" + !!p.tu + "|" + !!p.host + "|" + !!p.bot + "|" + (p.segno || "") + "|" + (p.grado != null ? p.grado : "") + "|" + togliBot(X, p);
+      var sig = JSON.stringify(f.cfg || null) + "|" + p.nome + "|" + !!p.tu + "|" + !!p.host + "|" + !!p.bot + "|" + (p.segno || "") + "|" + (p.grado != null ? p.grado : "") + "|" + (p.targa || "") + "|" + togliBot(X, p);
       var b = X.chiavi[k];
       if (!b) {
         b = X.chiavi[k] = el("button", { class: "sf-g entra", type: "button" });
@@ -112,6 +112,7 @@
         if (p.tu) nm.textContent = "Tu"; else if (X.api.nomeSpezzabile) nm.appendChild(X.api.nomeSpezzabile(nomeG)); else nm.textContent = nomeG;
         if (p.bot) nm.appendChild(document.createTextNode(" 🤖"));
         b.appendChild(nm);
+        if (cuore.bacheca) try { cuore.bacheca.mettiFascia(nm, p.targa, true); } catch (e) {}   // 🏛️ la targhetta del mese scorso dietro al nome
         if (togliBot(X, p)) b.appendChild(segno("via", "sf-via"));   // 🤖 (chi ospita) un tocco sul Bot lo toglie
         try { var alS = p.grado != null && cuore.allenatori ? cuore.allenatori.sottoNome(p.grado) : null; if (alS) { alS.classList.add("sf-grado"); b.appendChild(alS); } } catch (e) {}   // 🏆 il gradino degli allenatori
         b.classList.toggle("tu", !!p.tu);

@@ -5502,6 +5502,7 @@
         el("div", { class: "st-sq-testa" }, [ imgAv(el, "st-sq-faccia", cfgDi(p.nome, p.omino)),   // (🖼️ in foto: la squadra si ridisegna a ogni offerta)
           el("div", { class: "st-sq-nomi" }, [ nomeB, nota ]), el("div", { class: "st-sq-pal" }, [ palN ]), segnoChi(p.id, "ang") ]),
         campo ]);
+      if (TG_VM[p.id] && bachecaC()) bachecaC().mettiFascia(nodo.firstChild, TG_VM[p.id], true);   // 🏛️
       S.sq[p.id] = { nodo: nodo, nota: nota, nomeB: nomeB, palN: palN, campo: campo, slot: slot, k: "" };
       return nodo;
     }));
@@ -16331,7 +16332,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     }
     function collega() {
       S.rete = SGNet.entra(codice, {
-        onAperto: function (id) { S.myId = id; S.rete.invia(S.join = { t: "join", nome: S.nome, omino: t.mioOmino ? t.mioOmino(S.nome) : null, pu: pupilliMiei(), dev: devTelefono(), al: gradoMio(), pv: vistiPg() }); chiediOra(5);
+        onAperto: function (id) { S.myId = id; S.rete.invia(S.join = { t: "join", nome: S.nome, omino: t.mioOmino ? t.mioOmino(S.nome) : null, pu: pupilliMiei(), dev: devTelefono(), al: gradoMio(), tg: targaMia(), pv: vistiPg() }); chiediOra(5);
           setTimeout(function () { if (!S.vm && S.msg && !TRV) S.msg.textContent = "Non trovo la partita. Controlla il codice, o l'host non ha ancora aperto la stanza…"; }, 8000); },
         onMsg: function (m) {
           if (!m) return;
@@ -16777,7 +16778,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     // 🌍 (31 dic 2026) le regole di chi entra: la stagione e le 20 squadre di chi ospita, dalla foto
     var spO = SL_OSP; SL_OSP = vm.formato === "fanta" && !cb.sonoHost ? { cb: cb, stag: stagioneDi(vm), venti: vm.venti || null, ora: true } : null;
     try { t.lobby({ host: cb.sonoHost, codice: vm.codice, min: 2, spettatore: t.guarda ? "👀 Guardi soltanto" : false,   // (chi guarda col link)
-      giocatori: vm.giocatori.map(function (p, i) { return { id: p.id, nome: p.nome, omino: p.omino || null, host: i === 0, tu: p.id === cb.myId, bot: !!p.bot, segno: vm.corona && vm.corona.id === p.id ? ALBO_SEGNO : null, grado: p.al != null ? p.al : null }; }),   // 🏅 (il segno del record: solo la Mini Asta online)
+      giocatori: vm.giocatori.map(function (p, i) { return { id: p.id, nome: p.nome, omino: p.omino || null, host: i === 0, tu: p.id === cb.myId, bot: !!p.bot, segno: vm.corona && vm.corona.id === p.id ? ALBO_SEGNO : null, grado: p.al != null ? p.al : null, targa: p.tg }; }),   // 🏅 (il segno del record: solo la Mini Asta online)
       extra: [coronaSaletta(t, vm, cb), salettaTrova(t, vm, cb), salettaBot(t, vm, cb)].filter(Boolean), attesa: "Aspetta che l'host cominci l'asta 💰",
       puoiDaSolo: vm.giocatori.length >= 2,   // (i Bot contano: da soli con un Bot si comincia)
       // (31 dic 2026) coi gettoni piccoli: il «+» della fila aggiunge un Bot, il record sta sulla riga di «Chi gioca» (le righe di prima, .sl-doppione, restano solo nel palco)
@@ -18541,6 +18542,10 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     return { nome: n, omino: gettoneUmano(R, n, e) };
   }
   function gradoMio() { var C = window.SGCuore; try { var g = C && C.allenatori && C.allenatori.perJoin ? C.allenatori.perJoin("astafanta") : null; return g != null && g >= 0 && g <= 9 ? Math.floor(g) : null; } catch (e) { return null; } }
+  // 🏛️ (2 gen 2027) la targhetta del mese scorso dietro al nome (js/cuore/bacheca.js): un testo corto, g.tg, accanto al gradino g.al
+  function bachecaC() { return (window.SGCuore && SGCuore.bacheca) || null; }
+  function targaMia() { var B = bachecaC(); return (B && B.perJoin("astafanta")) || undefined; }
+  function targaOk(s) { var B = bachecaC(); return B && B.ok ? B.ok(s, "astafanta") : undefined; }
   function gradoOk(g) { return typeof g === "number" && g >= 0 && g <= 9 ? Math.floor(g) : null; }
   function gettonePg(p) {   // 👥 il gettone fisso del personaggio (con gli avatar: quello a caso del nome)
     var G = window.SGGettone, C = window.SGCuore;
@@ -18661,7 +18666,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   var VT = null;
   function mioPosto(t) {   // io, com'è scritto sul telefono (nome, gettone, gradino)
     var n = String((t.nomeProfilo && t.nomeProfilo()) || (t.giocatori && t.giocatori[0]) || "Tu").trim().slice(0, 16);
-    return { nome: n, omino: t.mioOmino ? t.mioOmino(n) : null, tu: true, al: gradoMio() };
+    return { nome: n, omino: t.mioOmino ? t.mioOmino(n) : null, tu: true, al: gradoMio(), tg: targaMia() };
   }
   function vistaTrova(t, d) {
     var el = t.el, p = window.__tpPostiProva || d.p || TROVA_POSTI;   // (__tpPostiProva: solo per le foto delle prove, es. 6 posti)
@@ -18704,11 +18709,11 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var l = d.posti || [];
     VT.posti.forEach(function (P, i) {
       var g = l[i], k = g ? g.nome + "|" + (g.tu ? 1 : 0) + (CHI && g.id ? "|" + g.id : "") : (d.cerca ? "c" : "v"), al = g ? g.al : null;
-      if (P.k === k && P.al === al) return;
+      if (P.k === k && P.al === al && P.tg === (g && g.tg)) return; P.tg = g && g.tg; if (!g && bachecaC()) bachecaC().mettiFascia(P.nodo, null);
       if (P.k !== k || !g) {   // (se cambia solo il gradino, faccia e nome non si toccano)
       P.k = k;   // (cambia solo la riga del posto che si riempie)
       while (P.fac.firstChild) P.fac.removeChild(P.fac.firstChild);
-      P.nodo.className = "tp-posto" + (g ? " pieno" : " vuoto") + (g && g.tu ? " tu" : "");
+      P.nodo.className = "tp-posto" + (g ? " pieno" : " vuoto") + (g && g.tu ? " tu" : "") + (g && P.nodo._bh ? " bh-con" : "");
       P.tu.style.display = g && g.tu ? "" : "none";
       if (g) {
         P.fac.appendChild(imgAv(el, "tp-img", cfgDi(g.nome, g.omino))); P.nome.textContent = g.nome;   // (il nome intero, mai tagliato)
@@ -18717,6 +18722,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       }
       P.al = al; while (P.chi.lastChild !== P.nome) P.chi.removeChild(P.chi.lastChild);
       if (g) {
+        if (bachecaC()) bachecaC().mettiFascia(P.nodo, g.tg);   // 🏛️
         var C = window.SGCuore, sN = null; try { sN = g.al != null && C && C.allenatori ? C.allenatori.sottoNome(g.al) : null; } catch (e) {}   // 🏆 il gradino
         if (sN) P.chi.appendChild(sN);
       }
@@ -18770,7 +18776,9 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     var n = document.createElement("i"); n.setAttribute("data-chi", id); n.setAttribute("data-dove", dove); segnaUno(n); return n;
   }
   function aggiornaChi() { if (CHI && vedeChi()) [].forEach.call(document.querySelectorAll("[data-chi]"), segnaUno); }
-  function prendiChi(vm, io) {   // (da ogni foto; fuori da «Trova la partita» niente)
+  var TG_VM = {};   // 🏛️ (id → la targhetta del mese scorso: dietro al nome nelle squadre)
+  function prendiChi(vm, io) {
+    TG_VM = {}; ((vm && vm.giocatori) || []).forEach(function (g) { if (g.tg) TG_VM[g.id] = g.tg; });   // (da ogni foto; fuori da «Trova la partita» niente)
     if (!vm || !vm.trova || !vedeChi()) { CHI = null; return; }
     var p = {}; (vm.giocatori || []).forEach(function (g) { p[g.id] = g; }); CHI = { p: p, io: io };
     aggiornaChi(); clearTimeout(prendiChi.t); prendiChi.t = setTimeout(aggiornaChi, 3000);   // (la lista di chi ha il profilo arriva 2 secondi dopo chi entra)
@@ -18778,7 +18786,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   function attesaTrova(t, vm, cb) {
     var tr = vm.trova || {};
     vistaTrova(t, { stag: stagioneDi(vm), k: "t|" + (vm.codice || ""), p: tr.p || TROVA_POSTI, resta: tr.resta,
-      posti: (vm.giocatori || []).map(function (g) { return { nome: g.nome, omino: g.omino || null, tu: g.id === cb.myId, al: g.al, id: g.id }; }),
+      posti: (vm.giocatori || []).map(function (g) { return { nome: g.nome, omino: g.omino || null, tu: g.id === cb.myId, al: g.al, tg: g.tg, id: g.id }; }),
       nota: vm.trovaVai ? (vm.amichevole ? "Ho trovato altri allenatori: andiamo al loro tavolo" : "Ho trovato un tavolo con più gente: ci andiamo") : "", onEsci: function () { if (cb.onAnnulla && vm.amichevole) cb.onAnnulla(); else cb.onEsci(); } });
   }
 
@@ -18809,9 +18817,9 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       var oraT = Date.now();
       st.trova = { p: TROVA_POSTI, nato: oraT, fine: oraT + TROVA_ATTESA, subito: oraT + TROVA_SUBITO };
       st.stagione = TRV.stag || null; st.scambiOn = false; st.compra = "normale"; st.giornata = true; st.giornate = 1;
-      st.giocatori[0].nome = nomePulito(st.giocatori[0].nome, Math.random, []); st.giocatori[0].al = gradoMio();
+      st.giocatori[0].nome = nomePulito(st.giocatori[0].nome, Math.random, []); st.giocatori[0].al = gradoMio(); st.giocatori[0].tg = targaMia();
     }
-    if (!soloBot && st.giocatori[0].al == null) st.giocatori[0].al = gradoMio();   // 🏆 il mio gradino, sotto il mio nome in saletta
+    if (!soloBot && st.giocatori[0].al == null) { st.giocatori[0].al = gradoMio(); st.giocatori[0].tg = targaMia(); }   // 🏆 il mio gradino, sotto il mio nome in saletta
     var ANN = { noVado: {}, vado: null, tVado: null, pv: {}, id: "t" + Math.random().toString(36).slice(2, 12), k: 0, B: null, iv: null, altri: {}, fineBot: 0, perso: false, tParti: null, tSub: null };
     if (ripresa) {
       ripristina(st, R0, t.ripresa && t.ripresa.soloQui && t.ripresa.soloQui.omini);
@@ -18874,7 +18882,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
           if (gj) { gj.via = false; delete gj.sost; delete gj.forse; if (!gj.omino && m.omino) gj.omino = avatarOk(m.omino); if (m.pu) gj.pu = puOk(m.pu); idPersona(gj, m); }   // (🤖 se c'era un Bot al suo posto, se ne va)   // chi rientra (stesso id) riprende il suo posto e la sua rosa (e il suo avatar, se la copia non l'aveva)
           else if (st.trova) { arrivaTrova(id, m); return; }   // 🔎 (il tavolo di «Trova la partita»: posti fissi, nomi col filtro)
           else if (!st.iniziata && st.giocatori.length < MAX_FANTA && (!t.puoSedersi || t.puoSedersi(id, m.nome)))   // (chi non è tra chi gioca guarda)
-            st.giocatori.push(idPersona({ id: id, nome: String(m.nome || "Amico").slice(0, 16), crediti: FANTA_BUDGET, kit: [], conta: { P: 0, D: 0, C: 0, A: 0 }, stelle: 0, asteVinte: 0, st: statNuove(), omino: avatarOk(m.omino), pu: puOk(m.pu), al: gradoOk(m.al) }, m));   // 🏆 (al: il gradino della classifica degli allenatori, sotto il nome in saletta)
+            st.giocatori.push(idPersona({ id: id, nome: String(m.nome || "Amico").slice(0, 16), crediti: FANTA_BUDGET, kit: [], conta: { P: 0, D: 0, C: 0, A: 0 }, stelle: 0, asteVinte: 0, st: statNuove(), omino: avatarOk(m.omino), pu: puOk(m.pu), al: gradoOk(m.al), tg: targaOk(m.tg) }, m));   // 🏆 (al: il gradino della classifica degli allenatori, sotto il nome in saletta)
           bd();
           if (gj && st.fase === "busta" && st.bustaF && st.bustaF.offerte[id] != null) rete.inviaA(id, { t: "tuaBustaF", a: id, n: st.bustaF.n, q: st.bustaF.offerte[id] });   // ✉️ (rientrato, dopo la foto) la busta che aveva già chiuso
         }
@@ -19472,7 +19480,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       if (!st.iniziata) {
         if (personeTrova() + prenotati(id) >= st.trova.p || ANN.perso) return rete.inviaA(id, { t: "pieno", a: id });   // (👥 i posti tenuti per un gruppo che sta arrivando sono suoi)
         // (🪑 i personaggi seduti durante l'attesa: un posto libero lo prende la persona; se non ce n'è, prende quello dell'ultimo personaggio seduto)
-        var nuovo = idPersona({ id: id, nome: nome, crediti: FANTA_BUDGET, kit: [], conta: { P: 0, D: 0, C: 0, A: 0 }, stelle: 0, asteVinte: 0, st: statNuove(), omino: om, pu: puOk(m.pu), al: gradoOk(m.al) }, m);
+        var nuovo = idPersona({ id: id, nome: nome, crediti: FANTA_BUDGET, kit: [], conta: { P: 0, D: 0, C: 0, A: 0 }, stelle: 0, asteVinte: 0, st: statNuove(), omino: om, pu: puOk(m.pu), al: gradoOk(m.al), tg: targaOk(m.tg) }, m);
         if (st.giocatori.length >= st.trova.p) { for (var ib = st.giocatori.length - 1; ib >= 0; ib--) if (st.giocatori[ib].bot) { st.giocatori[ib] = nuovo; nuovo = null; break; } }
         if (nuovo) for (var iu = 0; iu < st.giocatori.length; iu++) if (st.giocatori[iu].bot && basePg(st.giocatori[iu].nome) === basePg(nome)) { st.giocatori[iu] = nuovo; nuovo = null; break; }   // (27 dic: un personaggio col suo stesso nome lascia il posto alla persona)
         if (nuovo) st.giocatori.push(nuovo);
@@ -19484,13 +19492,13 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       // (S2) a partita cominciata, nei primi 2 minuti: il posto di un Bot (al prossimo calciatore)
       var gbL = st.fase !== "fine" && ora < ANN.fineBot ? st.giocatori.filter(function (g) { return g.bot && !g.prende; }) : [], gb = gbL.filter(function (g) { return basePg(g.nome) === basePg(nome); })[0] || gbL[0] || null;   // (prima quello col suo stesso nome)
       if (!gb) return rete.inviaA(id, { t: "pieno", a: id });
-      gb.prende = { id: id, nome: nome, omino: om, pu: puOk(m.pu), al: gradoOk(m.al), m: { uid: m.uid, dev: m.dev } };
+      gb.prende = { id: id, nome: nome, omino: om, pu: puOk(m.pu), al: gradoOk(m.al), tg: targaOk(m.tg), m: { uid: m.uid, dev: m.dev } };
       bd(); scriviAnn();
     }
     function cambiTrova() {
       st.giocatori.forEach(function (g) {
         var p = g.prende; if (!p || !g.bot) return;
-        delete g.prende; delete g.bot; g.id = p.id; g.nome = p.nome; g.omino = p.omino || null; g.pu = p.pu || null; g.al = p.al; g.via = false; delete g.sost;
+        delete g.prende; delete g.bot; g.id = p.id; g.nome = p.nome; g.omino = p.omino || null; g.pu = p.pu || null; g.al = p.al; g.tg = p.tg; g.via = false; delete g.sost;
         idPersona(g, p.m); numeriTrova("tp_posto_bot");
       });
     }
@@ -19500,7 +19508,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       st.giocatori.forEach(function (g) { if (!g.bot && ANN.pv[g.id]) visti.push(ANN.pv[g.id]); });
       scegliPg(n, R, nomiInPartita(st), visti, gradoOk(st.giocatori[0].al), ms, tettoDecimo()).forEach(function (x) {
         var p = x.p, g = nuovoBotFanta({ id: p.s, livello: PG_LIV[p.s] || "medio", nome: p.n }, "bot-" + p.k);
-        g.bot.pg = p.k; g.nome = p.n; g.al = x.g;
+        g.bot.pg = p.k; g.nome = p.n; g.al = x.g; g.tg = (bachecaC() && bachecaC().delPersonaggio(p.k)) || undefined;
         g.omino = gettonePg(p);
         st.giocatori.push(g);
       });
@@ -19564,7 +19572,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       st.casa = st.giocatori.map(function (g) { return g.id; });
       st.regPrima = { stagione: st.stagione, scambiOn: st.scambiOn, compra: st.compra, giornata: st.giornata, giornate: st.giornate };   // (tornando in saletta le regole del gruppo sono quelle di prima, vedi nuovaInLobby)
       st.stagione = annoTrova(anno); caricaStagione(st.stagione); st.scambiOn = false; st.compra = "normale"; st.giornata = true; st.giornate = 1;
-      st.giocatori[0].al = gradoMio();
+      st.giocatori[0].al = gradoMio(); st.giocatori[0].tg = targaMia();
       ANN.perso = false; ANN.fineBot = 0; ANN.vado = null; ANN.noVado = {}; ANN.altri = {}; ANN.id = "t" + Math.random().toString(36).slice(2, 12);
       ANN.tParti = setTimeout(partiTrova, TROVA_ATTESA); sediTrova();
       if (window.__botLog) { window.__stFanta = st; window.__vmFanta = function () { return vmFanta(st); }; }
@@ -19693,7 +19701,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       corona: st.fase === "lobby" ? coronaFanta(st) || undefined : undefined,   // 🏅 (solo in saletta)
       giocatori: st.giocatori.map(function (g) {
         return { id: g.id, nome: g.nome, omino: g.omino || null, crediti: g.crediti, conta: { P: g.conta.P, D: g.conta.D, C: g.conta.C, A: g.conta.A },
-          vuoti: slotVuoti(g), max: maxFanta(g), asteVinte: g.asteVinte || 0, via: fuoriFanta(g), al: g.al != null && (st.trova || st.fase === "lobby") ? g.al : undefined, sost: g.via && g.sost && !st.trova ? nomeBot(g.sost) : undefined, bot: g.bot && !st.trova ? 1 : undefined,   /* 🔎 (in «Trova la partita» non si vede chi è un Bot) */ fuori: st.trova && g.via && !g.bot ? 1 : undefined,   /* 🔁 (20 dic) chi non è al tavolo, anche se gioca qualcuno al suo posto: non si mostra, serve per rientrare e per la classifica */ creditiSpesi: FANTA_BUDGET - g.crediti, stelle: 0,
+          vuoti: slotVuoti(g), max: maxFanta(g), asteVinte: g.asteVinte || 0, via: fuoriFanta(g), al: g.al != null && (st.trova || st.fase === "lobby") ? g.al : undefined, tg: g.tg || undefined, sost: g.via && g.sost && !st.trova ? nomeBot(g.sost) : undefined, bot: g.bot && !st.trova ? 1 : undefined,   /* 🔎 (in «Trova la partita» non si vede chi è un Bot) */ fuori: st.trova && g.via && !g.bot ? 1 : undefined,   /* 🔁 (20 dic) chi non è al tavolo, anche se gioca qualcuno al suo posto: non si mostra, serve per rientrare e per la classifica */ creditiSpesi: FANTA_BUDGET - g.crediti, stelle: 0,
           kit: g.kit.map(function (c) { return { nome: c.nome, squadra: c.squadra, ruolo: c.ruolo, prezzo: c.prezzo || 0 }; }), tr: st.fase === "fine" ? trFoto(g) : undefined, pu: g.pu || undefined, abp: st.fase === "lobby" && g.ab ? g.ab.p : undefined };   // (abp: il record che ho di lui, così sa se rimandarlo)   // (i valori restano nascosti fino alla fine; 🏆 tr: i contatori dei trofei, solo a fine partita)
       }),
       asta: a ? {

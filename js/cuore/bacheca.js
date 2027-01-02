@@ -8,12 +8,17 @@
    telefono (sg-ospite, targhe.<gioco>; salvando il profilo entrano nel profilo).
    QUANDO SI SCRIVE: aprendo l'app (anche senza giocare) e SEMPRE prima della prima partita del mese nuovo, che copre i dati di prima.
    CHI LEGGE la targa di un altro scarta quelle impossibili (leggi).
+   COME SI VEDE (interruttore VISTA): la bacheca nel Profilo (sezioneProfilo) e nella scheda che si apre toccando una riga della classifica
+   (scheda); la TARGHETTA del mese scorso dietro al nome (fascia) in «Trova la partita», in saletta e al tavolo della Mini Asta. Nell'online
+   viaggia un testo corto, "202612|8|1" = mese | gradino | posto se sul podio (perJoin, corta). Chi non ce l'ha resta com'era.
    Pezzo del cuore (js/core.js): vedi AGENTS.md.
    ========================================================= */
 (function () {
   "use strict";
   var cuore = window.SGCuore;
   var MAX_TARGHE = 60, N_SOPRA = 150;      // cinque anni di mesi; quante schede al massimo si leggono per sapere il posto
+  var VISTA = false;                       // "tutti" | "proprietario" (solo IL PAPPONE) | false = le targhe si salvano ma non si vedono
+  var ASPETTO = "A";                       // A = la fascia, B = la targhetta di metallo, C = il gagliardetto (foto in D:/SG-bacheca/foto; sceglie il proprietario)
   var K_PUBB = "sg-targhe-pubb";           // l'ultima lista arrivata nella scheda pubblica (uid e testo): finché non è questa si riprova
   function A() { return cuore.allenatori._; }
   function giochi() { return Object.keys(A().GIOCHI); }
@@ -121,7 +126,105 @@
   setTimeout(function () { avvia(0); }, 6000);
 
   // =========================================================
+  //  COME SI VEDE
+  // =========================================================
+  var el = cuore.el;
+  function vista() {
+    if (window.__bacheca !== undefined) return !!window.__bacheca;   // (solo le prove e le foto)
+    return VISTA === "tutti" || (VISTA === "proprietario" && !!(cuore.eProprietario && cuore.eProprietario()));
+  }
+  function aspetto() { return window.__bachecaAspetto || ASPETTO; }
+  function nomeMese(t) { return A().MESI[t.mm % 100 - 1]; }
+  function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  var MED = { 1: "🥇", 2: "🥈", 3: "🥉" };
+  function podio(t) { return t.pos >= 1 && t.pos <= 3 ? t.pos : 0; }
+
+  // ---- la targhetta che viaggia nell'online: solo il mese scorso ----
+  function corta(t) { return t ? t.mm + "|" + t.g + "|" + podio(t) : undefined; }
+  function scorsa(l) { var a = A(), mm = a.numMese(a.mesePrima(a.meseDi(a.ora()), 1)); return (l || []).filter(function (t) { return t.mm === mm; })[0] || null; }
+  function perJoin(gioco) { try { return vista() ? corta(scorsa(mie(gioco))) : undefined; } catch (e) { return undefined; } }
+  function delPersonaggio(k) { try { return vista() && cuore.personaggi.acceso() ? corta(scorsa(cuore.personaggi.targhe(k))) : undefined; } catch (e) { return undefined; } }
+  // quella di un altro telefono: il testo buono, o undefined (mai fidarsi: entra nella pagina solo come numeri)
+  function ok(s, gioco) {
+    var x = typeof s === "string" && s.length < 14 ? /^(\d{6})\|(\d)\|([0-3])$/.exec(s) : null, a = A(); if (!x) return undefined;
+    var mm = +x[1], G = a.GIOCHI[gioco || "astafanta"];
+    return mm % 100 >= 1 && mm % 100 <= 12 && mm >= a.numMese(G.da) && mm === a.numMese(a.mesePrima(a.meseDi(a.ora()), 1)) ? s : undefined;
+  }
+  function daCorta(s, gioco) { if (!vista() || !(s = ok(s, gioco))) return null; var x = s.split("|"); return { mm: +x[0], g: +x[1], pos: +x[2] }; }
+  // la fascia dietro al nome: si mette per prima dentro il riquadro del nome, che prende la classe «bh-con». piccola = al tavolo (solo il
+  // colore e lo stemma). null = niente targa: il riquadro resta com'era
+  function fascia(s, piccola) {
+    var t = daCorta(s), E = t && cuore.allenatori.etichetta(t.g); if (!t) return null;
+    return el("span", { class: "bh-fascia bh-" + aspetto() + " al-g" + t.g + (piccola ? " piccola" : "") + (t.pos ? " pod p" + t.pos : ""), title: cap(nomeMese(t)) + " · " + E.nome }, [
+      piccola ? null : el("span", { class: "bh-f-t" }, [ el("small", { text: cap(nomeMese(t)) + (t.pos ? " · " + t.pos + "° posto" : "") }), el("b", { text: E.corto }) ]),
+      cuore.allenatori.stemma(t.g, "bh-f-s") ].filter(Boolean));
+  }
+  // mette, cambia o toglie la fascia di un riquadro (solo se è cambiata: niente lampeggio)
+  function mettiFascia(nodo, s, piccola) {
+    var k = (vista() && s) || ""; if ((nodo._bh || "") === k) return; nodo._bh = k;
+    var v = nodo.querySelector(":scope > .bh-fascia"); if (v) v.remove();
+    var f = k ? fascia(k, piccola) : null; if (f) nodo.insertBefore(f, nodo.firstChild);
+    nodo.classList.toggle("bh-con", !!f);
+  }
+
+  // ---- la bacheca ----
+  function targa(t, grande) {
+    var E = cuore.allenatori.etichetta(t.g), pos = podio(t);
+    return el("div", { class: "bh-targa bh-" + aspetto() + " al-g" + t.g + (grande ? " grande" : "") + (pos ? " pod p" + pos : "") + (t.corso ? " corso" : "") }, [
+      cuore.allenatori.stemma(t.g, "bh-s"),
+      el("div", { class: "bh-t" }, [
+        el("small", { class: "bh-mese", text: cap(nomeMese(t)) + " " + Math.floor(t.mm / 100) }),
+        el("b", { class: "bh-nome", text: E.nome }),
+        el("span", { class: "bh-det", text: t.corso ? "in corso" : pos ? MED[pos] + " " + pos + "° del mese" : grande ? cuore.cifre(t.p) + " punti" + (t.n ? " · " + cuore.cifre(t.n) + (t.n === 1 ? " partita" : " partite") : "") : cuore.cifre(t.p) + " punti" })
+      ])
+    ]);
+  }
+  function piuAlta(l) { return l.slice().sort(function (x, y) { return y.g - x.g || (podio(x) || 9) - (podio(y) || 9) || y.p - x.p || y.mm - x.mm; })[0]; }
+  // la più alta in grande, poi le altre dalla più nuova. corso = il mese di adesso (solo per me). max = quante se ne vedono
+  function parete(l, corso, max) {
+    var su = piuAlta(l), altre = l.filter(function (t) { return t !== su; }); if (corso) altre.unshift(corso); if (max) altre = altre.slice(0, max);
+    return el("div", { class: "bh-parete" }, [ su ? targa(su, true) : null, altre.length ? el("div", { class: "bh-griglia" }, altre.map(function (t) { return targa(t); })) : null ].filter(Boolean));
+  }
+  function inCorso(gioco) { var m = cuore.allenatori.mio(gioco); return m.n ? { mm: A().numMese(m.mese), g: m.g, p: m.p, n: m.n, pos: 0, corso: true } : null; }
+  function sezioneProfilo(gioco) {
+    gioco = gioco || "astafanta"; if (!vista() || !cuore.allenatori.visibile()) return null;
+    chiudi(gioco);
+    var l = mie(gioco), c = inCorso(gioco), VISTE = 3, box = el("div", { class: "bh-profilo" }, [ el("div", { class: "etichetta", text: "🏆 La tua bacheca" }) ]);
+    if (!l.length) {
+      box.appendChild(el("p", { class: "modulo-nota bh-vuota", text: c ? "A fine mese qui arriva la tua prima targa della Mini Asta, e resta per sempre." : "Ogni mese giocato online alla Mini Asta ti lascia qui una targa col tuo grado, per sempre." }));
+      if (c) box.appendChild(el("div", { class: "bh-griglia" }, [ targa(c) ]));
+      return box;
+    }
+    box.appendChild(parete(l, c, VISTE));
+    if (l.length - 1 + (c ? 1 : 0) > VISTE) box.appendChild(el("button", { class: "bh-tutte", type: "button", text: "Vedi tutte le " + l.length + " targhe", onclick: function () { scheda({ nome: "La tua bacheca", targhe: l, corso: c, mia: true }); } }));
+    return box;
+  }
+  // la scheda di una persona (toccando la sua riga in classifica): il suo gettone, il grado di adesso e la bacheca.
+  // o = { nome, gettone, omino, emoji, g, p, targhe, uid: solo per le altre persone: i loro primi tre posti si vedono se tornano con l'albo }
+  function scheda(o) {
+    if (!vista() || document.querySelector(".bh-velo")) return;
+    function via() { if (velo.parentNode) velo.parentNode.removeChild(velo); }
+    var l = o.targhe || [], vere = l, corpo = el("div", { class: "sl-foglio-corpo" }), E = o.g != null ? cuore.allenatori.etichetta(o.g) : null;
+    var testa = o.mia ? el("b", { class: "bh-sc-nome", text: o.nome }) : el("div", { class: "bh-sc-chi" }, [ cuore.allenatori.faccina(o),
+      el("span", {}, [ el("b", { class: "bh-sc-nome", text: o.nome }), E ? el("small", { text: "Adesso: " + E.nome + (o.p != null ? " · " + cuore.cifre(o.p) + " punti" : "") }) : null ].filter(Boolean)) ]);
+    var velo = el("div", { class: "sl-velo bh-velo", role: "dialog", "aria-label": "Bacheca di " + o.nome, onclick: function (e) { if (e.target === velo) via(); } }, [
+      el("div", { class: "sl-foglio bh-foglio" }, [
+        el("div", { class: "sl-foglio-testa" }, [ testa, el("button", { class: "sl-foglio-x", type: "button", "aria-label": "Chiudi", text: "✕", onclick: via }) ]),
+        corpo ]) ]);
+    function riempi() { corpo.replaceChildren(l.length ? parete(l, o.corso) : el("p", { class: "modulo-nota bh-vuota", text: "Ancora nessuna targa: la prima arriva a fine mese." })); }
+    if (o.uid && vere.some(podio)) {   // (il posto lo scrive il telefono di ognuno: finché l'albo non lo conferma si vedono i punti)
+      l = vere.map(function (t) { return Object.assign({}, t, { pos: 0 }); });
+      cuore.allenatori.albo("astafanta").then(function (A0) {
+        var si = false; l = vere.map(function (t) { var m = (A0 || []).filter(function (x) { return x.m === t.m; })[0], i = m ? m.righe.map(function (r) { return r.uid; }).indexOf(o.uid) + 1 : 0; if (i) si = true; return Object.assign({}, t, { pos: i }); });
+        if (si && velo.parentNode) riempi();
+      }, function () {});
+    }
+    riempi(); document.body.appendChild(velo);
+  }
+
+  // =========================================================
   //  AL CUORE
   // =========================================================
-  cuore.bacheca = { chiudi: chiudi, mie: mie, leggi: leggi, pubblica: pubblica, contaPosto: contaPosto, avvia: function () { avvia(0); } };
+  cuore.bacheca = { vista: vista, perJoin: perJoin, delPersonaggio: delPersonaggio, ok: ok, fascia: fascia, mettiFascia: mettiFascia, targa: targa, parete: parete, sezioneProfilo: sezioneProfilo, scheda: scheda,
+    chiudi: chiudi, mie: mie, leggi: leggi, pubblica: pubblica, contaPosto: contaPosto, avvia: function () { avvia(0); } };
 })();

@@ -943,7 +943,8 @@
           if (!guarda && cuore.voci) msg.vo = cuore.voci.mia() || undefined;   // 🔊 la mia voce d'ingresso (solo il nome)
           if (!sala && msg.nome) ricordaNomeStanza(C, msg.nome);   // ricaricando si rientra con lo stesso nome
           if (profiloAttivo() && !profiloAttivo().ospite) msg.pr = 1;   // chi ha il profilo tiene il suo nome (👤 l'ospite no: allo stesso tavolo due «Panda Pigro» diventano «Panda Pigro 2»)
-          if (!sala && P && P.g && cuore.allenatori) try { var alG = cuore.allenatori.perJoin(P.g.id); if (alG != null) msg.al = alG; } catch (e) {}   // 🏆 il mio gradino nella classifica degli allenatori (il gioco lo mette sotto il nome in saletta)
+          if (!sala && P && P.g && cuore.allenatori) try { var alG = cuore.allenatori.perJoin(P.g.id); if (alG != null) msg.al = alG; } catch (e) {}
+          if (!sala && P && P.g && cuore.bacheca && cuore.allenatori && cuore.allenatori.giochi().indexOf(P.g.id) >= 0) try { var tgG = cuore.bacheca.perJoin(P.g.id); if (tgG) msg.tg = tgG; } catch (e) {}   // 🏛️ la targhetta del mese scorso   // 🏆 il mio gradino nella classifica degli allenatori (il gioco lo mette sotto il nome in saletta)
           else if (msg.nome && msg.nome !== "Amico") try { localStorage.setItem("sg-nome-ospite", String(msg.nome).slice(0, 16)); } catch (e) {}   // la prossima volta è già scritto
           if (!sala) { var uM = mioUidOnline(); if (uM) msg.uid = uM; }   // "Giocato di recente": chi ha il profilo online si fa riconoscere
         }

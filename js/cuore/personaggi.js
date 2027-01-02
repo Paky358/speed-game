@@ -210,21 +210,23 @@
   }
   function postoDi(v, r) { return r < v ? 1 : r < v + (1 - v) * 0.36 ? 2 : r < v + (1 - v) * 0.69 ? 3 : 4; }
   function mese(st, m) {   // il mese nuovo: due gradini più giù per ogni mese passato (come le persone)
-    if (st.m >= m) return; var A = cuore.allenatori._; if (st.m) st.p = A.GRADI[Math.max(0, A.gradoDi(st.p) - 2 * (m - st.m))].soglia;
-    st.m = m; st.n = 0; st.s = 0;
+    if (st.m >= m) return; var A = cuore.allenatori._;
+    if (st.m && st.n) st.t = (st.t || []).concat({ mm: Math.floor(st.m / 12) * 100 + st.m % 12 + 1, g: st.x, p: st.p, n: st.n, pos: 0 });   // 🏛️ la targa del mese chiuso (js/cuore/bacheca.js)
+    if (st.m) st.p = A.GRADI[Math.max(0, A.gradoDi(st.p) - 2 * (m - st.m))].soglia;
+    st.m = m; st.n = 0; st.s = 0; st.x = A.gradoDi(st.p);
   }
   function gioca(p, st, x) {   // una partita: gli stessi conti di cuore.allenatori.partita
     var A = cuore.allenatori._; mese(st, meseDi(x.t));
     var g0 = A.gradoDi(st.p), np = Math.max(0, st.p + A.puntiPer(g0, postoDi(x.v, x.r), 4)), g1 = A.gradoDi(np);
     if (g1 < g0 && (g0 <= 2 || st.s > 0)) { np = A.GRADI[g0].soglia; g1 = g0; }
-    st.s = g1 > g0 ? 3 : Math.max(0, st.s - 1); st.p = np; st.n++; st.u = x.t;
+    st.s = g1 > g0 ? 3 : Math.max(0, st.s - 1); st.p = np; st.n++; st.u = x.t; st.x = Math.max(st.x || 0, g1);
     // i punti di giornata di quella partita (come i veri: media 31, uno su cento sopra 41), mai oltre il tetto suo
     var tetto = REC_TETTO[0] + REC_TETTO[1] * Math.pow(caso("pgr|" + p.k)(), 1.6), z = Math.sqrt(-2 * Math.log(Math.max(1e-6, x.q))) * Math.cos(6.2832 * x.q2);
     var f = Math.round(Math.min(tetto, REC_MEDIA + REC_LARGA * z) * 2) / 2, w = settimanaDi(x.t);
     if (!st.rw || st.rw.w !== w) { st.rp = st.rw; st.rw = null; }   // (rw = la settimana dell'ultima partita, rp = quella giocata prima)
     if (!st.rw || f > st.rw.p) st.rw = { p: f, t: x.t, w: w };
   }
-  function copia(st) { return { p: st.p, n: st.n, s: st.s, m: st.m, u: st.u, rw: st.rw, rp: st.rp }; }
+  function copia(st) { return { p: st.p, n: st.n, s: st.s, m: st.m, u: st.u, rw: st.rw, rp: st.rp, x: st.x, t: st.t }; }
   var FERMI = null;   // gli stati fino a due giorni fa (non cambiano più): si va avanti da lì
   var ULTIMI = null;
   function stati(ms) {   // → { k: stato } a quell'ora
@@ -259,13 +261,14 @@
   // ---- in classifica ----
   function acceso() { return window.__pgClassifica !== undefined ? !!window.__pgClassifica : PG_CLASSIFICA; }   // (__pgClassifica: solo le prove)
   function gettone(p) { var G = window.SGGettone; try { return G && cuore.GETTONI && G.norm ? G.norm({ g: 1, e: p.e, c: p.c.slice(0, 2) }) : null; } catch (e) { return null; } }
-  function riga(p, st) { var t = gettone(p); return { uid: "", nome: p.n, gettone: t, omino: t, emoji: p.e, p: st.p, g: cuore.allenatori._.gradoDi(st.p), n: st.n, io: false, pg: true }; }
+  function riga(p, st) { var t = gettone(p); return { uid: "", nome: p.n, gettone: t, omino: t, emoji: p.e, p: st.p, g: cuore.allenatori._.gradoDi(st.p), n: st.n, io: false, pg: true, k: p.k }; }
   // quelli che questo mese hanno già giocato, senza i nomi (veri) che si vedono in quella lista
   function inClassifica(veri) {
     if (!acceso() || (!P.conPg && padrone())) return [];
     var S = stati(), v = {}; (veri || []).forEach(function (r) { v[chiave(r.nome)] = 1; });
     return liberi().filter(function (p) { return S[p.k].n > 0 && !v[chiave(p.n)]; }).map(function (p) { return riga(p, S[p.k]); }).sort(function (a, b) { return b.p - a.p || (a.nome < b.nome ? -1 : 1); });
   }
+  function targhe(k) { var st = stati()[k]; return st && st.t ? st.t.slice().reverse() : []; }   // 🏛️ le targhe dei mesi chiusi, dalla più nuova
   function grado(k) { var st = stati()[k]; return st ? cuore.allenatori._.gradoDi(st.p) : 0; }
   // i record: la partita migliore tra la settimana scorsa e questa (scorre da sola), o solo quella della settimana w (sett = true)
   // → [{ p: personaggio, r: { p punti, t quando, w settimana } }]; la formazione la fa la Mini Asta
@@ -292,7 +295,7 @@
   // =========================================================
   //  AL CUORE
   // =========================================================
-  var P = cuore.personaggi = { LISTA: LISTA, PER: PER, ORE: ORE, acceso: acceso, stati: stati, grado: grado, liberi: liberi, aggiornaPresi: aggiornaPresi, inClassifica: inClassifica, record: record, comando: comando, segno: segno,
+  var P = cuore.personaggi = { LISTA: LISTA, PER: PER, ORE: ORE, acceso: acceso, stati: stati, grado: grado, targhe: targhe, liberi: liberi, aggiornaPresi: aggiornaPresi, inClassifica: inClassifica, record: record, comando: comando, segno: segno,
     chiave: chiave, conPg: true,   // (conPg: la vista di IL PAPPONE, «con i personaggi» o «solo persone»)
     eNome: function (n) { var k = chiave(n); return LISTA.some(function (p) { return chiave(p.n) === k; }); },
     _: { giornata: giornata, postoDi: postoDi, meseDi: meseDi, settimanaDi: settimanaDi, giornoDi: giornoDi, DAL: DAL } };
