@@ -18713,7 +18713,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       if (P.k !== k || !g) {   // (se cambia solo il gradino, faccia e nome non si toccano)
       P.k = k;   // (cambia solo la riga del posto che si riempie)
       while (P.fac.firstChild) P.fac.removeChild(P.fac.firstChild);
-      P.nodo.className = "tp-posto" + (g ? " pieno" : " vuoto") + (g && g.tu ? " tu" : "") + (g && P.nodo._bh ? " bh-con" : "");
+      P.nodo.className = "tp-posto" + (g ? " pieno" : " vuoto") + (g && g.tu ? " tu" : "") + (g && P.nodo._bh ? " bh-con bh-congrado" : "");
       P.tu.style.display = g && g.tu ? "" : "none";
       if (g) {
         P.fac.appendChild(imgAv(el, "tp-img", cfgDi(g.nome, g.omino))); P.nome.textContent = g.nome;   // (il nome intero, mai tagliato)

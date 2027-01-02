@@ -120,6 +120,10 @@
     if (/=/.test(nomi(B, "Bea"))) no("a tasto spento si vede: " + nomi(B, "Bea"));
     var K = P.SGCuore.bacheca; ["202611|8|1", "202701|8|1", "202612|10|1", "202612|8|4", "<b>|8|1", 7, null, "202612|8|1|9"].forEach(function (s) { if (K.ok(s)) no("passa una targhetta falsa: " + s); });
     if (!K.ok("202612|9|1")) no("non passa quella buona");
+    // due parti separate: la cornice e il grado; una cornice nuova senza grado, una sconosciuta torna «base»
+    var fa = K.fascia("202612|8|1"); if (!fa.querySelector(".bh-cornice.co-base") || !fa.querySelector(".bh-grado.pod") || fa.querySelector(".bh-cornice .bh-f-s")) no("grado e cornice non sono separati");
+    K.CORNICI.prova = 1; var d = P.document.createElement("div"); K.mettiFascia(d, null, false, "prova"); if (!d.querySelector(".co-prova") || d.querySelector(".bh-grado") || d.classList.contains("bh-congrado")) no("la cornice senza grado non va");
+    K.mettiFascia(d, "202612|8|1", false, "<b>"); if (!d.querySelector(".co-base") || !d.querySelector(".bh-grado")) no("una cornice sconosciuta non torna «base»"); K.mettiFascia(d, null); if (d.childNodes.length || d.className) no("la fascia non si toglie"); delete K.CORNICI.prova;
     // la scheda di un altro: «1°» scritto da lui, ma l'albo di dicembre non lo dice
     K.scheda({ uid: "finto-zoe", nome: "<i>Zoe</i>", emoji: "🦊", g: 3, p: 320, targhe: K.leggi(["202612|8|1092|58|1", "202612|9|99999|1|1", "boh"], "astafanta") }); await W.dorme(900);
     var f = P.document.querySelector(".bh-foglio"); if (!f) no("la scheda non si apre");

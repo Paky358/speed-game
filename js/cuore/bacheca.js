@@ -153,18 +153,26 @@
   function daCorta(s, gioco) { if (!vista() || !(s = ok(s, gioco))) return null; var x = s.split("|"); return { mm: +x[0], g: +x[1], pos: +x[2] }; }
   // la fascia dietro al nome: si mette per prima dentro il riquadro del nome, che prende la classe «bh-con». piccola = al tavolo (solo il
   // colore e lo stemma). null = niente targa: il riquadro resta com'era
-  function fascia(s, piccola) {
-    var t = daCorta(s), E = t && cuore.allenatori.etichetta(t.g); if (!t) return null;
-    return el("span", { class: "bh-fascia bh-" + aspetto() + " al-g" + t.g + (piccola ? " piccola" : "") + (t.pos ? " pod p" + t.pos : ""), title: cap(nomeMese(t)) + " · " + E.nome }, [
+  // LA FASCIA HA DUE PARTI SEPARATE (2 gen 2027, il proprietario venderà «lo sfondo del nome» nello Shop):
+  //   .bh-grado   = il grado del mese scorso (scritta, stemma, filo del podio): si guadagna e basta, MAI in vendita;
+  //   .bh-cornice = lo sfondo dietro al nome: oggi uno stile solo, «base», che prende il colore del grado.
+  // Uno stile nuovo = una riga in CORNICI e la sua classe co-<id> nel CSS. Può esserci la cornice senza grado (chi non ha la targa) e il
+  // grado senza cornice comprata (base). La vendita, e come la cornice viaggia nell'online, non stanno qui.
+  var CORNICI = { base: 1 };
+  function corniceOk(c) { return typeof c === "string" && Object.prototype.hasOwnProperty.call(CORNICI, c) ? c : "base"; }
+  function fascia(s, piccola, cornice) {
+    var t = daCorta(s), E = t && cuore.allenatori.etichetta(t.g), co = corniceOk(cornice); if (!vista() || (!t && co === "base")) return null;
+    var grado = !t ? null : el("span", { class: "bh-grado" + (t.pos ? " pod p" + t.pos : "") }, [
       piccola ? null : el("span", { class: "bh-f-t" }, [ el("small", { text: cap(nomeMese(t)) }), el("b", { text: E.corto + (t.pos ? " · " + t.pos + "°" : "") }) ]),
       cuore.allenatori.stemma(t.g, "bh-f-s") ].filter(Boolean));
+    return el("span", { class: "bh-fascia bh-" + aspetto() + (t ? " al-g" + t.g : "") + (piccola ? " piccola" : ""), title: t ? cap(nomeMese(t)) + " · " + E.nome : "" }, [ el("span", { class: "bh-cornice co-" + co }), grado ].filter(Boolean));
   }
   // mette, cambia o toglie la fascia di un riquadro (solo se è cambiata: niente lampeggio)
-  function mettiFascia(nodo, s, piccola) {
-    var k = (vista() && s) || ""; if ((nodo._bh || "") === k) return; nodo._bh = k;
+  function mettiFascia(nodo, s, piccola, cornice) {
+    var co = corniceOk(cornice), k = !vista() ? "" : co === "base" ? s || "" : (s || "") + "#" + co; if ((nodo._bh || "") === k) return; nodo._bh = k;
     var v = nodo.querySelector(":scope > .bh-fascia"); if (v) v.remove();
-    var f = k ? fascia(k, piccola) : null; if (f) nodo.insertBefore(f, nodo.firstChild);
-    nodo.classList.toggle("bh-con", !!f);
+    var f = k ? fascia(s, piccola, co) : null; if (f) nodo.insertBefore(f, nodo.firstChild);
+    nodo.classList.toggle("bh-con", !!f); nodo.classList.toggle("bh-congrado", !!(f && f.querySelector(".bh-grado")));
   }
 
   // ---- la bacheca ----
@@ -225,6 +233,6 @@
   // =========================================================
   //  AL CUORE
   // =========================================================
-  cuore.bacheca = { vista: vista, perJoin: perJoin, delPersonaggio: delPersonaggio, ok: ok, fascia: fascia, mettiFascia: mettiFascia, targa: targa, parete: parete, sezioneProfilo: sezioneProfilo, scheda: scheda,
+  cuore.bacheca = { vista: vista, perJoin: perJoin, delPersonaggio: delPersonaggio, ok: ok, fascia: fascia, mettiFascia: mettiFascia, CORNICI: CORNICI, targa: targa, parete: parete, sezioneProfilo: sezioneProfilo, scheda: scheda,
     chiudi: chiudi, mie: mie, leggi: leggi, pubblica: pubblica, contaPosto: contaPosto, avvia: function () { avvia(0); } };
 })();
