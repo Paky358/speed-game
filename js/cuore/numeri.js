@@ -421,17 +421,17 @@
   }
 
   // =========================================================
-  //  🟢 ADESSO (27 dic 2026, il proprietario: «quante persone online ci sono in ogni momento»). SPENTO finché ADESSO è vuoto.
+  //  🟢 ADESSO (27 dic 2026, il proprietario: «quante persone online ci sono in ogni momento»). ACCESO dal 2 gen 2027; con ADESSO vuoto è spento.
   //  Una bacheca a parte (Firebase Realtime Database: non consuma i salvataggi di profili e punti): ogni telefono con l'app davanti ci
   //  lascia un biglietto { t ora del server, s dove sta, g gioco, m modo, v tavolo } sotto un numero a caso, nuovo a ogni apertura e mai
   //  salvato; lo rinnova ogni 90 secondi, lo cambia quando comincia una partita e lo toglie quando l'app va in secondo piano. Niente
   //  nomi, niente codici del telefono. Un biglietto fermo da più di 200 secondi non conta. Li legge solo IL PAPPONE.
   //  Regola da incollare, costi e accensione: docs/regole-comuni.md («🟢 Adesso»).
   // =========================================================
-  var ADESSO = "";   // l'indirizzo della bacheca, es. "https://speed-game-33c5b-default-rtdb.europe-west1.firebasedatabase.app"; "" = spento
+  var ADESSO = "https://speed-game-33c5b-default-rtdb.europe-west1.firebasedatabase.app";   // l'indirizzo della bacheca; "" = spento
   var ADESSO_OGNI = 90000;
   var AD = { id: "", ult: "", t: 0, no: 0, dentro: false };
-  function adessoSu() { var P = prova(); return !!((P && P.adesso) || ADESSO); }
+  function adessoSu() { var P = prova(); return !!(P ? P.adesso : ADESSO); }   // (nelle prove MAI la bacheca vera: solo quella finta, se c'è)
   function siglaTavolo(cod) { var h = 2166136261; String(cod).split("").forEach(function (c) { h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; }); return h.toString(36).slice(0, 6); }
   // dove sta questo telefono: s = "app" (gira nell'app) / "sala" (saletta o Sala) / "cerca" (Trova la partita, si aspetta) / "gioco"
   function doveSono() {

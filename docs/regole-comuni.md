@@ -75,19 +75,21 @@ Il proprietario: «sono un po' confusionari quei numeri… posso avere una scher
 - Si aggiorna da sola: i conti di oggi ogni 2 minuti (4 letture), «Adesso» ogni 10 secondi; ferma quando la pagina non si vede.
 - MAI nella pagina, finché il proprietario non dice sì: l'elenco dei profili coi nomi e le regioni.
 
-## 🟢 Adesso: quante persone sono dentro l'app (27 dic 2026) — SPENTO, aspetta le righe del proprietario
+## 🟢 Adesso: quante persone sono dentro l'app (27 dic 2026) — ACCESO dal 2 gen 2027
+- **Acceso il 2 gen 2027.** La bacheca (Belgio, europe-west1) l'ha creata il Cervello dal Chrome del proprietario, col suo sì («Modifichiamo pure quella regola di firebase?», «le regole le modifichi tu»), e ha pubblicato le regole scritte qui sotto. Indirizzo, messo in `ADESSO` (js/cuore/numeri.js): `https://speed-game-33c5b-default-rtdb.europe-west1.firebasedatabase.app`. Provato senza account sulla bacheca vera: i biglietti giusti (app, saletta, cerca, gioco col tavolo) entrano e si tolgono; quelli sbagliati (posto, ora, modo, campo in più, numero corto) e ogni lettura danno «Permission denied».
+- **Nelle prove la bacheca vera non si tocca mai**: con `__numeriProva` «adesso» è acceso solo se la prova mette la sua bacheca finta (`adessoSu`).
 - **Come funziona.** Una bacheca a parte dello stesso Firebase (Realtime Database), che NON consuma le 20.000 scritture e 50.000 letture al giorno di profili e punti. Ogni telefono con l'app davanti ci tiene un biglietto: a che ora (del server), dove sta (app, saletta, cerca, gioco), quale gioco, in che modo, e in «Trova la partita» una sigla del tavolo. Il numero del biglietto è a caso, nuovo a ogni apertura e mai salvato. Si rinnova ogni 90 secondi, si toglie quando l'app va in secondo piano, non conta più dopo 200 secondi. Niente nomi né codici. Li legge solo IL PAPPONE.
 - **Quanto costa.** Con 1.000 persone al giorno da 20 minuti: circa 17.000 messaggi, circa 85 MB al giorno, 2,5 GB al mese nel caso peggiore: **un quarto dei 10 GB gratuiti**. Il conto regge fino a circa 4.000 persone al giorno; oltre quel limite Firebase ferma la bacheca fino al mese dopo (il resto dell'app no). È una stima, non ancora misurata.
 - **Il limite onesto.** Chi se ne intende può gonfiare il numero lasciando biglietti finti, o consumare apposta il gratuito della bacheca: si spegne solo «Adesso», il resto dell'app no. Non può leggere niente. La pagina legge al massimo 1.000 biglietti alla volta.
 - **Marcia indietro in un minuto**: nella scheda «Regole» di Realtime Database rimettere `{ "rules": { ".read": false, ".write": false } }` e «Pubblica». I telefoni smettono dopo tre rifiuti, la pagina torna a «In quest'ora». Poi `ADESSO = ""` e si ripubblica.
 - **Finché è spento** nessun telefono manda niente. La pagina mostra «In quest'ora» e i tavoli veri di «Trova la partita» (dalla bacheca pubblica del gioco: chi cerca gente e i primi 2 minuti di partita).
 - **Minuti insieme per ora**: `m.mh_00…23`, solo quando «adesso» è acceso; viaggiano negli invii che ci sono già.
-- **I passi del proprietario** (console Firebase, progetto speed-game):
+- **I passi del proprietario** (console Firebase, progetto speed-game; FATTI il 2 gen 2027):
   1. A sinistra «Build» → «Realtime Database» → «Crea database».
   2. Località **Belgio (europe-west1)** (dopo non si cambia più), poi «Avvia in modalità di blocco».
   3. Scheda «Regole»: cancellare tutto, incollare le righe qui sotto, «Pubblica».
   4. Copiare l'indirizzo in alto nella scheda «Dati» (finisce con `firebasedatabase.app`) e mandarlo in chat.
-- **Poi la chat**: indirizzo in `ADESSO` (js/cuore/numeri.js), in `privacy.html` sotto «📊 Contiamo in forma anonima» la frase «Mentre l'app è aperta, il telefono lascia anche un segnale anonimo ("sono qui", e il gioco che è aperto) per sapere quante persone ci sono in quel momento: nessun nome, e sparisce quando la chiudi», prova sul sito vero, si pubblica.
+- **Poi la chat** (FATTO il 2 gen 2027): indirizzo in `ADESSO` (js/cuore/numeri.js), in `privacy.html` sotto «📊 Contiamo in forma anonima» la frase «Mentre l'app è aperta, il telefono lascia anche un segnale anonimo ("sono qui", e il gioco che è aperto) per sapere quante persone ci sono in quel momento: nessun nome, e sparisce quando la chiudi», prova sul sito vero, si pubblica.
 ```
 {
   "rules": {
