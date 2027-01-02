@@ -196,3 +196,24 @@ Il proprietario ha detto sì (tramite il Cervello) e la mette LUI dalla console;
 - **Il suo POSTO non si vede**: le regole di Firebase fanno leggere le schede degli altri solo a chi ha fatto l'accesso, e l'ospite non ce l'ha. Nella riga c'è «–», mai un numero inventato.
 - **Passo 2, SOLO STUDIO** (il proprietario: «per me possiamo farlo vedere a tutti pure se non salva il profilo. Poi chiaro, se dopo 3 mesi le persone che non hanno salvato il profilo lo perdono, o una roba del genere»): l'ospite visibile a tutti vuole l'accesso anonimo di Firebase e regole nuove. Aspetta il suo sì.
 - **Prova**: al21 in `allenatori/prove.js` (con la copia della regola di Firebase).
+
+---
+
+# 🏛️ La bacheca dei gradi (2 gen 2027, chat «📏 Saletta», dal Cervello)
+
+## Le parole del proprietario (riportate dal Cervello)
+- «dobbiamo dare alla gente un motivo per giocare anche da sola... con la mini asta ci siamo inventati gradi e figurine ma per me sono ancora da ottimizzare e di parecchio. dobbiamo lasciare trofei importanti in bacheca e cosa del genere, anche perchè un ragazzo è arrivato in serie a nel mese di dicembre sul gioco nostro».
+- «partiamo subito dalla bacheca e poi magari possiamo dare un emblema speciale […] hai lo sfondo con la targhetta di quello che hai fatto il mese scorso con magari il mese dicembre, serie A. Poi sì, è chiaro, non dobbiamo farli partire da zero alla nuova stagione.» «dobbiamo prendere spunto dai giochi top, vedi come Clash Royale che ti dà un minimo di coppe indietro, la classifica deve essere interessante da leggere, da scalare».
+- Idea sua per DOPO (non fatta, nella targa resta solo il posto): a inizio mese ognuno sceglie la squadra che rappresenta, e il migliore del mese è «l'allenatore del Napoli».
+
+## Passo 1: salvare i gradi (fatto; non si vede niente)
+- Ogni mese giocato lascia una **targa**: un testo corto, `"202612|8|1130|74|3"` = mese | gradino PIÙ ALTO toccato (0-9) | punti finali | partite (0 = non si sa) | posto tra le persone (`0` = ancora da contare, `-` = oltre il 150° o mai stato nella classifica di tutti).
+- **Dove sta**: nel profilo (`targhe.astafanta`), nella scheda che vedono tutti (`alt_astafanta`), per l'ospite sul telefono; quando l'ospite salva il profilo le targhe ci entrano. Sempre una lista di testi (niente liste dentro le liste). Al massimo 60 mesi.
+- **Quando si scrive**: aprendo l'app, anche senza giocare, e sempre PRIMA della prima partita del mese nuovo. Solo con l'ora vera del sito (mai quella del telefono).
+- **Il posto** si conta una volta sola, dal giorno 2 del mese nuovo, tra le persone (come «♾️ Di sempre»: i personaggi non contano).
+- **Nessuna regola nuova in Firebase**: quella di oggi lascia già passare il campo. Chi legge scarta le targhe impossibili (mese non chiuso, punti o gradino che non stanno con le partite). Una targa finta ma credibile non si può impedire del tutto: i primi tre del mese si mostrano agli altri solo se tornano con l'albo del mese.
+- **Dicembre 2026, cosa si recupera**:
+  - chi non ha ancora rigiocato a gennaio: tutto;
+  - chi ha già rigiocato col profilo: punti, partite e posto ci sono (copia del mese, dal 22 dic); il gradino più alto si ritrova dalle ultime partite contate sul telefono, altrimenti vale quello di fine mese (chi ha toccato la Serie A, è sceso in B e ha già rigiocato da un altro telefono risulta Serie B);
+  - l'ospite che ha già rigiocato a gennaio: solo dalle ultime partite sul telefono (senza numero di partite né posto), altrimenti è perso.
+- **Com'è fatto**: `js/cuore/bacheca.js` (`cuore.bacheca`), chiamato da `partita()` di js/cuore/allenatori.js; la copia del mese `c` ora tiene anche `x` (il gradino più alto). Prove ba1-ba4 (`bacheca/prove.js`) e `ospite/prova-nube.js`.
