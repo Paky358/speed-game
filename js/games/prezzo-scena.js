@@ -454,7 +454,7 @@
       b.addEventListener("click", function () { if (ultimo) { ultimo = 0; return; } fn(); });   // (il click dopo un tocco non conta, anche se il dito è restato giù a lungo)
     }
     // (il tasto è stretto e alto: una scritta corta resta grande com'era, una lunga va su più righe, più piccola)
-    function scriviOk(tx) { ok.textContent = tx; ok.classList.toggle("lungo", String(tx).replace(/[^0-9A-Za-zÀ-ú]/g, "").length > 6); }
+    function scriviOk(tx) { ok.textContent = String(tx).replace(" · ", "\n"); ok.classList.toggle("lungo", String(tx).replace(/[^0-9A-Za-zÀ-ú]/g, "").length > 6); }
     function intero() { return buf.split(",")[0]; }
     function aggiungi(ch) {
       if (fatto || chiuso) return;
@@ -801,7 +801,7 @@
       ".pz-k.fn{font-size:19px;background:linear-gradient(#232944,#181c33)}",
       ".pz-k.virgola{font-size:34px;line-height:.6;padding-bottom:10px}",
       ".pz-k:active,.pz-ok:active{transform:scale(.95)}",
-      ".pz-tasti>.pz-ok{grid-column:5;grid-row:2 / span 2;height:auto;padding:2px 5px;line-height:1.14;white-space:normal;overflow-wrap:anywhere;text-wrap:balance}.pz-tasti>.pz-ok.lungo{font-size:15px}",   // (2 gen 2027: «Offro» dentro la tastierina, alto due file; le scritte lunghe più piccole, su più righe)
+      ".pz-tasti>.pz-ok{grid-column:5;grid-row:2 / span 2;height:auto;padding:2px 5px;line-height:1.14;white-space:pre-line;overflow-wrap:anywhere;text-wrap:balance}.pz-tasti>.pz-ok.lungo{font-size:15px}",   // (2 gen 2027: «Offro» dentro la tastierina, alto due file; le scritte lunghe più piccole, su più righe)
       ".pz-k.spento{opacity:.3;box-shadow:none;cursor:default}.pz-k.spento:active{transform:none}",
       ".pz-ok{grid-column:span 4;font-size:19px;color:#fff;background:var(--o-tasto);box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 4px 14px rgba(224,34,90,.35)}",
       ".pz-ok:disabled{opacity:.72;cursor:default;box-shadow:none}.pz-ok.no{background:linear-gradient(#ffc9c9,#ff8787);color:#5c0011;opacity:.9}",
