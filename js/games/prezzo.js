@@ -31,8 +31,12 @@
   // i tempi (ms). Online (e contro il Bot) per tutti insieme; sullo stesso telefono (TL) a testa
   // (scegli e intro: il tempo per leggere le regole dei giochi a premi, anche per chi non li conosce)
   // (14 dic 2026, ripasso giro 2, il Cervello: «non momenti morti»: classifica 5 s, regole dei giochi a premi 8 s, scelta del gioco a premi al massimo 8 s)
-  var T = { prodotto: 4800, offri: 20000, rifai: 12000, sopra: 4400, scegli: 8000, intro: 8000, punti: 5000, vetScegli: 12000, vetOffri: 30000, giro: 15000, decidi: 10000 };
-  var TL = { offri: 25000, vetScegli: 15000, vetOffri: 35000, giro: 20000, decidi: 15000, scegli: 8000 };
+  // (2 gen 2027, il proprietario dopo una partita: «lasciare un po' più di tempo per scegliere i giochi, perché è veramente poco. C'è uno che non ci
+  //  ha mai giocato, non fa manco il tempo a vedere le regole»: la scelta da 8 a 20 s (i due giochi più lunghi fanno 38 parole: 15 s a 2,5 parole
+  //  al secondo, più 5 per decidere e toccare), le regole del gioco scelto da 8 a 12 s (la più lunga ne ha 20). Chi sceglie prima non aspetta:
+  //  si parte appena tocca; le regole si saltano sempre con «⏩ Avanti»)
+  var T = { prodotto: 4800, offri: 20000, rifai: 12000, sopra: 4400, scegli: 20000, intro: 12000, punti: 5000, vetScegli: 12000, vetOffri: 30000, giro: 15000, decidi: 10000 };
+  var TL = { offri: 25000, vetScegli: 15000, vetOffri: 35000, giro: 20000, decidi: 15000, scegli: 20000 };
   // I punti (22 ott 2026, rifatti con decine di migliaia di puntate simulate: .agents/skills/prova-nel-browser/prezzo/simulazione). Prima la
   // fortuna e la Vetrina pesavano troppo (CENTO +1.000, giro bonus +1.000/+500, Vetrina ×3 e VINCI TUTTO +1.500 entro il 5%):
   // chi era primo dopo le manche vinceva una volta su due e un CENTO cambiava il vincitore una volta su quattro.

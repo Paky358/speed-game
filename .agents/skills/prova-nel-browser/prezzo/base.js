@@ -60,7 +60,7 @@
   function tocca(w, b) { if (!b) return false; b.dispatchEvent(new w.PointerEvent("pointerdown", { bubbles: true, pointerType: "touch" })); return true; }
   function tasto(w, tx) { return [].filter.call(w.document.querySelectorAll(".pz-pan.su .pz-k"), function (x) { return x.textContent.trim() === tx; })[0]; }
   function scrivi(w, v) {
-    var conV = !!tasto(w, ","), s;
+    var conV = !!tasto(w, ",") && !tasto(w, ",").disabled, s;   // (2 gen 2027: la virgola c'è sempre; dove non serve è spenta)
     if (conV && Math.round(v * 100) % 100) s = String(Math.floor(v)) + "," + String(Math.round(v * 100) % 100).padStart(2, "0").replace(/0$/, "");
     else s = String(Math.max(1, Math.round(v)));
     for (var i = 0; i < 9; i++) tocca(w, tasto(w, "⌫"));

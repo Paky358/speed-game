@@ -453,12 +453,14 @@
       b.addEventListener("pointerdown", function (e) { if (e.pointerType === "mouse" && e.button) return; e.preventDefault(); ultimo = Date.now(); fn(); });
       b.addEventListener("click", function () { if (ultimo) { ultimo = 0; return; } fn(); });   // (il click dopo un tocco non conta, anche se il dito è restato giù a lungo)
     }
+    // (il tasto è stretto e alto: una scritta corta resta grande com'era, una lunga va su più righe, più piccola)
+    function scriviOk(tx) { ok.textContent = tx; ok.classList.toggle("lungo", String(tx).replace(/[^0-9A-Za-zÀ-ú]/g, "").length > 6); }
     function intero() { return buf.split(",")[0]; }
     function aggiungi(ch) {
       if (fatto || chiuso) return;
       if (ch === ",") { if (!opz.cent || buf.indexOf(",") >= 0) return; buf = (buf || "0") + ","; return mostra(); }
+      if (ch === "000") { if (buf.indexOf(",") >= 0 || !buf || buf === "0" || intero().length + 3 > 7) return; buf += "000"; return mostra(); }
       if (buf.indexOf(",") >= 0) { if (buf.split(",")[1].length >= 2) return; buf += ch; return mostra(); }
-      if (ch === "000") { if (!buf || buf === "0" || intero().length + 3 > 7) return; buf += "000"; return mostra(); }
       if (buf === "0") buf = "";
       if (intero().length >= 7) return;
       buf += ch; mostra();
@@ -478,20 +480,26 @@
     }
     function mostra() {
       var v = valore();
-      if (fatto) { val.textContent = "✅ " + fmtE(fatto); ok.textContent = opz.testoFatto || "✅ Fatto!"; ok.disabled = true; disp.classList.add("fatto"); return; }
+      if (fatto) { val.textContent = "✅ " + fmtE(fatto); scriviOk(opz.testoFatto || "✅ Fatto!"); ok.disabled = true; disp.classList.add("fatto"); return; }
       val.textContent = testoBuf() || (opz.cent ? "0,00 €" : "0 €"); val.classList.toggle("vuoto", !buf);
       var chi = v && opz.preso ? opz.preso(v) : null, sotto = v && opz.limite != null && v >= opz.limite;
       ok.disabled = !v || !!chi || sotto || chiuso || attende;
-      ok.textContent = attende ? "…" : chi ? "Già preso da " + chi : sotto ? "Sotto i " + fmtE(opz.limite) + "!" : (opz.testoOk || "🏷️ Offro!");
+      scriviOk(attende ? "…" : chi ? "Già preso da " + chi : sotto ? "Sotto i " + fmtE(opz.limite) + "!" : (opz.testoOk || "🏷️ Offro!"));
       ok.classList.toggle("no", !!chi || sotto);
       canc.disabled = !buf;
     }
+    // (2 gen 2027, il proprietario: «Il offro quello possiamo metterlo stesso nella tastierina dei numeri… a volte c'è la virgola, a volte no…
+    //  dà molto fastidio») La tastierina è SEMPRE la stessa, tre file da cinque: 1 2 3 000 ⌫ / 4 5 6 , [Offro] / 7 8 9 0 [Offro].
+    //  «Offro» è il tasto alto in basso a destra (una fila in meno di prima). La virgola e «000» ci sono sempre, allo stesso posto:
+    //  dove i centesimi non servono (prezzi da 20 € in su, i totali) la virgola è spenta. Cosa si può scrivere NON è cambiato.
     ["1", "2", "3"].forEach(function (d) { tasto(d, "", function () { aggiungi(d); }); });
+    tasto("000", "fn", function () { aggiungi("000"); });
     tasto("⌫", "fn", togli).setAttribute("aria-label", "Cancella");
     ["4", "5", "6"].forEach(function (d) { tasto(d, "", function () { aggiungi(d); }); });
-    tasto(opz.cent ? "," : "000", opz.cent ? "fn virgola" : "fn", function () { aggiungi(opz.cent ? "," : "000"); });
-    ["7", "8", "9", "0"].forEach(function (d) { tasto(d, "", function () { aggiungi(d); }); });
+    var virg = tasto(",", "fn virgola" + (opz.cent ? "" : " spento"), function () { aggiungi(","); });
+    virg.setAttribute("aria-label", "Virgola"); if (!opz.cent) { virg.disabled = true; virg.setAttribute("aria-disabled", "true"); }
     tasti.appendChild(ok);
+    ["7", "8", "9", "0"].forEach(function (d) { tasto(d, "", function () { aggiungi(d); }); });
     premi(canc, togli);
     premi(ok, invia);
     function invia() {
@@ -541,7 +549,7 @@
       fatto: function (v) { fatto = v; mostra(); },
       riapri: function () { fatto = false; attende = false; mostra(); },
       svuota: function () { buf = ""; mostra(); },
-      blocca: function (testo) { chiuso = true; ok.disabled = true; if (testo) ok.textContent = testo; tasti.classList.add("chiuso"); } };
+      blocca: function (testo) { chiuso = true; ok.disabled = true; if (testo) scriviOk(testo); tasti.classList.add("chiuso"); } };
   }
 
   // ---------------- la Ruota del 100 ----------------
@@ -780,7 +788,7 @@
       ".pz-disp .v{font-family:'Courier New',ui-monospace,monospace;font-weight:900;font-size:clamp(26px,calc(var(--alt,640px) * .048),36px);color:#ffe066;letter-spacing:.02em}",
       ".pz-disp .v.vuoto{color:rgba(255,224,102,.3)}.pz-disp.fatto .v{color:#6ff0a6;font-family:inherit;font-size:24px}",
       ".pz-canc{display:none}",
-      ".pz-tasti{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}",
+      ".pz-tasti{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.6fr);gap:6px}",
       ".pz-tasti.chiuso{opacity:.55}",
       ".pz-k,.pz-ok{height:clamp(40px,calc(var(--alt,640px) * .07),56px);border:0;border-radius:13px;font:inherit;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .08s}",
       ".pz-passa .pz-sch{opacity:.12;transition:opacity .25s}",
@@ -793,6 +801,8 @@
       ".pz-k.fn{font-size:19px;background:linear-gradient(#232944,#181c33)}",
       ".pz-k.virgola{font-size:34px;line-height:.6;padding-bottom:10px}",
       ".pz-k:active,.pz-ok:active{transform:scale(.95)}",
+      ".pz-tasti>.pz-ok{grid-column:5;grid-row:2 / span 2;height:auto;padding:2px 5px;line-height:1.14;white-space:normal;overflow-wrap:anywhere;text-wrap:balance}.pz-tasti>.pz-ok.lungo{font-size:15px}",   // (2 gen 2027: «Offro» dentro la tastierina, alto due file; le scritte lunghe più piccole, su più righe)
+      ".pz-k.spento{opacity:.3;box-shadow:none;cursor:default}.pz-k.spento:active{transform:none}",
       ".pz-ok{grid-column:span 4;font-size:19px;color:#fff;background:var(--o-tasto);box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 4px 14px rgba(224,34,90,.35)}",
       ".pz-ok:disabled{opacity:.72;cursor:default;box-shadow:none}.pz-ok.no{background:linear-gradient(#ffc9c9,#ff8787);color:#5c0011;opacity:.9}",
       // le offerte sul maxischermo (tabellone)

@@ -10,6 +10,17 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 868,
+    data: "2 gennaio 2027",
+    titolo: "🏷️ Indovina il Prezzo: tastierina più comoda e più tempo per scegliere",
+    descrizione: [
+      "⌨️ «Offro» adesso sta dentro la tastierina dei numeri: una fila in meno, e l'oggetto si vede più grande.",
+      "🔢 La tastierina è sempre la stessa: la virgola e «000» stanno sempre allo stesso posto. Quando i centesimi non servono, la virgola è spenta.",
+      "⏳ Più tempo per scegliere il gioco a premi: 20 secondi invece di 8, così si leggono le regole con calma. Chi sceglie prima non aspetta.",
+      "📖 Anche le regole del gioco scelto restano di più: 12 secondi invece di 8. Con «Avanti» si saltano come prima."
+    ]
+  },
+  {
     v: 867,
     data: "1 gennaio 2027",
     titolo: "⏱️ Mini Asta: la giornata va insieme su tutti i telefoni",
