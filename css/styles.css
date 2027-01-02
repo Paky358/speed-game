@@ -5395,16 +5395,17 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .bh-f-t{ display:flex; flex-direction:column; align-items:flex-end; line-height:1.15; text-align:right; white-space:nowrap; }
 .bh-f-t small{ font-size:.66rem; font-weight:600; opacity:.85; } .bh-f-t b{ font-size:.84rem; font-weight:800; }
 .bh-fascia .al-stemma.foto.bh-f-s, .bh-fascia .al-stemma.bh-f-s{ width:38px; height:38px; }
-.tp-posto.bh-con .tp-chi{ max-width:54%; flex:0 1 auto; } .tp-posto.bh-con .tp-tu{ position:absolute; left:44px; bottom:4px; padding:1px 7px; font-size:.62rem; }
+/* (il nome ha tutta la riga fino allo stemma; la scritta della targhetta sta in basso a destra, accanto al grado di adesso: non si toccano mai) */
+.tp-posto.bh-con .tp-chi{ max-width:calc(100% - 124px); flex:0 1 auto; } .tp-posto > .bh-fascia{ align-items:flex-end; } .tp-posto > .bh-fascia .bh-f-t{ margin-bottom:9px; } .tp-posto > .bh-fascia .bh-f-s{ align-self:center; } .tp-posto.bh-con .tp-tu{ position:absolute; left:44px; bottom:4px; padding:1px 7px; font-size:.62rem; }
 /* A · la fascia: il colore del grado entra da destra, lo stemma grande tagliato dal bordo */
 .bh-A.bh-fascia{ background:linear-gradient(90deg, transparent 18%, color-mix(in srgb, var(--al) 30%, transparent) 55%, color-mix(in srgb, var(--al) 62%, transparent) 100%); }
-.bh-A.bh-fascia:not(.piccola){ padding-right:0; } .bh-A.bh-fascia:not(.piccola) .al-stemma.foto.bh-f-s{ width:74px; height:74px; margin:-10px -8px -10px -6px; }
+.bh-A.bh-fascia:not(.piccola){ padding-right:0; } .bh-A.bh-fascia:not(.piccola) .al-stemma.foto.bh-f-s{ width:70px; height:70px; margin:-10px -8px -10px -6px; }
 /* B · la targhetta di metallo, avvitata a destra */
 .bh-B.bh-fascia{ background:linear-gradient(90deg, transparent 30%, color-mix(in srgb, var(--al) 18%, transparent) 100%); padding-right:8px; gap:4px; }
 .bh-B .bh-f-t{ order:2; align-items:center; text-align:center; padding:4px 12px; border-radius:6px; color:#fff; text-shadow:0 1px 2px rgba(0,0,0,.6);
   background:radial-gradient(circle at 5px 50%, rgba(0,0,0,.45) 1.5px, transparent 2px), radial-gradient(circle at calc(100% - 5px) 50%, rgba(0,0,0,.45) 1.5px, transparent 2px), linear-gradient(165deg, color-mix(in srgb, var(--al) 70%, #fff) 0%, color-mix(in srgb, var(--al) 66%, #000) 30%, color-mix(in srgb, var(--al) 42%, #000) 100%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.45), inset 0 0 0 1px rgba(0,0,0,.25), 0 3px 8px rgba(0,0,0,.35); }
-.bh-B.bh-fascia .al-stemma.foto.bh-f-s{ width:34px; height:34px; order:1; }
+.bh-B.bh-fascia:not(.piccola) .al-stemma.foto.bh-f-s{ position:absolute; right:10px; top:4px; width:32px; height:32px; } .tp-posto > .bh-B.bh-fascia .bh-f-t{ margin-bottom:7px; padding:2px 11px 3px; }
 /* C · il gagliardetto appeso in alto, con le strisce */
 .bh-C.bh-fascia{ background:repeating-linear-gradient(115deg, color-mix(in srgb, var(--al) 24%, transparent) 0 14px, color-mix(in srgb, var(--al) 10%, transparent) 14px 28px); -webkit-mask-image:none; align-items:center; }
 .bh-C.bh-fascia:not(.piccola) .al-stemma.foto.bh-f-s{ width:44px; height:calc(100% - 4px); align-self:flex-start; background:linear-gradient(180deg, color-mix(in srgb, var(--al) 85%, #fff), color-mix(in srgb, var(--al) 70%, #000)); clip-path:polygon(0 0, 100% 0, 100% 72%, 50% 100%, 0 72%); }
@@ -5436,7 +5437,7 @@ html.gettoni .tl-gradino.p1 .fac, html.gettoni .oro.tl-fine .tl-gradino.p1 .fac{
 .bh-C.bh-targa.grande{ background:repeating-linear-gradient(115deg, color-mix(in srgb, var(--al) 34%, transparent) 0 22px, color-mix(in srgb, var(--al) 16%, transparent) 22px 44px), var(--o-carta); }
 .bh-tutte{ display:block; margin:8px auto 0; padding:8px 14px; border:0; background:none; color:var(--o-testo); font:inherit; font-size:.86rem; font-weight:700; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
 .bh-foglio .sl-foglio-corpo{ padding:3px 4px 8px; margin:0 -4px; } .bh-sc-chi{ display:flex; align-items:center; gap:10px; min-width:0; } .bh-sc-chi > span:last-child{ display:flex; flex-direction:column; min-width:0; } .bh-sc-nome{ font-size:1.1rem; overflow-wrap:anywhere; } .bh-sc-chi small{ font-size:.8rem; font-weight:500; color:var(--o-tenue); }
-@media (min-width:900px) and (orientation:landscape) and (pointer:fine){ .bh-profilo .bh-griglia, .bh-foglio .bh-griglia{ grid-template-columns:repeat(4, minmax(0,1fr)); } }
+@media (min-width:900px) and (orientation:landscape) and (pointer:fine){ .bh-foglio .bh-griglia{ grid-template-columns:repeat(4, minmax(0,1fr)); } }
 
 /* 👤 «COME TI CHIAMI?» (21 dic 2026): la prima apertura da ospite. Misure normali (niente tasti o scritte giganti): il «▶ Gioca»
    è un tasto come gli altri (la classe bp-gioca resta per le prove), il nome scritto in grande quanto un campo */

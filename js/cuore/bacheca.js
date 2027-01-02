@@ -156,7 +156,7 @@
   function fascia(s, piccola) {
     var t = daCorta(s), E = t && cuore.allenatori.etichetta(t.g); if (!t) return null;
     return el("span", { class: "bh-fascia bh-" + aspetto() + " al-g" + t.g + (piccola ? " piccola" : "") + (t.pos ? " pod p" + t.pos : ""), title: cap(nomeMese(t)) + " · " + E.nome }, [
-      piccola ? null : el("span", { class: "bh-f-t" }, [ el("small", { text: cap(nomeMese(t)) + (t.pos ? " · " + t.pos + "° posto" : "") }), el("b", { text: E.corto }) ]),
+      piccola ? null : el("span", { class: "bh-f-t" }, [ el("small", { text: cap(nomeMese(t)) }), el("b", { text: E.corto + (t.pos ? " · " + t.pos + "°" : "") }) ]),
       cuore.allenatori.stemma(t.g, "bh-f-s") ].filter(Boolean));
   }
   // mette, cambia o toglie la fascia di un riquadro (solo se è cambiata: niente lampeggio)

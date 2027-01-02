@@ -112,12 +112,12 @@
     function opz(n, x, t, hash, spento) { return { x: x, hash: hash, senzaVecchiaSala: true, profilo: { nome: n, uid: "finto-" + n, targhe: t ? { astafanta: [t] } : undefined, allenatori: { astafanta: { m: "2027-01", p: 200, n: 2, s: 0, u: [], x: 2 } } }, prima: function (w) { w.__bacheca = !spento; } }; }
     var P = await W.apriTel("Paky", opz("Paky", 0, "202612|8|1092|58|2")), C = await W.apriStanza(P, "Mini Asta del Fanta"), S = "gioco=astafanta&stanza=" + C;
     var G = await W.apriTel("Giulia", opz("Giulia", 430, "202612|6|744|41|19", S)), L = await W.apriTel("Luca", opz("Luca", 860, null, S)), B = await W.apriTel("Bea", opz("Bea", 1290, "202612|5|640|41|19", S, true));
-    function nomi(w) { return [].map.call(w.document.querySelectorAll(".sf-fila .sf-n"), function (e) { var f = e.querySelector(".bh-fascia"); return e.textContent.replace(/ \(tu\)/, "") + (f ? "=" + f.title : ""); }).sort().join(", "); }
+    function nomi(w, io) { return [].map.call(w.document.querySelectorAll(".sf-fila .sf-g .sf-n"), function (e) { var f = e.querySelector(".bh-fascia"), n = e.textContent.slice(f ? f.textContent.length : 0); return (n === "Tu" ? io : n) + (f ? "=" + f.title : ""); }).sort().join(", "); }
     if (!await W.aspetta(function () { return [P, G, L, B].every(function (w) { return w.document.querySelectorAll(".sf-fila .sf-g").length === 4; }); }, 20000)) no("non sono in 4");
     await W.dorme(800);
-    var ok = nomi(P); if (!/Giulia=Dicembre · Serie C/.test(ok) || !/Paky=Dicembre · Serie A/.test(ok) || /Luca=|Bea=/.test(ok)) no("Paky vede: " + ok);
-    if (nomi(G) !== ok || nomi(L) !== ok) no("non vedono tutti uguale: " + nomi(G) + " / " + nomi(L));
-    if (/=/.test(nomi(B))) no("a tasto spento si vede: " + nomi(B));
+    var ok = nomi(P, "Paky"); if (!/Giulia=Dicembre · Serie C/.test(ok) || !/Paky=Dicembre · Serie A/.test(ok) || /Luca=|Bea=/.test(ok)) no("Paky vede: " + ok);
+    if (nomi(G, "Giulia") !== ok || nomi(L, "Luca") !== ok) no("non vedono tutti uguale: " + nomi(G, "Giulia") + " / " + nomi(L, "Luca"));
+    if (/=/.test(nomi(B, "Bea"))) no("a tasto spento si vede: " + nomi(B, "Bea"));
     var K = P.SGCuore.bacheca; ["202611|8|1", "202701|8|1", "202612|10|1", "202612|8|4", "<b>|8|1", 7, null, "202612|8|1|9"].forEach(function (s) { if (K.ok(s)) no("passa una targhetta falsa: " + s); });
     if (!K.ok("202612|9|1")) no("non passa quella buona");
     // la scheda di un altro: «1°» scritto da lui, ma l'albo di dicembre non lo dice
