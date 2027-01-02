@@ -10,6 +10,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 868,
+    data: "2 gennaio 2027",
+    titolo: "🎯 Mini Asta: i tiri da lontano sono più bassi e veri",
+    descrizione: [
+      "⚽ Punizioni, tiri a giro, pallonetti e tiri da centrocampo volano più bassi e tesi: il pallone non sparisce più in cielo per poi piombare in porta.",
+      "↪️ Il tiro a giro e quello d'esterno curvano il giusto: niente più svolte impossibili all'ultimo.",
+      "🧱 Sulle punizioni la barriera salta come salta una persona vera."
+    ]
+  },
+  {
     v: 867,
     data: "1 gennaio 2027",
     titolo: "⏱️ Mini Asta: la giornata va insieme su tutti i telefoni",

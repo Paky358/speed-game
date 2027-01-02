@@ -9053,7 +9053,10 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
   var GL = 0.948, NET = 0.98;
   // 🧱 (27 dic 2026, il proprietario sulla punizione di Modrić: «sembra che qualcuno in barriera l'abbia toccata»): sopra la barriera il pallone
   // passa ALTO, chiaramente sopra le teste di chi salta (prima 3,4 m: con la telecamera dietro sembrava un colpo di testa dell'ultimo della barriera)
-  var PUN_Z = 4.6;   // (la porta è più grande del vero: i pali a 0,5 ± 0,084)
+  // 🎯 (2 gen 2027, il proprietario: «alcuni tiri sembra che vanno altissimi in cielo e poi prendono una deviazione assurda e la palla entra, anche se
+  // sembra uscita… cerchiamo di tenere il pallone un po' più basso») I TIRI DA LONTANO SONO BASSI E TESI: sulla punizione 3,4 m (era 4,6) e la barriera
+  // salta da uomini (quasi mezzo metro, non uno). PUN_S: lì sale ancora un filo, così è una parabola sola dal piede alla porta
+  var PUN_Z = 3.4, PUN_S = 6;   // (la porta è più grande del vero: i pali a 0,5 ± 0,084)
   function semeRnd(s) { var x = (Math.abs(Math.floor(s)) % 2147483646) + 1, r = function () { x = x * 16807 % 2147483647; return (x - 1) / 2147483646; }; r(); return r; }   // (il primo numero si butta: era quasi sempre lo stesso)
   function portieriVeri(sc, noti, sqA, sqD) {   // 🧤 i portieri che si muovono nell'azione (attori pA e pD senza nome): se sono di qualcuno, il loro nome e il loro colore
     sc.attori.forEach(function (a) {
@@ -9597,9 +9600,9 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         sc.varT = 0.2;
         muovi(por, 0.3, 0.5, 0.93); muovi(por, 0.5, 0.53, 0.84); posa(por, 0.48, {}); posa(por, 0.55, { salto: 0.5, braccia: 1 }); posa(por, 0.64, {});
         if (op.lento) rallenta(0.5, 0.68);   // (uguale per gol e non gol)
-        if (esito === "gol") { palla([[0.6, 0.52, 0.85, 4.2], [0.7, 0.51, GL, 1.6], [0.74, 0.505, NET, 0.5], [1, 0.505, NET, 0]]); sc.rete = 0.7; scritta(0.7, "GOL!"); tg = sc.dunque = 0.7; }
+        if (esito === "gol") { palla([[0.6, 0.52, 0.85, 3.6], [0.7, 0.51, GL, 1.6], [0.74, 0.505, NET, 0.5], [1, 0.505, NET, 0]]); sc.rete = 0.7; scritta(0.7, "GOL!"); tg = sc.dunque = 0.7; }
         else if (esito === "parata") { palla([[0.56, 0.53 + PARATE_K.plX, 0.84, PARATE_K.plZ], [0.68, 0.62, 0.9, 1], [1, 0.75, 0.97, 0]]); scritta(0.56, "PARATA!", "#69db7c"); tg = sc.dunque = 0.56; sc.paf = 0.56; sc.tipoParata = "pallonetto"; }   // (🧤 22 nov 2026: proprio sulle sue mani)
-        else { palla([[0.6, 0.53, 0.85, 4.2]]); tg = tiro(0.6, [0.53, 0.85], 4.2, { dur: 0.1, quota: 1.6, fermo: true, senzaLento: true }); }   // (il portiere è uscito: resta lì)
+        else { palla([[0.6, 0.53, 0.85, 3.6]]); tg = tiro(0.6, [0.53, 0.85], 3.6, { dur: 0.1, quota: 1.6, fermo: true, senzaLento: true }); }   // (il portiere è uscito: resta lì)
       } else if (v === "slalom" && kv === "due") {   // 🎬 (22 nov 2026, n. 41) lo slalom più corto: ne salta due, partendo più vicino all'area
         tira = att("A", et.tira, [[0, 0.66, 0.5], [0.22, 0.68, 0.65], [0.42, 0.58, 0.74], [0.5, 0.55, 0.78]]);
         palla([[0, 0.655, 0.51, 0], [0.22, 0.675, 0.66, 0], [0.42, 0.575, 0.75, 0], [0.5, 0.55, 0.79, 0]]);
@@ -9621,8 +9624,8 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         // perché poi alla fine non è gol ma dovrebbe essere autogol… cerchiamo di non farlo deviare il gol su punizione») IL PALLONE NON CAMBIA MAI STRADA: una
         // linea sola dal piede alla porta, alla stessa velocità, sopra la barriera (o sotto, quando salta), in ogni esito. La barriera sta dove passa il tiro
         var sottoB = kv === "sotto", lS = sc.dPalo ? sc.dPalo.s : ((Math.abs(op.seme || 7) >> 8) % 2) ? lP : -lP, mS = 0.5 + lS * 0.054;   // (da che parte va: uguale in ogni esito, anche quando la salva il difensore sul palo)
-        var bY = sottoB ? 0.627 : 0.64, bX = 0.43 + (mS - 0.43) * (bY - 0.52) / (GL - 0.52), bT = 0.3 + fT + 0.2 * (bY - 0.52) / (GL - 0.52), bS = sottoB ? bX - 0.47 : lS < 0 ? -0.034 : 0;   // (rasoterra: proprio nel varco tra due uomini)
-        [0.455, 0.485, 0.515, 0.545].forEach(function (hx, i) { var dt = [0, 0.007, 0.002, 0.009][i]; att("D", null, [[0, hx + bS, 0.625]], finta ? [[0.21 + dt, {}], [0.25 + dt, { salto: [0.4, 0.5, 0.45, 0.35][i], braccia: i % 3 ? 1 : 0 }], [0.31 + dt, {}], [0.345 + dt, {}], [0.385 + dt, { salto: 0.15 }], [0.45 + dt, {}]] : [[0.303 + dt, {}], [0.347 + dt, { salto: [0.4, 0.5, 0.45, 0.35][i], braccia: i % 3 ? 1 : 0 }], [0.43 + dt, {}]]); });   // (la barriera: ognuno salta a modo suo; sulla finta salta prima, poi solo un saltino)
+        var bY = sottoB ? 0.627 : 0.64, bX = 0.43 + (mS - 0.43) * (bY - 0.52) / (GL - 0.52), bT = 0.3 + fT + 0.2 * (bY - 0.52) / (GL - 0.52), bS = (sottoB ? bX : 0.43 + (mS - 0.43) * (0.625 - 0.52) / (GL - 0.52)) - 0.47;   // (rasoterra: proprio nel varco tra due uomini)
+        [0.455, 0.485, 0.515, 0.545].forEach(function (hx, i) { var dt = [0, 0.007, 0.002, 0.009][i]; att("D", null, [[0, hx + bS, 0.625]], finta ? [[0.21 + dt, {}], [0.25 + dt, { salto: [0.16, 0.2, 0.18, 0.14][i], braccia: i % 3 ? 1 : 0 }], [0.31 + dt, {}], [0.345 + dt, {}], [0.385 + dt, { salto: 0.15 }], [0.45 + dt, {}]] : [[0.303 + dt, {}], [0.347 + dt, { salto: sottoB ? [0.4, 0.5, 0.45, 0.35][i] : [0.16, 0.2, 0.18, 0.14][i], braccia: i % 3 && sottoB ? 1 : 0 }], [0.43 + dt, {}]]); });   // (la barriera: ognuno salta a modo suo; sulla finta salta prima, poi solo un saltino)
         if (finta) att("A", null, [[0, 0.5, 0.46], [0.18, 0.465, 0.49], [0.24, 0.435, 0.525], [0.32, 0.41, 0.57], [0.5, 0.42, 0.6]], [[0.2, {}], [0.23, { calcio: -1 }], [0.25, { calcio: 0.6 }], [0.3, {}]]);   // (passa sopra il pallone senza toccarlo)
         tira = att("A", et.tira, [[0, 0.36, 0.44], [0.2 + fT, 0.37, 0.46], [0.3 + fT, 0.42, 0.51]]); calcia(tira, 0.3 + fT); sc.calcio = 0.3 + fT;   // (calcio: quando parte il tiro, per il 🦉)
         att("arb", null, [[0, 0.28, 0.62]]);
@@ -9630,7 +9633,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         if (finta && esito === "gol") sc.fraseGol = frase(["La finta di un compagno, poi il tiro: gol!", "Uno finge, l'altro calcia: gol!", "La barriera salta sulla finta… e lui la mette dentro!"], op.seme || 7);
         // 🎬 (12 nov 2026, il proprietario: «la punizione sotto la barriera») una volta su cinque, dal seme del momento (uguale per ogni esito), la
         // barriera salta e lui la calcia rasoterra sotto: il pallone passa sotto i piedi in aria
-        palla([[0, 0.43, 0.52, 0], [0.3 + fT, 0.43, 0.52, 0]]); sc.palla.push([bT, X(bX), bY, sottoB ? 0.08 : PUN_Z, 3, X(mS)]);   // (3 + la mira: in quel punto nessuno lo tocca, la strada continua dritta)
+        palla([[0, 0.43, 0.52, 0], [0.3 + fT, 0.43, 0.52, 0]]); sc.palla.push([bT, X(bX), bY, sottoB ? 0.08 : PUN_Z, 3, X(mS), sottoB ? null : PUN_S]);   // (3 + la mira: in quel punto nessuno lo tocca, la strada continua dritta)
         if (!sottoB) tg = tiro(bT, [bX, bY], PUN_Z, { dur: 0.5 + fT - bT, quota: 1.9, lato: lS });
         else { tg = tiro(bT, [bX, bY], 0.08, { dur: 0.5 - bT, quota: 0.25, lato: lS }); if (esito === "gol") sc.fraseGol = frase(["Rasoterra sotto la barriera che salta!", "Furbo: sotto la barriera, gol!", "La barriera salta e lui la calcia sotto!"], op.seme || 7); }      // 🎬 le scene da finale (30 ott 2026, tappa 2 della Zona Cesarini; scritte e provate su migliaia di casi: prima del tiro finale tutto è
       // identico qualunque sia l'esito, il colpo finale è sempre tiro())
@@ -9680,14 +9683,14 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
       } else if (v === "incrocio") {   // il tiro a giro da fuori: lo sistema, calcia d'interno, la palla gira lunga verso l'incrocio lontano
         var sca = att("A", et.passa, [[0, 0.17, 0.43], [0.1, 0.175, 0.435], [0.3, 0.22, 0.49]]); calcia(sca, 0.1);   // (lo scarico dalla fascia)
         tira = att("A", et.tira, [[0, 0.44, 0.47], [0.26, 0.364, 0.54], [0.3, 0.372, 0.553], [0.36, 0.36, 0.553], [0.43, 0.378, 0.566], [0.56, 0.4, 0.6]]); calcia(tira, 0.43);   // (stop, tocco, passo indietro e calcio)
-        att("D", null, [[0, 0.43, 0.68], [0.4, 0.405, 0.615], [0.5, 0.41, 0.622]], [[0.42, {}], [0.45, { salto: 0.3 }], [0.52, {}]]);   // (esce sul tiratore e salta: il pallone gli passa accanto)
+        att("D", null, [[0, 0.43, 0.68], [0.4, 0.372, 0.615], [0.5, 0.368, 0.622]], [[0.42, {}], [0.45, { salto: 0.3 }], [0.52, {}]]);   // (esce sul tiratore e salta: il pallone gli passa accanto)
         att("D", null, [[0, 0.45, 0.8], [0.6, 0.465, 0.86]]);
         att("A", null, [[0, 0.72, 0.74], [0.62, 0.69, 0.85]]); att("D", null, [[0, 0.7, 0.79], [0.62, 0.675, 0.875]]);   // (larghi sul secondo palo, lontani dalla strada del pallone)
-        palla([[0, 0.18, 0.445, 0], [0.1, 0.185, 0.448, 0], [0.26, 0.367, 0.546, 0], [0.3, 0.38, 0.565, 0], [0.34, 0.386, 0.574, 0], [0.43, 0.386, 0.574, 0],
-          [0.48, 0.486, 0.664, 2.9], [0.54, 0.545, 0.772, 2.9]]);   // (la curva: parte larga, sale e rientra verso il palo lontano)
+        palla([[0, 0.18, 0.445, 0], [0.1, 0.185, 0.448, 0], [0.26, 0.367, 0.546, 0], [0.3, 0.38, 0.565, 0], [0.34, 0.386, 0.574, 0],
+          [0.43, 0.386, 0.574, 0]]); sc.palla.push([0.48, X(0.437), 0.646, 1.5, 3, X(0.56), 14], [0.54, X(0.49), 0.738, 2.1, 3, X(0.554), 5]);   // (la curva: parte un po' larga e rientra verso il palo lontano. 🎯 2 gen 2027: sempre sotto la traversa e a velocità costante; prima a metà strada era a 2,9 m e 5 m fuori linea)
         muovi(por, 0.2, 0.5, 0.935); muovi(por, 0.41, 0.474, 0.932); muovi(por, 0.54, 0.488, 0.935);   // (copre il primo palo, poi segue il pallone che gira)
         if (op.lento) rallenta(0.45, 0.78);   // (dal calcio d'interno a dopo l'arrivo: uguale per gol e non gol)
-        tg = tiro(0.54, [0.545, 0.772], 2.9, { lato: 1, quota: 2.3, dur: 0.12, senzaLento: true });
+        tg = tiro(0.54, [0.49, 0.738], 2.1, { lato: 1, quota: 2.3, dur: 0.12, senzaLento: true });
         if (sca && et.passa && (tipo === "gol" || tipo === "ann")) festa(sca, tg + 0.06);
 // ---- DA AGGIUNGERE (accanto alle altre scene) ----
       } else if (v === "miracolo") {   // la botta da due passi, il miracolo del portiere, la ribattuta
@@ -9888,7 +9891,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         });
         att("arb", null, [[0, 0.7, 0.6]]);
         muovi(por, 0.16, 0.52, 0.93); muovi(por, 0.27, 0.53, 0.92);   // (fa un passo fuori per il cross, prima del calcio: poi torna di corsa verso il palo)
-        tg = tiro(0.3, [0.82, 0.64], 0.2, { dur: 0.2, lato: -1, quota: 2.0 }); arco(0.3, [0.82, 0.64], 3.4);
+        tg = tiro(0.3, [0.82, 0.64], 0.2, { dur: 0.2, lato: -1, quota: 2.0 }); arco(0.3, [0.82, 0.64], 2.9);   // (🎯 era 3,4: sopra le teste di chi salta, ma teso)
       } else if (v === "adue") {   // 🎬 (n. 7) LA PUNIZIONE A DUE IN AREA (rarissima): tutti sulla linea, il portiere in mezzo; chi passa la tocca corta, chi segna calcia
         [0.405, 0.43, 0.512, 0.531].forEach(function (hx, i) { att("D", null, [[0, hx, 0.94], [0.31, hx, 0.94], [0.37, hx, 0.925]], [[0.31, {}], [0.35, { salto: 0.3, braccia: i % 2 }], [0.42, {}]]); });   // (la barriera sulla linea: esce tutta insieme al tocco)
         muovi(por, 0.31, 0.5, 0.94);
@@ -10020,10 +10023,10 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         att("D", null, [[0, 0.6, -0.1], [0.66, 0.56, 0.3]]); att("D", null, [[0, 0.34, -0.2], [0.66, 0.4, 0.15]]);   // (gli altri tornano: troppo tardi)
         if (sc.dPalo) { var sQc = sc.dPalo.s || 1; sc.dPalo.pts = []; sc.dPalo.pose = []; sc.dPalo.fisso = true; muovi(sc.dPalo, 0, 0.5 + sQc * 0.22, 0.56); muovi(sc.dPalo, 0.31, 0.5 + sQc * 0.2, 0.7); muovi(sc.dPalo, 0.62, 0.5 + sQc * 0.17, 0.92); }   // (il difensore sul palo: corre indietro verso la porta da subito, uguale per ogni esito)
         if (op.lento) rallenta(0.3, 0.75);
-        tg = tiro(0.31, [0.465, 0.042], 0.3, { dur: 0.36, quota: 0.6, senzaLento: true, fermo: true }); arco(0.31, [0.465, 0.042], 9);
+        tg = tiro(0.31, [0.465, 0.042], 0.3, { dur: 0.36, quota: 0.6, senzaLento: true, fermo: true }); arco(0.31, [0.465, 0.042], 5);
         if (esito === "parata") {   // (🧤 22 nov 2026: il pallone arriva proprio sulle sue mani, mentre si tuffa)
           var lqV = sc.lt || 1; sc.palla = sc.palla.filter(function (pq) { return pq[0] <= 0.31 + 1e-6; });
-          palla([[0.66, 0.5 + lqV * PARATE_K.cvX, 0.9, PARATE_K.cvZ], [0.78, 0.5 + lqV * 0.13, 0.88, 1.4], [1, 0.5 + lqV * 0.2, 0.86, 0]]); arco(0.31, [0.465, 0.042], 9);
+          palla([[0.66, 0.5 + lqV * PARATE_K.cvX, 0.9, PARATE_K.cvZ], [0.78, 0.5 + lqV * 0.13, 0.88, 1.4], [1, 0.5 + lqV * 0.2, 0.86, 0]]); arco(0.31, [0.465, 0.042], 5);
           posa(por, 0.63, {}); posa(por, 0.66, { tuffo: lqV, salto: stacco(PARATE_K.cvZ), braccia: 1, allunga: 1 }); posa(por, 0.8, { tuffo: lqV }); sc.paf = 0.66; sc.tipoParata = "volo"; sc.titOcc = "🧤 TORNA DI CORSA E LA PRENDE!";
         }
       } else if (v === "lampo") {   // 🎬 (n. 20) IL GOL LAMPO (solo al primo minuto): pochi secondi dopo il calcio d'inizio, la palla in profondità dal cerchio di centrocampo
@@ -10049,7 +10052,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         if (sc.dPalo) { sc.dPalo.s = -1; sc.dPalo.pts = []; sc.dPalo.pose = []; sc.dPalo.fisso = true; muovi(sc.dPalo, 0, 0.3, 0.66); muovi(sc.dPalo, 0.3, 0.31, 0.72); muovi(sc.dPalo, 0.55, 0.33, 0.88); }   // (il difensore sul palo, 22 nov 2026: in linea con la difesa mentre il pallone è dall'altra parte, poi indietro sul palo lontano, dove va il tiro. Uguale per ogni esito)
         if (op.lento) rallenta(0.55, 0.81);
         tg = tiro(0.56, [0.75, 0.667], 0.3, { dur: 0.13, lato: -1, quota: 0.9, senzaLento: true });
-        arco(0.56, [0.75, 0.667], 1.8, 0.04);   // (la curva verso il secondo palo)
+        arco(0.56, [0.75, 0.667], 1.5, 0.03);   // (la curva verso il secondo palo)
         if (pCg && et.passa && (tipo === "gol" || tipo === "ann")) festa(pCg, tg + 0.06);
       } else if (v === "giro") {   // parte dalla destra, rientra… e la piazza a giro sul palo lontano
         calcia(att("A", null, [[0, 0.82, 0.48], [0.16, 0.8, 0.52]]), 0.16);   // (l'appoggio dalla fascia)
@@ -10210,10 +10213,10 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         }
       } else if (v === "centrocampo") {   // da centrocampo: vede il portiere fuori dai pali e la tira da lontanissimo
         tira = att("A", et.tira, [[0, 0.52, 0.0], [0.22, 0.5, 0.03]]); calcia(tira, 0.22);
-        palla([[0, 0.53, 0.0, 0], [0.22, 0.5, 0.035, 0], [0.45, 0.5, 0.5, 13]]);
+        palla([[0, 0.53, 0.0, 0], [0.22, 0.5, 0.035, 0]]); sc.palla.push([0.45, 0.5, 0.472, 4.9, 3, 0.5, 5.5], [0.58, 0.5, 0.72, 4.45, 3, 0.5, -12]);   // (🎯 2 gen 2027: una parabola sola, alta 5 m, sempre alla stessa velocità: prima saliva a 13 e a tre quarti di strada frenava di colpo)
         muovi(por, 0.2, 0.5, 0.82); muovi(por, 0.68, 0.5, 0.92); posa(por, 0.6, {}); posa(por, 0.69, { salto: 0.5, braccia: 1 }); posa(por, 0.78, { cade: 1 });
         att("D", null, [[0, 0.45, 0.08], [0.22, 0.48, 0.06]]);
-        tg = tiro(0.58, [0.5, 0.79], 5, { dur: 0.12, quota: 1.6, fermo: true, senzaLento: true });   // (2 nov 2026: anche nelle occasioni, e allora parata, traversa, fuori…)
+        tg = tiro(0.58, [0.5, 0.72], 4.45, { dur: 0.12, quota: 2, fermo: true, senzaLento: true });   // (2 nov 2026: anche nelle occasioni, e allora parata, traversa, fuori…)
         sc.zoomFine = 0.35; sc.tz = 0.6; lentoFino(0.78);   // (⏱️ come ogni tiro: fino a poco dopo l'arrivo)
       } else {   // fuori: il tiro da fuori area (anche un missile all'incrocio)
         calcia(att("A", null, [[0, 0.2, 0.45], [0.2, 0.24, 0.47]]), 0.2);
@@ -10225,11 +10228,11 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
           // il portiere torna indietro di corsa. Dal seme, uno su cinque dei tiri da fuori
           por.pts = []; muovi(por, 0, 0.5, 0.87); muovi(por, 0.3, 0.49, 0.866); muovi(por, 0.44, 0.5, 0.872);
           tg = tiro(0.45, [0.48, 0.54], 0.3, { dur: 0.2, quota: 1.9 });
-          arco(0.45, [0.48, 0.54], 8.5);   // (la parabola alta sopra il portiere)
+          arco(0.45, [0.48, 0.54], 4.2);   // (la parabola sopra il portiere: 🎯 era 8,5, spariva in cielo)
           if (esito === "gol") sc.fraseGol = frase(["Vede il portiere fuori dai pali e lo scavalca!", "Scavetto da lontano: gol!", "Il pallonetto da trenta metri: gol!"], op.seme || 7);
         } else if (kv === "esterno") {   // (n. 43) a giro di esterno: il pallone parte largo e rientra
           tg = tiro(0.45, [0.48, 0.54], 0.3, { dur: 0.17, quota: 0.9 });
-          arco(0.45, [0.48, 0.54], 1.7, 0.075);
+          arco(0.45, [0.48, 0.54], 1.5, 0.035);   // (🎯 il giro era 0,075: cinque metri, sembrava fuori e poi rientrava)
           if (esito === "gol") sc.fraseGol = frase(["A giro di esterno: gol!", "Colpo d'esterno, il pallone gira e entra!", "Di esterno, una traiettoria impossibile!"], op.seme || 7);
         } else if (kv === "traversa") {   // 🎬 (22 nov 2026, n. 11) LA TRAVERSA E LA RIBATTUTA: la botta da fuori di un compagno prende la traversa, il pallone ricade e il nostro arriva per primo
           tira.chi = null; calcia(tira, 0.45);   // (chi tira la botta da fuori: un compagno)
@@ -12300,7 +12303,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
     if (p[4] === 3) {   // (verso la porta: a metà tra come ci arriva e il centro della porta, che è lo stesso in ogni esito)
       var ix = (p[1] - q[1]) * MT_X / h1, iy = (p[2] - q[2]) * MT_Y / h1, ni = Math.hypot(ix, iy), gx = ((p[5] != null ? p[5] : 0.5) - p[1]) * MT_X, gy = (GL - p[2]) * MT_Y, ng = Math.hypot(gx, gy) || 1;
       var vx = ix / ni + gx / ng, vy = iy / ni + gy / ng, nv = Math.hypot(vx, vy) || 1, zt = (p[3] - q[3]) / h1;
-      return [0, vx / nv * ni / MT_X, vy / nv * ni / MT_Y, zt > 0 ? 0 : 2 * zt];
+      return [0, vx / nv * ni / MT_X, vy / nv * ni / MT_Y, p[6] != null ? p[6] : zt > 0 ? 0 : 2 * zt];   // (p[6]: quanto sale o scende lì, scritto nella scena: uguale in ogni esito)
     }
     if (p[4] !== 2) { var zd = (p[3] - q[3]) / h1; return [0, (p[1] - q[1]) / h1, (p[2] - q[2]) / h1, zd > 0 ? 0 : 2 * zd]; }
     var ax = (p[1] - q[1]) * MT_X / h1, ay = (p[2] - q[2]) * MT_Y / h1, bx = (r[1] - p[1]) * MT_X / h2, by = (r[2] - p[2]) * MT_Y / h2, na = Math.hypot(ax, ay), nb = Math.hypot(bx, by);
@@ -12334,6 +12337,7 @@ var FX_BONUS = { "ic-pallone": "pallone", "ic-porta": "porta", "ic-lucch": "lucc
         if (tA != null || tB != null) {   // (la stessa curva del tratto prima o dopo: niente angoli, la velocità non salta)
           if (palla && k === 3) { m0 = b[3] > a[3] ? 2 * d : 0; m1 = b[3] > a[3] ? 0 : 2 * d; } else if (calcio) { m0 = 1.25 * d; m1 = 0.75 * d; } else { m0 = d; m1 = d; }
           if (tA != null) m0 = tA; if (tB != null) m1 = tB;
+          if (k === 3 && palla && tB == null && a[6] != null) m1 = Math.min(2 * d - m0, Math.max(m0, d)); else if (k === 3 && palla && tA == null && b[6] != null) m0 = 2 * d - m1;   // 🎯 (dove la scena dice quanto sale: una parabola vera prima e dopo)
           v = (2 * x3 - 3 * x2 + 1) * a[k] + (x3 - 2 * x2 + x) * h * m0 + (3 * x2 - 2 * x3) * b[k] + (x3 - x2) * h * m1;
           if (k === 3 && v < 0) v = 0;
         }
