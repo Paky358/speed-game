@@ -84,9 +84,10 @@ function carica(o) {
   { const m = memoria(), { N, scritte } = await carica({ mem: m }); N.diventaOspite("Foca Saggia");
     const st = { m: "2026-12", p: 65, n: 2, s: 0, u: ["a", "b"], x: 0 }; await N.salvaAllenatori("astafanta", st);
     ok(N.ospite().allenatori.astafanta.p === 65 && !scritte.length, "sul telefono, niente su Firebase");
+    await N.salvaTarghe("astafanta", ["202612|2|200|8|-"]); ok(N.ospite().targhe.astafanta.length === 1 && !scritte.length, "la targa del mese chiuso sul telefono");
     const { N: N2, docs, scritte: s2 } = await carica({ mem: m }); let entrato = 0; global.SGAllenatori = window0().SGAllenatori = { perProfilo: a => { ok(a.astafanta.p === 65, "riaperta l'app i punti ci sono"); return a; }, entra: () => { entrato = N2.profilo() ? 1 : -1; } };
     await N2.crea("Foca Saggia", "segreto9", "🙂");
-    const d = Object.values(docs)[0]; ok(d.allenatori && d.allenatori.astafanta.p === 65 && s2.length === 1, "nel profilo che nasce, nella stessa scrittura"); ok(entrato === 1, "poi entra in classifica, col profilo già dentro");
+    const d = Object.values(docs)[0]; ok(d.allenatori && d.allenatori.astafanta.p === 65 && s2.length === 1, "nel profilo che nasce, nella stessa scrittura"); ok(d.targhe && d.targhe.astafanta[0] === "202612|2|200|8|-", "e la targa pure"); ok(entrato === 1, "poi entra in classifica, col profilo già dentro");
   }
   console.log(errori ? "\n" + errori + " NO" : "\ntutto OK");
   process.exit(errori ? 1 : 0);

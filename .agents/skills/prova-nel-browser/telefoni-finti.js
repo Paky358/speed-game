@@ -217,7 +217,7 @@ window.preparaFinestra = function (w, nome, opz) {
   let nube = null;
   def("SGNube", () => nube, v => {
     nube = v;
-    const vero = { ospite: v.ospite, aggiungiXp: v.aggiungiXp, contaPartita: v.contaPartita, salvaAllenatori: v.salvaAllenatori };   // 👤 (21 dic 2026) l'ospite resta quello vero di js/nube.js (sul telefono)
+    const vero = { ospite: v.ospite, aggiungiXp: v.aggiungiXp, contaPartita: v.contaPartita, salvaAllenatori: v.salvaAllenatori, salvaTarghe: v.salvaTarghe };   // 👤 (21 dic 2026) l'ospite resta quello vero di js/nube.js (sul telefono)
     const ascolta = [], avvisa = () => ascolta.slice().forEach(cb => { try { cb(v.profilo()); } catch (e) {} });
     const chiave = n => String(n || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "amico";
     const errore = code => Promise.reject(Object.assign(new Error(code), { code }));
@@ -298,6 +298,7 @@ window.preparaFinestra = function (w, nome, opz) {
     // 👤 l'ospite (21 dic 2026): mai con un profilo finto; da ospite XP e statistiche vanno sul telefono come nell'app vera
     v.ospite = () => (mem.fp ? null : (vero.ospite ? vero.ospite() : null));
     v.salvaAllenatori = (...a) => (!mem.fp && v.ospite() && vero.salvaAllenatori ? vero.salvaAllenatori(...a) : Promise.resolve());   // (🏆 27 dic 2026: i punti dell'ospite sul telefono; nel profilo finto li mette già js/cuore/allenatori.js)
+    v.salvaTarghe = (...a) => { BR.targheSalvate = (BR.targheSalvate || 0) + 1; return !mem.fp && v.ospite() && vero.salvaTarghe ? vero.salvaTarghe(...a) : Promise.resolve(); };   // (🏛️ 2 gen 2027: come i punti)
     v.aggiungiXp = (...a) => (!mem.fp && v.ospite() && vero.aggiungiXp ? vero.aggiungiXp(...a) : null);
     v.contaPartita = (...a) => { if (!mem.fp && v.ospite() && vero.contaPartita) vero.contaPartita(...a); };
     // amici finti: opz.profilo.amici = ["finto-Giulia", …] o BR.nube[uid].amici (vince questa); le schede pubbliche
