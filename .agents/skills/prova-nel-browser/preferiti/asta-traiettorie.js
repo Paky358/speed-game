@@ -246,3 +246,18 @@ COPIONE.aggiungi("tr6", { nome: "🎥 la punizione con la telecamera del gioco, 
   }
   W.__trFoto = foto; return "fatto";
 } });
+// 🎯 tr10 (2 gen 2027, il proprietario: «alcuni tiri sembra che vanno altissimi in cielo e poi prendono una deviazione assurda e la palla entra»):
+// nei gol da fuori area il pallone non sale mai oltre il suo tetto (metri; la traversa è a 2,44) e, una volta che scende, non risale più
+COPIONE.aggiungi("tr10", { nome: "🎯 nei gol da lontano il pallone resta basso e non risale", fai: async function (opz) {
+  opz = opz || {};
+  var W = window, no = COPIONE.aiuti.no, w = await W.apriTel("Paky", { x: 0 }), src = await (await fetch((opz.src || "/js/games/asta.js") + "?" + Date.now())).text(), F = {}, ag = "function costruisciMazzoFanta(n) {";
+  src = src.replace(ag, "FUORI.scena = scena; FUORI.lungo = lungo; " + ag); new w.Function("SG", "FUORI", src)({ registra: function () {}, bot: w.SG && w.SG.bot }, F);
+  var TETTO = { punizione: 3.7, centrocampo: 5.1, centrovuota: 5.1, fascia: 3, fuori: 4.3, incrocio: 2.44, giro: 2.44, cambio: 2.44, glt: 2.6, muro: 2.44, volee: 2.44, tikitaka: 2.44, sponda: 2.44, lampo: 2.44, raddoppio: 2.44, girata: 2.44, velo: 2.44, rubata: 2.44, toccata: 2.44, finta: 2.44, riprova: 2.44, pugno: 2.44 }, PARTE = { centrocampo: 0.22, incrocio: 0.43, giro: 0.44 }, ko = [], n = 0, alt = {};
+  Object.keys(TETTO).forEach(function (v) { for (var seme = 1; seme <= (opz.semi || 60); seme++) {
+    var sc = F.scena("gol", v, "gol", null, { tira: "Tira", passa: "Passa", para: "Para" }, { verso: 1, lato: seme % 2 ? 1 : -1, seme: seme * 7919, lento: true }); if (sc.rete == null) continue; n++;
+    var t0 = sc.calcio != null ? sc.calcio : PARTE[v] || sc.tiroDa, zM = 0, giu = false, pr = null, su = false;
+    for (var t = t0 + 0.002; t < sc.rete; t += 0.002) { var z = F.lungo(sc.palla, t, true)[3] || 0; zM = Math.max(zM, z); if (pr != null) { if (z < pr - 0.005) giu = true; else if (giu && z > pr + 0.02) su = true; } pr = z; }
+    alt[v] = Math.max(alt[v] || 0, zM); if (zM > TETTO[v] || su) ko.push(v + "/" + seme + " " + zM.toFixed(1) + " m" + (su ? ", scende e risale" : ""));
+  } });
+  var r = n + " gol da lontano, altezza massima: " + Object.keys(alt).map(function (v) { return v + " " + alt[v].toFixed(1); }).join(", "); if (ko.length && !opz.soloMisura) no(ko.length + " su " + r + " · " + ko.slice(0, 12).join(" · ")); return r;
+} });
