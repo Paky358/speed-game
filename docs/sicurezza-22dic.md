@@ -39,6 +39,7 @@ Chat «🖥️ Server per il lancio», su ordine del proprietario tramite il Cer
 - **Come si chiude.**
   - **Le facce dei calciatori, l'ordine e i Bot del proprietario come file del sito**: **FATTO il 23 dic 2026.** Il sito, a ogni pubblicazione e da solo ogni 2 ore, legge le due schede e scrive `schede-pub.json` (`costruisci-schede-pubbliche.js`); gli ospiti scaricano quel file e non leggono più Firebase (prima 2 letture a ingresso, ogni 6 ore; ora 0). Se il file manca o ha più di 8 ore, l'ospite legge Firebase come prima. I profili leggono come prima. **La lettura senza accesso delle due schede deve restare** nella regola: è da lì che il sito costruisce il file. Resta aperta la strada del programmino fatto apposta: la chiude App Check.
   - **App Check** (si accende dalla console, gratis, con reCAPTCHA): Firebase risponde solo all'app vera, non a un programmino. Mezza giornata insieme al proprietario, ed è da provare bene, perché se è sbagliato blocca tutti.
+    - **2 gen 2027: passo 1 fatto** (studio e codice pronto, spento, non pubblicato). Costi, passi della console e cosa si romperebbe con l'obbligo: `docs/protezione-app-check.md`. Da sapere: prima di renderlo obbligatorio vanno spostati i 📊 Numeri, e oltre 10.000 verifiche al mese senza fatturazione Google smette di darne fino al mese dopo.
   - Nelle regole, un **limite di grandezza** alle schede e ai profili (per esempio niente campi lunghi). Circa 1 ora.
   - Col piano **Blaze** la quota non finisce più, ma si paga quello che si consuma: serve l'avviso di spesa, perché Firestore non si ferma da solo.
 
@@ -128,7 +129,7 @@ Un profilo può mandare tante richieste: ognuna è un salvataggio. È fastidio, 
 1. **G1** (chiuso il 22 dic 2026; manca la regola di Firebase).
 2. **M2: `CAMPIONE` dei Numeri** (1 riga) prima del prossimo video.
 3. **M4** chiuso il 22 dic 2026 (manca la regola della chiave); **M1**: le due schede come file del sito, fatto il 23 dic 2026 (resta App Check).
-4. **App Check** insieme al proprietario.
+4. **App Check** insieme al proprietario: passo 1 fatto il 2 gen 2027 (`docs/protezione-app-check.md`).
 5. M5 e P1-P4 con calma. M3 quando si accende il nostro ufficio postale.
 
 ## Cosa NON ho potuto verificare
