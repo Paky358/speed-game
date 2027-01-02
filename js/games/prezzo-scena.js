@@ -723,7 +723,9 @@
       // (25 ott 2026, il proprietario: «non mettiamo mai sopra e sotto le cose»: quello che il pannello mostra già, sopra si
       //  vede solo quando il pannello è giù — per chi guarda e per chi ha finito)
       ".st-vista.pz-con-pan .pz-sch .pz-solo-giu{display:none}",
-      "@media (max-height:700px){.st-vista.pz-con-pan .pz-sip .pz-foto{height:66px}}",
+      // (2 gen 2027: la tastierina ha una fila in meno, 51 punti a 640 di altezza: li prende la foto dell'oggetto, da 66 a 100; le scritte restano uguali.
+      //  34 punti in più, per lo zoom di riempi() al massimo 1,5 = 51: la schermata ci sta dove ci stava prima, con lo stesso zoom)
+      "@media (max-height:700px){.st-vista.pz-con-pan .pz-sip .pz-foto{height:100px}}",
       // (prima di offrire il pannello è giù: la foto del prodotto più grande, sui telefoni alti fino a 230 px)
       ".st-vista:not(.pz-con-pan) .pz-sip .pz-foto{height:clamp(62px,calc(var(--alt,640px) * .26),230px)}",
       ".pz-conf:not(.pz-foto):not(.fo){display:inline-flex;align-items:center;justify-content:center;width:1.3em;height:1.3em;flex:0 0 auto;vertical-align:middle}",
