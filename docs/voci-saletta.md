@@ -14,7 +14,7 @@ Progetto del 31 dic 2026 (chat «Voci d'ingresso», dal Cervello). **Stato: COST
 Voci tutte nostre: mai voci di persone vere, mai audio di meme altrui, niente marchi. L'unica voce «vera» è quella che il giocatore registra da sé.
 
 ## Confermato (posto, prezzi, regole)
-- **Dove**: Profilo (menu sotto) → riga «Voci d'ingresso», sotto il gettone. Due tocchi, il menu non cambia. Scorciatoia: in saletta, tocco sul mio gettone → «Ripeti voce» e «Cambia voce» (lo shop si apre come foglio SOPRA la saletta, non si esce dalla stanza). I colori restano sotto la fila come oggi.
+- **Dove**: dal 2 gen 2027 nello **Shop**, voce del menu sotto (`docs/shop.md`); prima era una riga nel Profilo. Scorciatoia: in saletta, tocco sul mio gettone → «Ripeti voce» e «Cambia voce» (lo shop si apre come foglio SOPRA la saletta, non si esce dalla stanza). I colori restano sotto la fila come oggi.
 - **Prezzi** (si parte con 1.000 Speed Coins; stima dalle regole di `js/livelli.js`, senza trofei e vincendo una partita su 4: con partite da 15 minuti se ne guadagnano 1.750 in 3 partite, 3.850 in 6, 7.600 in 12, cioè in media circa 640 a partita):
 
 | Voce | Frase | Prezzo |

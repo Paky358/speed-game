@@ -27,7 +27,7 @@
     var Al = w.SGCuore.allenatori._, m = Al.meseDi(Date.now()), M = Al.numMese(m); w.SGNube.profilo().allenatori = { astafanta: { m: m, p: p, n: n, s: 0, u: [], x: 4 } };
     W.BR.pubblici[uid] = { uid: uid, nome: nome, emoji: "🐼", al_astafanta: M * 100000 + p, alx_astafanta: { m: M, n: n } };
   }
-  async function pagina(w) { w.SGCuore.schermataAmici(); if (!await W.aspetta(function () { return qa(w, ".al-lista .al-riga").length > 0; }, 8000)) no("la classifica non arriva: «" + T(w).slice(0, 200) + "»"); await W.dorme(300); return qa(w, ".al-lista .al-riga"); }
+  async function pagina(w) { w.SGCuore.schermataClassifica("allenatori"); if (!await W.aspetta(function () { return qa(w, ".al-lista .al-riga").length > 0; }, 8000)) no("la classifica non arriva: «" + T(w).slice(0, 200) + "»"); await W.dorme(300); return qa(w, ".al-lista .al-riga"); }
   function nomeR(r) { return r.querySelector(".al-nome b").textContent; }
   function puntiR(r) { return +r.querySelector(".al-punti").textContent.replace(/\./g, ""); }
 
@@ -93,7 +93,7 @@
 
   COPIONE.aggiungi("pg4", { nome: "I record: settimana e di sempre, la formazione, gli amici, la vista di IL PAPPONE", fai: async function () {
     W.BR.pubblici = {}; var w = await apri("Giulia", null); mis("Giulia", 360, 640, 0); var P = w.SGCuore.personaggi, C = w.SGCuore;
-    async function vai(x) { x.SGCuore.schermataAmici(); await W.dorme(500); qa(x, ".cl-sezioni .am-tab")[1].click(); return W.aspetta(function () { return qa(x, ".alb-riga").length; }, 20000); }
+    async function vai(x) { x.SGCuore.schermataClassifica("record"); await W.dorme(500); return W.aspetta(function () { return qa(x, ".alb-riga").length; }, 20000); }
     if (!await vai(w)) return no("i record non arrivano: «" + T(w).slice(0, 200) + "»");
     var n = qa(w, ".alb-riga").length, tx = T(w); if (n !== 30) no("righe " + n); if (w.document.querySelector(".al-pg, .al-pg-sw")) no("Giulia vede il segno");
     var wk = P._.settimanaDi(Date.now()), quanti = P.record(wk, true).length;
@@ -140,7 +140,7 @@
   COPIONE.aggiungi("pg6", { nome: "L'ospite senza profilo: niente classifica, i personaggi al tavolo sì", fai: async function () {
     W.BR.pubblici = {}; W.BR.ricerchePg = 0; var w = await apri("Osp", false, 0, function (x) { x.__trovaProva = 1; });
     if (await W.aspetta(function () { return w.document.querySelector(".bp-gioca"); }, 8000)) { w.document.querySelector(".bp-gioca").click(); await W.dorme(2500); }
-    w.SGCuore.schermataAmici(); await W.dorme(1500); if (qa(w, ".al-riga, .alb-riga, .al-pg-sw").length) no("l'ospite vede righe"); await W.scatta("Osp", "pg-ospite");
+    w.SGCuore.schermataClassifica("allenatori"); await W.dorme(1500); if (qa(w, ".al-riga, .alb-riga, .al-pg-sw").length) no("l'ospite vede righe"); await W.scatta("Osp", "pg-ospite");
     await cerca(w); var P = w.SGCuore.personaggi, TAV = await seduti(w, 3); if (TAV.filter(function (x) { return P.eNome(x.nome) && x.grado; }).length < 2) no("al tavolo: " + TAV.map(function (x) { return x.tutto; }).join(" | ") + " «" + T(w).slice(0, 200) + "»");
     if (W.BR.ricerchePg) no("l'ospite legge i nomi"); if (errori(w).length) no("errori: " + errori(w).join(" | "));
     return "ok";
@@ -149,7 +149,7 @@
   COPIONE.aggiungi("pg7", { nome: "L'interruttore spento: classifica e record di sole persone, gradini di prima", fai: async function () {
     W.BR.pubblici = {}; var sp = function (x) { x.__pgClassifica = false; x.__trovaProva = 1; }, w = await apri("Giulia", null, 0, sp), P = w.SGCuore.personaggi; finti(w, 12, 380, 20); mio(w, "finto-giulia", "Giulia", 150, 9);
     if ((await pagina(w)).map(nomeR).some(P.eNome)) no("personaggi in classifica"); if (P.record(P._.settimanaDi(Date.now()), false).length) no("personaggi nei record");
-    var w2 = await apri("Pap", { nome: "IL PAPPONE", uid: "finto-pappone" }, 400, sp); w2.SGCuore.schermataAmici(); await W.dorme(1500); if (w2.document.querySelector(".al-pg-sw")) no("il comando c'è");
+    var w2 = await apri("Pap", { nome: "IL PAPPONE", uid: "finto-pappone" }, 400, sp); w2.SGCuore.schermataClassifica("allenatori"); await W.dorme(1500); if (w2.document.querySelector(".al-pg-sw")) no("il comando c'è");
     await cerca(w); var TAV = await seduti(w, 3); if (TAV.length < 3) no("al tavolo non si siede nessuno");
     TAV.forEach(function (x) { if (/Serie|Champions/.test(x.grado)) no(x.nome + " troppo in alto: " + x.grado); });
     return "ok";

@@ -37,7 +37,7 @@
 - Punti per il posto: tanti al 1°, meno al 2°, meno al 3°, **l'ultimo perde punti**; chi esce a metà = ultimo.
 - Contano **SOLO** le partite di «Trova la partita» (tavolo da 4)… **Cambiato il 20 dic 2026** (tra amici meno punti) e di nuovo il **22 dic 2026: ogni partita online vale uguale** (vedi «🟰 Gli stessi punti ovunque» qui sotto).
 - Il grado si vede in saletta sotto il nome, in partita e nella Mini Asta (il proprio, «con i punti che ti mancano»).
-- La voce «Classifica» del menu sotto diventa questa pagina: «togliere la classifica dei trofei» (resta raggiungibile da «👥 Amici e trofei»; la pagina Trofei non cambia).
+- La voce «Classifica» del menu sotto diventa questa pagina: «togliere la classifica dei trofei» (resta raggiungibile da «👥 Amici e trofei»; la pagina Trofei non cambia). **Cambiato il 2 gen 2027**: «Trofei» e «Classifica» sono una voce sola e davanti c'è la classifica dei trofei; l'ordine è la riga `ORDINE` di js/cuore/classifica.js. → `docs/home.md`
 - Una classifica per gioco in futuro; ora solo la Mini Asta.
 - Proposta del Cervello (da confermare col proprietario): a inizio mese si scende di 2 gradini invece di ripartire da zero; i primi del mese nell'albo d'oro.
 

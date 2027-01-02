@@ -224,7 +224,7 @@
     if (!W.clicca(P, /Classifica/, ".menu-sotto button")) no("non trovo «Classifica»");
     await W.dorme(1200);
     if (!/profilo/i.test(T(P))) no("la Classifica non dice che serve il profilo («" + T(P).slice(0, 120) + "»)");
-    if (!W.clicca(P, /Trofei/, ".menu-sotto button")) no("non trovo «Trofei»");
+    if (!W.clicca(P, /I tuoi trofei/, ".cl-tass")) no("non trovo «I tuoi trofei»");
     await W.dorme(1200);
     if (firebaseScritto("Osp4").length) no("Firebase: " + firebaseScritto("Osp4").join(" | "));
     if (errori(P).length) no("errori: " + errori(P).join(" | "));

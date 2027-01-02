@@ -754,8 +754,10 @@
   }
 
   // schermata principale: l'elenco di TUTTI i giochi, ognuno coi suoi trofei dentro
+  // (2 gen 2027: sta dentro «Classifica», sezione Trofei: ci si arriva dai riquadri di tasselliTrofei)
+  function tornaClassifica() { cuore.schermataClassifica("trofei"); }
   function schermataSfide() {
-    var s = schermata({ icona: "🏆", titolo: "Trofei", sotto: "Colleziona i trofei di ogni gioco", indietro: tornaHome }); s._menu = "trofei";
+    var s = schermata({ icona: "🏆", titolo: "I tuoi trofei", sotto: "Colleziona i trofei di ogni gioco", indietro: tornaClassifica }); s._menu = "classifica:dentro";
     tabTrofei(s, "trofei");   // 📒 (27 nov 2026) «🏆 Trofei · 📒 Album»
     var prof = (window.SGNube && SGNube.disponibile()) ? SGNube.profilo() : null;
     if (!prof) {
@@ -817,8 +819,17 @@
   function apriAlbum(opz) {
     var g = giocoAlbum(); if (!g) return;
     opz = opz || {};
-    function vai() { var gg = giocoAlbum(); if (gg && gg.album) gg.album({ menu: opz.menu === undefined ? "trofei" : opz.menu, tabs: opz.tabs === undefined ? function (s) { tabTrofei(s, "album"); } : opz.tabs, indietro: opz.indietro || schermataSfide }); }
+    function vai() { var gg = giocoAlbum(); if (gg && gg.album) gg.album({ menu: opz.menu === undefined ? "classifica:dentro" : opz.menu, tabs: opz.tabs === undefined ? function (s) { tabTrofei(s, "album"); } : opz.tabs, indietro: opz.indietro || schermataSfide }); }
     if (!(cuore.aspettaGioco && cuore.aspettaGioco(g, vai, { indietro: opz.indietro || schermataSfide }))) vai();
+  }
+  // 🏆 i due riquadri in cima alla sezione «Trofei» della Classifica: i propri trofei e l'album (prima erano la voce «Trofei» del menu)
+  function tasselliTrofei() {
+    var n = pacchiAlbum(), al = giocoAlbum();
+    function t(cls, ico, nome, sotto, fai) { return el("button", { class: "cl-tass " + cls, onclick: fai }, [ el("span", { class: "cl-tass-i" }, [ ico ]), el("span", { class: "cl-tass-t" }, [ el("b", { text: nome }), el("small", { text: sotto }) ]), el("span", { class: "cl-tass-v", "aria-hidden": "true", text: "›" }) ]); }
+    return el("div", { class: "cl-tasselli" }, [
+      t("cl-miei", el("span", { class: "emo", "data-e": "🏆", text: "🏆" }), "I tuoi trofei", "Gioco per gioco", schermataSfide),
+      al ? t("cl-album", el("span", { class: "cl-tass-l" }, [ el("img", { src: "carte/asta-faccine/album.webp?v=2", alt: "", width: "28", height: "28" }), n ? el("span", { class: "alb-pallino", text: String(n) }) : null ]), "Il tuo album", n ? (n === 1 ? "1 pacchetto" : cifre(n) + " pacchetti") + " da aprire" : "Le figurine", function () { apriAlbum({ indietro: tornaClassifica }); }) : null
+    ]);
   }
   // 🎨 (21 dic 2026, il proprietario: «a me non si vede sempre il libro nuovo… altrimenti vedo sempre l’emoticon vecchia») un’emoji che la Mini Asta
   //  cambia nella sua immagine (📒 📦 🔎), scritta dal cuore in una schermata che può comparire PRIMA che il gioco sia arrivato: se il gioco non c’è ancora,
@@ -1099,7 +1110,7 @@
 
   // ---- al cuore: quello di questo pezzo che usano il cuore e gli altri pezzi ----
   cuore.apriAlbum = apriAlbum; cuore.rigaAlbum = rigaAlbum; cuore.emoFx = emoFx; cuore.controllaGiorno = controllaGiorno; cuore.controllaTrofei = controllaTrofei; cuore.fuocoGiorni = fuocoGiorni;
-  cuore.prossimoAvviso = prossimoAvviso; cuore.prossimoPremioGiorni = prossimoPremioGiorni; cuore.schermataSfide = schermataSfide;
+  cuore.prossimoAvviso = prossimoAvviso; cuore.prossimoPremioGiorni = prossimoPremioGiorni; cuore.schermataSfide = schermataSfide; cuore.tasselliTrofei = tasselliTrofei;
   cuore.schermataSfideGioco = schermataSfideGioco; cuore.trofeiDi = trofeiDi; cuore.trofeiSbloccati = trofeiSbloccati;
   cuore.avvisiTrofei = function () { return avvisoAttivo || codaTrofei.length > 0 || !!document.querySelector(".avviso-trofeo"); };   // 🔒 (7 dic 2026) il promemoria della password aspetta che finiscano
   cuore.trofeoFatto = trofeoFatto; cuore.valoreStat = valoreStat;

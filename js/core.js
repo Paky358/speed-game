@@ -271,21 +271,22 @@
 
   // le tessere della home: "righe" (una per riga, foto piccola a sinistra) o "due" (due per riga, foto sopra)
   var HOME_TESSERE = "due";
-  var HOME_MENU_SOTTO = true;   // la home col menu in basso (Giochi · Novità · Trofei · Classifica · Profilo) e la testata corta; false = come prima
-  // il menu sotto: lo mette mostra() sulle schermate che hanno s._menu ("giochi", "novita", "trofei", "classifica", "profilo")
+  var HOME_MENU_SOTTO = true;   // la home col menu in basso (Giochi · Novità · Classifica · Shop · Profilo) e la testata corta; false = come prima
+  // il menu sotto: lo mette mostra() sulle schermate che hanno s._menu ("giochi", "novita", "classifica", "shop", "profilo").
+  // Una pagina DENTRO una voce (i propri trofei, l'album, gli amici) ha «classifica:dentro»: la voce è accesa, e toccandola si torna alla sua prima pagina
   function menuSotto(s, quale) {
-    var io = profiloAttivo();
+    var io = profiloAttivo(), dentro = /:/.test(quale); quale = quale.split(":")[0];
     function tab(id, testo, fai, cls, figli) {
       var b = el("button", { class: "ms-tab" + (cls ? " " + cls : "") + (id === quale ? " attiva" : ""), "aria-current": id === quale ? "page" : null,
-        onclick: function () { if (id === quale) window.scrollTo({ top: 0, behavior: "smooth" }); else fai(); } }, figli || [ el("span", { text: testo }) ]);
+        onclick: function () { if (id === quale && !dentro) window.scrollTo({ top: 0, behavior: "smooth" }); else fai(); } }, figli || [ el("span", { text: testo }) ]);
       return b;
     }
     s.classList.add("con-menu");
     s.appendChild(el("nav", { class: "menu-sotto" }, [
       tab("giochi", "🎮 Giochi", schermataHome),
       haNovita() ? tab("novita", "🆕 Novità", novitaLista, null, [ el("span", { text: "🆕 Novità" }), novitaTutteViste() ? null : el("span", { class: "pallino" }) ]) : null,
-      tab("trofei", "🏆 Trofei", cuore.schermataSfide),
-      tab("classifica", "👥 Classifica", function () { cuore.schermataAmici(); }, "home-amici", [ el("span", { text: "👥 Classifica" }), cuore.cacheRich && cuore.cacheRich.arrivate.length ? el("span", { class: "pallino" }) : null ]),
+      tab("classifica", "🏆 Classifica", function () { cuore.schermataAmici(); }, "home-amici", [ el("span", { text: "🏆 Classifica" }), cuore.cacheRich && cuore.cacheRich.arrivate.length ? el("span", { class: "pallino" }) : null ]),   // (2 gen 2027: dentro ci sono anche i propri trofei)
+      cuore.shopAperto && cuore.shopAperto() ? tab("shop", "Shop", function () { cuore.schermataShop(); }, null, [ el("span", {}, [ el("span", { class: "emo", "data-e": "borsa" }), "Shop" ]) ]) : null,
       tab("profilo", "Profilo", function () { cuore.schermataAccesso(schermataHome); }, "ms-io", [
         io && io.omino && window.SGOmino ? el("span", { class: "ms-faccia", html: SGOmino.svg(io.omino, { busto: true }) }) : el("span", { class: "ms-faccia sg-dal-gioco", text: (io && io.emoji) || "👤" }),
         el("small", { text: "Profilo" }),
@@ -982,7 +983,7 @@
     var tInstalla = giaApp ? null : el("button", { class: "home-novita", onclick: installa }, [ el("span", { text: "📲 Installa l'app" }) ]);
     if (tInstalla) rigaProfilo.appendChild(tInstalla);
     // 📱 il menu sotto (HOME_MENU_SOTTO, proposta del 29 ott 2026: «tenere il menu sotto come le app moderne»): in alto solo il titolo
-    // e le monete, in basso Giochi · Novità · Trofei · Classifica · Profilo, sempre sotto il pollice; la home lascia più posto ai giochi
+    // e le monete, in basso Giochi · Novità · Classifica · Shop · Profilo, sempre sotto il pollice; la home lascia più posto ai giochi
     var testaCorta = null;
     if (HOME_MENU_SOTTO) {
       s.classList.add("home-menu-sotto");

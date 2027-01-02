@@ -59,7 +59,7 @@
     var AL = w.SGCuore.allenatori;
     if (AL.visibile()) no("per Giulia la classifica è visibile");
     // il menu «Classifica»: la classifica dei trofei di prima
-    w.SGCuore.schermataAmici();
+    w.SGCuore.schermataClassifica("allenatori");
     await W.dorme(500);
     if (w.document.querySelector(".cl-pagina")) no("Giulia vede la pagina nuova");
     if (!w.document.querySelector(".am-tab")) no("Giulia non vede la classifica dei trofei («" + T(w).slice(0, 120) + "»)");
@@ -170,7 +170,7 @@
   }
   COPIONE.aggiungi("al4", { nome: "La pagina «Classifica» di IL PAPPONE", fai: async function () {
     var w = await preparaPagina("Padrone4");
-    w.SGCuore.schermataAmici();
+    w.SGCuore.schermataClassifica("allenatori");
     if (!await W.aspetta(function () { return w.document.querySelectorAll(".al-riga").length >= 15; }, 6000)) no("la classifica non si riempie («" + T(w).slice(0, 160) + "»)");
     var righe = w.document.querySelectorAll(".al-lista .al-riga"), mia = w.document.querySelector(".al-riga.io");
     if (righe.length !== 15) no("righe: " + righe.length + " (10 + io con due sopra e due sotto)");
@@ -215,7 +215,7 @@
     for (var pr of ["A"]) {
       var nome = "Foto" + pr, w = await preparaPagina(nome);
       W.misuraTel(nome, 360, 640, 0); await W.dorme(400);
-      w.SGCuore.schermataAmici();
+      w.SGCuore.schermataClassifica("allenatori");
       await W.aspetta(function () { return w.document.querySelectorAll(".al-riga").length >= 10; }, 6000);
       await W.dorme(700);
       await W.scatta(nome, "proposta-" + pr);
@@ -259,7 +259,7 @@
     var w = await apri("Giulia8", { nome: "Giulia", uid: "finto-giulia8" }), AL = w.SGCuore.allenatori, note = [];
     if (!AL.visibile()) no("per Giulia la classifica non si vede");
     // il primo giorno: nessuno in classifica
-    w.SGCuore.schermataAmici(); await W.dorme(900);
+    w.SGCuore.schermataClassifica("allenatori"); await W.dorme(900);
     if (!w.document.querySelector(".cl-pagina")) no("Giulia non vede la pagina della classifica («" + T(w).slice(0, 120) + "»)");
     if (!w.document.querySelector(".al-vuota")) no("classifica vuota: manca la scritta («" + T(w).slice(0, 200) + "»)");
     if (/Firebase/.test(T(w))) no("Giulia vede l'avviso di Firebase");
@@ -283,7 +283,7 @@
     note.push("dopo la vittoria: " + (sc.al_astafanta % 100000) + " punti");
     // chiudo lo svelamento se c'è, poi la pagina con pochi nomi
     var x = w.document.querySelector(".al-esito button"); if (x) x.click(); await W.dorme(400);
-    w.SGCuore.schermataAmici(); await W.dorme(900);
+    w.SGCuore.schermataClassifica("allenatori"); await W.dorme(900);
     var righe = w.document.querySelectorAll(".al-riga");
     if (righe.length < 4) no("con 4 allenatori la pagina ne mostra " + righe.length + " («" + T(w).slice(0, 200) + "»)");
     if (!w.document.querySelector(".al-riga.io")) no("manca la mia riga");
@@ -294,7 +294,7 @@
     return "ok: " + note.join(" · ") + " · righe " + righe.length;
   } });
   // ---- al12: si arriva dove si deve coi tocchi veri del menu, col profilo e da ospite (22 dic 2026) ----
-  COPIONE.aggiungi("al12", { nome: "I tocchi veri: menu Classifica, menu Trofei, riquadro in «Come giocate?»", fai: async function () {
+  COPIONE.aggiungi("al12", { nome: "I tocchi veri: menu Classifica (trofei davanti), i propri trofei, riquadro in «Come giocate?»", fai: async function () {
     var w, chi = "", note = [];
     function menu(re) { var b = [].slice.call(w.document.querySelectorAll(".menu-sotto button")).filter(function (x) { return re.test(x.textContent); })[0]; if (!b) no(chi + "nel menu manca " + re); b.click(); }
     async function attiva(re, dove) {
@@ -302,10 +302,11 @@
       if (w.document.querySelectorAll(".cl-corpo:not([hidden])").length !== 1) no(chi + dove + ": sezioni visibili " + w.document.querySelectorAll(".cl-corpo:not([hidden])").length);
     }
     async function giro() {
-      menu(/Classifica/); await attiva(/Allenatori/, "menu Classifica");
-      [].slice.call(w.document.querySelectorAll(".cl-sezioni .am-tab"))[2].click(); await attiva(/Trofei/, "sezione Trofei");
-      menu(/Trofei/); if (!await W.aspetta(function () { return !w.document.querySelector(".cl-pagina") && /Colleziona i trofei/.test(T(w)); }, 5000)) no(chi + "il menu Trofei non apre i trofei di chi gioca");
-      if (w.document.querySelector(".cl-sezioni")) no(chi + "nei Trofei del menu c'è la classifica");
+      menu(/Classifica/); await attiva(/Trofei/, "menu Classifica");
+      [].slice.call(w.document.querySelectorAll(".cl-sezioni .am-tab"))[1].click(); await attiva(/Allenatori/, "sezione Allenatori");
+      [].slice.call(w.document.querySelectorAll(".cl-sezioni .am-tab"))[0].click(); await attiva(/Trofei/, "sezione Trofei");
+      w.document.querySelector(".cl-miei").click(); if (!await W.aspetta(function () { return !w.document.querySelector(".cl-pagina") && /Colleziona i trofei/.test(T(w)); }, 5000)) no(chi + "«I tuoi trofei» non apre i trofei di chi gioca");
+      if (w.document.querySelector(".cl-sezioni")) no(chi + "nei propri trofei c'è la classifica");
       menu(/Giochi/); await W.dorme(500);
       var g = w.SGCuore.giochi.filter(function (x) { return x.id === "astafanta"; })[0];
       w.SGCuore.schermataModo(g); await W.aspetta(function () { return /Come giocate/.test(T(w)); }, 4000); await W.dorme(500);
@@ -326,7 +327,7 @@
   COPIONE.aggiungi("al7", { nome: "La classifica corta (dieci più me) e i punti del decimo", fai: async function () {
     function contaLetture(w) { var vera = w.SGNube.classificaCampo, c = { n: 0 }; w.SGNube.classificaCampo = function () { c.n++; return vera.apply(this, arguments); }; return c; }
     function righe(w) { return [].slice.call(w.document.querySelectorAll(".al-lista .al-riga")); }
-    async function apriPagina(w) { w.SGCuore.schermataAmici(); if (!await W.aspetta(function () { return w.document.querySelector(".al-lista") || w.document.querySelector(".al-vuota"); }, 6000)) no("la pagina non si carica («" + T(w).slice(0, 160) + "»)"); await W.dorme(200); }
+    async function apriPagina(w) { w.SGCuore.schermataClassifica("allenatori"); if (!await W.aspetta(function () { return w.document.querySelector(".al-lista") || w.document.querySelector(".al-vuota"); }, 6000)) no("la pagina non si carica («" + T(w).slice(0, 160) + "»)"); await W.dorme(200); }
     // 1) io più giù (455 punti, 52°): dieci righe, poi staccata la mia; decimo() prima null, poi 1.413 senza far aspettare, una lettura sola
     var w = await preparaPagina("Padrone7"), AL = w.SGCuore.allenatori, M = AL._.meseDi(Date.now());
     try { w.localStorage.removeItem("sg-allenatori-decimo"); } catch (e) {}
@@ -649,14 +650,14 @@
     if (sch().al_astafanta !== prima) no("dopo il rifiuto la scheda è cambiata");
     await W.dorme(100);
     if (!(+w.localStorage.getItem("sg-allenatori-rifiuto") > 0)) no("il rifiuto non è segnato");
-    w.SGCuore.schermataAmici(); await W.dorme(400);
+    w.SGCuore.schermataClassifica("allenatori"); await W.dorme(400);
     if (!w.document.querySelector(".al-rifiuto")) no("IL PAPPONE non vede l'avviso del rifiuto");
     await gioca(1, 8);
     if (!ultima().ok) no("la partita dopo il rifiuto non si sistema: " + JSON.stringify(log.slice(-2)));
     if (sch().al_astafanta !== base + AL.mio("astafanta").p) no("dopo il rifiuto la scheda non torna uguale al profilo");
     await W.dorme(100);
     if (+w.localStorage.getItem("sg-allenatori-rifiuto")) no("l'avviso resta dopo una scrittura passata");
-    w.SGCuore.schermataAmici(); await W.dorme(400);
+    w.SGCuore.schermataClassifica("allenatori"); await W.dorme(400);
     if (w.document.querySelector(".al-rifiuto")) no("l'avviso si vede ancora");
     // 3) le altre scritture della scheda (record, vittorie, gettone, la scheda intera): tutte passano
     var altre = [{ aV: { __piu: 1 } }, { gettone: { g: 1, e: "🦊", c: ["a", "b"] } }, { nome: "IL PAPPONE", trofei: 12, livello: 7, agg: Date.now() },

@@ -4,7 +4,7 @@
 // «indietro» = w.history.back() nel telefono finto (il popstate è quello vero). I telefoni finti sono riquadri di una pagina sola e
 // la cronologia è una sola per tutti: la voce in più la crea SOLO il telefono che si prova (w.__SG_INDIETRO_PROVA = come se
 // avesse appena toccato lo schermo), gli altri non la creano mai (i loro tocchi finti non sono tocchi veri).
-// ind1 schermate del cuore: in home niente voce (si esce); Novità, Trofei, Classifica, Profilo → home; la pagina del gioco → home
+// ind1 schermate del cuore: in home niente voce (si esce); Novità, Classifica, Shop, Profilo → home; la pagina del gioco → home
 //      col volo della copertina e la lista dove eri; Come si gioca → la pagina del gioco → home; due «indietro» di fila; una
 //      conferma aperta in home si chiude e basta.
 // ind2 la Sala e la saletta (Paky tiene, Giulia entra): un foglio si chiude; il ‹ dell'host apre la sua scelta (Passa la Sala /
@@ -53,7 +53,7 @@
     if (I(w).azione()) no("in home «indietro» ha qualcosa da fare");
     var fatti = [];
     // il menu sotto: ogni schermata → la home
-    var MENU = [[/Novit/, "novita"], [/Trofei/, "trofei"], [/Classifica/, "classifica"], [/Profilo/, "profilo"]];
+    var MENU = [[/Novit/, "novita"], [/Classifica/, "classifica"], [/Shop/, "shop"], [/Profilo/, "profilo"]];
     for (var i = 0; i < MENU.length; i++) {
       var b = tab(w, MENU[i][0]); if (!b) { fatti.push(MENU[i][1] + " (manca nel menu)"); continue; }
       b.click();

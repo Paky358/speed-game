@@ -97,8 +97,9 @@
   D.regoli = '<path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2.4"/><circle cx="8.5" cy="17" r="2.4"/>';   // («Altre regole»: l'ingranaggio così piccolo sembrava un sole)
   D.pallone = '<circle cx="12" cy="12" r="8.5"/><path d="m12 8.2 3.6 2.6-1.4 4.3H9.8l-1.4-4.3zM12 8.2V3.5M15.6 10.8l4.5-1.5M14.2 15.1l2.8 3.8M9.8 15.1 7 18.9M8.4 10.8 3.9 9.3"/>';
   D.pennello = '<path d="M20 4 10.5 13.5M20 4c-1-1-9 5-11 8l2.5 2.5C14.5 12.5 21 5 20 4zM8.5 13.5c-2.5 0-3 2-3 3.5 0 1.2-.8 2-2 2.5 3.5 1.5 7.5.5 7.5-3.5"/>';
+  D.borsa = '<path d="M5.2 8h13.6l1.1 12.2H4.1z"/><path d="M8.6 10.8V7.2a3.4 3.4 0 0 1 6.8 0v3.6"/>';   // (🛍️ lo Shop, nel menu sotto)
   // i segni che si mettono solo a mano (<span class="emo" data-e="📅">, i titolini delle regole della Mini Asta): un'emoji scritta in un testo resta com'è
-  var A_MANO = { "regoli": "regoli", "📅": "calendario", "⚽": "pallone", "🆚": "spade", "🎨": "pennello" };
+  var A_MANO = { "regoli": "regoli", "borsa": "borsa", "📅": "calendario", "⚽": "pallone", "🆚": "spade", "🎨": "pennello" };
   // emoji → disegno (+ colore fisso per i pallini di stato)
   var MAPPA = {
     "👑": "corona", "👀": "occhio", "🏆": "coppa", "👥": "gente", "👤": "persona", "🏠": "casa", "🎮": "gioco",

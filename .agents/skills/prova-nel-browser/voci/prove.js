@@ -112,28 +112,28 @@
     return "2 voci entrando, zero cambiando gioco, quella di chi arriva tardi aspetta la fine della partita (" + chi(P) + ")";
   } });
 
-  async function profiloSu(w) { await W.aspetta(function () { return w.document.querySelector(".home [data-gioco]"); }, 15000); if (!await W.aspetta(function () { return W.clicca(w, /Profilo/, ".menu-sotto button"); }, 5000)) no("niente Profilo («" + W.testo(w).slice(0, 90) + "»)"); var r = await W.aspetta(function () { return w.document.querySelector(".st-voci"); }, 5000); if (!r) no("nel Profilo non c'è «Voci d'ingresso» («" + W.testo(w).slice(0, 120) + "»)"); return r; }
+  async function shopSu(w) { await W.aspetta(function () { return w.document.querySelector(".home [data-gioco]"); }, 15000); if (!await W.aspetta(function () { return W.clicca(w, /Shop/, ".menu-sotto button"); }, 5000)) no("niente Shop nel menu («" + W.testo(w).slice(0, 90) + "»)"); var r = await W.aspetta(function () { return w.document.querySelector(".sh-pagina .vo-gri"); }, 5000); if (!r) no("nello Shop non ci sono le voci («" + W.testo(w).slice(0, 120) + "»)"); return r; }
   function carta(w, n) { return [].filter.call(w.document.querySelectorAll(".vo-c"), function (c) { return c.querySelector("b").textContent === n; })[0]; }
-  W.VOCI_AIUTI.profiloSu = profiloSu; W.VOCI_AIUTI.carta = carta;
+  W.VOCI_AIUTI.shopSu = shopSu; W.VOCI_AIUTI.carta = carta;
   COPIONE.aggiungi("vo4", { nome: "Voci: lo shop, con e senza monete, ospite, senza rete", fai: async function () {
     var O = await W.apriTel("Ospite", { x: 0, profilo: false, senzaVecchiaSala: true, prima: motoreVoci() });
     if (!await W.aspetta(function () { return O.document.querySelector(".bp-come .bp-ing-nome"); }, 9000)) no("niente «Come ti chiami?»"); W.clicca(O, /Gioca/, ".bp-gioca");
-    (await profiloSu(O)).click(); await W.dorme(500); if (O.document.querySelectorAll(".vo-c").length !== 15) no("non sono 15");
+    await shopSu(O); await W.dorme(500); if (O.document.querySelectorAll(".vo-c").length !== 15) no("non sono 15");
     carta(O, "La nonna").querySelector(".vo-p").click(); if (O.SGCuore.voci.mia() !== "nonna") no("l'ospite non usa la gratis");
     carta(O, "Il tenore").querySelector(".vo-p").click(); await W.dorme(300); if (!/salva il tuo profilo/.test(W.testo(O))) no("all'ospite non si dice di salvare il profilo"); await W.scatta("Ospite", "vo-ospite"); if (O.SGCuore.voci.mia() !== "nonna") no("l'ospite ha il tenore"); tasto(O, /Non ora/).click();
     O.document.querySelector(".vo-registra").click(); await W.dorme(300); if (O.__mic.chiesti || !/registrare la tua voce salva/.test(W.testo(O))) no("l'ospite può registrare"); tasto(O, /Non ora/).click();
     carta(O, "Il tenore").querySelector(".vo-senti").click(); if (!await W.aspetta(function () { return O.__suoni.length === 1; }, 3000)) no("l'ospite non può ascoltare");
     // col profilo: 2.600 monete
     var P = await W.apriTel("Paky", { x: 430, senzaVecchiaSala: true, prima: motoreVoci(), profilo: prof(null, 2600) }), fp = P.__fp; W.misuraTel("Paky", 360, 780, 430);
-    (await profiloSu(P)).click(); await W.dorme(500); if (!/2\.600/.test(P.document.querySelector(".vo-soldi").textContent)) no("saldo: " + P.document.querySelector(".vo-soldi").textContent);
+    await shopSu(P); await W.dorme(500); if (!/2\.600/.test(P.document.querySelector(".sh-soldi").textContent)) no("saldo: " + P.document.querySelector(".sh-soldi").textContent);
     var compra = async function (n) { carta(P, n).querySelector(".vo-p").click(); await W.dorme(900); return tasto(P, /Compra per/); };
     if (await compra("Il tenore")) no("lascia comprare senza monete"); if (!/mancano 400 Speed Coins/.test(P.document.body.textContent)) no("non dice quante ne mancano"); if (fp.coins !== 2600) no("monete toccate");
     P.__reteGiu = true; (await compra("Ancora tu")).click(); await W.dorme(500); if (fp.coins !== 2600 || P.SGCuore.voci.mia() !== "stadio") no("senza rete ha pagato o preso la voce"); if (!/riprova/.test(P.document.body.textContent)) no("senza rete non lo dice"); P.__reteGiu = false;
     var b = await compra("Ancora tu"); await W.scatta("Paky", "vo-compra"); b.click(); b.click(); await W.dorme(600);
     if (fp.coins !== 100 || (BR.pagate || []).length !== 1) no("doppio tocco: monete " + fp.coins + ", pagamenti " + JSON.stringify(BR.pagate)); if (P.SGCuore.voci.mia() !== "ancoratu") no("comprata ma non usata");
-    if (!/La tua/.test(carta(P, "Ancora tu").textContent) || !/100/.test(P.document.querySelector(".vo-soldi").textContent)) no("la carta o il saldo non cambiano");
+    if (!/La tua/.test(carta(P, "Ancora tu").textContent) || !/100/.test(P.document.querySelector(".sh-soldi").textContent)) no("la carta o il saldo non cambiano");
     carta(P, "Il robot").querySelector(".vo-p").click(); if (P.SGCuore.voci.mia() !== "robot") no("non passa al robot"); carta(P, "Ancora tu").querySelector(".vo-p").click(); await W.dorme(300); if (P.SGCuore.voci.mia() !== "ancoratu" || fp.coins !== 100) no("riusare la comprata costa");
-    P.document.querySelector(".vo-nes").click(); if (P.SGCuore.voci.mia() !== "") no("nessuna voce non vale"); P = await W.ricarica("Paky", { x: 430, senzaVecchiaSala: true, prima: motoreVoci() }); await profiloSu(P); if (P.SGCuore.voci.mia() !== "" ) no("dopo la ricarica la scelta si perde"); errori();
+    P.document.querySelector(".vo-nes").click(); if (P.SGCuore.voci.mia() !== "") no("nessuna voce non vale"); P = await W.ricarica("Paky", { x: 430, senzaVecchiaSala: true, prima: motoreVoci() }); await shopSu(P); if (P.SGCuore.voci.mia() !== "" ) no("dopo la ricarica la scelta si perde"); errori();
     return "ospite: gratis sì, comprare e registrare no; 2.600 monete: tenore no (mancano 400), senza rete non paga, doppio tocco paga una volta (restano 100), riusarla è gratis, nessuna voce resta dopo la ricarica";
   } });
 
@@ -182,9 +182,9 @@
     return "15 file a posto (" + Math.round(somma / 1024) + " KB in tutto), compressa a " + db.toFixed(0) + " dB, 7 dati falsi su 7 scartati";
   } });
 
-  COPIONE.aggiungi("vo8", { nome: "Voci: foto della riga nel Profilo e del menu (saletta a fila, palco, telefono corto)", fai: async function () {
+  COPIONE.aggiungi("vo8", { nome: "Voci: foto dello shop e del menu (saletta a fila, palco, telefono corto)", fai: async function () {
     var P = await W.apriTel("Paky", { x: 0, senzaVecchiaSala: true, prima: motoreVoci(), profilo: prof({ scelta: "maggiordomo", mie: ["maggiordomo"] }) }), es = []; W.misuraTel("Paky", 360, 640, 0);
-    var r = await profiloSu(P); r.scrollIntoView({ block: "center" }); await W.dorme(500); await W.scatta("Paky", "vo8-profilo"); r.click(); await W.dorme(600); await W.scatta("Paky", "vo8-shop"); P = await W.ricarica("Paky", { x: 0, senzaVecchiaSala: true, prima: motoreVoci() });
+    await shopSu(P); await W.dorme(600); await W.scatta("Paky", "vo8-shop"); P = await W.ricarica("Paky", { x: 0, senzaVecchiaSala: true, prima: motoreVoci() });
     var intero = function (w) { var m = w.document.querySelector(".vo-menu"); if (!m) no("niente menu"); var q = m.getBoundingClientRect(); if (q.left < 0 || q.right > w.innerWidth || q.top < 0 || q.bottom > w.innerHeight) no("il menu esce dallo schermo"); [].forEach.call(m.querySelectorAll("button"), function (b) { var z = b.getBoundingClientRect(), e = w.document.elementFromPoint(z.left + z.width / 2, z.top + z.height / 2); if (!b.contains(e)) no("il menu è coperto da " + (e && e.className)); }); };
     var C = await W.apriStanza(P, "Mini Asta del Fanta"), G = await W.apriTel("Giulia", { hash: "gioco=astafanta&stanza=" + C, x: 430, senzaVecchiaSala: true, prima: motoreVoci() }); W.misuraTel("Giulia", 360, 780, 430);
     await W.aspetta(function () { return mio(G) && mio(P); }, 12000); await W.dorme(6000); mio(P).click(); mio(G).click(); await W.dorme(400); intero(P); intero(G); await W.scatta("Paky", "vo8-host"); await W.scatta("Giulia", "vo8-amica");

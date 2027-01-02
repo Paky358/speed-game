@@ -1,8 +1,8 @@
 /* =========================================================
    PEZZO DEL CUORE — 🔊 LE VOCI D'INGRESSO DELLA SALETTA (31 dic 2026)
    Quando uno entra nella saletta online tra amici, su TUTTI i telefoni si sente la sua voce (al massimo 2 secondi le nostre, 3 quella
-   registrata da lui). Una volta per serata a testa; toccando il proprio gettone c'è «Ripeti voce». Lo shop delle voci sta nel Profilo
-   («Voci d'ingresso») e in saletta («Cambia voce»). Decisioni, prezzi e limiti: docs/voci-saletta.md.
+   registrata da lui). Una volta per serata a testa; toccando il proprio gettone c'è «Ripeti voce». Lo shop delle voci è uno scaffale
+   della pagina Shop (js/cuore/shop.js) e in saletta un foglio («Cambia voce»). Decisioni, prezzi e limiti: docs/voci-saletta.md.
    L'ordine lo decide chi tiene la saletta: tiene una coda sola e manda un messaggio alla volta, «__vo» { n, s, id, v }, non trattenuto (chi
    arriva dopo non sente le voci vecchie). Mai Math.random né l'ora dei telefoni per l'ordine.
    Messaggi: ospite → chi tiene: «__voce» { v } (ripeti), «__vodati» { h, d } (la voce registrata, se richiesta), «__vochi» { h } (mi manca);
@@ -392,7 +392,8 @@
   }
 
   // =========================================================
-  //  LO SHOP: nel Profilo (una pagina) o in saletta (un foglio sopra: non si esce dalla stanza)
+  //  LO SHOP: uno scaffale della pagina Shop (o.dentro = dove disegnarsi, o.rifai = riapre la pagina, o.soldi = le monete in alto
+  //  da aggiornare) o in saletta un foglio sopra (o.foglio: non si esce dalla stanza)
   // =========================================================
   var STOP = null;   // (l'assaggio che sta suonando)
   function assaggio(v, campioni, poi) {
@@ -410,6 +411,7 @@
 
   function shop(o) {
     o = o || {}; stile();
+    if (!o.foglio && !o.dentro) return cuore.schermataShop("voci");
     var F = null, carte = {};
     // una vista: nella pagina è una schermata nuova, nel foglio si cambia solo il contenuto
     function vista(titolo, indietro) {
@@ -428,14 +430,14 @@
       return { c: F.c, p: F.p, su: function () { try { if (window.SGStile && SGStile.marca) SGStile.marca(F.n); } catch (e) {} } };
     }
     function chiudi() { if (STOP) STOP(); if (F) { clearInterval(F.t); if (F.n.parentNode) F.n.parentNode.removeChild(F.n); F = null; } }
-    var esci = o.foglio ? chiudi : function () { if (STOP) STOP(); (o.indietro || cuore.schermataHome)(); };
+    var rifai = o.rifai || function () { shop(o); };
 
     // ---- la lista ----
     function lista() {
-      var V = vista("Voci d'ingresso", esci), sal = el("span", { class: "vo-soldi" }), box = el("div", { class: "vo-pag" });
+      var V = o.dentro ? { c: o.dentro, su: function () {} } : vista("Voci d'ingresso", chiudi), sal = el("span", { class: "vo-soldi" }), box = el("div", { class: "vo-pag" });
       carte = {};
       var sw = el("button", { type: "button", class: "vo-sw", role: "switch", "aria-label": "Senti le voci su questo telefono", onclick: function () { scrivi("sg-voci", sento() ? "no" : "si"); aggiorna(); } }, [ el("i") ]);
-      box.appendChild(el("div", { class: "vo-testa" }, [ el("span", { text: "Si sente su tutti i telefoni quando entri in saletta." }), profilo() ? sal : null ]));
+      box.appendChild(el("div", { class: "vo-testa" }, [ el("span", { text: "Si sente su tutti i telefoni quando entri in saletta." }), profilo() && !o.dentro ? sal : null ]));
       box.appendChild(el("div", { class: "vo-riga" }, [ el("span", { text: "Senti le voci su questo telefono" }), sw ]));
       var mR = el("div", { class: "vo-mia" }); box.appendChild(mR);
       var gri = el("div", { class: "vo-gri" }); box.appendChild(gri);
@@ -444,7 +446,7 @@
       V.c.appendChild(box);
       function aggiorna() {
         var s = scelta(), r = miaReg();
-        svuota(sal); sal.appendChild(soldi(monete()));
+        svuota(sal); sal.appendChild(soldi(monete())); if (o.soldi) o.soldi();
         sw.setAttribute("aria-checked", sento() ? "true" : "false");
         ness.textContent = s === NESSUNA ? "✓ Entri senza voce" : "Entra senza voce"; ness.classList.toggle("su", s === NESSUNA);
         LISTA.forEach(function (v) {
@@ -483,7 +485,7 @@
           el("div", { class: "vo-g" }, [ senti, b ]) ]);
         carte[v.id] = { n: n, b: b, st: null }; return n;
       }
-      function apriReg() { if (serveProfilo("Per registrare la tua voce")) return; registraVista(lista); }
+      function apriReg() { if (serveProfilo("Per registrare la tua voce")) return; if (STOP) STOP(); registraVista(o.dentro ? rifai : lista); }
       aggiorna(); V.su();
     }
     function tastoSenti(v, prima) {
@@ -498,7 +500,7 @@
       if (profilo()) return false;
       if (o.foglio || !cuore.salvaOspite) { pillola("voci", "💾 " + cosa + " salva prima il tuo profilo (dal Profilo)", "blu", 3500); return true; }
       cuore.chiediScelta(cosa + " salva il tuo profilo", "Ci vuole un attimo: basta una password. Così le voci e le Speed Coins restano tue anche su un altro telefono.", [
-        { testo: "Salva il profilo", classe: "btn-primario", fn: function () { cuore.salvaOspite(function () { shop(o); }, function () { shop(o); }); } } ], "Non ora");
+        { testo: "Salva il profilo", classe: "btn-primario", fn: function () { cuore.salvaOspite(rifai, rifai); } } ], "Non ora");
       return true;
     }
     var compro = false;
@@ -609,16 +611,6 @@
     return { finisci: finisci, annulla: function () { if (!fatto) spegni(); } };
   }
 
-  // la riga nel Profilo (sotto il gettone, anche per l'ospite)
-  function rigaProfilo(torna) {
-    if (!acceso()) return null; stile();
-    var s = scelta(), v = PER_ID[s];
-    return el("button", { class: "st-tasto st-voci", onclick: function () { shop({ indietro: torna }); } }, [
-      el("span", { class: "st-tasto-ico" }, [ segno("onda") ]),
-      el("span", { class: "st-tasto-testo" }, [ el("b", { text: "Voci d'ingresso" }), el("small", { text: v ? "Entri in saletta con «" + v.n + "»" : s === "reg" ? "Entri in saletta con la tua voce" : "Si sente quando entri in saletta" }) ]),
-      el("span", { class: "st-tasto-va", text: "›" }) ]);
-  }
-
   // ---- i segni a linea e lo stile (stanno qui: servono solo alle voci) ----
   var SEGNO = {
     onda: "<path d='M4 9.5v5h3.5l4.5 4v-13l-4.5 4z'/><path d='M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11'/>",
@@ -632,7 +624,6 @@
     st.textContent = [
       ".vo-l{ display:inline-block; width:1.15em; height:1.15em; flex:none; vertical-align:-.2em; line-height:0; }",
       ".vo-l svg{ width:100%; height:100%; display:block; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }",
-      ".oro .st-voci .st-tasto-ico{ color:var(--o-oro); line-height:0; }",
       ".vo-pag{ display:flex; flex-direction:column; gap:9px; }",
       ".vo-testa, .vo-riga{ display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:.84rem; line-height:1.3; color:var(--o-tenue); }",
       ".vo-riga{ color:var(--o-testo); min-height:40px; }",
@@ -688,5 +679,5 @@
 
   // ---- al cuore ----
   cuore.voci = { LISTA: LISTA, PREZZO_REG: PREZZO_REG, acceso: acceso, mia: mia, scelta: scelta, entrato: entrato, apre: apre, daOspite: daOspite, daHost: daHost, menuMio: menuMio, chiudiMenu: chiudiMenu,
-    shop: shop, rigaProfilo: rigaProfilo, _lavora: lavora, _inTesto: inTesto, _daTesto: daTesto, _valida: arrivaReg, _impronta: impronta };
+    shop: shop, zitto: function () { if (STOP) STOP(); }, _lavora: lavora, _inTesto: inTesto, _daTesto: daTesto, _valida: arrivaReg, _impronta: impronta };
 })();

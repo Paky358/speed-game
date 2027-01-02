@@ -89,16 +89,20 @@
   // classifica, poi classifica, poi su albo d'oro e fai amici e trofei… c'è molta confusione… ci inventiamo una classifica che si apre a sezioni»).
   // «Classifica» nel menu sotto apre UNA pagina: in alto le sezioni, un tocco e si cambia (si rifà solo il pezzo sotto, mai la schermata).
   // UNA SEZIONE IN PIÙ = UNA RIGA QUI: { id, nome, sotto (la scritta piccola), si() si vede?, disegna(corpo, qui) riempie il suo pezzo,
-  // ospite(corpo) per chi non ha il profilo, tasto (facoltativo) quello in fondo }. Per un altro gioco con le partite classificate (es. la Scopa):
+  // ospite(corpo) per chi non ha il profilo, sopra(corpo) (facoltativo) quello che sta in cima per tutti, tasto (facoltativo) quello in fondo }. Per un altro gioco con le partite classificate (es. la Scopa):
   // una riga in GIOCHI di js/cuore/allenatori.js e qui  sezAllenatori("scopa", "🃏 Scopa", "classificate", "scopa").
+  // L'ORDINE delle sezioni è questa riga sola (la prima è quella che si apre dal menu). 2 gen 2027, il proprietario: «la classifica dei trofei
+  // come principale e poi la classifica della mini asta».
+  var ORDINE = ["trofei", "allenatori", "record"];
   var SEZIONI = [
     sezAllenatori("allenatori", "⚽ Allenatori", "Mini Asta", "astafanta"),
     { id: "record", nome: "📈 Record", sotto: "Mini Asta", si: function () { return ALBO_ASTA && !!giocoRecord(); }, disegna: sezRecord,
       ospite: serveProfilo("📈", "I punteggi più alti", "Il punteggio più alto fatto in una giornata, della settimana e di sempre. Per vederli ed entrarci serve il profilo."),
       tasto: { testo: "⚽ Gioca e batti il record", fai: function () { cuore.allenatori.apriGioco("astafanta"); } } },
     { id: "trofei", nome: "🏆 Trofei", sotto: "Tutti i giochi", disegna: sezTrofei,
-      ospite: serveProfilo("🏆", "Chi ha più trofei", "I trofei di tutti i giochi, tra tutti e tra i tuoi amici. Per vederli ed entrarci serve il profilo.") }
+      ospite: serveProfilo("🏆", "Chi ha più trofei", "I trofei di tutti i giochi, tra tutti e tra i tuoi amici. Per vederli ed entrarci serve il profilo."), sopra: function (corpo) { if (cuore.tasselliTrofei) corpo.appendChild(cuore.tasselliTrofei()); } }   // (i propri trofei e l'album: anche da ospite)
   ];
+  SEZIONI.sort(function (a, b) { return (ORDINE.indexOf(a.id) + 1 || 99) - (ORDINE.indexOf(b.id) + 1 || 99); });
   function sezAllenatori(id, nome, sotto, gioco) {
     return { id: id, nome: nome, sotto: sotto, gioco: gioco, si: function () { return !!(cuore.allenatori && cuore.allenatori.visibile()); },
       disegna: function (corpo, qui) { cuore.allenatori.sezione(corpo, gioco, qui); }, ospite: function (corpo) { cuore.allenatori.sezioneOspite(corpo, gioco, function () { var torna = function () { schermataClassifica(id); }; cuore.salvaOspite(torna, torna); }); },
@@ -153,6 +157,7 @@
       var c = corpi[z.id];
       if (c) { c.hidden = false; return; }
       c = corpi[z.id] = el("div", { class: "cl-corpo cl-" + z.id }); s._contenuto.appendChild(c);
+      if (z.sopra) z.sopra(c);
       if (prof) z.disegna(c, function () { return !mostrata || !!s.parentNode; }); else z.ospite(c);   // (la prima si disegna prima di mostrare la pagina)
     }
     apri(ora);
@@ -177,7 +182,7 @@
     var medaglia = pos === 1 ? "🥇" : pos === 2 ? "🥈" : pos === 3 ? "🥉" : pos ? pos + "°" : "–";
     var l = x.liv || {};
     var dett = [["💠", l.platino], ["💎", l.diamante], ["🥇", l.oro], ["🥈", l.argento], ["🥉", l.bronzo]]
-      .filter(function (d) { return d[1]; }).map(function (d) { return d[0] + " " + d[1]; }).join("   ");   // (🌙 spazio che non va a capo: il metallo resta attaccato al suo numero)
+      .filter(function (d) { return d[1]; }).map(function (d) { return el("span", { class: "am-met", text: d[0] + "\u00a0" + d[1] }); });   // (ogni metallo col suo numero in un pezzo solo: non vanno mai a capo separati)
     var rap = rapporto(x.uid), azione = null;
     if (alPiu) {
       if (rap === "amico") azione = el("span", { class: "am-stato", text: "👥" });
@@ -194,7 +199,7 @@
       faccina(x, "am-fac"),
       el("div", { class: "am-info" }, [
         el("div", { class: "am-nome", text: x.nome + (x.io ? " (tu)" : "") }),
-        el("div", { class: "am-dett", text: dett || "Nessun trofeo ancora" })
+        dett.length ? el("div", { class: "am-dett am-metalli" }, dett) : el("div", { class: "am-dett", text: "Nessun trofeo ancora" })
       ]),
       el("div", { class: "am-num" }, [ el("b", { text: "" + (x.trofei || 0) }), el("span", { text: "/" + totTrofeiTutti() }) ]),
       azione
@@ -232,7 +237,7 @@
   function leggiAmici(forza) {   // (prima le richieste: intanto si sistemano le amicizie accettate/tolte dagli altri)
     return aggiornaRichieste(forza).then(function () { var u = SGNube.amici(); return u.length ? SGNube.schede(u) : []; }).then(function (l) { cacheAmici = l; return l; });
   }
-  // le strade di prima: dal menu la Classifica (sezione Allenatori); «generale» i trofei, «albo» i record, «amici» e «richieste» gli amici
+  // le strade di prima: dal menu la Classifica (la prima sezione di ORDINE); «generale» i trofei, «albo» i record, «amici» e «richieste» gli amici
   function schermataAmici(scheda) {
     if (scheda === "amici" || scheda === "richieste") return paginaAmici();
     schermataClassifica(scheda === "generale" ? "trofei" : scheda === "albo" ? "record" : null);
@@ -240,7 +245,7 @@
   function paginaAmici() {
     var prof = (window.SGNube && SGNube.disponibile()) ? SGNube.profilo() : null;
     if (!prof) return schermataClassifica(ultimaSezione);
-    var s = schermata({ icona: "👥", titolo: "Amici", indietro: function () { schermataClassifica(ultimaSezione); } }); s._menu = "classifica"; s.classList.add("cl-pagina-amici");
+    var s = schermata({ icona: "👥", titolo: "Amici", indietro: function () { schermataClassifica(ultimaSezione); } }); s._menu = "classifica:dentro"; s.classList.add("cl-pagina-amici");
     var corpo = el("div", { class: "am-corpo" });
     function qui() { return !!s.parentNode; }
     var campo = el("input", { class: "link-campo", type: "text", maxlength: "20", placeholder: "Cerca un nome…" });

@@ -69,8 +69,8 @@
         await W.scatta("Osp" + L, tag + "-05-in-arrivo-toccata");
       }
       // Trofei e Classifica dal menu sotto
-      var bT = menu(G, /Trofei/); if (bT) { bT.click(); await W.dorme(1500); await W.scatta("Osp" + L, tag + "-06-trofei");
-        var testoT = T(G), fuori = nomiInArrivo(G); nota(tag + " Trofei (ospite): «" + testoT.slice(0, 140) + "»"); } else ok(false, tag + ": niente «Trofei» nel menu");
+      var bT = (menu(G, /Classifica/).click(), await W.dorme(500), G.document.querySelector(".cl-miei")); if (bT) { bT.click(); await W.dorme(1500); await W.scatta("Osp" + L, tag + "-06-trofei");
+        var testoT = T(G), fuori = nomiInArrivo(G); nota(tag + " Trofei (ospite): «" + testoT.slice(0, 140) + "»"); } else ok(false, tag + ": niente «I tuoi trofei» nella Classifica");
       var bC = menu(G, /Classifica/); if (bC) { bC.click(); await W.dorme(2000); await W.scatta("Osp" + L, tag + "-07-classifica");
         nota(tag + " Classifica (ospite): «" + T(G).slice(0, 160) + "»"); } else ok(false, tag + ": niente «Classifica» nel menu");
       var bG = menu(G, /Giochi/); if (bG) { bG.click(); await W.dorme(800); }
@@ -80,7 +80,7 @@
       await W.aspetta(function () { return tessere(P).length; }, 8000); await W.dorme(1200); suCima(P);
       ok(tessere(P).join() === DIECI.join(), tag + " profilo: i 14 in ordine");
       await W.scatta("Prof" + L, tag + "-08-home-profilo");
-      var bT2 = menu(P, /Trofei/); if (bT2) { bT2.click(); await W.dorme(1500); await W.scatta("Prof" + L, tag + "-09-trofei-profilo");
+      var bT2 = (menu(P, /Classifica/).click(), await W.dorme(500), P.document.querySelector(".cl-miei")); if (bT2) { bT2.click(); await W.dorme(1500); await W.scatta("Prof" + L, tag + "-09-trofei-profilo");
         var ids = [].map.call(P.document.querySelectorAll("[data-gioco]"), function (e) { return e.getAttribute("data-gioco"); }).filter(function (v, i, a) { return a.indexOf(v) === i; });
         var fuoriT = ids.filter(function (id) { return DIECI.indexOf(id) < 0; });
         nota(tag + " Trofei (profilo): giochi " + (ids.length ? ids.join(",") : "(nessun data-gioco: «" + T(P).slice(0, 160) + "»)"));

@@ -10,6 +10,16 @@
    ========================================================= */
 window.SG_NOVITA = [
   {
+    v: 870,
+    data: "2 gennaio 2027",
+    titolo: "🛍️ Arriva lo Shop, e la Classifica ha tutto dentro",
+    descrizione: [
+      "🛍️ Nel menu in basso c'è lo Shop: le voci d'ingresso stanno lì, con le tue Speed Coins sempre in alto. Le voci che hai già preso sono al loro posto.",
+      "🏆 Trofei e Classifica sono una voce sola. Si apre su chi ha più trofei, e accanto trovi gli allenatori e i record della Mini Asta.",
+      "📒 I tuoi trofei e il tuo album sono in cima alla Classifica, a un tocco."
+    ]
+  },
+  {
     v: 869,
     data: "2 gennaio 2027",
     titolo: "🏷️ Indovina il Prezzo: tastierina più comoda e più tempo per scegliere",

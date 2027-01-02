@@ -86,7 +86,7 @@
     v = vero(P); if (v.length) no("amicizia: " + v.join(" · "));
     note.push("amicizia ok");
     // 4) gli Allenatori
-    P.SGCuore.schermataAmici(); await aspettaCarica(P, ".al-riga", 10000);
+    P.SGCuore.schermataClassifica("allenatori"); await aspettaCarica(P, ".al-riga", 10000);
     var ar = qa(P, ".al-riga"), ax = ar.filter(function (r) { return /Zio<img/.test(r.textContent); })[0], ab = ar.filter(function (r) { return r.textContent.indexOf(NOME_B) >= 0; })[0], ao = ar.filter(function (r) { return /Gigì/.test(r.textContent); })[0];
     if (!ax || !ab || !ao) no("Allenatori: non vedo i nomi come testo («" + T(P).slice(0, 300) + "»)");
     [ax, ab].forEach(function (r) { var e = r.querySelector(".am-emo"); if (!e || e.textContent !== "🙂") no("Allenatori: emoji «" + (e ? e.innerHTML : "—") + "»"); });
