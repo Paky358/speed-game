@@ -217,3 +217,14 @@ Il proprietario ha detto sì (tramite il Cervello) e la mette LUI dalla console;
   - chi ha già rigiocato col profilo: punti, partite e posto ci sono (copia del mese, dal 22 dic); il gradino più alto si ritrova dalle ultime partite contate sul telefono, altrimenti vale quello di fine mese (chi ha toccato la Serie A, è sceso in B e ha già rigiocato da un altro telefono risulta Serie B);
   - l'ospite che ha già rigiocato a gennaio: solo dalle ultime partite sul telefono (senza numero di partite né posto), altrimenti è perso.
 - **Com'è fatto**: `js/cuore/bacheca.js` (`cuore.bacheca`), chiamato da `partita()` di js/cuore/allenatori.js; la copia del mese `c` ora tiene anche `x` (il gradino più alto). Prove ba1-ba4 (`bacheca/prove.js`) e `ospite/prova-nube.js`.
+
+## Passo 2: la bacheca e la targhetta (pronto e SPENTO: `VISTA = false` in js/cuore/bacheca.js; l'aspetto lo sceglie il proprietario)
+- **La bacheca** nel Profilo: la targa più alta in grande, poi le altre dalla più nuova e quella del mese in corso tratteggiata; i primi tre del mese col bordo d'oro, d'argento, di bronzo. Toccando una riga della Classifica si apre la scheda di quella persona (o del personaggio) con la sua bacheca. Il podio di un altro si vede solo se lo dice anche l'albo «♾️ Di sempre».
+- **La targhetta** del mese scorso come sfondo del nome: in «🔎 Trova la partita» con mese e grado, in saletta e al tavolo solo il colore (al tavolo anche lo stemma piccolo). Chi non ce l'ha resta com'era. Nell'online viaggia un testo corto accanto al gradino (`tg`, `"202612|8|1"`), ricontrollato da chi lo riceve; il posto sul podio nella targhetta lo dice il telefono di ognuno, come il gradino sotto al nome.
+- **I personaggi** hanno le loro targhe, calcolate dal nome e dal mese (uguali su tutti i telefoni), mai il podio.
+- **Tre aspetti** (`ASPETTO`): A la fascia, B la targhetta di metallo, C il gagliardetto. Foto e testi per Gemini in `D:/SG-bacheca` (`gemini.md`).
+- **La squadra che rappresenti** (idea per dopo): non c'è niente in più nei dati; nella fascia ci sta al posto della scritta o accanto.
+- Per accendere: `VISTA = "proprietario"` (solo IL PAPPONE) o `"tutti"`, più la novità. Prova: ba5.
+
+## Passo 3: la scalata più bella
+Solo proposte, niente cambiato: `D:/SG-bacheca/proposte-scalata.md` (simulazione `sim-stagioni.js`).
