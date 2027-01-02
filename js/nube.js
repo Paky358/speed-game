@@ -68,6 +68,7 @@
     if (+o.coins > MONETE_START) q.coins = Math.round(+o.coins);
     if (o.giocato && typeof o.giocato === "object") q.giocato = o.giocato;
     try { var al = o.allenatori && window.SGAllenatori && SGAllenatori.perProfilo(o.allenatori); if (al) q.allenatori = al; } catch (e) {}   // 🏆 i punti da allenatore del mese
+    if (o.targhe && typeof o.targhe === "object") q.targhe = o.targhe;   // 🏛️ le targhe dei mesi chiusi (js/cuore/bacheca.js)
     // 🏅 i record fatti da ospite (la copia nel profilo, in testo; la scheda pubblica la scrive entraAlbo)
     if (o.albo) Object.keys(o.albo).forEach(function (g) { ["S", "W"].forEach(function (z) { var v = o.albo[g][z]; if (v && v.testo) setNested(q, "stat." + g + "." + v.nome, v.testo); }); });
     return q;
@@ -258,7 +259,7 @@
         var ref = db.collection("profili").doc(cred.user.uid), pO = conOspite(p, osp);
         // 👤 con quello che l'ospite ha guadagnato; se Firebase lo rifiutasse, il profilo nasce lo stesso (come prima)
         return ref.set(pO).then(function () { return pO; }, function (e) { if (pO === p) throw e; return ref.set(p).then(function () { return p; }); })
-          .then(function (fatto) { if (osp) togliOspite(); profilo = conGettone(fatto); notifica(); if (osp && fatto.allenatori) try { SGAllenatori.entra(); } catch (e) {} if (osp && osp.albo) entraAlbo(osp.albo); return fatto; });   // (🏆 entra: coi suoi punti nella classifica di tutti)
+          .then(function (fatto) { if (osp) togliOspite(); profilo = conGettone(fatto); notifica(); if (osp && (fatto.allenatori || fatto.targhe)) try { SGAllenatori.entra(); } catch (e) {} if (osp && osp.albo) entraAlbo(osp.albo); return fatto; });   // (🏆 entra: coi suoi punti nella classifica di tutti)
       });
     },
     // 👤 l'ospite (vedi sopra): ospite() = { id, nome, … } o null; diventaOspite(nome) lo crea (o gli cambia il nome); lasciaOspite() lo cancella
@@ -477,6 +478,15 @@
       if (!auth || !utente || !profilo) return Promise.resolve();
       profilo.allenatori = profilo.allenatori || {}; profilo.allenatori[gioco] = dati;
       var patch = {}; patch["allenatori." + gioco] = dati;
+      return db.collection("profili").doc(utente.uid).update(patch).catch(function () {});
+    },
+    // 🏛️ (2 gen 2027) le targhe dei mesi chiusi (js/cuore/bacheca.js): targhe.<gioco> = una lista di testi corti
+    salvaTarghe: function (gioco, lista) {
+      var osp = !profilo && ospite();
+      if (osp) { osp.targhe = osp.targhe || {}; osp.targhe[gioco] = lista; salvaOspite(osp); return Promise.resolve(); }
+      if (!auth || !utente || !profilo) return Promise.resolve();
+      profilo.targhe = profilo.targhe || {}; profilo.targhe[gioco] = lista;
+      var patch = {}; patch["targhe." + gioco] = lista;
       return db.collection("profili").doc(utente.uid).update(patch).catch(function () {});
     },
     salvaLista: function (nome, lista) {

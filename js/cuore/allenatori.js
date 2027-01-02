@@ -10,7 +10,7 @@
    I DATI
    - nel profilo (privato): allenatori.<gioco> = { m: "2026-12" il mese, p punti, n partite del mese, s partite di protezione
      rimaste dopo una promozione, u: gli id delle ultime 20 partite contate (testi), x il gradino più alto del mese,
-     c l'ultimo mese chiuso in cui ha giocato: { m, p, n } }
+     c l'ultimo mese chiuso in cui ha giocato: { m, p, n, x } }. La TARGA di ogni mese chiuso sta a parte: js/cuore/bacheca.js
    - nella scheda pubblica (la leggono tutti, la scrive solo lui: le regole di Firebase di oggi): al_<gioco> = mese×100.000 + punti
      (un campo solo per tutti i mesi: Firestore lo mette in fila da solo, la lettura prende solo il mese) e alx_<gioco> =
      { m: 202612, n partite } per scartare i numeri impossibili.
@@ -109,7 +109,7 @@
     if (!a || !a.m) return { m: M, p: 0, n: 0, s: 0, u: [], x: 0 };
     var st = { m: a.m, p: Math.max(0, +a.p || 0), n: +a.n || 0, s: +a.s || 0, u: (a.u || []).slice(-20), x: +a.x || 0, c: a.c && a.c.m ? a.c : null };
     var passati = mesiTra(st.m, M);
-    if (passati > 0) { var g = Math.max(0, gradoDi(st.p) - GIU_MESE * passati); st = { m: M, p: GRADI[g].soglia, n: 0, s: 0, u: st.u, x: g, c: st.n ? { m: st.m, p: st.p, n: st.n } : st.c }; }   // (c: il mese che si chiude)
+    if (passati > 0) { var g = Math.max(0, gradoDi(st.p) - GIU_MESE * passati); st = { m: M, p: GRADI[g].soglia, n: 0, s: 0, u: st.u, x: g, c: st.n ? { m: st.m, p: st.p, n: st.n, x: Math.max(st.x, gradoDi(st.p)) } : st.c }; }   // (c: il mese che si chiude)
     return st;
   }
   // il mio gradino come lo vuole chi disegna: { g, nome, sigla, p, manca, prossimo, perc, n }
@@ -157,6 +157,7 @@
       var id = o.id != null ? String(o.id).slice(0, 60) : "", F = fatte();
       if (id && F[gioco + "|" + id]) return Promise.resolve(F[gioco + "|" + id]);   // (la stessa partita due volte: niente punti doppi)
       if (!id) { var t = ultimaSenzaId[gioco] || 0; if (Date.now() - t < 120000) return Promise.resolve(null); ultimaSenzaId[gioco] = Date.now(); }
+      if (cuore.bacheca) cuore.bacheca.chiudi(gioco);   // 🏛️ PRIMA di ripartire: la targa del mese chiuso (js/cuore/bacheca.js)
       var st = stato(gioco);
       if (id && st.u.indexOf(id) >= 0) return Promise.resolve(null);
       var posti = Math.max(2, +o.posti || 4), posto = o.uscito ? posti : Math.min(posti, Math.max(1, +o.posto || posti));
@@ -210,6 +211,7 @@
   var K_ENTRA = "sg-allenatori-entra";
   function entra() {
     if (!profilo()) return;
+    if (cuore.bacheca) Object.keys(GIOCHI).forEach(cuore.bacheca.pubblica);   // 🏛️ le targhe fatte da ospite
     Object.keys(GIOCHI).forEach(function (g) { var st = stato(g); if (st.n) { scriviL(K_ENTRA, 1); scriviPunti(g, st); } });
   }
   function riprovaEntra(volte) { if (!leggiL(K_ENTRA, 0)) return; if (profilo()) entra(); else if (volte < 6) setTimeout(function () { riprovaEntra(volte + 1); }, 10000); }
@@ -571,7 +573,7 @@
     perProfilo: perProfilo, entra: entra, puntiOspite: puntiOspite,   // 👤 l'ospite
     visibile: visibile, partita: partita, sospesa: sospesa, togliSospesa: togliSospesa, mostraEsito: mostraEsito, mio: mio, etichetta: etichetta, classifica: classifica, albo: albo, decimo: decimo,
     pagina: pagina, sezione: sezione, sezioneOspite: sezioneOspite, apriGioco: apriGioco, rigaModo: rigaModo, perJoin: perJoin, sottoNome: sottoNome, stemma: stemma, giochi: function () { return Object.keys(GIOCHI); },
-    _: { GIOCHI: GIOCHI, GRADI: GRADI, FASCE: FASCE, giornoDi: giornoDi, gradoDi: gradoDi, puntiPer: puntiPer, stato: stato, meseDi: meseDi, numMese: numMese }
+    _: { ora: ora, partiRoma: partiRoma, mesePrima: mesePrima, rigaPassata: rigaPassata, rigaCopia: rigaCopia, GIU_MESE: GIU_MESE, MAX_PUNTI: MAX_PUNTI, MAX_PARTITE_GIORNO: MAX_PARTITE_GIORNO, GIOCHI: GIOCHI, GRADI: GRADI, FASCE: FASCE, giornoDi: giornoDi, gradoDi: gradoDi, puntiPer: puntiPer, stato: stato, meseDi: meseDi, numMese: numMese }
   };
   window.SGAllenatori = cuore.allenatori;
 })();
